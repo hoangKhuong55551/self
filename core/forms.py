@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 
-from .models import WeeklyReflection
+from .models import Event, WeeklyReflection
 
 User = get_user_model()
 
@@ -48,3 +48,37 @@ class WeeklyReflectionForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         # Bỏ lựa chọn rỗng "---------" khỏi nhóm radio cảm xúc
         self.fields['mood'].choices = WeeklyReflection.Mood.choices
+
+
+class EventForm(forms.ModelForm):
+    class Meta:
+        model = Event
+        fields = ['title', 'kind', 'date', 'start_time', 'end_time', 'location', 'remind_minutes', 'note']
+        labels = {
+            'title': 'Tên', 'kind': 'Loại', 'date': 'Ngày', 'start_time': 'Bắt đầu', 'end_time': 'Kết thúc',
+            'location': 'Địa điểm', 'remind_minutes': 'Nhắc tôi', 'note': 'Ghi chú',
+        }
+        widgets = {
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: Họp nhóm đồ án, Sinh nhật Mai'}),
+            'kind': forms.Select(attrs={'class': 'form-select'}),
+            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}, format='%Y-%m-%d'),
+            'start_time': forms.TimeInput(attrs={'class': 'form-control', 'type': 'time'}, format='%H:%M'),
+            'end_time': forms.TimeInput(attrs={'class': 'form-control', 'type': 'time'}, format='%H:%M'),
+            'location': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Tuỳ chọn'}),
+            'remind_minutes': forms.Select(attrs={'class': 'form-select'}),
+            'note': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Tuỳ chọn'}),
+        }
+        help_texts = {'start_time': 'Bỏ trống giờ: sự kiện cả ngày.'}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['remind_minutes'].choices = [('', 'Không nhắc')] + list(Event.Remind.choices)
+
+    def clean(self):
+        cleaned = super().clean()
+        start, end = cleaned.get('start_time'), cleaned.get('end_time')
+        if end and not start:
+            self.add_error('start_time', 'Có giờ kết thúc thì cần giờ bắt đầu.')
+        if start and end and end <= start:
+            self.add_error('end_time', 'Giờ kết thúc phải sau giờ bắt đầu.')
+        return cleaned

@@ -6,7 +6,7 @@ Nhắc việc qua thông báo đẩy. Chạy định kỳ bằng: python manage.
     khoản định kỳ ngày mai, hẹn trả nợ hôm nay. Không có gì thì không gửi.
 Mỗi lời nhắc có khoá riêng (ReminderLog): chạy lại bao nhiêu lần cũng không gửi trùng.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, time, timedelta
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -25,6 +25,8 @@ def due_reminders(user, now):
     from finance.models import Debt, Subscription
     from productivity.models import Task
 
+    from .models import Event
+
     local = timezone.localtime(now)
     today = local.date()
     out = []
@@ -41,8 +43,28 @@ def due_reminders(user, now):
                         f'Hạn lúc {t.due_time:%H:%M}' + (' (đã tới giờ)' if now >= due else ''),
                         reverse('productivity:kanban_board')))
 
+    # Sự kiện / deadline có đặt nhắc: trước giờ bắt đầu `remind_minutes` phút
+    # (sự kiện cả ngày thì tính từ giờ gửi tóm tắt buổi sáng của ngày đó)
+    digest_time = time(settings.REMINDER_DIGEST_HOUR, 0)
+    for ev in Event.objects.filter(
+        user=user, remind_minutes__isnull=False, is_done=False,
+        date__range=[today - timedelta(days=1), today + timedelta(days=2)],
+    ):
+        start = timezone.make_aware(datetime.combine(ev.date, ev.start_time or digest_time), timezone.get_current_timezone())
+        if start - timedelta(minutes=ev.remind_minutes) <= now <= start + STALE_AFTER:
+            when = f'{ev.start_time:%H:%M} ' if ev.start_time else ''
+            day_label = 'hôm nay' if ev.date == today else ('ngày mai' if ev.date == today + timedelta(days=1) else f'{ev.date:%d/%m}')
+            out.append((f'event:{ev.pk}:{ev.date}:{ev.start_time or "allday"}:{ev.remind_minutes}',
+                        f'{"🚩" if ev.is_deadline else "📅"} {ev.title}',
+                        f'{when}{day_label}' + (f' · {ev.location}' if ev.location else ''),
+                        reverse('core:calendar') + f'?view=day&d={ev.date.isoformat()}'))
+
     if local.hour >= settings.REMINDER_DIGEST_HOUR:
         lines = []
+        todays = list(Event.objects.filter(user=user, date=today, is_done=False))
+        if todays:
+            lines.append('Lịch: ' + ', '.join(
+                (f'{e.start_time:%H:%M} ' if e.start_time else '') + e.title for e in todays[:3]) + ('…' if len(todays) > 3 else ''))
         tasks = list(Task.objects.filter(goal__user=user, due_date__lte=today).exclude(status='done'))
         due_today = [t.title for t in tasks if t.due_date == today]
         overdue = sum(1 for t in tasks if t.due_date < today)

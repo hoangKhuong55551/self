@@ -2303,3 +2303,76 @@ body { -webkit-tap-highlight-color: transparent; }
   color: var(--text-dim);
 }
 .keyword-chip button:hover { background: var(--accent-rose-soft); color: var(--accent-rose); }
+
+/* ─── Lịch: xem tuần / ngày, kéo thả, nút thêm nhanh ─── */
+a.cal-date { text-decoration: none; }
+a.cal-date:hover { color: var(--accent-light); }
+a.cal-more { text-decoration: none; }
+a.cal-more:hover { color: var(--accent-light); }
+.cal-add {
+  width: 1.3rem; height: 1.3rem; padding: 0; border: 0; border-radius: 6px; line-height: 1;
+  display: inline-grid; place-items: center;
+  background: transparent; color: var(--text-dim); opacity: 0; transition: opacity 0.15s, background 0.15s;
+}
+.cal-day:hover .cal-add, .cal-col:hover .cal-add, .cal-add:focus-visible { opacity: 1; }
+.cal-add:hover { background: var(--accent-primary-soft); color: var(--accent-light); }
+.cal-event[draggable="true"] { cursor: grab; }
+.cal-event.is-dragging { opacity: 0.4; }
+.cal-day.is-drop, .cal-col.is-drop {
+  background: var(--accent-primary-soft);
+  box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), 0.55);
+}
+.cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-col { min-height: 340px; display: flex; flex-direction: column; border-right: 1px solid var(--border-subtle); }
+.cal-col:last-child { border-right: 0; }
+.cal-col.is-past { opacity: 0.7; }
+.cal-col-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-subtle);
+}
+.cal-col-name { font-size: 0.72rem; font-weight: 600; color: var(--text-dim); margin-right: 0.35rem; text-transform: uppercase; }
+.cal-col.is-today .cal-date {
+  display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  background: var(--accent-primary, #6366f1); color: #fff;
+}
+.cal-col-body { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.45rem; }
+.cal-chip { padding: 0.3rem 0.45rem; align-items: flex-start; }
+.cal-chip span { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cal-chip i { margin-top: 0.1rem; }
+.cal-sep { height: 1px; background: var(--border-subtle); margin: 0.15rem 0; }
+.cal-empty { font-size: 0.72rem; color: var(--text-dim); text-align: center; padding-top: 1rem; }
+details.card > summary { cursor: pointer; list-style: none; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary::after { content: "\F282"; font-family: "bootstrap-icons"; float: right; color: var(--text-dim); transition: rotate 0.15s; }
+details.card[open] > summary::after { rotate: 180deg; }
+details.card:not([open]) > summary { border-bottom: 0; }
+@media (max-width: 767.98px) {
+  /* Tuần trên điện thoại: mỗi ngày một hàng */
+  .cal-week { grid-template-columns: 1fr; }
+  .cal-col { min-height: 0; border-right: 0; border-bottom: 1px solid var(--border-subtle); }
+  .cal-col:last-child { border-bottom: 0; }
+  .cal-col .cal-event { width: auto; height: auto; padding: 0.3rem 0.45rem; border-radius: 6px; background: color-mix(in srgb, var(--tone) 14%, transparent); }
+  .cal-col .cal-event i, .cal-col .cal-event span { display: revert; }
+  .cal-col .cal-chip span { display: -webkit-box; }
+  .cal-empty { padding: 0.25rem 0; text-align: left; }
+  .cal-add { opacity: 1; }
+  .cal-day .cal-add { display: none; }
+}
+
+/* ─── Thước BMI ─── */
+.bmi-scale {
+  position: relative; height: 12px; border-radius: 999px;
+  /* Thang 14–34: thiếu cân < 18,5 · bình thường < 23 · thừa cân < 25 · béo phì */
+  background: linear-gradient(to right,
+    #38bdf8 0%, #38bdf8 22.5%, #10b981 22.5%, #10b981 45%, #f59e0b 45%, #f59e0b 55%, #f43f5e 55%, #f43f5e 100%);
+}
+.bmi-pointer {
+  position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%;
+  translate: -50% -50%; background: #fff; border: 3px solid var(--text-strong, #0b1020);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.bmi-labels {
+  display: grid; grid-template-columns: 22.5% 22.5% 10% 45%; margin-top: 0.4rem;
+  font-size: 0.7rem; color: var(--text-dim); text-align: center;
+}
+.bmi-labels span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -13,8 +13,9 @@ from django.urls import URLPattern, URLResolver, get_resolver, reverse
 
 from academic.models import ClassSession, CodeSnippet, Course, Exam, Note, Semester
 from automation.models import AutomationRule
+from core.models import Event
 from finance.models import (
-    Asset, Budget, Category, CategoryRule, Debt, DebtPayment, SavingGoal, Subscription, Transaction, Transfer, Wallet, WishlistItem,
+    Asset, BodyMeasurement, Budget, Category, CategoryRule, Debt, DebtPayment, SavingGoal, Subscription, Transaction, Transfer, Wallet, WishlistItem,
     WorkoutLog,
 )
 from library.models import MediaItem
@@ -63,6 +64,8 @@ def make_objects(user):
         'academic:note': Note.objects.create(user=user, title='Ghi chú A', content='bí mật'),
         'academic:snippet': CodeSnippet.objects.create(user=user, title='Snippet A', code='print(1)'),
         'library:item': MediaItem.objects.create(user=user, title='Sách A'),
+        'core:event': Event.objects.create(user=user, title='Sự kiện A', date=date(2099, 1, 1)),
+        'finance:body_measurement': BodyMeasurement.objects.create(user=user, weight_kg=Decimal('60')),
         'academic:exam': Exam.objects.create(course=course, title='Thi A', date=date(2099, 1, 1)),
         'automation:rule': AutomationRule.objects.create(user=user, trigger='task_done', action='award_xp', xp=5),
         'automation:keyword': CategoryRule.objects.create(user=user, keyword='highland', category=category),

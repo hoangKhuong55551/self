@@ -17,12 +17,13 @@ from core.notifications import invalidate_notifications
 
 from .models import (
     Wallet, Transaction, Budget, Subscription, WishlistItem, Asset, Category, Transfer, SavingGoal, WorkoutLog,
-    Debt, DebtPayment,
+    Debt, DebtPayment, BodyProfile, BodyMeasurement,
 )
 from .forms import (
     WalletForm, WalletEditForm, TransactionForm, BudgetForm, SubscriptionForm, WishlistItemForm,
     CategoryForm, TransferForm, SavingGoalForm, SavingGoalAdjustForm, TransactionFilterForm,
     TransactionImportForm, AssetForm, WorkoutLogForm, DebtForm, DebtPaymentForm, SplitBillForm,
+    BodyProfileForm, BodyMeasurementForm,
 )
 from .categorize import learn as learn_category
 from .services import (
@@ -872,3 +873,63 @@ def report(request):
         'categories': category_comparison(request.user, year, month),
         'top': top_expenses(request.user, year, month),
     })
+
+
+# --- CÂN NẶNG & CHỈ SỐ CƠ THỂ ---
+WEIGH_IN_XP = 5
+
+
+@login_required
+def body_metrics(request):
+    """Nhật ký cân nặng + máy tính chỉ số cơ thể (BMI, BMR, TDEE, mỡ, vòng eo) kèm đánh giá và cảnh báo."""
+    import json
+
+    from .body import build_report
+
+    today = timezone.localdate()
+    profile = BodyProfile.objects.filter(user=request.user).first()
+    profile_form = BodyProfileForm(instance=profile, prefix='profile')
+    measure_form = BodyMeasurementForm(initial={'date': today}, prefix='measure')
+
+    if request.method == 'POST' and request.POST.get('form') == 'profile':
+        profile_form = BodyProfileForm(request.POST, instance=profile, prefix='profile')
+        if profile_form.is_valid():
+            saved = profile_form.save(commit=False)
+            saved.user = request.user
+            saved.save()
+            messages.success(request, "Đã lưu thông tin cơ thể, các chỉ số đã được tính lại.")
+            return redirect('finance:body')
+    elif request.method == 'POST':
+        measure_form = BodyMeasurementForm(request.POST, prefix='measure')
+        if measure_form.is_valid():
+            data = measure_form.cleaned_data
+            # Mỗi ngày một bản ghi: cân lại trong ngày thì ghi đè
+            BodyMeasurement.objects.update_or_create(
+                user=request.user, date=data['date'],
+                defaults={'weight_kg': data['weight_kg'], 'waist_cm': data['waist_cm'], 'note': data['note']},
+            )
+            earned = hasattr(request.user, 'profile') and request.user.profile.award_xp_once(
+                f'weighin:{data["date"].isoformat()}', WEIGH_IN_XP, 'Ghi cân nặng')
+            messages.success(request, f"Đã ghi {data['weight_kg']} kg ngày {data['date']:%d/%m}." + (f" +{WEIGH_IN_XP} XP" if earned else ''))
+            return redirect('finance:body')
+
+    measurements = list(BodyMeasurement.objects.filter(user=request.user)[:180])
+    report = build_report(profile, measurements, today) if profile else None
+    chart = [{'x': m.date.isoformat(), 'y': float(m.weight_kg)} for m in reversed(measurements)]
+    return render(request, 'finance/body.html', {
+        'profile': profile, 'profile_form': profile_form, 'measure_form': measure_form,
+        'measurements': measurements[:30], 'latest': measurements[0] if measurements else None,
+        'report': report,
+        'chart_json': json.dumps(chart),
+        'target_json': json.dumps(float(profile.target_weight) if profile and profile.target_weight else None),
+        'range_json': json.dumps(list(report.healthy_range) if report else None),
+    })
+
+
+@login_required
+@require_POST
+def body_measurement_delete(request, pk):
+    row = get_object_or_404(BodyMeasurement, pk=pk, user=request.user)
+    row.delete()
+    messages.success(request, f"Đã xoá lần đo ngày {row.date:%d/%m/%Y}.")
+    return redirect('finance:body')

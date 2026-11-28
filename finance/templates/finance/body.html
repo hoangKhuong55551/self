@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Cân nặng & chỉ số cơ thể | Life OS{% endblock %}
+
+{% block content %}
+{% include "finance/partials/health_nav.html" %}
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        {% if report %}
+        <!-- Kết quả chính: BMI trên thước màu -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+                    <div>
+                        <span class="text-dim d-block small">Cân nặng hiện tại &bull; {{ latest.date|date:"d/m/Y" }}</span>
+                        <span class="display-6 fw-bold text-white">{{ latest.weight_kg|floatformat:1 }}</span> <span class="text-muted">kg</span>
+                        {% if report.change_7 is not None %}
+                        <span class="badge ms-2 {% if report.change_7 > 0 %}bg-warning-subtle text-warning{% elif report.change_7 < 0 %}bg-info-subtle text-info{% else %}bg-secondary-subtle text-muted{% endif %}">{% if report.change_7 > 0 %}+{% endif %}{{ report.change_7|floatformat:1 }} kg / 7 ngày</span>
+                        {% endif %}
+                        {% if report.change_30 is not None %}
+                        <span class="badge {% if report.change_30 > 0 %}bg-warning-subtle text-warning{% elif report.change_30 < 0 %}bg-info-subtle text-info{% else %}bg-secondary-subtle text-muted{% endif %}">{% if report.change_30 > 0 %}+{% endif %}{{ report.change_30|floatformat:1 }} kg / 30 ngày</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-end">
+                        <span class="text-dim d-block small">BMI</span>
+                        <span class="fs-3 fw-bold text-{{ report.bmi_tone }}">{{ report.bmi|floatformat:1 }}</span>
+                        <span class="badge bg-{{ report.bmi_tone }}-subtle text-{{ report.bmi_tone }} ms-1">{{ report.bmi_label }}</span>
+                    </div>
+                </div>
+                <div class="bmi-scale" role="img" aria-label="BMI {{ report.bmi|floatformat:1 }}: {{ report.bmi_label }}">
+                    <span class="bmi-pointer" style="left: {{ report.bmi_position|css_pct }}%;"></span>
+                </div>
+                <div class="bmi-labels">
+                    <span>Thiếu cân</span><span>Bình thường</span><span>Thừa cân</span><span>Béo phì</span>
+                </div>
+                <p class="small text-muted mt-3 mb-0">
+                    Cân nặng hợp lý với chiều cao {{ profile.height_cm|floatformat:0 }} cm: <strong class="text-white">{{ report.healthy_range.0|floatformat:1 }}–{{ report.healthy_range.1|floatformat:1 }} kg</strong>
+                    {% if report.target_calories %}&bull; nên ăn khoảng <strong class="text-white">{{ report.target_calories }} kcal/ngày</strong> để tới mục tiêu{% endif %}
+                </p>
+            </div>
+        </div>
+
+        {% if report.warnings %}
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-clipboard2-pulse me-2 text-primary"></i>Đánh giá &amp; cảnh báo</div>
+            <div class="list-group list-group-flush">
+                {% for w in report.warnings %}
+                <div class="list-group-item today-row align-items-start">
+                    <span class="text-{{ w.tone }} mt-1"><i class="bi {{ w.icon }}"></i></span>
+                    <span class="small text-white">{{ w.text }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="row g-3 mb-3">
+            {% for m in report.metrics %}
+            <div class="col-sm-6 col-xl-4">
+                <div class="kpi-card h-100">
+                    <span class="text-muted text-uppercase small fw-semibold">{{ m.label }}</span>
+                    <div class="kpi-value">{{ m.value }} <small class="fs-6 text-muted">{{ m.unit }}</small></div>
+                    {% if m.verdict %}<span class="badge bg-{{ m.tone }}-subtle text-{{ m.tone }} mb-1">{{ m.verdict }}</span>{% endif %}
+                    <div class="small text-muted">{{ m.hint }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card mb-3">
+            <div class="card-body text-center py-5">
+                <div class="fs-1 mb-2">⚖️</div>
+                <h5 class="fw-bold text-white">Máy tính chỉ số cơ thể</h5>
+                <p class="text-muted small mx-auto mb-0" style="max-width: 480px;">
+                    {% if not profile %}Điền <strong>thông tin cơ thể</strong> (chiều cao, năm sinh, giới tính) ở khung bên phải{% if not latest %}, rồi ghi cân nặng{% endif %}.{% else %}Ghi cân nặng lần đầu ở khung bên phải.{% endif %}
+                    App sẽ tính BMI, năng lượng cần mỗi ngày, % mỡ ước tính và đưa ra đánh giá, cảnh báo.
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if measurements %}
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-graph-up me-2 text-info"></i>Biểu đồ cân nặng</div>
+            <div class="card-body">
+                <div class="chart-box" style="height: 260px;"><canvas id="weightChart"></canvas></div>
+            </div>
+        </div>
+        {% endif %}
+
+        <p class="small text-dim"><i class="bi bi-info-circle me-1"></i>Các chỉ số là ước tính theo công thức phổ thông cho người trưởng thành (ngưỡng BMI của WHO cho người châu Á), chỉ để tham khảo và không thay cho tư vấn của bác sĩ. Phụ nữ mang thai, vận động viên nhiều cơ và người dưới 18 tuổi cần cách đánh giá riêng.</p>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-plus-circle me-2 text-success"></i>Ghi cân nặng</div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="form" value="measure">
+                    {% for field in measure_form %}
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-primary w-100">Lưu lần đo</button>
+                    <div class="form-text">Cân cùng một giờ mỗi ngày (tốt nhất là sáng, sau khi đi vệ sinh) để số liệu so sánh được.</div>
+                </form>
+            </div>
+        </div>
+
+        <details class="card mb-3"{% if not profile or profile_form.errors %} open{% endif %}>
+            <summary class="card-header"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Thông tin cơ thể{% if profile %} <span class="small text-muted fw-normal">{{ profile.height_cm|floatformat:0 }} cm &bull; {{ profile.get_sex_display }}</span>{% endif %}</summary>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="form" value="profile">
+                    {% for field in profile_form %}
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-outline-secondary w-100">Lưu và tính lại</button>
+                </form>
+            </div>
+        </details>
+
+        {% if measurements %}
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-clock-history me-2 text-muted"></i>Lịch sử đo</div>
+            <div class="list-group list-group-flush">
+                {% for m in measurements %}
+                <div class="list-group-item today-row">
+                    <span class="today-time">{{ m.date|date:"d/m" }}</span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white">{{ m.weight_kg|floatformat:1 }} kg{% if m.waist_cm %} <span class="text-dim fw-normal">&bull; eo {{ m.waist_cm|floatformat:0 }} cm</span>{% endif %}</span>
+                        {% if m.note %}<span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">{{ m.note }}</span>{% endif %}
+                    </div>
+                    <form method="post" action="{% url 'finance:body_measurement_delete' m.pk %}" class="m-0" onsubmit="return confirm('Xoá lần đo này?');">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-link text-muted p-1" aria-label="Xoá lần đo ngày {{ m.date|date:'d/m' }}"><i class="bi bi-x-lg"></i></button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const canvas = document.getElementById('weightChart');
+    if (!canvas || !window.Chart) return;
+    const points = {{ chart_json|safe }};
+    const target = {{ target_json|safe }};
+    const range = {{ range_json|safe }};
+    const labels = points.map(p => p.x.slice(8, 10) + '/' + p.x.slice(5, 7));
+    const flat = value => points.map(() => value);
+    const datasets = [{
+        label: 'Cân nặng', data: points.map(p => p.y), borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.12)',
+        fill: true, tension: 0.3, pointRadius: points.length > 40 ? 0 : 3, borderWidth: 2,
+    }];
+    if (target !== null) datasets.push({ label: 'Mục tiêu', data: flat(target), borderColor: '#10b981', borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 });
+    if (range) {
+        datasets.push({ label: 'Trên vùng hợp lý', data: flat(range[1]), borderColor: 'rgba(245, 158, 11, 0.6)', borderDash: [2, 4], pointRadius: 0, borderWidth: 1 });
+        datasets.push({ label: 'Dưới vùng hợp lý', data: flat(range[0]), borderColor: 'rgba(245, 158, 11, 0.6)', borderDash: [2, 4], pointRadius: 0, borderWidth: 1 });
+    }
+    new Chart(canvas, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { labels: { boxWidth: 12, font: { size: 11 } } },
+                tooltip: { callbacks: { label: c => c.dataset.label + ': ' + String(c.parsed.y).replace('.', ',') + ' kg' } },
+            },
+            scales: {
+                x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { size: 11 } } },
+                y: { ticks: { font: { size: 11 }, callback: v => v + ' kg' } },
+            },
+        },
+    });
+});
+</script>
+{% endblock %}

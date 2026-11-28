@@ -3,36 +3,52 @@
 {% block title %}Lịch | Life OS{% endblock %}
 
 {% block content %}
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+<div id="calRoot" data-move-url="{% url 'core:calendar_move' %}">
+<div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center mb-3 gap-3">
     <div>
-        <h2 class="fw-bold mb-1">📅 Lịch tháng {{ first|date:"m/Y" }}</h2>
-        <p class="text-muted mb-0 small">Hạn task, mục tiêu, khoản định kỳ, vay mượn và quỹ tiết kiệm ở một chỗ · {{ total }} mục</p>
+        <h2 class="fw-bold mb-1">📅 {{ heading }}</h2>
+        <p class="text-muted mb-0 small">{{ total }} mục &bull; kéo task, sự kiện hoặc deadline sang ngày khác để dời lịch</p>
     </div>
-    <div class="d-flex gap-2">
-        <a href="?m={{ prev_m }}" class="btn btn-sm btn-outline-secondary" aria-label="Tháng trước"><i class="bi bi-chevron-left"></i></a>
-        <a href="?m={{ this_m }}" class="btn btn-sm btn-outline-secondary">Hôm nay</a>
-        <a href="?m={{ next_m }}" class="btn btn-sm btn-outline-secondary" aria-label="Tháng sau"><i class="bi bi-chevron-right"></i></a>
+    <div class="d-flex flex-wrap gap-2">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Chế độ xem">
+            {% for key, label, url in view_urls %}
+            <a href="{{ url }}" class="btn {% if key == view %}btn-primary{% else %}btn-outline-secondary{% endif %}"{% if key == view %} aria-current="true"{% endif %}>{{ label }}</a>
+            {% endfor %}
+        </div>
+        <div class="btn-group btn-group-sm">
+            <a href="{{ prev_url }}" class="btn btn-outline-secondary" aria-label="Trước"><i class="bi bi-chevron-left"></i></a>
+            <a href="{{ today_url }}" class="btn btn-outline-secondary">Hôm nay</a>
+            <a href="{{ next_url }}" class="btn btn-outline-secondary" aria-label="Sau"><i class="bi bi-chevron-right"></i></a>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#eventModal" data-date="{{ anchor|date:'Y-m-d' }}">
+            <i class="bi bi-plus-lg me-1"></i>Thêm sự kiện
+        </button>
     </div>
 </div>
 
+{% if view == 'month' %}
 <div class="d-flex flex-wrap gap-2 mb-3 small">
-    {% for l in legend %}
+    {% for l in legend %}{% if l.count %}
     <span class="cal-legend cal-tone-{{ l.tone }}"><i class="bi {{ l.icon }} me-1"></i>{{ l.label }} <span class="text-muted">{{ l.count }}</span></span>
-    {% endfor %}
+    {% endif %}{% endfor %}
 </div>
 
 <div class="card mb-4 cal-card">
-    <div class="cal-grid" role="grid" aria-label="Lịch tháng {{ first|date:'m/Y' }}">
+    <div class="cal-grid" role="grid" aria-label="Lịch {{ heading }}">
         {% for name in weekday_names %}<div class="cal-head" role="columnheader">{{ name }}</div>{% endfor %}
         {% for week in weeks %}{% for d in week %}
-        <div class="cal-day {% if not d.in_month %}is-out{% endif %} {% if d.is_today %}is-today{% endif %}" role="gridcell">
-            <div class="cal-date">{{ d.date.day }}</div>
+        <div class="cal-day {% if not d.in_month %}is-out{% endif %} {% if d.is_today %}is-today{% endif %}" role="gridcell" data-date="{{ d.date|date:'Y-m-d' }}">
+            <div class="d-flex justify-content-between align-items-center cal-day-top">
+                <a href="?view=day&d={{ d.date|date:'Y-m-d' }}" class="cal-date" aria-label="Xem ngày {{ d.date|date:'d/m' }}">{{ d.date.day }}</a>
+                <button type="button" class="cal-add" data-bs-toggle="modal" data-bs-target="#eventModal" data-date="{{ d.date|date:'Y-m-d' }}" aria-label="Thêm sự kiện ngày {{ d.date|date:'d/m' }}"><i class="bi bi-plus"></i></button>
+            </div>
             {% for e in d.events|slice:":3" %}
-            <a href="{{ e.url }}" class="cal-event cal-tone-{{ e.tone }} {% if e.done %}is-done{% endif %}" title="{{ e.kind_label }}: {{ e.title }}{% if e.subtitle %} · {{ e.subtitle }}{% endif %}">
-                <i class="bi {{ e.icon }}"></i><span>{{ e.title }}</span>
+            <a href="{{ e.url }}" class="cal-event cal-tone-{{ e.tone }} {% if e.done %}is-done{% endif %}" title="{{ e.kind_label }}: {{ e.title }}{% if e.subtitle %} · {{ e.subtitle }}{% endif %}"
+               {% if e.movable %}draggable="true" data-kind="{{ e.kind }}" data-id="{{ e.ref }}"{% else %}draggable="false"{% endif %}>
+                <i class="bi {{ e.icon }}"></i><span>{% if e.time %}{{ e.time|time:"H:i" }} {% endif %}{{ e.title }}</span>
             </a>
             {% endfor %}
-            {% if d.events|length > 3 %}<div class="cal-more">+{{ d.events|length|add:"-3" }} mục</div>{% endif %}
+            {% if d.events|length > 3 %}<a href="?view=day&d={{ d.date|date:'Y-m-d' }}" class="cal-more">+{{ d.events|length|add:"-3" }} mục</a>{% endif %}
         </div>
         {% endfor %}{% endfor %}
     </div>
@@ -43,9 +59,9 @@
     <ul class="list-group list-group-flush">
         {% for day in agenda %}
         <li class="list-group-item {% if day.is_past %}opacity-75{% endif %}">
-            <div class="small fw-bold mb-1 {% if day.is_today %}text-primary{% else %}text-muted{% endif %}">
+            <a href="?view=day&d={{ day.date|date:'Y-m-d' }}" class="d-block small fw-bold mb-1 text-decoration-none {% if day.is_today %}text-primary{% else %}text-muted{% endif %}">
                 {{ day.date|date:"l, d/m" }}{% if day.is_today %} · Hôm nay{% endif %}
-            </div>
+            </a>
             {% for e in day.events %}
             <a href="{{ e.url }}" class="d-flex align-items-center gap-2 py-1 text-decoration-none cal-agenda-item {% if e.done %}is-done{% endif %}">
                 <span class="cal-dot cal-tone-{{ e.tone }}"><i class="bi {{ e.icon }}"></i></span>
@@ -55,13 +71,101 @@
             {% endfor %}
         </li>
         {% empty %}
-        <li class="list-group-item">{% include "partials/empty_state.html" with icon="bi-calendar3" title="Tháng này trống" text="Đặt hạn cho task, mục tiêu hay khoản vay để chúng hiện ở đây." %}</li>
+        <li class="list-group-item">{% include "partials/empty_state.html" with icon="bi-calendar3" title="Tháng này trống" text="Thêm sự kiện, hoặc đặt hạn cho task, mục tiêu hay khoản vay để chúng hiện ở đây." %}</li>
         {% endfor %}
     </ul>
 </div>
 
-<div class="card mt-4" id="sync">
-    <div class="card-header"><i class="bi bi-arrow-repeat me-2 text-success"></i>Đồng bộ sang Google Calendar / điện thoại</div>
+{% elif view == 'week' %}
+<div class="card mb-4 cal-card">
+    <div class="cal-week">
+        {% for d in days %}
+        <div class="cal-col {% if d.is_today %}is-today{% endif %} {% if d.is_past %}is-past{% endif %}" data-date="{{ d.date|date:'Y-m-d' }}">
+            <div class="cal-col-head">
+                <a href="?view=day&d={{ d.date|date:'Y-m-d' }}" class="text-decoration-none">
+                    <span class="cal-col-name">{{ d.date|date:"D" }}</span>
+                    <span class="cal-date">{{ d.date.day }}</span>
+                </a>
+                <button type="button" class="cal-add" data-bs-toggle="modal" data-bs-target="#eventModal" data-date="{{ d.date|date:'Y-m-d' }}" aria-label="Thêm sự kiện ngày {{ d.date|date:'d/m' }}"><i class="bi bi-plus"></i></button>
+            </div>
+            <div class="cal-col-body">
+                {% for e in d.all_day %}{% include "core/partials/cal_chip.html" %}{% endfor %}
+                {% if d.all_day and d.timed %}<div class="cal-sep"></div>{% endif %}
+                {% for e in d.timed %}{% include "core/partials/cal_chip.html" %}{% endfor %}
+                {% if not d.count %}<div class="cal-empty">Trống</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% else %}
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock me-2 text-primary"></i>Theo giờ</span>
+                {% if day.is_today %}<span class="badge bg-primary-subtle text-primary">Hôm nay</span>{% endif %}
+            </div>
+            <div class="list-group list-group-flush">
+                {% for e in day.timed %}{% include "core/partials/cal_row.html" %}{% empty %}
+                <div class="list-group-item py-4 text-center text-muted small">Không có gì hẹn giờ trong ngày này.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header"><i class="bi bi-sun me-2 text-warning"></i>Cả ngày</div>
+            <div class="list-group list-group-flush">
+                {% for e in day.all_day %}{% include "core/partials/cal_row.html" %}{% empty %}
+                <div class="list-group-item py-4 text-center text-muted small">Không có hạn hay sự kiện cả ngày.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+</div>
+
+<!-- Thêm sự kiện / deadline -->
+<div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="{% url 'core:event_create' %}" class="modal-content">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ back }}">
+            <div class="modal-header">
+                <h5 class="modal-title" id="eventModalLabel">Thêm sự kiện</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3"><label class="form-label small fw-semibold" for="{{ event_form.title.id_for_label }}">Tên</label>{{ event_form.title }}</div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label class="form-label small fw-semibold" for="{{ event_form.kind.id_for_label }}">Loại</label>{{ event_form.kind }}</div>
+                    <div class="col-6"><label class="form-label small fw-semibold" for="{{ event_form.date.id_for_label }}">Ngày</label>{{ event_form.date }}</div>
+                </div>
+                <div class="row g-2 mb-1">
+                    <div class="col-6"><label class="form-label small fw-semibold" for="{{ event_form.start_time.id_for_label }}">Bắt đầu</label>{{ event_form.start_time }}</div>
+                    <div class="col-6"><label class="form-label small fw-semibold" for="{{ event_form.end_time.id_for_label }}">Kết thúc</label>{{ event_form.end_time }}</div>
+                </div>
+                <div class="form-text mb-3">Bỏ trống giờ nếu là việc cả ngày.</div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label class="form-label small fw-semibold" for="{{ event_form.remind_minutes.id_for_label }}">Nhắc tôi</label>{{ event_form.remind_minutes }}</div>
+                    <div class="col-6"><label class="form-label small fw-semibold" for="{{ event_form.location.id_for_label }}">Địa điểm</label>{{ event_form.location }}</div>
+                </div>
+                <div><label class="form-label small fw-semibold" for="{{ event_form.note.id_for_label }}">Ghi chú</label>{{ event_form.note }}</div>
+                <div class="form-text mt-2"><i class="bi bi-bell me-1"></i>Lời nhắc gửi bằng thông báo đẩy: bật ở biểu tượng chuông trên thanh trên cùng.</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
+                <button type="submit" class="btn btn-primary">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<details class="card mt-4" id="sync"{% if view == 'month' and not feed_url %} open{% endif %}>
+    <summary class="card-header"><i class="bi bi-arrow-repeat me-2 text-success"></i>Đồng bộ sang Google Calendar / điện thoại</summary>
     <div class="card-body">
         {% if feed_url %}
         <p class="small text-muted mb-2">Thêm link này vào ứng dụng lịch (đăng ký theo URL). Lịch tự cập nhật vài giờ một lần, gồm 30 ngày trước tới 6 tháng tới và lịch học hằng tuần.</p>
@@ -85,9 +189,71 @@
             <form method="post" action="{% url 'core:calendar_token_reset' %}">{% csrf_token %}<input type="hidden" name="action" value="disable"><button class="btn btn-sm btn-outline-danger">Tắt link</button></form>
         </div>
         {% else %}
-        <p class="small text-muted mb-3">Tạo một link bí mật để Google Calendar, lịch iPhone hay Outlook tự hiện hạn task, khoản định kỳ, hẹn trả nợ và lịch học.</p>
+        <p class="small text-muted mb-3">Tạo một link bí mật để Google Calendar, lịch iPhone hay Outlook tự hiện hạn task, sự kiện, khoản định kỳ, hẹn trả nợ và lịch học.</p>
         <form method="post" action="{% url 'core:calendar_token_reset' %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-link-45deg me-1"></i>Tạo link lịch</button></form>
         {% endif %}
     </div>
-</div>
+</details>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const root = document.getElementById('calRoot');
+    if (!root) return;
+
+    // Nút "+" của từng ngày: mở form với ngày đó điền sẵn
+    const modal = document.getElementById('eventModal');
+    if (modal) {
+        modal.addEventListener('show.bs.modal', function (e) {
+            const day = e.relatedTarget && e.relatedTarget.dataset.date;
+            const input = modal.querySelector('input[name=date]');
+            if (day && input) input.value = day;
+        });
+        modal.addEventListener('shown.bs.modal', () => modal.querySelector('input[name=title]').focus());
+    }
+
+    // Kéo thả: dời task / sự kiện / deadline sang ngày khác
+    let dragged = null;
+    const clear = () => root.querySelectorAll('.is-drop').forEach(el => el.classList.remove('is-drop'));
+    root.addEventListener('dragstart', function (e) {
+        const el = e.target.closest('[data-kind][data-id]');
+        if (!el) { e.preventDefault(); return; }
+        dragged = el;
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', el.dataset.id);
+        el.classList.add('is-dragging');
+    });
+    root.addEventListener('dragend', function () {
+        if (dragged) dragged.classList.remove('is-dragging');
+        dragged = null;
+        clear();
+    });
+    root.addEventListener('dragover', function (e) {
+        const cell = e.target.closest('[data-date]');
+        if (!cell || !dragged) return;
+        e.preventDefault();
+        if (!cell.classList.contains('is-drop')) { clear(); cell.classList.add('is-drop'); }
+    });
+    root.addEventListener('drop', function (e) {
+        const cell = e.target.closest('[data-date]');
+        if (!cell || !dragged) return;
+        e.preventDefault();
+        const from = dragged.closest('[data-date]');
+        if (from === cell) return;
+        const body = new FormData();
+        body.append('kind', dragged.dataset.kind);
+        body.append('id', dragged.dataset.id);
+        body.append('date', cell.dataset.date);
+        const token = document.querySelector('meta[name="csrf-token"]')?.content || '';
+        fetch(root.dataset.moveUrl, { method: 'POST', body, headers: { 'X-CSRFToken': token }, credentials: 'same-origin' })
+            .then(r => r.json().then(data => ({ ok: r.ok && data.ok, data })))
+            .then(({ ok, data }) => {
+                if (ok) { location.reload(); }
+                else if (window.showToast) { showToast(data.error || 'Không dời được', 'danger'); }
+            })
+            .catch(() => window.showToast && showToast('Mất kết nối, chưa dời được', 'danger'));
+    });
+});
+</script>
 {% endblock %}

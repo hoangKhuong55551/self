@@ -175,6 +175,44 @@ class ReminderLog(models.Model):
         constraints = [models.UniqueConstraint(fields=['user', 'key'], name='unique_reminder_per_user')]
 
 
+class Event(models.Model):
+    """Sự kiện hoặc hạn chót tự đặt trên lịch (khác task: không thuộc mục tiêu nào, có thể có giờ bắt đầu–kết thúc)."""
+
+    class Kind(models.TextChoices):
+        EVENT = 'event', 'Sự kiện'
+        DEADLINE = 'deadline', 'Deadline'
+
+    class Remind(models.IntegerChoices):
+        AT_TIME = 0, 'Đúng giờ'
+        MIN_15 = 15, 'Trước 15 phút'
+        HOUR_1 = 60, 'Trước 1 giờ'
+        DAY_1 = 1440, 'Trước 1 ngày'
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='events')
+    title = models.CharField(max_length=200)
+    kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.EVENT)
+    date = models.DateField()
+    start_time = models.TimeField(null=True, blank=True, help_text='Bỏ trống: sự kiện cả ngày')
+    end_time = models.TimeField(null=True, blank=True)
+    location = models.CharField(max_length=120, blank=True, default='')
+    note = models.CharField(max_length=300, blank=True, default='')
+    # Nhắc bằng thông báo đẩy trước giờ bắt đầu bao nhiêu phút; None = không nhắc
+    remind_minutes = models.PositiveIntegerField(choices=Remind.choices, null=True, blank=True)
+    is_done = models.BooleanField(default=False, help_text='Dùng cho deadline')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['date', 'start_time']
+        indexes = [models.Index(fields=['user', 'date'])]
+
+    def __str__(self):
+        return f'{self.title} ({self.date:%d/%m/%Y})'
+
+    @property
+    def is_deadline(self):
+        return self.kind == self.Kind.DEADLINE
+
+
 class StoredFile(models.Model):
     """File lưu trong database (DJANGO_FILE_STORAGE=db), xem core/storage.py."""
     name = models.CharField(max_length=255)

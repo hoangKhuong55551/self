@@ -161,31 +161,176 @@ def quick_add(request):
     return JsonResponse({'match': True, 'ok': True, 'message': message, 'url': url})
 
 
+CALENDAR_VIEWS = ('month', 'week', 'day')
+WEEKDAY_NAMES = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+
+
+def _calendar_url(view, day):
+    return f"{reverse('core:calendar')}?view={view}&d={day.isoformat()}"
+
+
 @login_required
 def calendar_view(request):
-    """Lịch tháng gom hạn task, mục tiêu, khoản định kỳ, khoản nợ, quỹ tiết kiệm."""
-    from .calendar import build_month
+    """Lịch tổng hợp, xem theo tháng / tuần / ngày (?view=&d=). Giữ tương thích link cũ ?m=YYYY-MM."""
+    from .calendar import build_days, build_month
+    from .forms import EventForm
 
     today = timezone.localdate()
+    view = request.GET.get('view', 'month')
+    if view not in CALENDAR_VIEWS:
+        view = 'month'
     try:
-        year, month = (int(x) for x in request.GET.get('m', '').split('-'))
-        date(year, month, 1)
-        if not 1900 <= year <= 2200:  # tránh tràn ngày khi tính lưới tuần / tháng trước-sau
-            raise ValueError
-    except (ValueError, TypeError):
-        year, month = today.year, today.month
-    data = build_month(request.user, year, month, today)
-    first = data['first']
-    prev_month = (first - timedelta(days=1)).replace(day=1)
-    next_month = (data['last'] + timedelta(days=1))
+        anchor = date.fromisoformat(request.GET.get('d', ''))
+    except ValueError:
+        anchor = today
+    if 'm' in request.GET and 'd' not in request.GET:
+        try:
+            year, month = (int(x) for x in request.GET.get('m', '').split('-'))
+            anchor = date(year, month, 1)
+        except (ValueError, TypeError):
+            anchor = today
+    if not 1900 <= anchor.year <= 2200:  # tránh tràn ngày khi tính lưới tuần / tháng trước-sau
+        anchor = today
+
+    context = {'view': view, 'today': today, 'anchor': anchor, 'weekday_names': WEEKDAY_NAMES}
+    if view == 'month':
+        data = build_month(request.user, anchor.year, anchor.month, today)
+        prev_day = (data['first'] - timedelta(days=1)).replace(day=1)
+        next_day = data['last'] + timedelta(days=1)
+        context.update(data, heading=f"Tháng {data['first']:%m/%Y}")
+    elif view == 'week':
+        start = anchor - timedelta(days=anchor.weekday())
+        days = build_days(request.user, start, 7, today)
+        prev_day, next_day = start - timedelta(days=7), start + timedelta(days=7)
+        context.update(days=days, total=sum(d['count'] for d in days),
+                       heading=f"Tuần {start:%d/%m} – {start + timedelta(days=6):%d/%m/%Y}")
+    else:
+        days = build_days(request.user, anchor, 1, today)
+        prev_day, next_day = anchor - timedelta(days=1), anchor + timedelta(days=1)
+        context.update(days=days, day=days[0], total=days[0]['count'],
+                       heading=f"{WEEKDAY_NAMES[anchor.weekday()]}, {anchor:%d/%m/%Y}")
+
     token = getattr(getattr(request.user, 'profile', None), 'calendar_token', '')
     feed_url = request.build_absolute_uri(reverse('core:calendar_feed', args=[token])) if token else ''
-    return render(request, 'core/calendar.html', {
-        **data, 'today': today, 'feed_url': feed_url,
+    context.update({
+        'feed_url': feed_url,
         'webcal_url': feed_url.replace('https://', 'webcal://').replace('http://', 'webcal://'),
-        'prev_m': f'{prev_month:%Y-%m}', 'next_m': f'{next_month:%Y-%m}', 'this_m': f'{today:%Y-%m}',
-        'weekday_names': ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
+        'prev_url': _calendar_url(view, prev_day), 'next_url': _calendar_url(view, next_day),
+        'today_url': _calendar_url(view, today),
+        'view_urls': [(v, label, _calendar_url(v, anchor)) for v, label in
+                      (('month', 'Tháng'), ('week', 'Tuần'), ('day', 'Ngày'))],
+        'event_form': EventForm(initial={'date': anchor if view == 'day' else today}),
+        'back': request.get_full_path(),
     })
+    return render(request, 'core/calendar.html', context)
+
+
+def _calendar_back(request):
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    target = request.POST.get('next', '')
+    if target and url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()}):
+        return redirect(target)
+    return redirect('core:calendar')
+
+
+@login_required
+def event_create(request):
+    from .forms import EventForm
+
+    if request.method != 'POST':
+        return redirect('core:calendar')
+    form = EventForm(request.POST)
+    if form.is_valid():
+        event = form.save(commit=False)
+        event.user = request.user
+        event.save()
+        messages.success(request, f"Đã thêm {event.get_kind_display().lower()}: {event.title} ({event.date:%d/%m}).")
+    else:
+        errors = '; '.join(e for field_errors in form.errors.values() for e in field_errors)
+        messages.error(request, f"Chưa thêm được: {errors}")
+    return _calendar_back(request)
+
+
+@login_required
+def event_edit(request, pk):
+    from django.shortcuts import get_object_or_404
+
+    from .editing import edit_page, is_response
+    from .forms import EventForm
+    from .models import Event
+
+    event = get_object_or_404(Event, pk=pk, user=request.user)
+    back = _calendar_url('day', event.date)
+    result = edit_page(request, event, EventForm, title=f'Sửa: {event.title}', back_url=back,
+                       delete_url=reverse('core:event_delete', args=[pk]))
+    if is_response(result):
+        return result
+    messages.success(request, f"Đã cập nhật {result.title}.")
+    return redirect(_calendar_url('day', result.date))
+
+
+@login_required
+def event_delete(request, pk):
+    from django.shortcuts import get_object_or_404
+
+    from .models import Event
+
+    event = get_object_or_404(Event, pk=pk, user=request.user)
+    if request.method != 'POST':
+        return HttpResponse(status=405)
+    event.delete()
+    messages.success(request, f"Đã xoá {event.title}.")
+    return redirect(_calendar_url('day', event.date))
+
+
+@login_required
+def event_toggle(request, pk):
+    """Đánh dấu deadline / sự kiện đã xong (hoặc bỏ đánh dấu)."""
+    from django.shortcuts import get_object_or_404
+
+    from .models import Event
+
+    event = get_object_or_404(Event, pk=pk, user=request.user)
+    if request.method != 'POST':
+        return HttpResponse(status=405)
+    event.is_done = not event.is_done
+    event.save(update_fields=['is_done'])
+    return _calendar_back(request)
+
+
+@login_required
+def calendar_move(request):
+    """Kéo thả trên lịch: dời task / sự kiện / deadline sang ngày khác. POST kind, id, date -> JSON."""
+    from productivity.models import Task
+
+    from .models import Event
+
+    if request.method != 'POST':
+        return JsonResponse({'ok': False}, status=405)
+    try:
+        target = date.fromisoformat(request.POST.get('date', ''))
+        ref = int(request.POST.get('id', ''))
+    except ValueError:
+        return JsonResponse({'ok': False, 'error': 'Dữ liệu không hợp lệ'}, status=400)
+    if not 1900 <= target.year <= 2200:
+        return JsonResponse({'ok': False, 'error': 'Ngày không hợp lệ'}, status=400)
+    kind = request.POST.get('kind')
+    if kind == 'task':
+        updated = Task.objects.filter(pk=ref, goal__user=request.user).first()
+        if updated:
+            updated.due_date = target
+            updated.save(update_fields=['due_date'])  # save() để xoá cache chuông nhắc hạn
+    elif kind in ('event', 'deadline'):
+        updated = Event.objects.filter(pk=ref, user=request.user).first()
+        if updated:
+            updated.date = target
+            updated.save(update_fields=['date'])
+    else:
+        return JsonResponse({'ok': False, 'error': 'Mục này không dời được'}, status=400)
+    if not updated:
+        return JsonResponse({'ok': False, 'error': 'Không tìm thấy'}, status=404)
+    return JsonResponse({'ok': True, 'date': target.isoformat()})
 
 
 def calendar_feed(request, token):

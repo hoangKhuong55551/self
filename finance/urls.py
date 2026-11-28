@@ -48,6 +48,8 @@ urlpatterns = [
     path('assets/<int:pk>/edit/', views.asset_edit, name='asset_edit'),
     path('assets/<int:pk>/delete/', views.asset_delete, name='asset_delete'),
 
+    path('body/', views.body_metrics, name='body'),
+    path('body/<int:pk>/delete/', views.body_measurement_delete, name='body_measurement_delete'),
     path('workouts/', views.workout_list, name='workout_list'),
     path('workouts/<int:pk>/edit/', views.workout_edit, name='workout_edit'),
     path('workouts/<int:pk>/delete/', views.workout_delete, name='workout_delete'),

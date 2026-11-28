@@ -1,9 +1,10 @@
 from django import forms
 from django.db import models
+from django.utils import timezone
 from decimal import Decimal
 
 from core.forms import HttpsURLField
-from .models import Wallet, Transaction, Category, Budget, Subscription, WishlistItem, Transfer, SavingGoal, Asset, WorkoutLog, Debt, DebtPayment
+from .models import Wallet, Transaction, Category, Budget, Subscription, WishlistItem, Transfer, SavingGoal, Asset, WorkoutLog, Debt, DebtPayment, BodyProfile, BodyMeasurement
 
 
 def date_input():
@@ -438,6 +439,46 @@ class WorkoutLogForm(forms.ModelForm):
         if not minutes:
             raise forms.ValidationError("Thời gian phải lớn hơn 0.")
         return minutes
+
+
+class BodyProfileForm(forms.ModelForm):
+    class Meta:
+        model = BodyProfile
+        fields = ['height_cm', 'sex', 'birth_year', 'activity', 'target_weight']
+        labels = {'height_cm': 'Chiều cao (cm)', 'sex': 'Giới tính (dùng cho công thức)', 'birth_year': 'Năm sinh',
+                  'activity': 'Mức vận động', 'target_weight': 'Cân nặng mục tiêu (kg, tuỳ chọn)'}
+        widgets = {
+            'height_cm': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 100, 'max': 250, 'placeholder': 'VD: 168'}),
+            'sex': forms.Select(attrs={'class': 'form-select'}),
+            'birth_year': forms.NumberInput(attrs={'class': 'form-control', 'min': 1920, 'placeholder': 'VD: 2005'}),
+            'activity': forms.Select(attrs={'class': 'form-select'}),
+            'target_weight': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 25, 'max': 300}),
+        }
+
+    def clean_birth_year(self):
+        year = self.cleaned_data['birth_year']
+        if year > timezone.localdate().year:
+            raise forms.ValidationError('Năm sinh không thể ở tương lai.')
+        return year
+
+
+class BodyMeasurementForm(forms.ModelForm):
+    class Meta:
+        model = BodyMeasurement
+        fields = ['date', 'weight_kg', 'waist_cm', 'note']
+        labels = {'date': 'Ngày', 'weight_kg': 'Cân nặng (kg)', 'waist_cm': 'Vòng eo (cm, tuỳ chọn)', 'note': 'Ghi chú'}
+        widgets = {
+            'date': date_input(),
+            'weight_kg': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 25, 'max': 300, 'placeholder': 'VD: 58.5'}),
+            'waist_cm': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 40, 'max': 200, 'placeholder': 'Đo ngang rốn'}),
+            'note': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: cân buổi sáng'}),
+        }
+
+    def clean_date(self):
+        day = self.cleaned_data['date']
+        if day > timezone.localdate():
+            raise forms.ValidationError('Ngày đo không được ở tương lai.')
+        return day
 
 
 class DebtForm(forms.ModelForm):

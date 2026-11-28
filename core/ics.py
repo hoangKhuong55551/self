@@ -90,6 +90,10 @@ def build_ics(user, base_url, today=None):
         if task_id in timed:
             start = _local_dt(e['date'], timed[task_id].due_time)
             lines += _event(f'task-{task_id}@{host}', title, desc, start, start + timedelta(minutes=30), url=url)
+        elif e['kind'] in ('event', 'deadline') and e['time']:
+            start = _local_dt(e['date'], e['time'])
+            end = _local_dt(e['date'], e['end_time']) if e['end_time'] and e['end_time'] > e['time'] else start + timedelta(hours=1)
+            lines += _event(f"{e['kind']}-{e['ref']}@{host}", title, desc, start, end, url=url)
         else:
             uid = f"{e['kind']}-{e['date']:%Y%m%d}-{i}@{host}" if e['kind'] != 'task' else f'task-{task_id}@{host}'
             lines += _event(uid, title, desc, e['date'], e['date'] + timedelta(days=1), all_day=True, url=url)

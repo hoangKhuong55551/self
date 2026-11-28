@@ -1,0 +1,5 @@
+<a href="{{ e.url }}" class="cal-event cal-chip cal-tone-{{ e.tone }} {% if e.done %}is-done{% endif %}" title="{{ e.kind_label }}: {{ e.title }}{% if e.subtitle %} · {{ e.subtitle }}{% endif %}"
+   {% if e.movable %}draggable="true" data-kind="{{ e.kind }}" data-id="{{ e.ref }}"{% else %}draggable="false"{% endif %}>
+    <i class="bi {{ e.icon }}"></i>
+    <span>{% if e.time %}<strong>{{ e.time|time:"H:i" }}</strong> {% endif %}{{ e.title }}</span>
+</a>
