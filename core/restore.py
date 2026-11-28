@@ -26,10 +26,10 @@ MAX_OBJECTS = 200_000
 
 # Thứ tự tạo: bảng được trỏ tới đứng trước (khoá ngoại không bắt buộc trỏ ngược thì gắn sau)
 RESTORE_ORDER = [
-    'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.WeeklyReflection',
+    'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.WeeklyReflection', 'core.Event',
     'finance.Wallet', 'finance.Category', 'finance.CategoryRule', 'finance.SavingGoal', 'finance.WishlistItem', 'finance.Subscription',
     'finance.Transaction', 'finance.Transfer', 'finance.Budget', 'finance.Debt', 'finance.DebtPayment',
-    'finance.Asset', 'finance.WorkoutLog',
+    'finance.Asset', 'finance.WorkoutLog', 'finance.BodyProfile', 'finance.BodyMeasurement',
     'academic.Semester', 'academic.Course', 'academic.ClassSession', 'academic.Exam', 'academic.Tag', 'academic.Note',
     'academic.CodeSnippet',
     'productivity.Goal', 'productivity.Task', 'productivity.PomodoroSession', 'productivity.Habit',
@@ -47,6 +47,7 @@ MERGE_BY = {
     'academic.Semester': ('year', 'term'),
     'academic.Tag': ('name',),
     'core.WeeklyReflection': ('week_start',),
+    'finance.BodyMeasurement': ('date',),
     'library.LibraryGoal': ('year', 'media_type'),
 }
 

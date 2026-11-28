@@ -29,6 +29,7 @@ def build_today(user):
     """Trả về (context, danh sách nhiệm vụ ngày vừa hoàn thành ở lần tải này)."""
     from academic.services_exam import upcoming_exams
     from academic.services_schedule import sessions_on
+    from core.models import Event
     from finance.models import Budget, Debt, Subscription, Wallet
     from finance.services import attach_budget_forecast
     from library.models import MediaItem
@@ -85,6 +86,7 @@ def build_today(user):
         'greeting': _greeting(now.hour),
         'classes': sessions_on(user, today),
         'exams': upcoming_exams(user, today),
+        'events': list(Event.objects.filter(user=user, date=today).order_by('is_done', 'start_time')),
         'tasks': tasks[:MAX_TASKS],
         'tasks_more': max(len(tasks) - MAX_TASKS, 0),
         'tasks_open': len(tasks),
@@ -110,5 +112,5 @@ def build_today(user):
     }
     # Một ngày trống trơn (người dùng mới): trang hiện hướng dẫn bắt đầu thay vì các ô rỗng
     context['is_blank'] = not (tasks or habits or quests or context['classes'] or bills or done_today or stale
-                               or context['reading'] or context['exams'])
+                               or context['reading'] or context['exams'] or context['events'])
     return context, newly_done

@@ -8,6 +8,7 @@ nên chuông vẫn cập nhật tức thì; TTL chỉ là lưới an toàn cho c
 from datetime import timedelta
 
 from django.core.cache import cache
+from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 
@@ -56,6 +57,19 @@ def build_notifications(user, today):
             'subtitle': f'Trễ hạn {(today - task.due_date).days} ngày' if overdue else
                         ('Hạn hôm nay' if task.due_date == today else 'Hạn ngày mai'),
             'url': reverse('productivity:kanban_board'),
+        })
+
+    from .models import Event
+    for ev in Event.objects.filter(user=user, is_done=False, date__lte=today + timedelta(days=1)).filter(
+            Q(kind=Event.Kind.DEADLINE) | Q(date__gte=today))[:5]:
+        overdue = ev.date < today
+        when = f'Trễ {(today - ev.date).days} ngày' if overdue else ('Hôm nay' if ev.date == today else 'Ngày mai')
+        items.append({
+            'icon': 'bi-flag-fill' if ev.is_deadline else 'bi-calendar2-heart',
+            'tone': 'danger' if overdue else ('warning' if ev.is_deadline else 'info'),
+            'title': ev.title,
+            'subtitle': when + (f' lúc {ev.start_time:%H:%M}' if ev.start_time else ''),
+            'url': reverse('core:calendar') + f'?view=day&d={ev.date.isoformat()}',
         })
 
     for goal in Goal.objects.filter(user=user, deadline__range=[today, soon]).exclude(status__in=['completed', 'archived'])[:3]:

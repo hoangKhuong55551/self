@@ -1,0 +1,14 @@
+<div class="list-group-item today-row cal-agenda-item {% if e.done %}is-done{% endif %}">
+    {% if e.time %}<span class="today-time">{{ e.time|time:"H:i" }}</span>{% endif %}
+    <span class="cal-dot cal-tone-{{ e.tone }}"><i class="bi {{ e.icon }}"></i></span>
+    <a href="{{ e.url }}" class="flex-grow-1 min-w-0 text-decoration-none">
+        <span class="d-block small fw-semibold text-white text-truncate">{{ e.title }}</span>
+        <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">{{ e.kind_label }}{% if e.subtitle %} &bull; {{ e.subtitle }}{% endif %}</span>
+    </a>
+    {% if e.kind == 'event' or e.kind == 'deadline' %}
+    <form method="post" action="{% url 'core:event_toggle' e.ref %}" class="m-0">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+        <button class="btn btn-sm {% if e.done %}btn-success{% else %}btn-outline-secondary{% endif %}" title="{% if e.done %}Bỏ đánh dấu xong{% else %}Đánh dấu xong{% endif %}" aria-label="{% if e.done %}Bỏ đánh dấu xong{% else %}Đánh dấu xong{% endif %}: {{ e.title }}"><i class="bi bi-check-lg"></i></button>
+    </form>
+    {% endif %}
+</div>

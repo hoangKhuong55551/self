@@ -49,7 +49,9 @@ def connect_notification_signals():
     from finance.models import Budget, Subscription, Transaction
     from productivity.models import Goal, Task
 
-    for model in (Task, Goal, Subscription, Budget, Transaction):
+    from .models import Event
+
+    for model in (Task, Goal, Subscription, Budget, Transaction, Event):
         uid = f'notifications-invalidate-{model._meta.label_lower}'
         post_save.connect(_invalidate_owner, sender=model, dispatch_uid=uid + '-save')
         post_delete.connect(_invalidate_owner, sender=model, dispatch_uid=uid + '-delete')

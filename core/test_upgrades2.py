@@ -239,7 +239,7 @@ class ScheduleTests(Base):
                                                             'start_time': '07:00', 'end_time': '09:00', 'room': 'A2'})
         self.assertEqual(r.status_code, 302)
         r = self.client.get(reverse('core:dashboard'))
-        self.assertContains(r, 'Hôm nay học gì')
+        self.assertContains(r, 'Lịch hôm nay')
         self.assertContains(r, 'Giải tích')
         r = self.client.get(reverse('core:calendar'))
         self.assertTrue(any(e['kind'] == 'class' for d in r.context['agenda'] for e in d['events']))

@@ -683,6 +683,52 @@ class WorkoutLog(models.Model):
             self.gear_used.recalculate_usage()
 
 
+class BodyProfile(models.Model):
+    """Thông tin cơ thể ít thay đổi, dùng cho máy tính chỉ số (finance/body.py)."""
+
+    class Sex(models.TextChoices):
+        MALE = 'male', 'Nam'
+        FEMALE = 'female', 'Nữ'
+
+    class Activity(models.TextChoices):
+        SEDENTARY = 'sedentary', 'Ít vận động (ngồi nhiều)'
+        LIGHT = 'light', 'Nhẹ (tập 1–3 buổi/tuần)'
+        MODERATE = 'moderate', 'Vừa (tập 3–5 buổi/tuần)'
+        ACTIVE = 'active', 'Nhiều (tập 6–7 buổi/tuần)'
+        VERY_ACTIVE = 'very_active', 'Rất nhiều (lao động nặng / tập 2 lần mỗi ngày)'
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='body_profile')
+    height_cm = models.DecimalField(max_digits=4, decimal_places=1,
+                                    validators=[MinValueValidator(Decimal('100')), MaxValueValidator(Decimal('250'))])
+    sex = models.CharField(max_length=6, choices=Sex.choices)
+    birth_year = models.PositiveSmallIntegerField(validators=[MinValueValidator(1920)])
+    activity = models.CharField(max_length=12, choices=Activity.choices, default=Activity.LIGHT)
+    target_weight = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
+                                        validators=[MinValueValidator(Decimal('25')), MaxValueValidator(Decimal('300'))])
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'{self.user} · {self.height_cm} cm'
+
+
+class BodyMeasurement(models.Model):
+    """Một lần cân đo. Mỗi ngày một bản ghi: cân lại trong ngày thì ghi đè."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='body_measurements')
+    date = models.DateField(default=timezone.localdate)
+    weight_kg = models.DecimalField(max_digits=4, decimal_places=1,
+                                    validators=[MinValueValidator(Decimal('25')), MaxValueValidator(Decimal('300'))])
+    waist_cm = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
+                                   validators=[MinValueValidator(Decimal('40')), MaxValueValidator(Decimal('200'))])
+    note = models.CharField(max_length=200, blank=True, default='')
+
+    class Meta:
+        ordering = ['-date']
+        constraints = [models.UniqueConstraint(fields=['user', 'date'], name='unique_body_measurement_per_day')]
+
+    def __str__(self):
+        return f'{self.date:%d/%m/%Y}: {self.weight_kg} kg'
+
+
 class Debt(models.Model):
     """Khoản cho mượn hoặc đi vay với một người. Trả dần qua DebtPayment."""
 
