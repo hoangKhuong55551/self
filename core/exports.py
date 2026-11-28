@@ -17,6 +17,7 @@ USER_OWNED_MODELS = [
     ('core.WeeklyReflection', 'user'),
     ('finance.Wallet', 'user'),
     ('finance.Category', 'user'),
+    ('finance.CategoryRule', 'user'),
     ('finance.Transaction', 'user'),
     ('finance.Transfer', 'user'),
     ('finance.Budget', 'user'),
@@ -35,11 +36,13 @@ USER_OWNED_MODELS = [
     ('academic.Semester', 'user'),
     ('academic.Course', 'semester__user'),
     ('academic.ClassSession', 'course__semester__user'),
+    ('academic.Exam', 'course__semester__user'),
     ('academic.Tag', 'user'),
     ('academic.Note', 'user'),
     ('academic.CodeSnippet', 'user'),
     ('library.MediaItem', 'user'),
     ('library.LibraryGoal', 'user'),
+    ('automation.AutomationRule', 'user'),
 ]
 
 

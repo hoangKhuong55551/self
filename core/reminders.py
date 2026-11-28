@@ -60,7 +60,20 @@ def due_reminders(user, now):
             if not d.is_settled:
                 lines.append(f'Hẹn trả hôm nay: {d.title} còn {currency_vn(d.remaining)} đ')
         if lines:
-            out.append((f'digest:{today}', '☀️ Hôm nay của bạn', '\n'.join(lines), reverse('core:calendar')))
+            # Có việc thật mới gửi; khi đó kèm luôn nhiệm vụ ngày để mở app là biết làm gì trước
+            from automation.quests import ensure_quests
+            quests = ensure_quests(user, today)
+            if quests:
+                lines.append('🎯 ' + ' · '.join(q.title for q in quests))
+            out.append((f'digest:{today}', '☀️ Hôm nay của bạn', '\n'.join(lines), reverse('core:dashboard')))
+
+    if local.weekday() == 6 and local.hour >= settings.WEEKLY_REVIEW_HOUR:
+        from automation.insights import week_insights
+        week_start = today - timedelta(days=6)
+        notes = [n['text'] for n in week_insights(user, week_start)[:2]]
+        out.append((f'weekreview:{week_start}', '🗓️ Tổng kết tuần đã sẵn sàng',
+                    '\n'.join(notes) or 'Xem tuần này bạn đã làm được gì và viết vài dòng suy ngẫm.',
+                    reverse('core:weekly_review')))
     return out
 
 

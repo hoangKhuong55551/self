@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'productivity.apps.ProductivityConfig',
     'academic.apps.AcademicConfig',
     'library.apps.LibraryConfig',
+    'automation.apps.AutomationConfig',
 ]
 
 MIDDLEWARE = [
@@ -169,7 +170,9 @@ VAPID_PUBLIC_KEY = os.environ.get('DJANGO_VAPID_PUBLIC_KEY', '')
 VAPID_PRIVATE_KEY = os.environ.get('DJANGO_VAPID_PRIVATE_KEY', '')
 VAPID_SUBJECT = os.environ.get('DJANGO_VAPID_SUBJECT', 'mailto:admin@lifeos.local')
 # Gửi tóm tắt việc trong ngày lúc mấy giờ (giờ địa phương)
-REMINDER_DIGEST_HOUR = 8
+REMINDER_DIGEST_HOUR = 7
+# Tối Chủ nhật: báo "Tổng kết tuần đã sẵn sàng" kèm nhận xét tự động
+WEEKLY_REVIEW_HOUR = 20
 REMINDER_MINUTES_BEFORE = 15
 
 # Default primary key field type

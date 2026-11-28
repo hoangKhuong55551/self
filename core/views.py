@@ -7,7 +7,7 @@ from django.http import JsonResponse, HttpResponse, Http404
 from django.urls import reverse
 from django.utils import timezone
 from datetime import date, timedelta
-from .services import get_weekly_dashboard, global_search, get_week_review
+from .services import global_search, get_week_review
 from .achievements import evaluate_achievements
 from .exports import CSV_EXPORTS, export_csv, export_json
 from .models import XPEvent, WeeklyReflection
@@ -15,12 +15,13 @@ from .forms import RegisterForm, WeeklyReflectionForm
 
 @login_required
 def dashboard(request):
-    """View hiển thị dashboard tổng hợp tuần."""
-    _announce_new_achievements(request)
-    from academic.services_schedule import sessions_on
+    """Trang chủ "Hôm nay": mọi thứ cần để ý trong ngày, gom tự động từ cả 5 phân hệ."""
+    from automation.today import build_today
 
-    context = get_weekly_dashboard(request.user)
-    context['today_classes'] = sessions_on(request.user, timezone.localdate())
+    context, quests_done = build_today(request.user)
+    for quest in quests_done:
+        messages.success(request, f"🎯 Xong nhiệm vụ ngày: {quest.title}! +{quest.reward} XP")
+    _announce_new_achievements(request)
     return render(request, 'core/dashboard.html', context)
 
 
@@ -76,8 +77,11 @@ def weekly_review(request):
     else:
         form = WeeklyReflectionForm(instance=reflection)
 
+    from automation.insights import week_insights
+
     context = get_week_review(request.user, week_start)
     context.update({
+        'insights': week_insights(request.user, week_start),
         'form': form,
         'prev_week': week_start - timedelta(days=7),
         'next_week': week_start + timedelta(days=7) if week_start < this_monday else None,

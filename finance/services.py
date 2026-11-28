@@ -17,6 +17,7 @@ from django.utils import timezone
 
 from core.notifications import invalidate_notifications
 
+from .categorize import guess_category
 from .models import Budget, Category, SavingGoal, Subscription, Transaction, Wallet
 
 # Giới hạn số kỳ bù mỗi lần chạy, tránh vòng lặp vô hạn với dữ liệu hỏng
@@ -315,6 +316,9 @@ def import_transactions_csv(user, wallet, data):
         (_plain(c.name), c.type): c for c in Category.objects.filter(user=user)
     }
 
+    by_type = {kind: [c for (_, t), c in categories.items() if t == kind]
+               for kind in (Transaction.TransactionType.INCOME, Transaction.TransactionType.EXPENSE)}
+
     def cell(row, field):
         index = columns.get(field)
         return row[index].strip() if index is not None and index < len(row) else ''
@@ -363,7 +367,8 @@ def import_transactions_csv(user, wallet, data):
         seen.add(signature)
         to_create.append(Transaction(
             user=user, wallet=wallet, date=day, transaction_type=kind, amount=amount, note=note,
-            category=categories.get((_plain(cell(row, 'category')), kind)),
+            category=categories.get((_plain(cell(row, 'category')), kind))
+            or guess_category(user, note, by_type[kind]),
         ))
 
     if len(rows) - 1 > MAX_IMPORT_ROWS:

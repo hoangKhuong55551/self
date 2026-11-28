@@ -129,6 +129,28 @@ class Category(models.Model):
         return f"{self.get_type_display()}: {self.name}"
 
 
+class CategoryRule(models.Model):
+    """
+    Từ khoá app tự học từ cách bạn phân loại: "highland" -> Cafe.
+    Mỗi lần bạn chọn/sửa danh mục cho một giao dịch có ghi chú, các từ trong ghi chú được cộng điểm
+    cho danh mục đó (finance/categorize.py); lần sau thêm nhanh hoặc nhập CSV sẽ tự gán theo.
+    """
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='category_rules')
+    keyword = models.CharField(max_length=60, help_text="Từ đã bỏ dấu, viết thường")
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='rules')
+    hits = models.PositiveIntegerField(default=1)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-hits', 'keyword']
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'keyword', 'category'], name='unique_category_rule'),
+        ]
+
+    def __str__(self):
+        return f'{self.keyword} → {self.category.name} ({self.hits})'
+
+
 class Transaction(models.Model):
     """Giao dịch Thu/Chi — bảng ghi trung tâm của phân hệ tài chính."""
 

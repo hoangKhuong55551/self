@@ -160,37 +160,10 @@ def _take_named(words, prefix, objects, attr='name'):
     return None, None, words
 
 
-# Từ khoá thường gặp -> tên (đã bỏ dấu) của các danh mục mặc định
-CATEGORY_KEYWORDS = {
-    'an uong': ['cafe', 'ca phe', 'cf', 'tra sua', 'com', 'pho', 'bun', 'banh', 'an sang', 'an trua', 'an toi',
-                'an vat', 'lau', 'nhau', 'do an', 'tra da', 'sinh to', 'kem'],
-    'di chuyen': ['grab', 'be', 'xanh sm', 'xang', 'taxi', 'gui xe', 'bus', 've xe', 'gojek', 'sua xe'],
-    'mua sam': ['shopee', 'lazada', 'tiki', 'tiktok shop', 'quan ao', 'giay', 'ao', 'quan', 'my pham'],
-    'nha o & hoa don': ['tien dien', 'tien nuoc', 'internet', 'wifi', 'tien nha', 'thue nha', 'gas', 'dien thoai'],
-    'giai tri': ['phim', 'xem phim', 'netflix', 'game', 'spotify', 'karaoke', 'du lich', 'concert'],
-    'suc khoe': ['thuoc', 'kham', 'gym', 'bac si', 'benh vien', 'nha khoa', 'yoga'],
-    'hoc tap': ['sach', 'hoc phi', 'khoa hoc', 'tai lieu', 'photo'],
-    'luong': ['luong', 'salary'],
-    'freelance': ['freelance', 'du an', 'job'],
-    'thu nhap khac': ['thuong', 'bonus', 'li xi', 'qua', 'hoan tien'],
-}
-
-
-def _guess_category(note, categories):
-    """Danh mục có tên nằm trong ghi chú; không có thì dò theo từ khoá thường gặp."""
-    text = ' ' + fold(note) + ' '
-    best = None
-    for c in categories:
-        name = fold(c.name)
-        if (' ' + name + ' ') in text and (not best or len(name) > len(fold(best.name))):
-            best = c
-    if best:
-        return best
-    by_name = {fold(c.name): c for c in categories}
-    for cat_name, keywords in CATEGORY_KEYWORDS.items():
-        if cat_name in by_name and any((' ' + k + ' ') in text for k in keywords):
-            return by_name[cat_name]
-    return None
+def _guess_category(note, categories, user=None):
+    """Đoán danh mục từ ghi chú (tên danh mục, từ khoá đã học, từ khoá thường gặp): finance/categorize.py."""
+    from finance.categorize import guess_category
+    return guess_category(user, note, categories)
 
 
 def detect_kind(text):
@@ -250,7 +223,8 @@ def _parse_transaction(user, text):
         wallet = (Wallet.objects.filter(user=user, is_active=True)
                   .annotate(n=Count('transactions', filter=Q(transactions__date__gte=today - timedelta(days=60))))
                   .order_by('-n', 'pk').first())
-    category = category or _guess_category(note, categories)
+    picked = category is not None  # người dùng tự gõ #danh mục: app học theo
+    category = category or _guess_category(note, categories, user)
 
     label = 'Thu' if sign == '+' else 'Chi'
     parts = [wallet.name, category.name if category else 'Chưa phân loại', date.strftime('%d/%m/%Y')]
@@ -260,6 +234,7 @@ def _parse_transaction(user, text):
         'subtitle': ' · '.join(parts) + ' — Enter để lưu',
         'data': {'transaction_type': ttype, 'amount': amount, 'wallet': wallet, 'category': category,
                  'date': date, 'note': note},
+        'learn': picked,
     }
 
 
@@ -303,6 +278,9 @@ def commit(user, parsed):
         from finance.services import record_transaction
 
         record_transaction(user, **data)
+        if parsed.get('learn'):
+            from finance.categorize import learn
+            learn(user, data['note'], data['category'])
         return f'Đã ghi: {parsed["title"]}', reverse('finance:transaction_list')
 
     from productivity.models import Goal, Task

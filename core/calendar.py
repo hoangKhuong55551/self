@@ -14,6 +14,7 @@ from core.templatetags.core_tags import currency_vn
 
 KINDS = {
     'class': ('Lịch học', 'bi-mortarboard', 'success'),
+    'exam': ('Thi / deadline', 'bi-calendar-event', 'danger'),
     'task': ('Task', 'bi-check2-square', 'primary'),
     'goal': ('Mục tiêu', 'bi-bullseye', 'warning'),
     'recurring': ('Định kỳ', 'bi-arrow-repeat', 'info'),
@@ -79,6 +80,12 @@ def month_events(user, first, last):
         room = f' · {s.room}' if s.room else ''
         events.append(_event(day, 'class', s.course.name, f'{s.start_time:%H:%M}–{s.end_time:%H:%M}{room}',
                              reverse('academic:schedule')))
+
+    from academic.models import Exam
+    for e in Exam.objects.filter(course__semester__user=user, date__range=[first, last]).select_related('course'):
+        when = f'{e.time:%H:%M} · ' if e.time else ''
+        events.append(_event(e.date, 'exam', f'{e.title} · {e.course.name}', when + e.get_kind_display(),
+                             reverse('academic:exam_list')))
 
     events.sort(key=lambda e: (e['date'], e['done'], e['kind']))
     return events

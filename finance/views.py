@@ -24,6 +24,7 @@ from .forms import (
     CategoryForm, TransferForm, SavingGoalForm, SavingGoalAdjustForm, TransactionFilterForm,
     TransactionImportForm, AssetForm, WorkoutLogForm, DebtForm, DebtPaymentForm, SplitBillForm,
 )
+from .categorize import learn as learn_category
 from .services import (
     attach_budget_forecast, category_comparison, category_spending, charge_due_subscriptions,
     SAVING_GOAL_XP, deposit_to_goal, import_transactions_csv, split_bill, monthly_cashflow, record_transaction, savings_rate,
@@ -231,6 +232,7 @@ def transaction_list(request):
             if not data.get('receipt'):
                 data.pop('receipt', None)
             record_transaction(request.user, **data)
+            learn_category(request.user, data.get('note'), data.get('category'))
 
             messages.success(request, "Đã ghi nhận giao dịch thành công!")
             return redirect('finance:transaction_list')
@@ -257,6 +259,7 @@ def transaction_list(request):
 def transaction_edit(request, pk):
     txn = get_object_or_404(Transaction, pk=pk, user=request.user)
     old_wallet_id = txn.wallet_id
+    old_category = txn.category
     old_receipt = txn.receipt.name
     result = _edit_page(
         request, txn, TransactionForm, user=request.user,
@@ -271,6 +274,9 @@ def transaction_edit(request, pk):
         wallet.recalculate_balance()
     if old_receipt and old_receipt != result.receipt.name:
         result.receipt.storage.delete(old_receipt)  # ảnh cũ bị thay hoặc xoá
+    if result.category_id and result.category_id != (old_category.pk if old_category else None):
+        # Bạn vừa sửa danh mục: lần sau ghi chú tương tự sẽ tự vào danh mục này
+        learn_category(request.user, result.note, result.category, previous=old_category)
     messages.success(request, "Đã cập nhật giao dịch, số dư ví đã được tính lại.")
     return redirect('finance:transaction_list')
 

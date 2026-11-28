@@ -96,16 +96,17 @@ class TaskForm(forms.ModelForm):
 class HabitForm(forms.ModelForm):
     class Meta:
         model = Habit
-        fields = ['name', 'description', 'frequency', 'target_per_day', 'icon', 'color']
+        fields = ['name', 'description', 'frequency', 'target_per_day', 'auto_source', 'icon', 'color']
         labels = {
             'name': 'Tên thói quen', 'description': 'Mô tả', 'frequency': 'Tần suất',
-            'target_per_day': 'Mục tiêu mỗi ngày', 'icon': 'Icon', 'color': 'Màu', 'is_active': 'Đang theo dõi',
+            'target_per_day': 'Mục tiêu mỗi ngày', 'auto_source': 'Tự động tick', 'icon': 'Icon', 'color': 'Màu', 'is_active': 'Đang theo dõi',
         }
         widgets = {
             'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ví dụ: Đọc sách 30p, Chạy bộ 3km, Code LeetCode...'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 2}),
             'frequency': forms.Select(attrs={'class': 'form-select'}),
             'target_per_day': forms.NumberInput(attrs={'class': 'form-control', 'min': 1}),
+            'auto_source': forms.Select(attrs={'class': 'form-select'}),
             'icon': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Emoji hoặc tên icon: 🏃, 📚, 💻'}),
             'color': forms.TextInput(attrs={'class': 'form-control form-control-color', 'type': 'color'}),
             'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),

@@ -1,6 +1,6 @@
 from django import forms
 from django.db import models
-from .models import ClassSession, Semester, Course, Tag, Note, CodeSnippet
+from .models import ClassSession, Exam, Semester, Course, Tag, Note, CodeSnippet
 
 class SemesterForm(forms.ModelForm):
     class Meta:
@@ -161,3 +161,27 @@ class ClassSessionForm(forms.ModelForm):
         if start and end and end <= start:
             self.add_error('end_time', 'Giờ kết thúc phải sau giờ bắt đầu.')
         return cleaned
+
+
+class ExamForm(forms.ModelForm):
+    class Meta:
+        model = Exam
+        fields = ['course', 'kind', 'title', 'date', 'time', 'room', 'note']
+        labels = {'course': 'Môn học', 'kind': 'Loại', 'title': 'Tên', 'date': 'Ngày', 'time': 'Giờ (tuỳ chọn)',
+                  'room': 'Phòng', 'note': 'Ghi chú'}
+        widgets = {
+            'course': forms.Select(attrs={'class': 'form-select'}),
+            'kind': forms.Select(attrs={'class': 'form-select'}),
+            'title': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: Thi cuối kỳ, Nộp đồ án'}),
+            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}, format='%Y-%m-%d'),
+            'time': forms.TimeInput(attrs={'class': 'form-control', 'type': 'time'}, format='%H:%M'),
+            'room': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: A2-301'}),
+            'note': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Phạm vi ôn, hình thức thi...'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user', None)
+        super().__init__(*args, **kwargs)
+        self.fields['course'].queryset = Course.objects.filter(
+            semester__user=user).select_related('semester').order_by('is_completed', '-semester__year', 'name')
+        self.fields['course'].label_from_instance = lambda c: f'{c.name} · {c.semester.name}'

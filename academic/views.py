@@ -8,8 +8,8 @@ from django.views.decorators.http import require_POST
 
 from core.editing import edit_page, is_response
 
-from .models import Semester, Course, Tag, Note, CodeSnippet
-from .forms import SemesterForm, CourseForm, NoteForm, CodeSnippetForm
+from .models import Exam, Semester, Course, Tag, Note, CodeSnippet
+from .forms import ExamForm, SemesterForm, CourseForm, NoteForm, CodeSnippetForm
 from .services import gpa_trend, study_time_by_course
 
 
@@ -362,3 +362,62 @@ def class_session_delete(request, pk):
     session.delete()
     messages.success(request, "Đã xoá buổi học.")
     return redirect('academic:schedule')
+
+
+# --- LỊCH THI & DEADLINE (tự sinh task ôn tập) ---
+@login_required
+def exam_list(request):
+    from .services_exam import sync_exam_tasks
+
+    today = timezone.localdate()
+    form = ExamForm(request.POST or None, user=request.user)
+    if request.method == 'POST' and form.is_valid():
+        exam = form.save()
+        count = sync_exam_tasks(exam, today)
+        extra = f' App đã tự tạo {count} task chuẩn bị, xem ở trang Hôm nay hoặc Kanban.' if count else ''
+        messages.success(request, f'Đã thêm {exam.title} ({exam.date:%d/%m/%Y}).{extra}')
+        return redirect('academic:exam_list')
+
+    exams = list(Exam.objects.filter(course__semester__user=request.user).select_related('course')
+                 .prefetch_related('generated_tasks'))
+    for e in exams:
+        e.days_left = (e.date - today).days
+        tasks = list(e.generated_tasks.all())
+        e.task_total = len(tasks)
+        e.task_done = sum(1 for t in tasks if t.status == 'done')
+        e.next_task = min((t for t in tasks if t.status != 'done'), key=lambda t: t.due_date or today, default=None)
+    return render(request, 'academic/exam_list.html', {
+        'form': form,
+        'upcoming': [e for e in exams if e.days_left >= 0],
+        'past': [e for e in reversed(exams) if e.days_left < 0][:10],
+        'has_courses': Course.objects.filter(semester__user=request.user).exists(),
+    })
+
+
+@login_required
+def exam_edit(request, pk):
+    from .services_exam import sync_exam_tasks
+
+    exam = get_object_or_404(Exam, pk=pk, course__semester__user=request.user)
+    result = edit_page(
+        request, exam, ExamForm, user=request.user,
+        title=f'Sửa: {exam.title}', back_url=reverse('academic:exam_list'),
+        delete_url=reverse('academic:exam_delete', args=[pk]),
+        delete_warning='Các task chuẩn bị chưa làm sẽ bị xoá theo; task đã xong được giữ lại.',
+    )
+    if is_response(result):
+        return result
+    sync_exam_tasks(result)  # đổi ngày / đổi môn: dựng lại các task chưa làm
+    messages.success(request, f'Đã cập nhật {result.title}, các task chuẩn bị đã được dời theo.')
+    return redirect('academic:exam_list')
+
+
+@login_required
+@require_POST
+def exam_delete(request, pk):
+    from .services_exam import remove_exam
+
+    exam = get_object_or_404(Exam, pk=pk, course__semester__user=request.user)
+    remove_exam(exam)
+    messages.success(request, f'Đã xoá {exam.title} cùng các task chuẩn bị chưa làm.')
+    return redirect('academic:exam_list')
