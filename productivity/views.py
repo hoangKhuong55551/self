@@ -335,6 +335,7 @@ def toggle_habit_today(request, pk):
         # Đảo trạng thái
         log.completed = not log.completed
         log.count = habit.target_per_day if log.completed else 0
+        log.auto = False  # người dùng đã tự quyết: không còn là tick tự động
         log.save()
     else:
         log.save()
@@ -345,7 +346,7 @@ def toggle_habit_today(request, pk):
 
     # Form trên trang Thói quen thì redirect; fetch() từ Dashboard nhận JSON
     if request.POST.get('via') == 'form':
-        return redirect('productivity:habit_tracker')
+        return redirect('core:dashboard' if request.POST.get('next') == 'today' else 'productivity:habit_tracker')
     return JsonResponse({
         'success': True,
         'completed': log.completed,

@@ -11,9 +11,10 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import URLPattern, URLResolver, get_resolver, reverse
 
-from academic.models import ClassSession, CodeSnippet, Course, Note, Semester
+from academic.models import ClassSession, CodeSnippet, Course, Exam, Note, Semester
+from automation.models import AutomationRule
 from finance.models import (
-    Asset, Budget, Category, Debt, DebtPayment, SavingGoal, Subscription, Transaction, Transfer, Wallet, WishlistItem,
+    Asset, Budget, Category, CategoryRule, Debt, DebtPayment, SavingGoal, Subscription, Transaction, Transfer, Wallet, WishlistItem,
     WorkoutLog,
 )
 from library.models import MediaItem
@@ -62,6 +63,10 @@ def make_objects(user):
         'academic:note': Note.objects.create(user=user, title='Ghi chú A', content='bí mật'),
         'academic:snippet': CodeSnippet.objects.create(user=user, title='Snippet A', code='print(1)'),
         'library:item': MediaItem.objects.create(user=user, title='Sách A'),
+        'academic:exam': Exam.objects.create(course=course, title='Thi A', date=date(2099, 1, 1)),
+        'automation:rule': AutomationRule.objects.create(user=user, trigger='task_done', action='award_xp', xp=5),
+        'automation:keyword': CategoryRule.objects.create(user=user, keyword='highland', category=category),
+        'automation:task': Task.objects.create(goal=goal, title='Task A4', due_date=date(2020, 1, 1)),
     }
 
 

@@ -2196,3 +2196,110 @@ body { -webkit-tap-highlight-color: transparent; }
   input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
   select, textarea { font-size: 16px !important; }
 }
+
+/* ─── Trang "Hôm nay" và Tự động hoá ─── */
+.today-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+}
+.today-check {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--text-dim);
+  background: transparent;
+  color: transparent;
+  font-size: 0.85rem;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.today-check:hover, .today-check:focus-visible {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+.today-time {
+  flex: none;
+  min-width: 3.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-light);
+}
+
+.quest-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-hover, rgba(255, 255, 255, 0.03));
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.quest-tile:hover { border-color: rgba(var(--accent-rgb), 0.45); transform: translateY(-1px); }
+.quest-tile.is-done { border-color: rgba(16, 185, 129, 0.35); background: var(--accent-emerald-soft); }
+.quest-tile.is-done .text-white { text-decoration: line-through; opacity: 0.75; }
+.quest-icon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-primary-soft);
+  color: var(--accent-light);
+}
+.quest-tile.is-done .quest-icon { background: var(--accent-emerald); color: #fff; }
+
+.habit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.82rem;
+  transition: border-color 0.15s, background 0.15s;
+}
+.habit-chip:hover { border-color: rgba(var(--accent-rgb), 0.45); }
+.habit-chip.is-done {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+  font-weight: 600;
+}
+
+.suggest-card { border-style: dashed; border-color: rgba(245, 158, 11, 0.4); }
+
+.rule-when { color: var(--accent-light); font-weight: 600; }
+.rule-then { font-weight: 600; }
+.keyword-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-main);
+}
+.keyword-chip button {
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+}
+.keyword-chip button:hover { background: var(--accent-rose-soft); color: var(--accent-rose); }

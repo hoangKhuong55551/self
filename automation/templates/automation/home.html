@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Tự động hoá | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-1">⚡ Tự động hoá</h2>
+    <p class="text-muted mb-0 small">Những việc Life OS tự làm thay bạn: luật "Nếu… thì…", thói quen tự tick, danh mục tự học và các gợi ý.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <!-- Luật -->
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-diagram-3 me-2 text-primary"></i>Luật của bạn <span class="small text-muted fw-normal">{{ rules|length }}</span></div>
+            <div class="list-group list-group-flush">
+                {% for rule in rules %}
+                <div class="list-group-item today-row flex-wrap{% if not rule.is_active %} opacity-50{% endif %}">
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small text-white"><span class="rule-when">Khi {{ rule.when_text }}</span> <i class="bi bi-arrow-right mx-1 text-dim"></i> <span class="rule-then">{{ rule.then_text }}</span></span>
+                        <span class="d-block text-dim" style="font-size: 0.72rem;">
+                            {% if rule.name %}{{ rule.name }} &bull; {% endif %}
+                            {% if rule.run_count %}đã chạy {{ rule.run_count }} lần, gần nhất {{ rule.last_run_at|date:"d/m H:i" }}{% else %}chưa chạy lần nào{% endif %}
+                            {% if not rule.is_active %} &bull; đang tắt{% endif %}
+                        </span>
+                    </div>
+                    <div class="d-flex gap-1">
+                        <form method="post" action="{% url 'automation:rule_toggle' rule.pk %}" class="m-0">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-secondary" title="{% if rule.is_active %}Tạm tắt{% else %}Bật lại{% endif %}"><i class="bi {% if rule.is_active %}bi-pause-fill{% else %}bi-play-fill{% endif %}"></i></button>
+                        </form>
+                        <a href="{% url 'automation:rule_edit' rule.pk %}" class="btn btn-sm btn-outline-secondary" title="Sửa"><i class="bi bi-pencil"></i></a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="list-group-item py-4 text-center text-muted small">
+                    Chưa có luật nào. Thử một luật mẫu ở khung bên phải, ví dụ:<br>
+                    <em>Khi đọc xong một cuốn sách → tạo ghi chú "Tóm tắt {ten}"</em>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if recurring %}
+        <div class="card mb-3 suggest-card">
+            <div class="card-header"><i class="bi bi-magic me-2 text-warning"></i>Khoản lặp lại app phát hiện được</div>
+            <div class="list-group list-group-flush">
+                {% for s in recurring %}
+                <div class="list-group-item today-row flex-wrap">
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ s.name }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">{{ s.count }} lần, {{ s.cycle_label }} &bull; {% if s.is_income %}+{% else %}-{% endif %}{{ s.amount|currency_vn }} đ &bull; ví {{ s.wallet.name }} &bull; kỳ tới {{ s.next_date|date:"d/m" }}</span>
+                    </div>
+                    <div class="d-flex gap-1">
+                        <form method="post" action="{% url 'automation:suggestion_accept' %}" class="m-0">
+                            {% csrf_token %}<input type="hidden" name="key" value="{{ s.key }}"><input type="hidden" name="next" value="{{ request.path }}">
+                            <button class="btn btn-sm btn-primary">Tạo khoản định kỳ</button>
+                        </form>
+                        <form method="post" action="{% url 'automation:suggestion_dismiss' %}" class="m-0">
+                            {% csrf_token %}<input type="hidden" name="key" value="{{ s.key }}"><input type="hidden" name="next" value="{{ request.path }}">
+                            <button class="btn btn-sm btn-outline-secondary">Bỏ qua</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Thói quen tự tick -->
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-fire me-2 text-warning"></i>Thói quen tự tick</span>
+                <a href="{% url 'productivity:habit_tracker' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thói quen &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for h in auto_habits %}
+                <a href="{% url 'productivity:habit_edit' h.pk %}" class="list-group-item today-row text-decoration-none">
+                    <span>{{ h.icon }}</span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ h.name }}</span>
+                    <span class="small text-dim"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>{{ h.get_auto_source_display }}</span>
+                </a>
+                {% endfor %}
+                {% for h in manual_habits %}
+                <a href="{% url 'productivity:habit_edit' h.pk %}" class="list-group-item today-row text-decoration-none">
+                    <span>{{ h.icon }}</span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ h.name }}</span>
+                    <span class="small text-dim">tick tay &bull; bấm để gắn tự động</span>
+                </a>
+                {% endfor %}
+                {% if not auto_habits and not manual_habits %}
+                <div class="list-group-item py-3 text-center text-muted small">Chưa có thói quen nào. Khi tạo, chọn "Tự động tick" để app tick giúp mỗi lần bạn ghi chi tiêu, tập luyện, xong Pomodoro...</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Từ khoá đã học -->
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-tags me-2 text-info"></i>Danh mục app đã học <span class="small text-muted fw-normal">{{ keyword_total }} từ khoá</span></div>
+            <div class="card-body">
+                {% if keywords %}
+                <p class="text-dim small mb-3">Mỗi lần bạn chọn hoặc sửa danh mục cho một giao dịch, app nhớ các từ trong ghi chú. Lần sau thêm nhanh hay nhập CSV sẽ tự gán theo. Bấm ✕ để quên một từ.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for k in keywords %}
+                    <form method="post" action="{% url 'automation:keyword_delete' k.pk %}" class="m-0">
+                        {% csrf_token %}
+                        <span class="keyword-chip">
+                            <span class="fw-semibold">{{ k.keyword }}</span><i class="bi bi-arrow-right text-dim"></i><span>{{ k.category.name }}</span>
+                            <button type="submit" aria-label="Quên từ {{ k.keyword }}" title="Quên từ khoá này">&times;</button>
+                        </span>
+                    </form>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted small mb-0">Chưa học được gì. Hãy ghi một giao dịch có ghi chú và chọn danh mục (hoặc sửa danh mục của giao dịch cũ): từ lần sau app sẽ tự gán.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <!-- Tạo luật -->
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-plus-circle me-2 text-success"></i>Thêm luật mới</div>
+            <div class="card-body">
+                <form method="post" id="ruleForm" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}<div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>{% endif %}
+                    {% for field in form %}
+                    <div class="mb-3" data-rule-field="{{ field.name }}">
+                        <label class="form-label small fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button class="btn btn-primary w-100"><i class="bi bi-lightning-charge-fill me-1"></i>Bật luật này</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Nhật ký -->
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-clock-history me-2 text-muted"></i>Nhật ký tự động</div>
+            <div class="list-group list-group-flush">
+                {% for run in runs %}
+                <div class="list-group-item today-row">
+                    <span class="text-info"><i class="bi bi-lightning-charge"></i></span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small text-white">{{ run.message }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.72rem;">{{ run.created_at|date:"d/m H:i" }} &bull; khi {{ run.rule.when_text }}</span>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="list-group-item py-3 text-center text-muted small">Luật chạy lần nào sẽ được ghi lại ở đây.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Chỉ hiện những ô có nghĩa với cặp "Nếu / Thì" đang chọn (máy chủ vẫn kiểm tra lại khi lưu)
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('ruleForm');
+    if (!form) return;
+    const trigger = form.querySelector('[name=trigger]');
+    const action = form.querySelector('[name=action]');
+    const byTrigger = { income_received: ['threshold'], expense_over: ['threshold'], habit_streak: ['threshold'], media_done: ['media_type'] };
+    const byAction = { save_percent: ['percent', 'saving_goal'], create_task: ['text', 'days'], create_note: ['text'], notify: ['text'], award_xp: ['xp'] };
+    const thresholdLabels = { income_received: 'Từ số tiền (đ, tuỳ chọn)', expense_over: 'Từ số tiền (đ)', habit_streak: 'Số ngày liên tiếp' };
+    const textLabels = { create_task: 'Tên task', create_note: 'Tiêu đề ghi chú', notify: 'Lời thông báo' };
+    function sync() {
+        const show = new Set(['trigger', 'action', 'name', ...(byTrigger[trigger.value] || []), ...(byAction[action.value] || [])]);
+        form.querySelectorAll('[data-rule-field]').forEach(el => { el.hidden = !show.has(el.dataset.ruleField); });
+        const t = form.querySelector('[data-rule-field=threshold] label');
+        if (t && thresholdLabels[trigger.value]) t.textContent = thresholdLabels[trigger.value];
+        const x = form.querySelector('[data-rule-field=text] label');
+        if (x && textLabels[action.value]) x.textContent = textLabels[action.value];
+    }
+    trigger.addEventListener('change', sync);
+    action.addEventListener('change', sync);
+    sync();
+});
+</script>
+{% endblock %}

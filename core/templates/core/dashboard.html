@@ -1,372 +1,313 @@
 {% extends 'base.html' %}
 {% load core_tags %}
 
-{% block title %}Dashboard Tổng quan | Life OS{% endblock %}
+{% block title %}Hôm nay | Life OS{% endblock %}
 
 {% block content %}
-<!-- 1. Header: Greeting & Quick Action Buttons -->
+<!-- Lời chào + tóm tắt một dòng -->
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
     <div>
         <h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">
-            Xin chào, {{ user.first_name|default:user.username }} 👋
+            {{ greeting }}, {{ user.first_name|default:user.username }} 👋
         </h2>
         <p class="text-muted mb-0 small">
-            Tuần <strong>{{ week_start|date:"d/m" }} &mdash; {{ week_end|date:"d/m/Y" }}</strong> &bull; Tổng hợp tài chính, công việc và học tập
+            {{ today|date:"l, d/m/Y" }}
+            {% if tasks_open %}&bull; <strong>{{ tasks_open }}</strong> việc cần làm{% endif %}
+            {% if habits %}&bull; thói quen <strong>{{ habits_done }}/{{ habits|length }}</strong>{% endif %}
+            {% if classes %}&bull; <strong>{{ classes|length }}</strong> buổi học{% endif %}
+            {% if done_today %}&bull; đã xong <strong>{{ done_today }}</strong> việc{% endif %}
         </p>
     </div>
     <div class="d-flex gap-2">
-        <a href="{% url 'finance:transaction_list' %}" class="btn btn-outline-secondary btn-sm px-3">
-            <i class="bi bi-plus-circle me-1"></i> Giao dịch mới
-        </a>
-        <a href="{% url 'productivity:kanban_board' %}" class="btn btn-kanban btn-sm px-3 shadow-sm">
-            <i class="bi bi-kanban me-1"></i> Bảng Kanban
+        <button type="button" class="btn btn-primary btn-sm px-3" onclick="document.getElementById('cmdkTrigger').click()">
+            <i class="bi bi-lightning-charge-fill me-1"></i> Thêm nhanh
+        </button>
+        <a href="{% url 'core:weekly_review' %}" class="btn btn-outline-secondary btn-sm px-3">
+            <i class="bi bi-calendar-heart me-1"></i> Tuần này
         </a>
     </div>
 </div>
 
-<!-- 2. Bốn thẻ KPI chính -->
-<div class="row g-3 mb-4">
-    <!-- Thẻ 1: Tổng số dư ví -->
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Tổng số dư ví</span>
-                <div class="kpi-icon-wrap" style="color: #38bdf8;">
-                    <i class="bi bi-wallet2"></i>
-                </div>
-            </div>
-            <div class="kpi-value">{{ total_balance|currency_vn }} <small class="fs-6 text-muted font-monospace">đ</small></div>
-            <div class="small text-muted">
-                Tiết kiệm tuần: 
-                <strong class="{% if savings_this_week > 0 %}text-success{% elif savings_this_week < 0 %}text-danger{% else %}text-muted{% endif %}">
-                    {{ savings_this_week|currency_signed_vn }} đ
-                </strong>
-            </div>
-        </div>
-    </div>
-
-    <!-- Thẻ 2: Tasks hoàn thành -->
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Nhiệm vụ hoàn thành</span>
-                <div class="kpi-icon-wrap" style="color: #34d399;">
-                    <i class="bi bi-check2-circle"></i>
-                </div>
-            </div>
-            <div class="kpi-value">{{ tasks_completed }} <small class="fs-6 text-muted">nhiệm vụ</small></div>
-            <div class="small text-muted">
-                {{ habits_completed }} lượt thói quen xong tuần này
-            </div>
-        </div>
-    </div>
-
-    <!-- Thẻ 3: Giờ tập trung -->
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Thời gian tập trung</span>
-                <div class="kpi-icon-wrap" style="color: #fbbf24;">
-                    <i class="bi bi-stopwatch"></i>
-                </div>
-            </div>
-            <div class="kpi-value">{{ focus_hours|float_vn:1 }} <small class="fs-6 text-muted">giờ</small></div>
-            <div class="small text-muted">
-                {{ pomodoro_sessions }} phiên Pomodoro đã xong
-            </div>
-        </div>
-    </div>
-
-    <!-- Thẻ 4: Điểm GPA -->
-    <div class="col-sm-6 col-xl-3">
-        <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Điểm GPA hiện tại</span>
-                <div class="kpi-icon-wrap" style="color: #38bdf8;">
-                    <i class="bi bi-mortarboard"></i>
-                </div>
-            </div>
-            <div class="kpi-value">{{ current_gpa|float_vn:2 }} <small class="fs-6 text-muted font-monospace">/ 4.0</small></div>
-            <div class="small text-muted">
-                Học kỳ chính thức hiện tại
-            </div>
-        </div>
-    </div>
-</div>
-
-{% if today_classes %}
-<!-- Hôm nay học gì (thời khoá biểu) -->
+{% if is_blank %}
+<!-- Ngày đầu tiên: chưa có gì để gom -->
 <div class="card mb-4">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-mortarboard me-2 text-primary"></i>Hôm nay học gì</span>
-        <a href="{% url 'academic:schedule' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thời khoá biểu &rarr;</a>
-    </div>
-    <div class="card-body d-flex flex-wrap gap-2">
-        {% for s in today_classes %}
-        <div class="schedule-item">
-            <div class="small fw-semibold text-white">{{ s.course.name }}</div>
-            <div class="small text-muted">{{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}{% if s.room %} · {{ s.room }}{% endif %}</div>
+    <div class="card-body text-center py-5">
+        <div class="fs-1 mb-2">🌱</div>
+        <h5 class="fw-bold text-white">Trang này sẽ tự đầy lên khi bạn dùng app</h5>
+        <p class="text-muted small mx-auto mb-4" style="max-width: 520px;">
+            Mỗi sáng, Life OS gom việc tới hạn, lịch học, thói quen và hoá đơn sắp trừ vào đây, kèm 3 nhiệm vụ ngày. Bắt đầu bằng một trong các bước sau:
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <a href="{% url 'productivity:kanban_board' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-check2-square me-1"></i>Thêm task đầu tiên</a>
+            <a href="{% url 'productivity:habit_tracker' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-fire me-1"></i>Tạo thói quen</a>
+            <a href="{% url 'finance:wallet_list' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-wallet2 me-1"></i>Tạo ví</a>
+            <a href="{% url 'academic:schedule' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-calendar-week me-1"></i>Nhập thời khoá biểu</a>
         </div>
-        {% endfor %}
     </div>
 </div>
 {% endif %}
 
-<!-- 3. Khu vực Dòng tiền & Ngân sách -->
-<div class="row g-3 mb-4">
-    <!-- Cột trái: Dòng tiền Tuần này -->
-    <div class="col-lg-7">
-        <div class="card h-100">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-graph-up me-2 text-primary"></i>Dòng tiền Tuần này</span>
-                <span class="badge bg-dark-subtle border border-dark-subtle text-muted">{{ transaction_count }} giao dịch</span>
-            </div>
-            <div class="card-body">
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <div class="p-3 rounded" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2);">
-                            <span class="text-muted small d-block mb-1" style="font-size: 0.8rem;">Tổng thu tuần</span>
-                            <span class="fs-5 fw-bold text-success">+{{ total_income|currency_vn }} đ</span>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-3 rounded" style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.2);">
-                            <span class="text-muted small d-block mb-1" style="font-size: 0.8rem;">Tổng chi tuần</span>
-                            <span class="fs-5 fw-bold text-danger">-{{ total_expense|currency_vn }} đ</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="chart-box" style="height: 190px;">
-                    <canvas id="weeklyFinanceChart"></canvas>
-                </div>
-
-                <!-- Cảnh báo ngân sách -->
-                <div class="mt-3">
-                    {% if overbudget_categories %}
-                        <div class="alert alert-danger py-2 px-3 small d-flex align-items-center mb-0">
-                            <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
-                            <div>Có <strong>{{ overbudget_categories|length }}</strong> danh mục chi tiêu đã vượt hạn mức ngân sách tháng!</div>
-                        </div>
-                    {% else %}
-                        <div class="alert alert-success py-2 px-3 small d-flex align-items-center mb-0" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25);">
-                            <i class="bi bi-shield-check fs-5 me-2 text-success"></i>
-                            <span class="text-success-emphasis">Hạn mức ngân sách tháng này đang ở mức an toàn.</span>
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Cột phải: Ngân sách Tháng & Thẻ Học tập Gradient -->
-    <div class="col-lg-5">
-        <div class="card h-100">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-pie-chart me-2 text-info"></i>Ngân sách Tháng</span>
-                <a href="{% url 'finance:budget_list' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Chi tiết &rarr;</a>
-            </div>
-            <div class="card-body d-flex flex-column justify-content-between">
-                <div>
-                    {% for b in current_budgets %}
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <span class="small fw-semibold text-white">{{ b.category.name }}</span>
-                            <span class="small text-muted font-monospace">{{ b.spent|currency_vn }} đ / {{ b.amount|currency_vn }} đ</span>
-                        </div>
-                        <div class="progress" style="height: 8px;">
-                            <div class="progress-bar {% if forloop.first %}progress-budget-blue{% else %}progress-budget-amber{% endif %}"
-                                 style="width: {{ b.percent_used|css_pct }}%;"></div>
-                        </div>
-                    </div>
-                    {% empty %}
-                    <p class="text-muted small text-center py-4">Chưa có ngân sách nào được thiết lập trong tháng này.</p>
-                    {% endfor %}
-                </div>
-
-                <!-- Thẻ Học tập Gradient Deep Glow -->
-                <div class="card-academic-banner p-3 rounded mt-3">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <span class="text-muted small d-block mb-1">Phân hệ Học tập</span>
-                            <span class="fs-5 fw-bold text-white">GPA: {{ current_gpa|float_vn:2 }} / 4.0</span>
-                        </div>
-                        <a href="{% url 'academic:gpa_simulator' %}" class="btn btn-simulator btn-sm px-3 py-2">
-                            Mô phỏng GPA
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 4. Hoạt động & Nhiệm vụ gần đây -->
-<div class="row g-3">
-    <!-- Giao dịch gần đây -->
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-receipt me-2 text-info"></i>Giao dịch Gần Đây</span>
-                <a href="{% url 'finance:transaction_list' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Tất cả &rarr;</a>
-            </div>
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th>Ngày</th>
-                            <th>Nội dung</th>
-                            <th>Ví</th>
-                            <th class="text-end">Số tiền</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for t in recent_txns %}
-                        <tr>
-                            <td class="text-muted small">{{ t.date|date:"d/m" }}</td>
-                            <td>
-                                <div class="fw-semibold text-white small">{{ t.note|default:"Giao dịch" }}</div>
-                                <small class="text-muted" style="font-size: 0.75rem;">{{ t.category.name|default:"Chung" }}</small>
-                            </td>
-                            <td><span class="badge bg-dark-subtle border border-dark-subtle text-muted">{{ t.wallet.name }}</span></td>
-                            <td class="text-end fw-semibold small {% if t.transaction_type == 'income' %}text-success{% else %}text-danger{% endif %}">
-                                {% if t.transaction_type == 'income' %}+{% else %}-{% endif %}{{ t.amount|currency_vn }} đ
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="4" class="text-center py-4 text-muted small">Chưa có giao dịch nào trong tuần này.</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <!-- Nhiệm vụ đang làm / gần đây -->
-    <div class="col-lg-6">
-        <div class="card h-100">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-list-task me-2 text-primary"></i>Nhiệm vụ &amp; Mục tiêu</span>
-                <a href="{% url 'productivity:kanban_board' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Kanban &rarr;</a>
-            </div>
-            <div class="list-group list-group-flush">
-                {% for task in recent_tasks %}
-                <div class="list-group-item d-flex justify-content-between align-items-center py-2 px-3">
-                    <div>
-                        <div class="fw-semibold small {% if task.status == 'done' %}text-decoration-line-through text-muted{% else %}text-white{% endif %}">
-                            {{ task.title }}
-                        </div>
-                        <small class="text-muted" style="font-size: 0.75rem;">
-                            Mục tiêu: <span class="text-white-50">{{ task.goal.title }}</span> &bull; {{ task.actual_pomodoros }}/{{ task.estimated_pomodoros }} Pomodoro
-                        </small>
-                    </div>
-                    <span class="badge {% if task.status == 'done' %}bg-success-subtle text-success{% elif task.status == 'in_progress' %}bg-primary-subtle text-primary{% else %}bg-secondary-subtle text-muted{% endif %}">
-                        {{ task.get_status_display }}
-                    </span>
-                </div>
-                {% empty %}
-                <div class="list-group-item text-center py-4 text-muted small">
-                    Chưa có nhiệm vụ nào. Tạo nhiệm vụ tại <a href="{% url 'productivity:kanban_board' %}" class="text-primary">Bảng Kanban</a>!
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- 5. Thư viện: đang đọc / xem / chơi -->
-<div class="card mt-3">
-    <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-collection-play me-2 text-primary"></i>Đang đọc / xem / chơi</span>
-        <a href="{% url 'library:shelf' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thư viện &rarr;</a>
+{% if quests %}
+<!-- Nhiệm vụ hằng ngày -->
+<div class="card mb-4 quest-card">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-1">
+        <span><i class="bi bi-bullseye me-2 text-primary"></i>Nhiệm vụ hôm nay</span>
+        <span class="small text-muted">
+            {% if quests_done == quests|length %}
+            <span class="text-success fw-semibold"><i class="bi bi-trophy-fill me-1"></i>Xong cả bộ{% if quests|length >= 3 %}, +{{ quest_bonus }} XP thưởng{% endif %}</span>
+            {% else %}
+            {{ quests_done }}/{{ quests|length }}{% if quests|length >= 3 %} &bull; xong cả 3 thưởng thêm +{{ quest_bonus }} XP{% endif %}
+            {% endif %}
+        </span>
     </div>
     <div class="card-body">
         <div class="row g-3">
-            {% for item in library_current %}
-            <div class="col-sm-6 col-xl-3">
-                <a href="{% url 'library:item_detail' item.pk %}" class="d-flex align-items-center gap-3 text-decoration-none">
-                    <span class="current-thumb shelf-cover--{{ item.media_type }}">
-                        {% if item.cover_src %}<img src="{{ item.cover_src }}" alt="">{% else %}<i class="bi {{ item.type_icon }}"></i>{% endif %}
-                    </span>
+            {% for q in quests %}
+            <div class="col-md-4">
+                <a href="{{ q.url|default:'#' }}" class="quest-tile{% if q.done %} is-done{% endif %}">
+                    <span class="quest-icon"><i class="bi {% if q.done %}bi-check-lg{% else %}{{ q.icon }}{% endif %}"></i></span>
                     <span class="flex-grow-1 min-w-0">
-                        <span class="d-block fw-semibold text-white text-truncate small">{{ item.title }}</span>
-                        <span class="d-block text-muted" style="font-size: 0.75rem;">{{ item.status_label }}{% if item.progress_total %} &bull; {{ item.progress_percent }}%{% endif %}</span>
-                        {% if item.progress_total %}
-                        <span class="progress d-flex mt-1" style="height: 5px;"><span class="progress-bar" style="width: {{ item.progress_percent|css_pct }}%;"></span></span>
-                        {% endif %}
+                        <span class="d-block small fw-semibold text-white">{{ q.title }}</span>
+                        <span class="progress mt-2" style="height: 5px;"><span class="progress-bar{% if q.done %} bg-success{% endif %}" style="width: {{ q.percent }}%;"></span></span>
+                        <span class="d-flex justify-content-between mt-1 text-dim" style="font-size: 0.72rem;">
+                            <span>{% if q.done %}Hoàn thành{% elif q.pending %}{% if q.progress %}Đang giữ được, chốt cuối ngày{% else %}Đã vượt mức{% endif %}{% else %}{{ q.progress }}/{{ q.target }}{% endif %}</span>
+                            <span class="fw-semibold">+{{ q.reward }} XP</span>
+                        </span>
                     </span>
                 </a>
-            </div>
-            {% empty %}
-            <div class="col-12">
-                {% url 'library:shelf' as shelf_url %}
-                {% include "partials/empty_state.html" with icon="bi-book" title="Chưa đọc, xem hay chơi gì" text="Thêm sách, phim hoặc game để theo dõi tiến độ ngay trên Dashboard." cta_url=shelf_url cta_label="Mở Thư viện" %}
             </div>
             {% endfor %}
         </div>
     </div>
 </div>
-{% endblock %}
+{% endif %}
 
-{% block extra_js %}
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const ctx = document.getElementById('weeklyFinanceChart');
-    if (!ctx) return;
+<div class="row g-3">
+    <!-- CỘT TRÁI: việc cần làm -->
+    <div class="col-lg-7">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-list-check me-2 text-primary"></i>Việc cần làm{% if overdue_count %} <span class="badge bg-danger-subtle text-danger ms-1">{{ overdue_count }} việc trễ dồn sang</span>{% endif %}</span>
+                <a href="{% url 'productivity:kanban_board' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Kanban &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for task in tasks %}
+                <div class="list-group-item today-row">
+                    <form method="post" action="{% url 'automation:task_done' task.pk %}" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="today-check" aria-label="Đánh dấu xong: {{ task.title }}" title="Đánh dấu xong"><i class="bi bi-check-lg"></i></button>
+                    </form>
+                    <div class="flex-grow-1 min-w-0">
+                        <a href="{% url 'productivity:task_edit' task.pk %}" class="d-block small fw-semibold text-white text-decoration-none text-truncate">{{ task.title }}</a>
+                        <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">
+                            {{ task.goal.title }}{% if task.course %} &bull; {{ task.course.name }}{% endif %}{% if task.recurrence != 'none' %} &bull; <i class="bi bi-arrow-repeat"></i> {{ task.get_recurrence_display }}{% endif %}
+                        </span>
+                    </div>
+                    {% if task.days_late %}
+                    <span class="badge bg-danger-subtle text-danger">trễ {{ task.days_late }} ngày</span>
+                    {% elif task.due_time %}
+                    <span class="badge bg-warning-subtle text-warning">{{ task.due_time|time:"H:i" }}</span>
+                    {% elif not task.due_date %}
+                    <span class="badge bg-primary-subtle text-primary">đang làm</span>
+                    {% elif task.quadrant == 'do' %}
+                    <span class="badge bg-danger-subtle text-danger">gấp</span>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center py-4 text-muted small">
+                    {% if done_today %}<i class="bi bi-emoji-smile fs-3 d-block mb-1 text-success"></i>Hôm nay xong hết việc rồi ({{ done_today }} việc). Nghỉ ngơi thôi!
+                    {% else %}Không có việc nào tới hạn hôm nay. Gõ <kbd>Ctrl K</kbd> rồi <code>task: tên việc mai</code> để thêm nhanh.{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% if tasks_more %}
+            <div class="card-footer small text-muted">và {{ tasks_more }} việc khác trên <a href="{% url 'productivity:kanban_board' %}">bảng Kanban</a></div>
+            {% endif %}
+        </div>
 
-    const incomeVal = {{ total_income|default:0 }};
-    const expenseVal = {{ total_expense|default:0 }};
+        {% if stale_tasks %}
+        <!-- Task trễ lâu: hỏi lại thay vì để nằm đó mãi -->
+        <div class="card mb-3 suggest-card">
+            <div class="card-header"><i class="bi bi-question-circle me-2 text-warning"></i>Còn làm không? <span class="small text-muted fw-normal">Trễ hơn 2 tuần</span></div>
+            <div class="list-group list-group-flush">
+                {% for task in stale_tasks %}
+                <div class="list-group-item today-row flex-wrap">
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ task.title }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">{{ task.goal.title }} &bull; trễ {{ task.days_late }} ngày</span>
+                    </div>
+                    <form method="post" action="{% url 'automation:task_triage' task.pk %}" class="m-0 d-flex gap-1">
+                        {% csrf_token %}
+                        <button name="action" value="today" class="btn btn-sm btn-primary">Làm hôm nay</button>
+                        <button name="action" value="later" class="btn btn-sm btn-outline-secondary" title="Bỏ hạn, giữ task">Để sau</button>
+                        <button name="action" value="drop" class="btn btn-sm btn-outline-danger" title="Xoá task" onclick="return confirm('Xoá hẳn task này?');"><i class="bi bi-trash"></i></button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
 
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: ['Thu nhập tuần', 'Chi tiêu tuần'],
-            datasets: [{
-                data: [incomeVal, expenseVal],
-                backgroundColor: [
-                    'rgba(16, 185, 129, 0.75)',
-                    'rgba(244, 63, 94, 0.75)'
-                ],
-                borderColor: [
-                    '#10b981',
-                    '#f43f5e'
-                ],
-                borderWidth: 1,
-                borderRadius: 8,
-                maxBarThickness: 46
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    callbacks: {
-                        label: function (context) {
-                            return new Intl.NumberFormat('vi-VN').format(context.raw) + ' đ';
-                        }
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    grid: { display: false },
-                    ticks: { font: { family: "'Plus Jakarta Sans', sans-serif", size: 12 } }
-                },
-                y: {
-                    ticks: {
-                        font: { size: 11 },
-                        callback: function(val) {
-                            return (val >= 1000000) ? (val / 1000000) + 'M' : (val >= 1000 ? (val / 1000) + 'k' : val);
-                        }
-                    }
-                }
-            }
-        }
-    });
-});
-</script>
+        {% if auto_log %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-magic me-2 text-info"></i>App vừa tự làm giúp bạn</span>
+                <a href="{% url 'automation:home' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Luật tự động &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for run in auto_log %}
+                <div class="list-group-item today-row">
+                    <span class="text-info"><i class="bi bi-lightning-charge"></i></span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small text-white text-truncate">{{ run.message }}</span>
+                        <span class="d-block text-dim text-truncate" style="font-size: 0.72rem;">Khi {{ run.rule.when_text }} &bull; {{ run.created_at|time:"H:i" }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- CỘT PHẢI: lịch, thói quen, tiền -->
+    <div class="col-lg-5">
+        {% if classes or exams %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-mortarboard me-2 text-primary"></i>Hôm nay học gì</span>
+                <a href="{% url 'academic:schedule' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thời khoá biểu &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for s in classes %}
+                <div class="list-group-item today-row">
+                    <span class="today-time">{{ s.start_time|time:"H:i" }}</span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ s.course.name }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">đến {{ s.end_time|time:"H:i" }}{% if s.room %} &bull; {{ s.room }}{% endif %}</span>
+                    </div>
+                </div>
+                {% endfor %}
+                {% for e in exams %}
+                <a href="{% url 'academic:exam_list' %}" class="list-group-item today-row text-decoration-none">
+                    <span class="today-time {% if e.days_left <= 3 %}text-danger{% else %}text-warning{% endif %}">{% if e.days_left == 0 %}H.nay{% else %}{{ e.days_left }} ng{% endif %}</span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ e.title }} &bull; {{ e.course.name }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">{{ e.get_kind_display }} ngày {{ e.date|date:"d/m" }}{% if e.time %} lúc {{ e.time|time:"H:i" }}{% endif %}{% if e.room %} &bull; {{ e.room }}{% endif %}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if habits %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-fire me-2 text-warning"></i>Thói quen <span class="small text-muted fw-normal">{{ habits_done }}/{{ habits|length }}</span></span>
+                <a href="{% url 'productivity:habit_tracker' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Chi tiết &rarr;</a>
+            </div>
+            <div class="card-body d-flex flex-wrap gap-2">
+                {% for h in habits %}
+                <form method="post" action="{% url 'productivity:toggle_habit' h.pk %}" class="m-0">
+                    {% csrf_token %}
+                    <input type="hidden" name="via" value="form">
+                    <input type="hidden" name="next" value="today">
+                    <button type="submit" class="habit-chip{% if h.done_today %} is-done{% endif %}"
+                            title="{% if h.auto_today %}App tự tick: {{ h.get_auto_source_display|lower }}{% elif h.done_today %}Bấm để bỏ tick{% elif h.auto_source %}Tự tick {{ h.get_auto_source_display|lower }}{% else %}Bấm để check-in{% endif %}">
+                        <span>{{ h.icon }}</span>
+                        <span class="text-truncate">{{ h.name }}</span>
+                        {% if h.auto_today %}<i class="bi bi-lightning-charge-fill" aria-label="tự động"></i>{% elif h.done_today %}<i class="bi bi-check-lg"></i>{% elif h.auto_source %}<i class="bi bi-lightning-charge text-dim" aria-label="có tự động tick"></i>{% endif %}
+                    </button>
+                </form>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-wallet2 me-2 text-info"></i>Tiền hôm nay</span>
+                <a href="{% url 'finance:dashboard' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Tài chính &rarr;</a>
+            </div>
+            <div class="card-body pb-2">
+                <div class="d-flex justify-content-between align-items-end">
+                    <div>
+                        <span class="text-dim d-block" style="font-size: 0.74rem;">Đã chi hôm nay</span>
+                        <span class="fs-4 fw-bold {% if spent_today %}text-white{% else %}text-muted{% endif %}">{{ spent_today|currency_vn }} <small class="fs-6 text-muted">đ</small></span>
+                    </div>
+                    <div class="text-end">
+                        <span class="text-dim d-block" style="font-size: 0.74rem;">Tổng số dư</span>
+                        <span class="fw-semibold text-white">{{ total_balance|currency_vn }} đ</span>
+                    </div>
+                </div>
+            </div>
+            {% if bills or budget_alerts or debts_due %}
+            <div class="list-group list-group-flush">
+                {% for b in bills %}
+                <a href="{% url 'finance:subscription_list' %}" class="list-group-item today-row text-decoration-none">
+                    <span class="text-info"><i class="bi bi-arrow-repeat"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ b.name }} <span class="text-dim">{% if b.days_left == 0 %}hôm nay{% elif b.days_left == 1 %}ngày mai{% else %}{{ b.days_left }} ngày nữa{% endif %}</span></span>
+                    <span class="small fw-semibold {% if b.is_income %}text-success{% else %}text-danger{% endif %}">{% if b.is_income %}+{% else %}-{% endif %}{{ b.amount|currency_vn }} đ</span>
+                </a>
+                {% endfor %}
+                {% for b in budget_alerts %}
+                <a href="{% url 'finance:budget_list' %}" class="list-group-item today-row text-decoration-none">
+                    <span class="{% if b.is_over_budget %}text-danger{% else %}text-warning{% endif %}"><i class="bi bi-exclamation-triangle"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{% if b.is_over_budget %}Vượt{% else %}Sắp vượt{% endif %} ngân sách {{ b.category.name }}</span>
+                    <span class="small text-dim">{{ b.percent_used|floatformat:0 }}%</span>
+                </a>
+                {% endfor %}
+                {% for d in debts_due %}
+                <a href="{% url 'finance:debt_list' %}" class="list-group-item today-row text-decoration-none">
+                    <span class="text-danger"><i class="bi bi-people"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">Tới hẹn: {{ d.title }}</span>
+                    <span class="small text-dim">còn {{ d.remaining|currency_vn }} đ</span>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        {% for s in recurring %}
+        <!-- Phát hiện khoản lặp lại -->
+        <div class="card mb-3 suggest-card">
+            <div class="card-body">
+                <div class="small text-dim mb-1"><i class="bi bi-magic me-1"></i>Gợi ý tự động</div>
+                <div class="small text-white mb-2">
+                    Bạn đã ghi <strong>{{ s.name }}</strong> {{ s.count }} lần, {{ s.cycle_label }}, khoảng <strong>{{ s.amount|currency_vn }} đ</strong>.
+                    Để app tự ghi từ kỳ {{ s.next_date|date:"d/m" }}?
+                </div>
+                <div class="d-flex gap-2">
+                    <form method="post" action="{% url 'automation:suggestion_accept' %}" class="m-0">
+                        {% csrf_token %}<input type="hidden" name="key" value="{{ s.key }}">
+                        <button class="btn btn-sm btn-primary">Tạo khoản định kỳ</button>
+                    </form>
+                    <form method="post" action="{% url 'automation:suggestion_dismiss' %}" class="m-0">
+                        {% csrf_token %}<input type="hidden" name="key" value="{{ s.key }}">
+                        <button class="btn btn-sm btn-outline-secondary">Không, bỏ qua</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if reading %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-collection-play me-2 text-primary"></i>Đang đọc / xem / chơi</span>
+                <a href="{% url 'library:shelf' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thư viện &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for item in reading %}
+                <a href="{% url 'library:item_detail' item.pk %}" class="list-group-item today-row text-decoration-none">
+                    <span class="text-primary"><i class="bi {{ item.type_icon }}"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ item.title }}</span>
+                    {% if item.progress_total %}<span class="small text-dim">{{ item.progress_percent }}%</span>{% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
 {% endblock %}

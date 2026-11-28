@@ -63,6 +63,21 @@
     </div>
 </div>
 
+{% if insights %}
+<!-- Nhận xét tự động: so với trung bình 4 tuần trước (automation/insights.py) -->
+<div class="card mb-4">
+    <div class="card-header"><i class="bi bi-magic me-2 text-primary"></i>Nhận xét tự động <span class="small text-muted fw-normal">so với 4 tuần trước</span></div>
+    <div class="list-group list-group-flush">
+        {% for n in insights %}
+        <div class="list-group-item today-row">
+            <span class="text-{{ n.tone }}"><i class="bi {{ n.icon }}"></i></span>
+            <span class="small text-white">{{ n.text }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
 <div class="row g-3 mb-4">
     <!-- Task đã xong -->
     <div class="col-lg-6">

@@ -121,6 +121,11 @@ class Task(models.Model):
     checklist = models.JSONField(default=list, blank=True)
     # Đã sinh lần lặp kế tiếp (tránh sinh trùng khi bỏ tick rồi tick lại)
     spawned_next = models.BooleanField(default=False, editable=False)
+    # Task ôn tập do app tự sinh từ một kỳ thi / deadline (academic.Exam)
+    source_exam = models.ForeignKey(
+        'academic.Exam', on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='generated_tasks', editable=False,
+    )
     estimated_pomodoros = models.PositiveIntegerField(
         default=1,
         help_text="Số pomodoro dự kiến"
@@ -201,6 +206,16 @@ class Habit(models.Model):
         WEEKDAYS = 'weekdays', 'Ngày trong tuần'
         CUSTOM = 'custom', 'Tùy chỉnh'
 
+    class AutoSource(models.TextChoices):
+        """Hành động trong app tự tick thói quen này (xem automation/events.py)."""
+        NONE = '', 'Không, tôi tự tick'
+        TRANSACTION = 'transaction', 'Khi tôi ghi một giao dịch'
+        WORKOUT = 'workout', 'Khi tôi ghi một buổi vận động'
+        POMODORO = 'pomodoro', 'Khi tôi xong một phiên Pomodoro'
+        READING = 'reading', 'Khi tôi cập nhật tiến độ sách / phim / game'
+        TASK = 'task', 'Khi tôi hoàn thành một task'
+        NOTE = 'note', 'Khi tôi viết một ghi chú'
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -220,6 +235,7 @@ class Habit(models.Model):
     icon = models.CharField(max_length=50, default='✅')
     color = models.CharField(max_length=7, default='#10b981')
     is_active = models.BooleanField(default=True)
+    auto_source = models.CharField(max_length=12, choices=AutoSource.choices, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -275,6 +291,7 @@ class HabitLog(models.Model):
         default=False,
         help_text="True khi count >= habit.target_per_day"
     )
+    auto = models.BooleanField(default=False, help_text="App tự tick (không phải bấm tay)")
 
     class Meta:
         constraints = [

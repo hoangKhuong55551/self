@@ -239,3 +239,30 @@ class ClassSession(models.Model):
         return (day.weekday() == self.weekday
                 and (sem.start_date is None or day >= sem.start_date)
                 and (sem.end_date is None or day <= sem.end_date))
+
+
+class Exam(models.Model):
+    """Kỳ thi hoặc hạn nộp bài của một môn. App tự sinh chuỗi task chuẩn bị lùi dần (academic/services_exam.py)."""
+
+    class Kind(models.TextChoices):
+        EXAM = 'exam', 'Thi / kiểm tra'
+        DEADLINE = 'deadline', 'Nộp bài / đồ án'
+
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='exams')
+    title = models.CharField(max_length=200, help_text="VD: Thi cuối kỳ, Nộp đồ án")
+    kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.EXAM)
+    date = models.DateField()
+    time = models.TimeField(null=True, blank=True)
+    room = models.CharField(max_length=60, blank=True, default='')
+    note = models.CharField(max_length=200, blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['date', 'time']
+
+    def __str__(self):
+        return f'{self.title} · {self.course.name} ({self.date:%d/%m/%Y})'
+
+    @property
+    def is_exam(self):
+        return self.kind == self.Kind.EXAM

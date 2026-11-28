@@ -100,7 +100,7 @@ class PushTests(Base):
         self.assertEqual(list(PushSubscription.objects.values_list('endpoint', flat=True)), ['https://push.example.com/a'])
         self.assertTrue(ReminderLog.objects.filter(key=f'digest:{self.today}').exists())
         payload = json.loads(wp.call_args_list[0].kwargs['data'])
-        self.assertEqual(payload['url'], reverse('core:calendar'))
+        self.assertEqual(payload['url'], reverse('core:dashboard'))
 
     @override_settings(VAPID_PUBLIC_KEY='', VAPID_PRIVATE_KEY='')
     def test_not_configured(self):
