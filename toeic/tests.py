@@ -170,10 +170,10 @@ class VocabTests(Base):
             services.record_answer(self.user, word_id, i < 3)
         stats = services.vocab_stats(self.user)
         overall = stats['overall']
-        self.assertEqual((overall['learned'], overall['total'], overall['correct'], overall['wrong']), (20, 1400, 3, 1))
+        self.assertEqual((overall['learned'], overall['total'], overall['correct'], overall['wrong']), (12, 1400, 3, 1))
         self.assertEqual((overall['correct_percent'], overall['wrong_percent'], overall['hard']), (75, 25, 1))
         section = next(s for s in stats['sections'] if s['key'] == 'topics')
-        self.assertEqual((section['stat']['learned'], section['topics'][0]['stat']['percent']), (20, 100))
+        self.assertEqual((section['stat']['learned'], section['topics'][0]['stat']['percent']), (12, 100))
         self.assertTrue(XPEvent.objects.filter(user=self.user, key=f'toeic:topic:{self.topic["id"]}').exists())
         r = self.client.get(reverse('toeic:vocab'))
         self.assertContains(r, 'Đúng 3 lượt (75%)')
@@ -187,7 +187,7 @@ class VocabTests(Base):
         due = services.build_quiz(self.user, 'due')
         self.assertEqual({q['id'] for q in due}, set(self.ids[:3]))
         topic_quiz = services.build_quiz(self.user, 'topic', self.topic['id'])
-        self.assertEqual(len(topic_quiz), 20)
+        self.assertEqual(len(topic_quiz), 12)
         for q in topic_quiz:
             if 'options' in q:
                 self.assertEqual(len(q['options']), 4)

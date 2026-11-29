@@ -25,3 +25,6 @@ ENV/
 # Ảnh hoá đơn (riêng tư)
 private_media/
 staticfiles/
+
+# Sách scan dùng để tham khảo, không đưa lên repo
+/Barrons*.pdf

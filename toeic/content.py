@@ -13,7 +13,7 @@ SECTIONS = {
     'rc': {'title': 'Từ vựng Reading', 'short': 'RC', 'icon': 'bi-book',
            'intro': 'Từ và cụm từ hay gặp ở Part 5–7.'},
     'topics': {'title': 'Từ vựng theo chủ đề', 'short': 'Chủ đề', 'icon': 'bi-grid-3x3-gap',
-               'intro': '30 chủ đề công sở – thương mại của bài thi TOEIC.'},
+               'intro': '600 từ thiết yếu chia thành 50 chủ đề, mỗi chủ đề 12 từ.'},
 }
 PARTS = {
     1: {'area': 'listening', 'title': 'Mô tả hình', 'en': 'Photographs', 'icon': 'bi-image',
