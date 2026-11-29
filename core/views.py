@@ -10,8 +10,8 @@ from datetime import date, timedelta
 from .services import global_search, get_week_review
 from .achievements import evaluate_achievements
 from .exports import CSV_EXPORTS, export_csv, export_json
-from .models import XPEvent, WeeklyReflection
-from .forms import RegisterForm, WeeklyReflectionForm
+from .models import XPEvent, WeeklyReflection, UserProfile
+from .forms import RegisterForm, WeeklyReflectionForm, ProfileForm, NotificationForm, StyledPasswordChangeForm
 
 @login_required
 def dashboard(request):
@@ -448,3 +448,71 @@ def push_test(request):
         return JsonResponse({'ok': False, 'error': 'Máy chủ chưa cấu hình khoá VAPID'}, status=503)
     n = send_push(request.user, '🔔 Life OS', 'Thông báo đã hoạt động trên thiết bị này!', '/', tag='test')
     return JsonResponse({'ok': n > 0, 'delivered': n})
+
+
+# ─── Trang Cá nhân ───
+
+@login_required
+def profile_view(request):
+    """Tổng quan: con số nổi bật, lưới hoạt động, huy hiệu mới và tóm tắt cây kỹ năng."""
+    from .profile import activity_grid, headline_stats, recent_badges
+    from .skills import build_tree
+
+    _announce_new_achievements(request)
+    user = request.user
+    progress, _ = evaluate_achievements(user)
+    return render(request, 'core/profile.html', {
+        'stats': headline_stats(user),
+        'activity': activity_grid(user, timezone.localdate()),
+        'recent_badges': recent_badges(user),
+        'unlocked_count': sum(1 for p in progress if p['unlocked_at']),
+        'total_count': len(progress),
+        'tree': build_tree(user),
+        'xp_events': XPEvent.objects.filter(user=user).exclude(amount=0)[:6],
+    })
+
+
+@login_required
+def skills_view(request):
+    """Cây kỹ năng: 5 nhánh tính từ dữ liệu thật, kèm các mục tiêu đang theo đuổi."""
+    from productivity.models import Goal
+
+    from .skills import build_tree
+
+    goals = Goal.objects.filter(user=request.user, status__in=['not_started', 'in_progress']).order_by('-progress')[:6]
+    return render(request, 'core/skills.html', {'tree': build_tree(request.user), 'goals': goals})
+
+
+@login_required
+def settings_view(request):
+    """Hồ sơ, nhắc việc và mật khẩu. Mỗi khung là một form riêng, phân biệt bằng trường `form`."""
+    from django.contrib.auth import update_session_auth_hash
+
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    which = request.POST.get('form') if request.method == 'POST' else None
+    profile_form = ProfileForm(request.POST, request.FILES, instance=profile) if which == 'profile' \
+        else ProfileForm(instance=profile)
+    notify_form = NotificationForm(request.POST, instance=profile) if which == 'notify' \
+        else NotificationForm(instance=profile)
+    password_form = StyledPasswordChangeForm(request.user, request.POST) if which == 'password' \
+        else StyledPasswordChangeForm(request.user)
+
+    if which == 'profile' and profile_form.is_valid():
+        profile_form.save()
+        messages.success(request, "Đã lưu hồ sơ.")
+        return redirect('core:settings')
+    if which == 'notify' and notify_form.is_valid():
+        notify_form.save()
+        messages.success(request, "Đã lưu cài đặt nhắc việc.")
+        return redirect(reverse('core:settings') + '#notify')
+    if which == 'password' and password_form.is_valid():
+        password_form.save()
+        update_session_auth_hash(request, password_form.user)  # không bị đăng xuất sau khi đổi
+        messages.success(request, "Đã đổi mật khẩu.")
+        return redirect(reverse('core:settings') + '#password')
+
+    return render(request, 'core/settings.html', {
+        'profile_form': profile_form, 'notify_form': notify_form, 'password_form': password_form,
+        'has_feed': bool(profile.calendar_token),
+        'push_devices': request.user.push_subscriptions.count(),
+    })
