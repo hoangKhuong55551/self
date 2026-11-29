@@ -1,0 +1,33 @@
+{% load core_tags %}
+{% with current=request.resolver_match.url_name profile=user.profile %}
+<section class="profile-hero mb-3">
+    <a href="{% url 'core:settings' %}" class="profile-avatar" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">
+        {% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="">{% else %}<span>{{ user.username|slice:":1"|upper }}</span>{% endif %}
+    </a>
+    <div class="flex-grow-1 min-w-0">
+        <h2 class="fw-bold mb-0 text-truncate">{{ user.get_full_name|default:user.username }}</h2>
+        <div class="small text-muted text-truncate">@{{ user.username }}{% if profile.bio %} &bull; {{ profile.bio }}{% endif %}</div>
+        <div class="profile-level mt-2">
+            <span class="badge bg-primary-subtle text-primary fw-bold">Lv.{{ profile.level }}</span>
+            <div class="progress flex-grow-1" role="progressbar" aria-label="XP tới cấp tiếp theo" aria-valuenow="{{ profile.xp }}" aria-valuemin="0" aria-valuemax="{{ profile.xp_for_next_level }}">
+                <div class="progress-bar" style="width: {{ profile.xp_progress_percent|css_pct }}%;"></div>
+            </div>
+            <span class="small text-muted font-monospace text-nowrap">{{ profile.xp }} / {{ profile.xp_for_next_level }} XP</span>
+        </div>
+    </div>
+    <div class="profile-chips">
+        <span class="topbar-chip" title="Máu: giảm khi bỏ lỡ việc, hồi khi lên cấp"><i class="bi bi-heart-fill text-danger"></i><span><strong class="text-white">{{ profile.hp }}</strong> HP</span></span>
+        <span class="topbar-chip" title="Chuỗi thói quen dài nhất"><i class="bi bi-fire text-warning"></i><span><strong class="text-white">{{ profile.longest_streak }}</strong> ngày</span></span>
+    </div>
+</section>
+
+<nav class="finance-subnav mb-4" aria-label="Trang cá nhân">
+    <div class="shelf-tabs">
+        <a href="{% url 'core:profile' %}" class="shelf-tab {% if current == 'profile' %}active{% endif %}"><i class="bi bi-person-fill me-1"></i>Tổng quan</a>
+        <a href="{% url 'core:skills' %}" class="shelf-tab {% if current == 'skills' %}active{% endif %}"><i class="bi bi-diagram-3-fill me-1"></i>Cây kỹ năng</a>
+        <a href="{% url 'core:achievements' %}" class="shelf-tab {% if current == 'achievements' %}active{% endif %}"><i class="bi bi-award-fill me-1"></i>Thành tích</a>
+        <a href="{% url 'core:settings' %}" class="shelf-tab {% if current == 'settings' %}active{% endif %}"><i class="bi bi-gear-fill me-1"></i>Cài đặt</a>
+        <a href="{% url 'core:export' %}" class="shelf-tab {% if current == 'export' %}active{% endif %}"><i class="bi bi-cloud-arrow-down me-1"></i>Sao lưu</a>
+    </div>
+</nav>
+{% endwith %}

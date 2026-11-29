@@ -1,0 +1,79 @@
+"""Số liệu cho trang Cá nhân: các con số nổi bật, lưới hoạt động và huy hiệu mới nhất."""
+from datetime import timedelta
+
+from django.db.models import Count, Sum
+from django.db.models.functions import TruncDate
+from django.utils import timezone
+
+from . import achievements as counters
+from .models import UserAchievement, XPEvent
+
+ACTIVITY_WEEKS = 26
+
+
+def headline_stats(user):
+    """Các con số cộng dồn từ trước tới nay, mỗi con số dẫn về phân hệ của nó."""
+    from finance.models import WorkoutLog
+    from library.models import MediaItem
+
+    return [
+        {'label': 'Task đã xong', 'value': counters._tasks_done(user), 'icon': 'bi-check2-all',
+         'url_name': 'productivity:dashboard'},
+        {'label': 'Lượt check-in thói quen', 'value': counters._checkins(user), 'icon': 'bi-calendar2-check',
+         'url_name': 'productivity:habit_tracker'},
+        {'label': 'Giờ tập trung', 'value': counters._focus_hours(user), 'icon': 'bi-stopwatch',
+         'url_name': 'productivity:dashboard'},
+        {'label': 'Ghi chú', 'value': counters._notes(user), 'icon': 'bi-journal-text',
+         'url_name': 'academic:dashboard'},
+        {'label': 'Sách, phim, game đã xong', 'value': MediaItem.objects.filter(user=user, status='done').count(),
+         'icon': 'bi-collection-play', 'url_name': 'library:shelf'},
+        {'label': 'Buổi vận động', 'value': WorkoutLog.objects.filter(user=user).count(), 'icon': 'bi-activity',
+         'url_name': 'finance:workout_list'},
+    ]
+
+
+def activity_grid(user, today, weeks=ACTIVITY_WEEKS):
+    """Lưới kiểu GitHub: mỗi ô một ngày, đậm dần theo XP kiếm được trong ngày."""
+    start = today - timedelta(days=today.weekday() + 7 * (weeks - 1))
+    tz = timezone.get_current_timezone()
+    rows = (XPEvent.objects.filter(user=user, amount__gt=0, created_at__date__gte=start - timedelta(days=1))
+            .annotate(day=TruncDate('created_at', tzinfo=tz)).values('day')
+            .annotate(xp=Sum('amount'), n=Count('id')).order_by())
+    by_day = {r['day']: r['xp'] for r in rows if r['day'] and r['day'] >= start}
+
+    columns, month_labels, last_month = [], [], None
+    for w in range(weeks):
+        week_start = start + timedelta(weeks=w)
+        cells = []
+        for d in range(7):
+            day = week_start + timedelta(days=d)
+            if day > today:
+                cells.append(None)
+                continue
+            xp = by_day.get(day, 0)
+            level = 0 if not xp else 1 if xp < 15 else 2 if xp < 40 else 3 if xp < 80 else 4
+            cells.append({'date': day, 'xp': xp, 'level': level})
+        columns.append(cells)
+        month_labels.append(f'T{week_start.month}' if week_start.month != last_month else '')
+        last_month = week_start.month
+    if any(month_labels[1:3]):
+        month_labels[0] = ''
+
+    current = 0
+    day = today if by_day.get(today) else today - timedelta(days=1)
+    while by_day.get(day):
+        current += 1
+        day -= timedelta(days=1)
+    return {
+        'columns': columns, 'month_labels': month_labels, 'active_days': len(by_day),
+        'total_xp': sum(by_day.values()), 'current_streak': current, 'weeks': weeks,
+    }
+
+
+def recent_badges(user, limit=4):
+    out = []
+    for row in UserAchievement.objects.filter(user=user).order_by('-unlocked_at')[:limit]:
+        ach = counters.ACHIEVEMENTS_BY_CODE.get(row.code)
+        if ach:
+            out.append({'achievement': ach, 'unlocked_at': row.unlocked_at})
+    return out

@@ -177,10 +177,11 @@ def _restore_row(user, model, label, row, id_map, deferred, m2m_later, existing,
 
     if label == 'core.UserProfile':
         profile = model.objects.get_or_create(user=user)[0]
-        for name in ('xp', 'hp', 'level', 'longest_streak'):
+        names = ('xp', 'hp', 'level', 'longest_streak', 'bio', 'notify_digest', 'digest_hour', 'notify_weekly')
+        for name in names:
             if name in values:
                 setattr(profile, name, values[name])
-        profile.save(update_fields=['xp', 'hp', 'level', 'longest_streak'])
+        profile.save(update_fields=list(names))
         return profile.pk
 
     keys = MERGE_BY.get(label)

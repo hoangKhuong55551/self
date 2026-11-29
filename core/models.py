@@ -14,6 +14,12 @@ class UserProfile(models.Model):
         related_name='profile'
     )
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
+    bio = models.CharField(max_length=160, blank=True, default='', db_default='')
+
+    # --- Cài đặt nhắc việc (thông báo đẩy) ---
+    notify_digest = models.BooleanField(default=True, db_default=True)
+    digest_hour = models.PositiveSmallIntegerField(null=True, blank=True)  # bỏ trống: giờ mặc định của hệ thống
+    notify_weekly = models.BooleanField(default=True, db_default=True)
 
     # --- Gamification ---
     xp = models.PositiveIntegerField(default=0, help_text="Experience Points")
@@ -30,6 +36,10 @@ class UserProfile(models.Model):
 
     def __str__(self):
         return f"{self.user.username} (Lv.{self.level})"
+
+    @property
+    def effective_digest_hour(self):
+        return settings.REMINDER_DIGEST_HOUR if self.digest_hour is None else self.digest_hour
 
     @property
     def xp_for_next_level(self):

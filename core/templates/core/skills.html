@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Cây kỹ năng | Life OS{% endblock %}
+
+{% block content %}
+{% include "core/partials/profile_nav.html" %}
+
+<div class="row g-3">
+    <div class="col-xl-7">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-diagram-3-fill me-2 text-primary"></i>Cây kỹ năng</span>
+                <span class="small text-muted">Đã mở <strong class="text-white">{{ tree.unlocked }}</strong>/{{ tree.total }} nút</span>
+            </div>
+            <div class="card-body">
+                <div class="skill-tree" id="skillTree">
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                        {% for b in tree.branches %}{% for n in b.nodes %}
+                        <line x1="{{ n.from_x }}" y1="{{ n.from_y }}" x2="{{ n.x }}" y2="{{ n.y }}" class="{% if n.lit %}is-lit{% endif %}" style="--branch: {{ b.color }};"></line>
+                        {% endfor %}{% endfor %}
+                    </svg>
+                    <div class="skill-core" aria-hidden="true">
+                        {% if user.profile.avatar %}<img src="{{ user.profile.avatar.url }}" alt="">{% else %}<span>{{ user.username|slice:":1"|upper }}</span>{% endif %}
+                    </div>
+                    {% for b in tree.branches %}
+                    {% for n in b.nodes %}
+                    <button type="button" class="skill-node is-{{ n.state }}" style="left: {{ n.x }}%; top: {{ n.y }}%; --branch: {{ b.color }};"
+                            data-title="{{ n.title }}" data-desc="{{ n.description }}" data-branch="{{ b.title }}" data-state="{{ n.state }}"
+                            data-value="{{ n.value }}" data-target="{{ n.target }}" data-unit="{{ n.unit }}" data-percent="{{ n.percent }}"
+                            aria-label="{{ b.title }}: {{ n.title }}, {% if n.state == 'unlocked' %}đã mở{% elif n.state == 'next' %}đang chinh phục {{ n.value }}/{{ n.target }}{% else %}còn khoá{% endif %}">
+                        <i class="bi {% if n.state == 'locked' %}bi-lock-fill{% else %}{{ n.icon }}{% endif %}"></i>
+                    </button>
+                    {% endfor %}
+                    <a href="#branch-{{ b.code }}" class="skill-label" style="left: {{ b.label_x }}%; top: {{ b.label_y }}%; --branch: {{ b.color }};">{{ b.title }}</a>
+                    {% endfor %}
+                </div>
+                <div class="skill-detail mt-3" id="skillDetail" aria-live="polite">
+                    <span class="small text-muted"><i class="bi bi-hand-index me-1"></i>Bấm vào một nút để xem điều kiện mở. Nút sau chỉ mở khi nút trước đã mở.</span>
+                </div>
+                <div class="d-flex flex-wrap gap-3 small text-muted mt-3">
+                    <span><span class="skill-dot is-unlocked"></span> Đã mở</span>
+                    <span><span class="skill-dot is-next"></span> Đang chinh phục</span>
+                    <span><span class="skill-dot is-locked"></span> Còn khoá</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        {% for b in tree.branches %}
+        <div class="card mb-3 skill-branch" id="branch-{{ b.code }}" style="--branch: {{ b.color }};">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi {{ b.icon }} me-2" style="color: var(--branch);"></i>{{ b.title }}</span>
+                <a href="{% url b.url_name %}" class="small text-muted">{{ b.unlocked }}/{{ b.total }} <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for n in b.nodes %}
+                <div class="list-group-item today-row {% if n.state == 'locked' %}opacity-50{% endif %}">
+                    <span class="skill-step is-{{ n.state }}"><i class="bi {% if n.state == 'unlocked' %}bi-check-lg{% elif n.state == 'locked' %}bi-lock-fill{% else %}{{ n.icon }}{% endif %}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white">{{ n.title }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">{{ n.description }}</span>
+                        {% if n.state == 'next' %}
+                        <span class="progress mt-1" style="height: 5px;"><span class="progress-bar skill-bar" style="width: {{ n.percent }}%;"></span></span>
+                        {% endif %}
+                    </span>
+                    {% if n.state != 'unlocked' %}<span class="small text-muted font-monospace text-nowrap">{{ n.value }}/{{ n.target }}</span>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-bullseye me-2 text-success"></i>Nhánh riêng: mục tiêu bạn đang theo đuổi</span>
+        <a href="{% url 'productivity:goal_list' %}" class="small">Quản lý mục tiêu <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            {% for g in goals %}
+            <div class="col-md-6 col-xl-4">
+                <div class="d-flex justify-content-between gap-2 small">
+                    <span class="fw-semibold text-white text-truncate">{{ g.title }}</span>
+                    <span class="text-muted font-monospace">{{ g.progress|floatformat:0 }}%</span>
+                </div>
+                <div class="progress mt-1" style="height: 6px;"><div class="progress-bar" style="width: {{ g.progress|css_pct }}%; background: {{ g.color }};"></div></div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted small py-2">Chưa có mục tiêu nào đang chạy. Tạo một mục tiêu ở phân hệ Hiệu suất để nó hiện ở đây.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const detail = document.getElementById('skillDetail');
+    const nodes = document.querySelectorAll('.skill-node');
+    const STATE = { unlocked: 'Đã mở', next: 'Đang chinh phục', locked: 'Còn khoá: mở nút trước đó đã' };
+    function show(node) {
+        nodes.forEach(n => n.classList.toggle('is-selected', n === node));
+        const d = node.dataset;
+        detail.textContent = '';
+        const head = document.createElement('div');
+        head.className = 'd-flex justify-content-between gap-2';
+        const title = document.createElement('strong');
+        title.className = 'text-white';
+        title.textContent = d.branch + ' · ' + d.title;
+        const count = document.createElement('span');
+        count.className = 'small text-muted font-monospace text-nowrap';
+        count.textContent = d.value + '/' + d.target + ' ' + d.unit;
+        head.append(title, count);
+        const desc = document.createElement('div');
+        desc.className = 'small text-muted';
+        desc.textContent = d.desc + ' — ' + STATE[d.state];
+        const bar = document.createElement('div');
+        bar.className = 'progress mt-2';
+        bar.style.height = '6px';
+        const fill = document.createElement('div');
+        fill.className = 'progress-bar';
+        fill.style.width = d.percent + '%';
+        fill.style.background = getComputedStyle(node).getPropertyValue('--branch');
+        bar.append(fill);
+        detail.append(head, desc, bar);
+    }
+    nodes.forEach(n => n.addEventListener('click', () => show(n)));
+    const first = document.querySelector('.skill-node.is-next');
+    if (first) show(first);
+})();
+</script>
+{% endblock %}

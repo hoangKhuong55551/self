@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Cá nhân | Life OS{% endblock %}
+
+{% block content %}
+{% include "core/partials/profile_nav.html" %}
+
+<div class="row g-3 mb-3">
+    {% for s in stats %}
+    <div class="col-6 col-lg-4 col-xxl-2">
+        <a href="{% url s.url_name %}" class="kpi-card h-100 d-block text-decoration-none">
+            <span class="text-muted small"><i class="bi {{ s.icon }} me-1"></i>{{ s.label }}</span>
+            <div class="kpi-value">{{ s.value }}</div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-grid-3x3-gap-fill me-2 text-success"></i>Hoạt động {{ activity.weeks }} tuần gần đây</span>
+                <span class="small text-muted">{{ activity.active_days }} ngày có hoạt động &bull; +{{ activity.total_xp }} XP</span>
+            </div>
+            <div class="card-body">
+                <div class="heatmap-scroll">
+                    <div class="heatmap">
+                        <div class="heatmap-days">
+                            <span></span><span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span>
+                        </div>
+                        <div class="heatmap-body">
+                            <div class="heatmap-months">
+                                {% for label in activity.month_labels %}<span>{{ label }}</span>{% endfor %}
+                            </div>
+                            <div class="heatmap-grid">
+                                {% for column in activity.columns %}
+                                <div class="heatmap-col">
+                                    {% for cell in column %}
+                                    {% if cell %}
+                                    <span class="heatmap-cell lvl-{{ cell.level }}" title="{{ cell.date|date:'d/m/Y' }}: +{{ cell.xp }} XP"></span>
+                                    {% else %}
+                                    <span class="heatmap-cell is-future"></span>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-muted mt-3 mb-0">
+                    {% if activity.current_streak %}Bạn đang có chuỗi <strong class="text-white">{{ activity.current_streak }} ngày</strong> liên tiếp kiếm được XP.
+                    {% else %}Mỗi ô là một ngày, càng đậm càng nhiều XP. Hoàn thành một việc hôm nay để bắt đầu chuỗi mới.{% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-diagram-3-fill me-2 text-primary"></i>Cây kỹ năng</span>
+                <a href="{% url 'core:skills' %}" class="small">Xem cả cây <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for b in tree.branches %}
+                <a href="{% url 'core:skills' %}#branch-{{ b.code }}" class="list-group-item list-group-item-action skill-row" style="--branch: {{ b.color }};">
+                    <span class="skill-row-icon"><i class="bi {{ b.icon }}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-flex justify-content-between gap-2">
+                            <span class="small fw-semibold text-white">{{ b.title }}</span>
+                            <span class="small text-muted font-monospace">{{ b.unlocked }}/{{ b.total }}</span>
+                        </span>
+                        <span class="progress mt-1" style="height: 6px;"><span class="progress-bar skill-bar" style="width: {{ b.percent }}%;"></span></span>
+                        <span class="d-block text-dim text-truncate mt-1" style="font-size: 0.74rem;">
+                            {% if b.next %}Kế tiếp: {{ b.next.description }} ({{ b.next.value }}/{{ b.next.target }}){% else %}Đã mở hết nhánh này{% endif %}
+                        </span>
+                    </span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-award-fill me-2 text-warning"></i>Huy hiệu mới nhất</span>
+                <a href="{% url 'core:achievements' %}" class="small">{{ unlocked_count }}/{{ total_count }} <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for b in recent_badges %}
+                <div class="list-group-item today-row">
+                    <span class="mini-medal tier-{{ b.achievement.tier }}"><i class="bi {{ b.achievement.icon }}"></i></span>
+                    <span class="min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ b.achievement.title }}</span>
+                        <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">{{ b.achievement.description }} &bull; {{ b.unlocked_at|date:"d/m/Y" }}</span>
+                    </span>
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center text-muted small py-4">Chưa có huy hiệu nào. Hoàn thành task đầu tiên để mở huy hiệu “Khởi động”.</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-clock-history me-2 text-primary"></i>XP gần đây</div>
+            <div class="list-group list-group-flush">
+                {% for e in xp_events %}
+                <div class="list-group-item d-flex justify-content-between align-items-center py-2 gap-2">
+                    <div class="min-w-0">
+                        <div class="small fw-semibold text-white text-truncate">{{ e.reason|default:e.key }}</div>
+                        <div class="text-dim" style="font-size: 0.72rem;">{{ e.created_at|date:"H:i d/m/Y" }}</div>
+                    </div>
+                    <span class="badge bg-primary-subtle text-primary font-monospace">{% if e.amount > 0 %}+{% endif %}{{ e.amount }} XP</span>
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center text-muted small py-4">Chưa có XP nào được ghi.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -30,6 +30,10 @@ def due_reminders(user, now):
     local = timezone.localtime(now)
     today = local.date()
     out = []
+    profile = getattr(user, 'profile', None)
+    digest_hour = profile.effective_digest_hour if profile else settings.REMINDER_DIGEST_HOUR
+    want_digest = profile.notify_digest if profile else True
+    want_weekly = profile.notify_weekly if profile else True
 
     lead = timedelta(minutes=settings.REMINDER_MINUTES_BEFORE)
     timed = Task.objects.filter(
@@ -45,7 +49,7 @@ def due_reminders(user, now):
 
     # Sự kiện / deadline có đặt nhắc: trước giờ bắt đầu `remind_minutes` phút
     # (sự kiện cả ngày thì tính từ giờ gửi tóm tắt buổi sáng của ngày đó)
-    digest_time = time(settings.REMINDER_DIGEST_HOUR, 0)
+    digest_time = time(digest_hour, 0)
     for ev in Event.objects.filter(
         user=user, remind_minutes__isnull=False, is_done=False,
         date__range=[today - timedelta(days=1), today + timedelta(days=2)],
@@ -59,7 +63,7 @@ def due_reminders(user, now):
                         f'{when}{day_label}' + (f' · {ev.location}' if ev.location else ''),
                         reverse('core:calendar') + f'?view=day&d={ev.date.isoformat()}'))
 
-    if local.hour >= settings.REMINDER_DIGEST_HOUR:
+    if want_digest and local.hour >= digest_hour:
         lines = []
         todays = list(Event.objects.filter(user=user, date=today, is_done=False))
         if todays:
@@ -89,7 +93,7 @@ def due_reminders(user, now):
                 lines.append('🎯 ' + ' · '.join(q.title for q in quests))
             out.append((f'digest:{today}', '☀️ Hôm nay của bạn', '\n'.join(lines), reverse('core:dashboard')))
 
-    if local.weekday() == 6 and local.hour >= settings.WEEKLY_REVIEW_HOUR:
+    if want_weekly and local.weekday() == 6 and local.hour >= settings.WEEKLY_REVIEW_HOUR:
         from automation.insights import week_insights
         week_start = today - timedelta(days=6)
         notes = [n['text'] for n in week_insights(user, week_start)[:2]]

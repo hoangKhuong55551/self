@@ -1,8 +1,8 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import PasswordChangeForm, UserCreationForm
 
-from .models import Event, WeeklyReflection
+from .models import Event, UserProfile, WeeklyReflection
 
 User = get_user_model()
 
@@ -82,3 +82,103 @@ class EventForm(forms.ModelForm):
         if start and end and end <= start:
             self.add_error('end_time', 'Giờ kết thúc phải sau giờ bắt đầu.')
         return cleaned
+
+
+AVATAR_MAX_BYTES = 5 * 1024 * 1024
+AVATAR_SIDE = 320
+
+
+def process_avatar(upload):
+    """Kiểm tra đúng là ảnh, xoay theo EXIF, cắt vuông ở giữa, thu về 320px và lưu JPEG (bỏ hết EXIF)."""
+    from io import BytesIO
+
+    from django.core.files.base import ContentFile
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    if upload.size > AVATAR_MAX_BYTES:
+        raise forms.ValidationError('Ảnh tối đa 5 MB.')
+    try:
+        image = Image.open(upload)
+        image.load()
+    except (UnidentifiedImageError, OSError, ValueError):
+        raise forms.ValidationError('File không phải ảnh hợp lệ (JPG, PNG, WebP...).')
+    image = ImageOps.exif_transpose(image).convert('RGB')
+    image = ImageOps.fit(image, (AVATAR_SIDE, AVATAR_SIDE))
+    out = BytesIO()
+    image.save(out, 'JPEG', quality=85, optimize=True)
+    return ContentFile(out.getvalue(), name='avatar.jpg')
+
+
+class ProfileForm(forms.ModelForm):
+    """Hồ sơ: tên, email (trên User) cùng ảnh đại diện và lời giới thiệu (trên UserProfile)."""
+    first_name = forms.CharField(label='Họ và tên đệm', max_length=50, required=False,
+                                 widget=forms.TextInput(attrs={'class': 'form-control'}))
+    last_name = forms.CharField(label='Tên', max_length=50, required=False,
+                                widget=forms.TextInput(attrs={'class': 'form-control'}))
+    email = forms.EmailField(label='Email', required=False, widget=forms.EmailInput(attrs={'class': 'form-control'}))
+    avatar = forms.FileField(label='Ảnh đại diện', required=False,
+                             widget=forms.FileInput(attrs={'class': 'form-control', 'accept': 'image/*'}))
+    remove_avatar = forms.BooleanField(label='Gỡ ảnh đại diện hiện tại', required=False,
+                                       widget=forms.CheckboxInput(attrs={'class': 'form-check-input'}))
+
+    class Meta:
+        model = UserProfile
+        fields = ['bio']
+        labels = {'bio': 'Giới thiệu ngắn'}
+        widgets = {'bio': forms.TextInput(attrs={
+            'class': 'form-control', 'maxlength': 160, 'placeholder': 'VD: Sinh viên năm 3, đang học Django'})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        user = self.instance.user
+        for name in ('first_name', 'last_name', 'email'):
+            self.fields[name].initial = getattr(user, name)
+
+    def clean_avatar(self):
+        upload = self.cleaned_data.get('avatar')
+        return process_avatar(upload) if upload else None
+
+    def save(self, commit=True):
+        profile = super().save(commit=False)
+        user = profile.user
+        for name in ('first_name', 'last_name', 'email'):
+            setattr(user, name, self.cleaned_data[name])
+        user.save(update_fields=['first_name', 'last_name', 'email'])
+        new_avatar = self.cleaned_data.get('avatar')
+        if (new_avatar or self.cleaned_data.get('remove_avatar')) and profile.avatar:
+            profile.avatar.delete(save=False)
+        if new_avatar:
+            profile.avatar.save(f'u{user.pk}.jpg', new_avatar, save=False)
+        profile.save(update_fields=['bio', 'avatar'])
+        return profile
+
+
+class NotificationForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ['notify_digest', 'digest_hour', 'notify_weekly']
+        labels = {
+            'notify_digest': 'Tóm tắt buổi sáng', 'digest_hour': 'Giờ gửi tóm tắt',
+            'notify_weekly': 'Nhắc tổng kết tuần (tối Chủ nhật)',
+        }
+        widgets = {
+            'notify_digest': forms.CheckboxInput(attrs={'class': 'form-check-input', 'role': 'switch'}),
+            'notify_weekly': forms.CheckboxInput(attrs={'class': 'form-check-input', 'role': 'switch'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['digest_hour'] = forms.TypedChoiceField(
+            label='Giờ gửi tóm tắt', coerce=int, choices=[(h, f'{h:02d}:00') for h in range(5, 13)],
+            widget=forms.Select(attrs={'class': 'form-select'}))
+        # Chưa chọn giờ riêng: hiện giờ mặc định của hệ thống thay vì dòng đầu danh sách
+        self.initial['digest_hour'] = self.instance.effective_digest_hour
+
+
+class StyledPasswordChangeForm(PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'
+        # Form nằm giữa trang cài đặt: không tự nhảy con trỏ (và cuộn trang) xuống ô mật khẩu
+        self.fields['old_password'].widget.attrs.pop('autofocus', None)
