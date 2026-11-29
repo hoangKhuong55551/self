@@ -122,6 +122,8 @@ def check_grammar(path, data):
             err(path, f'thiếu {key}')
     if not isinstance(data.get('order'), int):
         err(path, 'thiếu order')
+    if data.get('level') not in (1, 2, 3):
+        err(path, 'level phải là 1, 2 hoặc 3')
     sections = data.get('sections') or []
     if len(sections) < 3:
         err(path, 'cần ít nhất 3 phần lý thuyết')
@@ -148,6 +150,19 @@ def check_grammar(path, data):
     for i, ex in enumerate(exercises):
         check_exercise(path, i, ex)
     stats['lessons'] += 1
+
+
+def check_mix(path, data):
+    if not text_ok(data.get('id')) or not text_ok(data.get('title')):
+        err(path, 'thiếu id/title')
+    if data.get('level') not in (1, 2, 3):
+        err(path, 'level phải là 1, 2 hoặc 3')
+    exercises = data.get('exercises') or []
+    if len(exercises) < 10:
+        err(path, f'cần ít nhất 10 câu, đang có {len(exercises)}')
+    for i, ex in enumerate(exercises):
+        check_exercise(path, i, ex)
+    stats['mix'] += len(exercises)
 
 
 def check_set(path, data):
@@ -217,6 +232,8 @@ def main(only=''):
                 seen[key] += 1
         elif top == 'grammar':
             check_grammar(path, data)
+        elif top == 'grammar_mix':
+            check_mix(path, data)
         elif top in ('reading', 'listening'):
             check_set(path, data)
         elif top == 'tests' and path.name != 'meta.json':

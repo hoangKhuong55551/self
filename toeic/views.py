@@ -159,6 +159,35 @@ def grammar_submit(request, lesson_id):
 
 
 @login_required
+def grammar_mix(request, level):
+    """Luyện trộn: 20 câu ngẫu nhiên từ mọi chủ đề của một chặng, có tính giờ."""
+    if level not in content.LEVELS:
+        raise Http404
+    refs, exercises = services.build_mix(level)
+    meta = content.SECTIONS[level]
+    here = reverse('toeic:grammar_mix', args=[level])
+    return render(request, 'toeic/grammar_practice.html', {
+        'lesson': {'title': f'Luyện trộn ngữ pháp · {meta["band"]}', 'exercises': exercises},
+        'submit_url': reverse('toeic:grammar_mix_submit', args=[level]) + '?refs=' + ','.join(refs),
+        'mix': True, 'back_url': reverse('toeic:grammar') + '#' + level, 'next_url': here,
+    })
+
+
+@login_required
+@require_POST
+def grammar_mix_submit(request, level):
+    if level not in content.LEVELS:
+        raise Http404
+    data = _payload(request)
+    refs = [r for r in request.GET.get('refs', '').split(',') if r][:60]
+    answers = data.get('answers')
+    if not isinstance(answers, list) or not refs or any(content.exercise_by_ref(r) is None for r in refs):
+        return JsonResponse({'ok': False, 'error': 'Thiếu câu trả lời.'}, status=400)
+    results = services.save_mix_result(request.user, level, refs, answers, _seconds(data))
+    return JsonResponse({'ok': True, 'results': results, 'correct': sum(results), 'total': len(results)})
+
+
+@login_required
 @require_POST
 def grammar_flag(request, lesson_id):
     """Gắn/bỏ sao một bài, hoặc đánh dấu đã đọc xong lý thuyết."""

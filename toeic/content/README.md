@@ -52,7 +52,7 @@ một từ có thể xuất hiện ở nhiều bộ.
 ## Ngữ pháp — `grammar/NN-slug.json`
 
 ```json
-{"id": "g09", "order": 9, "group": "Các thì", "title": "Thì hiện tại đơn & hiện tại tiếp diễn",
+{"id": "g09", "order": 9, "level": 1, "group": "Các thì", "title": "Thì hiện tại đơn & hiện tại tiếp diễn",
  "summary": "Một câu tóm tắt bài học.",
  "sections": [{"heading": "Cách dùng", "body": [
      {"t": "p", "text": "Đoạn văn."},
@@ -75,6 +75,17 @@ một từ có thể xuất hiện ở nhiều bộ.
 - `fill`: chỗ trống là `___`; `answers` liệt kê mọi đáp án chấp nhận được (không phân biệt hoa thường).
 - `error`: câu được chia thành 4 phần, `answer` là phần sai, `fix` là phần sửa lại.
 - `order`: `words` là các từ đã xáo trộn (viết thường, không dấu câu); `answers` là câu hoàn chỉnh.
+
+- `level`: chặng điểm của bài — 1 (0–300+), 2 (300–600), 3 (600–900+). Trang Ngữ pháp xếp bài theo chặng.
+
+### Câu trộn chủ đề — `grammar_mix/NN.json`
+
+```json
+{"id": "gx1", "level": 3, "title": "Ngữ pháp nâng cao · bộ 1", "exercises": [ ... ]}
+```
+
+Ngân hàng câu không gắn với bài lý thuyết nào, cùng định dạng `exercises` như trên. Chế độ **Luyện trộn** của mỗi
+chặng lấy ngẫu nhiên 20 câu: tối đa 14 câu từ ngân hàng của chặng đó, phần còn lại từ bài tập của các bài cùng chặng.
 
 ## Bộ câu hỏi — luyện Nghe, Đọc và đề thi
 

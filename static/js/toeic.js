@@ -367,6 +367,7 @@
     const body = root.querySelector('[data-role="body"]'), bar = root.querySelector('[data-role="progress"]');
     const kinds = { mcq: 'Trắc nghiệm', fill: 'Điền từ', error: 'Tìm lỗi sai', order: 'Sắp xếp câu' };
     const state = { index: 0, answers: exercises.map(() => ''), results: exercises.map(() => null), picked: [] };
+    let started = Date.now();
 
     const grade = (ex, a) => (ex.type === 'mcq' || ex.type === 'error') ? String(a) === String(ex.answer)
       : norm(a) !== '' && ex.answers.some(x => norm(x) === norm(a));
@@ -431,7 +432,8 @@
     }
     function finish() {
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu kết quả…</div>';
-      post(root.dataset.submit, { answers: state.answers }).then(d => {
+      const seconds = Math.round((Date.now() - started) / 1000);
+      post(root.dataset.submit, { answers: state.answers, seconds }).then(d => {
         if (!d.ok) throw new Error();
         const pct = Math.round(d.correct / d.total * 100);
         const wrong = d.results.map((ok, k) => ok ? null : k).filter(k => k !== null);
@@ -439,12 +441,12 @@
         body.innerHTML = `<div class="tq-result">
           <div class="tq-result-score ${pct >= 80 ? 'is-good' : pct >= 50 ? 'is-mid' : 'is-low'}">${pct}%</div>
           <h4 class="fw-bold mb-1">Đúng ${d.correct}/${d.total} câu</h4>
-          <p class="text-muted mb-3">${d.completed ? 'Bài học đã được đánh dấu hoàn thành.' : ''} Kết quả tốt nhất: ${d.best}/${d.total}.</p>
+          <p class="text-muted mb-3">${d.completed ? 'Bài học đã được đánh dấu hoàn thành.' : ''} ${d.best != null ? `Kết quả tốt nhất: ${d.best}/${d.total}.` : ''} Thời gian: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} · trung bình ${Math.round(seconds / d.total)} giây/câu.</p>
           ${wrong.length ? `<p class="small mb-2">Câu cần xem lại: ${wrong.map(k => `<button type="button" class="btn btn-sm btn-outline-danger me-1 mb-1" data-review="${k}">${k + 1}</button>`).join('')}</p>` : '<p class="small text-success">Không sai câu nào. Rất tốt!</p>'}
           <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-            <a class="btn btn-outline-secondary" href="${esc(root.dataset.lesson)}">Xem lại lý thuyết</a>
+            ${root.dataset.lesson ? `<a class="btn btn-outline-secondary" href="${esc(root.dataset.lesson)}">Xem lại lý thuyết</a>` : `<a class="btn btn-outline-secondary" href="${esc(root.dataset.list)}">Về danh sách bài</a>`}
             <button type="button" class="btn btn-outline-secondary" data-act="redo">Làm lại</button>
-            ${root.dataset.next ? `<a class="btn btn-primary" href="${esc(root.dataset.next)}">Bài tiếp theo <i class="bi bi-arrow-right ms-1"></i></a>` : `<a class="btn btn-primary" href="${esc(root.dataset.list)}">Về danh sách bài</a>`}
+            ${root.dataset.next ? `<a class="btn btn-primary" href="${esc(root.dataset.next)}">${esc(root.dataset.nextLabel || 'Bài tiếp theo')} <i class="bi bi-arrow-right ms-1"></i></a>` : `<a class="btn btn-primary" href="${esc(root.dataset.list)}">Về danh sách bài</a>`}
           </div></div>`;
       }).catch(() => { toast('Không lưu được kết quả, thử lại nhé.', 'danger'); enter(exercises.length - 1); });
     }
@@ -459,7 +461,7 @@
       else if (btn.dataset.act === 'check') check();
       else if (btn.dataset.act === 'prev') enter(i - 1);
       else if (btn.dataset.act === 'next') { if (i === exercises.length - 1) finish(); else enter(i + 1); }
-      else if (btn.dataset.act === 'redo') { state.answers = exercises.map(() => ''); state.results = exercises.map(() => null); enter(0); }
+      else if (btn.dataset.act === 'redo') { started = Date.now(); state.answers = exercises.map(() => ''); state.results = exercises.map(() => null); enter(0); }
     });
     root.addEventListener('input', e => { if (e.target.dataset.role === 'text') { state.answers[state.index] = e.target.value; const b = body.querySelector('[data-act="check"]'); if (b) b.disabled = !e.target.value.trim(); } });
     root.addEventListener('keydown', e => {

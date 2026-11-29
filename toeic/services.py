@@ -83,19 +83,54 @@ def save_lesson_result(user, lesson, answers):
     return progress, results
 
 
+MIX_SIZE = 20
+MIX_BANK_SHARE = 14      # chặng có ngân hàng câu riêng: lấy phần lớn từ ngân hàng, còn lại từ bài tập các bài
+
+
+def build_mix(level, size=MIX_SIZE):
+    """Chọn ngẫu nhiên các câu ngữ pháp của một chặng, trộn mọi chủ đề. Trả về (mã câu, câu hỏi)."""
+    bank = content.level_exercise_refs(level, 'bank')
+    lessons = content.level_exercise_refs(level, 'lesson')
+    refs = random.sample(bank, min(len(bank), MIX_BANK_SHARE, size))
+    refs += random.sample(lessons, min(len(lessons), size - len(refs)))
+    random.shuffle(refs)
+    return refs, [content.exercise_by_ref(r) for r in refs]
+
+
+def save_mix_result(user, level, refs, answers, seconds=0):
+    exercises = [content.exercise_by_ref(r) for r in refs]
+    answers = list(answers) + [''] * len(exercises)
+    results = [grade_exercise(ex, answers[i]) for i, ex in enumerate(exercises)]
+    band = content.SECTIONS[level]['band']
+    PracticeAttempt.objects.create(user=user, kind='grammar', ref=f'mix-{level}', title=f'Luyện trộn ngữ pháp · {band}',
+                                   correct=sum(results), total=len(results), seconds=max(0, min(seconds, 86400)))
+    return results
+
+
 def grammar_overview(user):
     progress = {p.lesson_id: p for p in LessonProgress.objects.filter(user=user)}
-    groups, order = {}, []
+    groups = {key: [] for key in content.LEVELS}
     for lesson in content.grammar_lessons():
-        item = {'lesson': lesson, 'progress': progress.get(lesson['id'])}
-        if lesson['group'] not in groups:
-            groups[lesson['group']] = []
-            order.append(lesson['group'])
-        groups[lesson['group']].append(item)
+        groups[content.level_key(lesson['level'])].append({'lesson': lesson, 'progress': progress.get(lesson['id'])})
     total = len(content.grammar_lessons())
     done = sum(1 for p in progress.values() if p.completed_at)
+    mixes = {r['ref']: r for r in PracticeAttempt.objects.filter(user=user, kind='grammar', ref__startswith='mix-')
+             .values('ref').annotate(times=Count('id'), correct=Sum('correct'), total=Sum('total'))}
+
+    def level_group(key):
+        meta, items = content.SECTIONS[key], groups[key]
+        finished = sum(1 for i in items if i['progress'] and i['progress'].completed_at)
+        mix = mixes.get(f'mix-{key}')
+        return {'key': key, 'title': meta['title'], 'band': meta['band'], 'name': meta['name'], 'tone': meta['tone'],
+                'level': meta['level'], 'items': items, 'done': finished, 'total': len(items),
+                'percent': round(finished / len(items) * 100) if items else 0,
+                'pool': len(content.level_exercise_refs(key, 'lesson')) + len(content.level_exercise_refs(key, 'bank')),
+                'advanced': len(content.level_exercise_refs(key, 'bank')),
+                'mix_times': mix['times'] if mix else 0,
+                'mix_percent': round(mix['correct'] / mix['total'] * 100) if mix and mix['total'] else None}
+
     return {
-        'groups': [{'title': g, 'items': groups[g]} for g in order],
+        'groups': [level_group(key) for key in content.LEVELS],
         'total': total, 'done': done, 'percent': round(done / total * 100) if total else 0,
         'starred': sum(1 for p in progress.values() if p.starred),
     }

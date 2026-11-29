@@ -9,6 +9,8 @@ urlpatterns = [
     path('history/', views.history, name='history'),
 
     path('grammar/', views.grammar_list, name='grammar'),
+    path('grammar/mix/<slug:level>/', views.grammar_mix, name='grammar_mix'),
+    path('grammar/mix/<slug:level>/submit/', views.grammar_mix_submit, name='grammar_mix_submit'),
     path('grammar/<slug:lesson_id>/', views.grammar_lesson, name='grammar_lesson'),
     path('grammar/<slug:lesson_id>/practice/', views.grammar_practice, name='grammar_practice'),
     path('grammar/<slug:lesson_id>/submit/', views.grammar_submit, name='grammar_submit'),

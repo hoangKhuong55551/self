@@ -5,13 +5,19 @@
 
 {% block content %}
 {% include 'toeic/partials/nav.html' %}
+{% if mix %}
+<div class="tq-stage" data-toeic="grammar" data-submit="{{ submit_url }}" data-lesson="" data-list="{{ back_url }}"
+     data-next="{{ next_url }}" data-next-label="Làm bộ trộn khác">
+    {% include 'toeic/partials/stage_head.html' with back_url=back_url back_label='Ngữ pháp' heading=lesson.title %}
+{% else %}
 {% url 'toeic:grammar_lesson' lesson.id as lesson_url %}
 <div class="tq-stage" data-toeic="grammar" data-submit="{{ submit_url }}" data-lesson="{{ lesson_url }}" data-list="{% url 'toeic:grammar' %}"
      data-next="{% if next %}{% url 'toeic:grammar_lesson' next.id %}{% endif %}">
     {% include 'toeic/partials/stage_head.html' with back_url=lesson_url back_label='Xem lại lý thuyết' heading=lesson.title %}
+{% endif %}
     <div class="card"><div class="card-body" data-role="body"></div></div>
 </div>
 {{ lesson.exercises|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.1"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.2"></script>{% endblock %}

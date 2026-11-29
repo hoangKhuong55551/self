@@ -87,6 +87,36 @@ def grammar_lesson(lesson_id):
     return next((lesson for lesson in grammar_lessons() if lesson['id'] == lesson_id), None)
 
 
+@lru_cache(maxsize=None)
+def grammar_mix_bank():
+    """Ngân hàng câu trộn chủ đề (không gắn với bài lý thuyết nào), dùng cho chế độ luyện trộn."""
+    return tuple(_read(p) for p in sorted((ROOT / 'grammar_mix').glob('*.json')))
+
+
+def level_key(level):
+    return f'lv{level}'
+
+
+@lru_cache(maxsize=None)
+def _exercise_index():
+    """Mã câu "<id bài hoặc bộ>.<thứ tự>" → (chặng, nguồn 'lesson'|'bank', câu hỏi)."""
+    index = {}
+    for kind, sources in (('lesson', grammar_lessons()), ('bank', grammar_mix_bank())):
+        for source in sources:
+            for i, exercise in enumerate(source['exercises']):
+                index[f"{source['id']}.{i}"] = (level_key(source['level']), kind, exercise)
+    return index
+
+
+def exercise_by_ref(ref):
+    found = _exercise_index().get(ref)
+    return found[2] if found else None
+
+
+def level_exercise_refs(level, kind):
+    return [ref for ref, (lv, k, _) in _exercise_index().items() if lv == level and k == kind]
+
+
 # ── Từ vựng ───────────────────────────────────────────────
 
 _BE = {'be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'}
@@ -278,5 +308,5 @@ def client_groups(groups, part=None, with_keys=True):
 
 
 def clear_cache():
-    for fn in (grammar_lessons, vocab_topics, _topic_index, word_index, practice_sets, dictations, tests):
+    for fn in (grammar_lessons, grammar_mix_bank, _exercise_index, vocab_topics, _topic_index, word_index, practice_sets, dictations, tests):
         fn.cache_clear()

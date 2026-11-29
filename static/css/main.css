@@ -2589,6 +2589,9 @@ a.tq-stat.is-link:hover { border-color: var(--glass-border-hover, rgba(var(--acc
 .tq-level-step { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
 .tq-level-band { display: block; font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--text-strong); font-variant-numeric: tabular-nums; }
 .tq-pick-details > summary { cursor: pointer; }
+.tq-level-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border: 1px solid var(--border-subtle); border-left: 4px solid #3b82f6; border-radius: 14px; background: var(--bg-surface-elevated); }
+.tq-level-head.is-success { border-left-color: #10b981; }
+.tq-level-head.is-danger { border-left-color: #ef4444; }
 
 .tq-split { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--bg-inset); }
 .tq-split .is-ok { background: var(--accent-emerald); }

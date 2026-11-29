@@ -6,7 +6,7 @@
 {% block content %}
 <div class="mb-3">
     <h2 class="fw-bold mb-1">📘 Ngữ pháp TOEIC</h2>
-    <p class="text-muted mb-0 small">Mỗi bài gồm lý thuyết, các bẫy hay gặp và bài tập. Học xong lý thuyết rồi làm bài tập thì bài được tính là hoàn thành.</p>
+    <p class="text-muted mb-0 small">Mỗi bài gồm lý thuyết, các bẫy hay gặp và bài tập. Các bài chia theo 3 chặng điểm; mỗi chặng có chế độ luyện trộn mọi chủ đề, có tính giờ.</p>
 </div>
 {% include 'toeic/partials/nav.html' %}
 
@@ -24,7 +24,14 @@
 </div></div>
 
 {% for group in overview.groups %}
-<h5 class="fw-bold mb-3 mt-4">{{ group.title }}</h5>
+<div class="tq-level-head is-{{ group.tone }} mt-4 mb-3" id="{{ group.key }}">
+    <div class="flex-grow-1 min-w-0">
+        <div class="tq-level-step">Chặng {{ group.level }} · {{ group.name }}</div>
+        <h5 class="fw-bold mb-1">{{ group.title }}</h5>
+        <div class="small text-dim">Xong {{ group.done }}/{{ group.total }} bài · {{ group.pool }} câu luyện{% if group.advanced %}, gồm {{ group.advanced }} câu nâng cao trộn chủ đề{% endif %}{% if group.mix_times %} · đã luyện trộn {{ group.mix_times }} lần, đúng {{ group.mix_percent }}%{% endif %}</div>
+    </div>
+    <a class="btn btn-sm btn-outline-primary text-nowrap" href="{% url 'toeic:grammar_mix' group.key %}"><i class="bi bi-shuffle me-1"></i>Luyện trộn 20 câu</a>
+</div>
 <div class="row g-3">
     {% for item in group.items %}
     <div class="col-md-6 col-xl-4">
@@ -44,7 +51,7 @@
                 {% else %}
                 <span class="badge text-bg-secondary">Chưa học</span>
                 {% endif %}
-                <span class="small text-dim">{{ item.lesson.exercises|length }} bài tập</span>
+                <span class="small text-dim">{{ item.lesson.exercises|length }} bài tập · {{ item.lesson.group }}</span>
                 <form method="post" action="{% url 'toeic:grammar_flag' item.lesson.id %}" class="ms-auto">
                     {% csrf_token %}<input type="hidden" name="action" value="star"><input type="hidden" name="next" value="{{ request.get_full_path }}">
                     <button class="tq-star {% if item.progress.starred %}is-on{% endif %}" title="Gắn sao để xem lại sau" aria-label="Gắn sao"><i class="bi {% if item.progress.starred %}bi-star-fill{% else %}bi-star{% endif %}"></i></button>

@@ -121,6 +121,31 @@ class GrammarTests(Base):
         self.assertEqual([i['lesson']['id'] for g in done for i in g['items']], [lid])
         self.assertNotContains(self.client.get(reverse('toeic:grammar') + '?show=todo'), f'/grammar/{lid}/"')
 
+    def test_levels_and_mixed_practice(self):
+        groups = self.client.get(reverse('toeic:grammar')).context['overview']['groups']
+        self.assertEqual([(g['key'], g['total']) for g in groups], [('lv1', 9), ('lv2', 11), ('lv3', 4)])
+        self.assertEqual(groups[2]['advanced'], 60)
+        for level in content.LEVELS:
+            refs, exercises = services.build_mix(level)
+            self.assertEqual((len(refs), len(set(refs)), len(exercises)), (20, 20, 20))
+        self.assertEqual(sum(r.startswith('gx') for r in services.build_mix('lv3')[0]), 14)
+        page = self.client.get(reverse('toeic:grammar_mix', args=['lv3']))
+        self.assertContains(page, 'Luyện trộn ngữ pháp · 600–900+')
+        self.assertEqual(self.client.get(reverse('toeic:grammar_mix', args=['topics'])).status_code, 404)
+        refs = ['gx1.0', 'gx1.25', 'g19.0']
+        key = [content.exercise_by_ref(r) for r in refs]
+        answers = [str(key[0]['answer']), '3', '']
+        url = reverse('toeic:grammar_mix_submit', args=['lv3']) + '?refs=' + ','.join(refs)
+        data = self.post_json(url, {'answers': answers, 'seconds': 95}).json()
+        self.assertEqual((data['results'], data['correct'], data['total']), ([True, False, False], 1, 3))
+        attempt = PracticeAttempt.objects.get(user=self.user, ref='mix-lv3')
+        self.assertEqual((attempt.kind, attempt.correct, attempt.total, attempt.seconds), ('grammar', 1, 3, 95))
+        self.assertFalse(LessonProgress.objects.filter(user=self.user).exists())
+        bad = reverse('toeic:grammar_mix_submit', args=['lv3']) + '?refs=khong.1'
+        self.assertEqual(self.post_json(bad, {'answers': ['0']}).status_code, 400)
+        lv3 = self.client.get(reverse('toeic:grammar')).context['overview']['groups'][2]
+        self.assertEqual((lv3['mix_times'], lv3['mix_percent']), (1, 33))
+
     def test_star_toggle_and_filter(self):
         lid = self.lesson['id']
         url = reverse('toeic:grammar_flag', args=[lid])
