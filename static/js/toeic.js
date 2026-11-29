@@ -536,89 +536,181 @@
 
   // ── Ôn từ vựng ─────────────────────────────────────────────
   function initQuiz(root) {
-    const first = readData('toeicData'), body = root.querySelector('[data-role="body"]'), bar = root.querySelector('[data-role="progress"]');
-    if (!first.length) return;
-    const queue = first.slice(), results = [], seen = {}, wrongWords = [];
-    let current = null, answered = false, done = 0;
-    const prompts = { en2vi: 'Chọn nghĩa đúng của từ', vi2en: 'Chọn từ tiếng Anh có nghĩa', type: 'Gõ từ tiếng Anh có nghĩa', listen: 'Nghe và gõ lại từ bạn nghe được' };
+    const words = readData('toeicData'), body = root.querySelector('[data-role="body"]'), bar = root.querySelector('[data-role="progress"]');
+    if (!words || !words.length) return;
+    const bad = new Set(), steps = [];
+    // Chia thành các nhóm tối đa 5 từ; mỗi nhóm: nối nghĩa → sắp xếp chữ cái → điền chỗ trống
+    const groups = Math.ceil(words.length / 5), per = Math.ceil(words.length / groups);
+    for (let i = 0; i < words.length; i += per) {
+      const batch = words.slice(i, i + per);
+      if (batch.length > 1) steps.push({ kind: 'match', words: batch });
+      batch.forEach(w => steps.push({ kind: 'scramble', w }));
+      batch.forEach(w => { if (w.cloze) steps.push({ kind: 'cloze', w }); });
+    }
+    let index = -1, step = null;
+    const isLetter = ch => /[a-z]/i.test(ch);
+    const prompts = { match: 'Nối nghĩa tiếng Việt với từ tiếng Anh', scramble: 'Sắp xếp các chữ cái thành từ đúng', cloze: 'Điền từ còn thiếu vào chỗ trống' };
 
-    function render(feedback) {
-      const q = current;
-      bar.style.width = (done / first.length * 100) + '%';
-      root.querySelector('[data-role="count"]').textContent = `${Math.min(done + 1, first.length)}/${first.length}`;
-      let html = `<div class="tq-kind">${prompts[q.kind]}${q.retry ? ' · ôn lại' : ''}</div>`;
-      if (q.kind === 'en2vi') html += `<div class="tq-quiz-word">${esc(q.w)} <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-act="say" ${speech.ok ? '' : 'hidden'}><i class="bi bi-volume-up"></i></button></div><div class="tq-card-ipa mb-3">${esc(q.ipa)}</div>`;
-      else if (q.kind === 'listen') html += `<div class="text-center mb-3"><button type="button" class="btn btn-primary btn-lg rounded-circle tq-listen-btn" data-act="say"><i class="bi bi-volume-up-fill"></i></button><p class="small text-dim mt-2 mb-0">Bấm để nghe lại</p></div>`;
-      else html += `<div class="tq-quiz-word is-vi">${esc(q.vi)}</div><p class="small text-dim mb-3">(${esc(q.pos)})${q.kind === 'type' ? ` · bắt đầu bằng “${esc(q.w[0])}”, ${q.w.length} chữ cái` : ''}</p>`;
-      if (q.options) {
-        html += '<div class="tq-options">' + q.options.map((o, i) => {
-          let cls = 'tq-option';
-          if (feedback) cls += i === q.answer ? ' is-correct' : (feedback.given === i ? ' is-wrong' : '');
-          return `<button type="button" class="${cls}" data-pick="${i}" ${feedback ? 'disabled' : ''}><span class="tq-letter">${LETTERS[i]}</span><span class="tq-option-text">${esc(o)}</span></button>`;
-        }).join('') + '</div>';
-      } else {
-        html += `<input type="text" class="form-control tq-input ${feedback ? (feedback.ok ? 'is-valid' : 'is-invalid') : ''}" data-role="text" value="${feedback ? esc(feedback.given) : ''}" placeholder="Gõ từ rồi nhấn Enter" autocomplete="off" autocapitalize="off" spellcheck="false" ${feedback ? 'readonly' : ''}>`;
-      }
-      if (feedback) {
-        html += `<div class="tq-explain ${feedback.ok ? 'is-ok' : 'is-bad'}"><div class="fw-semibold mb-1">${feedback.ok ? '<i class="bi bi-check-circle-fill me-1"></i>Chính xác' : '<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng · từ này được đưa vào mục Dễ quên'}</div>
-          <div><strong>${esc(q.w)}</strong> <span class="text-dim">${esc(q.ipa)}</span> — ${esc(q.vi)}</div><div class="small mt-1">${esc(q.ex)}</div><div class="small text-dim">${esc(q.ex_vi)}</div></div>
-          <div class="tq-actions"><button type="button" class="btn btn-primary px-4" data-act="next">${queue.length ? 'Tiếp theo' : 'Xem tổng kết'} <i class="bi bi-arrow-right ms-1"></i></button></div>`;
-      } else if (!q.options) {
-        html += '<div class="tq-actions"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-primary px-4" data-act="check">Kiểm tra</button></div>';
-      }
-      body.innerHTML = html;
-      const input = body.querySelector('[data-role="text"]');
-      if (input && !feedback) input.focus();
-      const nextBtn = body.querySelector('[data-act="next"]');
-      if (nextBtn) nextBtn.focus();
+    function wordCard(w, ok, note) {
+      return `<div class="tq-explain ${ok ? 'is-ok' : 'is-bad'}"><div class="fw-semibold mb-1">${ok ? '<i class="bi bi-check-circle-fill me-1"></i>Chính xác' : '<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng · từ này được đưa vào mục Dễ quên'}</div>
+        ${note ? `<div class="mb-1">${note}</div>` : ''}
+        <div><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)} <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-act="say" ${speech.ok ? '' : 'hidden'}><i class="bi bi-volume-up"></i></button></div>
+        <div class="small mt-1">${esc(w.ex)}</div><div class="small text-dim">${esc(w.ex_vi)}</div></div>`;
+    }
+    const nextButton = () => `<div class="tq-actions justify-content-end"><button type="button" class="btn btn-primary px-4" data-act="next">${index + 1 < steps.length ? 'Tiếp theo' : 'Xem tổng kết'} <i class="bi bi-arrow-right ms-1"></i></button></div>`;
+
+    function renderMatch() {
+      const s = step, all = s.done.size === s.words.length;
+      const item = (w, side) => {
+        let cls = 'tq-option tq-match-item';
+        if (s.done.has(w.id)) cls += ' is-correct';
+        else if (s.flash && s.flash[side] === w.id) cls += ' is-wrong';
+        else if (s.pick[side] === w.id) cls += ' is-chosen';
+        return `<button type="button" class="${cls}" data-side="${side}" data-id="${esc(w.id)}" ${s.done.has(w.id) || s.flash ? 'disabled' : ''}>${side === 'vi' ? esc(w.vi) : `<strong>${esc(w.w)}</strong>`}</button>`;
+      };
+      return `<p class="small text-dim mb-3">Bấm một nghĩa ở cột trái rồi bấm từ tương ứng ở cột phải.</p>
+        <div class="tq-match"><div class="tq-match-col">${s.words.map(w => item(w, 'vi')).join('')}</div><div class="tq-match-col">${s.right.map(w => item(w, 'en')).join('')}</div></div>
+        ${all ? `<div class="tq-explain is-ok"><i class="bi bi-check-circle-fill me-1"></i>Đã nối xong ${s.words.length} cặp${s.errors ? ` · nối nhầm ${s.errors} lần` : ', không nhầm lần nào'}.</div>${nextButton()}` : ''}`;
+    }
+    function renderScramble() {
+      const s = step, w = s.w;
+      let slot = 0;
+      const slots = s.pattern.map(ch => {
+        if (!isLetter(ch)) return `<span class="tq-slot is-fixed">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`;
+        const tile = s.placed[slot], at = slot++;
+        return `<button type="button" class="tq-slot ${tile != null ? 'is-filled' : ''} ${s.result ? (s.result.ok ? 'is-ok' : 'is-bad') : ''}" data-slot="${at}" ${s.result || tile == null ? 'disabled' : ''}>${tile != null ? esc(s.tiles[tile]) : ''}</button>`;
+      }).join('');
+      const tiles = s.tiles.map((ch, i) => `<button type="button" class="tq-tile" data-tile="${i}" ${s.result || s.placed.includes(i) ? 'disabled' : ''}>${esc(ch)}</button>`).join('');
+      return `<div class="tq-quiz-word is-vi">${esc(w.vi)}</div><p class="small text-dim mb-3">(${esc(w.pos)}) · bấm các chữ cái theo đúng thứ tự, hoặc gõ bằng bàn phím</p>
+        <div class="tq-slots">${slots}</div><div class="tq-tiles">${tiles}</div>
+        ${s.result ? wordCard(w, s.result.ok) + nextButton() : '<div class="tq-actions"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-outline-secondary" data-act="clear">Xoá hết</button></div>'}`;
+    }
+    function renderCloze() {
+      const s = step, w = s.w, c = w.cloze, r = s.result;
+      const input = `<input type="text" class="tq-cloze-input ${r ? (r.ok ? 'is-ok' : 'is-bad') : ''}" data-role="text" value="${r ? esc(r.given) : esc(s.draft || '')}" size="${Math.max(c.answer.length + 2, 8)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${r ? 'readonly' : ''}>`;
+      return `<div class="tq-cloze">${esc(c.before)}${input}${esc(c.after)}</div>
+        <p class="small text-dim mb-0">Gợi ý nghĩa: <strong>${esc(w.vi)}</strong> (${esc(w.pos)})</p>
+        ${s.hint ? '<p class="small text-warning mt-2 mb-0"><i class="bi bi-lightbulb me-1"></i>Đúng từ rồi, nhưng cần đổi dạng của từ cho hợp với câu. Thử lại nhé.</p>' : ''}
+        ${r ? wordCard(w, r.ok, r.ok ? '' : `Đáp án: <strong>${esc(c.answer)}</strong>`) + nextButton() : '<div class="tq-actions"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-primary px-4" data-act="check">Kiểm tra</button></div>'}`;
+    }
+    function render() {
+      bar.style.width = (index / steps.length * 100) + '%';
+      root.querySelector('[data-role="count"]').textContent = `Bước ${index + 1}/${steps.length} · ${words.length} từ`;
+      const html = step.kind === 'match' ? renderMatch() : step.kind === 'scramble' ? renderScramble() : renderCloze();
+      body.innerHTML = `<div class="tq-kind">${prompts[step.kind]}</div>${html}`;
+      const input = body.querySelector('[data-role="text"]'), next = body.querySelector('[data-act="next"]');
+      if (next) next.focus();
+      else if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
     }
     function advance() {
-      current = queue.shift();
-      answered = false;
-      if (!current) { finish(); return; }
+      index++;
+      step = steps[index];
+      if (!step) { finish(); return; }
+      if (step.kind === 'match') Object.assign(step, { right: shuffle(step.words), pick: {}, done: new Set(), errors: 0, flash: null });
+      else if (step.kind === 'scramble') {
+        const pattern = step.w.w.split(''), letters = pattern.filter(isLetter);
+        let tiles = shuffle(letters);
+        for (let i = 0; i < 5 && letters.length > 1 && tiles.join('') === letters.join(''); i++) tiles = shuffle(letters);
+        Object.assign(step, { pattern, letters, tiles, placed: new Array(letters.length).fill(null), result: null });
+      } else Object.assign(step, { result: null, hint: false, draft: '' });
       render();
-      if (current.kind === 'listen') sayWord(current.w);
     }
-    function answer(given) {
-      if (answered) return;
-      answered = true;
-      const q = current, ok = q.options ? given === q.answer : norm(given) === norm(q.w);
-      if (!seen[q.id]) { seen[q.id] = true; results.push({ id: q.id, ok }); done++; if (!ok) wrongWords.push(q); }
-      if (!ok && !q.retry) queue.push(Object.assign({}, q, { retry: true }));   // sai thì hỏi lại ở cuối phiên
-      render({ ok, given });
-      if (q.kind !== 'listen' && speech.ok) sayWord(q.w);
+
+    function pickMatch(side, id) {
+      const s = step;
+      if (s.flash) return;
+      s.pick[side] = s.pick[side] === id ? null : id;
+      if (s.pick.vi && s.pick.en) {
+        if (s.pick.vi === s.pick.en) { s.done.add(s.pick.vi); s.pick = {}; }
+        else {
+          bad.add(s.pick.vi); bad.add(s.pick.en);
+          s.errors++;
+          s.flash = { vi: s.pick.vi, en: s.pick.en };
+          s.pick = {};
+          setTimeout(() => { if (step === s) { s.flash = null; render(); } }, 650);
+        }
+      }
+      render();
     }
+    function finishScramble(ok) {
+      const s = step;
+      if (!ok) { bad.add(s.w.id); s.placed = s.letters.map((ch, i) => i); s.tiles = s.letters.slice(); }
+      s.result = { ok };
+      render();
+      if (speech.ok) sayWord(s.w.w);
+    }
+    function placeTile(i) {
+      const s = step, at = s.placed.indexOf(null);
+      if (s.result || at < 0 || s.placed.includes(i)) return;
+      s.placed[at] = i;
+      if (s.placed.includes(null)) { render(); return; }
+      finishScramble(s.placed.map(t => s.tiles[t]).join('').toLowerCase() === s.letters.join('').toLowerCase());
+    }
+    function typeLetter(key) {
+      const s = step;
+      if (key === 'Backspace') {
+        let last = -1;
+        s.placed.forEach((t, i) => { if (t != null) last = i; });
+        if (last >= 0) { s.placed[last] = null; render(); }
+        return;
+      }
+      const i = s.tiles.findIndex((ch, t) => ch.toLowerCase() === key.toLowerCase() && !s.placed.includes(t));
+      if (i >= 0) placeTile(i);
+    }
+    function checkCloze(given, gaveUp) {
+      const s = step, target = norm(s.w.cloze.answer), typed = norm(given);
+      if (s.result || (!gaveUp && !typed)) return;
+      const ok = typed === target;
+      if (!ok && !gaveUp && !s.hint && typed === norm(s.w.w)) { s.hint = true; s.draft = given; render(); return; }
+      if (!ok) bad.add(s.w.id);
+      s.result = { ok, given };
+      render();
+      if (speech.ok) sayWord(s.w.w);
+    }
+
     function finish() {
       speech.stop();
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu kết quả…</div>';
-      post(root.dataset.submit, { results }).then(d => {
+      const wrongWords = words.filter(w => bad.has(w.id));
+      post(root.dataset.submit, { results: words.map(w => ({ id: w.id, ok: !bad.has(w.id) })) }).then(d => {
         if (!d.ok) throw new Error();
         const pct = d.total ? Math.round(d.correct / d.total * 100) : 0;
         bar.style.width = '100%';
+        root.querySelector('[data-role="count"]').textContent = `${words.length} từ`;
         body.innerHTML = `<div class="tq-result">
           <div class="tq-result-score ${pct >= 80 ? 'is-good' : pct >= 50 ? 'is-mid' : 'is-low'}">${pct}%</div>
-          <h4 class="fw-bold mb-1">Đúng ${d.correct} · Sai ${d.total - d.correct}</h4>
+          <h4 class="fw-bold mb-1">Đúng ${d.correct} từ · Sai ${d.total - d.correct} từ</h4>
           <div class="tq-split mb-3"><span class="is-ok" style="width:${pct}%"></span><span class="is-bad" style="width:${100 - pct}%"></span></div>
-          <p class="text-muted small mb-3">Đúng ${pct}% · sai ${100 - pct}% trong ${d.total} từ.</p>
+          <p class="text-muted small mb-3">Một từ được tính đúng khi bạn làm đúng cả 3 dạng bài của từ đó. Đúng ${pct}% · sai ${100 - pct}% trong ${d.total} từ.</p>
           ${wrongWords.length ? `<div class="text-start mb-3"><div class="small fw-semibold mb-1">Đã đưa vào mục Dễ quên:</div>${wrongWords.map(w => `<div class="tq-wrong-word"><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)}</div>`).join('')}</div>` : '<p class="small text-success">Không sai từ nào.</p>'}
           <div class="d-flex flex-wrap justify-content-center gap-2">
             <a class="btn btn-outline-secondary" href="${esc(root.dataset.home)}">Về trang từ vựng</a>
+            <a class="btn btn-outline-secondary" href="${esc(root.dataset.setup)}">Chọn phần khác</a>
             ${wrongWords.length ? `<a class="btn btn-outline-danger" href="${esc(root.dataset.hard)}">Ôn từ dễ quên</a>` : ''}
             <a class="btn btn-primary" href="${esc(location.href)}">Ôn lượt nữa</a></div></div>`;
       }).catch(() => toast('Không lưu được kết quả, thử lại nhé.', 'danger'));
     }
+
     root.addEventListener('click', e => {
       const btn = e.target.closest('button');
-      if (!btn || !root.contains(btn)) return;
-      if (btn.dataset.pick != null) answer(Number(btn.dataset.pick));
-      else if (btn.dataset.act === 'say') sayWord(current.w);
-      else if (btn.dataset.act === 'check') answer(body.querySelector('[data-role="text"]').value);
-      else if (btn.dataset.act === 'giveup') answer('');
-      else if (btn.dataset.act === 'next') advance();
+      if (!btn || !root.contains(btn) || !step) return;
+      const act = btn.dataset.act;
+      if (act === 'next') advance();
+      else if (act === 'say') sayWord(step.w.w);
+      else if (btn.dataset.side) pickMatch(btn.dataset.side, btn.dataset.id);
+      else if (btn.dataset.tile != null) placeTile(Number(btn.dataset.tile));
+      else if (btn.dataset.slot != null) { step.placed[Number(btn.dataset.slot)] = null; render(); }
+      else if (act === 'clear') { step.placed.fill(null); render(); }
+      else if (act === 'giveup') { if (step.kind === 'scramble') finishScramble(false); else checkCloze(body.querySelector('[data-role="text"]').value, true); }
+      else if (act === 'check') checkCloze(body.querySelector('[data-role="text"]').value, false);
     });
-    root.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && e.target.dataset.role === 'text' && !answered) { e.preventDefault(); if (e.target.value.trim()) answer(e.target.value); }
-    });
+    const onKey = e => {
+      if (!step || !root.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (step.kind === 'cloze' && e.key === 'Enter' && e.target.dataset && e.target.dataset.role === 'text' && !step.result) { e.preventDefault(); checkCloze(e.target.value, false); }
+      else if (step.kind === 'scramble' && !step.result && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Backspace' || /^[a-z]$/i.test(e.key))) { e.preventDefault(); typeLetter(e.key); }
+    };
+    document.addEventListener('keydown', onKey);
+    cleanups.push(() => document.removeEventListener('keydown', onKey));
     advance();
   }
 
@@ -701,8 +793,55 @@
         }).catch(() => toast('Không lưu được, thử lại nhé.', 'danger'));
       }
     };
+    // Tick "đã học" bên cạnh từng từ, và chọn chủ đề ở trang ôn tập
+    const setRow = (box, learned, d) => {
+      const row = box.closest('[data-word-row]');
+      if (!row) return;
+      row.querySelector('[data-role="badge"]').innerHTML = learned ? '<span class="badge text-bg-primary">Đã học</span>' : '<span class="badge text-bg-secondary">Chưa học</span>';
+      row.querySelector('[data-role="learned-only"]').hidden = !learned;
+      if (!learned) {
+        row.classList.remove('is-hard');
+        row.querySelector('[data-role="right"]').textContent = '0';
+        row.querySelector('[data-role="wrong"]').textContent = '0';
+        const star = row.querySelector('[data-star-word]');
+        star.classList.remove('is-on');
+        star.querySelector('i').className = 'bi bi-star';
+      }
+      const count = document.querySelector('[data-role="learned-count"]'), fill = document.querySelector('[data-role="learned-bar"]');
+      if (count && d.topic_learned != null) {
+        count.textContent = d.topic_learned;
+        if (fill) fill.style.width = Math.min(100, d.topic_learned / Number(count.dataset.total || 1) * 100) + '%';
+      }
+    };
+    const countPicked = form => {
+      const out = form.querySelector('[data-role="picked"]');
+      if (out) out.textContent = form.querySelectorAll('input[name="topic"]:checked').length;
+      form.querySelectorAll('[data-check-all]').forEach(all => {
+        const group = [...form.querySelectorAll(`[data-check-group="${all.dataset.checkAll}"]`)], on = group.filter(c => c.checked).length;
+        all.checked = on === group.length && on > 0;
+        all.indeterminate = on > 0 && on < group.length;
+      });
+    };
+    const onChange = e => {
+      const box = e.target;
+      if (box.dataset && box.dataset.learnWord) {
+        const learned = box.checked;
+        box.disabled = true;
+        post(box.dataset.url, { id: box.dataset.learnWord, learned }).then(d => {
+          if (!d.ok) throw new Error();
+          setRow(box, learned, d);
+        }).catch(() => { box.checked = !learned; toast('Không lưu được, thử lại nhé.', 'danger'); }).finally(() => { box.disabled = false; });
+        return;
+      }
+      const form = box.closest && box.closest('[data-review-setup]');
+      if (!form) return;
+      if (box.dataset.checkAll) form.querySelectorAll(`[data-check-group="${box.dataset.checkAll}"]`).forEach(c => { c.checked = box.checked; });
+      countPicked(form);
+    };
     document.addEventListener('click', onClick);
-    cleanups.push(() => document.removeEventListener('click', onClick));
+    document.addEventListener('change', onChange);
+    document.querySelectorAll('[data-review-setup]').forEach(countPicked);
+    cleanups.push(() => { document.removeEventListener('click', onClick); document.removeEventListener('change', onChange); });
   }
 
   function boot() {

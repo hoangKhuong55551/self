@@ -17,6 +17,7 @@ urlpatterns = [
     path('vocab/', views.vocab_home, name='vocab'),
     path('vocab/review/', views.vocab_review, name='vocab_review'),
     path('vocab/star/', views.word_star, name='word_star'),
+    path('vocab/learned/', views.word_learned, name='word_learned'),
     path('vocab/list/<slug:scope>/', views.vocab_words, name='vocab_words'),
     path('vocab/<slug:topic_id>/', views.vocab_topic, name='vocab_topic'),
     path('vocab/<slug:topic_id>/learn/', views.vocab_learn, name='vocab_learn'),

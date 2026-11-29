@@ -148,54 +148,43 @@ def record_answer(user, word_id, is_correct, today=None):
     return progress
 
 
-def _quiz_words(user, scope, topic_id, section):
+def unmark_learned(user, word_id):
+    """Bỏ dấu đã học của một từ: xoá tiến độ của từ đó."""
+    return WordProgress.objects.filter(user=user, word_id=word_id).delete()[0]
+
+
+def _quiz_words(user, scope, topic_ids, section):
     index = content.word_index()
-    mine = WordProgress.objects.filter(user=user)
     today = timezone.localdate()
+    if section in content.SECTIONS:
+        in_section = [t['id'] for t in content.section_topics(section)]
+        topic_ids = [t for t in topic_ids if t in in_section] if topic_ids else in_section
+    if scope == 'topic':                                  # mọi từ của các chủ đề đã chọn, kể cả từ chưa học
+        words = [w for t in topic_ids for w in (content.vocab_topic(t) or {}).get('words', [])]
+        random.shuffle(words)
+        return words
+    mine = WordProgress.objects.filter(user=user)
+    if topic_ids:
+        mine = mine.filter(topic_id__in=topic_ids)
     if scope == 'hard':
-        ids = list(mine.filter(hard=True).order_by('due').values_list('word_id', flat=True))
+        mine = mine.filter(hard=True).order_by('due')
     elif scope == 'due':
-        ids = list(mine.filter(due__lte=today).order_by('due', 'box').values_list('word_id', flat=True))
+        mine = mine.filter(due__lte=today).order_by('due', 'box')
     elif scope == 'starred':
-        ids = list(mine.filter(starred=True).values_list('word_id', flat=True))
-    elif scope == 'topic' and topic_id:
-        topic = content.vocab_topic(topic_id)
-        ids = [w['id'] for w in topic['words']] if topic else []
-        random.shuffle(ids)
+        mine = mine.filter(starred=True)
     else:
-        query = mine
-        if section:
-            query = query.filter(topic_id__startswith=f'{section}-')
-        ids = list(query.order_by('due', 'box').values_list('word_id', flat=True))
-    return [index[i] for i in ids if i in index]
+        mine = mine.order_by('due', 'box')
+    return [index[i] for i in mine.values_list('word_id', flat=True) if i in index]
 
 
-def build_quiz(user, scope='due', topic_id='', section='', size=QUIZ_SIZE):
-    """Bộ câu hỏi ôn từ vựng: chọn nghĩa, chọn từ, gõ từ, nghe rồi gõ."""
-    words = _quiz_words(user, scope, topic_id, section)[:size]
-    by_topic = {t['id']: t['words'] for t in content.vocab_topics()}
-    questions = []
-    for i, word in enumerate(words):
-        pool = [w for w in by_topic[word['topic_id']] if w['id'] != word['id']]
-        single = ' ' not in word['w'].strip()
-        kinds = ['en2vi', 'vi2en', 'type', 'listen'] if single else ['en2vi', 'vi2en']
-        kind = kinds[i % len(kinds)]
-        question = {'id': word['id'], 'kind': kind, 'w': word['w'], 'pos': word['pos'], 'ipa': word['ipa'],
-                    'vi': word['vi'], 'ex': word['ex'], 'ex_vi': word['ex_vi']}
-        if kind in ('en2vi', 'vi2en'):
-            key = 'vi' if kind == 'en2vi' else 'w'
-            seen, distractors = {word[key].lower()}, []
-            for other in random.sample(pool, len(pool)):
-                if other[key].lower() not in seen:
-                    seen.add(other[key].lower())
-                    distractors.append(other[key])
-                if len(distractors) == 3:
-                    break
-            options = distractors + [word[key]]
-            random.shuffle(options)
-            question.update(options=options, answer=options.index(word[key]))
-        questions.append(question)
-    return questions
+def build_quiz(user, scope='due', topic_id='', section='', size=QUIZ_SIZE, topics=()):
+    """Các từ cần ôn. Mỗi từ được kiểm tra bằng 3 dạng ở phía trình duyệt: nối nghĩa, sắp xếp chữ cái,
+    điền vào chỗ trống (`cloze` là None nếu câu ví dụ không tách được chỗ trống)."""
+    topic_ids = list(dict.fromkeys(t for t in [topic_id, *topics] if t))
+    words = _quiz_words(user, scope, topic_ids, section)[:size]
+    random.shuffle(words)
+    keys = ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi', 'cloze')
+    return [{k: word[k] for k in keys} for word in words]
 
 
 def save_quiz_result(user, results):

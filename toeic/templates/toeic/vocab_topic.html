@@ -19,8 +19,8 @@
 </div>
 
 <div class="card mb-4"><div class="card-body">
-    <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Đã học {{ learned }}/{{ words|length }} từ</span><span class="text-dim">{{ percent }}%</span></div>
-    <div class="tq-progress-bar"><span style="width: {{ percent|css_pct }}%"></span></div>
+    <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Đã học <span data-role="learned-count" data-total="{{ words|length }}">{{ learned }}</span>/{{ words|length }} từ</span><span class="text-dim">Tick vào ô bên trái mỗi từ khi bạn đã học xong</span></div>
+    <div class="tq-progress-bar"><span data-role="learned-bar" style="width: {{ percent|css_pct }}%"></span></div>
 </div></div>
 
 <div class="card"><div class="card-body">
@@ -33,4 +33,4 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.1"></script>{% endblock %}
