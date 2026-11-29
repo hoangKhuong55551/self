@@ -8,6 +8,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent / 'content'
 
 SECTIONS = {
+    # Ba chặng theo mức điểm: bộ từ lấy từ NAVSEnglish (xem content/README.md)
+    'lv1': {'title': 'TOEIC 0–300+', 'short': '0–300+', 'icon': 'bi-1-circle', 'level': 1, 'band': '0–300+',
+            'name': 'Mất gốc → Nền tảng', 'tone': 'success',
+            'intro': 'Từ nền tảng cho người mất gốc: từ loại cơ bản, đời sống, văn phòng và tranh Part 1.'},
+    'lv2': {'title': 'TOEIC 300–600', 'short': '300–600', 'icon': 'bi-2-circle', 'level': 2, 'band': '300–600',
+            'name': 'Trung cấp công sở', 'tone': 'primary',
+            'intro': 'Từ vựng công sở trung cấp theo các tình huống hay gặp trong đề thi.'},
+    'lv3': {'title': 'TOEIC 600–900+', 'short': '600–900+', 'icon': 'bi-3-circle', 'level': 3, 'band': '600–900+',
+            'name': 'Cao cấp', 'tone': 'danger',
+            'intro': 'Từ nâng cao: nhóm đồng nghĩa, phrasal verb, collocation và từ học thuật để bứt điểm.'},
     'lc': {'title': 'Từ vựng Listening', 'short': 'LC', 'icon': 'bi-headphones',
            'intro': 'Từ và cụm từ hay nghe thấy ở Part 1–4.'},
     'rc': {'title': 'Từ vựng Reading', 'short': 'RC', 'icon': 'bi-book',
@@ -77,6 +87,36 @@ def grammar_lesson(lesson_id):
     return next((lesson for lesson in grammar_lessons() if lesson['id'] == lesson_id), None)
 
 
+@lru_cache(maxsize=None)
+def grammar_mix_bank():
+    """Ngân hàng câu trộn chủ đề (không gắn với bài lý thuyết nào), dùng cho chế độ luyện trộn."""
+    return tuple(_read(p) for p in sorted((ROOT / 'grammar_mix').glob('*.json')))
+
+
+def level_key(level):
+    return f'lv{level}'
+
+
+@lru_cache(maxsize=None)
+def _exercise_index():
+    """Mã câu "<id bài hoặc bộ>.<thứ tự>" → (chặng, nguồn 'lesson'|'bank', câu hỏi)."""
+    index = {}
+    for kind, sources in (('lesson', grammar_lessons()), ('bank', grammar_mix_bank())):
+        for source in sources:
+            for i, exercise in enumerate(source['exercises']):
+                index[f"{source['id']}.{i}"] = (level_key(source['level']), kind, exercise)
+    return index
+
+
+def exercise_by_ref(ref):
+    found = _exercise_index().get(ref)
+    return found[2] if found else None
+
+
+def level_exercise_refs(level, kind):
+    return [ref for ref, (lv, k, _) in _exercise_index().items() if lv == level and k == kind]
+
+
 # ── Từ vựng ───────────────────────────────────────────────
 
 _BE = {'be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'}
@@ -94,6 +134,8 @@ _IRREGULAR = {
     'withdrawn': 'withdraw', 'undertook': 'undertake', 'overcame': 'overcome', 'fed': 'feed', 'hung': 'hang',
     'worn': 'wear', 'wore': 'wear', 'driven': 'drive', 'drove': 'drive', 'shown': 'show', 'lost': 'lose',
     'meant': 'mean', 'felt': 'feel', 'heard': 'hear', 'ridden': 'ride', 'rode': 'ride', 'spoke': 'speak',
+    'became': 'become', 'overrode': 'override', 'overridden': 'override', 'outshone': 'outshine',
+    'shrank': 'shrink', 'shrunk': 'shrink', 'underwent': 'undergo', 'undergone': 'undergo',
     'spoken': 'speak', 'hidden': 'hide', 'swept': 'sweep', 'slept': 'sleep', 'shook': 'shake', 'bound': 'bind',
 }
 _TOKEN = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*")
@@ -151,8 +193,16 @@ def vocab_topics():
     return tuple(topics)
 
 
+LEVELS = tuple(key for key, meta in SECTIONS.items() if meta.get('level'))
+
+
+@lru_cache(maxsize=None)
+def _topic_index():
+    return {t['id']: t for t in vocab_topics()}
+
+
 def vocab_topic(topic_id):
-    return next((t for t in vocab_topics() if t['id'] == topic_id), None)
+    return _topic_index().get(topic_id)
 
 
 def section_topics(section):
@@ -258,5 +308,5 @@ def client_groups(groups, part=None, with_keys=True):
 
 
 def clear_cache():
-    for fn in (grammar_lessons, vocab_topics, word_index, practice_sets, dictations, tests):
+    for fn in (grammar_lessons, grammar_mix_bank, _exercise_index, vocab_topics, _topic_index, word_index, practice_sets, dictations, tests):
         fn.cache_clear()

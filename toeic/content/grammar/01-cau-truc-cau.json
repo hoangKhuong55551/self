@@ -1,6 +1,7 @@
 {
   "id": "g01",
   "order": 1,
+  "level": 1,
   "group": "Từ loại & cấu trúc câu",
   "title": "Cấu trúc câu & thành phần câu",
   "summary": "Nắm 5 thành phần câu (S, V, O, C, M) và cách tìm động từ chính để biết ngay chỗ trống trong Part 5 cần danh từ, động từ, tính từ hay trạng từ.",

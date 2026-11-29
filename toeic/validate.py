@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / 'content'
 IMAGES = Path(__file__).resolve().parent.parent / 'static' / 'toeic' / 'p1'
-POS = {'n', 'v', 'adj', 'adv', 'prep', 'conj', 'phr', 'idiom'}
+POS = {'n', 'v', 'adj', 'adv', 'prep', 'conj', 'phr', 'idiom', 'pron', 'det', 'num', 'interj'}
+LEVEL_SECTIONS = {'lv1', 'lv2', 'lv3'}      # bộ từ theo mức điểm: số từ mỗi chủ đề không cố định
 BLOCKS = {'p': ['text'], 'formula': ['text'], 'list': ['items'], 'table': ['head', 'rows'],
           'example': ['en', 'vi'], 'tip': ['text'], 'warn': ['text']}
 DOC_KINDS = {'email', 'letter', 'memo', 'notice', 'article', 'ad', 'form', 'chat', 'schedule', 'review',
@@ -59,7 +60,13 @@ def check_vocab(path, data):
             err(path, f'thiếu {key}')
     words = data.get('words') or []
     need = 12 if section == 'topics' else 20
-    if len(words) != need:
+    if section in LEVEL_SECTIONS:
+        if len(words) < 5:
+            err(path, f'cần ít nhất 5 từ, đang có {len(words)}')
+        keys = [(w.get('w') or '').strip().lower() for w in words]
+        if len(set(keys)) != len(keys):
+            err(path, 'có từ lặp trong cùng chủ đề')
+    elif len(words) != need:
         err(path, f'cần {need} từ, đang có {len(words)}')
     for i, w in enumerate(words):
         for key in ('w', 'ipa', 'vi', 'ex', 'ex_vi'):
@@ -115,6 +122,8 @@ def check_grammar(path, data):
             err(path, f'thiếu {key}')
     if not isinstance(data.get('order'), int):
         err(path, 'thiếu order')
+    if data.get('level') not in (1, 2, 3):
+        err(path, 'level phải là 1, 2 hoặc 3')
     sections = data.get('sections') or []
     if len(sections) < 3:
         err(path, 'cần ít nhất 3 phần lý thuyết')
@@ -141,6 +150,19 @@ def check_grammar(path, data):
     for i, ex in enumerate(exercises):
         check_exercise(path, i, ex)
     stats['lessons'] += 1
+
+
+def check_mix(path, data):
+    if not text_ok(data.get('id')) or not text_ok(data.get('title')):
+        err(path, 'thiếu id/title')
+    if data.get('level') not in (1, 2, 3):
+        err(path, 'level phải là 1, 2 hoặc 3')
+    exercises = data.get('exercises') or []
+    if len(exercises) < 10:
+        err(path, f'cần ít nhất 10 câu, đang có {len(exercises)}')
+    for i, ex in enumerate(exercises):
+        check_exercise(path, i, ex)
+    stats['mix'] += len(exercises)
 
 
 def check_set(path, data):
@@ -210,6 +232,8 @@ def main(only=''):
                 seen[key] += 1
         elif top == 'grammar':
             check_grammar(path, data)
+        elif top == 'grammar_mix':
+            check_mix(path, data)
         elif top in ('reading', 'listening'):
             check_set(path, data)
         elif top == 'tests' and path.name != 'meta.json':
@@ -217,7 +241,7 @@ def main(only=''):
         elif top == 'dictation':
             check_dictation(path, data)
     for (section, word), count in seen.items():
-        if count > 1 and section != 'topics':   # mục chủ đề theo sách: một từ có thể thuộc hai bài
+        if count > 1 and section != 'topics' and section not in LEVEL_SECTIONS:   # mục theo sách/mức điểm: một từ có thể thuộc hai bài
             errors.append(f'vocab/{section}: từ "{word}" lặp {count} lần')
     for key in sorted(stats):
         print(f'{key}: {stats[key]}')

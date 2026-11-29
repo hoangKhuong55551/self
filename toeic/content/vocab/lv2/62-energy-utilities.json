@@ -1,0 +1,20 @@
+{"id": "lv2-62", "section": "lv2", "order": 62, "title": "Energy & Utilities", "title_vi": "Năng lượng & Tiện ích", "source": "https://navsenglish.com/kham-pha/825874",
+ "words": [
+  {"w": "electricity", "pos": "n", "ipa": "/ɪˌlɛkˈtrɪs.ɪ.ti/", "vi": "điện, điện năng", "ex": "Electricity prices rose sharply last quarter.", "ex_vi": "Giá điện tăng mạnh trong quý vừa qua."},
+  {"w": "consumption", "pos": "n", "ipa": "/kənˈsʌmp.ʃən/", "vi": "sự tiêu thụ, mức tiêu dùng", "ex": "Energy consumption increased during the winter months.", "ex_vi": "Mức tiêu thụ năng lượng tăng trong những tháng mùa đông."},
+  {"w": "meter", "pos": "n", "ipa": "/ˈmiː.t̬ɚ/", "vi": "đồng hồ đo (điện, nước, khí)", "ex": "The technician read the electricity meter monthly.", "ex_vi": "Kỹ thuật viên đọc đồng hồ điện hàng tháng."},
+  {"w": "outage", "pos": "n", "ipa": "/ˈaʊ.t̬ɪdʒ/", "vi": "sự mất điện, gián đoạn dịch vụ", "ex": "A power outage hit the building at noon.", "ex_vi": "Một sự cố mất điện xảy ra ở tòa nhà lúc trưa."},
+  {"w": "grid", "pos": "n", "ipa": "/ɡrɪd/", "vi": "lưới điện, mạng lưới phân phối điện", "ex": "The solar panels feed power back into the grid.", "ex_vi": "Các tấm pin mặt trời nạp điện trở lại lưới điện."},
+  {"w": "utility", "pos": "n", "ipa": "/juːˈtɪl.ɪ.ti/", "vi": "dịch vụ tiện ích công cộng (điện, nước, gas)", "ex": "The monthly utility bill includes electricity and water.", "ex_vi": "Hóa đơn tiện ích hàng tháng bao gồm điện và nước."},
+  {"w": "generator", "pos": "n", "ipa": "/ˈdʒɛn.ə.reɪ.t̬ɚ/", "vi": "máy phát điện", "ex": "The office uses a backup generator during power cuts.", "ex_vi": "Văn phòng sử dụng máy phát điện dự phòng khi mất điện."},
+  {"w": "efficiency", "pos": "n", "ipa": "/ɪˈfɪʃ.ən.si/", "vi": "hiệu quả, hiệu suất", "ex": "Upgrading equipment improved the plant's energy efficiency.", "ex_vi": "Nâng cấp thiết bị giúp cải thiện hiệu suất năng lượng của nhà máy."},
+  {"w": "kilowatt", "pos": "n", "ipa": "/ˈkɪl.ə.wɒt/", "vi": "kilowatt (đơn vị công suất điện)", "ex": "The solar system produces three kilowatts of power.", "ex_vi": "Hệ thống năng lượng mặt trời tạo ra ba kilowatt công suất."},
+  {"w": "transmission", "pos": "n", "ipa": "/trænsˈmɪʃ.ən/", "vi": "sự truyền tải (điện năng)", "ex": "Power transmission losses are reduced with new cables.", "ex_vi": "Hao hụt trong truyền tải điện được giảm thiểu nhờ dây cáp mới."},
+  {"w": "substation", "pos": "n", "ipa": "/ˈsʌbˌsteɪ.ʃən/", "vi": "trạm biến áp, trạm điện", "ex": "The substation was upgraded to handle higher loads.", "ex_vi": "Trạm biến áp được nâng cấp để chịu tải cao hơn."},
+  {"w": "voltage", "pos": "n", "ipa": "/ˈvoʊl.tɪdʒ/", "vi": "điện áp (volt)", "ex": "High voltage lines carry electricity across long distances.", "ex_vi": "Đường dây cao thế truyền điện qua quãng đường dài."},
+  {"w": "fluctuation", "pos": "n", "ipa": "/ˌflʌk.tʃuˈeɪ.ʃən/", "vi": "sự biến động, dao động (giá, điện áp)", "ex": "Energy price fluctuations affect the company's budget.", "ex_vi": "Biến động giá năng lượng ảnh hưởng đến ngân sách công ty."},
+  {"w": "fossil fuel", "pos": "n", "ipa": "/ˈfɒs.əl ˌfjuːəl/", "vi": "nhiên liệu hóa thạch (than, dầu, khí)", "ex": "Many power stations still rely on fossil fuels.", "ex_vi": "Nhiều nhà máy điện vẫn phụ thuộc vào nhiên liệu hóa thạch."},
+  {"w": "carbon footprint", "pos": "n", "ipa": "/ˈkɑːr.bən ˌfʊt.prɪnt/", "vi": "dấu chân carbon, lượng khí thải carbon của một hoạt động", "ex": "The firm pledged to cut its carbon footprint by half.", "ex_vi": "Công ty cam kết giảm một nửa dấu chân carbon của mình."},
+  {"w": "appliance", "pos": "n", "ipa": "/əˈplaɪ.əns/", "vi": "thiết bị điện gia dụng", "ex": "Energy-efficient appliances lower your monthly utility bill.", "ex_vi": "Thiết bị điện tiết kiệm năng lượng giảm hóa đơn tiện ích hàng tháng."},
+  {"w": "retrofit", "pos": "v", "ipa": "/ˈrɛt.rəʊˌfɪt/", "vi": "cải tạo, lắp thêm thiết bị mới vào công trình cũ", "ex": "The office was retrofitted with LED lighting to save energy.", "ex_vi": "Văn phòng được cải tạo bằng đèn LED để tiết kiệm năng lượng."}
+ ]}

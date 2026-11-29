@@ -1,0 +1,21 @@
+{"id": "lv2-61", "section": "lv2", "order": 61, "title": "Retail Operations", "title_vi": "Vận hành bán lẻ", "source": "https://navsenglish.com/kham-pha/782609",
+ "words": [
+  {"w": "storefront", "pos": "n", "ipa": "/ˈstɔːr.frʌnt/", "vi": "mặt tiền cửa hàng", "ex": "The storefront was renovated last month.", "ex_vi": "Mặt tiền cửa hàng đã được cải tạo tháng trước."},
+  {"w": "merchandise", "pos": "n", "ipa": "/ˈmɝː.tʃən.daɪz/", "vi": "hàng hóa (bày bán)", "ex": "The store displays new merchandise.", "ex_vi": "Cửa hàng trưng bày hàng hóa mới."},
+  {"w": "checkout", "pos": "n", "ipa": "/ˈtʃek.aʊt/", "vi": "quầy tính tiền; quá trình thanh toán", "ex": "The checkout line moved quickly today.", "ex_vi": "Hàng tại quầy tính tiền hôm nay di chuyển nhanh."},
+  {"w": "clearance", "pos": "n", "ipa": "/ˈklɪr.əns/", "vi": "hàng thanh lý; đợt giảm giá xả hàng", "ex": "The clearance sale ends on Friday.", "ex_vi": "Đợt thanh lý hàng kết thúc vào thứ Sáu."},
+  {"w": "signage", "pos": "n", "ipa": "/ˈsaɪ.nɪdʒ/", "vi": "hệ thống biển hiệu, bảng chỉ dẫn (trong cửa hàng)", "ex": "Clear signage helps customers find products easily.", "ex_vi": "Biển chỉ dẫn rõ ràng giúp khách tìm sản phẩm dễ dàng."},
+  {"w": "window display", "pos": "n", "ipa": "/ˈwɪn.doʊ dɪˈspleɪ/", "vi": "trưng bày tủ kính mặt tiền", "ex": "The holiday window display draws large crowds.", "ex_vi": "Tủ kính trưng bày mùa lễ thu hút đông đảo khách."},
+  {"w": "foot traffic", "pos": "n", "ipa": "/ˈfʊt ˌtræf.ɪk/", "vi": "lượng khách bộ hành, lưu lượng khách vào cửa hàng", "ex": "Weekend foot traffic doubled this season.", "ex_vi": "Lượng khách cuối tuần tăng gấp đôi mùa này."},
+  {"w": "retailer", "pos": "n", "ipa": "/ˈriː.teɪ.lər/", "vi": "nhà bán lẻ, người kinh doanh bán lẻ", "ex": "The retailer offers free delivery on weekends.", "ex_vi": "Nhà bán lẻ cung cấp giao hàng miễn phí vào cuối tuần."},
+  {"w": "outlet", "pos": "n", "ipa": "/ˈaʊt.lɛt/", "vi": "cửa hàng xả hàng (outlet); chi nhánh cửa hàng", "ex": "The brand opened a new outlet downtown.", "ex_vi": "Thương hiệu đã mở một cửa hàng outlet mới ở trung tâm."},
+  {"w": "display case", "pos": "n", "ipa": "/dɪˈspleɪ keɪs/", "vi": "tủ kính trưng bày (bên trong cửa hàng)", "ex": "Jewelry is kept in a locked display case.", "ex_vi": "Trang sức được giữ trong tủ kính có khóa."},
+  {"w": "point of sale", "pos": "n", "ipa": "/ˌpɔɪnt əv ˈseɪl/", "vi": "điểm bán hàng; hệ thống thanh toán tại quầy", "ex": "The point of sale system crashed during rush hour.", "ex_vi": "Hệ thống thanh toán tại quầy bị lỗi vào giờ cao điểm."},
+  {"w": "shelf space", "pos": "n", "ipa": "/ˈʃɛlf speɪs/", "vi": "diện tích kệ hàng (trong cửa hàng)", "ex": "The supplier negotiated for more shelf space.", "ex_vi": "Nhà cung cấp đàm phán để có thêm diện tích kệ hàng."},
+  {"w": "retail chain", "pos": "n", "ipa": "/ˈriː.teɪl tʃeɪn/", "vi": "chuỗi cửa hàng bán lẻ", "ex": "The retail chain expanded to five new cities.", "ex_vi": "Chuỗi cửa hàng bán lẻ mở rộng ra năm thành phố mới."},
+  {"w": "planogram", "pos": "n", "ipa": "/ˈplæn.ə.ɡræm/", "vi": "sơ đồ bố trí hàng trên kệ", "ex": "The planogram shows where each product should go.", "ex_vi": "Sơ đồ kệ hàng chỉ ra vị trí của từng sản phẩm."},
+  {"w": "end cap", "pos": "n", "ipa": "/ˈɛnd kæp/", "vi": "vị trí đầu kệ (khu trưng bày đặc biệt ở đầu dãy kệ)", "ex": "Promotional items are placed on end caps.", "ex_vi": "Hàng khuyến mãi được đặt ở vị trí đầu kệ."},
+  {"w": "loss leader", "pos": "n", "ipa": "/ˈlɒs ˌliː.dər/", "vi": "sản phẩm mồi (bán lỗ để thu hút khách)", "ex": "Milk is often used as a loss leader in supermarkets.", "ex_vi": "Sữa thường được dùng làm sản phẩm mồi tại siêu thị."},
+  {"w": "bulk purchase", "pos": "n", "ipa": "/ˈbʌlk ˈpɜːr.tʃəs/", "vi": "mua số lượng lớn (mua sỉ)", "ex": "Bulk purchases qualify for a 15% discount.", "ex_vi": "Mua số lượng lớn được giảm giá 15%."},
+  {"w": "loyalty program", "pos": "n", "ipa": "/ˈlɔɪ.əl.ti ˈproʊ.ɡræm/", "vi": "chương trình khách hàng thân thiết", "ex": "Members of the loyalty program earn points on purchases.", "ex_vi": "Thành viên chương trình tích điểm khi mua hàng."}
+ ]}

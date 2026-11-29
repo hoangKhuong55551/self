@@ -35,6 +35,11 @@ def _or_404(value):
     return value
 
 
+def _target_level(score):
+    """Chặng từ vựng ứng với điểm mục tiêu."""
+    return 'lv1' if score <= 300 else 'lv2' if score <= 600 else 'lv3'
+
+
 # ── Tổng quan ─────────────────────────────────────────────
 
 @login_required
@@ -81,6 +86,7 @@ def home(request):
     days_left = (profile.exam_date - today).days if profile.exam_date else None
     return render(request, 'toeic/home.html', {
         'profile': profile, 'summary': summary, 'todo': todo, 'days_left': days_left,
+        'levels': summary['levels'], 'target_level': _target_level(profile.target_score),
         'gap': profile.target_score - summary['best_test'].score if summary['best_test'] else None,
         'recent': PracticeAttempt.objects.filter(user=request.user)[:8],
     })
@@ -153,6 +159,35 @@ def grammar_submit(request, lesson_id):
 
 
 @login_required
+def grammar_mix(request, level):
+    """Luyện trộn: 20 câu ngẫu nhiên từ mọi chủ đề của một chặng, có tính giờ."""
+    if level not in content.LEVELS:
+        raise Http404
+    refs, exercises = services.build_mix(level)
+    meta = content.SECTIONS[level]
+    here = reverse('toeic:grammar_mix', args=[level])
+    return render(request, 'toeic/grammar_practice.html', {
+        'lesson': {'title': f'Luyện trộn ngữ pháp · {meta["band"]}', 'exercises': exercises},
+        'submit_url': reverse('toeic:grammar_mix_submit', args=[level]) + '?refs=' + ','.join(refs),
+        'mix': True, 'back_url': reverse('toeic:grammar') + '#' + level, 'next_url': here,
+    })
+
+
+@login_required
+@require_POST
+def grammar_mix_submit(request, level):
+    if level not in content.LEVELS:
+        raise Http404
+    data = _payload(request)
+    refs = [r for r in request.GET.get('refs', '').split(',') if r][:60]
+    answers = data.get('answers')
+    if not isinstance(answers, list) or not refs or any(content.exercise_by_ref(r) is None for r in refs):
+        return JsonResponse({'ok': False, 'error': 'Thiếu câu trả lời.'}, status=400)
+    results = services.save_mix_result(request.user, level, refs, answers, _seconds(data))
+    return JsonResponse({'ok': True, 'results': results, 'correct': sum(results), 'total': len(results)})
+
+
+@login_required
 @require_POST
 def grammar_flag(request, lesson_id):
     """Gắn/bỏ sao một bài, hoặc đánh dấu đã đọc xong lý thuyết."""
@@ -181,7 +216,24 @@ REVIEW_SCOPES = {'all': 'Từ đã học', 'topic': 'Mọi từ của chủ đ�
 
 @login_required
 def vocab_home(request):
-    return render(request, 'toeic/vocab_home.html', {'stats': services.vocab_stats(request.user)})
+    stats = services.vocab_stats(request.user)
+    profile, _ = ToeicProfile.objects.get_or_create(user=request.user)
+    return render(request, 'toeic/vocab_home.html', {
+        'stats': stats, 'levels': stats['levels'], 'target_level': _target_level(profile.target_score),
+    })
+
+
+@login_required
+def vocab_level(request, level):
+    """Một chặng theo mức điểm (0–300+, 300–600, 600–900+) với các bộ từ của chặng đó."""
+    if level not in content.LEVELS:
+        raise Http404
+    stats = services.vocab_stats(request.user)
+    section = next(s for s in stats['levels'] if s['key'] == level)
+    upcoming = next((t for t in section['topics'] if t['stat']['learned'] < t['stat']['total']), None)
+    return render(request, 'toeic/vocab_level.html', {
+        'stats': stats, 's': section, 'next_topic': upcoming,
+    })
 
 
 def _topic_words(user, topic):
@@ -198,6 +250,8 @@ def vocab_topic(request, topic_id):
     learned = sum(1 for w in words if w['progress'])
     return render(request, 'toeic/vocab_topic.html', {
         'topic': topic, 'section': content.SECTIONS[topic['section']], 'words': words, 'learned': learned,
+        'back_url': (reverse('toeic:vocab_level', args=[topic['section']]) if topic['section'] in content.LEVELS
+                     else reverse('toeic:vocab') + '#' + topic['section']),
         'percent': round(learned / len(words) * 100) if words else 0,
         'prev': siblings[index - 1] if index else None,
         'next': siblings[index + 1] if index + 1 < len(siblings) else None,

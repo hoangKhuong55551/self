@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}{{ s.title }} | Từ vựng TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+<a href="{% url 'toeic:vocab' %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Từ vựng</a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mt-2 mb-3">
+    <div>
+        <div class="small text-dim">Chặng {{ s.level }} · {{ s.name }}</div>
+        <h2 class="fw-bold mb-1">{{ s.title }}</h2>
+        <p class="text-muted mb-0 small">{{ s.intro }} {{ s.topics|length }} bộ từ · {{ s.stat.total }} từ.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        {% if next_topic %}<a class="btn btn-primary" href="{% url 'toeic:vocab_topic' next_topic.topic.id %}"><i class="bi bi-play-fill me-1"></i>{% if s.stat.learned %}Học tiếp{% else %}Bắt đầu{% endif %}: {{ next_topic.topic.title_vi|truncatechars:28 }}</a>{% endif %}
+        <a class="btn btn-outline-primary" href="{% url 'toeic:vocab_review' %}?scope=all&section={{ s.key }}"><i class="bi bi-arrow-repeat me-1"></i>Ôn từ đã học của chặng</a>
+    </div>
+</div>
+
+<div class="shelf-tabs mb-3">
+    {% for l in stats.levels %}
+    <a href="{% url 'toeic:vocab_level' l.key %}" class="shelf-tab {% if l.key == s.key %}active{% endif %}">{{ l.band }}</a>
+    {% endfor %}
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Từ đã học</span>
+        <span class="tq-stat-value">{{ s.stat.learned }}<small>/{{ s.stat.total }}</small></span>
+        <div class="tq-progress-bar mt-2"><span style="width: {{ s.stat.percent|css_pct }}%"></span></div>
+    </div></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Đã thuộc vững</span>
+        <span class="tq-stat-value">{{ s.stat.mastered }}<small> từ</small></span>
+        <span class="tq-stat-sub">{% if s.stat.answered %}Đúng {{ s.stat.correct_percent }}% khi ôn{% else %}Chưa ôn lần nào{% endif %}</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><a class="tq-stat is-link" href="{% url 'toeic:vocab_review' %}?scope=due&section={{ s.key }}">
+        <span class="tq-stat-label">Đến hạn ôn</span>
+        <span class="tq-stat-value">{{ s.stat.due }}<small> từ</small></span>
+        <span class="tq-stat-sub">{% if s.stat.due %}Bấm để ôn ngay{% else %}Không có từ nào đến hạn{% endif %}</span>
+    </a></div>
+    <div class="col-6 col-xl-3"><a class="tq-stat is-link" href="{% url 'toeic:vocab_review' %}?scope=hard&section={{ s.key }}">
+        <span class="tq-stat-label">Dễ quên</span>
+        <span class="tq-stat-value text-danger">{{ s.stat.hard }}<small> từ</small></span>
+        <span class="tq-stat-sub">Từ bạn từng trả lời sai</span>
+    </a></div>
+</div>
+
+<div class="card"><div class="card-body">
+    {% include 'toeic/partials/topic_grid.html' %}
+</div></div>
+{% endblock %}

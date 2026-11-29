@@ -9,6 +9,8 @@ urlpatterns = [
     path('history/', views.history, name='history'),
 
     path('grammar/', views.grammar_list, name='grammar'),
+    path('grammar/mix/<slug:level>/', views.grammar_mix, name='grammar_mix'),
+    path('grammar/mix/<slug:level>/submit/', views.grammar_mix_submit, name='grammar_mix_submit'),
     path('grammar/<slug:lesson_id>/', views.grammar_lesson, name='grammar_lesson'),
     path('grammar/<slug:lesson_id>/practice/', views.grammar_practice, name='grammar_practice'),
     path('grammar/<slug:lesson_id>/submit/', views.grammar_submit, name='grammar_submit'),
@@ -18,6 +20,7 @@ urlpatterns = [
     path('vocab/review/', views.vocab_review, name='vocab_review'),
     path('vocab/star/', views.word_star, name='word_star'),
     path('vocab/learned/', views.word_learned, name='word_learned'),
+    path('vocab/level/<slug:level>/', views.vocab_level, name='vocab_level'),
     path('vocab/list/<slug:scope>/', views.vocab_words, name='vocab_words'),
     path('vocab/<slug:topic_id>/', views.vocab_topic, name='vocab_topic'),
     path('vocab/<slug:topic_id>/learn/', views.vocab_learn, name='vocab_learn'),

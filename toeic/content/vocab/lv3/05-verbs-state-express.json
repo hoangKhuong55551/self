@@ -1,0 +1,22 @@
+{"id": "lv3-05", "section": "lv3", "order": 5, "title": "Verbs: State & Express", "title_vi": "Động từ \"phát ngôn\" nâng cao", "source": "https://navsenglish.com/kham-pha/499240",
+ "words": [
+  {"w": "assert", "pos": "v", "ipa": "/əˈsɜːrt/", "vi": "khẳng định, quả quyết", "ex": "The manager asserted that deadlines must be met.", "ex_vi": "Người quản lý khẳng định rằng phải đáp ứng các hạn chót."},
+  {"w": "articulate", "pos": "v", "ipa": "/ɑːrˈtɪk.jə.leɪt/", "vi": "diễn đạt rõ ràng", "ex": "She articulated the company's vision clearly.", "ex_vi": "Cô ấy diễn đạt rõ tầm nhìn của công ty."},
+  {"w": "convey", "pos": "v", "ipa": "/kənˈveɪ/", "vi": "truyền đạt, chuyển tải (thông điệp, cảm xúc)", "ex": "The report conveys the urgency of the situation.", "ex_vi": "Báo cáo truyền đạt sự cấp bách của tình hình."},
+  {"w": "imply", "pos": "v", "ipa": "/ɪmˈplaɪ/", "vi": "ám chỉ, ngụ ý", "ex": "His silence implied agreement with the proposal.", "ex_vi": "Sự im lặng của anh ấy ngụ ý đồng ý với đề xuất."},
+  {"w": "emphasize", "pos": "v", "ipa": "/ˈem.fə.saɪz/", "vi": "nhấn mạnh", "ex": "The director emphasized the need for budget cuts.", "ex_vi": "Giám đốc nhấn mạnh sự cần thiết phải cắt giảm ngân sách."},
+  {"w": "reiterate", "pos": "v", "ipa": "/riˈɪt.ə.reɪt/", "vi": "nhắc lại, lặp lại (để nhấn mạnh)", "ex": "The CEO reiterated the company's commitment to safety.", "ex_vi": "Giám đốc điều hành nhắc lại cam kết của công ty về an toàn."},
+  {"w": "elaborate", "pos": "v", "ipa": "/ɪˈlæb.ə.reɪt/", "vi": "trình bày chi tiết, giải thích thêm", "ex": "The presenter elaborated on the quarterly findings.", "ex_vi": "Người thuyết trình trình bày chi tiết về các phát hiện trong quý."},
+  {"w": "underscore", "pos": "v", "ipa": "/ˌʌn.dəˈskɔːr/", "vi": "nhấn mạnh, làm nổi bật (tầm quan trọng)", "ex": "The results underscore the need for better training.", "ex_vi": "Các kết quả nhấn mạnh sự cần thiết phải đào tạo tốt hơn."},
+  {"w": "recapitulate", "pos": "v", "ipa": "/ˌriː.kəˈpɪtʃ.ə.leɪt/", "vi": "tóm tắt lại, tổng kết lại", "ex": "Let me recapitulate the main points discussed today.", "ex_vi": "Hãy để tôi tóm tắt lại các điểm chính đã thảo luận hôm nay."},
+  {"w": "object", "pos": "v", "ipa": "/əbˈdʒekt/", "vi": "phản đối, lên tiếng phản đối", "ex": "Several board members objected to the cost increase.", "ex_vi": "Một số thành viên hội đồng phản đối việc tăng chi phí."},
+  {"w": "inquire", "pos": "v", "ipa": "/ɪnˈkwaɪər/", "vi": "hỏi thăm, tìm hiểu (lịch sự, trang trọng)", "ex": "She inquired about the status of her application.", "ex_vi": "Cô ấy hỏi về tình trạng đơn xin việc của mình."},
+  {"w": "brief", "pos": "v", "ipa": "/briːf/", "vi": "thông báo tóm tắt, cung cấp thông tin cần thiết", "ex": "The manager briefed staff before the client meeting.", "ex_vi": "Quản lý đã thông báo tóm tắt cho nhân viên trước cuộc họp với khách hàng."},
+  {"w": "advise", "pos": "v", "ipa": "/ədˈvaɪz/", "vi": "tư vấn, khuyên bảo (có chuyên môn)", "ex": "The consultant advised restructuring the supply chain.", "ex_vi": "Chuyên gia tư vấn khuyên nên tái cơ cấu chuỗi cung ứng."},
+  {"w": "voice", "pos": "v", "ipa": "/vɔɪs/", "vi": "bày tỏ, lên tiếng nói lên (ý kiến, mối lo)", "ex": "Employees voiced concerns about the restructuring.", "ex_vi": "Nhân viên bày tỏ lo ngại về việc tái cơ cấu."},
+  {"w": "divulge", "pos": "v", "ipa": "/daɪˈvʌldʒ/", "vi": "tiết lộ (thông tin riêng tư/bí mật)", "ex": "She refused to divulge the contents of the report.", "ex_vi": "Cô ấy từ chối tiết lộ nội dung của báo cáo."},
+  {"w": "affirm", "pos": "v", "ipa": "/əˈfɜːrm/", "vi": "xác nhận, khẳng định (điều đúng đắn)", "ex": "The spokesperson affirmed the company's commitment.", "ex_vi": "Người phát ngôn xác nhận cam kết của công ty."},
+  {"w": "confide", "pos": "v", "ipa": "/kənˈfaɪd/", "vi": "tâm sự, thổ lộ (điều riêng tư)", "ex": "She confided her concerns to her mentor.", "ex_vi": "Cô ấy thổ lộ những lo ngại của mình với người cố vấn."},
+  {"w": "attest", "pos": "v", "ipa": "/əˈtest/", "vi": "chứng thực, làm chứng", "ex": "The auditor attested to the accuracy of the records.", "ex_vi": "Kiểm toán viên chứng thực tính chính xác của hồ sơ."},
+  {"w": "solicit", "pos": "v", "ipa": "/səˈlɪs.ɪt/", "vi": "kêu gọi, tìm kiếm (ý kiến, đề xuất)", "ex": "The firm solicited feedback from all stakeholders.", "ex_vi": "Công ty kêu gọi phản hồi từ tất cả các bên liên quan."}
+ ]}

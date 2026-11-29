@@ -1,0 +1,22 @@
+{"id": "lv3-61", "section": "lv3", "order": 61, "title": "Abstract: Outcome", "title_vi": "Danh từ trừu tượng — Hệ quả", "source": "https://navsenglish.com/kham-pha/289168",
+ "words": [
+  {"w": "ramification", "pos": "n", "ipa": "/ˌræm.ɪ.fɪˈkeɪ.ʃən/", "vi": "hệ quả phức tạp, nhánh ảnh hưởng", "ex": "The policy change had unforeseen ramifications.", "ex_vi": "Thay đổi chính sách có những hệ quả không lường trước."},
+  {"w": "repercussion", "pos": "n", "ipa": "/ˌriː.pəˈkʌʃ.ən/", "vi": "hậu quả gián tiếp, dư chấn", "ex": "The scandal had repercussions across the industry.", "ex_vi": "Vụ bê bối gây ra dư chấn khắp ngành."},
+  {"w": "aftermath", "pos": "n", "ipa": "/ˈɑːf.tə.mæθ/", "vi": "hậu quả, thời kỳ sau biến cố", "ex": "The company restructured in the aftermath of the crisis.", "ex_vi": "Công ty tái cơ cấu sau hậu quả của cuộc khủng hoảng."},
+  {"w": "byproduct", "pos": "n", "ipa": "/ˈbaɪ.prɒd.ʌkt/", "vi": "sản phẩm phụ, hệ quả ngoài ý muốn", "ex": "Increased efficiency was a byproduct of automation.", "ex_vi": "Hiệu quả tăng là sản phẩm phụ của tự động hóa."},
+  {"w": "breakthrough", "pos": "n", "ipa": "/ˈbreɪk.θruː/", "vi": "đột phá, bước tiến quan trọng", "ex": "The R&D team announced a major breakthrough yesterday.", "ex_vi": "Nhóm R&D thông báo một đột phá lớn hôm qua."},
+  {"w": "upshot", "pos": "n", "ipa": "/ˈʌp.ʃɒt/", "vi": "kết quả cuối cùng, điều rút ra được", "ex": "The upshot of the review was a complete restructure.", "ex_vi": "Kết quả cuối cùng của đợt xem xét là tái cơ cấu toàn diện."},
+  {"w": "fallout", "pos": "n", "ipa": "/ˈfɔːl.aʊt/", "vi": "hệ quả tiêu cực, tác động lan rộng", "ex": "The data breach caused significant fallout for the brand.", "ex_vi": "Vụ rò rỉ dữ liệu gây ra hệ quả tiêu cực đáng kể cho thương hiệu."},
+  {"w": "windfall", "pos": "n", "ipa": "/ˈwɪnd.fɔːl/", "vi": "khoản lợi bất ngờ, may mắn đột xuất", "ex": "The tax rebate was an unexpected windfall for the firm.", "ex_vi": "Khoản hoàn thuế là một may mắn đột xuất cho công ty."},
+  {"w": "residue", "pos": "n", "ipa": "/ˈrez.ɪ.djuː/", "vi": "phần còn lại, dư lượng (nghĩa trừu tượng)", "ex": "A residue of distrust remained after the failed merger.", "ex_vi": "Sự không tin tưởng vẫn còn đọng lại sau vụ sáp nhập thất bại."},
+  {"w": "culmination", "pos": "n", "ipa": "/ˌkʌl.mɪˈneɪ.ʃən/", "vi": "đỉnh điểm, kết quả hội tụ của quá trình dài", "ex": "The award was the culmination of ten years of work.", "ex_vi": "Giải thưởng là đỉnh điểm của mười năm làm việc."},
+  {"w": "precipice", "pos": "n", "ipa": "/ˈpres.ɪ.pɪs/", "vi": "bờ vực, tình huống nguy cấp", "ex": "The firm stood on the precipice of bankruptcy last year.", "ex_vi": "Công ty đứng trên bờ vực phá sản năm ngoái."},
+  {"w": "upturn", "pos": "n", "ipa": "/ˈʌp.tɜːn/", "vi": "sự phục hồi, chiều hướng đi lên", "ex": "Analysts predicted an upturn in demand by Q3.", "ex_vi": "Các nhà phân tích dự báo sự phục hồi nhu cầu vào quý 3."},
+  {"w": "spinoff", "pos": "n", "ipa": "/ˈspɪn.ɒf/", "vi": "công ty tách ra, sản phẩm phái sinh", "ex": "The software spinoff became more profitable than its parent.", "ex_vi": "Công ty phần mềm tách ra trở nên có lãi hơn công ty mẹ."},
+  {"w": "backlash", "pos": "n", "ipa": "/ˈbæk.læʃ/", "vi": "phản ứng dữ dội, sự phản đối mạnh mẽ", "ex": "The price hike triggered a consumer backlash online.", "ex_vi": "Việc tăng giá gây ra phản ứng dữ dội từ người tiêu dùng trực tuyến."},
+  {"w": "reversal", "pos": "n", "ipa": "/rɪˈvɜː.səl/", "vi": "sự đảo ngược, bước thụt lùi", "ex": "The policy reversal surprised investors and analysts.", "ex_vi": "Sự đảo ngược chính sách làm ngạc nhiên các nhà đầu tư và phân tích."},
+  {"w": "impetus", "pos": "n", "ipa": "/ˈɪm.pɪ.təs/", "vi": "động lực thúc đẩy, xung lực", "ex": "The new regulation provided impetus for faster reform.", "ex_vi": "Quy định mới tạo động lực thúc đẩy cải cách nhanh hơn."},
+  {"w": "shortfall", "pos": "n", "ipa": "/ˈʃɔːt.fɔːl/", "vi": "sự thiếu hụt so với mục tiêu", "ex": "A revenue shortfall forced the firm to cut costs.", "ex_vi": "Sự thiếu hụt doanh thu buộc công ty phải cắt giảm chi phí."},
+  {"w": "overshoot", "pos": "n", "ipa": "/ˌəʊ.vəˈʃuːt/", "vi": "sự vượt mục tiêu, lố mức dự kiến", "ex": "An overshoot in costs triggered an urgent board review.", "ex_vi": "Sự vượt mức chi phí đã kích hoạt đợt xem xét khẩn cấp của hội đồng."},
+  {"w": "windback", "pos": "n", "ipa": "/ˈwɪnd.bæk/", "vi": "sự thu hẹp, rút lui có kiểm soát", "ex": "A gradual windback of subsidies was recommended.", "ex_vi": "Việc thu hẹp trợ cấp dần dần đã được khuyến nghị."}
+ ]}

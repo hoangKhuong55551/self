@@ -1,0 +1,22 @@
+{"id": "lv2-44", "section": "lv2", "order": 44, "title": "Tourism Services", "title_vi": "Dịch vụ du lịch", "source": "https://navsenglish.com/kham-pha/554790",
+ "words": [
+  {"w": "sightseeing", "pos": "n", "ipa": "/ˈsaɪtˌsiː.ɪŋ/", "vi": "tham quan danh lam thắng cảnh", "ex": "We spent the morning sightseeing downtown.", "ex_vi": "Chúng tôi dành buổi sáng tham quan trung tâm thành phố."},
+  {"w": "attraction", "pos": "n", "ipa": "/əˈtræk.ʃən/", "vi": "điểm thu hút, điểm tham quan", "ex": "The museum is a major tourist attraction.", "ex_vi": "Bảo tàng là điểm tham quan lớn."},
+  {"w": "destination", "pos": "n", "ipa": "/ˌdɛs.təˈneɪ.ʃən/", "vi": "điểm đến", "ex": "Paris is a popular destination for tourists.", "ex_vi": "Paris là một điểm đến nổi tiếng của du khách."},
+  {"w": "souvenir", "pos": "n", "ipa": "/ˌsuː.vəˈnɪər/", "vi": "quà lưu niệm", "ex": "She bought souvenirs for her family.", "ex_vi": "Cô ấy mua quà lưu niệm cho gia đình."},
+  {"w": "excursion", "pos": "n", "ipa": "/ɪkˈskɜːr.ʒən/", "vi": "chuyến đi ngắn ngày, chuyến tham quan", "ex": "We booked a day excursion to the island.", "ex_vi": "Chúng tôi đặt chuyến tham quan một ngày đến đảo."},
+  {"w": "brochure", "pos": "n", "ipa": "/broʊˈʃʊər/", "vi": "tập tài liệu quảng cáo, tờ gấp giới thiệu", "ex": "Please pick up a brochure at the front desk.", "ex_vi": "Vui lòng lấy tờ gấp tại quầy lễ tân."},
+  {"w": "scenic", "pos": "adj", "ipa": "/ˈsiː.nɪk/", "vi": "có cảnh đẹp, phong cảnh ngoạn mục", "ex": "The scenic route passes through the mountains.", "ex_vi": "Tuyến đường phong cảnh đi qua vùng núi."},
+  {"w": "landmark", "pos": "n", "ipa": "/ˈlænd.mɑːrk/", "vi": "địa danh nổi tiếng, công trình mang tính biểu tượng", "ex": "The Eiffel Tower is a famous landmark.", "ex_vi": "Tháp Eiffel là một địa danh nổi tiếng."},
+  {"w": "guided tour", "pos": "n", "ipa": "/ˌɡaɪ.dɪd ˈtʊər/", "vi": "tour có hướng dẫn viên", "ex": "Join a guided tour of the ancient city.", "ex_vi": "Tham gia tour có hướng dẫn viên tại thành phố cổ."},
+  {"w": "heritage", "pos": "n", "ipa": "/ˈher.ɪ.tɪdʒ/", "vi": "di sản văn hóa/lịch sử", "ex": "The city protects its cultural heritage carefully.", "ex_vi": "Thành phố bảo vệ di sản văn hóa cẩn thận."},
+  {"w": "complimentary ticket", "pos": "n", "ipa": "/ˌkɒm.plɪˈmen.tər.i ˈtɪk.ɪt/", "vi": "vé miễn phí, vé tặng", "ex": "Members receive two complimentary tickets annually.", "ex_vi": "Hội viên nhận hai vé miễn phí mỗi năm."},
+  {"w": "currency exchange", "pos": "n", "ipa": "/ˈkɜːr.ən.si ɪksˈtʃeɪndʒ/", "vi": "dịch vụ đổi ngoại tệ", "ex": "Currency exchange is available at the lobby.", "ex_vi": "Dịch vụ đổi ngoại tệ có sẵn tại sảnh."},
+  {"w": "domestic", "pos": "adj", "ipa": "/dəˈmes.tɪk/", "vi": "trong nước, nội địa", "ex": "Domestic flights are usually cheaper.", "ex_vi": "Chuyến bay nội địa thường rẻ hơn."},
+  {"w": "hospitality", "pos": "n", "ipa": "/ˌhɒs.pɪˈtæl.ɪ.ti/", "vi": "sự hiếu khách, ngành dịch vụ khách sạn", "ex": "The hotel is known for its warm hospitality.", "ex_vi": "Khách sạn nổi tiếng với sự phục vụ ân cần."},
+  {"w": "expedition", "pos": "n", "ipa": "/ˌek.spɪˈdɪʃ.ən/", "vi": "chuyến thám hiểm, chuyến đi dài", "ex": "They joined an expedition to the national park.", "ex_vi": "Họ tham gia chuyến thám hiểm đến công viên quốc gia."},
+  {"w": "proceed", "pos": "v", "ipa": "/prəˈsiːd/", "vi": "tiến hành, đi đến (tiếp theo)", "ex": "Please proceed to the boarding gate now.", "ex_vi": "Vui lòng tiến đến cổng lên máy bay ngay bây giờ."},
+  {"w": "aboard", "pos": "prep", "ipa": "/əˈbɔːrd/", "vi": "trên tàu/máy bay/xe, đang ở trên phương tiện", "ex": "Welcome aboard our luxury cruise ship.", "ex_vi": "Chào mừng quý vị lên tàu du lịch hạng sang."},
+  {"w": "vicinity", "pos": "n", "ipa": "/vɪˈsɪn.ɪ.ti/", "vi": "vùng lân cận, khu vực gần đó", "ex": "There are cafes in the vicinity of the hotel.", "ex_vi": "Có các quán cà phê gần khách sạn."},
+  {"w": "itinerary change", "pos": "n", "ipa": "/aɪˈtɪn.ər.er.i tʃeɪndʒ/", "vi": "thay đổi lịch trình", "ex": "We were notified of an itinerary change by email.", "ex_vi": "Chúng tôi được thông báo thay đổi lịch trình qua email."}
+ ]}
