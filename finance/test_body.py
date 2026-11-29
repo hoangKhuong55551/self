@@ -39,7 +39,8 @@ class Row:
 
 class Profile:
     def __init__(self, height=170, sex='male', birth_year=2000, activity='light', target=None):
-        self.height_cm, self.sex, self.birth_year, self.activity = Decimal(str(height)), sex, birth_year, activity
+        self.height_cm, self.sex, self.activity = Decimal(str(height)), sex, activity
+        self.birth_date = date(birth_year, 1, 1)
         self.target_weight = Decimal(str(target)) if target else None
 
 
@@ -117,6 +118,14 @@ class ReportTests(SimpleTestCase):
         self.assertIn('cách đây 30 ngày', self.texts(r))
 
 
+class AgeTests(SimpleTestCase):
+    def test_age_counts_birthday(self):
+        born = date(2005, 6, 16)
+        self.assertEqual(body.age_on(born, date(2026, 6, 15)), 20)  # chưa tới sinh nhật
+        self.assertEqual(body.age_on(born, date(2026, 6, 16)), 21)
+        self.assertEqual(body.age_on(None, date(2026, 6, 16)), 0)
+
+
 class PageTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user('an', password='password123')
@@ -124,62 +133,92 @@ class PageTests(TestCase):
         self.today = timezone.localdate()
         self.url = reverse('finance:body')
 
-    def save_profile(self, **over):
-        data = {'form': 'profile', 'profile-height_cm': '170', 'profile-sex': 'male', 'profile-birth_year': '2000',
-                'profile-activity': 'light', 'profile-target_weight': ''}
+    def measure(self, weight='68', day=None, url=None, **over):
+        data = {'date': (day or self.today).isoformat(), 'weight_kg': weight, 'height_cm': '170', 'waist_cm': '',
+                'sex': 'male', 'birth_date': '2000-05-20', 'activity': 'light', 'target_weight': '', 'note': ''}
         data.update(over)
-        return self.client.post(self.url, data)
+        return self.client.post(url or self.url, data)
 
-    def weigh(self, weight, day=None, **over):
-        data = {'form': 'measure', 'measure-date': (day or self.today).isoformat(), 'measure-weight_kg': str(weight)}
-        data.update(over)
-        return self.client.post(self.url, data)
-
-    def test_empty_page_then_full_report(self):
+    def test_one_form_saves_everything_and_shows_report(self):
         r = self.client.get(self.url)
         self.assertContains(r, 'Máy tính chỉ số cơ thể')
+        self.assertContains(r, 'Đo chỉ số')
         self.assertIsNone(r.context['report'])
+        for name in ('date', 'weight_kg', 'height_cm', 'waist_cm', 'sex', 'birth_date'):
+            self.assertContains(r, f'name="{name}"')
 
-        self.assertRedirects(self.save_profile(), self.url)
-        self.assertRedirects(self.weigh('68', **{'measure-waist_cm': '86'}), self.url)
+        self.assertRedirects(self.measure(waist_cm='86'), self.url)
+        profile = BodyProfile.objects.get(user=self.user)
+        self.assertEqual((profile.height_cm, profile.sex, profile.birth_date), (Decimal('170'), 'male', date(2000, 5, 20)))
+        row = BodyMeasurement.objects.get(user=self.user)
+        self.assertEqual((row.weight_kg, row.waist_cm), (Decimal('68'), Decimal('86')))
+
         r = self.client.get(self.url)
         report = r.context['report']
         self.assertEqual((report.bmi, report.bmi_label), (23.5, 'Thừa cân'))
         self.assertContains(r, 'Đánh giá &amp; cảnh báo')
         self.assertContains(r, 'thừa cân nhẹ')
         self.assertContains(r, 'weightChart')
+        # Lần sau form điền sẵn chiều cao, giới tính, ngày sinh
+        form = r.context['form']
+        self.assertEqual((form['height_cm'].value(), form['sex'].value(), form['birth_date'].value()),
+                         (Decimal('170'), 'male', date(2000, 5, 20)))
 
     def test_same_day_overwrites_and_xp_awarded_once(self):
-        self.weigh('60')
+        self.measure('60')
         self.user.profile.refresh_from_db()
         xp = self.user.profile.xp
-        self.weigh('60.4')
-        row = BodyMeasurement.objects.get(user=self.user)
-        self.assertEqual(row.weight_kg, Decimal('60.4'))
+        self.measure('60.4')
+        self.assertEqual(BodyMeasurement.objects.get(user=self.user).weight_kg, Decimal('60.4'))
         self.user.profile.refresh_from_db()
         self.assertEqual(self.user.profile.xp, xp)
 
     def test_validation(self):
-        self.weigh('5')                                           # quá nhẹ
-        self.weigh('60', day=self.today + timedelta(days=1))      # ngày tương lai
+        self.measure('5')                                          # quá nhẹ
+        self.measure(day=self.today + timedelta(days=1))           # ngày đo ở tương lai
+        self.measure(height_cm='17')
+        self.measure(birth_date=(self.today + timedelta(days=1)).isoformat())
+        self.measure(sex='')
         self.assertFalse(BodyMeasurement.objects.exists())
-        self.save_profile(**{'profile-height_cm': '17'})
-        self.save_profile(**{'profile-birth_year': str(self.today.year + 1)})
         self.assertFalse(BodyProfile.objects.exists())
 
+    def test_edit_measurement(self):
+        self.measure('60', day=self.today - timedelta(days=3))
+        self.measure('61')
+        old = BodyMeasurement.objects.get(user=self.user, date=self.today - timedelta(days=3))
+        edit_url = reverse('finance:body_measurement_edit', args=[old.pk])
+        r = self.client.get(edit_url)
+        self.assertContains(r, 'Sửa lần đo')
+        self.assertEqual(r.context['form']['weight_kg'].value(), Decimal('60.0'))
+
+        # Dời sang ngày đã có lần đo khác: báo lỗi, không ghi đè
+        r = self.measure('59', url=edit_url)
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.context['form'].errors['date'])
+        self.assertEqual(BodyMeasurement.objects.filter(user=self.user).count(), 2)
+
+        day = self.today - timedelta(days=4)
+        self.assertRedirects(self.measure('59.5', day=day, url=edit_url, waist_cm='80', height_cm='171'), self.url)
+        old.refresh_from_db()
+        self.assertEqual((old.date, old.weight_kg, old.waist_cm), (day, Decimal('59.5'), Decimal('80')))
+        self.assertEqual(BodyProfile.objects.get(user=self.user).height_cm, Decimal('171'))
+        self.assertEqual(BodyMeasurement.objects.filter(user=self.user).count(), 2)
+
     def test_delete_and_privacy(self):
-        self.save_profile()
-        self.weigh('60')
+        self.measure('60')
         other = User.objects.create_user('binh', password='password123')
-        BodyMeasurement.objects.create(user=other, weight_kg=Decimal('99.9'))
+        theirs = BodyMeasurement.objects.create(user=other, weight_kg=Decimal('99.9'))
         r = self.client.get(self.url)
         self.assertNotContains(r, '99,9')
         self.assertEqual(len(r.context['measurements']), 1)
+        self.assertEqual(self.client.get(reverse('finance:body_measurement_edit', args=[theirs.pk])).status_code, 404)
 
         mine = BodyMeasurement.objects.get(user=self.user)
+        self.assertContains(r, reverse('finance:body_measurement_edit', args=[mine.pk]))
         self.client.post(reverse('finance:body_measurement_delete', args=[mine.pk]))
         self.assertFalse(BodyMeasurement.objects.filter(user=self.user).exists())
         self.assertTrue(BodyMeasurement.objects.filter(user=other).exists())
+        self.assertEqual(self.client.get(self.url).status_code, 200)  # hết lần đo: trang vẫn mở, chưa có báo cáo
 
     def test_backup_round_trip(self):
         import json
@@ -188,10 +227,36 @@ class PageTests(TestCase):
         from core.models import Event
         from core.restore import restore
 
-        self.save_profile()
-        self.weigh('60')
+        self.measure('60')
         Event.objects.create(user=self.user, title='Họp', date=self.today)
         restore(self.user, json.loads(export_json(self.user)), 'replace')
-        self.assertEqual(BodyProfile.objects.get(user=self.user).height_cm, Decimal('170'))
+        profile = BodyProfile.objects.get(user=self.user)
+        self.assertEqual((profile.height_cm, profile.birth_date), (Decimal('170'), date(2000, 5, 20)))
         self.assertEqual(BodyMeasurement.objects.filter(user=self.user).count(), 1)
         self.assertEqual(Event.objects.filter(user=self.user).count(), 1)
+
+
+class MigrationTests(TestCase):
+    def test_birth_year_becomes_january_first(self):
+        from importlib import import_module
+
+        from django.apps import apps as real_apps
+
+        module = import_module('finance.migrations.0010_remove_bodyprofile_birth_year_bodyprofile_birth_date')
+
+        class FakeProfile:
+            def __init__(self, year):
+                self.birth_year, self.birth_date, self.saved = year, None, None
+
+            def save(self, update_fields):
+                self.saved = update_fields
+
+        rows = [FakeProfile(2005), FakeProfile(1700)]
+
+        class FakeApps:
+            def get_model(self, app, name):
+                return type('M', (), {'objects': type('O', (), {'all': staticmethod(lambda: rows)})})
+
+        module.year_to_date(FakeApps(), None)
+        self.assertEqual([r.birth_date for r in rows], [date(2005, 1, 1), date(1900, 1, 1)])
+        self.assertTrue(real_apps.get_model('finance', 'BodyProfile')._meta.get_field('birth_date').null)

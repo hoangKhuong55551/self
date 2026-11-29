@@ -113,6 +113,13 @@ def _change(measurements, latest, days):
     return float(latest.weight_kg - base.weight_kg), (latest.date - base.date).days
 
 
+def age_on(birth_date, today):
+    """Tuổi tròn năm tính tới `today` (chưa tới sinh nhật năm nay thì trừ 1)."""
+    if not birth_date:
+        return 0
+    return max(today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day)), 0)
+
+
 def build_report(profile, measurements, today):
     """
     `profile`: BodyProfile; `measurements`: các BodyMeasurement (thứ tự bất kỳ).
@@ -123,7 +130,7 @@ def build_report(profile, measurements, today):
         return None
     latest = measurements[-1]
     weight, height, sex = float(latest.weight_kg), float(profile.height_cm), profile.sex
-    age = max(today.year - profile.birth_year, 0)
+    age = age_on(profile.birth_date, today)
     report = Report()
 
     # --- BMI ---

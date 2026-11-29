@@ -701,7 +701,7 @@ class BodyProfile(models.Model):
     height_cm = models.DecimalField(max_digits=4, decimal_places=1,
                                     validators=[MinValueValidator(Decimal('100')), MaxValueValidator(Decimal('250'))])
     sex = models.CharField(max_length=6, choices=Sex.choices)
-    birth_year = models.PositiveSmallIntegerField(validators=[MinValueValidator(1920)])
+    birth_date = models.DateField(null=True, blank=True)
     activity = models.CharField(max_length=12, choices=Activity.choices, default=Activity.LIGHT)
     target_weight = models.DecimalField(max_digits=4, decimal_places=1, null=True, blank=True,
                                         validators=[MinValueValidator(Decimal('25')), MaxValueValidator(Decimal('300'))])
