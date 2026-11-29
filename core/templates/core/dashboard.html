@@ -5,11 +5,10 @@
 
 {% block content %}
 <!-- Lời chào + tóm tắt một dòng -->
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
-    <div>
-        <h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">
-            {{ greeting }}, {{ user.first_name|default:user.username }} 👋
-        </h2>
+<section class="today-hero mb-4">
+    <div class="min-w-0">
+        <h2 class="fw-bold mb-1">{{ greeting }}, {{ user.first_name|default:user.username }} <span aria-hidden="true">{% if greeting == 'Chào buổi tối' %}🌙{% else %}☀️{% endif %}</span></h2>
+        <p class="today-tagline mb-2">{{ tagline }}</p>
         <p class="text-muted mb-0 small">
             {{ today|date:"l, d/m/Y" }}
             {% if tasks_open %}&bull; <strong>{{ tasks_open }}</strong> việc cần làm{% endif %}
@@ -18,15 +17,15 @@
             {% if done_today %}&bull; đã xong <strong>{{ done_today }}</strong> việc{% endif %}
         </p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-2 flex-wrap">
         <button type="button" class="btn btn-primary btn-sm px-3" onclick="document.getElementById('cmdkTrigger').click()">
-            <i class="bi bi-lightning-charge-fill me-1"></i> Thêm nhanh
+            <i class="bi bi-plus-lg me-1"></i> Thêm nhanh
         </button>
         <a href="{% url 'core:weekly_review' %}" class="btn btn-outline-secondary btn-sm px-3">
             <i class="bi bi-calendar-heart me-1"></i> Tuần này
         </a>
     </div>
-</div>
+</section>
 
 {% if is_blank %}
 <!-- Ngày đầu tiên: chưa có gì để gom -->
@@ -82,16 +81,60 @@
 </div>
 {% endif %}
 
-<div class="row g-3">
-    <!-- CỘT TRÁI: việc cần làm -->
-    <div class="col-lg-7">
+<div class="row g-3 today-grid">
+    <!-- CỘT 1: lịch theo giờ và việc cần làm -->
+    <div class="col-xl-4 col-lg-6">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-calendar-day me-2 text-primary"></i>Lịch hôm nay</span>
+                <a href="{% url 'core:calendar' %}?view=day" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">{{ today|date:"D, d/m" }} &rarr;</a>
+            </div>
+            <div class="card-body">
+                {% if timeline %}
+                <ol class="timeline">
+                    {% for item in timeline %}
+                    <li class="timeline-item tone-{{ item.tone }}{% if item.past or item.done %} is-past{% endif %}{% if item.next %} is-next{% endif %}">
+                        <span class="timeline-time">{% if item.time %}{{ item.time|time:"H:i" }}{% else %}Cả ngày{% endif %}</span>
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <a href="{{ item.url }}" class="timeline-text text-decoration-none min-w-0">
+                            <span class="d-block small fw-semibold text-white text-truncate">{{ item.title }}</span>
+                            <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">{{ item.sub }}{% if item.end %} &bull; đến {{ item.end|time:"H:i" }}{% endif %}{% if item.done %} &bull; đã xong{% endif %}{% if item.next %} &bull; <span class="text-white">sắp tới</span>{% endif %}</span>
+                        </a>
+                        {% if item.task %}
+                        <form method="post" action="{% url 'automation:task_done' item.task.pk %}" class="m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="today-check" aria-label="Đánh dấu xong: {{ item.title }}" title="Đánh dấu xong"><i class="bi bi-check-lg"></i></button>
+                        </form>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ol>
+                {% else %}
+                <p class="text-center text-muted small my-3">Hôm nay chưa có lịch nào theo giờ. Thêm sự kiện ở trang <a href="{% url 'core:calendar' %}">Lịch</a> hoặc đặt giờ cho task.</p>
+                {% endif %}
+            </div>
+            {% if exams %}
+            <div class="list-group list-group-flush">
+                {% for e in exams %}
+                <a href="{% url 'academic:exam_list' %}" class="list-group-item today-row text-decoration-none">
+                    <span class="today-time {% if e.days_left <= 3 %}text-danger{% else %}text-warning{% endif %}">{% if e.days_left == 0 %}H.nay{% else %}{{ e.days_left }} ng{% endif %}</span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ e.title }} &bull; {{ e.course.name }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">{{ e.get_kind_display }} ngày {{ e.date|date:"d/m" }}{% if e.time %} lúc {{ e.time|time:"H:i" }}{% endif %}{% if e.room %} &bull; {{ e.room }}{% endif %}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-list-check me-2 text-primary"></i>Việc cần làm{% if overdue_count %} <span class="badge bg-danger-subtle text-danger ms-1">{{ overdue_count }} việc trễ dồn sang</span>{% endif %}</span>
                 <a href="{% url 'productivity:kanban_board' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Kanban &rarr;</a>
             </div>
             <div class="list-group list-group-flush">
-                {% for task in tasks %}
+                {% for task in list_tasks %}
                 <div class="list-group-item today-row">
                     <form method="post" action="{% url 'automation:task_done' task.pk %}" class="m-0">
                         {% csrf_token %}
@@ -116,6 +159,7 @@
                 {% empty %}
                 <div class="list-group-item text-center py-4 text-muted small">
                     {% if done_today %}<i class="bi bi-emoji-smile fs-3 d-block mb-1 text-success"></i>Hôm nay xong hết việc rồi ({{ done_today }} việc). Nghỉ ngơi thôi!
+                    {% elif timeline %}Các việc hôm nay đều đã có giờ, xem ở Lịch hôm nay.
                     {% else %}Không có việc nào tới hạn hôm nay. Gõ <kbd>Ctrl K</kbd> rồi <code>task: tên việc mai</code> để thêm nhanh.{% endif %}
                 </div>
                 {% endfor %}
@@ -147,85 +191,34 @@
             </div>
         </div>
         {% endif %}
-
-        {% if auto_log %}
-        <div class="card mb-3">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-magic me-2 text-info"></i>App vừa tự làm giúp bạn</span>
-                <a href="{% url 'automation:home' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Luật tự động &rarr;</a>
-            </div>
-            <div class="list-group list-group-flush">
-                {% for run in auto_log %}
-                <div class="list-group-item today-row">
-                    <span class="text-info"><i class="bi bi-lightning-charge"></i></span>
-                    <div class="flex-grow-1 min-w-0">
-                        <span class="d-block small text-white text-truncate">{{ run.message }}</span>
-                        <span class="d-block text-dim text-truncate" style="font-size: 0.72rem;">Khi {{ run.rule.when_text }} &bull; {{ run.created_at|time:"H:i" }}</span>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
     </div>
 
-    <!-- CỘT PHẢI: lịch, thói quen, tiền -->
-    <div class="col-lg-5">
-        {% if classes or exams or events %}
-        <div class="card mb-3">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-calendar-day me-2 text-primary"></i>Lịch hôm nay</span>
-                <a href="{% url 'core:calendar' %}?view=day" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Lịch &rarr;</a>
-            </div>
-            <div class="list-group list-group-flush">
-                {% for s in classes %}
-                <div class="list-group-item today-row">
-                    <span class="today-time">{{ s.start_time|time:"H:i" }}</span>
-                    <div class="flex-grow-1 min-w-0">
-                        <span class="d-block small fw-semibold text-white text-truncate">{{ s.course.name }}</span>
-                        <span class="d-block text-dim" style="font-size: 0.74rem;">đến {{ s.end_time|time:"H:i" }}{% if s.room %} &bull; {{ s.room }}{% endif %}</span>
-                    </div>
-                </div>
-                {% endfor %}
-                {% for ev in events %}
-                <a href="{% url 'core:event_edit' ev.pk %}" class="list-group-item today-row text-decoration-none{% if ev.is_done %} opacity-50{% endif %}">
-                    <span class="today-time {% if ev.is_deadline %}text-danger{% endif %}">{% if ev.start_time %}{{ ev.start_time|time:"H:i" }}{% else %}<i class="bi {% if ev.is_deadline %}bi-flag-fill{% else %}bi-calendar2-heart{% endif %}"></i>{% endif %}</span>
-                    <div class="flex-grow-1 min-w-0">
-                        <span class="d-block small fw-semibold text-white text-truncate">{{ ev.title }}</span>
-                        <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">{{ ev.get_kind_display }}{% if ev.end_time %} &bull; đến {{ ev.end_time|time:"H:i" }}{% endif %}{% if ev.location %} &bull; {{ ev.location }}{% endif %}{% if ev.is_done %} &bull; đã xong{% endif %}</span>
-                    </div>
-                </a>
-                {% endfor %}
-                {% for e in exams %}
-                <a href="{% url 'academic:exam_list' %}" class="list-group-item today-row text-decoration-none">
-                    <span class="today-time {% if e.days_left <= 3 %}text-danger{% else %}text-warning{% endif %}">{% if e.days_left == 0 %}H.nay{% else %}{{ e.days_left }} ng{% endif %}</span>
-                    <div class="flex-grow-1 min-w-0">
-                        <span class="d-block small fw-semibold text-white text-truncate">{{ e.title }} &bull; {{ e.course.name }}</span>
-                        <span class="d-block text-dim" style="font-size: 0.74rem;">{{ e.get_kind_display }} ngày {{ e.date|date:"d/m" }}{% if e.time %} lúc {{ e.time|time:"H:i" }}{% endif %}{% if e.room %} &bull; {{ e.room }}{% endif %}</span>
-                    </div>
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
-
+    <!-- CỘT 2: thói quen, mục tiêu, giờ tập trung -->
+    <div class="col-xl-4 col-lg-6">
         {% if habits %}
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-fire me-2 text-warning"></i>Thói quen <span class="small text-muted fw-normal">{{ habits_done }}/{{ habits|length }}</span></span>
                 <a href="{% url 'productivity:habit_tracker' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Chi tiết &rarr;</a>
             </div>
-            <div class="card-body d-flex flex-wrap gap-2">
+            <div class="card-body habit-rings">
                 {% for h in habits %}
                 <form method="post" action="{% url 'productivity:toggle_habit' h.pk %}" class="m-0">
                     {% csrf_token %}
                     <input type="hidden" name="via" value="form">
                     <input type="hidden" name="next" value="today">
-                    <button type="submit" class="habit-chip{% if h.done_today %} is-done{% endif %}"
+                    <button type="submit" class="habit-ring{% if h.done_today %} is-done{% endif %}" style="--ring: {{ h.color }};"
                             title="{% if h.auto_today %}App tự tick: {{ h.get_auto_source_display|lower }}{% elif h.done_today %}Bấm để bỏ tick{% elif h.auto_source %}Tự tick {{ h.get_auto_source_display|lower }}{% else %}Bấm để check-in{% endif %}">
-                        <span>{{ h.icon }}</span>
-                        <span class="text-truncate">{{ h.name }}</span>
-                        {% if h.auto_today %}<i class="bi bi-lightning-charge-fill" aria-label="tự động"></i>{% elif h.done_today %}<i class="bi bi-check-lg"></i>{% elif h.auto_source %}<i class="bi bi-lightning-charge text-dim" aria-label="có tự động tick"></i>{% endif %}
+                        <span class="habit-ring-art">
+                            <svg viewBox="0 0 48 48" aria-hidden="true">
+                                <circle cx="24" cy="24" r="20" class="ring-track"></circle>
+                                <circle cx="24" cy="24" r="20" class="ring-fill" stroke-dasharray="{{ h.ring }}"></circle>
+                            </svg>
+                            <span class="habit-ring-icon">{{ h.icon }}</span>
+                            {% if h.auto_today %}<i class="bi bi-lightning-charge-fill habit-ring-flag" aria-label="tự động"></i>{% elif h.done_today %}<i class="bi bi-check-lg habit-ring-flag"></i>{% elif h.auto_source %}<i class="bi bi-lightning-charge habit-ring-flag is-idle" aria-label="có tự động tick"></i>{% endif %}
+                        </span>
+                        <span class="habit-ring-count">{% if h.done_today %}Xong{% else %}{{ h.count_today }}/{{ h.target_per_day }}{% endif %}</span>
+                        <span class="habit-ring-name text-truncate">{{ h.name }}</span>
                     </button>
                 </form>
                 {% endfor %}
@@ -233,21 +226,107 @@
         </div>
         {% endif %}
 
+        {% if goals %}
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-wallet2 me-2 text-info"></i>Tiền hôm nay</span>
+                <span><i class="bi bi-bullseye me-2 text-success"></i>Mục tiêu sắp tới</span>
+                <a href="{% url 'productivity:goal_list' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Tất cả &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for g in goals %}
+                <a href="{% url 'productivity:goal_list' %}" class="list-group-item today-row text-decoration-none">
+                    <span class="goal-swatch" style="--goal: {{ g.color }};"><i class="bi bi-bullseye"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ g.title }}</span>
+                        <span class="d-flex align-items-center gap-2 mt-1">
+                            <span class="progress flex-grow-1" style="height: 6px;"><span class="progress-bar" style="width: {{ g.progress|css_pct }}%; background: {{ g.color }};"></span></span>
+                            <span class="text-dim font-monospace" style="font-size: 0.72rem;">{{ g.progress|floatformat:0 }}%</span>
+                        </span>
+                    </span>
+                    {% if g.deadline %}<span class="small text-nowrap {% if g.days_left < 0 %}text-danger{% elif g.days_left <= 7 %}text-warning{% else %}text-dim{% endif %}">{% if g.days_left < 0 %}trễ hạn{% elif g.days_left == 0 %}hôm nay{% else %}{{ g.deadline|date:"d/m" }}{% endif %}</span>{% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-stopwatch me-2 text-info"></i>Tập trung tuần này</span>
+                <a href="{% url 'productivity:pomodoro_timer' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Pomodoro &rarr;</a>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-baseline gap-2 mb-3">
+                    <span class="fs-4 fw-bold text-white">{{ week_focus.hours }}g {{ week_focus.minutes|stringformat:"02d" }}p</span>
+                    <span class="small text-muted">tổng thời gian tập trung</span>
+                </div>
+                <div class="focus-bars" role="img" aria-label="Phút tập trung từng ngày trong tuần">
+                    {% for d in week_focus.days %}
+                    <div class="focus-day{% if d.is_today %} is-today{% endif %}{% if d.is_future %} is-future{% endif %}" title="{{ d.label }}: {{ d.minutes }} phút">
+                        <span class="focus-value">{% if d.minutes %}{{ d.minutes }}p{% endif %}</span>
+                        <span class="focus-bar"><span style="height: {{ d.height }}%;"></span></span>
+                        <span class="focus-label">{{ d.label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% if not week_focus.total %}<p class="small text-muted mt-3 mb-0">Tuần này chưa có phiên Pomodoro nào. Bấm giờ một phiên 25 phút để bắt đầu.</p>{% endif %}
+            </div>
+        </div>
+
+        {% if reading %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-collection-play me-2 text-primary"></i>Đang đọc / xem / chơi</span>
+                <a href="{% url 'library:shelf' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thư viện &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for item in reading %}
+                <a href="{% url 'library:item_detail' item.pk %}" class="list-group-item today-row text-decoration-none">
+                    <span class="text-primary"><i class="bi {{ item.type_icon }}"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ item.title }}</span>
+                    {% if item.progress_total %}<span class="small text-dim">{{ item.progress_percent }}%</span>{% endif %}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- CỘT 3: tiền, gợi ý, sức khoẻ -->
+    <div class="col-xl-4">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-wallet2 me-2 text-info"></i>Chi tiêu tháng {{ today|date:"n" }}</span>
                 <a href="{% url 'finance:dashboard' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Tài chính &rarr;</a>
             </div>
             <div class="card-body pb-2">
-                <div class="d-flex justify-content-between align-items-end">
-                    <div>
-                        <span class="text-dim d-block" style="font-size: 0.74rem;">Đã chi hôm nay</span>
-                        <span class="fs-4 fw-bold {% if spent_today %}text-white{% else %}text-muted{% endif %}">{{ spent_today|currency_vn }} <small class="fs-6 text-muted">đ</small></span>
+                <div class="d-flex justify-content-between align-items-center gap-3">
+                    <div class="min-w-0">
+                        <span class="fs-4 fw-bold text-white">{{ month.spent|currency_vn }} <small class="fs-6 text-muted">đ</small></span>
+                        <span class="d-block small text-muted">{% if month.budget_total %}ngân sách {{ month.budget_total|currency_vn }} đ, đã dùng {{ month.budget_spent|currency_vn }} đ{% else %}chưa đặt ngân sách cho tháng này{% endif %}</span>
                     </div>
-                    <div class="text-end">
-                        <span class="text-dim d-block" style="font-size: 0.74rem;">Tổng số dư</span>
-                        <span class="fw-semibold text-white">{{ total_balance|currency_vn }} đ</span>
-                    </div>
+                    {% if month.percent is not None %}
+                    <a href="{% url 'finance:budget_list' %}" class="budget-ring text-{{ month.tone }}" title="Đã dùng {{ month.percent }}% ngân sách">
+                        <svg viewBox="0 0 48 48" aria-hidden="true">
+                            <circle cx="24" cy="24" r="20" class="ring-track"></circle>
+                            <circle cx="24" cy="24" r="20" class="ring-fill" stroke-dasharray="{{ month.dash }}"></circle>
+                        </svg>
+                        <span>{{ month.percent }}%</span>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'finance:budget_list' %}" class="btn btn-sm btn-outline-secondary text-nowrap">Đặt ngân sách</a>
+                    {% endif %}
+                </div>
+                {% if month.categories %}
+                <ul class="money-cats">
+                    {% for c in month.categories %}
+                    <li><span class="money-dot" style="background: {{ c.color }};"></span><span class="flex-grow-1 text-truncate">{{ c.name }}</span><span class="fw-semibold text-white">{{ c.total|currency_vn }} đ</span></li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                <div class="d-flex justify-content-between small mt-3 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+                    <span class="text-muted">Đã chi hôm nay <strong class="{% if spent_today %}text-white{% else %}text-muted{% endif %}">{{ spent_today|currency_vn }} đ</strong></span>
+                    <span class="text-muted">Tổng số dư <strong class="text-white">{{ total_balance|currency_vn }} đ</strong></span>
                 </div>
             </div>
             {% if bills or budget_alerts or debts_due %}
@@ -281,7 +360,7 @@
         <!-- Phát hiện khoản lặp lại -->
         <div class="card mb-3 suggest-card">
             <div class="card-body">
-                <div class="small text-dim mb-1"><i class="bi bi-magic me-1"></i>Gợi ý tự động</div>
+                <div class="small text-dim mb-1"><i class="bi bi-stars me-1"></i>Gợi ý cho bạn</div>
                 <div class="small text-white mb-2">
                     Bạn đã ghi <strong>{{ s.name }}</strong> {{ s.count }} lần, {{ s.cycle_label }}, khoảng <strong>{{ s.amount|currency_vn }} đ</strong>.
                     Để app tự ghi từ kỳ {{ s.next_date|date:"d/m" }}?
@@ -300,19 +379,41 @@
         </div>
         {% endfor %}
 
-        {% if reading %}
+        {% if body %}
+        <a href="{% url 'finance:body' %}" class="card mb-3 text-decoration-none">
+            <div class="card-body d-flex justify-content-between align-items-center gap-3">
+                <div class="min-w-0">
+                    <span class="small text-muted d-block"><i class="bi bi-heart-pulse me-1 text-danger"></i>Cân nặng &bull; {% if body.days_ago == 0 %}hôm nay{% elif body.days_ago == 1 %}hôm qua{% else %}{{ body.days_ago }} ngày trước{% endif %}</span>
+                    <span class="fs-4 fw-bold text-white">{{ body.weight|floatformat:1 }} <small class="fs-6 text-muted">kg</small></span>
+                    {% if body.target %}<span class="small text-muted ms-2">mục tiêu {{ body.target|floatformat:1 }} kg</span>{% endif %}
+                </div>
+                {% if body.bmi %}
+                <div class="text-end">
+                    <span class="small text-muted d-block">BMI</span>
+                    <span class="fs-5 fw-bold text-{{ body.tone }}">{{ body.bmi|floatformat:1 }}</span>
+                    <span class="badge bg-{{ body.tone }}-subtle text-{{ body.tone }} ms-1">{{ body.label }}</span>
+                </div>
+                {% endif %}
+            </div>
+            {% if body.days_ago >= 14 %}<div class="card-footer small text-muted">Lần đo gần nhất đã hơn 2 tuần. Đo lại để số liệu còn đúng.</div>{% endif %}
+        </a>
+        {% endif %}
+
+        {% if auto_log %}
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-collection-play me-2 text-primary"></i>Đang đọc / xem / chơi</span>
-                <a href="{% url 'library:shelf' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Thư viện &rarr;</a>
+                <span><i class="bi bi-magic me-2 text-info"></i>App vừa tự làm giúp bạn</span>
+                <a href="{% url 'automation:home' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Luật tự động &rarr;</a>
             </div>
             <div class="list-group list-group-flush">
-                {% for item in reading %}
-                <a href="{% url 'library:item_detail' item.pk %}" class="list-group-item today-row text-decoration-none">
-                    <span class="text-primary"><i class="bi {{ item.type_icon }}"></i></span>
-                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ item.title }}</span>
-                    {% if item.progress_total %}<span class="small text-dim">{{ item.progress_percent }}%</span>{% endif %}
-                </a>
+                {% for run in auto_log %}
+                <div class="list-group-item today-row">
+                    <span class="text-info"><i class="bi bi-lightning-charge"></i></span>
+                    <div class="flex-grow-1 min-w-0">
+                        <span class="d-block small text-white text-truncate">{{ run.message }}</span>
+                        <span class="d-block text-dim text-truncate" style="font-size: 0.72rem;">Khi {{ run.rule.when_text }} &bull; {{ run.created_at|time:"H:i" }}</span>
+                    </div>
+                </div>
                 {% endfor %}
             </div>
         </div>
