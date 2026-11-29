@@ -1,0 +1,112 @@
+{
+  "id": "l2-04",
+  "part": 2,
+  "title": "Bộ 4 · Trung bình",
+  "groups": [
+    {"questions": [{
+      "q": "Where is the annual shareholders' meeting being held this year?",
+      "options": ["On the fifteenth of March.", "At a hotel near the airport.", "Yes, I hold some shares."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Năm nay đại hội cổ đông thường niên được tổ chức ở đâu?” Đáp đúng: “At a hotel near the airport.” (Tại một khách sạn gần sân bay.)\n“On the fifteenth of March.” là ngày tháng, trả lời cho When. “Yes, I hold some shares.” dùng Yes cho câu hỏi Wh-; “hold” và “shares” chỉ lặp âm của “held” và “shareholders”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "This month's electricity bill seems unusually high.",
+      "options": ["Bill is on vacation this week.", "The lights are on the ceiling.", "We've been running the heaters all day."],
+      "answer": 2,
+      "explain": "Câu trần thuật: “Hóa đơn tiền điện tháng này có vẻ cao bất thường.” Đáp đúng: “We've been running the heaters all day.” (Chúng ta bật máy sưởi suốt cả ngày mà.) – giải thích nguyên nhân.\n“Bill is on vacation this week.” dùng “Bill” là tên người, trùng âm với “bill” (hóa đơn). “The lights are on the ceiling.” chỉ liên tưởng tới điện, không phản hồi vấn đề.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "How many people have signed up for the workshop?",
+      "options": ["Around thirty so far.", "The sign is by the entrance.", "It starts at ten."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Có bao nhiêu người đã đăng ký tham gia hội thảo?” (**sign up for** = đăng ký). Đáp đúng: “Around thirty so far.” (Đến giờ khoảng ba mươi người.)\n“The sign is by the entrance.” lặp “sign” với nghĩa biển báo. “It starts at ten.” có con số nhưng là giờ bắt đầu – trả lời cho When, không phải How many.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Are you going to renew the lease on the office?",
+      "options": ["The office is near the station.", "At least two of them are new.", "We haven't decided yet."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Các bạn có định gia hạn hợp đồng thuê văn phòng không?” (**renew the lease** = gia hạn hợp đồng thuê). Đáp đúng: “We haven't decided yet.” (Chúng tôi chưa quyết định.) – kiểu trả lời “chưa biết” rất phổ biến.\n“The office is near the station.” lặp “office” nhưng nói về vị trí. “At least two of them are new.” là bẫy âm: “least” – “lease”, “new” – “renew”.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Who should I contact about a problem with my paycheck?",
+      "options": ["I checked it twice.", "Try the payroll department.", "By direct deposit."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Tôi nên liên hệ ai về vấn đề với phiếu lương của mình?” Đáp đúng: “Try the payroll department.” (Bạn thử hỏi bộ phận tính lương xem.) – câu hỏi Who có thể được trả lời bằng tên phòng ban.\n“I checked it twice.” là bẫy âm “paycheck” – “checked”. “By direct deposit.” nói về cách nhận lương, trả lời cho How.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Could you look over this draft before I send it out?",
+      "options": ["Sure, leave it on my desk.", "I looked out the window.", "It was sent by courier."],
+      "answer": 0,
+      "explain": "Câu nhờ: “Bạn xem qua bản nháp này trước khi tôi gửi đi được không?” (**look over** = xem lại, rà soát). Đáp đúng: “Sure, leave it on my desk.” (Được, cứ để trên bàn tôi.)\n“I looked out the window.” dùng “looked out” (nhìn ra ngoài) lặp âm “look” và “out”. “It was sent by courier.” lặp “sent” nhưng nói về việc đã gửi, trong khi bản nháp chưa gửi.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "The new copier is much faster than the old one, isn't it?",
+      "options": ["It certainly saves us a lot of time.", "I'd like a coffee, too.", "For about ten years."],
+      "answer": 0,
+      "explain": "Câu hỏi đuôi: “Máy photocopy mới nhanh hơn máy cũ nhiều, phải không?” Đáp đúng: “It certainly saves us a lot of time.” (Nó đúng là tiết kiệm cho chúng ta rất nhiều thời gian.) – đồng tình mà không cần nói “Yes”.\n“I'd like a coffee, too.” là bẫy âm “copier” – “coffee”. “For about ten years.” trả lời cho How long, chỉ liên tưởng tới “old”.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "When do you expect the renovation to be finished?",
+      "options": ["On the second floor.", "Not until late September.", "I expect so."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Bạn dự kiến khi nào việc cải tạo sẽ xong?” Đáp đúng: “Not until late September.” (Phải đến cuối tháng Chín mới xong.) – **not until** + mốc thời gian.\n“On the second floor.” là nơi chốn, trả lời cho Where. “I expect so.” lặp “expect” nhưng là câu đáp cho câu hỏi Yes/No.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Would you prefer a window seat or an aisle seat?",
+      "options": ["I'll see you at the airport.", "Yes, please open the window.", "Either one is fine with me."],
+      "answer": 2,
+      "explain": "Câu hỏi lựa chọn: “Bạn thích ghế cạnh cửa sổ hay ghế cạnh lối đi?” Đáp đúng: “Either one is fine with me.” (Ghế nào cũng được.) – với câu hỏi “A or B”, đáp án **either / whichever / it doesn't matter** rất hay đúng.\n“I'll see you at the airport.” có “I'll” đồng âm với “aisle”. “Yes, please open the window.” dùng Yes và lặp từ “window”.",
+      "tag": "choice"
+    }]},
+    {"questions": [{
+      "q": "Why did Karen leave the office so early?",
+      "options": ["At around three o'clock.", "She has a dentist appointment.", "Yes, she left a message."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Sao Karen rời văn phòng sớm thế?” Đáp đúng: “She has a dentist appointment.” (Cô ấy có hẹn khám răng.) – nêu lý do trực tiếp, không cần “Because”.\n“At around three o'clock.” trả lời cho When (rời đi lúc nào). “Yes, she left a message.” dùng Yes cho câu hỏi Why; “left a message” (để lại lời nhắn) chỉ lặp động từ “leave”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Did the client like the design we proposed?",
+      "options": ["They asked for a few changes.", "I signed it yesterday.", "A graphic designer."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Khách hàng có thích thiết kế mà chúng ta đề xuất không?” Đáp đúng: “They asked for a few changes.” (Họ yêu cầu sửa vài chỗ.) – trả lời gián tiếp: chưa hoàn toàn ưng ý.\n“I signed it yesterday.” là bẫy âm “design” – “signed”. “A graphic designer.” dùng “designer” gợi lại “design” và trả lời cho Who.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Do you want me to book a table for Friday's dinner?",
+      "options": ["I read that book last year.", "The table is made of oak.", "Thanks, but Tom already took care of it."],
+      "answer": 2,
+      "explain": "Lời đề nghị giúp: “Bạn có muốn tôi đặt bàn cho bữa tối thứ Sáu không?” Đáp đúng: “Thanks, but Tom already took care of it.” (Cảm ơn, nhưng Tom đã lo việc đó rồi.) – từ chối lịch sự vì việc đã xong.\n“I read that book last year.” lặp “book” với nghĩa quyển sách (ở câu hỏi là động từ “đặt chỗ”). “The table is made of oak.” lặp “table” và chỉ mô tả cái bàn.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "What kind of experience does the position require?",
+      "options": ["It's a full time position.", "At least three years in sales.", "The experience was wonderful."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Vị trí này yêu cầu kinh nghiệm như thế nào?” Đáp đúng: “At least three years in sales.” (Ít nhất ba năm trong mảng bán hàng.)\n“It's a full time position.” lặp “position” nhưng nói về hình thức làm việc. “The experience was wonderful.” lặp “experience” với nghĩa trải nghiệm, không phải kinh nghiệm làm việc.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Don't we need to update the client database?",
+      "options": ["The date is on the calendar.", "He's based in London.", "I did that on Monday."],
+      "answer": 2,
+      "explain": "Câu hỏi phủ định: “Chẳng phải chúng ta cần cập nhật cơ sở dữ liệu khách hàng sao?” Đáp đúng: “I did that on Monday.” (Tôi đã làm việc đó hôm thứ Hai rồi.) – ngầm nói không cần làm nữa.\n“The date is on the calendar.” là bẫy âm “update” – “date”. “He's based in London.” là bẫy âm “database” – “based”.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "The keynote speaker has just canceled.",
+      "options": ["Then we need to find a replacement quickly.", "The speakers are too loud.", "I left my keys at home."],
+      "answer": 0,
+      "explain": "Câu trần thuật: “Diễn giả chính vừa hủy rồi.” Đáp đúng: “Then we need to find a replacement quickly.” (Vậy thì chúng ta phải nhanh chóng tìm người thay thế.)\n“The speakers are too loud.” dùng “speakers” với nghĩa cái loa. “I left my keys at home.” là bẫy âm “keynote” – “keys”.",
+      "tag": "statement"
+    }]}
+  ]
+}

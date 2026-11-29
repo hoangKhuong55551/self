@@ -1,0 +1,112 @@
+{
+  "id": "r5-09",
+  "part": 5,
+  "title": "Bộ 9 · Nâng cao",
+  "groups": [
+    {"questions": [{
+      "q": "The new assembly line has ___ reduced the time needed to produce each unit.",
+      "options": ["substantially", "consecutively", "mutually", "respectively"],
+      "answer": 0,
+      "explain": "Câu nói dây chuyền lắp ráp mới đã giảm đáng kể thời gian cần để sản xuất mỗi sản phẩm. Với các động từ chỉ sự tăng giảm như **reduce**, **increase**, trạng từ chỉ mức độ phù hợp là **substantially** (đáng kể). **consecutively** là liên tiếp (ba năm liên tiếp), **mutually** là lẫn nhau, **respectively** là lần lượt theo thứ tự; cả ba không nói về mức độ giảm.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Given the ___ of the negotiations, neither party would comment publicly on the talks.",
+      "options": ["sensitive", "sensitively", "sensitize", "sensitivity"],
+      "answer": 3,
+      "explain": "Câu nói do tính chất nhạy cảm của cuộc đàm phán, không bên nào bình luận công khai. Chỗ trống nằm giữa **the** và **of**, làm tân ngữ của giới từ **Given** (xét đến, do), nên phải là danh từ **sensitivity**. **sensitive** là tính từ, hay bị chọn vì hợp nghĩa khi dịch, nhưng sau **the** và trước **of** thì thiếu danh từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The auditor recommended that the company ___ its inventory procedures before the next fiscal year.",
+      "options": ["revising", "to revise", "revise", "was revised"],
+      "answer": 2,
+      "explain": "Câu nói kiểm toán viên khuyến nghị công ty sửa đổi quy trình kiểm kê trước năm tài chính tới. Sau các động từ đề nghị, yêu cầu như **recommend, suggest, request, require + that**, động từ trong mệnh đề **that** ở dạng nguyên mẫu không **to** (giả định): **the company revise**. **to revise** là bẫy vì quen với mẫu recommend someone to do; ở đây đã có **that** + chủ ngữ nên không dùng **to**. **was revised** là bị động, trong khi phía sau có tân ngữ.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "The restaurant's popularity is due in large part ___ its commitment to locally grown ingredients.",
+      "options": ["of", "to", "for", "with"],
+      "answer": 1,
+      "explain": "Câu nói sự nổi tiếng của nhà hàng phần lớn là nhờ cam kết dùng nguyên liệu trồng tại địa phương. Cụm gốc là **be due to** (là do); **in large part** (phần lớn) chỉ chen vào giữa, nên giới từ cần điền vẫn là **to**. **of** là bẫy vì đứng ngay sau **part** khiến ta nghĩ tới part of, nhưng khi đó **due** không còn giới từ đi kèm.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The marketing director spoke ___ about the campaign's results, which exceeded all forecasts.",
+      "options": ["enthusiasm", "enthusiastic", "enthusiastically", "enthusiast"],
+      "answer": 2,
+      "explain": "Câu nói giám đốc tiếp thị hào hứng nói về kết quả chiến dịch, vốn vượt mọi dự báo. **spoke** ở đây là nội động từ, theo sau là **about**; chỗ trống bổ nghĩa cho cách nói nên cần trạng từ **enthusiastically**. **enthusiastic** là tính từ, chỉ đứng sau **be** hoặc trước danh từ; **enthusiasm** là danh từ, muốn dùng phải có giới từ (with enthusiasm).",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "___ sales have declined in Europe, revenue from the Asian market has grown steadily.",
+      "options": ["Despite", "Unless", "Provided", "Whereas"],
+      "answer": 3,
+      "explain": "Câu nói trong khi doanh số ở châu Âu giảm thì doanh thu từ thị trường châu Á tăng đều. Hai mệnh đề đặt hai khu vực cạnh nhau để đối chiếu (giảm - tăng), nên dùng liên từ **Whereas** (trong khi, còn). **Despite** là giới từ, không đứng trước mệnh đề **sales have declined**; **Unless** và **Provided** nêu điều kiện, không hợp với hai sự việc đã xảy ra.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The warranty will be ___ if the product is repaired by an unauthorized technician.",
+      "options": ["avoided", "voided", "evaded", "vacated"],
+      "answer": 1,
+      "explain": "Câu nói bảo hành sẽ mất hiệu lực nếu sản phẩm được sửa bởi thợ không được ủy quyền. **void a warranty / a contract** nghĩa là làm mất hiệu lực, nên bị động là **be voided**. **avoided** (bị né tránh) trông rất giống nhưng khác nghĩa; **evaded** là trốn tránh (thuế, trách nhiệm); **vacated** là rời khỏi, bỏ trống (phòng, chỗ ngồi).",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "The firm has two branch offices downtown; one is on Pell Street and ___ is near the harbor.",
+      "options": ["the other", "another", "others", "each other"],
+      "answer": 0,
+      "explain": "Câu nói công ty có hai văn phòng chi nhánh ở trung tâm; một cái trên phố Pell và cái còn lại ở gần cảng. Khi chỉ có hai đối tượng (**two branch offices**), cái thứ nhất là **one**, cái còn lại đã xác định nên dùng **the other**. **another** là 'một cái khác nữa' trong số từ ba cái trở lên, chưa xác định; **others** là số nhiều, không đi với **is**; **each other** là 'lẫn nhau'.",
+      "tag": "pronoun"
+    }]},
+    {"questions": [{
+      "q": "The architect's design was chosen because it makes ___ use of natural light.",
+      "options": ["proficient", "deficient", "expedient", "efficient"],
+      "answer": 3,
+      "explain": "Câu nói thiết kế của kiến trúc sư được chọn vì tận dụng ánh sáng tự nhiên một cách hiệu quả. **make efficient use of** (sử dụng hiệu quả) là cụm cố định. **proficient** (thành thạo) chỉ dùng cho người có kỹ năng; **deficient** (thiếu hụt) mang nghĩa tiêu cực, trái với việc được chọn; **expedient** (tiện, có lợi trước mắt) không kết hợp với **use of**.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "The documents ___ in the attached folder should be signed and returned by courier.",
+      "options": ["enclosing", "enclosed", "enclose", "to enclose"],
+      "answer": 1,
+      "explain": "Câu nói các tài liệu được để trong tập hồ sơ đính kèm cần được ký và gửi lại qua dịch vụ chuyển phát. Động từ chính của câu là **should be signed**, nên chỗ trống là phân từ rút gọn mệnh đề quan hệ; tài liệu là thứ được đặt vào nên dùng phân từ bị động **enclosed** (= which are enclosed). **enclosing** mang nghĩa chủ động (tài liệu đang chứa cái gì đó) và cần tân ngữ; **enclose** sẽ làm câu có hai động từ chính.",
+      "tag": "participle"
+    }]},
+    {"questions": [{
+      "q": "The CEO's remarks at the shareholders' meeting were ___ optimistic, given the company's recent losses.",
+      "options": ["surprisingly", "surprising", "surprised", "surprise"],
+      "answer": 0,
+      "explain": "Câu nói phát biểu của giám đốc điều hành tại cuộc họp cổ đông lạc quan một cách đáng ngạc nhiên, nếu xét tới các khoản lỗ gần đây của công ty. Chỗ trống đứng trước tính từ **optimistic** và bổ nghĩa cho nó, nên cần trạng từ **surprisingly**. **surprising** và **surprised** là tính từ; hai tính từ đứng liền nhau sau **were** mà không có dấu phẩy hay **and** thì không đúng, và nghĩa cũng không phải là 'phát biểu bị ngạc nhiên'.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "All staff, ___ of their position, are expected to follow the company's code of conduct.",
+      "options": ["instead", "ahead", "regardless", "in case"],
+      "answer": 2,
+      "explain": "Câu nói mọi nhân viên, bất kể chức vụ, đều phải tuân theo bộ quy tắc ứng xử của công ty. **regardless of** (bất kể) hợp với **All staff**: quy tắc áp dụng cho tất cả, không phân biệt vị trí. **instead of** (thay vì) và **ahead of** (trước, vượt lên trước) đúng về mặt ghép giới từ nhưng vô nghĩa trong câu; **in case of** dùng cho tình huống khẩn cấp (in case of fire).",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Please keep the original packaging ___ the item needs to be returned for repair.",
+      "options": ["in case", "in order", "as though", "rather than"],
+      "answer": 0,
+      "explain": "Câu dặn hãy giữ lại bao bì gốc phòng khi món hàng cần gửi trả để sửa. **in case** + mệnh đề nghĩa là phòng khi, đề phòng trường hợp, đúng với việc giữ lại bao bì để dự phòng. **in order** phải đi với **to** + động từ hoặc **that**; **as though** (như thể) nói về sự so sánh giả định; **rather than** (thay vì) không nối được mệnh đề có **needs** như ở đây.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The board praised Mr. Imanov for his ___ handling of the labor dispute.",
+      "options": ["skill", "skillful", "skillfully", "skills"],
+      "answer": 1,
+      "explain": "Câu nói hội đồng quản trị khen ông Imanov vì cách xử lý khéo léo vụ tranh chấp lao động. Ở đây **handling** là danh từ (có **his** phía trước và **of** phía sau), nên từ bổ nghĩa cho nó phải là tính từ **skillful**. **skillfully** là bẫy vì **handling** trông giống động từ; nếu là động từ thì sau nó phải là tân ngữ trực tiếp chứ không có **of**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Rising fuel costs have forced the airline to ___ several of its less profitable routes.",
+      "options": ["disconnect", "dismiss", "dispose", "discontinue"],
+      "answer": 3,
+      "explain": "Câu nói giá nhiên liệu tăng buộc hãng hàng không phải ngừng khai thác một số đường bay kém lợi nhuận. **discontinue a route / a product / a service** nghĩa là ngừng cung cấp, ngừng khai thác. **dismiss** là sa thải người hoặc gạt bỏ ý kiến; **dispose** phải có **of** (dispose of waste); **disconnect** là ngắt kết nối điện, điện thoại.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

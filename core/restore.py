@@ -36,6 +36,7 @@ RESTORE_ORDER = [
     'productivity.HabitLog',
     'library.MediaItem', 'library.LibraryGoal',
     'automation.AutomationRule',
+    'toeic.ToeicProfile', 'toeic.LessonProgress', 'toeic.WordProgress', 'toeic.PracticeAttempt',
 ]
 GAMIFICATION = {'core.UserProfile', 'core.XPEvent', 'core.UserAchievement'}
 # Chế độ merge: bản ghi trùng "khoá tự nhiên" (ràng buộc duy nhất theo user) là cùng một thứ,
@@ -49,6 +50,9 @@ MERGE_BY = {
     'core.WeeklyReflection': ('week_start',),
     'finance.BodyMeasurement': ('date',),
     'library.LibraryGoal': ('year', 'media_type'),
+    'toeic.ToeicProfile': ('user_id',),
+    'toeic.LessonProgress': ('lesson_id',),
+    'toeic.WordProgress': ('word_id',),
 }
 
 

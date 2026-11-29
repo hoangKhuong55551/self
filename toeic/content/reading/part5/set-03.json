@@ -1,0 +1,112 @@
+{
+  "id": "r5-03",
+  "part": 5,
+  "title": "Bộ 3 · Cơ bản",
+  "groups": [
+    {"questions": [{
+      "q": "The library's new reading room is open to the public ___ 9 A.M. to 6 P.M. on weekdays.",
+      "options": ["at", "between", "since", "from"],
+      "answer": 3,
+      "explain": "Câu nói phòng đọc mới của thư viện mở cửa cho công chúng từ 9 giờ sáng đến 6 giờ chiều các ngày trong tuần. Từ **to** đứng giữa hai mốc giờ là dấu hiệu của cặp **from ... to** (từ ... đến). **between** phải đi với **and** (between 9 A.M. and 6 P.M.), nên gặp **to** thì loại ngay; **since** chỉ mốc bắt đầu và dùng với thì hoàn thành.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The hotel received many ___ comments from guests about its breakfast buffet.",
+      "options": ["favor", "favorable", "favorably", "favors"],
+      "answer": 1,
+      "explain": "Câu nói khách sạn nhận được nhiều nhận xét tích cực của khách về bữa sáng tự chọn. Chỗ trống nằm giữa **many** và danh từ **comments** nên cần tính từ: **favorable** (tích cực, có thiện cảm). **favorably** là trạng từ, chỉ bổ nghĩa cho động từ hoặc tính từ; **favor** và **favors** là danh từ/động từ nên không bổ nghĩa cho **comments**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "All new staff are required to ___ a training session on their first day of work.",
+      "options": ["attend", "participate", "arrive", "go"],
+      "answer": 0,
+      "explain": "Câu nói mọi nhân viên mới phải tham dự một buổi đào tạo vào ngày làm việc đầu tiên. Sau chỗ trống là tân ngữ trực tiếp **a training session**, không có giới từ, nên cần ngoại động từ **attend** (tham dự). **participate** cùng nghĩa nhưng bắt buộc có **in** (participate in a session); **go** cần **to** và **arrive** cần **at**, nên cả ba đều sai cấu trúc.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Next month, Solvang Furniture ___ a second showroom in the city center.",
+      "options": ["opened", "has opened", "will open", "opening"],
+      "answer": 2,
+      "explain": "Câu nói tháng tới Solvang Furniture sẽ mở phòng trưng bày thứ hai ở trung tâm thành phố. **Next month** là dấu hiệu của tương lai nên dùng **will open**. **opened** (quá khứ đơn) và **has opened** (hiện tại hoàn thành) đều nói về việc đã xảy ra; **opening** đứng một mình thì không làm động từ chính được.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "Your room ___ will be confirmed by e-mail within two hours of booking online.",
+      "options": ["reserve", "reserved", "reservation", "reservedly"],
+      "answer": 2,
+      "explain": "Câu nói việc đặt phòng của bạn sẽ được xác nhận qua e-mail trong vòng hai giờ sau khi đặt trực tuyến. Trước động từ **will be confirmed** cần một danh từ làm chủ ngữ; **room reservation** (việc đặt phòng) là danh từ ghép. **reserved** là phân từ/tính từ (đã được đặt), đặt sau **room** thì câu không còn danh từ chính phù hợp với **confirmed by e-mail**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Please turn off all computers and lights ___ you leave the office for the day.",
+      "options": ["before", "during", "despite", "until"],
+      "answer": 0,
+      "explain": "Câu nhắc hãy tắt hết máy tính và đèn trước khi rời văn phòng. Việc tắt thiết bị xảy ra trước việc ra về nên dùng **before**. **until** (cho đến khi) dùng cho hành động kéo dài, mà 'tắt' là hành động làm một lần nên không hợp; **during** và **despite** là giới từ, không đứng trước mệnh đề **you leave**.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The elevator is out of ___ today, so please use the stairs near the main entrance.",
+      "options": ["work", "order", "place", "time"],
+      "answer": 1,
+      "explain": "Câu nói thang máy hôm nay bị hỏng nên hãy dùng cầu thang gần lối vào chính. **out of order** là cụm cố định nghĩa là (máy móc) bị hỏng, không hoạt động. **out of work** lại nghĩa là thất nghiệp, chỉ dùng cho người; **out of place** là lạc lõng, không đúng chỗ; **out of time** là hết giờ.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "Ms. Ivanova fixed the projector ___ instead of calling the technical support team.",
+      "options": ["she", "her", "hers", "herself"],
+      "answer": 3,
+      "explain": "Câu nói cô Ivanova đã tự sửa máy chiếu thay vì gọi bộ phận hỗ trợ kỹ thuật. Câu đã đủ chủ ngữ, động từ, tân ngữ; chỗ trống chỉ nhấn mạnh rằng chính cô ấy làm việc đó, nên dùng đại từ phản thân **herself** (tự mình). **her** và **hers** không đứng một mình ở cuối mệnh đề với nghĩa này, còn **she** là chủ ngữ.",
+      "tag": "pronoun"
+    }]},
+    {"questions": [{
+      "q": "Sales of the Aurora phone increased ___ after the television advertisement was shown.",
+      "options": ["quickly", "quick", "quickness", "quicken"],
+      "answer": 0,
+      "explain": "Câu nói doanh số điện thoại Aurora tăng nhanh sau khi quảng cáo truyền hình được phát. **increased** ở đây là nội động từ, không cần tân ngữ; chỗ trống bổ nghĩa cho nó nên cần trạng từ **quickly**. **quick** là tính từ, **quickness** là danh từ và **quicken** là động từ, không từ nào bổ nghĩa được cho **increased**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Brightwell Cleaning has been serving local offices ___ more than twenty years.",
+      "options": ["since", "during", "at", "for"],
+      "answer": 3,
+      "explain": "Câu nói Brightwell Cleaning đã phục vụ các văn phòng trong vùng hơn hai mươi năm. **more than twenty years** là một khoảng thời gian, nên dùng **for** với thì hoàn thành. **since** đi với mốc thời gian (since 2004), không đi với khoảng thời gian; **during** đi với tên một giai đoạn (during the summer) chứ không đi với con số chỉ độ dài.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The prices on our website ___ updated at the beginning of every month.",
+      "options": ["is", "are", "was", "be"],
+      "answer": 1,
+      "explain": "Câu nói giá trên trang web của chúng tôi được cập nhật vào đầu mỗi tháng. Chủ ngữ chính là **prices** (số nhiều); cụm **on our website** chỉ bổ nghĩa thêm, đừng chia động từ theo **website**. **every month** chỉ việc lặp lại nên dùng hiện tại: **are**. **is** và **was** là số ít; **be** nguyên mẫu không làm động từ chính được.",
+      "tag": "agreement"
+    }]},
+    {"questions": [{
+      "q": "The ___ for submitting applications for the assistant manager position is Friday, May 3.",
+      "options": ["appointment", "schedule", "deadline", "period"],
+      "answer": 2,
+      "explain": "Câu nói hạn chót nộp hồ sơ ứng tuyển vị trí trợ lý quản lý là thứ Sáu, ngày 3 tháng Năm. Vế sau cho một ngày cụ thể và có **for submitting applications**, nên từ cần điền là **deadline** (hạn chót). **period** là một khoảng thời gian chứ không phải một ngày; **appointment** là cuộc hẹn; **schedule** là lịch trình.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "The café was very busy this morning, ___ we had to wait twenty minutes for a table.",
+      "options": ["or", "so", "but", "since"],
+      "answer": 1,
+      "explain": "Câu nói sáng nay quán cà phê rất đông nên chúng tôi phải đợi hai mươi phút mới có bàn. Vế sau là kết quả của vế trước nên dùng **so** (vì vậy). **since** cũng nói quan hệ nhân quả nhưng đứng trước nguyên nhân chứ không đứng trước kết quả; **but** chỉ sự trái ngược, không hợp vì đông khách thì phải đợi là điều tự nhiên.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Olsen Hardware will ___ free delivery on all orders over fifty dollars this weekend.",
+      "options": ["offer", "afford", "order", "suggest"],
+      "answer": 0,
+      "explain": "Câu nói cuối tuần này Olsen Hardware sẽ giao hàng miễn phí cho mọi đơn trên năm mươi đô la. **offer free delivery** (cung cấp dịch vụ giao hàng miễn phí) là cách nói quen thuộc trong quảng cáo. **afford** nghĩa là có đủ tiền để mua và thường đi với **can**; **suggest** là gợi ý một ý tưởng, không dùng cho dịch vụ; **order** là đặt hàng, là việc của khách.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Thanks to her hard work, Ms. Park was chosen as the most ___ employee of the year.",
+      "options": ["produce", "production", "productively", "productive"],
+      "answer": 3,
+      "explain": "Câu nói nhờ làm việc chăm chỉ, cô Park được chọn là nhân viên làm việc hiệu quả nhất năm. Chỗ trống nằm sau **the most** và trước danh từ **employee**, đây là dạng so sánh nhất của tính từ: **the most productive**. **productively** là trạng từ nên không bổ nghĩa cho danh từ; **production** là danh từ (sự sản xuất) và không đi với **most** để mô tả người.",
+      "tag": "word-form"
+    }]}
+  ]
+}

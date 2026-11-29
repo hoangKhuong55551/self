@@ -1,0 +1,127 @@
+{
+  "id": "r6-04",
+  "part": 6,
+  "title": "Bộ 4 · Trung bình",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Subject: New expense reporting system",
+          "text": "MEMO\n\nTo: All Sales Staff\nFrom: Dmitri Vance, Finance Director\nDate: January 6\nSubject: New expense reporting system\n\nBeginning February 1, all travel expenses must be submitted through ClearClaim, our new online system. Paper forms [1] after that date.\n\nClearClaim allows you to photograph receipts with your phone and upload them immediately. [2], you will no longer need to keep paper receipts until you return to the office. Payments will also be faster: approved claims will be paid within five business days, [3] the current fifteen.\n\nTo help everyone get started, the finance team will hold a training session on January 20. [4] Those who cannot attend should contact me to arrange an individual demonstration."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["were not accepted", "have not accepted", "will not be accepted", "are not accepting"],
+          "answer": 2,
+          "explain": "'that date' chỉ 'February 1' ở câu trước, trong khi thông báo ghi 'Date: January 6' — tức mốc đó còn ở tương lai, nên cần thì tương lai. 'Paper forms' là vật bị (không) chấp nhận nên dùng bị động: 'will not be accepted'. 'were not accepted' đúng thể bị động nhưng sai thời điểm; 'are not accepting' là chủ động, mẫu đơn không thể tự chấp nhận gì.",
+          "tag": "tense"
+        },
+        {
+          "options": ["Even so", "As a result", "On the contrary", "For example"],
+          "answer": 1,
+          "explain": "Câu trước: hệ thống cho phép 'photograph receipts ... and upload them immediately'. Câu sau: 'you will no longer need to keep paper receipts'. Không phải giữ hóa đơn giấy là hệ quả của việc tải ảnh lên ngay, nên dùng 'As a result' (nhờ đó). 'For example' dễ nhầm, nhưng câu sau không phải một ví dụ minh họa cho việc chụp ảnh hóa đơn mà là kết quả của nó.",
+          "tag": "transition"
+        },
+        {
+          "options": ["instead of", "because of", "as well as", "in case of"],
+          "answer": 0,
+          "explain": "Câu so sánh thời hạn mới và cũ: 'within five business days' thay cho 'the current fifteen' (mười lăm ngày như hiện nay). 'instead of' (thay vì) thể hiện đúng sự thay thế này, và khớp với 'Payments will also be faster'. 'as well as' (cũng như) sẽ có nghĩa là cả hai thời hạn cùng tồn tại — vô lý.",
+          "tag": "preposition"
+        },
+        {
+          "options": [
+            "The session was very well received by participants.",
+            "Paper forms may still be used if you prefer.",
+            "Your claim for last month has been rejected.",
+            "Attendance is strongly recommended for all sales staff."
+          ],
+          "answer": 3,
+          "explain": "Câu sau chỗ trống là 'Those who cannot attend should contact me' (ai không thể tham dự thì liên hệ tôi). Câu trước đó phải nói về việc tham dự: 'Attendance is strongly recommended for all sales staff'. Câu 'The session was very well received' dùng quá khứ, trong khi buổi học ngày 20/1 chưa diễn ra (thông báo ghi ngày 6/1); câu 'Paper forms may still be used' mâu thuẫn với đoạn đầu.",
+          "tag": "sentence-insert"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Lumora Home – Customer Care",
+          "text": "Lumora Home\n\nDear Ms. Castellano,\n\nThank you for contacting us about the desk lamp you ordered on April 2. I was sorry to learn that it arrived with a cracked base. At Lumora Home, we take great care in packing our products, but damage does [1] occur during shipping.\n\n[2] It should reach you within three business days, and you do not need to pay for delivery. You are not required to return the damaged lamp; please dispose of [3] as you see fit.\n\nAs an apology, I have also added a $15 credit to your account. It can be used toward any future [4].\n\nSincerely,\nOwen Thackeray\nCustomer Care Team"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["occasionally", "exactly", "formerly", "mutually"],
+          "answer": 0,
+          "explain": "Vế trước nói 'we take great care in packing our products', liên từ 'but' báo hiệu ý nhượng bộ: dù cẩn thận, hư hỏng vẫn thỉnh thoảng xảy ra — 'damage does occasionally occur'. 'formerly' (trước đây) không hợp vì động từ ở hiện tại 'does ... occur' và chiếc đèn vừa mới bị hỏng; 'exactly' và 'mutually' không hợp nghĩa.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "Your refund will appear on your card statement.",
+            "Please send the lamp back in its original box.",
+            "We no longer sell this model of lamp.",
+            "A replacement lamp was shipped to you this morning."
+          ],
+          "answer": 3,
+          "explain": "Câu sau bắt đầu bằng 'It should reach you within three business days, and you do not need to pay for delivery' — 'It' phải là một món hàng đang được gửi tới. Chỉ có 'A replacement lamp was shipped to you this morning' cung cấp danh từ đó. Câu 'Please send the lamp back' mâu thuẫn với 'You are not required to return the damaged lamp'; còn 'refund' thì không cần 'delivery'.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["them", "ours", "it", "itself"],
+          "answer": 2,
+          "explain": "Đại từ thay cho 'the damaged lamp' (số ít, chỉ vật) ở vế ngay trước dấu chấm phẩy: 'please dispose of it'. 'them' là số nhiều nên không khớp — khách chỉ đặt một chiếc đèn ('the desk lamp'). 'itself' chỉ dùng khi chủ ngữ và tân ngữ là một, mà người vứt bỏ ở đây là 'you'.",
+          "tag": "pronoun"
+        },
+        {
+          "options": ["purchased", "purchase", "purchaser", "purchasable"],
+          "answer": 1,
+          "explain": "Sau tính từ 'future' và từ hạn định 'any' cần một danh từ: 'any future purchase' (bất kỳ lần mua hàng nào sau này). 'purchaser' cũng là danh từ nhưng chỉ người mua — khoản tín dụng không thể dùng 'cho một người mua'. 'purchased' và 'purchasable' là phân từ/tính từ, không làm tân ngữ của giới từ 'toward' được.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Riverton to Add Late-Night Bus Service",
+          "text": "Riverton to Add Late-Night Bus Service\n\nRIVERTON — Starting next month, the Riverton Transit Authority will run buses on its three busiest routes until midnight. At present, the last buses leave the city center at 9:30 P.M.\n\nThe change follows a survey in which more than 60 percent of riders said that the current schedule ends too [1]. Many of them work in restaurants and hospitals and finish their shifts late at night. [2]\n\nTransit director Leona Brandt said the extended service will be reviewed after six months. \"If enough passengers use the late buses, we will [3] the program to other routes,\" she said. [4], the additional buses may be withdrawn."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["late", "early", "slowly", "often"],
+          "answer": 1,
+          "explain": "Đoạn đầu cho biết chuyến cuối hiện nay rời trung tâm lúc '9:30 P.M.' và sắp tới xe sẽ chạy 'until midnight'. Vậy hành khách phàn nàn rằng lịch hiện tại kết thúc quá sớm: 'ends too early'. 'late' là bẫy vì từ này xuất hiện nhiều lần trong bài ('late at night', 'late buses'), nhưng nếu lịch kết thúc quá muộn thì không ai kéo dài giờ chạy thêm.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "Without a late bus, these workers must pay for taxis or walk home.",
+            "As a result, most riders prefer to travel in the morning.",
+            "The survey will be carried out early next year.",
+            "Bus fares have therefore been reduced on all routes."
+          ],
+          "answer": 0,
+          "explain": "Câu trước nói nhiều hành khách 'work in restaurants and hospitals and finish their shifts late at night'. Câu cần điền nêu khó khăn của chính nhóm người này: 'these workers must pay for taxis or walk home' — 'these workers' chỉ lại những người vừa nhắc. Câu 'The survey will be carried out early next year' sai vì khảo sát đã thực hiện xong ('The change follows a survey').",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["expansion", "expansive", "expansively", "expand"],
+          "answer": 3,
+          "explain": "Sau trợ động từ 'will' cần động từ nguyên mẫu, và sau chỗ trống có tân ngữ 'the program': 'we will expand the program to other routes' (mở rộng chương trình sang các tuyến khác). 'expansion' là danh từ, 'expansive' là tính từ, 'expansively' là trạng từ — không từ nào đứng ngay sau 'will' làm động từ chính được.",
+          "tag": "word-form"
+        },
+        {
+          "options": ["Moreover", "Thus", "Otherwise", "Likewise"],
+          "answer": 2,
+          "explain": "Câu trước nêu trường hợp thuận lợi: 'If enough passengers use the late buses, we will expand the program'. Câu sau nêu trường hợp ngược lại — nếu không đủ khách thì 'the additional buses may be withdrawn' (có thể bị ngừng). 'Otherwise' = 'nếu không thì'. 'Thus' (do đó) sẽ có nghĩa là đủ khách nên ngừng xe — trái logic.",
+          "tag": "transition"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static toeic_extras core_tags %}
+
+{% block title %}Kết quả: {{ attempt.title }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+<a href="{% url 'toeic:history' %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Lịch sử làm bài</a>
+
+<div class="card mt-2 mb-4"><div class="card-body">
+    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+        <div class="tq-result-score {% if attempt.percent >= 80 %}is-good{% elif attempt.percent >= 50 %}is-mid{% else %}is-low{% endif %} mx-0">{% if attempt.kind == 'test' %}{{ attempt.score }}{% else %}{{ attempt.percent }}%{% endif %}</div>
+        <div class="flex-grow-1">
+            <h3 class="fw-bold mb-1">{{ attempt.title }}</h3>
+            <div class="text-muted">
+                Đúng {{ attempt.correct }}/{{ attempt.total }} {% if attempt.kind == 'dictation' %}từ{% else %}câu{% endif %} ({{ attempt.percent }}%)
+                {% if attempt.seconds %} · thời gian {{ attempt.seconds|mmss }}{% endif %} · {{ attempt.created_at|date:'d/m/Y H:i' }}
+            </div>
+            {% if attempt.kind == 'test' %}
+            <div class="small text-dim mt-1">Điểm quy đổi ước tính trên thang 990{% if target %} · mục tiêu của bạn: {{ target }}{% endif %}{% if attempt.detail.mode == 'free' %} · làm ở chế độ luyện tự do{% endif %}</div>
+            {% endif %}
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            {% if retry_url %}<a class="btn btn-outline-secondary" href="{{ retry_url }}"><i class="bi bi-arrow-repeat me-1"></i>Làm lại</a>{% endif %}
+            {% if next %}<a class="btn btn-primary" href="{% url 'toeic:practice' next.id %}">Bộ tiếp theo <i class="bi bi-arrow-right ms-1"></i></a>{% endif %}
+            {% if exam %}<a class="btn btn-outline-secondary" href="{% url 'toeic:tests' %}">Danh sách đề</a>{% endif %}
+        </div>
+    </div>
+
+    {% if attempt.kind == 'test' and areas %}
+    <div class="row g-3 mt-2">
+        <div class="col-md-6"><div class="tq-stat">
+            <span class="tq-stat-label"><i class="bi bi-headphones me-1"></i>Listening</span>
+            <span class="tq-stat-value">{{ areas.listening.score }}<small>/495</small></span>
+            <span class="tq-stat-sub">Đúng {{ areas.listening.correct }}/{{ areas.listening.total }} câu</span>
+        </div></div>
+        <div class="col-md-6"><div class="tq-stat">
+            <span class="tq-stat-label"><i class="bi bi-book me-1"></i>Reading</span>
+            <span class="tq-stat-value">{{ areas.reading.score }}<small>/495</small></span>
+            <span class="tq-stat-sub">Đúng {{ areas.reading.correct }}/{{ areas.reading.total }} câu</span>
+        </div></div>
+    </div>
+    <div class="mt-3">
+        {% for p in parts %}
+        <a class="tq-progress-row" href="#part{{ p.part }}">
+            <span class="tq-progress-name">Part {{ p.part }} · {{ p.title }}</span>
+            <span class="tq-progress-bar"><span class="{% if p.percent < 50 %}is-low{% elif p.percent < 80 %}is-mid{% endif %}" style="width: {{ p.percent|css_pct }}%"></span></span>
+            <span class="tq-progress-num">{{ p.correct }}/{{ p.total }} · {{ p.percent }}%</span>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div></div>
+
+{% if rows %}
+<div class="card"><div class="card-body">
+    {% for r in rows %}
+    <div class="tq-dict-row">
+        <div class="d-flex align-items-start gap-2">
+            <span class="tq-qn {% if r.ok %}is-ok{% else %}is-bad{% endif %}">{{ forloop.counter }}</span>
+            <div class="flex-grow-1 min-w-0">
+                <div class="fw-semibold">{{ r.text }} <button type="button" class="tq-word-say d-inline-flex ms-1" data-say="{{ r.text }}" aria-label="Nghe lại"><i class="bi bi-volume-up"></i></button></div>
+                <div class="small {% if r.ok %}text-success{% else %}text-danger{% endif %}">Bạn gõ: {{ r.typed|default:'(bỏ trống)' }}</div>
+                <div class="small text-dim">{{ r.vi }}</div>
+            </div>
+            <span class="small text-nowrap text-dim">{{ r.hit }}/{{ r.size }} từ</span>
+        </div>
+    </div>
+    {% endfor %}
+</div></div>
+{% endif %}
+
+{% if review %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm {% if not only_wrong %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'toeic:attempt' attempt.pk %}">Tất cả câu</a>
+    <a class="btn btn-sm {% if only_wrong %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=wrong">Chỉ câu sai ({{ attempt.wrong }})</a>
+</div>
+{% for g in review %}
+{% ifchanged g.part %}{% if exam %}<h5 class="fw-bold mt-4 mb-3" id="part{{ g.part }}">Part {{ g.part }}</h5>{% endif %}{% endifchanged %}
+{% if not g.hidden %}
+<div class="card mb-3"><div class="card-body tq-part{{ g.part }}">
+    {% if g.title %}<div class="tq-group-title">{{ g.title }}</div>{% endif %}
+    {% if g.image %}<div class="tq-photo"><img src="{% static 'toeic/p1/' %}{{ g.image }}" alt="{{ g.image_alt }}"></div>{% endif %}
+    {% if g.docs %}<div class="tq-docs">{% for d in g.docs %}
+        <article class="tq-doc"><header><span class="tq-doc-kind">{{ d.kind }}</span>{% if d.title %}<span class="tq-doc-title">{{ d.title }}</span>{% endif %}</header>
+        <div class="tq-doc-text">{% if g.part == 6 %}{{ d.text|doc_text:g.questions.0.n }}{% else %}{{ d.text|doc_text }}{% endif %}</div></article>
+    {% endfor %}</div>{% endif %}
+    {% if g.audio %}<details class="tq-script"><summary>Lời thoại</summary>{% for line in g.audio %}<p><b>{{ line.s|speaker }}:</b> {{ line.text }}</p>{% endfor %}</details>{% endif %}
+    <div class="tq-questions">
+        {% for q in g.questions %}
+        {% if not only_wrong or not q.ok %}
+        <div class="tq-question">
+            <div class="tq-qhead"><span class="tq-qn {% if q.ok %}is-ok{% else %}is-bad{% endif %}">{{ q.n }}</span>
+                {% if q.q %}<span>{{ q.q|rich }}</span>{% elif g.part == 6 %}<span class="text-dim">Chỗ trống số {{ q.n }}</span>{% else %}<span class="text-dim">Bốn câu mô tả:</span>{% endif %}
+            </div>
+            <div class="tq-options">
+                {% for o in q.options %}
+                <div class="tq-option {% if o.correct %}is-correct{% elif o.chosen %}is-wrong{% endif %} {% if o.chosen %}is-chosen{% endif %}"><span class="tq-letter">{{ o.letter }}</span><span class="tq-option-text">{{ o.text }}</span></div>
+                {% endfor %}
+            </div>
+            <div class="tq-explain {% if q.ok %}is-ok{% else %}is-bad{% endif %}">
+                <div class="fw-semibold mb-1">{% if q.ok %}<i class="bi bi-check-circle-fill me-1"></i>Chính xác{% elif q.skipped %}<i class="bi bi-dash-circle me-1"></i>Chưa trả lời{% else %}<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng{% endif %}</div>
+                {{ q.explain|rich }}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div></div>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

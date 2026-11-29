@@ -1,0 +1,101 @@
+{
+  "part": 1,
+  "groups": [
+    {
+      "image": "t02-1.svg",
+      "image_alt": "Một người đàn ông đứng trước quầy lễ tân đưa một tờ giấy cho người phụ nữ đứng sau quầy; trên quầy có một màn hình máy tính, trên tường có đồng hồ.",
+      "questions": [
+        {
+          "options": [
+            "A woman is typing on a keyboard.",
+            "The people are shaking hands.",
+            "A man is handing a document to a woman.",
+            "A man is hanging a clock on the wall."
+          ],
+          "answer": 2,
+          "explain": "**A man is handing a document to a woman.** = Một người đàn ông đang đưa tài liệu cho một người phụ nữ. “Hand something to someone” = trao tận tay.\nCác câu còn lại sai: “typing on a keyboard” – trên quầy có màn hình máy tính nhưng tay người phụ nữ đang đưa ra nhận tờ giấy, không gõ phím; “shaking hands” – hai người cùng đưa tay ra nhưng giữa hai bàn tay là tờ giấy, họ không bắt tay; “hanging a clock” – đồng hồ đã treo sẵn trên tường, không ai đang treo."
+        }
+      ]
+    },
+    {
+      "image": "t02-2.svg",
+      "image_alt": "Một người phụ nữ đeo tạp dề đứng cạnh bàn, đang cắm một bông hoa vào chiếc bình đã có ba bông; trên bàn còn vài bông hoa, trên kệ tường có ba chậu cây.",
+      "questions": [
+        {
+          "options": [
+            "A woman is arranging flowers in a vase.",
+            "A woman is watering plants in a garden.",
+            "A woman is carrying a vase to a shelf.",
+            "Some flowers are being wrapped in paper."
+          ],
+          "answer": 0,
+          "explain": "**A woman is arranging flowers in a vase.** = Một người phụ nữ đang cắm hoa vào bình. “Arrange flowers” = cắm, sắp xếp hoa.\nCác câu còn lại sai: “watering plants in a garden” – có chậu cây trên kệ nhưng cô ấy không tưới và đang ở trong nhà; “carrying a vase to a shelf” – bình hoa vẫn nằm yên trên bàn, tay cô ấy cầm bông hoa chứ không bê bình; “are being wrapped in paper” – không có giấy gói, hoa đang được cắm chứ không được gói."
+        }
+      ]
+    },
+    {
+      "image": "t02-3.svg",
+      "image_alt": "Một nữ khách hàng đeo túi xách đứng trước quầy thu ngân, đưa thẻ cho nam nhân viên đứng sau quầy; trên quầy có một túi giấy và máy tính tiền, phía sau là kệ hàng.",
+      "questions": [
+        {
+          "options": [
+            "A cashier is putting items into a bag.",
+            "A woman is trying on a pair of shoes.",
+            "Some customers are waiting in line.",
+            "A customer is making a payment at a counter."
+          ],
+          "answer": 3,
+          "explain": "**A customer is making a payment at a counter.** = Một khách hàng đang thanh toán tại quầy. Người phụ nữ đưa thẻ cho nhân viên – “make a payment” = trả tiền.\nCác câu còn lại sai: “putting items into a bag” – có túi giấy trên quầy nhưng tay nhân viên đang đưa ra nhận thẻ, không bỏ hàng vào túi; “trying on a pair of shoes” – không có đôi giày nào, cô ấy đang đứng trả tiền; “customers are waiting in line” – chỉ có một khách hàng, không có hàng người chờ."
+        }
+      ]
+    },
+    {
+      "image": "t02-4.svg",
+      "image_alt": "Hai công nhân đội mũ bảo hộ, mặc áo phản quang đứng đối diện nhau, cùng cầm và nhìn xuống một tấm bản vẽ; phía sau có bức tường gạch và một chiếc thang dựng vào tường, không ai trèo.",
+      "questions": [
+        {
+          "options": [
+            "The workers are putting on their helmets.",
+            "Some workers are examining a drawing.",
+            "A worker is climbing a ladder.",
+            "The workers are laying bricks on a wall."
+          ],
+          "answer": 1,
+          "explain": "**Some workers are examining a drawing.** = Mấy công nhân đang xem xét một bản vẽ. “Examine” = xem kỹ; “drawing” ở đây là bản vẽ kỹ thuật.\nCác câu còn lại sai: “putting on their helmets” – bẫy kinh điển: **put on** là hành động đang đội lên, còn trong hình họ đã đội sẵn (phải nói **wearing**); “climbing a ladder” – có chiếc thang dựng vào tường nhưng không ai trèo; “laying bricks” – có tường gạch nhưng hai người đang cầm bản vẽ, không xây."
+        }
+      ]
+    },
+    {
+      "image": "t02-5.svg",
+      "image_alt": "Bốn chiếc xe đẩy mua hàng trống lồng vào nhau thành một hàng trên vỉa hè trước một cửa hàng có cửa kính đóng và mái hiên; không có người.",
+      "questions": [
+        {
+          "options": [
+            "Some shopping carts are lined up outside a building.",
+            "A shopper is pushing a cart into a store.",
+            "The carts are filled with groceries.",
+            "Some vehicles are parked in front of a shop."
+          ],
+          "answer": 0,
+          "explain": "**Some shopping carts are lined up outside a building.** = Mấy chiếc xe đẩy mua hàng được xếp thành hàng bên ngoài một tòa nhà. “Be lined up” = xếp thành hàng – cấu trúc tả trạng thái rất hay gặp ở tranh không có người.\nCác câu còn lại sai: “A shopper is pushing a cart” – trong hình không có người nào; “filled with groceries” – tất cả xe đẩy đều trống; “vehicles are parked” – không có ô tô hay xe máy nào đỗ trước cửa hàng, chỉ có xe đẩy."
+        }
+      ]
+    },
+    {
+      "image": "t02-6.svg",
+      "image_alt": "Một phòng họp không có người: chiếc bàn dài trống trơn, các ghế được đẩy sát vào bàn ở cả hai phía; trên tường có một màn chiếu trắng và một cửa sổ có rèm, góc phòng có chậu cây.",
+      "questions": [
+        {
+          "options": [
+            "Some people are attending a presentation.",
+            "Some chairs have been stacked against a wall.",
+            "Some papers have been spread out on a table.",
+            "The chairs have been pushed in around a table."
+          ],
+          "answer": 3,
+          "explain": "**The chairs have been pushed in around a table.** = Những chiếc ghế đã được đẩy sát vào quanh bàn. Thì hiện tại hoàn thành bị động (have been + V3) tả kết quả còn nhìn thấy, không cần có người trong hình.\nCác câu còn lại sai: “people are attending a presentation” – có màn chiếu nhưng phòng không có ai; “stacked against a wall” – ghế đặt quanh bàn, không xếp chồng sát tường; “papers have been spread out” – mặt bàn trống, không có giấy tờ nào."
+        }
+      ]
+    }
+  ]
+}

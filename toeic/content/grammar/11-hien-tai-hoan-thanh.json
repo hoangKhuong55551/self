@@ -1,0 +1,174 @@
+{
+  "id": "g11",
+  "order": 11,
+  "group": "Các thì",
+  "title": "Thì hiện tại hoàn thành & hiện tại hoàn thành tiếp diễn",
+  "summary": "Hiện tại hoàn thành nối quá khứ với hiện tại (việc kéo dài đến nay, kinh nghiệm, kết quả), không bao giờ đi với mốc quá khứ xác định; dạng tiếp diễn nhấn mạnh quá trình kéo dài liên tục.",
+  "sections": [
+    {
+      "heading": "1. Thì hiện tại hoàn thành (Present Perfect): công thức",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + have / has + V3 (quá khứ phân từ)"},
+        {"t": "formula", "text": "Phủ định: S + have not (haven't) / has not (hasn't) + V3"},
+        {"t": "formula", "text": "Nghi vấn: Have / Has + S + V3 ...?  |  How long + have / has + S + V3 ...?"},
+        {"t": "p", "text": "**has** dùng cho chủ ngữ ngôi 3 số ít (he, she, it, the company, the number of...); **have** dùng cho I, you, we, they và danh từ số nhiều."},
+        {"t": "list", "items": [
+          "**Việc bắt đầu trong quá khứ và kéo dài đến hiện tại**: since, for, how long.",
+          "**Việc vừa xảy ra, còn kết quả ở hiện tại**: just, already, yet, recently.",
+          "**Kinh nghiệm cho đến nay** (không nói thời điểm): ever, never, before, once, twice, several times.",
+          "**Việc xảy ra trong khoảng thời gian chưa kết thúc**: so far, this year, this week, today, up to now.",
+          "**Thay đổi, thành tựu tính đến nay**: over the past/last few years, in recent years."
+        ]},
+        {"t": "example", "en": "Ms. Chen has worked for this firm since 2018.", "vi": "Cô Chen đã làm cho công ty này từ năm 2018.", "note": "bắt đầu năm 2018, nay vẫn làm"},
+        {"t": "example", "en": "The shipment has already arrived, so you can collect it today.", "vi": "Lô hàng đã đến rồi nên hôm nay anh có thể đến lấy.", "note": "kết quả ở hiện tại"},
+        {"t": "example", "en": "We have not received your payment yet.", "vi": "Chúng tôi vẫn chưa nhận được khoản thanh toán của quý khách.", "note": "yet trong câu phủ định"},
+        {"t": "example", "en": "Has Mr. Novak ever given a presentation in English?", "vi": "Ông Novak đã bao giờ thuyết trình bằng tiếng Anh chưa?", "note": "kinh nghiệm — ever"}
+      ]
+    },
+    {
+      "heading": "2. Dấu hiệu nhận biết",
+      "body": [
+        {"t": "table", "head": ["Dấu hiệu", "Cách dùng", "Ví dụ"], "rows": [
+          ["since + mốc thời gian / mệnh đề quá khứ đơn", "từ khi", "since 2019, since last May, since she joined the firm"],
+          ["for + khoảng thời gian", "trong (bao lâu)", "for three years, for a long time, for the past two weeks"],
+          ["already", "đã... rồi (khẳng định; đứng giữa have và V3 hoặc cuối câu)", "We have already sent the invoice."],
+          ["yet", "chưa (phủ định, nghi vấn; đứng cuối câu)", "Have you finished yet? / not ... yet"],
+          ["just", "vừa mới (giữa have và V3)", "She has just left."],
+          ["ever / never", "đã từng / chưa bao giờ", "Have you ever...? / I have never..."],
+          ["recently, lately", "gần đây", "Sales have fallen recently."],
+          ["over / in / during the past (last) + khoảng thời gian", "trong ... vừa qua", "over the past five years, in the last decade"],
+          ["so far, up to now, until now, to date", "cho đến nay", "We have hired ten people so far."],
+          ["It is the first/second time + S + have/has V3", "đây là lần đầu/lần thứ hai", "It is the first time we have worked with them."],
+          ["still ... not", "vẫn chưa", "The client still has not replied."]
+        ]},
+        {"t": "example", "en": "Profits have risen steadily over the past three years.", "vi": "Lợi nhuận đã tăng đều đặn trong ba năm qua.", "note": "over the past + khoảng thời gian → hiện tại hoàn thành"},
+        {"t": "example", "en": "Sales have doubled since the new manager took over.", "vi": "Doanh số đã tăng gấp đôi kể từ khi quản lý mới tiếp quản.", "note": "mệnh đề chính: hiện tại hoàn thành; sau since: quá khứ đơn"},
+        {"t": "warn", "text": "**since + mốc thời gian** (since Monday, since 2020); **for + khoảng thời gian** (for three days, for five years). Không viết *since three years*."},
+        {"t": "tip", "text": "Phân biệt **last year** (năm ngoái → quá khứ đơn) với **over/in the last year** (trong một năm vừa qua → hiện tại hoàn thành). Chữ *the* và giới từ *over/in/during* đổi hẳn thì của câu."}
+      ]
+    },
+    {
+      "heading": "3. Hiện tại hoàn thành hay quá khứ đơn?",
+      "body": [
+        {"t": "table", "head": ["", "Hiện tại hoàn thành", "Quá khứ đơn"], "rows": [
+          ["Thời gian", "Không nêu thời điểm, hoặc khoảng thời gian còn kéo đến nay", "Thời điểm quá khứ xác định, đã kết thúc"],
+          ["Dấu hiệu", "since, for (đến nay), already, yet, just, so far, recently, over the past...", "yesterday, last..., ...ago, in 2019, when..., at that time"],
+          ["Liên hệ hiện tại", "Có (còn đúng, còn kết quả)", "Không — chỉ kể lại"],
+          ["Ví dụ", "I have lost my badge. (giờ vẫn chưa có thẻ)", "I lost my badge yesterday."],
+          ["for", "She has worked here for 5 years. (vẫn đang làm)", "She worked there for 5 years. (đã nghỉ)"]
+        ]},
+        {"t": "example", "en": "The company has opened three new branches so far this year.", "vi": "Tính đến nay trong năm, công ty đã mở ba chi nhánh mới.", "note": "this year chưa kết thúc + so far"},
+        {"t": "example", "en": "The company opened three new branches last year.", "vi": "Năm ngoái công ty đã mở ba chi nhánh mới.", "note": "last year đã kết thúc → quá khứ đơn"},
+        {"t": "example", "en": "When did the shipment arrive?", "vi": "Lô hàng đã đến khi nào?", "note": "hỏi thời điểm với When → quá khứ đơn, không dùng When has..."},
+        {"t": "warn", "text": "Hiện tại hoàn thành **không đi với** yesterday, last week, two days ago, in 2019, at 9 A.M. Thấy các mốc này thì chọn quá khứ đơn, dù trong câu có *already* hay *just*."}
+      ]
+    },
+    {
+      "heading": "4. Thì hiện tại hoàn thành tiếp diễn (Present Perfect Continuous)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + have / has + been + V-ing"},
+        {"t": "formula", "text": "Phủ định: S + have / has + not + been + V-ing"},
+        {"t": "formula", "text": "Nghi vấn: Have / Has + S + been + V-ing ...?  |  How long + have / has + S + been + V-ing?"},
+        {"t": "list", "items": [
+          "Nhấn mạnh **quá trình kéo dài liên tục** từ quá khứ đến hiện tại (và có thể còn tiếp tục).",
+          "Giải thích **dấu vết hiện tại** của một việc vừa diễn ra liên tục."
+        ]},
+        {"t": "table", "head": ["", "Hiện tại hoàn thành", "Hiện tại hoàn thành tiếp diễn"], "rows": [
+          ["Nhấn mạnh", "Kết quả, số lượng, số lần", "Quá trình, độ dài thời gian"],
+          ["Câu hỏi điển hình", "How many / How much / How many times?", "How long?"],
+          ["Ví dụ", "She has written five reports this week.", "She has been writing reports all morning."],
+          ["Động từ trạng thái", "Dùng được: I have known him for years.", "Không dùng: ~~I have been knowing~~"]
+        ]},
+        {"t": "example", "en": "We have been negotiating with the supplier for three weeks.", "vi": "Chúng tôi đã đàm phán với nhà cung cấp suốt ba tuần nay.", "note": "nhấn mạnh quá trình còn tiếp diễn"},
+        {"t": "example", "en": "How long have you been waiting for the shuttle bus?", "vi": "Anh đã đợi xe đưa đón bao lâu rồi?", "note": "How long + hành động đang tiếp tục"},
+        {"t": "example", "en": "The technician has repaired the copier three times this week.", "vi": "Tuần này kỹ thuật viên đã sửa máy photocopy ba lần.", "note": "có số lần (three times) → hoàn thành đơn, không dùng tiếp diễn"},
+        {"t": "tip", "text": "Với các động từ chỉ việc kéo dài như *work, live, study, teach*, cả hai dạng thường đều đúng khi đi với since/for: *has worked / has been working here since 2019*. TOEIC hiếm khi bắt chọn giữa hai dạng này, trừ khi có **số lần/số lượng** (chọn hoàn thành đơn) hoặc **động từ trạng thái** (chọn hoàn thành đơn)."}
+      ]
+    },
+    {
+      "heading": "5. have been to, have gone to và các điểm cần nhớ",
+      "body": [
+        {"t": "table", "head": ["Cấu trúc", "Nghĩa", "Ví dụ"], "rows": [
+          ["have/has been to + nơi chốn", "đã từng đến (và đã về)", "I have been to the Singapore office twice."],
+          ["have/has gone to + nơi chốn", "đã đi đến (hiện chưa về, không có mặt ở đây)", "Ms. Wong has gone to Hanoi; she will be back on Friday."],
+          ["have/has been in + nơi chốn", "đã ở tại (đến nay vẫn ở)", "He has been in Tokyo since Monday."]
+        ]},
+        {"t": "example", "en": "Mr. Diaz is not here. He has gone to the bank.", "vi": "Ông Diaz không có ở đây. Ông ấy đã đi ngân hàng rồi.", "note": "chưa về → gone"},
+        {"t": "example", "en": "Have you ever been to our factory in Da Nang?", "vi": "Anh đã bao giờ đến nhà máy của chúng tôi ở Đà Nẵng chưa?", "note": "kinh nghiệm → been"},
+        {"t": "p", "text": "Mệnh đề sau **since** dùng quá khứ đơn (mốc bắt đầu), còn mệnh đề chính dùng hiện tại hoàn thành:"},
+        {"t": "formula", "text": "S + have/has + V3 + since + S + V2"},
+        {"t": "example", "en": "Since Ms. Patel became director, profits have doubled.", "vi": "Kể từ khi bà Patel trở thành giám đốc, lợi nhuận đã tăng gấp đôi.", "note": "became: mốc bắt đầu; have doubled: kết quả đến nay"},
+        {"t": "warn", "text": "Chú ý hòa hợp chủ vị: **The number of orders has grown** (the number of → số ít) nhưng **A number of orders have been delayed** (a number of → số nhiều)."}
+      ]
+    },
+    {
+      "heading": "6. Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "**Tìm mốc thời gian trước**: since/for (đến nay), so far, recently, over the past..., yet, already → hiện tại hoàn thành.",
+          "Có **mốc quá khứ xác định** (yesterday, last, ago, in + năm) → quá khứ đơn, loại have/has + V3.",
+          "Sau **since** là mệnh đề → quá khứ đơn; mệnh đề chính → hiện tại hoàn thành.",
+          "Kiểm tra **have/has** theo chủ ngữ thật (bỏ qua cụm giới từ chen giữa).",
+          "Có **số lần, số lượng** → hoàn thành đơn; **how long + hành động kéo dài** → có thể tiếp diễn.",
+          "Xét **chủ động/bị động**: *has been + V3* là bị động, *has been + V-ing* là hoàn thành tiếp diễn."
+        ]},
+        {"t": "example", "en": "The new policy has been approved by the board.", "vi": "Chính sách mới đã được hội đồng quản trị phê duyệt.", "note": "has been + V3 = bị động của hiện tại hoàn thành"},
+        {"t": "example", "en": "The board has been discussing the new policy since 9 A.M.", "vi": "Hội đồng quản trị đã thảo luận về chính sách mới từ 9 giờ sáng.", "note": "has been + V-ing = hoàn thành tiếp diễn (chủ động)"},
+        {"t": "tip", "text": "Khi phân vân giữa quá khứ đơn và hiện tại hoàn thành mà câu **không có** mốc thời gian, hãy đọc vế còn lại: nếu vế kia ở hiện tại (*so you can..., and it is still...*) thì chọn hiện tại hoàn thành."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "since + khoảng thời gian", "wrong": "Our team has used this software since three years.", "right": "Our team has used this software for three years.", "why": "three years là khoảng thời gian nên dùng for; since chỉ đi với mốc bắt đầu (since 2022)."},
+    {"title": "Hiện tại hoàn thành + mốc quá khứ xác định", "wrong": "Mr. Diaz has submitted the report last Friday.", "right": "Mr. Diaz submitted the report last Friday.", "why": "last Friday là thời điểm quá khứ xác định nên chỉ dùng quá khứ đơn."},
+    {"title": "have gone to và have been to", "wrong": "I have gone to the Singapore office twice, so I can show you around.", "right": "I have been to the Singapore office twice, so I can show you around.", "why": "Người nói đang ở đây và kể kinh nghiệm đã từng đến → have been to; have gone to nghĩa là đã đi và chưa về."},
+    {"title": "Hiện tại đơn/tiếp diễn với since, for", "wrong": "Ms. Chen works for this firm since 2018.", "right": "Ms. Chen has worked for this firm since 2018.", "why": "since 2018 chỉ việc bắt đầu trong quá khứ kéo dài đến nay nên phải dùng hiện tại hoàn thành (hoặc hoàn thành tiếp diễn)."},
+    {"title": "Mệnh đề sau since", "wrong": "Profits have doubled since Ms. Patel has become director.", "right": "Profits have doubled since Ms. Patel became director.", "why": "Mệnh đề sau since nêu mốc bắt đầu trong quá khứ nên chia quá khứ đơn."},
+    {"title": "Động từ trạng thái ở hoàn thành tiếp diễn", "wrong": "We have been knowing this supplier for ten years.", "right": "We have known this supplier for ten years.", "why": "know là động từ trạng thái nên không dùng dạng tiếp diễn."},
+    {"title": "Số lần + hoàn thành tiếp diễn", "wrong": "The technician has been repairing the copier three times this week.", "right": "The technician has repaired the copier three times this week.", "why": "Khi nêu số lần hoặc số lượng đã hoàn thành, dùng hiện tại hoàn thành đơn."},
+    {"title": "the number of + have", "wrong": "The number of online orders have grown in recent years.", "right": "The number of online orders has grown in recent years.", "why": "Chủ ngữ thật là the number (số ít) nên dùng has."},
+    {"title": "When + hiện tại hoàn thành", "wrong": "When has the shipment arrived?", "right": "When did the shipment arrive?", "why": "Hỏi thời điểm cụ thể bằng When thì dùng quá khứ đơn."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "Ms. Chen ___ for this firm since 2018.", "options": ["works", "worked", "has worked", "is working"], "answer": 2,
+     "explain": "**since 2018** → việc bắt đầu trong quá khứ kéo dài đến nay → hiện tại hoàn thành **has worked**. 'works' và 'is working' là hiện tại, 'worked' là quá khứ đã kết thúc — đều không đi với since + mốc."},
+    {"type": "mcq", "q": "We have not received the invoice ___.", "options": ["already", "yet", "just", "ever"], "answer": 1,
+     "explain": "Câu phủ định ở hiện tại hoàn thành, trạng từ đứng cuối câu → **yet** (vẫn chưa). 'already' dùng trong câu khẳng định; 'just' và 'ever' không đứng cuối câu phủ định như vậy."},
+    {"type": "fill", "q": "The price of raw materials ___ (rise) sharply over the past six months.", "answers": ["has risen", "has been rising"],
+     "explain": "**over the past six months** → hiện tại hoàn thành; chủ ngữ the price là số ít: **has risen** (rise – rose – risen). Dạng tiếp diễn 'has been rising' cũng đúng vì việc tăng diễn ra liên tục suốt giai đoạn đó."},
+    {"type": "mcq", "q": "The company ___ three new branches so far this year.", "options": ["has opened", "opened", "opens", "is opening"], "answer": 0,
+     "explain": "**so far this year** — khoảng thời gian chưa kết thúc, tính đến nay → hiện tại hoàn thành **has opened**. 'opened' là bẫy: quá khứ đơn cần khoảng thời gian đã kết thúc (last year)."},
+    {"type": "fill", "q": "I ___ (just/finish) the presentation slides, so you can look at them now.", "answers": ["have just finished", "'ve just finished", "just finished"],
+     "explain": "**just** + kết quả ở hiện tại (so you can look at them now) → hiện tại hoàn thành: **have just finished**. (Tiếng Anh Mỹ khi nói đôi khi dùng 'just finished', nhưng trong bài thi hãy ưu tiên have just + V3.)"},
+    {"type": "error", "parts": ["Our team", "has used", "this accounting software", "since three years."], "answer": 3, "fix": "for three years.",
+     "explain": "**three years** là một khoảng thời gian → dùng **for**; since chỉ đi với mốc bắt đầu như since 2022."},
+    {"type": "mcq", "q": "Ms. Wong is not in the office this week; she ___ to Hanoi for a conference.", "options": ["has been", "goes", "is gone", "has gone"], "answer": 3,
+     "explain": "Cô ấy hiện không có mặt (is not in the office) → đã đi và chưa về: **has gone to**. 'has been to' nghĩa là đã từng đến và đã quay về; 'goes' chỉ thói quen; 'is gone to' sai cấu trúc."},
+    {"type": "order", "words": ["ever", "a", "have", "show", "attended", "you", "trade"], "answers": ["Have you ever attended a trade show?"],
+     "explain": "Câu hỏi kinh nghiệm: Have + S (you) + ever + V3 (attended) + tân ngữ (a trade show)."},
+    {"type": "mcq", "q": "Sales have increased steadily ___ the new manager took over.", "options": ["for", "since", "during", "while"], "answer": 1,
+     "explain": "Mệnh đề chính ở hiện tại hoàn thành, vế sau là mệnh đề quá khứ đơn nêu mốc bắt đầu → **since** (kể từ khi). 'for' và 'during' đi với danh từ chứ không đi với mệnh đề; 'while' chỉ hai việc song song, không hợp với took over."},
+    {"type": "mcq", "q": "You look tired. How long ___ for the shuttle bus?", "options": ["do you wait", "are you waiting", "have you been waiting", "did you waited"], "answer": 2,
+     "explain": "**How long** + hành động bắt đầu trước đó và kéo dài đến lúc nói → hiện tại hoàn thành tiếp diễn **have you been waiting**. Hiện tại đơn và hiện tại tiếp diễn không diễn tả 'bao lâu tính đến nay'; 'did you waited' sai hình thức."},
+    {"type": "fill", "q": "The marketing team ___ (work) on this campaign since early March, and it is still not finished.", "answers": ["has been working", "have been working", "has worked", "have worked"],
+     "explain": "**since early March** + việc vẫn chưa xong → hiện tại hoàn thành tiếp diễn **has been working** (nhấn mạnh quá trình còn tiếp tục). Dạng hoàn thành đơn 'has worked' cũng chấp nhận được với động từ work; team có thể đi với has hoặc have."},
+    {"type": "mcq", "q": "This is the first time our firm ___ a contract with a government agency.", "options": ["has signed", "signs", "signed", "is signing"], "answer": 0,
+     "explain": "Cấu trúc **This is the first time + S + have/has + V3** → **has signed**. Người học hay chọn 'signs' hoặc 'signed' theo cảm giác, nhưng cấu trúc này đòi hỏi hiện tại hoàn thành."},
+    {"type": "mcq", "q": "The technician ___ the copier three times this week, but it is still not working properly.", "options": ["has been repairing", "repairs", "is repairing", "has repaired"], "answer": 3,
+     "explain": "**three times this week** — có số lần, tuần chưa kết thúc → hiện tại hoàn thành đơn **has repaired**. 'has been repairing' là bẫy: dạng tiếp diễn không dùng khi đếm số lần đã hoàn thành."},
+    {"type": "error", "parts": ["Mr. Sato", "has joined", "the company", "in 2016 as a sales trainee."], "answer": 1, "fix": "joined",
+     "explain": "**in 2016** là mốc quá khứ xác định → quá khứ đơn **joined**; hiện tại hoàn thành không đi với năm đã qua."},
+    {"type": "fill", "q": "Since Ms. Patel ___ (become) director, profits have doubled.", "answers": ["became"],
+     "explain": "Mệnh đề sau **since** nêu mốc bắt đầu trong quá khứ → quá khứ đơn: **became**. Mệnh đề chính (have doubled) mới dùng hiện tại hoàn thành."},
+    {"type": "mcq", "q": "I ___ to the Singapore office twice, so I can show you around.", "options": ["have gone", "have been", "have been going", "go"], "answer": 1,
+     "explain": "Kinh nghiệm đã từng đến (**twice**) và người nói hiện đang ở đây → **have been to**. 'have gone to' nghĩa là đã đi và chưa về; 'have been going' không dùng khi đếm số lần; 'go' là thói quen hiện tại."},
+    {"type": "order", "words": ["request", "has", "ms", "approved", "just", "your", "bell"], "answers": ["Ms. Bell has just approved your request."],
+     "explain": "Hiện tại hoàn thành với just: S (Ms. Bell) + has + just + V3 (approved) + tân ngữ (your request)."},
+    {"type": "mcq", "q": "The number of online orders ___ significantly in recent years.", "options": ["grew", "have grown", "has grown", "grows"], "answer": 2,
+     "explain": "**in recent years** → hiện tại hoàn thành; chủ ngữ thật là **the number** (số ít) → **has grown**. 'have grown' là bẫy vì nhìn vào orders số nhiều; 'grew' cần mốc quá khứ đã kết thúc."},
+    {"type": "fill", "q": "We ___ (not/hear) from the supplier yet.", "answers": ["have not heard", "haven't heard", "'ve not heard"],
+     "explain": "**yet** trong câu phủ định → hiện tại hoàn thành: **have not heard** (hear – heard – heard)."},
+    {"type": "mcq", "q": "The shipment ___ at the warehouse an hour ago.", "options": ["arrived", "has arrived", "arrives", "has been arriving"], "answer": 0,
+     "explain": "**an hour ago** là mốc quá khứ xác định → quá khứ đơn **arrived**. 'has arrived' là bẫy vì việc mới xảy ra, nhưng hiện tại hoàn thành không bao giờ đi với ago."}
+  ]
+}

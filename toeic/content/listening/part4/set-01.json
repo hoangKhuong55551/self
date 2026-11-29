@@ -1,0 +1,139 @@
+{
+  "id": "l4-01",
+  "part": 4,
+  "title": "Bộ 1 · Cơ bản",
+  "groups": [
+    {
+      "title": "Tin nhắn thoại từ phòng khám nha khoa",
+      "audio": [
+        {"s": "W", "text": "Hello, this message is for Mr. Brian Castillo. This is Joanne calling from Maplewood Dental Clinic."},
+        {"s": "W", "text": "You have an appointment with Dr. Singh this Thursday at four P.M. Unfortunately, Dr. Singh has to attend a conference that day, so we need to move your visit. We have openings on Friday at nine A.M. or next Monday at two P.M."},
+        {"s": "W", "text": "Please call us back at 555-0142 by tomorrow evening to let us know which time you prefer. Also, since it's been over a year since your last visit, please remember to bring your insurance card. Thank you, and have a nice day."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the speaker calling?",
+          "options": ["To reschedule an appointment", "To confirm a conference registration", "To introduce a new dentist", "To request a payment"],
+          "answer": 0,
+          "explain": "“You have an appointment with Dr. Singh this Thursday… so we need to move your visit.” “Move your visit” = dời lịch khám = “reschedule an appointment”. Bẫy: “confirm a conference registration” dùng lại từ “conference”, nhưng hội nghị là việc của bác sĩ Singh và chỉ là lý do phải dời lịch.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why is Dr. Singh unavailable on Thursday?",
+          "options": ["The doctor is on vacation", "The clinic is being renovated", "The doctor will be at a professional event", "The doctor is ill"],
+          "answer": 2,
+          "explain": "“Unfortunately, Dr. Singh has to attend a conference that day.” “Attend a conference” được nói khái quát thành “be at a professional event”. Từ “Unfortunately” báo hiệu tin không vui và lý do đi ngay sau. Các phương án nghỉ phép, sửa phòng khám, bị ốm đều không được nhắc đến.",
+          "tag": "detail"
+        },
+        {
+          "q": "What is the listener asked to bring?",
+          "options": ["A medical record", "Proof of insurance", "A payment receipt", "A registration form"],
+          "answer": 1,
+          "explain": "“…please remember to bring your insurance card.” Thẻ bảo hiểm = “proof of insurance” (giấy tờ chứng minh có bảo hiểm). Bẫy: “a medical record” nghe hợp lý vì đã hơn một năm ông chưa đến khám (“over a year since your last visit”), nhưng thứ phòng khám yêu cầu mang theo chỉ là thẻ bảo hiểm.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Thông báo trong siêu thị",
+      "audio": [
+        {"s": "M", "text": "Attention, Freshway Market shoppers. Thank you for shopping with us today."},
+        {"s": "M", "text": "This week only, all fresh bread and cakes in our bakery section are twenty percent off. And don't miss our cooking demonstration at aisle five, starting at three o'clock, where Chef Luis will show you how to make a quick pasta dinner. Free samples will be available."},
+        {"s": "M", "text": "Please also note that the store will close early tonight, at eight P.M., because we are installing new refrigerators. We apologize for any inconvenience. To get a discount coupon for your next visit, sign up for our newsletter at the customer service desk."}
+      ],
+      "questions": [
+        {
+          "q": "What is being sold at a discount this week?",
+          "options": ["Pasta products", "Kitchen appliances", "Cooking lessons", "Baked goods"],
+          "answer": 3,
+          "explain": "“This week only, all fresh bread and cakes in our bakery section are twenty percent off.” Bánh mì và bánh ngọt = “baked goods”. Bẫy: “pasta products” – món mì chỉ xuất hiện trong buổi trình diễn nấu ăn (“a quick pasta dinner”), không được giảm giá; “kitchen appliances” bám vào “refrigerators”, là thiết bị cửa hàng lắp cho chính mình.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why will the store close early tonight?",
+          "options": ["A holiday is being observed", "Some equipment is being installed", "Staff will attend a demonstration", "The bakery section is being cleaned"],
+          "answer": 1,
+          "explain": "“…the store will close early tonight, at eight P.M., because we are installing new refrigerators.” Tủ lạnh mới = “some equipment”. Bẫy: “staff will attend a demonstration” – buổi trình diễn nấu ăn lúc ba giờ là dành cho khách và không liên quan đến việc đóng cửa sớm.",
+          "tag": "detail"
+        },
+        {
+          "q": "How can listeners get a coupon?",
+          "options": ["By attending a demonstration", "By buying a cake", "By subscribing to a newsletter", "By filling out a survey"],
+          "answer": 2,
+          "explain": "“To get a discount coupon for your next visit, sign up for our newsletter at the customer service desk.” “Sign up for” = “subscribe to”. Bẫy: “attending a demonstration” – người đến xem trình diễn nhận được đồ ăn thử miễn phí (“free samples”), không phải phiếu giảm giá.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Hướng dẫn viên bảo tàng",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Riverton History Museum — Today's Tour",
+          "text": "Stop | Exhibit | Floor\n1 | Early Farming Tools | 1\n2 | The Railway Age | 1\n3 | Old Town Photographs | 2\n4 | Local Artists Gallery | 3"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Good morning, everyone, and welcome to the Riverton History Museum. My name is Sofia, and I'll be your guide for the next ninety minutes."},
+        {"s": "W", "text": "Before we begin, I have one change to tell you about. The second stop on your tour sheet is closed today because the lights are being repaired, so we'll spend extra time at the third stop instead."},
+        {"s": "W", "text": "Photography is allowed in most areas, but please don't use a flash. After the tour, you'll receive ten percent off any purchase in the gift shop if you show your ticket."},
+        {"s": "W", "text": "Now, please leave your large bags in the lockers behind me, and we'll get started."}
+      ],
+      "questions": [
+        {
+          "q": "How long will the tour last?",
+          "options": ["Thirty minutes", "One hour", "An hour and a half", "Two hours"],
+          "answer": 2,
+          "explain": "“…I'll be your guide for the next ninety minutes.” Chín mươi phút = một tiếng rưỡi (“an hour and a half”). Đề thi hay đổi cách nói con số như vậy thay vì lặp lại nguyên văn. Lưu ý “ninety” (90) dễ nghe nhầm với “nineteen” (19); “ten” trong “ten percent off” là mức giảm giá chứ không phải thời lượng.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Which exhibit will the listeners be unable to visit today?",
+          "options": ["The Railway Age", "Early Farming Tools", "Old Town Photographs", "Local Artists Gallery"],
+          "answer": 0,
+          "explain": "Hướng dẫn viên không nói tên khu trưng bày mà chỉ nói số thứ tự: “The second stop on your tour sheet is closed today.” Trong bảng, điểm dừng số 2 là The Railway Age. Bẫy: “Old Town Photographs” là điểm dừng thứ ba – cũng được nhắc đến, nhưng đó là nơi đoàn sẽ ở lại lâu hơn (“spend extra time at the third stop”).",
+          "tag": "graphic"
+        },
+        {
+          "q": "What are the listeners asked to do before the tour starts?",
+          "options": ["Show their tickets", "Turn off their cameras", "Visit the gift shop", "Store their bags"],
+          "answer": 3,
+          "explain": "“Now, please leave your large bags in the lockers behind me, and we'll get started.” Để túi vào tủ khóa = “store their bags”. Bẫy: “turn off their cameras” – chụp ảnh vẫn được phép, chỉ không dùng đèn flash; còn xuất trình vé và ghé cửa hàng lưu niệm là việc sau chuyến tham quan (“After the tour”).",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Quảng cáo tiệm sửa máy tính",
+      "audio": [
+        {"s": "M", "text": "Is your computer running slowly? Has your laptop screen cracked? Bring it to TechCare on Mill Road. We've been serving the people of Dalton for over fifteen years."},
+        {"s": "M", "text": "Our experienced technicians repair all major brands, and most jobs are finished on the same day. If we can't fix your device, you pay nothing. This month, we're also offering a free cleaning service with every repair."},
+        {"s": "M", "text": "We're open Monday to Saturday, from nine to seven. Not sure what the problem is? Visit our Web site and chat with a technician online before you come in. TechCare. We get you back to work fast."}
+      ],
+      "questions": [
+        {
+          "q": "What type of business is being advertised?",
+          "options": ["A cleaning company", "A computer repair shop", "An Internet provider", "An electronics manufacturer"],
+          "answer": 1,
+          "explain": "Quảng cáo mở đầu bằng các sự cố “Is your computer running slowly? Has your laptop screen cracked?” rồi nói “Our experienced technicians repair all major brands” – đây là tiệm sửa máy tính. Bẫy: “a cleaning company” bám vào “a free cleaning service”, nhưng đó chỉ là dịch vụ vệ sinh máy tặng kèm khi sửa; tiệm sửa các hãng máy chứ không sản xuất máy.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the speaker say, \"We've been serving the people of Dalton for over fifteen years\"?",
+          "options": ["To announce an anniversary sale", "To explain a change of location", "To introduce a new owner", "To show that the business is reliable"],
+          "answer": 3,
+          "explain": "Câu này đứng ngay sau lời mời mang máy đến TechCare và không kèm thông tin nào về ưu đãi kỷ niệm. Trong quảng cáo, nêu số năm hoạt động (“for over fifteen years”) là cách tạo lòng tin: tiệm đã phục vụ lâu năm nên đáng tin cậy. Bẫy: “announce an anniversary sale” – ưu đãi duy nhất được nhắc là vệ sinh máy miễn phí trong tháng này, không gắn với dịp kỷ niệm nào.",
+          "tag": "intention"
+        },
+        {
+          "q": "According to the speaker, what can listeners do on the Web site?",
+          "options": ["Talk to a staff member", "Book a repair time", "Compare laptop brands", "Read customer reviews"],
+          "answer": 0,
+          "explain": "“Visit our Web site and chat with a technician online before you come in.” “Chat with a technician” = “talk to a staff member”. Bẫy: “book a repair time” nghe hợp lý với một trang web dịch vụ, nhưng bài không hề nói có thể đặt lịch trực tuyến; “brands” chỉ xuất hiện trong “repair all major brands”.",
+          "tag": "detail"
+        }
+      ]
+    }
+  ]
+}

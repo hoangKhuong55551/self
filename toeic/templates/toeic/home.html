@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Luyện thi TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 gap-3">
+    <div>
+        <h2 class="fw-bold mb-1">🎯 Luyện thi TOEIC</h2>
+        <p class="text-muted mb-0 small">Listening &amp; Reading: ngữ pháp, từ vựng, luyện từng Part và làm đề đủ 200 câu.</p>
+    </div>
+    <button class="btn btn-outline-secondary btn-sm px-3" data-bs-toggle="collapse" data-bs-target="#goalForm" aria-expanded="false">
+        <i class="bi bi-bullseye me-1"></i> Đặt mục tiêu
+    </button>
+</div>
+
+{% include 'toeic/partials/nav.html' %}
+
+<div class="collapse mb-4" id="goalForm">
+    <div class="card"><div class="card-body">
+        <form method="post" class="row g-3 align-items-end">
+            {% csrf_token %}
+            <div class="col-sm-4 col-lg-3">
+                <label class="form-label" for="targetScore">Điểm mục tiêu (10–990)</label>
+                <input type="number" class="form-control" id="targetScore" name="target_score" min="10" max="990" step="5" value="{{ profile.target_score }}" required>
+            </div>
+            <div class="col-sm-4 col-lg-3">
+                <label class="form-label" for="examDate">Ngày thi (nếu đã đăng ký)</label>
+                <input type="date" class="form-control" id="examDate" name="exam_date" value="{{ profile.exam_date|date:'Y-m-d' }}">
+            </div>
+            <div class="col-sm-4 col-lg-2"><button class="btn btn-primary w-100">Lưu</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="tq-stat">
+            <span class="tq-stat-label">Mục tiêu</span>
+            <span class="tq-stat-value">{{ profile.target_score }}</span>
+            <span class="tq-stat-sub">
+                {% if days_left is None %}Chưa đặt ngày thi
+                {% elif days_left > 0 %}Còn {{ days_left }} ngày tới ngày thi
+                {% elif days_left == 0 %}Thi hôm nay, chúc bạn bình tĩnh!
+                {% else %}Ngày thi đã qua{% endif %}
+            </span>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="tq-stat">
+            <span class="tq-stat-label">Điểm thi thử cao nhất</span>
+            <span class="tq-stat-value">{% if summary.best_test %}{{ summary.best_test.score }}{% else %}—{% endif %}</span>
+            <span class="tq-stat-sub">
+                {% if gap is None %}Chưa làm đề nào
+                {% elif gap > 0 %}Còn thiếu {{ gap }} điểm so với mục tiêu
+                {% else %}Đã đạt mục tiêu ở đề thi thử{% endif %}
+            </span>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="tq-stat">
+            <span class="tq-stat-label">Từ đã học</span>
+            <span class="tq-stat-value">{{ summary.vocab.learned }}<small>/{{ summary.vocab.total }}</small></span>
+            <span class="tq-stat-sub">{% if summary.vocab.answered %}Trả lời đúng {{ summary.vocab.correct_percent }}% khi ôn{% else %}Chưa ôn lần nào{% endif %}</span>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="tq-stat">
+            <span class="tq-stat-label">Chuỗi ngày học</span>
+            <span class="tq-stat-value">{{ summary.streak }}<small> ngày</small></span>
+            <span class="tq-stat-sub">{{ summary.week_questions }} câu trong 7 ngày qua</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-xl-7">
+        <div class="card mb-4">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-lightning-charge me-2 text-warning"></i>Hôm nay nên học gì</h5></div>
+            <div class="card-body">
+                {% for item in todo %}
+                <a href="{{ item.url }}" class="tq-todo">
+                    <span class="tq-todo-icon text-{{ item.tone }}"><i class="bi {{ item.icon }}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-semibold text-truncate">{{ item.title }}</span>
+                        <span class="d-block small text-dim text-truncate">{{ item.sub }}</span>
+                    </span>
+                    <i class="bi bi-chevron-right text-dim"></i>
+                </a>
+                {% empty %}
+                <p class="text-muted small mb-0">Bạn đã làm hết các bộ luyện tập. Hãy thử một đề thi đủ 200 câu.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-bar-chart-steps me-2 text-primary"></i>Tiến độ bốn phần</h5></div>
+            <div class="card-body">
+                <a class="tq-progress-row" href="{% url 'toeic:grammar' %}">
+                    <span class="tq-progress-name"><i class="bi bi-journal-text me-2"></i>Ngữ pháp</span>
+                    <span class="tq-progress-bar"><span style="width: {{ summary.grammar.percent|css_pct }}%"></span></span>
+                    <span class="tq-progress-num">{{ summary.grammar.done }}/{{ summary.grammar.total }} bài</span>
+                </a>
+                <a class="tq-progress-row" href="{% url 'toeic:vocab' %}">
+                    <span class="tq-progress-name"><i class="bi bi-translate me-2"></i>Từ vựng</span>
+                    <span class="tq-progress-bar"><span style="width: {{ summary.vocab.percent|css_pct }}%"></span></span>
+                    <span class="tq-progress-num">{{ summary.vocab.learned }}/{{ summary.vocab.total }} từ</span>
+                </a>
+                <a class="tq-progress-row" href="{% url 'toeic:listening' %}">
+                    <span class="tq-progress-name"><i class="bi bi-headphones me-2"></i>Nghe</span>
+                    <span class="tq-progress-bar"><span style="width: {{ summary.areas.listening.percent|css_pct }}%"></span></span>
+                    <span class="tq-progress-num">{{ summary.areas.listening.done }}/{{ summary.areas.listening.total }} bộ{% if summary.areas.listening.accuracy is not None %} · đúng {{ summary.areas.listening.accuracy }}%{% endif %}</span>
+                </a>
+                <a class="tq-progress-row" href="{% url 'toeic:reading' %}">
+                    <span class="tq-progress-name"><i class="bi bi-book me-2"></i>Đọc</span>
+                    <span class="tq-progress-bar"><span style="width: {{ summary.areas.reading.percent|css_pct }}%"></span></span>
+                    <span class="tq-progress-num">{{ summary.areas.reading.done }}/{{ summary.areas.reading.total }} bộ{% if summary.areas.reading.accuracy is not None %} · đúng {{ summary.areas.reading.accuracy }}%{% endif %}</span>
+                </a>
+                <div class="row g-2 mt-3">
+                    {% for area in summary.areas.values %}{% for p in area.parts %}
+                    <div class="col-6 col-md-3">
+                        <a class="tq-part-chip" href="{% if p.area == 'listening' %}{% url 'toeic:listening' %}{% else %}{% url 'toeic:reading' %}{% endif %}#part{{ p.part }}">
+                            <span class="small text-dim">Part {{ p.part }}</span>
+                            <span class="fw-semibold d-block">{% if p.accuracy is not None %}{{ p.accuracy }}%{% else %}—{% endif %}</span>
+                            <span class="small text-dim">{{ p.done }}/{{ p.sets|length }} bộ</span>
+                        </a>
+                    </div>
+                    {% endfor %}{% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-activity me-2 text-success"></i>7 ngày qua</h5>
+                <span class="small text-dim">số câu đã làm</span>
+            </div>
+            <div class="card-body">
+                <div class="focus-bars">
+                    {% for d in summary.days %}
+                    <div class="focus-day {% if d.is_today %}is-today{% endif %}">
+                        <span class="focus-value">{% if d.count %}{{ d.count }}{% endif %}</span>
+                        <div class="focus-bar"><span style="height: {{ d.height|css_pct }}%"></span></div>
+                        <span class="focus-label">{{ d.label }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2 text-info"></i>Làm gần đây</h5>
+                <a href="{% url 'toeic:history' %}" class="small">Xem tất cả</a>
+            </div>
+            <div class="card-body">
+                {% for a in recent %}
+                {% include 'toeic/partials/attempt_row.html' %}
+                {% empty %}
+                <p class="text-muted small mb-0">Chưa có lần làm bài nào. Bắt đầu với một bài ngữ pháp hoặc 20 từ đầu tiên.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

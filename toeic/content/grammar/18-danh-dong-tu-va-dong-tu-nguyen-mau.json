@@ -1,0 +1,385 @@
+{
+  "id": "g18",
+  "order": 18,
+  "group": "Động từ",
+  "title": "Danh động từ & động từ nguyên mẫu",
+  "summary": "Sau mỗi động từ, giới từ hay tính từ chỉ có thể là V-ing, to V hoặc V nguyên mẫu không to theo quy tắc cố định; nắm các nhóm từ hay thi là chọn được đáp án mà không cần dịch.",
+  "sections": [
+    {
+      "heading": "Tổng quan: V-ing, to V và V nguyên mẫu",
+      "body": [
+        {"t": "p", "text": "Khi một động từ không làm động từ chính của câu, nó phải ở một trong ba dạng: **danh động từ (V-ing)**, **nguyên mẫu có to (to V)** hoặc **nguyên mẫu không to (V)**. Dạng nào được dùng phụ thuộc vào từ đứng trước nó."},
+        {"t": "table", "head": ["Dạng", "Vị trí thường gặp", "Ví dụ"], "rows": [
+          ["V-ing", "làm chủ ngữ; sau giới từ; sau một số động từ (avoid, consider, suggest…)", "Reducing costs is our priority."],
+          ["to V", "chỉ mục đích; sau một số động từ (want, decide, plan…); sau tính từ và một số danh từ", "We plan to expand next year."],
+          ["V không to", "sau động từ khuyết thiếu; sau make / let / have + tân ngữ", "The manager let us leave early."]
+        ]},
+        {"t": "example", "en": "Attending the workshop is mandatory for new staff.", "vi": "Việc tham dự hội thảo là bắt buộc đối với nhân viên mới.", "note": "V-ing làm chủ ngữ → động từ số ít"},
+        {"t": "example", "en": "Our goal is to increase market share by 10 percent.", "vi": "Mục tiêu của chúng tôi là tăng thị phần thêm 10 phần trăm.", "note": "to V làm bổ ngữ sau be (goal / aim / purpose / plan is to V)"},
+        {"t": "p", "text": "Danh động từ vẫn giữ tính chất của động từ: nó có thể có **tân ngữ** phía sau và được bổ nghĩa bởi **trạng từ**. Danh từ thường thì không thể có tân ngữ trực tiếp."},
+        {"t": "example", "en": "Carefully reviewing the contract will prevent problems later.", "vi": "Việc xem xét kỹ hợp đồng sẽ ngăn ngừa rắc rối về sau.", "note": "trạng từ carefully + V-ing + tân ngữ the contract"},
+        {"t": "warn", "text": "Phân biệt danh động từ và danh từ: sau chỗ trống **có tân ngữ** (không có of) → chọn **V-ing**; sau chỗ trống là **of** hoặc trước chỗ trống có mạo từ/tính từ → chọn **danh từ**. «by **reducing** costs» nhưng «the **reduction** of costs»."},
+        {"t": "tip", "text": "Phủ định: thêm **not** ngay trước V-ing hoặc to V — «not smoking», «decided **not to renew** the contract»."}
+      ]
+    },
+    {
+      "heading": "Động từ + V-ing",
+      "body": [
+        {"t": "formula", "text": "S + V + V-ing"},
+        {"t": "table", "head": ["Động từ", "Nghĩa", "Động từ", "Nghĩa"], "rows": [
+          ["avoid", "tránh", "consider", "cân nhắc"],
+          ["enjoy", "thích", "finish", "hoàn thành"],
+          ["mind", "ngại, phiền", "suggest", "đề nghị"],
+          ["recommend", "khuyên, đề xuất", "postpone / put off", "hoãn"],
+          ["delay", "trì hoãn", "keep (on)", "tiếp tục"],
+          ["deny", "phủ nhận", "admit", "thừa nhận"],
+          ["risk", "liều, có nguy cơ", "practice", "luyện tập"],
+          ["include", "bao gồm", "involve", "bao gồm, đòi hỏi"],
+          ["discontinue", "ngừng", "give up / quit", "từ bỏ"],
+          ["miss", "lỡ", "dislike", "không thích"],
+          ["appreciate", "cảm kích", "anticipate", "lường trước"],
+          ["discuss", "thảo luận", "mention", "đề cập"]
+        ]},
+        {"t": "example", "en": "The board is considering opening a branch in Hanoi.", "vi": "Hội đồng quản trị đang cân nhắc mở một chi nhánh ở Hà Nội.", "note": "consider + V-ing"},
+        {"t": "example", "en": "The consultant recommended hiring two more engineers.", "vi": "Chuyên gia tư vấn đề xuất tuyển thêm hai kỹ sư.", "note": "recommend + V-ing"},
+        {"t": "example", "en": "Please avoid scheduling meetings during lunch hours.", "vi": "Vui lòng tránh xếp lịch họp vào giờ nghỉ trưa.", "note": "avoid + V-ing"},
+        {"t": "p", "text": "Một số cụm cố định cũng đi với V-ing:"},
+        {"t": "table", "head": ["Cụm", "Ví dụ"], "rows": [
+          ["be busy + V-ing", "The team is busy preparing for the audit."],
+          ["have difficulty / trouble / a problem + V-ing", "We had difficulty finding a supplier."],
+          ["spend + thời gian / tiền + V-ing", "She spent two hours revising the proposal."],
+          ["be worth + V-ing", "The seminar is worth attending."],
+          ["cannot help + V-ing", "I couldn't help noticing the error."],
+          ["feel like + V-ing", "Do you feel like going out for lunch?"],
+          ["go + V-ing (hoạt động)", "They went shopping after work."]
+        ]},
+        {"t": "warn", "text": "**suggest** và **recommend** không bao giờ đi với «to V» trực tiếp: nói «suggest **postponing**» hoặc «suggest that we **postpone**», không nói «suggest to postpone»."}
+      ]
+    },
+    {
+      "heading": "Động từ + to V và động từ + tân ngữ + to V",
+      "body": [
+        {"t": "formula", "text": "S + V + to V\nS + V + tân ngữ + to V"},
+        {"t": "p", "text": "**Nhóm 1 – động từ + to V.** Phần lớn mang nghĩa hướng tới tương lai: muốn, định, hứa, đồng ý, cố gắng."},
+        {"t": "table", "head": ["Động từ", "Nghĩa", "Động từ", "Nghĩa"], "rows": [
+          ["want / wish / would like", "muốn", "hope", "hy vọng"],
+          ["plan", "dự định", "intend", "có ý định"],
+          ["decide", "quyết định", "choose", "chọn"],
+          ["agree", "đồng ý", "refuse", "từ chối"],
+          ["expect", "mong đợi", "promise", "hứa"],
+          ["offer", "đề nghị (giúp)", "afford", "đủ khả năng (tài chính)"],
+          ["manage", "xoay xở được", "fail", "không làm được"],
+          ["tend", "có xu hướng", "aim / strive", "nhằm, phấn đấu"],
+          ["need", "cần", "hesitate", "do dự"],
+          ["prepare", "chuẩn bị", "arrange", "sắp xếp"],
+          ["attempt", "cố gắng", "seem / appear", "dường như"],
+          ["pretend", "giả vờ", "deserve", "xứng đáng"]
+        ]},
+        {"t": "example", "en": "The supplier agreed to lower the price by five percent.", "vi": "Nhà cung cấp đồng ý giảm giá năm phần trăm.", "note": "agree + to V"},
+        {"t": "example", "en": "We cannot afford to lose such an important client.", "vi": "Chúng ta không thể để mất một khách hàng quan trọng như vậy.", "note": "afford + to V"},
+        {"t": "example", "en": "Please do not hesitate to contact us if you have any questions.", "vi": "Xin đừng ngần ngại liên hệ với chúng tôi nếu quý khách có thắc mắc.", "note": "câu kết thư kinh điển: hesitate + to V"},
+        {"t": "p", "text": "**Nhóm 2 – động từ + tân ngữ + to V** (bảo, yêu cầu, cho phép ai làm gì)."},
+        {"t": "table", "head": ["Động từ", "Nghĩa", "Động từ", "Nghĩa"], "rows": [
+          ["ask / request", "yêu cầu", "tell / instruct", "bảo, chỉ thị"],
+          ["advise", "khuyên", "encourage", "khuyến khích"],
+          ["allow / permit", "cho phép", "enable", "giúp cho có thể"],
+          ["require", "đòi hỏi", "remind", "nhắc"],
+          ["invite", "mời", "urge", "thúc giục"],
+          ["expect", "mong đợi", "want / would like", "muốn"],
+          ["persuade / convince", "thuyết phục", "warn", "cảnh báo"],
+          ["cause", "khiến cho", "force", "buộc"]
+        ]},
+        {"t": "example", "en": "The new system enables employees to submit expenses online.", "vi": "Hệ thống mới giúp nhân viên có thể nộp chi phí trực tuyến.", "note": "enable + tân ngữ + to V"},
+        {"t": "example", "en": "The manager reminded everyone to back up their files.", "vi": "Trưởng phòng nhắc mọi người sao lưu tệp.", "note": "remind + tân ngữ + to V"},
+        {"t": "warn", "text": "**allow, permit, advise, encourage**: có tân ngữ chỉ người → **to V** («allow visitors **to park** here»); không có tân ngữ → **V-ing** («The hotel does not allow **smoking**»). Ở bị động luôn là to V: «Visitors are allowed **to park** here»."}
+      ]
+    },
+    {
+      "heading": "Động từ đi được với cả hai dạng",
+      "body": [
+        {"t": "p", "text": "Một số động từ đi được với cả V-ing và to V nhưng **nghĩa khác nhau**. Quy luật chung: **to V** nói về việc **chưa xảy ra** tại thời điểm đó (cần làm, sắp làm); **V-ing** nói về việc **đã xảy ra** hoặc đang diễn ra."},
+        {"t": "table", "head": ["Động từ", "+ to V", "+ V-ing"], "rows": [
+          ["remember", "nhớ phải làm (việc chưa làm)", "nhớ là đã làm (việc đã xảy ra)"],
+          ["forget", "quên phải làm", "quên là đã làm"],
+          ["stop", "dừng lại để làm việc khác", "ngừng hẳn việc đang làm"],
+          ["try", "cố gắng làm", "thử làm xem kết quả ra sao"],
+          ["regret", "lấy làm tiếc phải (thông báo tin xấu)", "hối tiếc vì đã làm"],
+          ["go on", "chuyển sang làm việc khác", "tiếp tục làm việc đang làm"],
+          ["mean", "có ý định", "có nghĩa là, kéo theo"]
+        ]},
+        {"t": "example", "en": "Please remember to lock the door when you leave.", "vi": "Hãy nhớ khóa cửa khi anh/chị rời đi.", "note": "việc khóa cửa chưa xảy ra → to V"},
+        {"t": "example", "en": "I remember meeting Mr. Garcia at last year's trade show.", "vi": "Tôi nhớ đã gặp ông Garcia tại hội chợ thương mại năm ngoái.", "note": "việc gặp đã xảy ra → V-ing"},
+        {"t": "example", "en": "The factory stopped producing that model in 2022.", "vi": "Nhà máy đã ngừng sản xuất mẫu đó từ năm 2022.", "note": "stop + V-ing = ngừng hẳn"},
+        {"t": "example", "en": "On the way to the airport, the driver stopped to buy fuel.", "vi": "Trên đường ra sân bay, tài xế dừng lại để đổ xăng.", "note": "stop + to V = dừng lại để làm gì"},
+        {"t": "example", "en": "We regret to inform you that the position has been filled.", "vi": "Chúng tôi rất tiếc phải thông báo rằng vị trí này đã có người đảm nhận.", "note": "regret to inform / announce / say: mẫu câu trong thư từ chối"},
+        {"t": "example", "en": "If the printer doesn't respond, try restarting it.", "vi": "Nếu máy in không phản hồi, hãy thử khởi động lại.", "note": "try + V-ing = thử một cách làm"},
+        {"t": "p", "text": "Các động từ **begin, start, continue, like, love, hate, prefer** đi với cả hai dạng mà nghĩa gần như không đổi. Riêng **would like / would love / would prefer** chỉ đi với **to V**."},
+        {"t": "p", "text": "**need + to V** = (ai đó) cần làm gì; **need + V-ing** = (vật) cần được làm gì, tương đương **need to be + V3**."},
+        {"t": "example", "en": "The projector needs repairing. = The projector needs to be repaired.", "vi": "Máy chiếu cần được sửa.", "note": "need + V-ing mang nghĩa bị động"}
+      ]
+    },
+    {
+      "heading": "Giới từ + V-ing và những chữ «to» là giới từ",
+      "body": [
+        {"t": "formula", "text": "Giới từ (in, on, at, of, for, by, about, without, before, after, instead of, upon…) + V-ing"},
+        {"t": "p", "text": "Sau **mọi giới từ**, động từ phải ở dạng **V-ing** — không bao giờ là to V hay V nguyên mẫu."},
+        {"t": "example", "en": "Ms. Ito is responsible for training new sales staff.", "vi": "Cô Ito chịu trách nhiệm đào tạo nhân viên bán hàng mới.", "note": "responsible for + V-ing"},
+        {"t": "example", "en": "You can save time by ordering supplies online.", "vi": "Anh/chị có thể tiết kiệm thời gian bằng cách đặt vật tư trực tuyến.", "note": "by + V-ing = bằng cách"},
+        {"t": "example", "en": "Please read the instructions carefully before operating the machine.", "vi": "Vui lòng đọc kỹ hướng dẫn trước khi vận hành máy.", "note": "before + V-ing"},
+        {"t": "example", "en": "He left the office without informing his supervisor.", "vi": "Anh ấy rời văn phòng mà không báo cho cấp trên.", "note": "without + V-ing"},
+        {"t": "p", "text": "Bẫy lớn nhất: trong các cụm dưới đây, **to là giới từ**, không phải dấu hiệu của nguyên mẫu, nên theo sau là **danh từ hoặc V-ing**."},
+        {"t": "table", "head": ["Cụm (to là giới từ)", "Nghĩa", "Ví dụ"], "rows": [
+          ["look forward to", "mong đợi", "We look forward to working with you."],
+          ["be committed to", "cam kết", "We are committed to protecting your privacy."],
+          ["be dedicated to / be devoted to", "tận tâm, dành hết cho", "The firm is dedicated to improving safety."],
+          ["object to / be opposed to", "phản đối", "Residents object to building a factory nearby."],
+          ["be used to / be accustomed to", "quen với", "She is used to working night shifts."],
+          ["in addition to", "ngoài việc", "In addition to managing the store, he handles orders."],
+          ["contribute to", "góp phần vào", "The campaign contributed to raising sales."],
+          ["with a view to", "nhằm mục đích", "They met with a view to resolving the dispute."],
+          ["when it comes to", "khi nói đến", "She is an expert when it comes to negotiating."],
+          ["prior to", "trước khi", "Prior to joining us, he worked in banking."]
+        ]},
+        {"t": "warn", "text": "Phân biệt: **be used to + V-ing** (quen với việc gì) ≠ **used to + V** (trước đây thường làm, nay không còn) ≠ **be used to + V** (được dùng để làm gì — bị động của use). «This software **is used to track** orders.»"},
+        {"t": "tip", "text": "Cách kiểm tra «to» là giới từ hay không: thử đặt một danh từ sau nó. «I look forward to **the meeting**» nghe đúng → to là giới từ → dùng V-ing. «I want to **the meeting**» sai → to của nguyên mẫu."}
+      ]
+    },
+    {
+      "heading": "Tính từ, danh từ + to V và to V chỉ mục đích",
+      "body": [
+        {"t": "formula", "text": "be + tính từ + to V\nIt is + tính từ + (for + người) + to V\ntoo + tính từ + to V   |   tính từ + enough + to V\nTo V / In order to V / So as to V …, S + V   (để làm gì)"},
+        {"t": "table", "head": ["Tính từ + to V", "Nghĩa", "Tính từ + to V", "Nghĩa"], "rows": [
+          ["be able to", "có thể", "be likely to", "có khả năng sẽ"],
+          ["be ready to", "sẵn sàng", "be willing to", "sẵn lòng"],
+          ["be eager to", "háo hức", "be pleased / happy / delighted to", "vui mừng được"],
+          ["be reluctant / hesitant to", "miễn cưỡng, ngần ngại", "be sure / certain to", "chắc chắn sẽ"],
+          ["be due to", "dự kiến sẽ", "be eligible to", "đủ điều kiện để"],
+          ["be about to", "sắp sửa", "be proud to", "tự hào được"]
+        ]},
+        {"t": "example", "en": "We are pleased to announce the opening of our new store.", "vi": "Chúng tôi vui mừng thông báo khai trương cửa hàng mới.", "note": "be pleased + to V"},
+        {"t": "example", "en": "It is important for all staff to follow the safety procedures.", "vi": "Điều quan trọng là mọi nhân viên phải tuân thủ quy trình an toàn.", "note": "It is + adj + for + người + to V"},
+        {"t": "example", "en": "The new interface makes it easier for customers to place orders.", "vi": "Giao diện mới giúp khách hàng đặt hàng dễ dàng hơn.", "note": "make it + adj + (for sb) + to V: it là tân ngữ giả"},
+        {"t": "p", "text": "Một số **danh từ** cũng đi với to V: **ability, attempt, chance, opportunity, decision, effort, plan, right, time, way, need, failure, willingness, intention** (riêng *intention* cũng dùng với of + V-ing)."},
+        {"t": "example", "en": "The company has made every effort to reduce delivery times.", "vi": "Công ty đã nỗ lực hết sức để rút ngắn thời gian giao hàng.", "note": "effort + to V"},
+        {"t": "p", "text": "**To V chỉ mục đích** trả lời câu hỏi «để làm gì?». Có thể đứng đầu câu (sau đó có dấu phẩy) hoặc cuối câu. **in order to V** và **so as to V** trang trọng hơn và đồng nghĩa."},
+        {"t": "example", "en": "To receive a refund, customers must present the original receipt.", "vi": "Để được hoàn tiền, khách hàng phải xuất trình hóa đơn gốc.", "note": "To V đầu câu chỉ mục đích"},
+        {"t": "example", "en": "The store extended its opening hours in order to attract more customers.", "vi": "Cửa hàng kéo dài giờ mở cửa để thu hút thêm khách.", "note": "in order to + V"},
+        {"t": "warn", "text": "Không dùng «for + V» hay «for to V» để chỉ mục đích của hành động: «We called **to confirm** the booking», không phải «for confirm» hay «for confirming». **for** chỉ đi với danh từ: «for confirmation»."}
+      ]
+    },
+    {
+      "heading": "Nguyên mẫu không to: make / let / have / help",
+      "body": [
+        {"t": "formula", "text": "make / let / have + tân ngữ (người) + V nguyên mẫu\nhelp + tân ngữ + (to) V\nget + tân ngữ (người) + to V"},
+        {"t": "table", "head": ["Cấu trúc", "Nghĩa", "Ví dụ"], "rows": [
+          ["make + O + V", "bắt, khiến ai làm gì", "The manager made the team redo the report."],
+          ["let + O + V", "cho phép ai làm gì", "Please let me know if you need anything."],
+          ["have + O + V", "nhờ, giao cho ai làm gì", "I'll have my assistant send you the file."],
+          ["help + O + (to) V", "giúp ai làm gì", "This tool helps users (to) organize their tasks."],
+          ["help + (to) V", "giúp làm gì", "The measures helped (to) reduce waste."],
+          ["get + O + to V", "nhờ, thuyết phục ai làm gì", "We got the supplier to extend the deadline."]
+        ]},
+        {"t": "example", "en": "The new policy lets employees work from home twice a week.", "vi": "Chính sách mới cho phép nhân viên làm việc tại nhà hai lần mỗi tuần.", "note": "let + O + V (so sánh: allow + O + to V)"},
+        {"t": "example", "en": "The training program helped the staff improve their communication skills.", "vi": "Chương trình đào tạo đã giúp nhân viên cải thiện kỹ năng giao tiếp.", "note": "help + O + V"},
+        {"t": "warn", "text": "Ở **bị động**, «make» lấy lại to: «The staff **were made to work** overtime.» Còn «let» không dùng ở bị động — thay bằng **be allowed to**."},
+        {"t": "tip", "text": "So sánh ba động từ gần nghĩa: **let** + O + V, **allow / permit** + O + to V; **make** + O + V, **force / require** + O + to V; **have** + O + V, **get / ask** + O + to V."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Trong Part 5 và Part 6, dạng câu này thường cho bốn phương án cùng gốc (provide / to provide / providing / provided). Đáp án được quyết định bởi **từ đứng ngay trước chỗ trống**, nên có thể làm rất nhanh nếu thuộc các nhóm từ."},
+        {"t": "list", "items": [
+          "Trước chỗ trống là **giới từ** (kể cả before, after, by, without, instead of) → **V-ing**.",
+          "Trước chỗ trống là **look forward to, be committed to, be dedicated to, be devoted to, object to, be used to, be accustomed to, in addition to, prior to** → **V-ing** (to là giới từ).",
+          "Trước chỗ trống là **avoid, consider, suggest, recommend, finish, enjoy, mind, postpone, delay, include, keep** → **V-ing**.",
+          "Trước chỗ trống là **want, plan, decide, agree, hope, expect, intend, refuse, afford, manage, fail, hesitate, tend, aim** → **to V**.",
+          "Mẫu **động từ + người + ___** với ask, tell, allow, enable, encourage, require, remind, invite, advise → **to V**. Với **make, let, have** → **V nguyên mẫu**.",
+          "Trước chỗ trống là **be + tính từ** (able, likely, willing, pleased, eager, ready) hoặc **be + V3** (expected, required, allowed, asked) → **to V**.",
+          "Chỗ trống ở **đầu câu**, sau đó là dấu phẩy và một mệnh đề đầy đủ: nghĩa «để làm gì» → **To V / In order to V**.",
+          "Chỗ trống ở đầu câu và theo sau là **động từ chính số ít** (is, requires, takes…) → **V-ing** làm chủ ngữ."
+        ]},
+        {"t": "tip", "text": "Với remember / forget / stop / regret, hãy xét thứ tự thời gian: việc **chưa làm** → to V; việc **đã làm** → V-ing. Trong thư thương mại, «We regret **to inform** you that…» gần như luôn là to V."},
+        {"t": "warn", "text": "Đừng thấy «to» là chọn ngay động từ nguyên mẫu. Hãy kiểm tra xem «to» thuộc cụm giới từ nào ở trên không. Ngược lại, «be used **to** + V» (được dùng để) và «used **to** + V» (đã từng) vẫn đi với nguyên mẫu."}
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "title": "look forward to + V nguyên mẫu",
+      "wrong": "We look forward to hear from you soon.",
+      "right": "We look forward to hearing from you soon.",
+      "why": "Trong «look forward to», to là giới từ nên theo sau là danh từ hoặc V-ing. Tương tự: be committed to, be dedicated to, object to, be accustomed to, in addition to."
+    },
+    {
+      "title": "suggest / recommend + to V",
+      "wrong": "The auditor suggested to update the accounting software.",
+      "right": "The auditor suggested updating the accounting software.",
+      "why": "«suggest» và «recommend» đi với V-ing (hoặc mệnh đề that + S + V nguyên mẫu), không đi với to V trực tiếp."
+    },
+    {
+      "title": "make / let + tân ngữ + to V",
+      "wrong": "The supervisor let the interns to leave an hour early.",
+      "right": "The supervisor let the interns leave an hour early.",
+      "why": "Sau «make / let / have + người» là động từ nguyên mẫu không to. Chỉ «allow / permit + người» mới dùng to V."
+    },
+    {
+      "title": "stop + to V thay cho stop + V-ing",
+      "wrong": "The company stopped to sell this model because of low demand.",
+      "right": "The company stopped selling this model because of low demand.",
+      "why": "«stop + V-ing» = ngừng hẳn việc đang làm. «stop + to V» lại có nghĩa «dừng lại để làm việc khác», không hợp nghĩa ở đây."
+    },
+    {
+      "title": "Dùng for + V để chỉ mục đích",
+      "wrong": "Ms. Lopez called the hotel for confirm her reservation.",
+      "right": "Ms. Lopez called the hotel to confirm her reservation.",
+      "why": "Mục đích của hành động được diễn đạt bằng «to V» hoặc «in order to V». «for» chỉ đi với danh từ (for confirmation)."
+    },
+    {
+      "title": "enable / allow / encourage + tân ngữ + V-ing",
+      "wrong": "The scholarship enabled him continuing his studies abroad.",
+      "right": "The scholarship enabled him to continue his studies abroad.",
+      "why": "Các động từ enable, allow, encourage, require, ask, remind, advise theo mẫu «động từ + tân ngữ + to V»."
+    },
+    {
+      "title": "Nhầm be used to + V-ing với used to + V",
+      "wrong": "Our agents are used to deal with urgent requests.",
+      "right": "Our agents are used to dealing with urgent requests.",
+      "why": "«be used to» (quen với) có to là giới từ → V-ing. «used to + V» (không có be) mới nghĩa là «trước đây thường làm»."
+    },
+    {
+      "title": "remember + V-ing cho việc chưa làm",
+      "wrong": "Please remember submitting your timesheet before you leave today.",
+      "right": "Please remember to submit your timesheet before you leave today.",
+      "why": "Việc nộp bảng chấm công chưa xảy ra (lời nhắc) → remember + to V. «remember + V-ing» là nhớ lại một việc đã làm trong quá khứ."
+    },
+    {
+      "title": "Dùng V nguyên mẫu làm chủ ngữ",
+      "wrong": "Reduce packaging waste is one of our main goals.",
+      "right": "Reducing packaging waste is one of our main goals.",
+      "why": "Động từ nguyên mẫu không to không thể làm chủ ngữ. Phải dùng danh động từ V-ing (hoặc to V), và động từ chính chia số ít."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "mcq",
+      "q": "The company has decided ___ a new branch in Da Nang.",
+      "options": ["to open", "opening", "open", "opened"],
+      "answer": 0,
+      "explain": "«decide + to V» (quyết định làm gì) → **to open**. «opening» là bẫy cho người nhầm «decide» với nhóm «consider + V-ing»; «open» và «opened» không thể đứng sau «has decided» khi phía sau còn tân ngữ."
+    },
+    {
+      "type": "mcq",
+      "q": "Please avoid ___ personal calls during working hours.",
+      "options": ["make", "to make", "making", "made"],
+      "answer": 2,
+      "explain": "«avoid + V-ing» (tránh làm gì) → **making**. «to make» là bẫy vì nhiều động từ khác đi với to V, nhưng «avoid» chỉ nhận V-ing; «make» và «made» không đứng sau «avoid»."
+    },
+    {
+      "type": "fill",
+      "q": "We look forward to ___ (hear) from you soon.",
+      "answers": ["hearing"],
+      "explain": "Trong «look forward to», to là giới từ nên động từ theo sau ở dạng V-ing: **hearing**."
+    },
+    {
+      "type": "mcq",
+      "q": "The manager asked all staff ___ their timesheets by Friday.",
+      "options": ["submit", "to submit", "submitting", "submitted"],
+      "answer": 1,
+      "explain": "Mẫu «ask + tân ngữ + to V» (yêu cầu ai làm gì) → **to submit**. «submit» là bẫy cho người nhầm với «make / let / have + người + V»; «submitting» và «submitted» không theo mẫu này."
+    },
+    {
+      "type": "mcq",
+      "q": "Ms. Novak is interested in ___ for the supervisor position.",
+      "options": ["apply", "to apply", "applied", "applying"],
+      "answer": 3,
+      "explain": "Sau giới từ «in» động từ phải ở dạng V-ing → **applying**. «to apply» là bẫy vì nghĩa «muốn nộp đơn» gợi đến to V, nhưng sau giới từ không bao giờ dùng to V."
+    },
+    {
+      "type": "error",
+      "parts": ["The new software", "enables users", "creating invoices", "in just a few seconds."],
+      "answer": 2,
+      "fix": "to create invoices",
+      "explain": "Mẫu «enable + tân ngữ + to V» (giúp ai có thể làm gì) → enables users **to create** invoices."
+    },
+    {
+      "type": "mcq",
+      "q": "___ the deadline, the team worked overtime throughout the week.",
+      "options": ["To meet", "Meet", "Met", "For meeting"],
+      "answer": 0,
+      "explain": "Cụm đầu câu chỉ mục đích («để kịp hạn chót») → **To meet**. «For meeting» là bẫy: for + V-ing không dùng để chỉ mục đích của hành động; «Meet» và «Met» không thể mở đầu một cụm trạng ngữ có tân ngữ như vậy."
+    },
+    {
+      "type": "fill",
+      "q": "The director let the interns ___ (attend) the board meeting.",
+      "answers": ["attend"],
+      "explain": "«let + tân ngữ + V nguyên mẫu không to» (cho phép ai làm gì) → **attend**."
+    },
+    {
+      "type": "order",
+      "words": ["afford", "staff", "the", "to", "cannot", "more", "firm", "hire"],
+      "answers": ["The firm cannot afford to hire more staff."],
+      "explain": "«afford + to V» (đủ khả năng làm gì): The firm cannot afford to hire more staff (Công ty không đủ khả năng tuyển thêm nhân viên)."
+    },
+    {
+      "type": "mcq",
+      "q": "Our firm is committed to ___ the highest quality of service.",
+      "options": ["provide", "provided", "providing", "provision"],
+      "answer": 2,
+      "explain": "Trong «be committed to», to là giới từ → theo sau là V-ing: **providing**. «provide» là bẫy lớn nhất vì thấy «to» liền chọn nguyên mẫu; danh từ «provision» không thể có tân ngữ trực tiếp «the highest quality» phía sau (phải là provision of)."
+    },
+    {
+      "type": "mcq",
+      "q": "Please remember ___ the lights when you leave the office tonight.",
+      "options": ["turning off", "to turn off", "turn off", "turned off"],
+      "answer": 1,
+      "explain": "Việc tắt đèn chưa xảy ra (lời nhắc cho tối nay) → «remember + to V»: **to turn off**. «turning off» nghĩa là «nhớ là đã tắt» (việc trong quá khứ) nên không hợp với lời dặn."
+    },
+    {
+      "type": "fill",
+      "q": "The technician suggested ___ (replace) the old server.",
+      "answers": ["replacing"],
+      "explain": "«suggest + V-ing» (đề nghị làm gì) → **replacing**. «suggest» không đi với to V."
+    },
+    {
+      "type": "mcq",
+      "q": "The security guard made every visitor ___ a badge before entering.",
+      "options": ["to wear", "wearing", "wore", "wear"],
+      "answer": 3,
+      "explain": "«make + tân ngữ + V nguyên mẫu không to» (bắt ai làm gì) → **wear**. «to wear» là bẫy vì các động từ gần nghĩa như «require / ask + người» lại dùng to V; «wearing» và «wore» không theo mẫu này."
+    },
+    {
+      "type": "error",
+      "parts": ["Instead of", "to hire", "a consultant, the company", "trained its own staff."],
+      "answer": 1,
+      "fix": "hiring",
+      "explain": "«instead of» là giới từ nên động từ theo sau phải ở dạng V-ing: Instead of **hiring** a consultant…"
+    },
+    {
+      "type": "mcq",
+      "q": "We regret ___ you that your application has not been successful.",
+      "options": ["informing", "inform", "to inform", "informed"],
+      "answer": 2,
+      "explain": "«regret + to V» = lấy làm tiếc phải (thông báo tin không vui ngay lúc này) → **to inform**. «informing» nghĩa là hối tiếc vì đã thông báo từ trước, không hợp với một câu đang đưa ra thông báo; «inform» và «informed» không đứng sau «regret»."
+    },
+    {
+      "type": "fill",
+      "q": "The printer stopped ___ (work) this morning, so we called a technician.",
+      "answers": ["working"],
+      "explain": "«stop + V-ing» = ngừng việc đang làm: máy in ngừng hoạt động → **working**. «stop to work» sẽ có nghĩa «dừng lại để làm việc», không hợp nghĩa."
+    },
+    {
+      "type": "order",
+      "words": ["her", "flight", "had", "book", "she", "the", "assistant"],
+      "answers": ["She had her assistant book the flight."],
+      "explain": "«have + người + V nguyên mẫu» (nhờ ai làm gì): She had her assistant book the flight (Cô ấy nhờ trợ lý đặt chuyến bay)."
+    },
+    {
+      "type": "mcq",
+      "q": "The new system makes it easier for employees ___ their vacation requests.",
+      "options": ["submitting", "to submit", "submit", "submitted"],
+      "answer": 1,
+      "explain": "Mẫu «make it + tính từ + for + người + to V», trong đó «it» là tân ngữ giả thay cho to V → **to submit**. «submit» là bẫy vì thấy «makes» liền nghĩ đến «make + người + V», nhưng ở đây tân ngữ của makes là «it»; «submitting» dễ bị chọn do đứng sau cụm giới từ «for employees», song chỗ trống không phụ thuộc vào «for»."
+    }
+  ]
+}

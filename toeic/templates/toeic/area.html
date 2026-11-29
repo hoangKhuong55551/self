@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if area == 'listening' %}Luyện nghe{% else %}Luyện đọc{% endif %} TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    {% if area == 'listening' %}
+    <h2 class="fw-bold mb-1">🎧 Luyện nghe</h2>
+    <p class="text-muted mb-0 small">Part 1–4 và chép chính tả. Âm thanh do giọng đọc tiếng Anh của trình duyệt phát, nên dùng Chrome hoặc Edge và đeo tai nghe.</p>
+    {% else %}
+    <h2 class="fw-bold mb-1">📖 Luyện đọc</h2>
+    <p class="text-muted mb-0 small">Part 5–7. Làm xong mỗi nhóm câu sẽ thấy ngay đáp án và lời giải bằng tiếng Việt.</p>
+    {% endif %}
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+{% for p in parts %}
+<div class="card mb-4" id="part{{ p.part }}">
+    <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <div>
+            <h5 class="mb-0"><i class="bi {{ p.icon }} me-2 text-primary"></i>Part {{ p.part }} · {{ p.title }} <span class="small text-dim fw-normal">{{ p.en }}</span></h5>
+            <span class="small text-dim">{{ p.intro }}</span>
+        </div>
+        <span class="small text-nowrap">{{ p.done }}/{{ p.sets|length }} bộ{% if p.accuracy is not None %} · đúng <strong>{{ p.accuracy }}%</strong>{% endif %}</span>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            {% for s in p.sets %}
+            <div class="col-md-6 col-xl-4">
+                <a class="tq-set {% if s.best %}is-done{% endif %}" href="{% url 'toeic:practice' s.set.id %}">
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-semibold text-truncate">{{ s.set.title }}</span>
+                        <span class="d-block small text-dim">{{ s.set.count }} câu{% if s.best %} · đã làm {{ s.best.times }} lần{% endif %}</span>
+                    </span>
+                    {% if s.best %}
+                    <span class="tq-attempt-score {% if s.best.percent >= 80 %}is-good{% elif s.best.percent >= 50 %}is-mid{% else %}is-low{% endif %}">{{ s.best.percent }}%</span>
+                    {% else %}
+                    <i class="bi bi-play-circle fs-4 text-primary"></i>
+                    {% endif %}
+                </a>
+            </div>
+            {% empty %}
+            <p class="text-muted small mb-0">Phần này chưa có bộ câu hỏi.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% if area == 'listening' %}
+<div class="card mb-4" id="dictation">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-keyboard me-2 text-primary"></i>Chép chính tả <span class="small text-dim fw-normal">Dictation</span></h5>
+        <span class="small text-dim">Nghe từng câu, gõ lại, rồi so với đáp án từng từ. Cách luyện tai hiệu quả nhất cho người mới.</span>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            {% for d in dictations %}
+            <div class="col-md-6 col-xl-4">
+                <a class="tq-set {% if d.best %}is-done{% endif %}" href="{% url 'toeic:dictation' d.lesson.id %}">
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-semibold text-truncate">Cấp {{ d.lesson.level }} · {{ d.lesson.title }}</span>
+                        <span class="d-block small text-dim">{{ d.lesson.items|length }} câu{% if d.best %} · đã làm {{ d.best.times }} lần{% endif %}</span>
+                    </span>
+                    {% if d.best %}
+                    <span class="tq-attempt-score {% if d.best.percent >= 80 %}is-good{% elif d.best.percent >= 50 %}is-mid{% else %}is-low{% endif %}">{{ d.best.percent }}%</span>
+                    {% else %}
+                    <i class="bi bi-play-circle fs-4 text-primary"></i>
+                    {% endif %}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

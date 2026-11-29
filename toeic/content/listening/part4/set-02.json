@@ -1,0 +1,140 @@
+{
+  "id": "l4-02",
+  "part": 4,
+  "title": "Bộ 2 · Cơ bản",
+  "groups": [
+    {
+      "title": "Thông báo hoãn chuyến ở sân bay",
+      "audio": [
+        {"s": "W", "text": "Attention, passengers on Skyline Airways flight 318 to Vancouver."},
+        {"s": "W", "text": "Due to heavy fog, the departure of this flight has been delayed by about one hour. The new departure time is 4:45 P.M. In addition, the gate has changed. Boarding will now take place at gate B12 instead of gate B4."},
+        {"s": "W", "text": "While you wait, passengers may pick up a free snack and drink at the Skyline service desk, next to gate B10. Just show your boarding pass. Please stay near the gate area and listen for further announcements. We're sorry for the delay, and we thank you for your patience."}
+      ],
+      "questions": [
+        {
+          "q": "What has caused the delay?",
+          "options": ["A mechanical problem", "Poor weather conditions", "A late flight crew", "Heavy air traffic"],
+          "answer": 1,
+          "explain": "“Due to heavy fog, the departure of this flight has been delayed by about one hour.” Sương mù dày = “poor weather conditions”; “due to” nêu nguyên nhân. Bẫy: “heavy air traffic” lặp lại tính từ “heavy”, nhưng trong bài “heavy” đi với “fog”, không phải mật độ máy bay.",
+          "tag": "detail"
+        },
+        {
+          "q": "What has changed in addition to the departure time?",
+          "options": ["The flight number", "The destination", "The seat assignments", "The boarding location"],
+          "answer": 3,
+          "explain": "“In addition, the gate has changed. Boarding will now take place at gate B12 instead of gate B4.” Đổi cửa lên máy bay = “the boarding location”. “In addition” báo hiệu thông tin thứ hai sau việc hoãn giờ. Số hiệu chuyến bay 318 và điểm đến Vancouver vẫn như cũ.",
+          "tag": "detail"
+        },
+        {
+          "q": "What can passengers get at the service desk?",
+          "options": ["Complimentary refreshments", "New boarding passes", "Updated flight schedules", "Luggage tags"],
+          "answer": 0,
+          "explain": "“…passengers may pick up a free snack and drink at the Skyline service desk.” “Free” = “complimentary”, đồ ăn nhẹ và nước uống = “refreshments”. Bẫy: “new boarding passes” – thẻ lên máy bay là thứ hành khách phải xuất trình (“Just show your boarding pass”), không phải thứ được phát ở quầy.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Bản tin dự báo thời tiết",
+      "audio": [
+        {"s": "M", "text": "Good morning. This is Paul Henning with your Radio 7 weather update."},
+        {"s": "M", "text": "It's a cold and cloudy start to the day, and rain will move into the area around noon. The rain is expected to continue through the evening, so the outdoor concert in Central Park has been moved to Saturday."},
+        {"s": "M", "text": "Tomorrow looks much better, with sunshine and temperatures rising to eighteen degrees. That's good news for anyone running in tomorrow's city marathon."},
+        {"s": "M", "text": "If you're driving this afternoon, please slow down, as the roads will be wet. Stay tuned for the traffic report, coming up right after this commercial break."}
+      ],
+      "questions": [
+        {
+          "q": "According to the speaker, what will happen around noon?",
+          "options": ["The sun will come out", "A concert will begin", "It will start to rain", "Temperatures will rise sharply"],
+          "answer": 2,
+          "explain": "“…rain will move into the area around noon.” Mưa kéo đến = “it will start to rain”. Bẫy: “the sun will come out” và “temperatures will rise” là dự báo cho ngày mai (“Tomorrow looks much better, with sunshine and temperatures rising to eighteen degrees”) – phải phân biệt mốc thời gian hôm nay và ngày mai.",
+          "tag": "detail"
+        },
+        {
+          "q": "What has been postponed?",
+          "options": ["A musical performance", "A city marathon", "A radio program", "A park opening"],
+          "answer": 0,
+          "explain": "“…the outdoor concert in Central Park has been moved to Saturday.” “Concert” = “a musical performance”, “moved to Saturday” = bị dời lại (“postponed”). Bẫy: “a city marathon” – cuộc chạy vẫn diễn ra ngày mai và thời tiết đẹp là “good news” cho người tham gia; công viên chỉ là nơi tổ chức buổi hòa nhạc.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will listeners most likely hear next?",
+          "options": ["A traffic update", "A sports report", "An interview with a runner", "Some advertisements"],
+          "answer": 3,
+          "explain": "“Stay tuned for the traffic report, coming up right after this commercial break.” Bản tin giao thông đến sau “commercial break”, nghĩa là thứ phát ngay tiếp theo là quảng cáo (“some advertisements”). Đây là bẫy kinh điển: “a traffic update” có được nhắc tới nhưng không phải thứ nghe kế tiếp – hãy chú ý cụm “right after”.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Họp nhân viên nhà hàng trước giờ mở cửa",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Juniper Bistro — Saturday Shifts",
+          "text": "Shift | Time | Server\nBreakfast | 7:00–11:00 | Amy\nLunch | 11:00–3:00 | Carlos\nAfternoon | 3:00–6:00 | Mei\nDinner | 6:00–10:00 | Tyler"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Thanks for coming in early, everyone. I have a few quick things before we open."},
+        {"s": "W", "text": "First, the new summer menu starts on Saturday. I've put copies in the kitchen, so please read them carefully and learn the ingredients. Customers will have questions."},
+        {"s": "W", "text": "Second, we have a large group coming on Saturday, a birthday party of thirty people, arriving at noon. I'll need one extra server to help whoever is working that shift, so please see me after the meeting if you can come in."},
+        {"s": "W", "text": "Finally, remember that uniforms must be clean and ironed. Customers notice these things."}
+      ],
+      "questions": [
+        {
+          "q": "Why does the speaker say, \"Customers will have questions\"?",
+          "options": ["To announce a customer survey", "To complain about slow service", "To explain why staff should study a document", "To invite questions from the staff"],
+          "answer": 2,
+          "explain": "Ngay trước đó người nói yêu cầu: “please read them carefully and learn the ingredients” (“them” là các bản thực đơn mới). Câu “Customers will have questions” nêu lý do: khách sẽ hỏi về món mới nên nhân viên phải nắm rõ thực đơn. Bẫy: “invite questions from the staff” – người sẽ đặt câu hỏi là khách hàng, không phải nhân viên.",
+          "tag": "intention"
+        },
+        {
+          "q": "Look at the graphic. Who will get help from an extra server on Saturday?",
+          "options": ["Amy", "Carlos", "Mei", "Tyler"],
+          "answer": 1,
+          "explain": "Đoàn khách ba mươi người “arriving at noon”, và quản lý cần thêm một người “to help whoever is working that shift”. Mười hai giờ trưa nằm trong ca Lunch (11:00–3:00), và bảng ghi người phục vụ ca này là Carlos. Bẫy: “Amy” làm ca sáng kết thúc lúc 11:00, tức là trước khi đoàn khách đến.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the speaker remind the listeners about?",
+          "options": ["Wearing neat work clothes", "Arriving on time", "Greeting customers politely", "Cleaning the kitchen"],
+          "answer": 0,
+          "explain": "“Finally, remember that uniforms must be clean and ironed.” Đồng phục sạch và được là phẳng = “wearing neat work clothes”. Bẫy: “cleaning the kitchen” ghép từ “clean” với “kitchen” (nơi để bản thực đơn), nhưng thứ phải sạch là đồng phục.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Giới thiệu diễn giả tại hội doanh nghiệp",
+      "audio": [
+        {"s": "M", "text": "Good evening, and welcome to the monthly meeting of the Kingsford Small Business Association."},
+        {"s": "M", "text": "Tonight, I'm pleased to introduce our guest speaker, Ms. Rachel Odum. Ms. Odum opened a small flower shop twelve years ago, and today she owns six stores across the region. She has just published her first book, called Growing Slowly."},
+        {"s": "M", "text": "This evening, she'll share advice on how to keep good employees. After her talk, there will be time for your questions. And don't leave early. Copies of her book will be on sale at the back of the room, and she has kindly agreed to sign them. Please welcome Ms. Odum."}
+      ],
+      "questions": [
+        {
+          "q": "Who is Rachel Odum?",
+          "options": ["A book publisher", "A hotel manager", "An association president", "A business owner"],
+          "answer": 3,
+          "explain": "“Ms. Odum opened a small flower shop twelve years ago, and today she owns six stores across the region.” Sở hữu sáu cửa hàng = “a business owner”. Bẫy: “a book publisher” bám vào “published her first book” – bà là tác giả cuốn sách chứ không làm nghề xuất bản; bà là khách mời (“guest speaker”) chứ không phải chủ tịch hội.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will Ms. Odum talk about?",
+          "options": ["How to open a store", "Ways to retain staff", "How to write a book", "How to grow flowers"],
+          "answer": 1,
+          "explain": "“This evening, she'll share advice on how to keep good employees.” “Keep good employees” = giữ chân nhân viên giỏi = “retain staff”. Bẫy: “how to grow flowers” ghép “flower shop” với tên sách “Growing Slowly”; “how to write a book” bám vào việc bà vừa ra sách – cả hai đều không phải đề tài tối nay.",
+          "tag": "detail"
+        },
+        {
+          "q": "What can listeners do after the talk?",
+          "options": ["Tour a flower shop", "Join the association", "Purchase an autographed book", "Receive a free copy of a book"],
+          "answer": 2,
+          "explain": "“Copies of her book will be on sale at the back of the room, and she has kindly agreed to sign them.” Sách được bán và có chữ ký tác giả = “purchase an autographed book”. Bẫy: “receive a free copy” – sách “on sale” nghĩa là được bày bán, phải trả tiền, không phải phát miễn phí.",
+          "tag": "detail"
+        }
+      ]
+    }
+  ]
+}

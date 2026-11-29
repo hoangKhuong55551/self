@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load toeic_extras %}
+
+{% block title %}Luyện đề TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">📝 Luyện đề</h2>
+    <p class="text-muted mb-0 small">Đề đủ 200 câu theo đúng cấu trúc bài thi TOEIC Listening &amp; Reading: 100 câu nghe, 100 câu đọc.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+<div class="tq-note is-tip mb-4"><i class="bi bi-info-circle-fill"></i><div>
+    Các đề ở đây được soạn mới theo định dạng đề thi thật, không phải đề của ETS (đề ETS có bản quyền nên không đưa vào được).
+    Điểm quy đổi là <strong>ước tính</strong>, vì bảng quy đổi thật thay đổi theo từng đề thi.
+</div></div>
+
+<div class="row g-3 mb-4">
+    {% for item in exams %}
+    <div class="col-lg-6">
+        <div class="card h-100"><div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                <div>
+                    <h5 class="fw-bold mb-1">{{ item.exam.title }}</h5>
+                    <div class="small text-dim">{{ item.exam.count }} câu · Nghe {{ item.exam.listening }} · Đọc {{ item.exam.reading }}{% if not item.exam.full %} · chưa đủ cấu trúc 200 câu{% endif %}</div>
+                </div>
+                {% if item.best %}<div class="text-end"><div class="tq-test-score">{{ item.best.score }}</div><div class="small text-dim">cao nhất · {{ item.best.times }} lần làm</div></div>{% endif %}
+            </div>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+                {% for p in item.exam.parts %}<span class="badge text-bg-secondary">Part {{ p.part }}: {{ p.count }}</span>{% endfor %}
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+                <a class="btn btn-primary" href="{% url 'toeic:test_take' item.exam.id %}"><i class="bi bi-stopwatch me-1"></i>Thi thật (khoảng 2 giờ)</a>
+                <a class="btn btn-outline-secondary" href="{% url 'toeic:test_take' item.exam.id %}?mode=free"><i class="bi bi-unlock me-1"></i>Luyện tự do</a>
+            </div>
+        </div></div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="card"><div class="card-body text-center text-muted py-5">Chưa có đề nào.</div></div></div>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-graph-up-arrow me-2 text-success"></i>Các lần thi thử</h5></div>
+    <div class="card-body">
+        {% for a in attempts %}
+        {% include 'toeic/partials/attempt_row.html' %}
+        {% empty %}
+        <p class="text-muted small mb-0">Bạn chưa làm đề nào. Lần đầu nên chọn chế độ thi thật để biết mình đang ở mức điểm nào.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

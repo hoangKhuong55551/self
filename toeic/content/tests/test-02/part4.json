@@ -1,0 +1,338 @@
+{
+  "part": 4,
+  "groups": [
+    {
+      "title": "Tin nhắn thoại từ xưởng sửa ô tô",
+      "audio": [
+        {"s": "M", "text": "Hello, Ms. Lindqvist. This is Owen calling from Parkside Auto Service."},
+        {"s": "M", "text": "I'm calling to let you know that your car is ready. We replaced the front brake pads, as you requested. We also noticed that one of your headlights had burned out, so we put in a new bulb at no charge."},
+        {"s": "M", "text": "The total comes to one hundred and forty dollars. We're open until six this evening, but please note that we're closed tomorrow for the national holiday."},
+        {"s": "M", "text": "If you can't make it today, call me at five five five, zero one four two, and we can arrange to drop the car off at your home on Wednesday. Thank you."}
+      ],
+      "questions": [
+        {
+          "q": "Where does the speaker work?",
+          "options": ["At a car rental agency", "At a vehicle repair shop", "At a lighting store", "At a delivery company"],
+          "answer": 1,
+          "explain": "Người nói gọi từ “Parkside Auto Service” và báo: “your car is ready. We replaced the front brake pads…” – thay má phanh là việc của xưởng sửa xe (“a vehicle repair shop”). Bẫy: “At a lighting store” bám vào “headlights” và “bulb”; “At a delivery company” bám vào “drop the car off at your home” – đó chỉ là dịch vụ giao xe của xưởng.",
+          "tag": "gist"
+        },
+        {
+          "q": "What did the speaker's business do for free?",
+          "options": ["Changed the brake pads", "Washed the car", "Extended a warranty", "Installed a replacement light"],
+          "answer": 3,
+          "explain": "“…one of your headlights had burned out, so we put in a new bulb at no charge.” “Put in a new bulb” = “installed a replacement light”; “at no charge” = “for free”. Bẫy: “Changed the brake pads” – má phanh là việc khách yêu cầu và được tính tiền: tổng cộng “one hundred and forty dollars”.",
+          "tag": "detail"
+        },
+        {
+          "q": "According to the speaker, why might the listener call back?",
+          "options": ["To arrange to have her car brought to her", "To approve some additional repairs", "To make a payment by phone", "To book an appointment for tomorrow"],
+          "answer": 0,
+          "explain": "“If you can't make it today, call me… and we can arrange to drop the car off at your home on Wednesday.” “Drop the car off at your home” = mang xe đến tận nhà = “have her car brought to her”. Bẫy: “book an appointment for tomorrow” – ngày mai xưởng nghỉ lễ (“we're closed tomorrow for the national holiday”); không có sửa chữa nào còn chờ duyệt vì xe đã xong.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Thông báo ngừng thang máy cuối tuần",
+      "audio": [
+        {"s": "W", "text": "Attention, all tenants of the Fairmont Building."},
+        {"s": "W", "text": "This weekend, the main elevators in the north lobby will be shut down so that new control panels can be installed. Work will begin Saturday at seven a.m. and should be finished by Sunday evening."},
+        {"s": "W", "text": "During this time, please use the service elevator at the rear of the building. Because it is small and slow, we suggest that you avoid scheduling large deliveries until Monday."},
+        {"s": "W", "text": "If your company is expecting visitors this weekend, please let the security desk know by Friday noon, so that guards can direct your guests to the rear entrance. We apologize for the inconvenience."}
+      ],
+      "questions": [
+        {
+          "q": "What is the announcement mainly about?",
+          "options": ["A new security procedure", "The opening of a rear entrance", "A temporary shutdown of some equipment", "A change in delivery fees"],
+          "answer": 2,
+          "explain": "“This weekend, the main elevators in the north lobby will be shut down so that new control panels can be installed.” Thang máy = “some equipment”; chỉ ngừng từ thứ Bảy đến tối Chủ nhật = “temporary shutdown”. Bẫy: “A new security procedure” bám vào “security desk” và “guards” ở cuối bài – đó chỉ là sắp xếp tạm thời để hướng dẫn khách, không phải chủ đề chính.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the speaker recommend?",
+          "options": ["Postponing large deliveries", "Taking the stairs", "Working from home on Saturday", "Arriving before seven a.m."],
+          "answer": 0,
+          "explain": "“…we suggest that you avoid scheduling large deliveries until Monday.” Tránh xếp lịch giao hàng lớn cho đến thứ Hai = hoãn lại = “postponing large deliveries”. Bẫy: “Taking the stairs” nghe hợp lý khi thang máy ngừng, nhưng người nói bảo dùng “the service elevator at the rear of the building”; “seven a.m.” là giờ bắt đầu thi công.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why should some listeners contact the security desk?",
+          "options": ["To get a new access card", "To reserve the service elevator", "To report a broken control panel", "To give notice of expected guests"],
+          "answer": 3,
+          "explain": "“If your company is expecting visitors this weekend, please let the security desk know by Friday noon…” “Let… know” = “give notice”, “visitors” = “guests”. Bẫy: “To reserve the service elevator” – thang chở hàng dùng chung, không cần đặt trước; “control panel” là thiết bị sắp được lắp mới chứ không phải thứ cần báo hỏng.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Quảng cáo đợt xả hàng nội thất",
+      "audio": [
+        {"s": "M", "text": "Is your living room ready for a new look? Then come to Hartley Home Furnishings this week for our annual clearance sale."},
+        {"s": "M", "text": "To make room for next season's collection, we're taking up to forty percent off sofas, dining sets, and bookcases. And unlike other stores, Hartley builds every piece in its own workshop right here in Glenford, using wood from local forests."},
+        {"s": "M", "text": "Buy any item over three hundred dollars, and we'll deliver it to your door for free."},
+        {"s": "M", "text": "The sale ends Sunday, so don't wait. Visit our Web site to see a video tour of our showroom, then come and see us on Mason Avenue."}
+      ],
+      "questions": [
+        {
+          "q": "What is being advertised?",
+          "options": ["A home renovation service", "A real estate agency", "A woodworking class", "A sale on furniture"],
+          "answer": 3,
+          "explain": "“…come to Hartley Home Furnishings this week for our annual clearance sale… forty percent off sofas, dining sets, and bookcases.” Sofa, bộ bàn ăn, giá sách đều là đồ nội thất (“furniture”); “clearance sale” = đợt xả hàng. Bẫy: “A woodworking class” bám vào “workshop” và “wood” – “workshop” ở đây là xưởng sản xuất của cửa hàng, không phải lớp học; “A home renovation service” bám vào “a new look” cho phòng khách.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the speaker, what is special about the business?",
+          "options": ["It stays open every day of the year", "It is the oldest store in Glenford", "It manufactures its own products", "It imports wood from overseas"],
+          "answer": 2,
+          "explain": "“And unlike other stores, Hartley builds every piece in its own workshop right here in Glenford…” “Unlike other stores” báo hiệu điểm khác biệt; “builds every piece in its own workshop” = “manufactures its own products”. Bẫy: “It imports wood from overseas” ngược với bài – gỗ lấy “from local forests”.",
+          "tag": "detail"
+        },
+        {
+          "q": "How can customers qualify for free delivery?",
+          "options": ["By ordering through a Web site", "By buying an item above a certain price", "By shopping on Sunday", "By signing up for a membership"],
+          "answer": 1,
+          "explain": "“Buy any item over three hundred dollars, and we'll deliver it to your door for free.” Món hàng trên ba trăm đô la = “an item above a certain price”. Bẫy: “By ordering through a Web site” – trang web chỉ dùng để xem “a video tour of our showroom”; “Sunday” là ngày kết thúc đợt giảm giá.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Bản tin: chương trình xe đạp công cộng",
+      "audio": [
+        {"s": "W", "text": "In local news, the city of Brookvale will launch its public bicycle-sharing program next Monday."},
+        {"s": "W", "text": "Three hundred bicycles will be available at twenty-five docking stations, most of them near train stations and office districts. Riders can unlock a bike with a smartphone application, and the first thirty minutes of every trip are free."},
+        {"s": "W", "text": "City officials hope the program will ease traffic congestion downtown, which has worsened since construction began on the Carlton Tunnel."},
+        {"s": "W", "text": "Not everyone is pleased, however. Some shop owners on Reed Street complain that the new docking stations have taken away customer parking spaces. The city council will hear their concerns at a public meeting this Thursday."}
+      ],
+      "questions": [
+        {
+          "q": "What is the news report mainly about?",
+          "options": ["A new transportation service", "The release of a smartphone", "The renovation of a train station", "A tunnel construction project"],
+          "answer": 0,
+          "explain": "“…the city of Brookvale will launch its public bicycle-sharing program next Monday.” Chương trình xe đạp dùng chung là “a new transportation service”. Bẫy: “A tunnel construction project” – đường hầm Carlton chỉ được nhắc như nguyên nhân gây tắc đường; “smartphone” chỉ là công cụ mở khóa xe; “train stations” là nơi đặt trạm xe.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the speaker, what do officials hope the program will do?",
+          "options": ["Attract more tourists", "Relieve crowded roads", "Lower train fares", "Create jobs downtown"],
+          "answer": 1,
+          "explain": "“City officials hope the program will ease traffic congestion downtown…” “Ease” = “relieve” (làm giảm), “traffic congestion” = tắc nghẽn giao thông = “crowded roads”. Bẫy: “Create jobs downtown” lặp từ “downtown” nhưng bài không nói gì về việc làm.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why are some business owners unhappy?",
+          "options": ["Rental fees are too high", "Construction work is too noisy", "Some parking has been lost", "A public meeting was canceled"],
+          "answer": 2,
+          "explain": "“Some shop owners on Reed Street complain that the new docking stations have taken away customer parking spaces.” “Shop owners” = “business owners”; “have taken away… parking spaces” = “some parking has been lost”. Bẫy: “A public meeting was canceled” – cuộc họp vẫn diễn ra thứ Năm này để nghe ý kiến của họ; “Construction work is too noisy” bám vào “construction” của đường hầm.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Trích cuộc họp: máy nhận phòng tự động ở khách sạn",
+      "audio": [
+        {"s": "M", "text": "Before we start our shifts, I have an update about the self-service check-in kiosks."},
+        {"s": "M", "text": "As you know, we installed four of them in the lobby last month to shorten the lines at the front desk. Well, the usage data came in yesterday, and only one guest in ten is using them. Meanwhile, the kiosks cost us two thousand dollars a month to lease."},
+        {"s": "M", "text": "Guests told us in the survey that they simply didn't notice the machines or weren't sure how they worked."},
+        {"s": "M", "text": "So, starting tomorrow, one of you will stand beside the kiosks during the busy evening hours and walk guests through the process. I've posted a sign-up sheet in the break room. Please add your name before you go home today."}
+      ],
+      "questions": [
+        {
+          "q": "Where do the listeners most likely work?",
+          "options": ["At a hotel", "At an airport", "At an electronics store", "At a bank"],
+          "answer": 0,
+          "explain": "Các từ khóa “check-in kiosks”, “in the lobby”, “the front desk” và nhất là “guests” (khách lưu trú) cho thấy đây là khách sạn. Bẫy: “At an airport” – sân bay cũng có máy check-in tự động, nhưng ở đó người ta nói “passengers” chứ không nói “guests”, và không có “front desk”.",
+          "tag": "inference"
+        },
+        {
+          "q": "What does the speaker imply when he says, \"the kiosks cost us two thousand dollars a month to lease\"?",
+          "options": ["A budget has recently been increased", "The machines should be purchased instead", "Guests should be charged a fee", "Some money is not being well spent"],
+          "answer": 3,
+          "explain": "Ngay trước đó ông nói “only one guest in ten is using them”, rồi nối bằng “Meanwhile” (trong khi đó) để đặt cạnh nhau hai sự thật: rất ít người dùng – mà tiền thuê vẫn cao. Hàm ý: khoản chi này đang lãng phí, nên mới cần giải pháp cử người hướng dẫn khách. Bẫy: “The machines should be purchased instead” – ông không bàn chuyện mua hay thuê; vấn đề là máy ít được dùng.",
+          "tag": "intention"
+        },
+        {
+          "q": "What are the listeners asked to do before they leave today?",
+          "options": ["Complete a guest survey", "Try out a kiosk", "Write their names on a list", "Check tomorrow's reservations"],
+          "answer": 2,
+          "explain": "“I've posted a sign-up sheet in the break room. Please add your name before you go home today.” “Sign-up sheet” = danh sách đăng ký = “a list”; “add your name” = “write their names”. Bẫy: “Complete a guest survey” – cuộc khảo sát là do khách đã trả lời trước đó (“Guests told us in the survey”), không phải việc của nhân viên.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Hướng dẫn viên tour đi bộ khu cảng cổ",
+      "audio": [
+        {"s": "W", "text": "Welcome to the Old Harbor walking tour. My name is Ingrid, and I'll be your guide for the next ninety minutes."},
+        {"s": "W", "text": "We'll begin here at the customs house, built in eighteen forty, where merchants once paid taxes on tea and spices. From there, we'll walk along the waterfront to the shipyard, and we'll end at the fish market, where you can sample some smoked salmon."},
+        {"s": "W", "text": "Now, the stones along the pier are uneven and can be slippery after rain like this morning's, so please watch your step."},
+        {"s": "W", "text": "One last thing: the lighthouse is normally part of this tour, but it's closed for restoration until May. Hold on to your ticket, though. It will get you in at no cost when the lighthouse reopens."}
+      ],
+      "questions": [
+        {
+          "q": "How long will the tour last?",
+          "options": ["Forty minutes", "One hour", "An hour and a half", "Two hours"],
+          "answer": 2,
+          "explain": "“…I'll be your guide for the next ninety minutes.” Chín mươi phút = một tiếng rưỡi = “an hour and a half” – đề thi hay đổi cách nói thời lượng như vậy. Bẫy: “Forty minutes” dễ nghe nhầm với “eighteen forty”, năm xây tòa nhà hải quan.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker warn the listeners about?",
+          "options": ["Heavy rain expected in the afternoon", "A walking surface that may be unsafe", "A long line at the fish market", "Strong winds near the lighthouse"],
+          "answer": 1,
+          "explain": "“…the stones along the pier are uneven and can be slippery after rain like this morning's, so please watch your step.” Đá lát gồ ghề và trơn = “a walking surface that may be unsafe”; “watch your step” = đi cẩn thận. Bẫy: “Heavy rain expected in the afternoon” – mưa đã rơi sáng nay (“this morning's”), bài không dự báo mưa buổi chiều.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why should the listeners keep their tickets?",
+          "options": ["To get a discount at the fish market", "To receive a partial refund", "To join another tour tomorrow", "To visit a site free of charge at a later date"],
+          "answer": 3,
+          "explain": "“Hold on to your ticket, though. It will get you in at no cost when the lighthouse reopens.” “Hold on to” = “keep”; “at no cost” = “free of charge”; “when the lighthouse reopens” (sau tháng Năm) = “at a later date”. Bẫy: “a discount at the fish market” – ở chợ cá khách chỉ được nếm thử cá hồi hun khói; “a partial refund” nghe hợp lý vì thiếu một điểm tham quan, nhưng người nói không đề cập hoàn tiền.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Giới thiệu diễn giả tại hội thảo nhiếp ảnh",
+      "audio": [
+        {"s": "M", "text": "Good evening, and thank you all for coming to the final session of the Lakeshore Photography Workshop. It's my pleasure to introduce tonight's speaker, Ms. Amara Diallo."},
+        {"s": "M", "text": "Ms. Diallo spent twelve years as a staff photographer for a national newspaper before she left to start her own studio, which specializes in pictures of food for restaurants and cookbooks. Her latest book, Light on the Table, was published in March, and signed copies will be on sale in the lobby after the talk."},
+        {"s": "M", "text": "Tonight, she'll explain how to take professional-looking photographs with nothing more than a window and a white sheet of paper."},
+        {"s": "M", "text": "She has to catch a train at nine, so please hold your questions until the last ten minutes. Now, please welcome Ms. Diallo."}
+      ],
+      "questions": [
+        {
+          "q": "What did Ms. Diallo do before opening her own business?",
+          "options": ["She managed a restaurant", "She edited cookbooks", "She taught at a university", "She worked for a news publication"],
+          "answer": 3,
+          "explain": "“Ms. Diallo spent twelve years as a staff photographer for a national newspaper before she left to start her own studio…” “Newspaper” = “news publication”; “start her own studio” = “opening her own business”. Bẫy: “managed a restaurant” và “edited cookbooks” bám vào “restaurants and cookbooks” – đó là khách hàng của studio hiện nay, không phải công việc trước kia của bà.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will be available after the talk?",
+          "options": ["Light refreshments", "Photography equipment", "Autographed books", "Workshop certificates"],
+          "answer": 2,
+          "explain": "“…signed copies will be on sale in the lobby after the talk.” “Signed copies” = sách có chữ ký tác giả = “autographed books”. Bẫy: “Photography equipment” hợp với chủ đề hội thảo nhưng không được nhắc; bà còn dạy chụp chỉ với “a window and a white sheet of paper”.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker ask the listeners to do?",
+          "options": ["Wait until near the end to ask questions", "Turn off their cameras", "Move to the lobby at nine", "Submit their questions in writing"],
+          "answer": 0,
+          "explain": "“She has to catch a train at nine, so please hold your questions until the last ten minutes.” “Hold your questions” = khoan hỏi, để dành câu hỏi; “the last ten minutes” = “near the end”. Bẫy: “Move to the lobby at nine” ghép “nine” (giờ tàu của diễn giả) với “lobby” (nơi bán sách) thành một việc không ai yêu cầu.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Phát thanh: giảm hóa đơn sưởi mùa đông",
+      "audio": [
+        {"s": "W", "text": "You're listening to Home Matters on Radio Eight-Nine. I'm your host, Beth Kowalski."},
+        {"s": "W", "text": "With winter approaching, many of you have written in asking how to keep heating bills under control. Most people assume the answer is expensive: new windows or a modern furnace. But a tube of sealant costs about six dollars. That's right. Closing the small gaps around doors and window frames can cut heat loss by as much as fifteen percent."},
+        {"s": "W", "text": "Joining me in the studio today is Dev Malhotra, an energy inspector who has examined more than two thousand homes. After the break, he'll take your calls and explain the most common mistakes homeowners make. So have your questions ready, and stay with us."}
+      ],
+      "questions": [
+        {
+          "q": "What is the main topic of the broadcast?",
+          "options": ["Choosing a new furnace", "Reducing home heating costs", "Preparing a garden for winter", "Replacing old windows"],
+          "answer": 1,
+          "explain": "“…many of you have written in asking how to keep heating bills under control.” “Keep heating bills under control” = kiểm soát hóa đơn sưởi = “reducing home heating costs”. Bẫy: “Choosing a new furnace” và “Replacing old windows” – lò sưởi mới và cửa sổ mới được nhắc như những giải pháp đắt tiền mà “most people assume”, và người dẫn chương trình nêu ra để nói rằng không nhất thiết phải làm thế.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the speaker say, \"a tube of sealant costs about six dollars\"?",
+          "options": ["To show that a solution can be inexpensive", "To advertise a sponsor's product", "To complain about rising prices", "To compare two brands"],
+          "answer": 0,
+          "explain": "Câu này đi sau “Most people assume the answer is expensive… But…”. Chữ “But” báo hiệu sự tương phản: mọi người tưởng phải tốn kém, trong khi một tuýp keo trám chỉ sáu đô la mà giảm thất thoát nhiệt tới mười lăm phần trăm. Mục đích là cho thấy có giải pháp rẻ. Bẫy: “To complain about rising prices” – sáu đô la được nêu như một mức giá thấp, không phải lời than phiền.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will Dev Malhotra do after the break?",
+          "options": ["Inspect a listener's home", "Demonstrate a product", "Respond to callers", "Announce a contest winner"],
+          "answer": 2,
+          "explain": "“After the break, he'll take your calls and explain the most common mistakes homeowners make.” “Take your calls” = nhận điện thoại của thính giả = “respond to callers”. Bẫy: “Inspect a listener's home” bám vào nghề của ông – “an energy inspector who has examined more than two thousand homes” – nhưng đó là kinh nghiệm trước đây, không phải việc ông làm trong chương trình.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Tin nhắn thoại: đổi giờ trình bày ở ngày hội kỹ năng",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Small Business Skills Day — Saturday",
+          "text": "Time | Session | Room\n9:00 | Bookkeeping Basics | Room A\n10:30 | Social Media Marketing | Room B\n1:00 | Writing a Business Plan | Room A\n2:30 | Hiring Your First Employee | Room C"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Hi, Mr. Petrov. This is Camille from the Eastgate Business Association, calling about Saturday's Skills Day. Thank you again for agreeing to lead the session on hiring."},
+        {"s": "W", "text": "I'm afraid I need to make one change to the schedule I e-mailed you. The presenter of the social media session has a family commitment that morning, and she's asked to trade time slots with you. I hope that isn't a problem."},
+        {"s": "W", "text": "Also, we've had forty registrations so far, twice as many as last year, so could you bring extra copies of your handouts?"},
+        {"s": "W", "text": "Please call me back today to confirm, since the program goes to the printer tomorrow morning."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the speaker calling?",
+          "options": ["To request a change to a schedule", "To invite the listener to lead a session", "To cancel an event", "To collect a registration fee"],
+          "answer": 0,
+          "explain": "“I'm afraid I need to make one change to the schedule I e-mailed you… she's asked to trade time slots with you.” Mục đích cuộc gọi là xin đổi giờ trình bày. Bẫy: “To invite the listener to lead a session” – ông Petrov đã nhận lời từ trước (“Thank you again for agreeing to lead the session”), nên đây không phải lời mời.",
+          "tag": "gist"
+        },
+        {
+          "q": "Look at the graphic. At what time will the listener's session most likely begin?",
+          "options": ["9:00", "10:30", "1:00", "2:30"],
+          "answer": 1,
+          "explain": "Ông Petrov phụ trách “the session on hiring” – trên lịch là “Hiring Your First Employee”, lúc 2:30. Người trình bày “the social media session” (10:30) xin “trade time slots with you”, tức hai người đổi giờ cho nhau. Sau khi đổi, phần của ông Petrov bắt đầu lúc 10:30. Bẫy: “2:30” là giờ ban đầu – chọn phương án này nghĩa là mới tìm được buổi của ông trên bảng mà chưa tính đến việc đổi giờ.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the speaker ask the listener to bring?",
+          "options": ["A laptop computer", "A list of participants", "A copy of the program", "Additional printed materials"],
+          "answer": 3,
+          "explain": "“…could you bring extra copies of your handouts?” “Extra copies” = “additional”; “handouts” = tài liệu phát tay = “printed materials”. Bẫy: “A copy of the program” ghép “copies” với “the program goes to the printer” – tờ chương trình do ban tổ chức đem in, không phải thứ ông Petrov phải mang.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Dặn dò tình nguyện viên giải chạy từ thiện",
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Riverbend Charity Run — Volunteer Stations",
+          "text": "Station | Location | Task\n1 | Start line | Runner check-in\n2 | Miller Bridge | Handing out water\n3 | Orchard Road | Directing runners\n4 | Finish line | Giving out medals"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Good morning, everyone, and thank you for volunteering at this year's Riverbend Charity Run."},
+        {"s": "M", "text": "The first runners set off at eight, so please be at your stations by seven thirty. You'll find your station number on the back of your badge."},
+        {"s": "M", "text": "Now, one change. Because of emergency roadwork, the course no longer passes along Orchard Road, so we don't need anyone there. If that was your station, please go to Miller Bridge instead. It's going to be a hot day, and that team will need the extra help."},
+        {"s": "M", "text": "Finally, when the race is over, don't leave right away. A local restaurant, Casa Bruno, is providing a free lunch for all volunteers in the tent beside the finish line."}
+      ],
+      "questions": [
+        {
+          "q": "Where can the listeners find their station number?",
+          "options": ["In an e-mail", "On a course map", "On a badge", "At the check-in desk"],
+          "answer": 2,
+          "explain": "“You'll find your station number on the back of your badge.” Số trạm in ở mặt sau thẻ đeo của mỗi tình nguyện viên. Bẫy: “At the check-in desk” bám vào “Runner check-in” trên bảng – đó là nhiệm vụ ở trạm 1 dành cho vận động viên, không phải nơi tra số trạm.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. What will the volunteers originally assigned to Orchard Road do?",
+          "options": ["Check runners in", "Hand out water", "Direct runners", "Give out medals"],
+          "answer": 1,
+          "explain": "“…the course no longer passes along Orchard Road, so we don't need anyone there. If that was your station, please go to Miller Bridge instead.” Người nói chỉ nêu địa điểm mới; phải nhìn bảng: Miller Bridge là trạm 2, nhiệm vụ “Handing out water”. Câu “It's going to be a hot day, and that team will need the extra help” cũng khớp với việc phát nước. Bẫy: “Direct runners” là nhiệm vụ cũ ở Orchard Road – trạm này đã bị bỏ.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will be offered to the listeners after the race?",
+          "options": ["A complimentary meal", "A finisher's medal", "A restaurant gift certificate", "A ride back to the start line"],
+          "answer": 0,
+          "explain": "“A local restaurant, Casa Bruno, is providing a free lunch for all volunteers in the tent beside the finish line.” “Free lunch” = “a complimentary meal” (complimentary = miễn phí). Bẫy: “A restaurant gift certificate” – nhà hàng mang bữa trưa đến lều cạnh vạch đích, không phát phiếu quà tặng; “A finisher's medal” dành cho vận động viên, do trạm 4 trao.",
+          "tag": "detail"
+        }
+      ]
+    }
+  ]
+}

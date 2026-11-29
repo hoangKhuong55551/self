@@ -1,0 +1,31 @@
+{
+  "id": "d4",
+  "level": 4,
+  "title": "Thông báo & tin nhắn thoại",
+  "items": [
+    {"text": "Attention shoppers, the store will be closing in about fifteen minutes.", "vi": "Quý khách mua sắm xin chú ý, cửa hàng sẽ đóng cửa trong khoảng mười lăm phút nữa."},
+    {"text": "Hello, this is Tom calling about your appointment on Thursday morning.", "vi": "Xin chào, tôi là Tom, gọi về cuộc hẹn của bạn vào sáng thứ Năm."},
+    {"text": "Please leave your name and number after the tone, and we'll call back.", "vi": "Vui lòng để lại tên và số điện thoại sau tiếng bíp, chúng tôi sẽ gọi lại."},
+    {"text": "The flight to London has been delayed because of bad weather.", "vi": "Chuyến bay đi London đã bị hoãn vì thời tiết xấu."},
+    {"text": "Passengers are reminded to keep their bags with them at all times.", "vi": "Xin nhắc hành khách luôn giữ hành lý bên mình."},
+    {"text": "Thank you for calling, our office is open from nine to five.", "vi": "Cảm ơn bạn đã gọi, văn phòng chúng tôi mở cửa từ chín giờ đến năm giờ."},
+    {"text": "Due to heavy traffic, the bus will not stop at the library today.", "vi": "Do giao thông ùn tắc, hôm nay xe buýt sẽ không dừng ở thư viện."},
+    {"text": "Hi David, I'm running late, so please start the meeting without me.", "vi": "Chào David, tôi đang bị trễ, nên mọi người cứ bắt đầu họp mà không cần chờ tôi."},
+    {"text": "Your order is ready and can be picked up before six this evening.", "vi": "Đơn hàng của bạn đã sẵn sàng và có thể đến lấy trước sáu giờ tối nay."},
+    {"text": "The museum will be closed next Monday for a national holiday.", "vi": "Bảo tàng sẽ đóng cửa vào thứ Hai tuần sau vì ngày lễ quốc gia."},
+    {"text": "Please call me back when you get this message, it's quite urgent.", "vi": "Vui lòng gọi lại cho tôi khi bạn nhận được tin nhắn này, việc khá gấp."},
+    {"text": "All employees must attend the safety training on Wednesday afternoon at two.", "vi": "Tất cả nhân viên phải tham dự buổi huấn luyện an toàn lúc hai giờ chiều thứ Tư."},
+    {"text": "Welcome aboard, and please turn off your phones before we take off.", "vi": "Chào mừng quý khách lên máy bay, xin vui lòng tắt điện thoại trước khi chúng ta cất cánh."},
+    {"text": "The elevator is out of service, so please use the stairs instead.", "vi": "Thang máy đang ngừng hoạt động, vì vậy xin vui lòng dùng cầu thang bộ."},
+    {"text": "I'm calling to let you know that your car is ready to collect.", "vi": "Tôi gọi để báo cho bạn biết xe của bạn đã sẵn sàng để đến lấy."},
+    {"text": "Tonight's concert will begin at eight, and doors open an hour earlier.", "vi": "Buổi hòa nhạc tối nay sẽ bắt đầu lúc tám giờ, và cửa mở sớm hơn một tiếng."},
+    {"text": "For questions about your bill, please press two and wait for an agent.", "vi": "Nếu có thắc mắc về hóa đơn, vui lòng nhấn phím hai và chờ gặp nhân viên."},
+    {"text": "This is a reminder that the parking lot will be closed tomorrow.", "vi": "Xin nhắc lại rằng bãi đỗ xe sẽ đóng cửa vào ngày mai."},
+    {"text": "Sorry I missed your call, I was in a meeting all afternoon.", "vi": "Xin lỗi vì tôi đã lỡ cuộc gọi của bạn, tôi họp suốt cả buổi chiều."},
+    {"text": "The next train to the airport will arrive on platform three.", "vi": "Chuyến tàu tiếp theo đi sân bay sẽ vào sân ga số ba."},
+    {"text": "Customers can save twenty percent on all winter coats this weekend.", "vi": "Cuối tuần này khách hàng được giảm hai mươi phần trăm cho tất cả áo khoác mùa đông."},
+    {"text": "If you'd like to change your booking, please visit our website.", "vi": "Nếu bạn muốn thay đổi thông tin đặt chỗ, vui lòng truy cập trang web của chúng tôi."},
+    {"text": "The workshop has been moved to the large room on the fourth floor.", "vi": "Buổi hội thảo đã được chuyển sang phòng lớn ở tầng bốn."},
+    {"text": "Please remember to bring your photo identification to the front desk.", "vi": "Xin nhớ mang giấy tờ tùy thân có ảnh đến quầy lễ tân."}
+  ]
+}

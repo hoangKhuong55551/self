@@ -1,0 +1,112 @@
+{
+  "id": "l2-02",
+  "part": 2,
+  "title": "Bộ 2 · Cơ bản",
+  "groups": [
+    {"questions": [{
+      "q": "How do you usually get to work?",
+      "options": ["About forty minutes.", "I work in marketing.", "I take the subway."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Bạn thường đi làm bằng gì?” – **How** ở đây hỏi phương tiện. Đáp đúng: “I take the subway.” (Tôi đi tàu điện ngầm.)\n“About forty minutes.” trả lời cho How long (mất bao lâu). “I work in marketing.” lặp từ “work” nhưng nói về bộ phận làm việc.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Where should I put these boxes?",
+      "options": ["They're made of cardboard.", "In the storage room, please.", "Before lunch, if possible."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Tôi nên để mấy cái hộp này ở đâu?” – hỏi **Where** nên cần nơi chốn. Đáp đúng: “In the storage room, please.” (Để trong phòng kho giúp tôi.)\n“They're made of cardboard.” nói về chất liệu của hộp – chỉ liên quan chủ đề. “Before lunch, if possible.” là thời gian, trả lời cho When.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "When is the rent due?",
+      "options": ["On the first of every month.", "Eight hundred dollars.", "To the landlord."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Khi nào đến hạn trả tiền thuê nhà?” (**due** = đến hạn). Đáp đúng: “On the first of every month.” (Ngày mùng một hằng tháng.)\n“Eight hundred dollars.” trả lời cho How much (bao nhiêu tiền). “To the landlord.” trả lời cho To whom (trả cho ai). Cả hai đều cùng chủ đề thuê nhà nhưng sai từ để hỏi.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Do you have this jacket in a larger size?",
+      "options": ["Let me check in the back.", "It's a large company.", "I bought it last winter."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Cửa hàng có áo khoác này cỡ lớn hơn không?” Đáp đúng là một câu trả lời gián tiếp: “Let me check in the back.” (Để tôi vào kho phía sau xem.) – chưa biết có hay không nên đi kiểm tra.\n“It's a large company.” lặp “large” nhưng nói về công ty. “I bought it last winter.” liên quan tới áo khoác mà không trả lời câu hỏi.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Who's in charge of the training session?",
+      "options": ["The train leaves at six.", "There's no extra charge.", "Maria from human resources."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Ai phụ trách buổi đào tạo?” (**in charge of** = phụ trách). Đáp đúng: “Maria from human resources.” (Maria bên phòng nhân sự.)\n“The train leaves at six.” là bẫy âm “training” – “train”. “There's no extra charge.” lặp từ “charge” với nghĩa “phí”, không phải “phụ trách”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Can you help me move this desk?",
+      "options": ["I saw that movie last week.", "Sure, where do you want it?", "It's a wooden desk."],
+      "answer": 1,
+      "explain": "Câu nhờ: “Bạn giúp tôi chuyển cái bàn này được không?” Đáp đúng: “Sure, where do you want it?” (Được, bạn muốn đặt nó ở đâu?) – đồng ý và hỏi lại.\n“I saw that movie last week.” là bẫy âm “move” – “movie”. “It's a wooden desk.” lặp từ “desk” và chỉ mô tả cái bàn.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "You've met our new manager, haven't you?",
+      "options": ["I'll manage it myself.", "The meeting is at three.", "Not yet, but I'd like to."],
+      "answer": 2,
+      "explain": "Câu hỏi đuôi: “Bạn gặp quản lý mới của chúng ta rồi, phải không?” Đáp đúng: “Not yet, but I'd like to.” (Chưa, nhưng tôi cũng muốn gặp.)\n“I'll manage it myself.” dùng “manage” (xoay xở) gần âm với “manager”. “The meeting is at three.” dùng “meeting” gợi lại “met” nhưng nói về giờ họp.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "What did you think of the presentation?",
+      "options": ["It was very informative.", "I think he's at his desk.", "A present for my sister."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Bạn thấy bài thuyết trình thế nào?” – **What did you think of…** hỏi ý kiến. Đáp đúng: “It was very informative.” (Nó rất nhiều thông tin bổ ích.)\n“I think he's at his desk.” lặp từ “think” nhưng nói về vị trí của một người. “A present for my sister.” là bẫy âm “presentation” – “present” (món quà).",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Should we meet on Tuesday or Thursday?",
+      "options": ["Yes, we should.", "Thursday works better for me.", "In the meeting room upstairs."],
+      "answer": 1,
+      "explain": "Câu hỏi lựa chọn: “Chúng ta nên gặp vào thứ Ba hay thứ Năm?” Đáp đúng: “Thursday works better for me.” (Thứ Năm thì tiện cho tôi hơn.)\n“Yes, we should.” sai vì câu hỏi “A or B” không trả lời bằng Yes/No. “In the meeting room upstairs.” là nơi chốn, trong khi câu hỏi cần chọn ngày. Chú ý phân biệt âm “Tuesday” và “Thursday”.",
+      "tag": "choice"
+    }]},
+    {"questions": [{
+      "q": "Our printer is running out of ink.",
+      "options": ["I go running every morning.", "It's a pink folder.", "I'll order some this afternoon."],
+      "answer": 2,
+      "explain": "Câu trần thuật: “Máy in của chúng ta sắp hết mực rồi.” (**run out of** = hết). Đáp đúng: “I'll order some this afternoon.” (Chiều nay tôi sẽ đặt thêm.) – đưa ra cách giải quyết.\n“I go running every morning.” lặp “running” với nghĩa chạy bộ. “It's a pink folder.” là bẫy âm “ink” – “pink”.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "How long will the repairs take?",
+      "options": ["Two or three days, probably.", "It's about five meters long.", "A pair of shoes."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Việc sửa chữa sẽ mất bao lâu?” – **How long … take** hỏi khoảng thời gian. Đáp đúng: “Two or three days, probably.” (Chắc khoảng hai ba ngày.)\n“It's about five meters long.” hiểu “long” là chiều dài chứ không phải thời gian. “A pair of shoes.” là bẫy âm “repairs” – “pair”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Did you call the hotel to confirm our reservation?",
+      "options": ["It's a five star hotel.", "Yes, everything is set.", "I'll call you a taxi."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Bạn đã gọi cho khách sạn để xác nhận đặt phòng chưa?” Đáp đúng: “Yes, everything is set.” (Rồi, mọi thứ đã xong xuôi.)\n“It's a five star hotel.” lặp từ “hotel” nhưng chỉ mô tả khách sạn. “I'll call you a taxi.” lặp từ “call” với nghĩa gọi xe và ở thì tương lai, không trả lời việc đã gọi hay chưa.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Would you like me to print the agenda for you?",
+      "options": ["That would be very helpful, thanks.", "It's the third item on the agenda.", "I like it very much."],
+      "answer": 0,
+      "explain": "Lời đề nghị giúp: “Bạn có muốn tôi in chương trình họp cho bạn không?” – **Would you like me to…?** cần câu nhận lời hoặc từ chối lịch sự. Đáp đúng: “That would be very helpful, thanks.” (Vậy thì tốt quá, cảm ơn bạn.)\n“It's the third item on the agenda.” lặp từ “agenda” mà không đáp lại lời đề nghị. “I like it very much.” lặp “like” nhưng nghĩa là “thích”.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "Isn't the cafeteria closed today?",
+      "options": ["The clothes are on sale.", "No, it's open until two.", "I usually have a salad."],
+      "answer": 1,
+      "explain": "Câu hỏi phủ định: “Hôm nay căng tin không đóng cửa sao?” Đáp đúng: “No, it's open until two.” (Không, nó mở đến hai giờ.) – “No” nghĩa là không đóng cửa.\n“The clothes are on sale.” là bẫy âm “closed” – “clothes”. “I usually have a salad.” chỉ liên tưởng tới việc ăn ở căng tin.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "I'm having trouble logging in to my email.",
+      "options": ["I sent the mail this morning.", "It was no trouble at all.", "Have you tried resetting your password?"],
+      "answer": 2,
+      "explain": "Câu trần thuật: “Tôi đang gặp trục trặc khi đăng nhập vào email.” Đáp đúng: “Have you tried resetting your password?” (Bạn đã thử đặt lại mật khẩu chưa?) – một gợi ý cách xử lý.\n“I sent the mail this morning.” dùng “mail” gần âm với “email”. “It was no trouble at all.” lặp từ “trouble” nhưng là câu đáp lại lời cảm ơn.",
+      "tag": "statement"
+    }]}
+  ]
+}

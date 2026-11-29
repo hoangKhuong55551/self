@@ -1,0 +1,178 @@
+{
+  "id": "g06",
+  "order": 6,
+  "group": "Từ loại & cấu trúc câu",
+  "title": "Mạo từ, từ hạn định & lượng từ",
+  "summary": "Dùng đúng a/an/the và không mạo từ, chọn từ hạn định và lượng từ hợp với danh từ đếm được hay không đếm được, phân biệt a number of / the number of và most / most of / almost.",
+  "sections": [
+    {
+      "heading": "Mạo từ a / an",
+      "body": [
+        {"t": "p", "text": "a/an chỉ dùng với **danh từ đếm được số ít**, khi người nghe chưa biết cụ thể đó là cái nào (nhắc tới lần đầu, một cái bất kỳ trong nhiều cái)."},
+        {"t": "formula", "text": "a + âm phụ âm   |   an + âm nguyên âm   (xét theo CÁCH ĐỌC, không theo chữ viết)"},
+        {"t": "table", "head": ["Dùng a", "Dùng an"], "rows": [
+          ["a university, a uniform, a European client (đọc /ju/)", "an hour, an honest answer, an honor (h câm)"],
+          ["a one-day seminar (đọc /wʌn/)", "an MBA, an HR manager, an X-ray (chữ cái đọc bắt đầu bằng nguyên âm)"],
+          ["a hotel, a history", "an engineer, an update, an invoice, an estimate"]
+        ]},
+        {"t": "list", "items": [
+          "Nghề nghiệp, chức vụ: She works as **an** accountant.",
+          "Nhắc tới lần đầu: We received **a** complaint. **The** complaint was about delivery.",
+          "Nghĩa 'mỗi' trong tần suất, giá cả: twice **a** week, $20 **an** hour.",
+          "Trong cụm chỉ lượng: a few, a little, a lot of, a number of, a variety of, a couple of."
+        ]},
+        {"t": "example", "en": "Ms. Rao has worked as an engineer for ten years.", "vi": "Cô Rao đã làm kỹ sư được mười năm."},
+        {"t": "warn", "text": "Không dùng a/an với danh từ không đếm được hoặc số nhiều: sai – an information, a new equipment, an advice."}
+      ]
+    },
+    {
+      "heading": "Mạo từ the",
+      "body": [
+        {"t": "p", "text": "the dùng được với mọi loại danh từ (số ít, số nhiều, không đếm được) khi cả người nói và người nghe đều biết **đang nói tới cái nào**."},
+        {"t": "table", "head": ["Trường hợp", "Ví dụ"], "rows": [
+          ["Đã được nhắc tới trước đó", "We hired a consultant. **The** consultant starts on Monday."],
+          ["Được xác định bởi cụm/mệnh đề theo sau", "**the** results of the survey, **the** report that you sent"],
+          ["Duy nhất trong ngữ cảnh", "**the** CEO, **the** front desk, **the** Internet, **the** sun"],
+          ["So sánh nhất, số thứ tự", "**the** best offer, **the** first floor, **the** next step"],
+          ["only, same, main, following, last", "**the** only person, **the** same price, **the** following week"],
+          ["Tên có of, tên số nhiều, sông, biển, khách sạn, báo chí", "**the** Bank of Asia, **the** Philippines, **the** Grand Hotel, **the** Daily Post"],
+          ["Bộ phận, phòng ban trong công ty", "**the** marketing department, **the** board of directors"]
+        ]},
+        {"t": "example", "en": "Ms. Ortiz is the only person who has access to the server room.", "vi": "Cô Ortiz là người duy nhất được vào phòng máy chủ."},
+        {"t": "example", "en": "Please send the documents to the address below.", "vi": "Vui lòng gửi tài liệu tới địa chỉ bên dưới.", "note": "cả hai đều đã xác định"}
+      ]
+    },
+    {
+      "heading": "Không dùng mạo từ",
+      "body": [
+        {"t": "list", "items": [
+          "Danh từ số nhiều hoặc không đếm được mang nghĩa **chung chung**: **Customers** expect quick service. **Information** is power.",
+          "Tên người, công ty, thành phố, hầu hết các nước: **Mr. Tan**, **Vantex Corporation**, **Tokyo**, **Japan**.",
+          "Bữa ăn, môn thể thao, ngôn ngữ, môn học: have **lunch**, play **tennis**, speak **Korean**, study **marketing**.",
+          "by + phương tiện / cách thức: by **car**, by **train**, by **e-mail**, by **check**.",
+          "Các cụm cố định: at **work**, at **home**, go to **work**, on **time**, in **advance**, on **sale**, on **duty**, in **stock**.",
+          "Ngày, tháng, năm: on **Monday**, in **March**, in **2024**."
+        ]},
+        {"t": "warn", "text": "Mỗi danh từ chỉ dùng **một** từ hạn định. Không ghép mạo từ với tính từ sở hữu hoặc từ chỉ định: sai – the my office, a this report, the Mr. Lee's desk."},
+        {"t": "example", "en": "Employees should arrive at work on time.", "vi": "Nhân viên nên đến chỗ làm đúng giờ."},
+        {"t": "tip", "text": "Trong Part 5, mạo từ hiếm khi là đáp án, nhưng nó là **manh mối**: có a/an → danh từ đếm được số ít; không có mạo từ → danh từ số nhiều hoặc không đếm được."}
+      ]
+    },
+    {
+      "heading": "Từ hạn định đi với loại danh từ nào?",
+      "body": [
+        {"t": "p", "text": "Đây là bảng quan trọng nhất của bài. Câu hỏi Part 5 thường cho bốn lượng từ và bạn phải nhìn **danh từ đứng sau** (số ít, số nhiều, không đếm được) để chọn."},
+        {"t": "table", "head": ["Từ hạn định", "Đếm được số ít", "Đếm được số nhiều", "Không đếm được"], "rows": [
+          ["a / an, each, every, another, either, neither", "✔", "✘", "✘"],
+          ["this / that", "✔", "✘", "✔"],
+          ["these / those, both, several, many, few, a few, a number of, a couple of, a variety of", "✘", "✔", "✘"],
+          ["much, little, a little, an amount of, a great deal of", "✘", "✘", "✔"],
+          ["all, most, some, a lot of, lots of, plenty of, more, enough, other", "✘", "✔", "✔"],
+          ["any, no, the, my / your / its...", "✔", "✔", "✔"]
+        ]},
+        {"t": "example", "en": "Every employee must attend the safety training.", "vi": "Mọi nhân viên đều phải tham dự buổi huấn luyện an toàn.", "note": "every + danh từ số ít + động từ số ít"},
+        {"t": "example", "en": "Several applicants were invited for a second interview.", "vi": "Một vài ứng viên đã được mời phỏng vấn vòng hai."},
+        {"t": "example", "en": "We do not have much time before the deadline.", "vi": "Chúng ta không còn nhiều thời gian trước hạn chót."},
+        {"t": "warn", "text": "**every** và **each** luôn đi với danh từ số ít và động từ số ít. Riêng every có thể đi với số + danh từ số nhiều để chỉ tần suất: every **two weeks**, every **six months**."}
+      ]
+    },
+    {
+      "heading": "few / a few, little / a little, some / any, no / none",
+      "body": [
+        {"t": "table", "head": ["Từ", "Đi với", "Nghĩa"], "rows": [
+          ["a few", "N đếm được số nhiều", "một vài, có một ít (đủ dùng – nghĩa tích cực)"],
+          ["few", "N đếm được số nhiều", "rất ít, hầu như không có (nghĩa tiêu cực)"],
+          ["a little", "N không đếm được", "một chút, có một ít (nghĩa tích cực)"],
+          ["little", "N không đếm được", "rất ít, hầu như không có (nghĩa tiêu cực)"],
+          ["many / much", "số nhiều / không đếm được", "nhiều"],
+          ["some", "số nhiều / không đếm được", "một vài, một ít – câu khẳng định, lời mời, lời đề nghị"],
+          ["any", "mọi loại danh từ", "nào, chút nào – câu phủ định, câu hỏi, câu điều kiện; 'bất kỳ' trong câu khẳng định"],
+          ["no + N", "mọi loại danh từ", "không có ... nào (= not any)"],
+          ["none (of)", "đứng một mình hoặc + of the + N", "không ai / không cái nào"]
+        ]},
+        {"t": "example", "en": "Only a few seats are left for the evening performance.", "vi": "Chỉ còn lại vài chỗ cho buổi diễn tối.", "note": "only a few / quite a few / just a few đều dùng a few"},
+        {"t": "example", "en": "The new manager has very little experience in international trade.", "vi": "Người quản lý mới có rất ít kinh nghiệm về thương mại quốc tế.", "note": "very few / very little – không có a"},
+        {"t": "example", "en": "The office has not received any complaints.", "vi": "Văn phòng chưa nhận được lời phàn nàn nào.", "note": "= The office has received no complaints."},
+        {"t": "warn", "text": "Không dùng hai lần phủ định: sai – We don't have no time. Đúng – We don't have **any** time / We have **no** time."}
+      ]
+    },
+    {
+      "heading": "Lượng từ + of và most / most of / almost",
+      "body": [
+        {"t": "formula", "text": "Lượng từ + of + the / these / those / my, our... + danh từ   |   Lượng từ + of + them / us / it"},
+        {"t": "p", "text": "Khi có **of**, phía sau bắt buộc phải có một từ xác định (the, these, tính từ sở hữu) hoặc một đại từ. Khi không có of, lượng từ đứng ngay trước danh từ."},
+        {"t": "table", "head": ["Đúng", "Sai", "Ghi chú"], "rows": [
+          ["most employees", "most of employees", "nói chung: hầu hết nhân viên"],
+          ["most of the employees", "most the employees", "một nhóm cụ thể: hầu hết nhân viên (của công ty này)"],
+          ["almost all (of) the employees", "almost employees / almost of the employees", "almost là trạng từ, phải đi với all, every, no, hoặc con số"],
+          ["all (of) the information", "all of information", "sau all, both có thể lược of trước the"],
+          ["each of the rooms + V số ít", "each of the room", "each of / one of / every one of + N số nhiều + V số ít"],
+          ["none of the staff / neither of the two plans", "none of staff", "none dùng cho ba trở lên; neither dùng cho hai"]
+        ]},
+        {"t": "example", "en": "Most of the employees live nearby.", "vi": "Hầu hết nhân viên (ở đây) sống gần chỗ làm."},
+        {"t": "example", "en": "Almost all of the tickets were sold within an hour.", "vi": "Gần như toàn bộ vé đã được bán hết trong vòng một giờ."},
+        {"t": "example", "en": "Each of the rooms has its own bathroom.", "vi": "Mỗi phòng đều có phòng tắm riêng."},
+        {"t": "tip", "text": "**mostly** = chủ yếu (trạng từ): The customers are mostly tourists. **the most** = nhiều nhất / so sánh nhất. Bốn từ most, most of, almost, mostly hay xuất hiện cùng nhau trong một câu hỏi."}
+      ]
+    },
+    {
+      "heading": "a number of / the number of và sự hòa hợp với động từ",
+      "body": [
+        {"t": "table", "head": ["Cấu trúc", "Nghĩa", "Động từ", "Ví dụ"], "rows": [
+          ["a number of + N số nhiều", "một số, nhiều", "số nhiều", "A number of customers **have** complained."],
+          ["the number of + N số nhiều", "số lượng (của)", "số ít", "The number of orders **is** increasing."],
+          ["an amount of / a great deal of + N không đếm được", "một lượng", "số ít", "A great deal of time **was** wasted."],
+          ["all / most / some / half / 30 percent + of the + N", "tất cả / hầu hết / một số / một nửa / 30 phần trăm", "theo danh từ sau of", "Most of the work **is** done. / Most of the tasks **are** done."],
+          ["each / every / one of / either / neither", "mỗi / mọi / một trong / một trong hai / không cái nào trong hai", "số ít", "Neither of the candidates **was** qualified."],
+          ["a variety of + N số nhiều", "nhiều loại", "số nhiều", "A variety of options **are** available."]
+        ]},
+        {"t": "example", "en": "The number of online orders is increasing every month.", "vi": "Số lượng đơn hàng trực tuyến đang tăng lên mỗi tháng.", "note": "chủ ngữ chính là the number"},
+        {"t": "example", "en": "A large number of applications have been received.", "vi": "Một số lượng lớn hồ sơ đã được tiếp nhận.", "note": "a large number of = many"},
+        {"t": "warn", "text": "number dùng cho danh từ đếm được, amount dùng cho danh từ không đếm được: a large **number** of applications, a large **amount** of money."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Câu hỏi về lượng từ ở Part 5 gần như không cần dịch. Làm theo ba bước kiểm tra sau."},
+        {"t": "list", "items": [
+          "**Bước 1 – Nhìn danh từ ngay sau chỗ trống:** đếm được số ít (→ each, every, another, a/an), số nhiều (→ many, several, few, a few, both, all, most, some) hay không đếm được (→ much, little, a little, all, most, some).",
+          "**Bước 2 – Có of ngay sau chỗ trống không?** Có of → loại every, no, other, almost. Sau of phải có the/these/sở hữu.",
+          "**Bước 3 – Nhìn động từ:** số ít hay số nhiều để chọn giữa each/all, a number of/the number of, either/both.",
+          "Nếu vẫn còn hai phương án (few / a few, little / a little) → xét nghĩa tích cực hay tiêu cực; có very, so, too đứng trước thì chọn few, little; có only, quite, just thì chọn a few, a little."
+        ]},
+        {"t": "tip", "text": "Ghi nhớ nhanh: **A number of → are**, **The number of → is**."},
+        {"t": "warn", "text": "almost không phải lượng từ. Đừng điền almost ngay trước danh từ; dạng đúng là almost all, almost every, almost no, almost 50 percent."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "every / each + danh từ số nhiều", "wrong": "Every employees must wear an ID badge.", "right": "Every employee must wear an ID badge.", "why": "every và each chỉ đi với danh từ đếm được số ít và động từ số ít."},
+    {"title": "most of + danh từ không có the", "wrong": "Most of employees work from home on Fridays.", "right": "Most employees work from home on Fridays.", "why": "Sau most of phải có the, these hoặc tính từ sở hữu. Không có từ xác định thì dùng most + danh từ."},
+    {"title": "almost đứng trước danh từ", "wrong": "Almost employees attended the workshop.", "right": "Almost all employees attended the workshop.", "why": "almost là trạng từ nên không bổ nghĩa trực tiếp cho danh từ; phải viết almost all hoặc dùng most."},
+    {"title": "the number of + động từ số nhiều", "wrong": "The number of visitors have doubled this year.", "right": "The number of visitors has doubled this year.", "why": "Chủ ngữ là the number (con số) nên động từ số ít. a number of (= nhiều) mới đi với động từ số nhiều."},
+    {"title": "many / much, few / little dùng lẫn lộn", "wrong": "We don't have many information about the new client.", "right": "We don't have much information about the new client.", "why": "information không đếm được nên dùng much, little. many và few chỉ đi với danh từ đếm được số nhiều."},
+    {"title": "Nhầm few và a few", "wrong": "The talk was a success because few people came.", "right": "The talk was a success because quite a few people came.", "why": "few mang nghĩa tiêu cực (hầu như không có ai), mâu thuẫn với a success. a few / quite a few mới mang nghĩa có một số, khá nhiều."},
+    {"title": "a / an theo chữ viết thay vì cách đọc", "wrong": "She has a MBA from an university in London.", "right": "She has an MBA from a university in London.", "why": "MBA đọc bắt đầu bằng nguyên âm /em/ nên dùng an; university đọc bắt đầu bằng /ju/ là âm phụ âm nên dùng a."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "Ms. Rao has worked as ___ engineer for ten years.", "options": ["a", "an", "the", "some"], "answer": 1, "explain": "Nói về nghề nghiệp với danh từ đếm được số ít dùng a/an; engineer bắt đầu bằng âm nguyên âm nên dùng **an**. Mạo từ a không đứng trước âm nguyên âm; some không đi với danh từ đếm được số ít theo nghĩa này."},
+    {"type": "mcq", "q": "___ employee must attend the safety training.", "options": ["All", "Many", "Every", "Most"], "answer": 2, "explain": "employee là danh từ đếm được số ít nên chỉ **Every** dùng được. All, Many và Most đều cần danh từ số nhiều (employees)."},
+    {"type": "fill", "q": "We don't have ___ (many / much) time before the deadline.", "answers": ["much"], "explain": "time (thời gian) là danh từ không đếm được nên dùng **much**. many chỉ đi với danh từ đếm được số nhiều."},
+    {"type": "mcq", "q": "There are only ___ seats left for the evening performance.", "options": ["a little", "much", "little", "a few"], "answer": 3, "explain": "seats là danh từ đếm được số nhiều và only đi với **a few** (chỉ còn vài chỗ). a little, little và much đều dùng với danh từ không đếm được."},
+    {"type": "order", "words": ["of", "most", "the", "live", "nearby", "employees"], "answers": ["Most of the employees live nearby."], "explain": "Cấu trúc most of + the + danh từ số nhiều + động từ số nhiều: Most of the employees live nearby. Sau of bắt buộc phải có the."},
+    {"type": "mcq", "q": "___ of the applicants were invited for a second interview.", "options": ["Several", "Every", "Much", "Each"], "answer": 0, "explain": "Động từ were ở số nhiều và danh từ applicants đếm được → **Several** of the applicants. Each of the applicants phải đi với động từ số ít was; Every không đứng trước of; Much dùng cho danh từ không đếm được."},
+    {"type": "fill", "q": "___ (Each / All) of the rooms has its own bathroom.", "answers": ["Each"], "explain": "Động từ has và its ở số ít nên chủ ngữ phải là **Each** of the rooms. Nếu dùng All of the rooms thì động từ phải là have và their."},
+    {"type": "mcq", "q": "Because the new manager has very ___ experience in international trade, he relies on his team's advice.", "options": ["few", "a few", "little", "a little"], "answer": 2, "explain": "experience (kinh nghiệm) ở đây không đếm được và câu mang nghĩa tiêu cực (rất ít nên phải dựa vào nhóm) → very **little**. Sau very không dùng a little; few và a few đi với danh từ đếm được số nhiều."},
+    {"type": "error", "parts": ["Most of employees", "in the marketing department", "work from home", "on Fridays."], "answer": 0, "fix": "Most employees", "explain": "Sau most of phải có the hoặc từ xác định khác. Sửa thành **Most employees** (hoặc Most of the employees)."},
+    {"type": "mcq", "q": "___ number of customers have complained about the new return policy.", "options": ["A", "The", "Each", "Much"], "answer": 0, "explain": "Động từ have ở số nhiều → **A number of** customers (= nhiều khách hàng). The number of (số lượng) là bẫy: nó đi với động từ số ít has và không hợp nghĩa với 'phàn nàn'."},
+    {"type": "fill", "q": "The number of online orders ___ (be) increasing every month.", "answers": ["is"], "explain": "Chủ ngữ chính là The number (số lượng) – số ít, nên động từ là **is**. orders chỉ nằm trong cụm of online orders."},
+    {"type": "mcq", "q": "___ all of the tickets for the charity concert were sold within an hour.", "options": ["Most", "Almost", "Mostly", "The most"], "answer": 1, "explain": "Trước all cần trạng từ **Almost** (almost all = gần như tất cả). Most là bẫy lớn nhất nhưng most không đứng trước all; Mostly nghĩa là 'chủ yếu' và cũng không bổ nghĩa cho all."},
+    {"type": "order", "words": ["has", "any", "not", "office", "received", "complaints", "the"], "answers": ["The office has not received any complaints."], "explain": "Câu phủ định ở thì hiện tại hoàn thành: has not received; any đứng trước danh từ số nhiều complaints trong câu phủ định."},
+    {"type": "mcq", "q": "Ms. Ortiz is ___ only person who has access to the server room.", "options": ["an", "a", "one", "the"], "answer": 3, "explain": "Trước only + danh từ (người duy nhất) luôn dùng **the** vì đối tượng đã được xác định. an là bẫy do only bắt đầu bằng nguyên âm, nhưng an only person không có nghĩa 'người duy nhất'."},
+    {"type": "error", "parts": ["Every departments", "must submit", "its budget proposal", "by the end of the month."], "answer": 0, "fix": "Every department", "explain": "every chỉ đi với danh từ đếm được số ít → **Every department**. Tính từ sở hữu its ở phía sau cũng cho thấy chủ ngữ là số ít."},
+    {"type": "mcq", "q": "___ of the two candidates was qualified, so the position remains open.", "options": ["Either", "Both", "None", "Neither"], "answer": 3, "explain": "Vị trí vẫn còn trống nên nghĩa là không ai trong hai người đạt yêu cầu → **Neither** of the two (+ động từ số ít was). Both cần động từ were và trái nghĩa; Either was qualified (một trong hai người đạt) mâu thuẫn với vế sau; None thường dùng cho ba đối tượng trở lên, với hai đối tượng phải dùng neither."},
+    {"type": "fill", "q": "We have received a large ___ (number / amount) of applications this year.", "answers": ["number"], "explain": "applications là danh từ đếm được số nhiều nên dùng a large **number** of. amount chỉ dùng với danh từ không đếm được (a large amount of money)."},
+    {"type": "mcq", "q": "___ the information in this brochure is available on our website.", "options": ["Every", "Many of", "All", "Each"], "answer": 2, "explain": "information là danh từ không đếm được, và chỗ trống đứng ngay trước the → **All** the information (= All of the information). Every và Each không đứng trước the và chỉ đi với danh từ đếm được số ít; Many of chỉ dùng cho danh từ đếm được số nhiều."}
+  ]
+}

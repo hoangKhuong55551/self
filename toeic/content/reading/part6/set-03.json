@@ -1,0 +1,127 @@
+{
+  "id": "r6-03",
+  "part": 6,
+  "title": "Bộ 3 · Trung bình",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "Subject: Change to your workshop schedule",
+          "text": "To: Marcus Lindqvist\nFrom: Hana Petrov\nSubject: Change to your workshop schedule\n\nDear Mr. Lindqvist,\n\nThank you for registering for the Regional Marketing Forum. Unfortunately, the workshop you selected, \"Writing for Social Media,\" has been moved from Thursday morning to Friday afternoon because the presenter's flight [1].\n\nWe understand that this change may not suit your plans. [2], we would like to offer you two options. You may attend the workshop at its new time, or you may switch to any other Thursday session that still has seats [3].\n\nPlease let me know your decision by October 2. [4]\n\nWe apologize for the inconvenience.\n\nHana Petrov\nEvent Coordinator"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["was rescheduled", "reschedules", "will reschedule", "rescheduling"],
+          "answer": 0,
+          "explain": "Mệnh đề 'because ...' nêu nguyên nhân của việc buổi học 'has been moved' — nguyên nhân phải xảy ra trước, nên dùng quá khứ. Chuyến bay là thứ bị đổi lịch (bị động): 'the presenter's flight was rescheduled'. 'will reschedule' vừa sai thì vừa sai thể, vì chuyến bay không tự đổi lịch và sau nó không có tân ngữ; 'rescheduling' không làm động từ chính được.",
+          "tag": "tense"
+        },
+        {
+          "options": ["Likewise", "Otherwise", "In contrast", "Therefore"],
+          "answer": 3,
+          "explain": "Câu trước: 'this change may not suit your plans' (thay đổi này có thể không hợp với kế hoạch của ông). Câu sau: 'we would like to offer you two options'. Việc đưa ra hai lựa chọn là kết quả của việc hiểu sự bất tiện đó, nên dùng 'Therefore' (vì vậy). 'Otherwise' dễ nhầm vì bài nói về các lựa chọn, nhưng nó nghĩa là 'nếu không thì', không nối được nguyên nhân – kết quả.",
+          "tag": "transition"
+        },
+        {
+          "options": ["availability", "available", "availably", "avail"],
+          "answer": 1,
+          "explain": "Cần tính từ đứng sau danh từ để bổ nghĩa: 'seats available' = 'seats that are available' (chỗ còn trống). 'available' là một trong số ít tính từ thường đứng sau danh từ. 'availability' là danh từ, đặt sau 'seats' sẽ tạo thành hai danh từ rời nhau, không đúng cấu trúc.",
+          "tag": "word-form"
+        },
+        {
+          "options": [
+            "Your registration fee was refunded last week.",
+            "I have already booked your flight to the venue.",
+            "If I do not hear from you, I will keep your place in the Friday workshop.",
+            "The forum will not be held again this year."
+          ],
+          "answer": 2,
+          "explain": "Câu trước yêu cầu 'Please let me know your decision by October 2'. Câu hợp lý tiếp theo là nói điều gì xảy ra nếu người nhận không trả lời: 'If I do not hear from you, I will keep your place in the Friday workshop' — khớp với lựa chọn thứ nhất 'attend the workshop at its new time'. Câu 'Your registration fee was refunded' mâu thuẫn với việc ông vẫn đang được mời chọn buổi học.",
+          "tag": "sentence-insert"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Local Bakery to Open Second Shop",
+          "text": "Local Bakery to Open Second Shop\n\nCEDAR FALLS — Rosemary's Oven, the bakery known for its sourdough bread, will open a second location on Mill Street next month. Owner Rosemary Adeyemi said the decision was driven by growing [1].\n\n\"On weekends, customers often wait outside for thirty minutes,\" she explained. \"[2] A second shop will let us serve everyone more quickly.\"\n\nThe new location will be twice as large as the original one. [3], it will include a seating area where customers can enjoy coffee with their pastries. Ms. Adeyemi plans to hire eight new employees, most of [4] will be recruited locally.\n\nThe original shop on Bank Street will remain open as usual."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["competition", "demand", "expense", "supply"],
+          "answer": 1,
+          "explain": "Phải đọc tiếp đoạn sau mới chọn được: 'customers often wait outside for thirty minutes' và 'A second shop will let us serve everyone more quickly'. Lý do mở thêm tiệm là khách quá đông, tức nhu cầu tăng: 'growing demand'. 'growing competition' (cạnh tranh tăng) nghe rất tự nhiên nếu chỉ đọc riêng câu này, nhưng cả bài không hề nhắc đến đối thủ nào.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "We have decided to reduce our opening hours.",
+            "Fewer people are buying bread these days.",
+            "Our current space is simply too small.",
+            "That is why we stopped selling bread on Saturdays."
+          ],
+          "answer": 2,
+          "explain": "Trước chỗ trống: khách phải 'wait outside for thirty minutes'; sau chỗ trống: 'A second shop will let us serve everyone more quickly'. Câu nối hai ý này phải nêu vấn đề mà tiệm thứ hai giải quyết: 'Our current space is simply too small' (chỗ hiện tại quá nhỏ). Câu 'Fewer people are buying bread' trái ngược hẳn với cảnh khách xếp hàng dài.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["In addition", "Nevertheless", "Otherwise", "In short"],
+          "answer": 0,
+          "explain": "Câu trước nêu một đặc điểm của tiệm mới: 'twice as large as the original one'. Câu sau thêm một đặc điểm nữa: 'it will include a seating area'. Đây là quan hệ bổ sung thông tin nên dùng 'In addition'. 'Nevertheless' (tuy vậy) cần hai ý trái ngược nhau; 'In short' (tóm lại) dùng để tóm tắt, mà khu chỗ ngồi là thông tin mới chứ không phải tóm tắt.",
+          "tag": "transition"
+        },
+        {
+          "options": ["them", "which", "who", "whom"],
+          "answer": 3,
+          "explain": "Sau dấu phẩy là một mệnh đề quan hệ bổ sung cho 'eight new employees' (chỉ người). Sau giới từ 'of' phải dùng 'whom': 'most of whom will be recruited locally'. 'them' là bẫy phổ biến nhất: 'most of them will be ...' là một câu hoàn chỉnh, nối với câu trước chỉ bằng dấu phẩy thì sai ngữ pháp (thiếu liên từ). 'which' dùng cho vật; 'who' không đứng sau giới từ.",
+          "tag": "pronoun"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice to Residents of Maple Court",
+          "text": "Notice to Residents of Maple Court\n\nThe building's water supply will be shut off on Wednesday, May 8, from 9 A.M. to 3 P.M. so that plumbers can replace an aging pipe in the basement. During these hours, no water will be available in any [1].\n\nWe suggest that residents fill several containers with water the night before. [2]\n\nOnce the supply is restored, the water may look slightly brown for a few minutes. This is normal and not [3]. Simply let the tap run until the water is clear.\n\nIf the work cannot be completed on Wednesday, it [4] the following morning. Any change will be posted in the lobby.\n\nThank you for your cooperation.\nMaple Court Management"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["branch", "department", "vehicle", "unit"],
+          "answer": 3,
+          "explain": "Thông báo gửi cho 'Residents of Maple Court' — cư dân của một tòa nhà ở. Mỗi căn hộ trong tòa nhà gọi là 'unit', nên 'no water will be available in any unit'. 'branch' (chi nhánh) và 'department' (phòng ban) thuộc về công ty, không phải khu nhà ở; phải dựa vào tiêu đề và từ 'residents' mới loại được chúng.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "The plumbers finished the job earlier than expected.",
+            "This will ensure that you have enough for drinking and cooking.",
+            "Please remember to water the garden every evening.",
+            "Residents on the top floor will not be affected."
+          ],
+          "answer": 1,
+          "explain": "Câu trước khuyên cư dân 'fill several containers with water the night before'. Câu cần điền nêu mục đích của lời khuyên đó: 'This will ensure that you have enough for drinking and cooking' — 'This' chỉ việc trữ nước. Câu 'Residents on the top floor will not be affected' mâu thuẫn với 'no water will be available in any unit'; câu 'finished the job' dùng quá khứ trong khi việc sửa chưa diễn ra.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["harm", "harmfully", "harmful", "harmed"],
+          "answer": 2,
+          "explain": "Liên từ 'and' nối hai từ cùng loại sau động từ 'is': 'normal and not ___'. 'normal' là tính từ nên chỗ trống cũng cần tính từ: 'harmful' (có hại). 'harmed' là bẫy: 'This is not harmed' nghĩa là 'hiện tượng này không bị làm hại', sai nghĩa — ý cần nói là nước hơi nâu không gây hại cho người dùng.",
+          "tag": "word-form"
+        },
+        {
+          "options": ["will continue", "continued", "has continued", "continuing"],
+          "answer": 0,
+          "explain": "Đây là câu điều kiện loại 1 nói về khả năng trong tương lai: mệnh đề 'If the work cannot be completed on Wednesday' ở hiện tại, mệnh đề chính dùng 'will': 'it will continue the following morning'. Cả thông báo dùng tương lai ('will be shut off', 'will be posted') vì việc sửa chữa chưa diễn ra, nên 'continued' và 'has continued' đều sai thời điểm.",
+          "tag": "tense"
+        }
+      ]
+    }
+  ]
+}

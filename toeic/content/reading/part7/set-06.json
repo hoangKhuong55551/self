@@ -1,0 +1,229 @@
+{
+  "id": "r7-06",
+  "part": 7,
+  "title": "Bộ 6 · Nâng cao",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Text-message chain",
+          "text": "Catriona Blythe (4:38 P.M.): Viktor, the caterer for tomorrow's shareholder luncheon just phoned. Their refrigerated van has broken down, and they can't guarantee delivery before 1 P.M.\nViktor Sandoval (4:40 P.M.): The meeting ends at noon, and lunch is meant to follow straight away. An hour's gap won't go down well.\nCatriona Blythe (4:41 P.M.): Agreed. I could try Oakridge Kitchen. They did the retirement dinner in March, but at such short notice they'd probably charge a premium.\nViktor Sandoval (4:43 P.M.): Within reason, that's fine. What we can't have is eighty shareholders standing around an empty buffet.\nCatriona Blythe (4:44 P.M.): Understood. And the original caterer? We've paid a 30 percent deposit.\nViktor Sandoval (4:46 P.M.): Check the contract. I believe we're entitled to it back if they fail to deliver on time.\nCatriona Blythe (4:47 P.M.): I'll look into that once I've secured a replacement."
+        }
+      ],
+      "questions": [
+        {
+          "q": "At 4:43 P.M., what does Mr. Sandoval most likely mean when he writes, \"Within reason, that's fine\"?",
+          "options": [
+            "A one-hour delay would be acceptable",
+            "The retirement dinner in March was well organized",
+            "He is willing to pay somewhat more than usual",
+            "He wants the original menu to be kept"
+          ],
+          "answer": 2,
+          "tag": "intention",
+          "explain": "“That” chỉ điều bà Blythe vừa nói: “at such short notice they'd probably charge a premium” (họ có lẽ sẽ tính giá cao hơn). “Within reason” nghĩa là trong mức hợp lý, nên ông chấp nhận trả thêm, miễn là không quá đáng. “A one-hour delay would be acceptable” trái hẳn với ý ông: “An hour's gap won't go down well” (để trống một tiếng sẽ không được hoan nghênh)."
+        },
+        {
+          "q": "What will Ms. Blythe most likely do next?",
+          "options": [
+            "Contact another catering company",
+            "Read through a contract",
+            "Ask for a deposit to be returned",
+            "Move the luncheon to 1 P.M."
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “I'll look into that once I've secured a replacement.” “Once” (sau khi) cho biết thứ tự: bà sẽ tìm nhà cung cấp thay thế trước, tức liên hệ Oakridge Kitchen như đã đề xuất (“I could try Oakridge Kitchen”), rồi mới xem hợp đồng. Vì vậy “Read through a contract” và “Ask for a deposit to be returned” là những việc làm sau, không phải việc kế tiếp. Câu hỏi “do next” luôn đòi hỏi chú ý trình tự thời gian."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "review",
+          "title": "Product review",
+          "text": "Taskwell Pro: four stars out of five\nReviewed by Imogen Hartley, owner, Hartley & Daughters Landscaping\n\nWe adopted Taskwell Pro last spring after outgrowing the spreadsheet we had relied on for a decade. With three crews working at as many as nine sites a week, I needed a way to see at a glance who was where and what remained to be done.\n\nOn that score the software delivers. The scheduling board is intuitive, and my crew leaders, none of whom would call themselves technical, were using the mobile app confidently within days. Clients can be sent automatic progress updates, which has noticeably cut down on the phone calls I field.\n\nIt is not flawless. The invoicing module feels like an afterthought: it cannot handle partial payments, so I still prepare bills in our old accounting program. Customer support, though courteous, took four days to answer a simple question in July.\n\nAt $39 per month for up to fifteen users, Taskwell Pro is good value for a firm of our size. Larger companies, however, should note that the price climbs steeply beyond that threshold."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Ms. Hartley begin using Taskwell Pro?",
+          "options": [
+            "Her clients requested automatic updates",
+            "Her accounting program stopped working",
+            "Her crew leaders recommended it",
+            "Her previous tool no longer met her company's needs"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “We adopted Taskwell Pro last spring after outgrowing the spreadsheet we had relied on for a decade.” “Outgrow” nghĩa là phát triển vượt quá mức mà công cụ cũ đáp ứng được; bảng tính cũ không còn đủ cho ba đội làm ở chín công trình mỗi tuần. Cập nhật tự động cho khách hàng là lợi ích có được sau khi dùng phần mềm, không phải lý do ban đầu; chương trình kế toán cũ thì bà vẫn đang dùng."
+        },
+        {
+          "q": "The word \"field\" in paragraph 2, line 4, is closest in meaning to",
+          "options": [
+            "handle",
+            "plant",
+            "avoid",
+            "transfer"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “which has noticeably cut down on the phone calls I field”, “field” là động từ, nghĩa là tiếp nhận và xử lý (cuộc gọi, câu hỏi); từ gần nghĩa nhất là “handle”. “Plant” là bẫy gợi từ danh từ “field” (cánh đồng) và nghề làm cảnh quan của người viết. “Avoid” sai vì bà vẫn phải nghe máy, chỉ là số cuộc gọi giảm đi; “transfer” (chuyển máy) không được nhắc tới."
+        },
+        {
+          "q": "What is NOT indicated about Taskwell Pro?",
+          "options": [
+            "Nontechnical users can learn it quickly",
+            "It can keep customers informed of progress",
+            "It can process payments made in installments",
+            "It becomes much more expensive above fifteen users"
+          ],
+          "answer": 2,
+          "tag": "not-true",
+          "explain": "Bài viết: “The invoicing module... cannot handle partial payments”. “Partial payments” (trả từng phần) chính là “payments made in installments”, và phần mềm không làm được, nên đây là ý không đúng. Ba ý còn lại đều có: “none of whom would call themselves technical, were using the mobile app confidently within days”; “Clients can be sent automatic progress updates”; “the price climbs steeply beyond that threshold” (ngưỡng mười lăm người dùng)."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Press release",
+          "text": "FOR IMMEDIATE RELEASE\nContact: Lorna Whitcombe, lwhitcombe@aurelisfoods.example\n\nKESWORTH (April 3)—Aurelis Foods, the country's second-largest producer of frozen meals, announced today that it has reached an agreement to acquire Brindle Farm Kitchens, a family-owned maker of chilled soups and sauces based in Thornbury. [1] Financial terms were not disclosed.\n\nFounded in 1988 by Edith and Walter Brindle, Brindle Farm Kitchens supplies more than 600 independent grocers and has seen its sales double over the past five years. [2] Aurelis, by contrast, sells chiefly through national supermarket chains.\n\n\"Brindle has built exactly the kind of loyal following that is difficult to create from scratch,\" said Aurelis chief executive Dominic Farrow. \"Our distribution network will bring its products to shoppers who have never had the chance to try them.\"\n\nUnder the agreement, Brindle will continue to operate under its own name from its Thornbury facility, and all 140 of its employees will be retained. [3] Marianne Brindle, daughter of the founders and managing director since 2015, will remain in her post and will join the Aurelis executive board.\n\nThe acquisition is subject to approval by the national competition authority and is expected to be completed by the end of July. [4] Aurelis plans to introduce the first Brindle products to supermarkets in the autumn."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the press release?",
+          "options": [
+            "To report a company's annual sales figures",
+            "To announce that one company is buying another",
+            "To introduce a new line of frozen meals",
+            "To announce the appointment of a new chief executive"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chủ đề: “Aurelis Foods... announced today that it has reached an agreement to acquire Brindle Farm Kitchens.” “Acquire” nghĩa là mua lại, thâu tóm một công ty. Phương án về giám đốc điều hành mới là bẫy vì bài có nhắc hai lãnh đạo, nhưng ông Farrow chỉ được trích lời còn bà Brindle “will remain in her post” — không ai được bổ nhiệm làm giám đốc điều hành."
+        },
+        {
+          "q": "What is suggested about Brindle Farm Kitchens' products?",
+          "options": [
+            "They are made in Kesworth",
+            "They have been losing customers in recent years",
+            "They will be renamed after the acquisition",
+            "They are not yet widely sold in large supermarket chains"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Ghép các câu: Brindle “supplies more than 600 independent grocers”; “Aurelis, by contrast, sells chiefly through national supermarket chains”; và “Aurelis plans to introduce the first Brindle products to supermarkets in the autumn.” Cụm “by contrast” và “introduce the first” cho thấy hiện sản phẩm Brindle chủ yếu bán ở cửa hàng độc lập, chưa có mặt rộng rãi ở siêu thị lớn. Phương án về đổi tên sai vì “Brindle will continue to operate under its own name”; doanh số thì đã tăng gấp đôi chứ không giảm."
+        },
+        {
+          "q": "What is indicated about Marianne Brindle?",
+          "options": [
+            "She will keep her current position",
+            "She founded the company in 1988",
+            "She will succeed Mr. Farrow",
+            "She will move to the Kesworth office"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Marianne Brindle, daughter of the founders and managing director since 2015, will remain in her post and will join the Aurelis executive board.” “Remain in her post” được diễn đạt lại là “keep her current position”. “She founded the company in 1988” là bẫy: người sáng lập là cha mẹ bà, Edith và Walter Brindle. Tham gia ban điều hành của Aurelis không có nghĩa là thay thế ông Farrow."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Much of that growth has come from its range of plant-based soups, launched four years ago.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 1,
+          "tag": "sentence-placement",
+          "explain": "Cụm “that growth” phải chỉ một sự tăng trưởng vừa được nhắc ngay trước đó. Chỉ có câu “Brindle Farm Kitchens... has seen its sales double over the past five years” nói về tăng trưởng, và “its range” cũng khớp với chủ ngữ Brindle Farm Kitchens. Vì vậy câu thuộc vị trí [2]. Ở [1], câu đứng trước chỉ nói về thỏa thuận mua lại, chưa có “growth” nào để “that” chỉ tới."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "Castellan Biotech\nRevised Business Travel Policy (effective July 1)\n\nTo: All employees\nFrom: Nadia Rahimi, Chief Financial Officer\n\nFlights: Economy class is required for flights of under six hours. Premium economy may be booked for longer flights. All flights must be reserved through our travel partner, Wayfare Corporate, at least 14 days before departure; later bookings need written approval from a department director.\n\nHotels: The nightly limit is $180 in domestic cities and $240 abroad, excluding taxes.\n\nMeals: Employees will receive a fixed daily allowance of $65 instead of submitting individual meal receipts.\n\nGround transport: Taxis and ride services are reimbursed when receipts are provided. Rental cars require approval in advance from the employee's manager.\n\nExpense reports must be submitted within ten business days of return. Questions should be directed to travel@castellanbio.example."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Stefan Kowalczyk, Director, Clinical Research\nFrom: Abena Mensah\nDate: September 8\nSubject: Trip to Rotterdam\n\nDear Stefan,\n\nDr. Vandenberg's group has just invited me to present our trial results at their symposium in Rotterdam on September 18. It is short notice, but I think the exposure would be valuable for the department, and they have offered to waive the registration fee.\n\nI have checked with Wayfare Corporate. There is a flight leaving on the evening of September 16, which takes about seven and a half hours, and one returning on the 19th. I would need three nights at a hotel; the symposium hotel is charging $225 a night before tax. I would get around the city by tram and on foot, so I won't need a car.\n\nSince the departure is only eight days away, I understand that I can't book without your sign-off. Could you reply to this message with your approval if you agree?\n\nMany thanks,\nAbena"
+        },
+        {
+          "kind": "form",
+          "title": "Expense report",
+          "text": "Castellan Biotech: Expense Report\n\nEmployee: Abena Mensah | Department: Clinical Research\nTrip: Rotterdam, September 16-19 | Submitted: September 24\n\nItem | Details | Amount\nAirfare | Wayfare Corporate booking, premium economy, round trip | $1,480\nHotel | Hotel Maaszicht, 3 nights at $225 | $675\nMeal allowance | 4 days at $65 | $260\nGround transport | Tram pass ($22) and taxi to the airport ($48) | $70\n\nTotal claimed: $2,485\nApproved by: S. Kowalczyk\nNotes: Taxi receipt attached. Symposium registration waived by host."
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the memo, how are meal costs handled under the revised policy?",
+          "options": [
+            "Employees submit a receipt for each meal",
+            "Meals are covered only on trips abroad",
+            "Employees receive a set amount per day",
+            "Meals must be booked through Wayfare Corporate"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Employees will receive a fixed daily allowance of $65 instead of submitting individual meal receipts.” “A fixed daily allowance” được diễn đạt lại là “a set amount per day”. “Employees submit a receipt for each meal” là bẫy vì cụm “instead of” cho thấy đó chính là cách làm bị thay thế. Wayfare Corporate chỉ dùng để đặt vé máy bay."
+        },
+        {
+          "q": "Why does Ms. Mensah need Mr. Kowalczyk's approval?",
+          "options": [
+            "Her hotel costs more than the nightly limit",
+            "She intends to rent a car",
+            "She wants to attend an event that charges a fee",
+            "Her flight would be booked less than 14 days before departure"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail: “Since the departure is only eight days away, I understand that I can't book without your sign-off.” Bản ghi nhớ: “All flights must be reserved... at least 14 days before departure; later bookings need written approval from a department director.” Ông Kowalczyk là “Director, Clinical Research”. Phương án về khách sạn là bẫy: $225 vượt mức $180 trong nước, nhưng Rotterdam ở nước ngoài nên áp dụng mức $240. Bà cũng nói rõ “I won't need a car”, và phí đăng ký đã được miễn."
+        },
+        {
+          "q": "Why was Ms. Mensah allowed to fly premium economy?",
+          "options": [
+            "She paid the difference herself",
+            "Her flight was longer than six hours",
+            "She booked more than two weeks ahead",
+            "The symposium host covered her airfare"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Bản ghi nhớ: “Economy class is required for flights of under six hours. Premium economy may be booked for longer flights.” E-mail: chuyến bay “takes about seven and a half hours”. Báo cáo chi phí xác nhận “premium economy, round trip”. Chuyến bay dài hơn sáu giờ nên hạng vé này hợp lệ. Đơn vị tổ chức chỉ miễn phí đăng ký (“registration waived by host”), không trả tiền vé; và bà đặt vé chỉ tám ngày trước chuyến đi."
+        },
+        {
+          "q": "What is indicated about Ms. Mensah's expense report?",
+          "options": [
+            "It includes a means of transport she did not mention in her e-mail",
+            "It was submitted later than the policy allows",
+            "It lists a separate receipt for each meal",
+            "It shows a hotel rate above the limit for cities abroad"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "E-mail: “I would get around the city by tram and on foot.” Báo cáo chi phí: “Tram pass ($22) and taxi to the airport ($48)”. Taxi là phương tiện bà không nhắc tới trong e-mail, và khoản này hợp lệ vì có hóa đơn (“Taxi receipt attached”). Báo cáo nộp ngày 24 tháng 9, chỉ năm ngày sau khi về, nên còn trong hạn “ten business days”; giá phòng $225 thấp hơn mức $240; tiền ăn là khoản cố định “4 days at $65”."
+        },
+        {
+          "q": "What does Ms. Mensah suggest about the symposium?",
+          "options": [
+            "She must pay a registration fee to attend",
+            "Taking part would raise her department's profile",
+            "She was invited several months ago",
+            "It will be held at Castellan Biotech's offices"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “It is short notice, but I think the exposure would be valuable for the department.” “Exposure” ở đây là cơ hội được nhiều người trong ngành biết đến, tức giúp nâng cao hình ảnh của phòng ban (“raise her department's profile”). Phương án về phí đăng ký sai vì “they have offered to waive the registration fee”; lời mời cũng vừa mới đến (“has just invited me”, “short notice”)."
+        }
+      ]
+    }
+  ]
+}

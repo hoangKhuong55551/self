@@ -1,0 +1,858 @@
+{
+  "part": 7,
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Text-message chain",
+          "text": "Renata Sokolova (8:12 A.M.): Hi, Jun. My train is stuck outside Corby Vale station because of a signal problem. I won't make the 9:00 client meeting.\nJun Hasegawa (8:14 A.M.): Sorry to hear that. Do you want me to ask the Vossberg Group to push it back?\nRenata Sokolova (8:15 A.M.): No, they flew in just for this. Could you start without me? The slides are in the shared folder, under \"Vossberg proposal.\"\nJun Hasegawa (8:17 A.M.): Found them. I sat in on both planning sessions, so I know the material.\nRenata Sokolova (8:18 A.M.): I knew I could count on you. I should be there by 9:30 to handle the pricing questions."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Ms. Sokolova ask Mr. Hasegawa to do?",
+          "options": [
+            "Postpone a meeting with a client",
+            "Send some slides to the Vossberg Group",
+            "Begin a meeting without her",
+            "Meet her at a train station"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Could you start without me?” Bà Sokolova bị kẹt tàu nên nhờ ông Hasegawa bắt đầu cuộc họp 9 giờ khi bà chưa đến; “start without me” được diễn đạt lại thành “Begin a meeting without her”. “Postpone a meeting with a client” là bẫy mạnh nhất: chính ông Hasegawa đề nghị lùi giờ họp (“ask the Vossberg Group to push it back”), nhưng bà từ chối ngay: “No, they flew in just for this.” Các slide đã nằm sẵn trong thư mục chung, không ai phải gửi cho khách."
+        },
+        {
+          "q": "At 8:17 A.M., what does Mr. Hasegawa most likely mean when he writes, \"I know the material\"?",
+          "options": [
+            "He feels able to give the presentation",
+            "He wrote the pricing section himself",
+            "He has already met the clients in person",
+            "He does not need to use the slides"
+          ],
+          "answer": 0,
+          "tag": "intention",
+          "explain": "Bà Sokolova vừa nhờ ông trình bày thay. Ông trả lời: “Found them. I sat in on both planning sessions, so I know the material.” Ông đã dự cả hai buổi lên kế hoạch nên nắm rõ nội dung, tức là ông đủ khả năng thuyết trình; bà đáp lại “I knew I could count on you”. Phương án nói ông tự viết phần giá sai vì bà Sokolova sẽ đến lúc 9:30 “to handle the pricing questions”, tức phần giá vẫn do bà lo. “Found them” cho thấy ông vẫn sẽ dùng các slide."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "Notice to Businesses on Tanner Lane\n\nThe annual Hartsmouth Street Food Fair will take place on Saturday, June 14. Tanner Lane will be closed to vehicles between Pike Street and the river from 6:00 A.M. until 9:00 P.M. that day.\n\nDeliveries to your premises must be completed before 6:00 A.M. or arranged for another day. Customers on foot will be able to reach your doors as usual. Vehicles left on the street after 5:30 A.M. will be towed at the owner's expense.\n\nShops that wish to place a table of goods outside their entrance may do so free of charge but must register with the council by June 6.\n\nHartsmouth Town Council, Events Office: 555-0193"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the notice?",
+          "options": [
+            "To invite restaurants to sell food at a fair",
+            "To inform businesses of a temporary street closure",
+            "To announce new parking charges",
+            "To recommend a different delivery company"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “Tanner Lane will be closed to vehicles between Pike Street and the river from 6:00 A.M. until 9:00 P.M. that day.” Thông báo gửi cho các cơ sở kinh doanh trên phố và phần còn lại đều là hệ quả của việc cấm xe trong một ngày (giao hàng, xe đỗ, bày hàng), nên mục đích là báo việc đóng đường tạm thời. “To invite restaurants to sell food at a fair” là bẫy vì có nhắc hội chợ ẩm thực, nhưng thông báo không mời ai bán đồ ăn; nó chỉ cho các cửa hàng sẵn có bày một bàn hàng trước cửa."
+        },
+        {
+          "q": "What must shop owners do if they want to display goods outdoors?",
+          "options": [
+            "Pay a fee to the events office",
+            "Move their vehicles by 5:30 A.M.",
+            "Finish setting up before 6:00 A.M.",
+            "Sign up with the council by a certain date"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Shops that wish to place a table of goods outside their entrance may do so free of charge but must register with the council by June 6.” “Register with the council by June 6” được diễn đạt lại thành “Sign up with the council by a certain date”. “Pay a fee to the events office” trái với “free of charge”. Hai phương án còn lại mượn các mốc giờ trong bài nhưng gắn sai đối tượng: 5:30 là hạn đối với xe đỗ trên phố, 6:00 là hạn giao hàng, không phải điều kiện để bày hàng."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "invoice",
+          "title": "Rental receipt",
+          "text": "Stonegate Tool Hire — Rental Receipt No. 5582\n\nCustomer: Mr. Anselm Dreyer | Account: New customer\nDate out: Friday, May 9, 8:30 A.M. | Due back: Monday, May 12, 8:30 A.M.\n\nItem | Daily rate | Days charged | Amount\nFloor sander (model FS-20) | $48 | 2 | $96\nEdging sander | $30 | 2 | $60\nSanding sheets, pack of 10 | — | — | $18\n\nSubtotal: $174\nRefundable deposit: $100 (paid by card)\n\nNotes: Sundays are not charged. Unused sanding sheets may be returned for a refund. Equipment returned after the due time is charged an extra day. The deposit is released once the equipment has been checked by our staff."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is suggested about Mr. Dreyer?",
+          "options": [
+            "He paid his deposit in cash",
+            "He will bring the equipment back on Sunday",
+            "He rented three machines",
+            "He has not rented from Stonegate before"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Account: New customer”. Tài khoản được ghi là khách hàng mới, nên có thể suy ra trước đây ông chưa thuê đồ ở Stonegate. “He paid his deposit in cash” trái với “paid by card”. Hạn trả là “Monday, May 12”, không phải Chủ nhật. Phương án ba máy là bẫy đếm số dòng trong bảng: chỉ có hai máy (floor sander và edging sander), dòng thứ ba là giấy nhám."
+        },
+        {
+          "q": "Why most likely was Mr. Dreyer charged for only two days of rental?",
+          "options": [
+            "He returned the equipment a day early",
+            "The rental period includes a day that is not charged",
+            "New customers receive one free day",
+            "His deposit covered one day's rental"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Ghép hai chi tiết: thời gian thuê là “Friday, May 9, 8:30 A.M.” đến “Monday, May 12, 8:30 A.M.”, tức ba ngày (thứ Sáu, thứ Bảy, Chủ nhật), nhưng cột “Days charged” chỉ ghi 2. Phần ghi chú giải thích: “Sundays are not charged.” Vì khoảng thời gian thuê có một ngày Chủ nhật không tính tiền nên chỉ còn hai ngày. “New customers receive one free day” là bẫy ghép từ “New customer” với ngày miễn phí, nhưng biên lai không nêu ưu đãi nào cho khách mới. Tiền đặt cọc là khoản “Refundable”, sẽ được trả lại chứ không dùng để trả tiền thuê."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertisement",
+          "text": "Lanternhouse Co-Working — Your Desk in the Heart of Brimley\n\nTired of working at the kitchen table? Lanternhouse Co-Working offers bright, quiet workspace two minutes' walk from Brimley Central Station.\n\nMembership plans\nFlex | $95 per month | Any free desk, weekdays 8 A.M.–6 P.M.\nResident | $210 per month | Your own desk and locker, 24-hour access\nTeam Room | from $780 per month | Private lockable office for up to four people, 24-hour access\n\nAll plans include high-speed Internet, unlimited coffee and tea, and use of our printers (first 100 pages per month free). Meeting rooms can be booked by the hour; Resident and Team Room members receive five free hours each month.\n\nNot sure yet? Spend a day with us at no cost. Trial days are held every Tuesday; simply reserve a place on our Web site.\n\nSign up for any plan before September 30 and pay no joining fee (normally $50).\n\nLanternhouse Co-Working, 18 Station Parade, Brimley | www.lanternhousecowork.example"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is NOT included in every membership plan?",
+          "options": [
+            "High-speed Internet",
+            "Hot drinks",
+            "Some printing at no charge",
+            "Access to the building at night"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Câu chứng minh: “All plans include high-speed Internet, unlimited coffee and tea, and use of our printers (first 100 pages per month free).” Ba thứ này ứng với “High-speed Internet”, “Hot drinks” và “Some printing at no charge”. Còn quyền vào tòa nhà ban đêm chỉ có ở gói Resident và Team Room (“24-hour access”); gói Flex chỉ dùng được “weekdays 8 A.M.–6 P.M.” Vì vậy “Access to the building at night” không nằm trong mọi gói."
+        },
+        {
+          "q": "What is suggested about the Flex plan?",
+          "options": [
+            "Its members are not given a fixed desk",
+            "It includes five hours of meeting-room use",
+            "It will no longer be sold after September 30",
+            "It allows members to work on weekends"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Flex | $95 per month | Any free desk, weekdays 8 A.M.–6 P.M.” “Any free desk” nghĩa là ngồi bất kỳ bàn nào còn trống, đối lập với gói Resident có “Your own desk”; vậy hội viên Flex không có bàn cố định. “It includes five hours of meeting-room use” là bẫy: năm giờ miễn phí chỉ dành cho “Resident and Team Room members”. Ngày 30 tháng Chín là hạn của ưu đãi miễn phí gia nhập, không phải ngày ngừng bán gói Flex."
+        },
+        {
+          "q": "What is offered to people who sign up by the end of September?",
+          "options": [
+            "One month of free membership",
+            "A $50 reduction in the monthly rate",
+            "Exemption from a fee that new members usually pay",
+            "An additional 100 printed pages"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Sign up for any plan before September 30 and pay no joining fee (normally $50).” “Joining fee” là khoản phí gia nhập mà hội viên mới thường phải trả; “pay no joining fee” được diễn đạt lại thành “Exemption from a fee that new members usually pay”. “A $50 reduction in the monthly rate” là bẫy dùng lại con số $50: khoản được miễn là phí gia nhập, còn giá hằng tháng của các gói không đổi."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Soraya Lindahl\nFrom: Emeric Vaughan <evaughan@coastlinemonthly.example>\nDate: March 3\nSubject: Article for the June issue\n\nDear Ms. Lindahl,\n\nThank you for sending your proposal for an article on the lighthouse keepers' cottages at Sable Point. Our editorial team discussed it this morning, and we would like to publish it in our June issue. [1]\n\nThe article should be about 1,800 words long, and we need the finished text by April 10. [2] Our standard fee for a feature of this length is $900, paid within thirty days of publication.\n\nYou mentioned that you took a number of photographs during your visit. [3] If we use any of them, we pay $75 for each one in addition to the fee above. Otherwise, our staff photographer will travel to Sable Point in April.\n\nI have attached our guidelines for contributors, which explain how to format your text. [4] If these terms are acceptable, please reply by Friday so that I can prepare a contract.\n\nBest regards,\nEmeric Vaughan\nFeatures Editor, Coastline Monthly"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Vaughan write the e-mail?",
+          "options": [
+            "To ask a writer to revise a finished article",
+            "To accept a proposal and explain the terms",
+            "To request permission to visit Sable Point",
+            "To announce a change in the magazine's fees"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “Thank you for sending your proposal... Our editorial team discussed it this morning, and we would like to publish it in our June issue.” Sau đó ông nêu các điều kiện: độ dài, hạn nộp, nhuận bút, ảnh, và kết bằng “If these terms are acceptable, please reply by Friday”. Vậy thư nhằm chấp nhận đề xuất và nêu điều khoản. “To ask a writer to revise a finished article” là bẫy vì có cụm “the finished text”, nhưng bài viết chưa hề được viết; đó là thứ bà Lindahl phải nộp trước ngày 10 tháng Tư. Mức $900 là “Our standard fee”, không có thay đổi nào về nhuận bút."
+        },
+        {
+          "q": "What will happen if Ms. Lindahl's photographs are not used?",
+          "options": [
+            "Her fee will be reduced by $75",
+            "The article will be published without images",
+            "The article will be moved to a later issue",
+            "A magazine employee will take pictures at the site"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “If we use any of them, we pay $75 for each one in addition to the fee above. Otherwise, our staff photographer will travel to Sable Point in April.” “Otherwise” nghĩa là nếu không dùng ảnh của bà; khi đó “our staff photographer” (nhiếp ảnh gia của tạp chí, tức “a magazine employee”) sẽ đến Sable Point chụp. “Her fee will be reduced by $75” là bẫy dùng lại con số: $75 là khoản trả thêm cho mỗi tấm ảnh được dùng, không dùng thì chỉ là không được cộng thêm, còn nhuận bút $900 giữ nguyên."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Please send me a selection of them at your convenience.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 2,
+          "tag": "sentence-placement",
+          "explain": "“Them” phải chỉ một danh từ số nhiều vừa được nhắc và là thứ có thể gửi đi để chọn lọc. Chỉ câu “You mentioned that you took a number of photographs during your visit” đáp ứng: “them” là “photographs”. Câu ngay sau vị trí [3] cũng nối tiếp tự nhiên: “If we use any of them, we pay $75 for each one”, tức tòa soạn xem ảnh rồi mới quyết định dùng tấm nào. Ở [4], “them” sẽ chỉ “guidelines for contributors”, là tài liệu của chính tạp chí nên bà Lindahl không thể gửi; ở [1] và [2] không có danh từ số nhiều nào phù hợp đứng trước."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "MEMO\n\nTo: All Staff, Thurlow & Baines Architects\nFrom: Ottoline Brackley, Office Manager\nDate: February 3\nSubject: Bicycle storage and showers\n\nI am pleased to announce that the new bicycle storage room on the basement level will open on Monday, February 10. The room holds forty bicycles and is entered with your existing staff card, so no separate key is needed. Two showers and a row of lockers have been installed next to it.\n\nLockers will be assigned for three months at a time. If you would like one, please e-mail me by Friday. Should requests exceed the thirty lockers available, priority will go to employees who cycle to work at least three days a week.\n\nPlease note that bicycles may no longer be kept in the stairwells or beside desks once the room opens. The fire inspector raised this issue during the last visit, and we are required to keep those areas clear.\n\nMy thanks to Desmond Okpara of the facilities team, who oversaw the project and finished it two weeks ahead of schedule."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the memo mainly about?",
+          "options": [
+            "New facilities for employees who cycle to work",
+            "A change to the staff card system",
+            "The results of a recent fire inspection",
+            "A program that pays employees to cycle"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “I am pleased to announce that the new bicycle storage room on the basement level will open on Monday, February 10”, kèm theo “Two showers and a row of lockers have been installed next to it.” Tiêu đề thư cũng là “Bicycle storage and showers”. Cả bản ghi nhớ xoay quanh phòng để xe, phòng tắm và tủ đồ cho người đi xe đạp. “A change to the staff card system” là bẫy: thẻ nhân viên được giữ nguyên (“your existing staff card”), chỉ dùng thêm để mở phòng. Đợt kiểm tra phòng cháy chỉ được nhắc như lý do cho một quy định."
+        },
+        {
+          "q": "According to the memo, who will be given preference for lockers?",
+          "options": [
+            "Those who send their requests first",
+            "Those who work on the facilities team",
+            "Those who cycle to work frequently",
+            "Those who have been with the firm for three months"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Should requests exceed the thirty lockers available, priority will go to employees who cycle to work at least three days a week.” “Priority will go to” nghĩa là được ưu tiên; “at least three days a week” được khái quát thành “frequently”. “Those who send their requests first” là bẫy hấp dẫn nhất vì có hạn “by Friday”, nhưng bản ghi nhớ không nói ai gửi trước được trước. “Three months” là thời hạn mỗi lần cấp tủ (“assigned for three months at a time”), không phải thâm niên làm việc."
+        },
+        {
+          "q": "Why must bicycles be removed from the stairwells?",
+          "options": [
+            "The stairwells are going to be repainted",
+            "An inspector pointed out a safety concern",
+            "Several bicycles have been stolen there",
+            "The new room must be filled to justify its cost"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The fire inspector raised this issue during the last visit, and we are required to keep those areas clear.” “This issue” là việc để xe ở cầu thang bộ và cạnh bàn làm việc; “raised this issue” (nêu vấn đề) được diễn đạt lại thành “pointed out a safety concern”, vì người nêu là thanh tra phòng cháy. Các phương án về sơn lại cầu thang, mất trộm xe hay chi phí của căn phòng đều không có trong bản ghi nhớ."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "review",
+          "title": "Customer review",
+          "text": "Brisk Wheels Car Rental, Port Aldery branch\nReviewed by Thandiwe Mokoena — Rating: 4 out of 5\n\nI rented a compact car from Brisk Wheels for a five-day business trip last month. Booking online took only a few minutes, and the price was about 20 percent lower than quotes from the two larger companies at the airport.\n\nThe branch is not in the terminal itself, so you have to take a free shuttle bus, which runs every fifteen minutes. That added some time, but the staff made up for it: my paperwork was ready when I arrived, and I was on the road within ten minutes. The car was spotless and nearly new.\n\nMy one complaint concerns the return. The branch closes at 8:00 P.M., and my flight home left at 6:30 the next morning, so I had to drop the car off the evening before and pay for a taxi to my hotel. A key drop box for after-hours returns would settle the problem.\n\nOverall, I would use Brisk Wheels again, and I have already recommended it to my colleagues."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Ms. Mokoena indicate about Brisk Wheels?",
+          "options": [
+            "It is located inside the airport terminal",
+            "It charges a fee for its shuttle bus",
+            "It cost less than other companies she considered",
+            "It rents only brand-new cars"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “the price was about 20 percent lower than quotes from the two larger companies at the airport.” Bà đã xem báo giá của hai công ty khác và Brisk Wheels rẻ hơn khoảng 20%, tức “cost less than other companies she considered”. “It is located inside the airport terminal” trái với “The branch is not in the terminal itself”; xe buýt đưa đón là “free”. “It rents only brand-new cars” nói quá: bà chỉ nói chiếc xe của mình “nearly new”."
+        },
+        {
+          "q": "Why did Ms. Mokoena have to pay for a taxi?",
+          "options": [
+            "The shuttle bus had stopped running",
+            "Her rental car broke down",
+            "Her hotel was far from the airport",
+            "She had to return the car the night before her flight"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The branch closes at 8:00 P.M., and my flight home left at 6:30 the next morning, so I had to drop the car off the evening before and pay for a taxi to my hotel.” Chi nhánh đóng cửa lúc 8 giờ tối, chuyến bay lại cất cánh sáng sớm, nên bà buộc phải trả xe từ tối hôm trước và đi taxi về khách sạn. Phương án về xe buýt đưa đón là bẫy vì bài có nhắc “shuttle bus”, nhưng xe buýt chỉ nối sân bay với chi nhánh và không liên quan đến chuyến taxi. Chiếc xe thuê không hề hỏng: nó “spotless and nearly new”."
+        },
+        {
+          "q": "The word \"settle\" in paragraph 3, line 4, is closest in meaning to",
+          "options": [
+            "solve",
+            "pay",
+            "calm",
+            "choose"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “A key drop box for after-hours returns would settle the problem”, bà đề xuất hộp nhận chìa khóa ngoài giờ như một cách xử lý điều bà phàn nàn; “settle a problem” nghĩa là giải quyết dứt điểm, gần nghĩa nhất với “solve”. “pay” là bẫy mạnh nhất vì “settle” thường nghĩa là thanh toán (settle a bill) và đoạn này vừa nhắc tiền taxi, nhưng tân ngữ ở đây là “the problem”. “calm” ứng với nghĩa làm dịu, ổn định (settle one's nerves), không hợp với một hộp chìa khóa."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "Pelican Bay Ferries > Travel Information\n\nCheck-in\nFoot passengers should arrive at least 20 minutes before departure. Passengers travelling with a vehicle must check in at least 45 minutes before departure; vehicles arriving later may be moved to the next sailing.\n\nLuggage\nEach foot passenger may bring two bags on board. Bicycles are carried free of charge but must be left on the vehicle deck.\n\nOn board\nThe crossing to Orrin Island takes 55 minutes. A café on the upper deck serves hot drinks and light meals on all sailings. Wireless Internet is available in the main lounge only.\n\nChanges and cancellations\nTickets can be changed online at no cost up to two hours before departure. After that time, changes must be made at the terminal ticket office and a $10 fee applies. If a sailing is cancelled because of bad weather, we will notify ticket holders by text message and transfer them to the next available sailing or give a full refund.\n\nPets\nDogs are welcome on the outside decks. Guide dogs may travel in all passenger areas."
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the Web page, what may happen to drivers who check in late?",
+          "options": [
+            "They may be charged a $10 fee",
+            "They may be put on a later ferry",
+            "They may have to leave their vehicles at the terminal",
+            "They may lose the right to a refund"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Passengers travelling with a vehicle must check in at least 45 minutes before departure; vehicles arriving later may be moved to the next sailing.” “Moved to the next sailing” (chuyển sang chuyến kế tiếp) được diễn đạt lại thành “put on a later ferry”. “They may be charged a $10 fee” là bẫy: khoản $10 áp dụng cho việc đổi vé trong vòng hai giờ trước giờ khởi hành, không phải cho việc làm thủ tục muộn."
+        },
+        {
+          "q": "What is NOT mentioned as being available on the ferry?",
+          "options": [
+            "Food and drinks",
+            "Internet access",
+            "Space for bicycles",
+            "A gift shop"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Ba phương án đầu đều có trong bài: “A café on the upper deck serves hot drinks and light meals” (đồ ăn, thức uống), “Wireless Internet is available in the main lounge only” (Internet), và “Bicycles are carried free of charge but must be left on the vehicle deck” (chỗ để xe đạp). Trang web không nhắc đến cửa hàng quà tặng nào. Lưu ý chữ “only” ở câu về Internet chỉ giới hạn khu vực có sóng, Internet vẫn được cung cấp."
+        },
+        {
+          "q": "What is indicated about a ticket change made one hour before departure?",
+          "options": [
+            "It cannot be made on the Web site",
+            "It is free of charge",
+            "It is possible only in bad weather",
+            "It must be requested by text message"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Tickets can be changed online at no cost up to two hours before departure. After that time, changes must be made at the terminal ticket office and a $10 fee applies.” Một giờ trước giờ khởi hành là đã qua mốc hai giờ, nên phải đổi tại quầy vé ở bến, tức không đổi trên trang web được, và còn mất $10. “It is free of charge” là bẫy vì cụm “at no cost” có trong bài, nhưng chỉ áp dụng trước mốc hai giờ. Tin nhắn là cách công ty báo hủy chuyến cho khách, không phải cách khách xin đổi vé."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Imogen Prewitt (10:02 A.M.): Quick update, everyone. The Silverline Tours group has just called. Their coach left early, so all 46 guests will arrive at 12:30 instead of 3:00.\nRafael Domingos (10:04 A.M.): That's a problem for housekeeping. Only 14 of their 23 rooms are ready. The others were occupied last night, and checkout isn't until 11:00.\nImogen Prewitt (10:05 A.M.): How long would the rest take?\nRafael Domingos (10:07 A.M.): With my current team, until about 2:00. If I can borrow two people from the laundry, we could finish by 1:15.\nImogen Prewitt (10:08 A.M.): Go ahead and ask them. Yusuf, can the restaurant help keep the guests busy in the meantime?\nYusuf Karaca (10:11 A.M.): We could serve a welcome lunch in the Terrace Room at 12:45. A cold buffet is manageable at short notice. Hot dishes are out of the question, though.\nImogen Prewitt (10:12 A.M.): That will do nicely. I'll let the tour leader know. Luggage can go in the storage room behind reception until the rooms are ready.\nRafael Domingos (10:14 A.M.): The laundry can spare two staff from 11:00. We're on track for 1:15.\nYusuf Karaca (10:15 A.M.): One thing, Imogen. Who covers the cost of the lunch?\nImogen Prewitt (10:17 A.M.): Charge it to the front office budget. It's cheaper than 46 unhappy guests."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Ms. Prewitt start the discussion?",
+          "options": [
+            "To report that a group will arrive ahead of schedule",
+            "To announce that a tour group has cancelled",
+            "To ask for volunteers to work in the laundry",
+            "To complain that some rooms were not cleaned properly"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “Their coach left early, so all 46 guests will arrive at 12:30 instead of 3:00.” Đoàn khách đến sớm hơn hai tiếng rưỡi so với dự kiến, và cả cuộc trao đổi là để xoay xở với việc đó; “arrive at 12:30 instead of 3:00” ứng với “arrive ahead of schedule”. Phương án phàn nàn về phòng là bẫy vì có nói phòng chưa sẵn sàng, nhưng đó là do khách cũ chưa trả phòng (“checkout isn't until 11:00”), không phải do dọn ẩu. Việc mượn người của bộ phận giặt là là ý của ông Domingos, nêu ra sau đó."
+        },
+        {
+          "q": "How many rooms for the group still need to be prepared?",
+          "options": [
+            "9",
+            "14",
+            "23",
+            "46"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Only 14 of their 23 rooms are ready.” Đoàn có 23 phòng, 14 phòng đã xong, nên còn 23 − 14 = 9 phòng phải chuẩn bị; ông Domingos gọi số này là “The others”. “14” là số phòng đã sẵn sàng, “23” là tổng số phòng của đoàn, còn “46” là số khách. Cả ba đều là con số có trong bài nhưng không trả lời câu hỏi."
+        },
+        {
+          "q": "At 10:12 A.M., what does Ms. Prewitt most likely mean when she writes, \"That will do nicely\"?",
+          "options": [
+            "She would rather offer hot dishes",
+            "The storage room is large enough for the luggage",
+            "A cold meal is an acceptable solution",
+            "The tour leader has approved the menu"
+          ],
+          "answer": 2,
+          "tag": "intention",
+          "explain": "Ngay trước đó ông Karaca đề xuất: “We could serve a welcome lunch in the Terrace Room at 12:45. A cold buffet is manageable at short notice. Hot dishes are out of the question, though.” “That will do” nghĩa là như vậy là đủ, là ổn; bà Prewitt chấp nhận tiệc nguội dù không có món nóng. Phương án về trưởng đoàn sai vì bà mới định báo cho người này (“I'll let the tour leader know”), chưa có sự đồng ý nào. Phòng để hành lý là ý bà nêu sau câu đó, không phải điều bà đang đáp lại."
+        },
+        {
+          "q": "What is suggested about the welcome lunch?",
+          "options": [
+            "It will begin at 1:15 P.M.",
+            "It will be paid for by the hotel",
+            "It was requested by the tour leader",
+            "It will include several hot dishes"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Ông Karaca hỏi: “Who covers the cost of the lunch?” và bà Prewitt trả lời: “Charge it to the front office budget. It's cheaper than 46 unhappy guests.” Chi phí được tính vào ngân sách bộ phận lễ tân, tức khách sạn tự trả chứ đoàn khách không phải trả. “It will begin at 1:15 P.M.” là bẫy dùng lại mốc giờ: 1:15 là lúc các phòng dọn xong, còn bữa trưa bắt đầu lúc 12:45. Bữa trưa là ý của ông Karaca, và sẽ không có món nóng (“Hot dishes are out of the question”)."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "Old Tram Depot Finds New Life as Food Hall\n\nVARNEY — For almost thirty years, the red-brick tram depot on Quay Street stood empty. On Saturday it will reopen as Depot Kitchens, a food hall with eighteen stalls, a bakery, and seating for 400 people. [1]\n\nThe project is the idea of local chef Bartholomew Nkemelu, who bought the building from the city four years ago. \"Everyone told me to knock it down and build apartments,\" he said. \"But the structure was sound, and Varney has few places where small food businesses can afford to start out.\" [2]\n\nStall rents have been kept deliberately low. In return, each tenant must buy at least half of its ingredients from farms within 80 kilometers of the city. Mr. Nkemelu admits that the rule was difficult to sell at first. [3] More than sixty businesses eventually applied for the eighteen places.\n\nMuch of the depot's original character has been preserved. The iron roof beams have been repainted in their original green, and a restored 1950s tram now serves as the coffee counter. The tram rails are still visible in the floor. [4]\n\nThe renovation cost $6.2 million, about a third of which came from a regional heritage fund. The remainder was raised from private investors and a bank loan.\n\nDepot Kitchens will be open daily from 8 A.M. to 10 P.M. On opening day, the first 200 visitors will receive a voucher for a free drink."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "options": [
+            "The history of Varney's tram system",
+            "A chef's plan to build new apartments",
+            "The launch of a regional heritage fund",
+            "The conversion of a disused building into a food hall"
+          ],
+          "answer": 3,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “For almost thirty years, the red-brick tram depot on Quay Street stood empty. On Saturday it will reopen as Depot Kitchens, a food hall with eighteen stalls...” Một tòa nhà bỏ trống gần ba mươi năm (“stood empty”, ứng với “disused”) được chuyển thành khu ẩm thực, và các đoạn sau nói về người khởi xướng, tiền thuê, kiến trúc, chi phí. “A chef's plan to build new apartments” là bẫy đảo ngược thông tin: xây căn hộ là lời khuyên của người khác (“Everyone told me to knock it down and build apartments”) mà ông Nkemelu không nghe theo."
+        },
+        {
+          "q": "What are stall holders at Depot Kitchens required to do?",
+          "options": [
+            "Pay several years' rent in advance",
+            "Obtain a set share of their supplies from nearby farms",
+            "Sell only baked goods and coffee",
+            "Contribute to the cost of the renovation"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “In return, each tenant must buy at least half of its ingredients from farms within 80 kilometers of the city.” “At least half of its ingredients” được diễn đạt lại thành “a set share of their supplies”, và “farms within 80 kilometers” thành “nearby farms”. Phương án góp tiền cải tạo là bẫy vì bài có nêu chi phí $6.2 triệu, nhưng số tiền đó đến từ “a regional heritage fund”, “private investors and a bank loan”, không phải từ các chủ quầy. Tiền thuê thì được giữ ở mức thấp, không có chuyện trả trước nhiều năm."
+        },
+        {
+          "q": "What is NOT mentioned as a feature of Depot Kitchens?",
+          "options": [
+            "A rooftop garden",
+            "A bakery",
+            "Original roof beams",
+            "A tram used as a coffee counter"
+          ],
+          "answer": 0,
+          "tag": "not-true",
+          "explain": "Bài có nhắc “eighteen stalls, a bakery, and seating for 400 people” (tiệm bánh), “The iron roof beams have been repainted in their original green” (xà mái nguyên bản) và “a restored 1950s tram now serves as the coffee counter” (toa tàu điện làm quầy cà phê). Không có câu nào nói đến vườn trên mái. “A rooftop garden” dễ gây nhầm vì bài có chữ “roof”, nhưng chữ đó chỉ xuất hiện trong “roof beams”."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Once word of the low rents spread, however, attitudes changed.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 2,
+          "tag": "sentence-placement",
+          "explain": "Câu cần chèn có “however” và “attitudes changed”, nên phải đứng sau một câu nói về thái độ dè dặt ban đầu, và sau khi “low rents” đã được nhắc. Câu trước [3] đúng như vậy: “Mr. Nkemelu admits that the rule was difficult to sell at first” (lúc đầu khó thuyết phục). Câu sau [3] cho thấy kết quả của sự thay đổi: “More than sixty businesses eventually applied for the eighteen places.” “At first” và “eventually” tạo thành mạch trước – sau quanh câu chèn. Ở [2], tiền thuê thấp chưa được nhắc (đến đoạn ba mới có “Stall rents have been kept deliberately low”) và cũng chưa có thái độ nào của các chủ quầy để mà thay đổi."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Press release",
+          "text": "FOR IMMEDIATE RELEASE\nContact: Ingrid Halvard, ihalvard@peltonpaints.example\n\nPelton Paints to Open Color Studio in Greyfield\n\nGREYFIELD (April 3) — Pelton Paints, a maker of environmentally friendly household paints, will open its first Color Studio on Saturday, April 26, at 55 Tannery Row, Greyfield. Unlike the company's twelve regular stores, the studio will offer one-hour consultations with trained color advisers, who help customers choose shades for their homes. Consultations cost $40, an amount that is deducted from any paint purchase of $150 or more made the same day.\n\nThe studio will also host free monthly workshops on topics such as furniture painting, beginning on May 10.\n\n\"Customers tell us that choosing a color is the hardest part of decorating,\" said chief executive Marcus Adeyinka. \"The studio is our answer.\"\n\nDuring opening week, April 26 to May 2, all paint will be sold at 15 percent off. Consultations can be booked at www.peltonpaints.example/studio."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Color Studio <studio@peltonpaints.example>\nFrom: Clementine Abadie\nDate: May 5\nSubject: Consultation on April 30\n\nHello,\n\nI visited the Color Studio last Wednesday for a consultation with your adviser Tobiah, and I want to say how useful it was. He suggested a soft grey-green for my living room that I would never have picked myself, and it looks wonderful.\n\nHowever, I have a question about my receipt. I bought $210 worth of paint immediately after the session, yet the consultation fee appears on the receipt as a separate charge and nothing was taken off. I believe this was simply an oversight at the till. Could you refund the amount to the card I paid with?\n\nAlso, I would like to attend your first workshop. Is it necessary to reserve a place?\n\nThank you,\nClementine Abadie"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the press release, how does the Color Studio differ from Pelton's other stores?",
+          "options": [
+            "It sells furniture as well as paint",
+            "It offers lower prices throughout the year",
+            "It sells products that are safe for the environment",
+            "It provides personal advice sessions"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Unlike the company's twelve regular stores, the studio will offer one-hour consultations with trained color advisers, who help customers choose shades for their homes.” “Unlike” báo hiệu điểm khác biệt; “one-hour consultations with trained color advisers” được diễn đạt lại thành “personal advice sessions”. Phương án về sản phẩm thân thiện môi trường là bẫy: đó là đặc điểm của cả công ty (“a maker of environmentally friendly household paints”), không riêng gì studio. Giá giảm 15% chỉ áp dụng trong tuần khai trương; “furniture painting” là đề tài hội thảo, studio không bán đồ nội thất."
+        },
+        {
+          "q": "How much does Ms. Abadie most likely expect to be refunded?",
+          "options": [
+            "$15",
+            "$40",
+            "$150",
+            "$210"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Thông cáo: “Consultations cost $40, an amount that is deducted from any paint purchase of $150 or more made the same day.” E-mail: “I bought $210 worth of paint immediately after the session, yet the consultation fee appears on the receipt as a separate charge and nothing was taken off.” Bà mua $210, vượt mốc $150, ngay trong ngày tư vấn, nên lẽ ra được trừ phí tư vấn; khoản bà đòi hoàn lại là $40. “$210” là số tiền mua sơn, “$150” là mức mua tối thiểu, còn “15” là tỷ lệ phần trăm giảm giá tuần khai trương."
+        },
+        {
+          "q": "What is suggested about Ms. Abadie's paint purchase?",
+          "options": [
+            "It was made at a reduced price",
+            "It was delivered to her home",
+            "It was too small to qualify for an offer",
+            "It was ordered through a Web site"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "E-mail có tiêu đề “Consultation on April 30” và bà mua sơn “immediately after the session”, tức cũng ngày 30 tháng Tư. Thông cáo: “During opening week, April 26 to May 2, all paint will be sold at 15 percent off.” Ngày 30 tháng Tư nằm trong tuần khai trương, nên sơn bà mua được giảm 15%. Phương án nói số tiền quá nhỏ là bẫy đảo ngược: $210 lớn hơn mốc $150 nên bà đủ điều kiện được trừ phí. Bà mua tại studio ngay sau buổi tư vấn và trả tiền tại quầy (“at the till”), không phải qua trang web."
+        },
+        {
+          "q": "When does Ms. Abadie hope to attend an event at the studio?",
+          "options": [
+            "April 26",
+            "April 30",
+            "May 2",
+            "May 10"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail: “I would like to attend your first workshop.” E-mail không nêu ngày, nên phải xem thông cáo: “The studio will also host free monthly workshops on topics such as furniture painting, beginning on May 10.” Buổi hội thảo đầu tiên diễn ra ngày 10 tháng Năm. “April 26” là ngày khai trương, “April 30” là ngày bà đã đến tư vấn, và “May 2” là ngày cuối của tuần giảm giá."
+        },
+        {
+          "q": "In the e-mail, the word \"oversight\" in paragraph 2, line 3, is closest in meaning to",
+          "options": [
+            "supervision",
+            "policy",
+            "mistake",
+            "view"
+          ],
+          "answer": 2,
+          "tag": "vocabulary",
+          "explain": "Trong câu “I believe this was simply an oversight at the till”, bà Abadie cho rằng việc không trừ phí tư vấn chỉ là một sơ suất ở quầy thu ngân, nên từ gần nghĩa nhất là “mistake”. “supervision” là bẫy mạnh nhất vì “oversight” còn có nghĩa là sự giám sát (financial oversight), nhưng nghĩa đó không hợp với “simply an” và với yêu cầu hoàn tiền. “policy” ngược ý: nếu là chính sách thì bà đã không đòi lại tiền."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Letter",
+          "text": "Volkmar Precision Components\n200 Foundry Road, Dunmere\n\nJune 2\n\nMs. Hye-jin Bae\nPurchasing Director, Avonlea Medical Devices\n\nDear Ms. Bae,\n\nWe are delighted that you and two of your engineers will visit our Dunmere plant on Tuesday, June 17. I enclose the schedule for the day.\n\nYou asked whether your team could observe the new laser-cutting line in operation. I am glad to say that this has been arranged. For safety reasons, however, visitors may enter that area only in closed-toe shoes; we will supply helmets and glasses.\n\nOur quality manager, Mr. Sorokin, is away that week, so his deputy, Ms. Lindeman, will lead the session on inspection procedures in his place.\n\nA driver will collect your party from the Dunmere Grand Hotel at 8:30 A.M. Photography is not permitted inside the plant, but we will gladly send you images on request.\n\nYours sincerely,\nLeopold Hartmann\nSales Director"
+        },
+        {
+          "kind": "schedule",
+          "title": "Schedule",
+          "text": "Visit of Avonlea Medical Devices — Tuesday, June 17\n\nTime | Activity | Location | Host\n9:00 A.M. | Welcome and company overview | Boardroom | L. Hartmann\n9:45 A.M. | Tour: machining hall | Building A | D. Okoro\n11:00 A.M. | Tour: laser-cutting line | Building C | D. Okoro\n12:15 P.M. | Lunch | Staff restaurant | —\n1:30 P.M. | Inspection procedures | Quality laboratory | S. Lindeman\n2:30 P.M. | Pricing and delivery terms | Boardroom | L. Hartmann\n4:00 P.M. | Departure for airport | Main gate | —\n\nNote: Visitor badges must be worn at all times and returned at the main gate on leaving. Mobile phones should be switched off during the tours. Tea and coffee will be available in the boardroom throughout the day."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Hartmann write to Ms. Bae?",
+          "options": [
+            "To request a tour of a client's factory",
+            "To give details of an upcoming visit",
+            "To apologize for a cancelled meeting",
+            "To introduce a new quality manager"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “We are delighted that you and two of your engineers will visit our Dunmere plant on Tuesday, June 17. I enclose the schedule for the day.” Phần còn lại cung cấp thông tin cho chuyến thăm: khu cắt laser, giày bảo hộ, người thay thế, xe đón. “To request a tour of a client's factory” đảo vai: chính bà Bae là khách đến thăm nhà máy của Volkmar. “To introduce a new quality manager” là bẫy vì có nhắc bà Lindeman, nhưng bà chỉ là cấp phó thay ông Sorokin trong một buổi (“in his place”), không phải quản lý mới."
+        },
+        {
+          "q": "Where will the visitors be required to wear a particular kind of footwear?",
+          "options": [
+            "The boardroom",
+            "Building A",
+            "The quality laboratory",
+            "Building C"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Thư: “You asked whether your team could observe the new laser-cutting line in operation... visitors may enter that area only in closed-toe shoes.” “That area” là khu dây chuyền cắt laser, nhưng thư không nói nó nằm ở đâu. Lịch trình: “11:00 A.M. | Tour: laser-cutting line | Building C”. Vậy nơi bắt buộc đi giày kín mũi là Building C. “Building A” là bẫy vì cũng là một điểm tham quan xưởng, nhưng đó là “machining hall”, không được nhắc trong quy định về giày."
+        },
+        {
+          "q": "At what time will Mr. Sorokin's deputy most likely speak to the visitors?",
+          "options": [
+            "9:45 A.M.",
+            "11:00 A.M.",
+            "1:30 P.M.",
+            "2:30 P.M."
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Thư: “Our quality manager, Mr. Sorokin, is away that week, so his deputy, Ms. Lindeman, will lead the session on inspection procedures in his place.” Lịch trình: “1:30 P.M. | Inspection procedures | Quality laboratory | S. Lindeman”. Phải dùng thư để biết cấp phó của ông Sorokin là bà Lindeman, rồi tra lịch để tìm giờ của bà: 1:30 chiều. “2:30 P.M.” là buổi bàn giá cả và điều khoản giao hàng do ông Hartmann chủ trì; “9:45 A.M.” và “11:00 A.M.” là hai chuyến tham quan do D. Okoro dẫn."
+        },
+        {
+          "q": "What does the letter indicate about photographs of the plant?",
+          "options": [
+            "Volkmar can provide them if asked",
+            "Visitors may take them in Building A only",
+            "They will be taken by the driver",
+            "They must be approved by Mr. Sorokin"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Photography is not permitted inside the plant, but we will gladly send you images on request.” Khách không được tự chụp, nhưng Volkmar sẵn lòng gửi ảnh nếu khách yêu cầu; “on request” ứng với “if asked”. Phương án cho phép chụp ở Building A trái với “not permitted inside the plant”, vốn áp dụng cho toàn bộ nhà máy. Tài xế chỉ có nhiệm vụ đón đoàn ở khách sạn, và ông Sorokin vắng mặt cả tuần."
+        },
+        {
+          "q": "According to the schedule, what must the visitors do when they leave the plant?",
+          "options": [
+            "Collect their helmets and glasses",
+            "Sign a form about photography",
+            "Hand in their badges",
+            "Telephone the hotel for a driver"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Visitor badges must be worn at all times and returned at the main gate on leaving.” “Returned ... on leaving” được diễn đạt lại thành “Hand in their badges”. “Collect their helmets and glasses” là bẫy mượn chi tiết từ thư: mũ và kính do Volkmar cấp để vào khu cắt laser, không phải thứ khách nhận khi ra về. Lịch trình không nhắc đến mẫu đơn nào, và điểm đến sau chuyến thăm là sân bay chứ không phải khách sạn."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "Brightmoor Institute — Professional Short Courses, Autumn Term\n\nCourse | Dates | Days | Fee\nProject Management Essentials | September 8–9 | 2 | $520\nData Analysis with Spreadsheets | September 15–17 | 3 | $690\nEffective Business Writing | September 22 | 1 | $240\nLeading Small Teams | October 6–7 | 2 | $560\n\nAll courses run from 9:00 A.M. to 4:30 P.M. at our Kingsbridge campus. Fees include course materials and lunch.\n\nOrganizations registering three or more employees for the same course receive 10 percent off each registration.\n\nRegistration closes ten days before the start of a course. Cancellations made less than five days before a course are not refunded, but another employee may attend in place of the original participant."
+        },
+        {
+          "kind": "email",
+          "title": "First e-mail",
+          "text": "To: Margit Olander\nFrom: Kwabena Asante\nDate: August 25\nSubject: Training request\n\nDear Margit,\n\nAt my performance review you encouraged me to build my skills before I take over the monthly sales reports from Lionel in October. I have found a course at Brightmoor Institute that covers exactly what I need: pivot tables, charts, and automated reporting. It lasts three days, so I would be out of the office in the middle of September.\n\nIoana and Declan on our team have told me they would like to take the same course. If all three of us go, the institute lowers the price for each of us.\n\nI know the department's training budget allows $600 per person per year. Would you be willing to approve the amount above that limit?\n\nThank you,\nKwabena"
+        },
+        {
+          "kind": "email",
+          "title": "Second e-mail",
+          "text": "To: Kwabena Asante\nFrom: Margit Olander\nDate: August 27\nSubject: RE: Training request\n\nHi Kwabena,\n\nI'm happy to approve the course for you and Ioana. With the group rate, each place comes to only $21 over the usual limit, and I can cover that from my discretionary budget.\n\nDeclan, however, has to be here that week for the Northfield audit, so he will have to wait until the course is offered again. I have asked Petra from accounts to take the third place instead. She has agreed, and her manager will pay her fee.\n\nPlease register the three of you today, since the deadline is not far off. Also, could you reserve the small meeting room for one afternoon in the week after the course? I'd like you to show the rest of the team what you learned.\n\nMargit"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which course does Mr. Asante want to take?",
+          "options": [
+            "Project Management Essentials",
+            "Data Analysis with Spreadsheets",
+            "Effective Business Writing",
+            "Leading Small Teams"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail thứ nhất: khóa học dạy “pivot tables, charts, and automated reporting” và “It lasts three days, so I would be out of the office in the middle of September.” Trang web: “Data Analysis with Spreadsheets | September 15–17 | 3 | $690” là khóa duy nhất dài ba ngày và rơi vào giữa tháng Chín; nội dung bảng tính cũng khớp. “Project Management Essentials” cũng học trong tháng Chín nhưng chỉ hai ngày, vào đầu tháng; “Leading Small Teams” học vào tháng Mười."
+        },
+        {
+          "q": "How much will each registration cost at the group rate?",
+          "options": [
+            "$468",
+            "$600",
+            "$621",
+            "$690"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Trang web: khóa Data Analysis with Spreadsheets có học phí $690, và “Organizations registering three or more employees for the same course receive 10 percent off each registration.” $690 trừ 10% ($69) còn $621. E-mail thứ hai xác nhận: “each place comes to only $21 over the usual limit”, mà hạn mức là “$600 per person per year” theo e-mail thứ nhất. “$690” là giá chưa giảm, “$600” là hạn mức ngân sách, còn “$468” là giá sau giảm của khóa Project Management Essentials, không phải khóa ông Asante chọn."
+        },
+        {
+          "q": "Why does Mr. Asante want to take the course?",
+          "options": [
+            "To prepare for a task he will soon take on",
+            "To qualify for promotion to manager",
+            "To train new members of the sales team",
+            "To use what remains of the training budget"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “you encouraged me to build my skills before I take over the monthly sales reports from Lionel in October.” Từ tháng Mười ông sẽ nhận việc làm báo cáo doanh số hằng tháng, và khóa học “covers exactly what I need”; “take over the monthly sales reports” được khái quát thành “a task he will soon take on”. Phương án thăng chức là bẫy: ông nhận thêm một nhiệm vụ từ Lionel, bài không nói ông lên làm quản lý. Về ngân sách thì ngược lại, khóa học còn vượt hạn mức."
+        },
+        {
+          "q": "Why most likely did Ms. Olander ask Petra to attend the course?",
+          "options": [
+            "Petra will be taking over the sales reports",
+            "Ioana is unable to attend in September",
+            "Petra is working on the Northfield audit",
+            "Three registrations are needed for the lower price"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Trang web: mức giảm 10% chỉ dành cho “Organizations registering three or more employees for the same course”. E-mail thứ hai: Declan không đi được, nên chỉ còn ông Asante và Ioana; bà Olander viết “I have asked Petra from accounts to take the third place instead” và tính toán dựa trên “the group rate”. Có Petra thì mới đủ ba người để giữ giá ưu đãi. Phương án về đợt kiểm toán là bẫy gán nhầm người: người phải ở lại vì “the Northfield audit” là Declan. Ioana vẫn được duyệt đi học (“for you and Ioana”)."
+        },
+        {
+          "q": "What does Ms. Olander want Mr. Asante to do after the course?",
+          "options": [
+            "Submit a written summary to the accounts team",
+            "Present what he learned to colleagues",
+            "Help Declan prepare for an audit",
+            "Repay the amount above the limit"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “could you reserve the small meeting room for one afternoon in the week after the course? I'd like you to show the rest of the team what you learned.” “Show the rest of the team what you learned” được diễn đạt lại thành “Present what he learned to colleagues”. Phương án hoàn lại tiền là bẫy dùng chi tiết $21: bà Olander nói rõ bà sẽ chi khoản đó (“I can cover that from my discretionary budget”). Bà không yêu cầu bản tóm tắt bằng văn bản nào."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "Wyre Valley Chamber of Commerce\nBusiness Excellence Awards — Call for Nominations\n\nNominations are now open for this year's awards in four categories:\n\nBest New Business — for companies that have been trading for less than three years\nCustomer Service Award — for outstanding care of customers\nGreen Business Award — for reducing waste or energy use\nEmployer of the Year — for companies with 20 or more employees\n\nAny business located in the Wyre Valley may be nominated by a customer, an employee, or its owner. A business may be entered in one category only. Nominations must be received by September 12 and should include a statement of no more than 300 words.\n\nThree finalists in each category will be visited by the judges in October. Winners will be announced at a dinner at the Marlpit Hotel on November 7, and each will receive $2,000 and a year's free chamber membership.\n\nSend nominations to awards@wyrevalleychamber.example."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: awards@wyrevalleychamber.example\nFrom: Beatrix Hollinrake\nDate: September 8\nSubject: Nomination\n\nDear Awards Committee,\n\nI would like to nominate Second Spin, the bicycle repair shop on Tollgate Road, where I have been a customer since it opened eighteen months ago.\n\nThe owner, Ignatius Odhiambo, and his two mechanics are the shop's entire staff. They repair bicycles that would otherwise be thrown away, and they rebuild donated ones for sale at low prices. Last year, by the shop's own count, they kept more than 600 bicycles out of the landfill. Used tires and tubes are sent to a firm that turns them into playground surfaces.\n\nI realize the shop would also qualify as a new business, but I believe its environmental work is what deserves recognition, so please enter it on that basis.\n\nMy statement is attached.\n\nSincerely,\nBeatrix Hollinrake"
+        },
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "Chamber Honors Local Firms\n\nWYRE VALLEY (November 8) — Four businesses were recognized last night at the Wyre Valley Chamber of Commerce's annual awards dinner, attended by nearly 250 guests.\n\nThe Green Business Award went to Second Spin, a bicycle repair shop. Accepting the prize, owner Ignatius Odhiambo said he would spend the money on a second repair stand so that the shop could take on an apprentice. \"I had no idea a customer had put our name forward until the judges walked in,\" he said.\n\nOther winners were the bakery Crumb & Co. (Best New Business), Tresco Dental Care (Customer Service Award), and the packaging firm Vantix (Employer of the Year).\n\nChamber president Lucinda Aldridge noted that a record 94 nominations had been received. Next year, she added, a fifth category will be introduced for businesses that export their products."
+        }
+      ],
+      "questions": [
+        {
+          "q": "In which category did Ms. Hollinrake most likely ask for Second Spin to be entered?",
+          "options": [
+            "Best New Business",
+            "Green Business Award",
+            "Customer Service Award",
+            "Employer of the Year"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: “I realize the shop would also qualify as a new business, but I believe its environmental work is what deserves recognition, so please enter it on that basis.” Bà muốn cửa hàng được xét dựa trên hoạt động vì môi trường. Thông báo: “Green Business Award — for reducing waste or energy use”, khớp với việc giữ hơn 600 chiếc xe đạp khỏi bãi rác. “Best New Business” là bẫy mạnh nhất: cửa hàng mới mở mười tám tháng nên đủ điều kiện, nhưng bà nói rõ không chọn hạng mục đó, và mỗi doanh nghiệp chỉ được dự “one category only”."
+        },
+        {
+          "q": "Why would Second Spin NOT be eligible for the Employer of the Year award?",
+          "options": [
+            "It does not have enough employees",
+            "It has been trading for less than three years",
+            "It was nominated by a customer",
+            "It repairs goods instead of making them"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Thông báo: “Employer of the Year — for companies with 20 or more employees”. E-mail: “The owner, Ignatius Odhiambo, and his two mechanics are the shop's entire staff.” Cửa hàng chỉ có ba người, ít hơn nhiều so với mức tối thiểu 20 nhân viên. “It has been trading for less than three years” là bẫy: điều đó đúng với Second Spin, nhưng là điều kiện để được xét hạng mục Best New Business chứ không phải lý do bị loại khỏi hạng mục này. Việc do khách hàng đề cử là hợp lệ (“may be nominated by a customer, an employee, or its owner”)."
+        },
+        {
+          "q": "How much prize money did Second Spin receive?",
+          "options": [
+            "$300",
+            "$600",
+            "$2,000",
+            "$8,000"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Bài báo: “The Green Business Award went to Second Spin” và ông Odhiambo “would spend the money on a second repair stand”, nhưng không nêu số tiền. Thông báo: “Winners will be announced at a dinner... and each will receive $2,000 and a year's free chamber membership.” Mỗi doanh nghiệp thắng giải nhận $2,000. “300” là số từ tối đa của bản trình bày, “600” là số xe đạp được cứu khỏi bãi rác, còn “$8,000” là tổng tiền thưởng của cả bốn hạng mục."
+        },
+        {
+          "q": "What is suggested about Mr. Odhiambo?",
+          "options": [
+            "He nominated his own shop for an award",
+            "He plans to open a second shop",
+            "He employs 250 people",
+            "He first learned of the nomination in October"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Bài báo: “I had no idea a customer had put our name forward until the judges walked in.” Ông chỉ biết mình được đề cử khi ban giám khảo đến cửa hàng. Thông báo: “Three finalists in each category will be visited by the judges in October.” Vậy ông biết tin vào tháng Mười. “He nominated his own shop” trái với lời ông nói và với e-mail của bà Hollinrake. “He plans to open a second shop” là bẫy dùng lại chữ “second”: ông chỉ định mua “a second repair stand” (giá sửa xe thứ hai). “250” là số khách dự tiệc."
+        },
+        {
+          "q": "According to the article, what will change next year?",
+          "options": [
+            "A new award category will be added",
+            "The dinner will be held at a different hotel",
+            "The prize money will be increased",
+            "The number of nominations will be limited"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Next year, she added, a fifth category will be introduced for businesses that export their products.” Hiện có bốn hạng mục, nên “a fifth category will be introduced” nghĩa là thêm một hạng mục mới. Phương án giới hạn số đề cử là bẫy dùng chi tiết “a record 94 nominations”: đó là con số kỷ lục của năm nay, bài không nói sẽ hạn chế. Bài cũng không nhắc gì đến việc đổi khách sạn hay tăng tiền thưởng."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "Quillon Cycles to Add 60 Jobs in Thornaby\n\nTHORNABY (January 6) — Bicycle maker Quillon Cycles announced yesterday that it will build a second assembly line at its Thornaby factory to produce electric cargo bikes. The $4 million expansion is expected to create 60 jobs when production begins in April.\n\n\"Delivery companies are replacing vans with cargo bikes faster than anyone predicted,\" said plant manager Rosalind Teague. \"We currently turn away orders because we cannot fill them.\"\n\nThe company is recruiting 40 assemblers, 12 welders, and 8 quality inspectors. No experience is required for assembly work, as new employees receive four weeks of paid training. Welders must hold a current certificate, and inspectors need at least two years' experience in manufacturing.\n\nQuillon will hold a job fair at the Thornaby Community Center on Saturday, January 18. Those unable to attend can apply at www.quilloncycles.example/jobs until January 31."
+        },
+        {
+          "kind": "schedule",
+          "title": "Job fair schedule",
+          "text": "Quillon Cycles Job Fair — Saturday, January 18\nThornaby Community Center, 40 Weaver Street\n\nTime | Event | Place\n9:00 A.M. | Doors open; registration | Lobby\n9:30 A.M. | Presentation: \"Working at Quillon\" (Rosalind Teague) | Main Hall\n10:15 A.M.–1:00 P.M. | Interviews: assembly positions | Main Hall\n10:15 A.M.–12:00 noon | Interviews: welding positions | Room 2\n10:15 A.M.–12:00 noon | Interviews: quality inspection positions | Room 3\n1:30 P.M. | Bus tour of the factory (30 places; sign up at registration) | Departs from front entrance\n\nPlease bring photo identification and two copies of your résumé. Welding applicants should also bring their certificates. Interviews are held in order of registration, so early arrival is advised."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Recruitment, Quillon Cycles <jobs@quilloncycles.example>\nFrom: Florian Wechsler\nDate: January 20\nSubject: Job fair follow-up\n\nDear Recruitment Team,\n\nThank you for the well-organized job fair on Saturday. I was interviewed in Room 3 by Mr. Zubiri, who asked me to send proof of my previous employment. I have attached a letter from Brennock Appliances, where I worked on the production line for three years before the plant closed last autumn.\n\nI was sorry to miss the factory tour. By the time my interview ended, all the places had been taken. If another tour is planned, I would be very interested in joining it.\n\nMr. Zubiri mentioned that the successful candidates would begin a month before production starts so that procedures can be tested. I would be available from that date.\n\nYours faithfully,\nFlorian Wechsler"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the article, why is Quillon Cycles expanding its factory?",
+          "options": [
+            "It cannot fill all the orders it receives",
+            "It is moving production from another city",
+            "It has received a $4 million government grant",
+            "Delivery companies have asked it to build vans"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Delivery companies are replacing vans with cargo bikes faster than anyone predicted... We currently turn away orders because we cannot fill them.” Nhu cầu xe đạp chở hàng tăng nhanh đến mức công ty phải từ chối đơn (“turn away orders”), nên cần thêm dây chuyền. Phương án về xe tải là bẫy đảo quan hệ: các hãng giao hàng đang bỏ “vans” để chuyển sang xe đạp chở hàng. “$4 million” là chi phí mở rộng, bài không nói đó là tiền tài trợ của chính phủ."
+        },
+        {
+          "q": "For what position was Mr. Wechsler most likely interviewed?",
+          "options": [
+            "Assembler",
+            "Welder",
+            "Quality inspector",
+            "Plant manager"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “I was interviewed in Room 3 by Mr. Zubiri.” Lịch hội chợ việc làm: “Interviews: quality inspection positions | Room 3”. Phòng 3 là nơi phỏng vấn vị trí kiểm tra chất lượng, nên ông ứng tuyển làm “Quality inspector”. “Assembler” là bẫy vì ông từng làm ở “the production line”, nhưng phỏng vấn vị trí lắp ráp diễn ra ở Main Hall; thợ hàn phỏng vấn ở Room 2. “Plant manager” là chức vụ của bà Teague, không phải vị trí đang tuyển."
+        },
+        {
+          "q": "What is suggested about Mr. Wechsler?",
+          "options": [
+            "He holds a current welding certificate",
+            "He exceeds the minimum experience required for the job",
+            "He will receive four weeks of paid training",
+            "He submitted his application through a Web site"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Ông được phỏng vấn cho vị trí kiểm tra chất lượng (Room 3). Bài báo: “inspectors need at least two years' experience in manufacturing.” E-mail: “Brennock Appliances, where I worked on the production line for three years”. Ba năm làm trong nhà máy là nhiều hơn mức tối thiểu hai năm. “He will receive four weeks of paid training” là bẫy: khóa đào tạo bốn tuần được nêu cho công việc lắp ráp (“No experience is required for assembly work, as new employees receive four weeks of paid training”). Ông đến dự hội chợ trực tiếp chứ không nộp đơn qua trang web."
+        },
+        {
+          "q": "When will the successful candidates most likely start work?",
+          "options": [
+            "In January",
+            "In February",
+            "In March",
+            "In April"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “the successful candidates would begin a month before production starts so that procedures can be tested.” Bài báo: “create 60 jobs when production begins in April.” Một tháng trước tháng Tư là tháng Ba. “In April” là bẫy cho người chỉ đọc bài báo: đó là lúc bắt đầu sản xuất, còn nhân viên vào làm sớm hơn một tháng. “In January” là tháng tổ chức hội chợ việc làm và hạn nộp đơn trực tuyến."
+        },
+        {
+          "q": "According to the schedule, what are job seekers NOT asked to bring to the fair?",
+          "options": [
+            "Photo identification",
+            "Copies of a résumé",
+            "Welding certificates, if relevant",
+            "Letters of reference"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Câu chứng minh: “Please bring photo identification and two copies of your résumé. Welding applicants should also bring their certificates.” Ba thứ này ứng với ba phương án đầu; lịch không yêu cầu thư giới thiệu. “Letters of reference” dễ gây nhầm vì trong e-mail ông Wechsler có gửi một lá thư của công ty cũ, nhưng đó là giấy tờ ông Zubiri yêu cầu sau buổi phỏng vấn, không phải thứ lịch hội chợ dặn mang theo."
+        }
+      ]
+    }
+  ]
+}

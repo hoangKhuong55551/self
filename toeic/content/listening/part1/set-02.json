@@ -1,0 +1,103 @@
+{
+  "id": "l1-02",
+  "part": 1,
+  "title": "Bộ 2",
+  "groups": [
+    {
+      "image": "l1-02-1.svg",
+      "image_alt": "Một người đàn ông đứng áp điện thoại lên tai, bên cạnh là bàn làm việc có máy tính xách tay và một bức tranh treo trên tường.",
+      "questions": [
+        {
+          "options": [
+            "A man is typing on a laptop computer.",
+            "A man is talking on the phone.",
+            "A man is sitting behind a desk.",
+            "A man is hanging a picture on the wall."
+          ],
+          "answer": 1,
+          "explain": "**A man is talking on the phone.** = Một người đàn ông đang nói chuyện điện thoại.\nCác câu còn lại sai: “typing on a laptop” – máy tính xách tay ở trên bàn nhưng ông ấy không chạm vào; “sitting behind a desk” – ông ấy đang đứng cạnh bàn; “hanging a picture” – bức tranh đã treo sẵn trên tường, không ai đang treo."
+        }
+      ]
+    },
+    {
+      "image": "l1-02-2.svg",
+      "image_alt": "Bốn người ngồi quanh một chiếc bàn họp, tay đặt trên bàn; phía sau là tấm bảng trắng để trống.",
+      "questions": [
+        {
+          "options": [
+            "Some people are standing near a doorway.",
+            "A woman is writing on a whiteboard.",
+            "The people are stacking some chairs.",
+            "Some people are seated around a table."
+          ],
+          "answer": 3,
+          "explain": "**Some people are seated around a table.** = Một số người đang ngồi quanh bàn.\nCác câu còn lại sai: “standing near a doorway” – tất cả đều đang ngồi và không thấy cửa ra vào; “writing on a whiteboard” – có bảng trắng nhưng bảng trống và không ai đứng viết; “stacking some chairs” – mọi người đang ngồi trên ghế chứ không xếp chồng ghế."
+        }
+      ]
+    },
+    {
+      "image": "l1-02-3.svg",
+      "image_alt": "Ba chiếc ô tô đỗ thành một hàng trước một tòa nhà, cửa xe đều đóng và không có người.",
+      "questions": [
+        {
+          "options": [
+            "Some cars are parked in a row.",
+            "A driver is getting out of a vehicle.",
+            "A car door has been left open.",
+            "Some vehicles are waiting at a traffic light."
+          ],
+          "answer": 0,
+          "explain": "**Some cars are parked in a row.** = Mấy chiếc ô tô đang đỗ thành một hàng.\nCác câu còn lại sai: “A driver is getting out” – trong hình không có người nào; “door has been left open” – tất cả cửa xe đều đóng; “waiting at a traffic light” – không có đèn giao thông, các xe đang đỗ chứ không dừng chờ."
+        }
+      ]
+    },
+    {
+      "image": "l1-02-4.svg",
+      "image_alt": "Một người phụ nữ cầm bình tưới bằng hai tay, đang tưới nước cho ba chậu cây đặt trên một chiếc bệ gỗ thấp cạnh cửa sổ.",
+      "questions": [
+        {
+          "options": [
+            "A woman is filling a watering can at a sink.",
+            "A woman is planting a tree outdoors.",
+            "A woman is watering some potted plants.",
+            "A woman is moving a pot onto a shelf."
+          ],
+          "answer": 2,
+          "explain": "**A woman is watering some potted plants.** = Một người phụ nữ đang tưới mấy chậu cây.\nCác câu còn lại sai: “filling a watering can at a sink” – có bình tưới nhưng cô ấy đang nghiêng bình để tưới, không có bồn rửa; “planting a tree” – bẫy từ gần giống **plants** / **planting**, cô ấy không trồng cây và đang ở trong nhà; “moving a pot” – hai tay cô ấy cầm bình tưới, các chậu vẫn nằm yên."
+        }
+      ]
+    },
+    {
+      "image": "l1-02-5.svg",
+      "image_alt": "Một người đàn ông đang bước đi, hai tay ôm một thùng các-tông lớn trước ngực; phía sau là kệ hàng và phía trước là một cánh cửa đóng.",
+      "questions": [
+        {
+          "options": [
+            "A man is sealing a box with tape.",
+            "A man is placing boxes on a shelf.",
+            "A man is pushing a cart through a door.",
+            "A man is carrying a large box."
+          ],
+          "answer": 3,
+          "explain": "**A man is carrying a large box.** = Một người đàn ông đang bê một chiếc thùng lớn.\nCác câu còn lại sai: “sealing a box with tape” – thùng đã dán sẵn, ông ấy đang ôm nó đi chứ không dán băng keo; “placing boxes on a shelf” – kệ ở phía sau lưng, ông ấy đang đi ra xa kệ; “pushing a cart” – trong hình không có xe đẩy và cửa đang đóng."
+        }
+      ]
+    },
+    {
+      "image": "l1-02-6.svg",
+      "image_alt": "Một giá sách lớn bốn tầng xếp kín sách, bên cạnh là một chiếc ghế bành trống.",
+      "questions": [
+        {
+          "options": [
+            "Some books have been piled on the floor.",
+            "The shelves are filled with books.",
+            "A woman is reading in an armchair.",
+            "Some books are being packed into boxes."
+          ],
+          "answer": 1,
+          "explain": "**The shelves are filled with books.** = Các ngăn kệ xếp đầy sách.\nCác câu còn lại sai: “piled on the floor” – sách đều nằm trên kệ, sàn nhà trống; “A woman is reading” – ghế bành không có ai ngồi; “are being packed into boxes” – thể bị động tiếp diễn cần có người đang làm, mà hình không có người và cũng không có thùng."
+        }
+      ]
+    }
+  ]
+}

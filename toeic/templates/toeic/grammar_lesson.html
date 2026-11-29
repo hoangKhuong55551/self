@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load toeic_extras %}
+
+{% block title %}{{ lesson.title }} | Ngữ pháp TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+<div class="tq-reader">
+    <a href="{% url 'toeic:grammar' %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Danh sách bài</a>
+    <div class="d-flex align-items-start gap-3 mt-2 mb-2">
+        <div class="flex-grow-1">
+            <div class="small text-dim">Bài {{ lesson.order }} · {{ lesson.group }}</div>
+            <h2 class="fw-bold mb-1">{{ lesson.title }}</h2>
+            <p class="text-muted mb-0">{{ lesson.summary }}</p>
+        </div>
+        <form method="post" action="{% url 'toeic:grammar_flag' lesson.id %}">
+            {% csrf_token %}<input type="hidden" name="action" value="star">
+            <button class="btn btn-sm {% if progress.starred %}btn-warning{% else %}btn-outline-secondary{% endif %} text-nowrap" title="Gắn sao để xem lại sau">
+                <i class="bi {% if progress.starred %}bi-star-fill{% else %}bi-star{% endif %} me-1"></i>{% if progress.starred %}Đã gắn sao{% else %}Gắn sao{% endif %}
+            </button>
+        </form>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        {% if progress.is_completed %}<span class="badge text-bg-success"><i class="bi bi-check2 me-1"></i>Đã hoàn thành · tốt nhất {{ progress.best_correct }}/{{ progress.total }}</span>
+        {% elif progress.theory_done %}<span class="badge text-bg-warning">Đã học lý thuyết, chưa làm bài tập</span>
+        {% else %}<span class="badge text-bg-secondary">Chưa học</span>{% endif %}
+        <span class="badge text-bg-secondary text-wrap text-start">{{ lesson.exercises|length }} bài tập: {{ counts.mcq }} trắc nghiệm · {{ counts.fill }} điền từ · {{ counts.error }} tìm lỗi · {{ counts.order }} sắp xếp câu</span>
+    </div>
+
+    <div class="card mb-4"><div class="card-body">
+        <div class="small fw-semibold mb-2">Trong bài này</div>
+        <ol class="tq-toc mb-0">
+            {% for s in lesson.sections %}<li><a href="#s{{ forloop.counter }}">{{ s.heading }}</a></li>{% endfor %}
+            <li><a href="#traps">Các bẫy hay gặp</a></li>
+        </ol>
+    </div></div>
+
+    {% for s in lesson.sections %}
+    <section class="tq-section" id="s{{ forloop.counter }}">
+        <h4><span class="tq-section-no">{{ forloop.counter }}</span>{{ s.heading }}</h4>
+        {% include 'toeic/partials/blocks.html' with body=s.body %}
+    </section>
+    {% endfor %}
+
+    <section class="tq-section" id="traps">
+        <h4><span class="tq-section-no is-trap"><i class="bi bi-bug-fill"></i></span>Các bẫy hay gặp</h4>
+        {% for t in lesson.traps %}
+        <div class="tq-trap">
+            <div class="fw-semibold mb-2">{{ forloop.counter }}. {{ t.title|rich }}</div>
+            <div class="tq-trap-line is-wrong"><i class="bi bi-x-circle-fill"></i><span>{{ t.wrong|rich }}</span></div>
+            <div class="tq-trap-line is-right"><i class="bi bi-check-circle-fill"></i><span>{{ t.right|rich }}</span></div>
+            <div class="small text-muted mt-2">{{ t.why|rich }}</div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="card mt-4"><div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3">
+        <div class="flex-grow-1">
+            <div class="fw-semibold">Học xong lý thuyết rồi?</div>
+            <div class="small text-muted">Làm {{ lesson.exercises|length }} bài tập để hoàn thành bài học. Mỗi câu đều có lời giải.</div>
+        </div>
+        <form method="post" action="{% url 'toeic:grammar_flag' lesson.id %}">
+            {% csrf_token %}<input type="hidden" name="action" value="theory">
+            <button class="btn btn-primary px-4">{% if progress.is_completed %}Làm lại bài tập{% else %}Đã học xong, làm bài tập{% endif %} <i class="bi bi-arrow-right ms-1"></i></button>
+        </form>
+    </div></div>
+
+    <div class="d-flex justify-content-between mt-4">
+        {% if prev %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'toeic:grammar_lesson' prev.id %}"><i class="bi bi-arrow-left me-1"></i>{{ prev.title|truncatechars:34 }}</a>{% else %}<span></span>{% endif %}
+        {% if next %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'toeic:grammar_lesson' next.id %}">{{ next.title|truncatechars:34 }}<i class="bi bi-arrow-right ms-1"></i></a>{% endif %}
+    </div>
+</div>
+{% endblock %}

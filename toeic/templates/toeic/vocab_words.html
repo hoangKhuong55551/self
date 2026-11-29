@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if scope == 'hard' %}Từ dễ quên{% else %}Từ đã gắn sao{% endif %} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+<a href="{% url 'toeic:vocab' %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Từ vựng</a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mt-2 mb-3">
+    <div>
+        <h2 class="fw-bold mb-1">{% if scope == 'hard' %}Từ dễ quên{% else %}Từ đã gắn sao{% endif %}</h2>
+        <p class="text-muted mb-0 small">
+            {% if scope == 'hard' %}Từ bạn từng trả lời sai khi ôn. Trả lời đúng 3 lần liên tiếp thì từ sẽ rời khỏi mục này.
+            {% else %}Những từ bạn đánh dấu để xem lại.{% endif %} Hiện có {{ words|length }} từ.
+        </p>
+    </div>
+    {% if words %}<a class="btn btn-primary" href="{% url 'toeic:vocab_review' %}?scope={{ scope }}"><i class="bi bi-arrow-repeat me-1"></i>Ôn các từ này</a>{% endif %}
+</div>
+
+<div class="card"><div class="card-body">
+    {% if words %}
+    {% include 'toeic/partials/word_table.html' %}
+    {% else %}
+    <p class="text-muted text-center py-4 mb-0">{% if scope == 'hard' %}Chưa có từ nào trong mục Dễ quên. Khi ôn tập mà trả lời sai, từ đó sẽ xuất hiện ở đây.{% else %}Bạn chưa gắn sao từ nào. Mở một chủ đề và bấm ngôi sao bên cạnh từ đã học.{% endif %}</p>
+    {% endif %}
+</div></div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

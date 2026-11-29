@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static core_tags %}
+
+{% block title %}{{ topic.title_vi }} | Từ vựng TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+<a href="{% url 'toeic:vocab' %}#{{ topic.section }}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>{{ section.title }}</a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mt-2 mb-3">
+    <div>
+        <div class="small text-dim">Chủ đề {{ topic.order }}</div>
+        <h2 class="fw-bold mb-1">{{ topic.title_vi }}</h2>
+        <p class="text-muted mb-0">{{ topic.title }} · {{ words|length }} từ</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{% url 'toeic:vocab_learn' topic.id %}"><i class="bi bi-collection me-1"></i>{% if learned >= words|length %}Xem lại thẻ từ{% elif learned %}Học tiếp từ chưa học{% else %}Học từ mới{% endif %}</a>
+        <a class="btn btn-outline-primary" href="{% url 'toeic:vocab_review' %}?scope=topic&topic={{ topic.id }}"><i class="bi bi-arrow-repeat me-1"></i>Ôn tập chủ đề này</a>
+    </div>
+</div>
+
+<div class="card mb-4"><div class="card-body">
+    <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Đã học {{ learned }}/{{ words|length }} từ</span><span class="text-dim">{{ percent }}%</span></div>
+    <div class="tq-progress-bar"><span style="width: {{ percent|css_pct }}%"></span></div>
+</div></div>
+
+<div class="card"><div class="card-body">
+    {% include 'toeic/partials/word_table.html' %}
+</div></div>
+
+<div class="d-flex justify-content-between mt-4">
+    {% if prev %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'toeic:vocab_topic' prev.id %}"><i class="bi bi-arrow-left me-1"></i>{{ prev.title_vi|truncatechars:30 }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'toeic:vocab_topic' next.id %}">{{ next.title_vi|truncatechars:30 }}<i class="bi bi-arrow-right ms-1"></i></a>{% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

@@ -1,0 +1,141 @@
+{
+  "id": "l4-05",
+  "part": 4,
+  "title": "Bộ 5 · Nâng cao",
+  "groups": [
+    {
+      "title": "Bản tin kinh doanh địa phương",
+      "audio": [
+        {"s": "M", "text": "In local business news, Halden Motors confirmed today that it will build its new electric-vehicle battery plant just outside Westbrook, ending months of speculation."},
+        {"s": "M", "text": "The company had also been considering sites in two neighboring states, but a spokesperson said Westbrook's rail connections and its technical college tipped the balance. Construction is due to begin in the spring, and the plant is expected to employ around nine hundred people once it's fully operational."},
+        {"s": "M", "text": "Not everyone is celebrating, however. Residents near the site have raised concerns about increased truck traffic, and the city council will hold a public hearing on the matter next Tuesday evening. We'll bring you coverage of that meeting as it happens."}
+      ],
+      "questions": [
+        {
+          "q": "What is the news report mainly about?",
+          "options": ["The launch of an electric vehicle", "The expansion of a technical college", "A merger between two companies", "The location chosen for a new factory"],
+          "answer": 3,
+          "explain": "“…Halden Motors confirmed today that it will build its new electric-vehicle battery plant just outside Westbrook, ending months of speculation.” “Plant” ở đây là nhà máy (= “factory”), và tin chính là công ty đã chốt địa điểm. Bẫy: “the launch of an electric vehicle” bám vào “electric-vehicle”, nhưng đó chỉ là từ bổ nghĩa cho nhà máy pin; trường cao đẳng là một lý do chọn địa điểm.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the report, why was Westbrook selected?",
+          "options": ["It offered the company lower taxes", "It has useful transport links and a training institution", "It already has nine hundred trained workers", "It is located between two neighboring states"],
+          "answer": 1,
+          "explain": "“…Westbrook's rail connections and its technical college tipped the balance.” “Tip the balance” = là yếu tố quyết định. Đường sắt = “transport links”, trường cao đẳng kỹ thuật = “a training institution”. Bẫy: “nine hundred trained workers” – chín trăm là số việc làm nhà máy sẽ tạo ra sau này; “two neighboring states” là những nơi cạnh tranh đã bị loại.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will take place next Tuesday?",
+          "options": ["The start of construction", "A job fair for residents", "A meeting open to the community", "The closing of a road to trucks"],
+          "answer": 2,
+          "explain": "“…the city council will hold a public hearing on the matter next Tuesday evening.” “Public hearing” là buổi điều trần công khai mà người dân được dự = “a meeting open to the community”. Bẫy: “the start of construction” – việc xây dựng bắt đầu vào mùa xuân (“due to begin in the spring”); xe tải là điều dân lo ngại chứ chưa có lệnh cấm đường nào.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Trích cuộc họp: siết chi phí công tác",
+      "audio": [
+        {"s": "W", "text": "Thanks for joining on short notice. I'll get straight to the point."},
+        {"s": "W", "text": "Travel spending is up forty percent on last year, and it isn't because we're traveling more. It's because bookings are being made at the last minute. A flight to Singapore booked three days ahead costs nearly double what it does three weeks ahead. That's money we could be putting into product development."},
+        {"s": "W", "text": "So, from the first of July, any trip not booked at least fourteen days in advance will need written approval from a department head. I know emergencies come up. I've had a few myself. But they should be the exception."},
+        {"s": "W", "text": "Giorgio will now walk you through the new booking tool."}
+      ],
+      "questions": [
+        {
+          "q": "According to the speaker, why have travel costs risen?",
+          "options": ["Reservations are being made too late", "Employees are taking more trips", "A new route to Singapore was added", "Product development requires more travel"],
+          "answer": 0,
+          "explain": "“…it isn't because we're traveling more. It's because bookings are being made at the last minute.” Đặt chỗ sát ngày = “reservations are being made too late”. Bẫy: “employees are taking more trips” bị chính người nói phủ định bằng cấu trúc “it isn't because… It's because…” – nghe được “traveling more” mà bỏ qua “isn't” là sai ngay.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will be required starting on July 1?",
+          "options": ["A fourteen-day limit on the length of trips", "A written report after every trip", "Authorization for trips arranged on short notice", "Approval for all international travel"],
+          "answer": 2,
+          "explain": "“…any trip not booked at least fourteen days in advance will need written approval from a department head.” Chuyến đi đặt trước chưa đủ mười bốn ngày = “arranged on short notice”; “written approval” = “authorization”. Bẫy: “a fourteen-day limit on the length of trips” – mười bốn ngày là thời hạn đặt trước, không phải độ dài chuyến đi; và chỉ chuyến đặt muộn mới cần duyệt, không phải mọi chuyến quốc tế.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why does the speaker say, \"I've had a few myself\"?",
+          "options": ["To admit that she caused the problem", "To show she understands the listeners' situation", "To request an exception for her own trips", "To describe a recent trip to Singapore"],
+          "answer": 1,
+          "explain": "Ngay trước đó: “I know emergencies come up.” – “a few” là “a few emergencies”. Bà thừa nhận chính mình cũng từng gặp việc gấp, để người nghe thấy quy định mới không xuất phát từ sự thiếu thông cảm. Rồi bà quay lại ý chính: “But they should be the exception.” Bẫy: “request an exception for her own trips” mượn từ “exception”, nhưng bà đang nói việc gấp phải là ngoại lệ hiếm hoi đối với mọi người.",
+          "tag": "intention"
+        }
+      ]
+    },
+    {
+      "title": "Phát thanh: thay đổi lịch lễ hội hải sản",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Four-Day Forecast — Port Ellery",
+          "text": "Day | Weather | High\nThursday | Sunny | 24°C\nFriday | Cloudy | 21°C\nSaturday | Heavy rain | 17°C\nSunday | Partly sunny | 22°C"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "You're listening to Coast FM, and I have an update for everyone planning to attend this year's Port Ellery Seafood Festival."},
+        {"s": "W", "text": "As you may have heard, the festival was originally going to run for two days this weekend. However, after looking at the forecast, the organizers have decided to cancel the day when heavy rain is expected and extend the hours on the remaining day until ten P.M. instead."},
+        {"s": "W", "text": "Tickets for the canceled day will be accepted on the other day, or you can request a refund online."},
+        {"s": "W", "text": "One more thing: parking at the harbor is extremely limited, so the organizers are urging visitors to use the park-and-ride service from Mason Street."}
+      ],
+      "questions": [
+        {
+          "q": "What is the broadcast mainly about?",
+          "options": ["A change to an event's schedule", "The opening of a seafood restaurant", "A harbor construction project", "A new parking regulation"],
+          "answer": 0,
+          "explain": "“…I have an update for everyone planning to attend this year's Port Ellery Seafood Festival”, sau đó là tin lễ hội bỏ một ngày và kéo dài giờ của ngày còn lại – tức thay đổi lịch của một sự kiện. Bẫy: “a new parking regulation” – chỗ đỗ xe chỉ là lời nhắn thêm ở cuối (“One more thing”), và đó là lời khuyên chứ không phải quy định mới.",
+          "tag": "gist"
+        },
+        {
+          "q": "Look at the graphic. On which day will the festival be held?",
+          "options": ["Thursday", "Friday", "Saturday", "Sunday"],
+          "answer": 3,
+          "explain": "Lễ hội vốn diễn ra “for two days this weekend”, tức thứ Bảy và Chủ nhật. Ban tổ chức “cancel the day when heavy rain is expected” – theo bảng dự báo, ngày mưa to là Saturday. Ngày còn lại (“the remaining day”) là Sunday. Bẫy: “Saturday” là ngày duy nhất tìm thấy ngay khi dò chữ “heavy rain” trên bảng, nhưng đó lại là ngày bị hủy; Thursday nắng đẹp nhất nhưng không thuộc cuối tuần.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What are visitors encouraged to do?",
+          "options": ["Arrive before ten P.M.", "Leave their cars elsewhere and ride to the site", "Request refunds at the harbor", "Buy new tickets in advance"],
+          "answer": 1,
+          "explain": "“…the organizers are urging visitors to use the park-and-ride service from Mason Street.” “Park-and-ride” là dịch vụ gửi xe ở một bãi xa rồi đi xe đưa đón đến nơi = “leave their cars elsewhere and ride to the site”; “urging” = “encouraged”. Bẫy: “request refunds at the harbor” – hoàn tiền thực hiện trực tuyến (“online”), còn bến cảng là nơi thiếu chỗ đỗ; vé cũ vẫn dùng được nên không cần mua vé mới.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Tin nhắn thoại của kiến trúc sư",
+      "audio": [
+        {"s": "M", "text": "Hello, Ms. Brandt. This is Leon Achterberg from Corvin Architects, returning your call about the library renovation."},
+        {"s": "M", "text": "I've read through the city's revised requirements, and I have to be honest: adding a second reading room within the current budget is going to be a challenge. That said, I don't think it's impossible. If we kept the existing staircase instead of replacing it, we'd free up enough funds to cover most of the extra work."},
+        {"s": "M", "text": "I'd rather show you than describe it over the phone, so I've asked my assistant to send you two alternative drawings by the end of the day."},
+        {"s": "M", "text": "Could we meet on Thursday to go over them? I'm free any time after one."}
+      ],
+      "questions": [
+        {
+          "q": "What project is the speaker calling about?",
+          "options": ["The opening of a new library branch", "The design of a city hall", "The remodeling of a public building", "The sale of some property"],
+          "answer": 2,
+          "explain": "“…returning your call about the library renovation.” “Renovation” = cải tạo = “remodeling”, và thư viện là “a public building”. Bẫy: “the opening of a new library branch” có từ “library” nhưng bài nói về cải tạo thư viện hiện có (giữ “the existing staircase”), không mở chi nhánh; “city” chỉ xuất hiện trong “the city's revised requirements”.",
+          "tag": "gist"
+        },
+        {
+          "q": "How does the speaker suggest saving money?",
+          "options": ["By canceling the second reading room", "By using cheaper materials", "By asking the city for more funds", "By keeping an original feature of the building"],
+          "answer": 3,
+          "explain": "“If we kept the existing staircase instead of replacing it, we'd free up enough funds to cover most of the extra work.” Giữ lại cầu thang hiện có = “keeping an original feature of the building”; “free up funds” = dôi ra tiền. Bẫy: “canceling the second reading room” – phòng đọc thứ hai chính là hạng mục ông đang tìm cách thực hiện (“I don't think it's impossible”), không phải thứ bị cắt.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will the listener receive by the end of the day?",
+          "options": ["Some design plans", "A revised budget", "A list of requirements", "A meeting invitation"],
+          "answer": 0,
+          "explain": "“…I've asked my assistant to send you two alternative drawings by the end of the day.” Bản vẽ phương án = “design plans”. Bẫy: “a list of requirements” – bản yêu cầu sửa đổi là do thành phố đưa ra và người nói đã đọc rồi; “a revised budget” ghép “revised” với “budget”, hai từ có trong bài nhưng thuộc hai cụm khác nhau (“revised requirements”, “current budget”).",
+          "tag": "detail"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "part": 5,
+  "groups": [
+    {
+      "questions": [
+        {
+          "q": "Mr. Tsegaye will give a brief ___ of the new software at Monday's staff meeting.",
+          "options": [
+            "demonstrate",
+            "demonstration",
+            "demonstrated",
+            "demonstrative"
+          ],
+          "answer": 1,
+          "explain": "Câu nói ông Tsegaye sẽ có một buổi giới thiệu ngắn về phần mềm mới tại cuộc họp nhân viên thứ Hai. Chỗ trống đứng sau mạo từ **a** và tính từ **brief**, trước giới từ **of**, nên phải là danh từ: **demonstration** (buổi trình diễn, hướng dẫn cách dùng). **demonstrative** dễ bị chọn nhầm vì đuôi -ive trông lạ, nhưng đó là tính từ; **demonstrate** là động từ nên không thể làm tân ngữ của **give**.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Ms. Velasquez prefers to prepare the quarterly budget ___ rather than assign it to her staff.",
+          "options": [
+            "she",
+            "her",
+            "herself",
+            "hers"
+          ],
+          "answer": 2,
+          "explain": "Câu nói bà Velasquez thích tự mình lập ngân sách quý hơn là giao cho nhân viên. Câu đã đủ chủ ngữ (**Ms. Velasquez**), động từ (**prepare**) và tân ngữ (**the quarterly budget**), nên chỗ trống chỉ có thể là đại từ phản thân dùng để nhấn mạnh rằng chính chủ ngữ làm việc đó: **herself** (tự bà ấy); vế **rather than assign it to her staff** xác nhận nghĩa này. **her** là bẫy vì cũng đứng được sau động từ, nhưng ở đây tân ngữ đã có rồi; **hers** là đại từ sở hữu (của bà ấy), không hợp nghĩa.",
+          "tag": "pronoun"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The pharmacy on Arbor Street is open ___ 8 A.M. until 9 P.M. every day.",
+          "options": [
+            "from",
+            "at",
+            "since",
+            "during"
+          ],
+          "answer": 0,
+          "explain": "Câu nói hiệu thuốc trên phố Arbor mở cửa từ 8 giờ sáng đến 9 giờ tối mỗi ngày. Dấu hiệu là **until 9 P.M.**: cặp **from ... until/to ...** diễn tả khoảng thời gian từ lúc bắt đầu đến lúc kết thúc. **at** đi được với giờ (at 8 A.M.) nhưng chỉ một thời điểm, không ghép với **until** để tạo thành khoảng; **since** cần thì hoàn thành và chỉ mốc trong quá khứ kéo đến hiện tại.",
+          "tag": "preposition"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Last quarter, Calverton Foods ___ three new stores in the northern region.",
+          "options": [
+            "opens",
+            "has opened",
+            "will open",
+            "opened"
+          ],
+          "answer": 3,
+          "explain": "Câu nói quý trước Calverton Foods đã mở ba cửa hàng mới ở khu vực phía bắc. **Last quarter** là mốc thời gian đã kết thúc trong quá khứ nên động từ chia quá khứ đơn: **opened**. **has opened** là bẫy phổ biến nhất: thì hiện tại hoàn thành không đi với trạng ngữ chỉ thời điểm quá khứ xác định như last quarter, yesterday, in 2020.",
+          "tag": "tense"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Please ___ the attached form and return it to the human resources office by June 3.",
+          "options": [
+            "complete",
+            "attend",
+            "respond",
+            "apply"
+          ],
+          "answer": 0,
+          "explain": "Câu yêu cầu điền vào mẫu đơn đính kèm rồi gửi lại phòng nhân sự trước ngày 3 tháng Sáu. Tân ngữ là **the attached form**, và **complete a form** (điền đầy đủ một mẫu đơn) là cụm quen thuộc trong thư từ công việc. **respond** và **apply** hợp ngữ cảnh giấy tờ nhưng là nội động từ, phải có giới từ (respond to, apply for) chứ không nhận tân ngữ trực tiếp; **attend** là tham dự một sự kiện.",
+          "tag": "vocabulary"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "All laboratory equipment must be cleaned ___ after each use.",
+          "options": [
+            "thorough",
+            "thoroughness",
+            "thoroughly",
+            "more thorough"
+          ],
+          "answer": 2,
+          "explain": "Câu nói mọi thiết bị phòng thí nghiệm phải được làm sạch kỹ lưỡng sau mỗi lần sử dụng. Cụm bị động **must be cleaned** đã đủ thành phần, nên chỗ trống là trạng từ bổ nghĩa cho động từ **cleaned**: **thoroughly**. **thorough** là tính từ, chỉ bổ nghĩa cho danh từ (a thorough cleaning); **more thorough** vẫn là tính từ ở dạng so sánh nên cũng sai vị trí.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "___ the elevator is being repaired, visitors should use the stairs near the north entrance.",
+          "options": [
+            "During",
+            "Despite",
+            "Meanwhile",
+            "While"
+          ],
+          "answer": 3,
+          "explain": "Câu nói trong lúc thang máy đang được sửa, khách nên dùng cầu thang gần lối vào phía bắc. Sau chỗ trống là một mệnh đề đủ chủ ngữ và động từ (**the elevator is being repaired**) nên cần liên từ: **While** (trong khi). **During** cùng nghĩa nhưng là giới từ, chỉ đi với danh từ (during the repair); **Meanwhile** là trạng từ, đứng đầu một câu độc lập chứ không nối hai mệnh đề.",
+          "tag": "conjunction"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Each of the applicants ___ required to bring two forms of identification to the interview.",
+          "options": [
+            "are",
+            "is",
+            "were",
+            "being"
+          ],
+          "answer": 1,
+          "explain": "Câu nói mỗi ứng viên đều phải mang hai loại giấy tờ tùy thân đến buổi phỏng vấn. Chủ ngữ thật là **Each** (mỗi người), luôn là số ít, còn **of the applicants** chỉ là cụm bổ nghĩa; vì vậy động từ là **is**. **are** là bẫy do danh từ số nhiều **applicants** đứng ngay trước chỗ trống. **being** không phải động từ chia thì nên câu sẽ thiếu động từ chính.",
+          "tag": "agreement"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Passengers are asked to keep their seat belts ___ while the aircraft is taxiing.",
+          "options": [
+            "fasten",
+            "fastener",
+            "fastened",
+            "fastening"
+          ],
+          "answer": 2,
+          "explain": "Câu nói hành khách được yêu cầu thắt dây an toàn trong lúc máy bay lăn bánh. Cấu trúc **keep + tân ngữ + bổ ngữ** (giữ cái gì ở trạng thái nào): dây an toàn là thứ được cài lại (bị động), nên bổ ngữ là quá khứ phân từ **fastened**. **fastening** là phân từ chủ động, sẽ mang nghĩa dây an toàn đang tự đi cài thứ khác; **fasten** là động từ nguyên mẫu, không làm bổ ngữ sau **keep** được; **fastener** là danh từ chỉ cái khóa cài.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The outdoor concert was postponed ___ the forecast of heavy rain.",
+          "options": [
+            "due to",
+            "because",
+            "in spite",
+            "as"
+          ],
+          "answer": 0,
+          "explain": "Câu nói buổi hòa nhạc ngoài trời bị hoãn do dự báo có mưa lớn. Sau chỗ trống là một cụm danh từ (**the forecast of heavy rain**), không có động từ, nên cần giới từ chỉ nguyên nhân: **due to**. **because** đúng nghĩa nhưng là liên từ, phải theo sau bằng mệnh đề (because heavy rain was forecast) hoặc dùng **because of**; **in spite** thiếu **of** và lại mang nghĩa nhượng bộ, trái logic vì mưa lớn chính là lý do hoãn.",
+          "tag": "preposition"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Tickets purchased online are not ___, but they may be exchanged for another date.",
+          "options": [
+            "capable",
+            "reliable",
+            "available",
+            "refundable"
+          ],
+          "answer": 3,
+          "explain": "Câu nói vé mua trực tuyến không được hoàn tiền nhưng có thể đổi sang ngày khác. Liên từ **but** đặt hai khả năng đối lập nhau: không làm được điều này nhưng làm được điều kia (**exchanged**). Đối lập tự nhiên với đổi vé là hoàn tiền: **refundable**. **available** là bẫy vì hay đi với **tickets**, nhưng vé đã được mua rồi (**purchased online**) thì không thể nói là không có sẵn.",
+          "tag": "vocabulary"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The city council is ___ of the plan to build a pedestrian bridge over the Marne River.",
+          "options": [
+            "support",
+            "supportive",
+            "supporter",
+            "supportively"
+          ],
+          "answer": 1,
+          "explain": "Câu nói hội đồng thành phố ủng hộ kế hoạch xây cầu đi bộ bắc qua sông Marne. Sau động từ **is** và trước giới từ **of** cần một tính từ làm bổ ngữ: **be supportive of** (ủng hộ, có thái độ tán thành). **supporter** là bẫy vì cũng đi với **of**, nhưng là danh từ đếm được số ít nên phải có mạo từ (is a supporter of). **support** làm động từ thì không đứng sau **is** ở dạng nguyên mẫu; **supportively** là trạng từ.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The annual safety inspection ___ by an independent engineer next Tuesday.",
+          "options": [
+            "will perform",
+            "will be performed",
+            "was performed",
+            "has performed"
+          ],
+          "answer": 1,
+          "explain": "Câu nói đợt kiểm tra an toàn hằng năm sẽ do một kỹ sư độc lập thực hiện vào thứ Ba tới. Có hai dấu hiệu: **by an independent engineer** cho thấy chủ ngữ **inspection** là thứ được thực hiện (bị động), và **next Tuesday** đòi hỏi thì tương lai. Chỉ **will be performed** thỏa cả hai. **will perform** đúng thì nhưng là chủ động và thiếu tân ngữ; **was performed** đúng thể bị động nhưng sai thì.",
+          "tag": "voice"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "___ employee who works on the factory floor must wear protective glasses.",
+          "options": [
+            "All",
+            "Few",
+            "Most",
+            "Every"
+          ],
+          "answer": 3,
+          "explain": "Câu nói mọi nhân viên làm việc trong xưởng đều phải đeo kính bảo hộ. Danh từ **employee** ở số ít và động từ **works** cũng chia số ít, nên cần từ hạn định đi với danh từ đếm được số ít: **Every**. **All** cùng nghĩa nhưng phải đi với danh từ số nhiều (All employees who work); **Few** và **Most** cũng đòi hỏi danh từ số nhiều.",
+          "tag": "determiner"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Customers may pay ___ by credit card or by bank transfer.",
+          "options": [
+            "either",
+            "both",
+            "neither",
+            "not only"
+          ],
+          "answer": 0,
+          "explain": "Câu nói khách hàng có thể thanh toán bằng thẻ tín dụng hoặc bằng chuyển khoản. Dấu hiệu là **or** ở giữa hai cụm **by credit card** và **by bank transfer**: cặp liên từ tương quan **either ... or ...** (hoặc ... hoặc ...). **both** phải đi với **and**; **neither** đi với **nor** và mang nghĩa phủ định; **not only** đi với **but also**.",
+          "tag": "conjunction"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Ms. Garland explained the new return policy ___ enough that no one needed to ask any questions.",
+          "options": [
+            "clarity",
+            "clear",
+            "clearly",
+            "clarify"
+          ],
+          "answer": 2,
+          "explain": "Câu nói bà Garland giải thích chính sách đổi trả mới rõ ràng đến mức không ai cần hỏi thêm. Động từ **explained** đã có tân ngữ **the new return policy**, nên chỗ trống là trạng từ chỉ cách thức giải thích: **clearly**; **enough** đứng sau trạng từ để chỉ mức độ (clearly enough that...). **clear** là bẫy vì **clear enough** là cụm quen tai, nhưng tính từ chỉ dùng khi miêu tả danh từ (the policy was clear enough), còn ở đây từ cần điền bổ nghĩa cho động từ.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The marketing team will ___ a survey to find out why customers cancel their subscriptions.",
+          "options": [
+            "conduct",
+            "inquire",
+            "operate",
+            "proceed"
+          ],
+          "answer": 0,
+          "explain": "Câu nói nhóm tiếp thị sẽ tiến hành một cuộc khảo sát để tìm hiểu vì sao khách hàng hủy gói đăng ký. **conduct a survey** (tiến hành khảo sát) là kết hợp từ cố định, tương tự conduct research, conduct an interview. **inquire** gần nghĩa hỏi han nhưng là nội động từ (inquire about something), không nhận **a survey** làm tân ngữ; **operate** dùng với máy móc, doanh nghiệp; **proceed** cũng là nội động từ.",
+          "tag": "collocation"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Renovation of the lobby is expected to be finished ___ the end of the month.",
+          "options": [
+            "until",
+            "on",
+            "by",
+            "since"
+          ],
+          "answer": 2,
+          "explain": "Câu nói việc cải tạo sảnh dự kiến hoàn tất chậm nhất vào cuối tháng. **be finished** là hành động xảy ra một lần và có hạn chót, nên dùng **by** (trước hoặc đúng vào thời điểm đó). **until** là bẫy kinh điển: nó diễn tả một trạng thái kéo dài liên tục đến một mốc (The lobby will be closed until the end of the month), không dùng cho việc hoàn thành trước hạn.",
+          "tag": "preposition"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Mr. Iwata was ___ to learn that his proposal had been selected by the board.",
+          "options": [
+            "delight",
+            "delighting",
+            "delightful",
+            "delighted"
+          ],
+          "answer": 3,
+          "explain": "Câu nói ông Iwata rất vui mừng khi biết đề xuất của mình được hội đồng quản trị chọn. Chủ ngữ là người và câu mô tả cảm xúc của người đó, nên dùng tính từ đuôi -ed: **delighted** (cảm thấy vui mừng), thường đi với **to + động từ**. **delightful** là bẫy lớn nhất: nó tả người hay vật đem lại niềm vui cho người khác (a delightful evening), nếu dùng ở đây câu sẽ thành ông Iwata dễ mến.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Since the new manager took over, customer complaints ___ by nearly half.",
+          "options": [
+            "fall",
+            "have fallen",
+            "had fallen",
+            "will fall"
+          ],
+          "answer": 1,
+          "explain": "Câu nói từ khi quản lý mới tiếp nhận công việc, số khiếu nại của khách hàng đã giảm gần một nửa. Mệnh đề **Since + quá khứ đơn** (**took over**) nêu mốc bắt đầu, còn mệnh đề chính diễn tả kết quả kéo dài từ mốc đó đến hiện tại nên dùng hiện tại hoàn thành: **have fallen**. **had fallen** là quá khứ hoàn thành, chỉ việc xảy ra trước một mốc quá khứ khác, tức trước cả khi quản lý mới nhận việc, trái với nghĩa của câu.",
+          "tag": "tense"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Mr. Danjuma arrived at the convention center early ___ he could test the sound equipment before the audience came in.",
+          "options": [
+            "so that",
+            "in order",
+            "due to",
+            "as if"
+          ],
+          "answer": 0,
+          "explain": "Câu nói ông Danjuma đến trung tâm hội nghị sớm để có thể thử thiết bị âm thanh trước khi khán giả vào. Sau chỗ trống là mệnh đề có **could** (**he could test**), dấu hiệu của mệnh đề chỉ mục đích, nên dùng liên từ **so that** (để mà). **in order** là bẫy vì cũng chỉ mục đích, nhưng phải viết **in order to test** hoặc **in order that**; **due to** là giới từ chỉ nguyên nhân, đi với danh từ; **as if** (như thể) không hợp nghĩa.",
+          "tag": "conjunction"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The survey results ___ that most customers prefer to shop online in the evening.",
+          "options": [
+            "instruct",
+            "appoint",
+            "inquire",
+            "indicate"
+          ],
+          "answer": 3,
+          "explain": "Câu nói kết quả khảo sát cho thấy phần lớn khách hàng thích mua sắm trực tuyến vào buổi tối. Chủ ngữ là **results** và theo sau là mệnh đề **that**, nên cần động từ nghĩa là cho thấy, chỉ ra: **indicate that**. **inquire** là bẫy vì gắn với khảo sát, hỏi han, nhưng người hỏi phải là người (customers inquire about...), không phải kết quả, và nó không đi với mệnh đề **that**. **instruct** là hướng dẫn, ra lệnh cho ai; **appoint** là bổ nhiệm.",
+          "tag": "vocabulary"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Employees must obtain written ___ from their supervisor before working overtime.",
+          "options": [
+            "authorize",
+            "authorization",
+            "authorized",
+            "authoritative"
+          ],
+          "answer": 1,
+          "explain": "Câu nói nhân viên phải có sự cho phép bằng văn bản của cấp trên trước khi làm thêm giờ. Động từ **obtain** cần một tân ngữ là danh từ, và **written** là tính từ bổ nghĩa cho danh từ đó: **written authorization** (giấy phép, sự chấp thuận bằng văn bản). **authorized** là bẫy vì đuôi -ed giống **written**, nhưng hai phân từ đứng cạnh nhau thì câu vẫn thiếu danh từ làm tân ngữ. **authoritative** là tính từ nghĩa là có thẩm quyền, đáng tin cậy.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "___ the terms of the lease, tenants are responsible for minor repairs.",
+          "options": [
+            "Among",
+            "Onto",
+            "Under",
+            "Between"
+          ],
+          "answer": 2,
+          "explain": "Câu nói theo các điều khoản của hợp đồng thuê, người thuê chịu trách nhiệm về những sửa chữa nhỏ. **under the terms of** (theo điều khoản của) là cụm cố định trong văn bản pháp lý, giống under the contract, under the agreement. **Among** là bẫy vì có thể hiểu là trong số các điều khoản, nhưng khi đó câu phải nêu một điều khoản cụ thể chứ không nêu nghĩa vụ của người thuê.",
+          "tag": "preposition"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Although the two printers look similar, their operating costs are ___ different.",
+          "options": [
+            "considerably",
+            "considerable",
+            "consideration",
+            "considering"
+          ],
+          "answer": 0,
+          "explain": "Câu nói tuy hai máy in trông giống nhau, chi phí vận hành của chúng lại khác nhau đáng kể. Sau **are** đã có tính từ **different** làm bổ ngữ, nên chỗ trống là trạng từ chỉ mức độ bổ nghĩa cho tính từ đó: **considerably**. **considerable** là bẫy vì đứng ngay sau **are**, nhưng hai tính từ không đứng liền nhau theo kiểu này; tính từ chỉ bổ nghĩa cho danh từ (a considerable difference).",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Because of a scheduling ___, the product launch and the board meeting were set for the same morning.",
+          "options": [
+            "contrast",
+            "conflict",
+            "dispute",
+            "opposition"
+          ],
+          "answer": 1,
+          "explain": "Câu nói do trùng lịch, buổi ra mắt sản phẩm và cuộc họp hội đồng quản trị bị xếp vào cùng một buổi sáng. **a scheduling conflict** là cụm cố định chỉ việc hai sự kiện bị xếp trùng thời gian; vế sau (**set for the same morning**) mô tả đúng tình huống đó. **dispute** là bẫy vì cũng dịch là xung đột, nhưng nó chỉ sự tranh cãi giữa người với người (a pay dispute). **contrast** là sự tương phản; **opposition** là sự phản đối.",
+          "tag": "collocation"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "The contract will be renewed automatically ___ either party gives written notice thirty days in advance.",
+          "options": [
+            "except",
+            "without",
+            "otherwise",
+            "unless"
+          ],
+          "answer": 3,
+          "explain": "Câu nói hợp đồng sẽ tự động gia hạn trừ khi một trong hai bên gửi thông báo bằng văn bản trước ba mươi ngày. Sau chỗ trống là mệnh đề (**either party gives written notice**) nêu điều kiện duy nhất khiến việc gia hạn không xảy ra, nên dùng liên từ **unless** (= if ... not). **without** gần nghĩa nhưng là giới từ, phải đi với danh từ hoặc V-ing (without written notice); **otherwise** là trạng từ; **except** không nối trực tiếp một mệnh đề như vậy.",
+          "tag": "conjunction"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "All data provided by survey participants will be kept strictly ___.",
+          "options": [
+            "confidence",
+            "confident",
+            "confidential",
+            "confidentially"
+          ],
+          "answer": 2,
+          "explain": "Câu nói mọi dữ liệu do người tham gia khảo sát cung cấp sẽ được giữ bí mật tuyệt đối. Cấu trúc **keep + tân ngữ + tính từ** ở dạng bị động thành **be kept + tính từ**, và trạng từ **strictly** bổ nghĩa cho tính từ đó: **confidential** (bảo mật). **confidentially** là bẫy vì đứng sau một trạng từ khác, nhưng **kept** cần một tính từ làm bổ ngữ. **confident** là tự tin, chỉ dùng cho người.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Ms. Sorvino had the contract ___ by a lawyer before she signed it.",
+          "options": [
+            "reviewed",
+            "review",
+            "reviewing",
+            "to review"
+          ],
+          "answer": 0,
+          "explain": "Câu nói bà Sorvino đã nhờ luật sư xem xét bản hợp đồng trước khi ký. Đây là cấu trúc nhờ vả bị động **have + vật + quá khứ phân từ** (có cái gì được ai làm cho); **by a lawyer** xác nhận hợp đồng là thứ được xem xét, nên dùng **reviewed**. **review** là bẫy vì cấu trúc chủ động **have + người + động từ nguyên mẫu** (had a lawyer review the contract) trông rất giống, nhưng ở đây tân ngữ là vật.",
+          "tag": "voice"
+        }
+      ]
+    },
+    {
+      "questions": [
+        {
+          "q": "Mr. Penhale's promotion is ___ on his completing the management training course.",
+          "options": [
+            "eventual",
+            "liable",
+            "contingent",
+            "subject"
+          ],
+          "answer": 2,
+          "explain": "Câu nói việc thăng chức của ông Penhale tùy thuộc vào việc ông hoàn thành khóa đào tạo quản lý. Dấu hiệu là giới từ **on** sau chỗ trống: **be contingent on** nghĩa là phụ thuộc vào, chỉ xảy ra nếu điều kiện nào đó được đáp ứng. **subject** là bẫy mạnh nhất vì cùng nghĩa, nhưng nó đi với **to** (subject to approval). **liable** đi với **for** hoặc **to**; **eventual** (sau cùng) không đi với giới từ nào ở đây.",
+          "tag": "vocabulary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ exam.title }} | TOEIC{% endblock %}
+
+{% block content %}
+<div class="tq-exam" data-toeic="test" data-test="{{ exam.id }}" data-mode="{{ mode }}" data-submit="{% url 'toeic:test_take' exam.id %}" data-images="{% static 'toeic/p1/' %}">
+    <div class="tq-exam-bar">
+        <a href="{% url 'toeic:tests' %}" class="btn btn-sm btn-outline-secondary" title="Thoát, bài làm vẫn được giữ trên máy này"><i class="bi bi-x-lg"></i></a>
+        <div class="min-w-0">
+            <div class="fw-semibold text-truncate">{{ exam.title }} · {% if mode == 'exam' %}thi thật{% else %}luyện tự do{% endif %}</div>
+            <div class="small text-dim" data-role="phase"></div>
+        </div>
+        <div class="ms-auto text-end">
+            <div class="tq-clock" data-role="clock">0:00</div>
+            <div class="small text-dim">Đã trả lời <span data-role="answered">0/{{ exam.count }}</span></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-success" data-act="ask-submit">Nộp bài</button>
+    </div>
+
+    <div class="alert alert-warning" data-role="confirm" hidden>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="flex-grow-1" data-role="confirm-text"></span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-act="cancel-submit">Làm tiếp</button>
+            <button type="button" class="btn btn-sm btn-success" data-act="submit">Nộp bài</button>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-9"><div class="card"><div class="card-body" data-role="body"></div></div></div>
+        <div class="col-lg-3">
+            <div class="card tq-palette-card"><div class="card-body">
+                <div class="small fw-semibold mb-2">Bảng câu hỏi</div>
+                <div class="tq-palette" data-role="palette"></div>
+                <div class="small text-dim mt-2">Ô có màu là câu đã trả lời.</div>
+            </div></div>
+        </div>
+    </div>
+</div>
+{{ groups|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

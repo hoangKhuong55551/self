@@ -1,0 +1,858 @@
+{
+  "part": 7,
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Text-message chain",
+          "text": "Tomas Ilves (8:42 A.M.): Good morning, Priya. I'm at the print shop picking up the brochures for the trade fair, but they've only printed 300. Didn't we order 500?\nPriya Raman (8:44 A.M.): We did. I have the confirmation right here. Can they print the rest today?\nTomas Ilves (8:47 A.M.): They say the other 200 can be ready by 4:00 P.M., at no extra charge.\nPriya Raman (8:48 A.M.): That works. The fair doesn't open until tomorrow morning anyway.\nTomas Ilves (8:49 A.M.): Great. I'll take these to the office now and come back for the others this afternoon."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Ilves contact Ms. Raman?",
+          "options": [
+            "To ask for directions to a print shop",
+            "To request a change to a brochure's design",
+            "To verify the quantity of an order",
+            "To report that a trade fair has been postponed"
+          ],
+          "answer": 2,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “they've only printed 300. Didn't we order 500?” Ông Ilves thấy số tờ rơi in ra ít hơn mình nhớ nên hỏi lại bà Raman để xác nhận số lượng đã đặt, tức “verify the quantity of an order”. Phương án về hội chợ bị hoãn dùng lại từ “trade fair”, nhưng hội chợ vẫn mở vào sáng mai (“The fair doesn't open until tomorrow morning”), không hề đổi lịch."
+        },
+        {
+          "q": "At 8:48 A.M., what does Ms. Raman most likely mean when she writes, \"That works\"?",
+          "options": [
+            "Receiving the remaining brochures in the afternoon is acceptable",
+            "The printing machine has been repaired",
+            "The additional fee is reasonable",
+            "The brochures look attractive"
+          ],
+          "answer": 0,
+          "tag": "intention",
+          "explain": "“That works” nghĩa là “như vậy được”. Nó đáp lại tin “the other 200 can be ready by 4:00 P.M.”, và bà giải thích ngay: “The fair doesn't open until tomorrow morning anyway.” Vậy bà chấp nhận việc chiều nay mới nhận nốt 200 tờ. “The additional fee is reasonable” là bẫy dùng lại ý về chi phí, nhưng tiệm in làm thêm “at no extra charge”, tức không có khoản phí nào."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "ATTENTION: MARLIN STREET PARKING GARAGE USERS\n\nThe pay stations on Levels 1 and 2 will be replaced with new machines on Tuesday, May 5. The new machines accept credit cards and mobile payments only; cash will no longer be accepted anywhere in the garage.\n\nWhile the work is under way, drivers should pay at the station on Level 3 before returning to their vehicles. Monthly permit holders are not affected and may enter and exit as usual.\n\nDrivers who need a printed receipt may request one at the attendant's booth beside the Marlin Street exit.\n\nBayside Parking Services"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the notice mainly about?",
+          "options": [
+            "An increase in the price of monthly permits",
+            "Changes to the way drivers pay for parking",
+            "The closing of one level of a garage",
+            "The opening of a new exit on Marlin Street"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “The pay stations on Levels 1 and 2 will be replaced with new machines... cash will no longer be accepted anywhere in the garage.” Máy trả tiền mới và việc ngừng nhận tiền mặt đều là thay đổi về cách thanh toán phí đỗ xe. Phương án về giá vé tháng dùng lại cụm “monthly permit”, nhưng thông báo chỉ nói người có vé tháng “are not affected”, không nhắc gì đến giá."
+        },
+        {
+          "q": "According to the notice, what can drivers do at the attendant's booth?",
+          "options": [
+            "Pay for parking in cash",
+            "Renew a monthly permit",
+            "Report a broken machine",
+            "Obtain written proof of payment"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Drivers who need a printed receipt may request one at the attendant's booth beside the Marlin Street exit.” “A printed receipt” (biên lai in) được diễn đạt lại thành “written proof of payment”. “Pay for parking in cash” là bẫy: thông báo nói rõ “cash will no longer be accepted anywhere in the garage”, nên quầy nhân viên cũng không nhận tiền mặt."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertisement",
+          "text": "LUMEN & OAK FURNITURE WORKSHOP\nHandmade tables, shelves, and desks since 1998\n\nEvery piece we sell is built to order in our Fairhaven workshop from locally grown oak and maple. Choose a design from our catalog, tell us the size you need, and our craftspeople will do the rest. Most orders are completed within four weeks.\n\nDuring September, customers who order a dining table will receive a set of two matching benches at half price.\n\nDelivery is free within 50 kilometers of Fairhaven. Visit our showroom at 18 Quarry Lane, open Tuesday through Saturday, or browse the full catalog at www.lumenandoak.example."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about Lumen & Oak's furniture?",
+          "options": [
+            "It is made after a customer requests it",
+            "It is built from imported wood",
+            "It is delivered within four days",
+            "It is sold only through a Web site"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Every piece we sell is built to order in our Fairhaven workshop.” “Built to order” nghĩa là có đơn đặt rồi mới làm, tức “made after a customer requests it”. “It is built from imported wood” là bẫy dùng lại ý về gỗ, nhưng gỗ là “locally grown oak and maple” (trồng tại địa phương). Thời gian hoàn thành là bốn tuần chứ không phải bốn ngày."
+        },
+        {
+          "q": "How can customers qualify for a discount in September?",
+          "options": [
+            "By visiting the showroom on a Saturday",
+            "By living within 50 kilometers of Fairhaven",
+            "By ordering a dining table",
+            "By buying two benches"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “During September, customers who order a dining table will receive a set of two matching benches at half price.” Điều kiện để được giảm giá là đặt một chiếc bàn ăn. “By buying two benches” là bẫy đảo quan hệ: hai băng ghế là món được giảm giá, không phải điều kiện. Sống trong bán kính 50 km chỉ được giao hàng miễn phí, không phải được giảm giá."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "invoice",
+          "title": "Invoice",
+          "text": "CALLOWAY CATERING — INVOICE\nInvoice No.: 4471\nDate issued: April 3\nClient: Dunmore Architects, 220 Wexford Avenue\nEvent: Staff appreciation lunch, April 10, 12:00 noon (45 guests)\n\nItem | Quantity | Unit price | Total\nSandwich platter (serves 15) | 3 | $60.00 | $180.00\nGarden salad bowl (serves 15) | 3 | $25.00 | $75.00\nFruit tray | 2 | $30.00 | $60.00\nBottled water (case of 24) | 2 | $12.00 | $24.00\nDelivery and setup | 1 | $35.00 | $35.00\n\nSubtotal: $374.00\nDeposit received March 27: $100.00\nBalance due: $274.00\n\nNotes: The balance is due on the day of the event. Changes to the number of guests must be made at least three days before the event. Vegetarian sandwiches make up one of the three platters, as requested by Ms. Adler."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is suggested about Dunmore Architects?",
+          "options": [
+            "It will collect the food from the caterer",
+            "It has already paid part of the cost",
+            "It is planning an evening event",
+            "It asked for only vegetarian food"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Deposit received March 27: $100.00” và “Balance due: $274.00”. Công ty đã đặt cọc 100 đô, phần còn lại sẽ trả sau, tức đã thanh toán một phần chi phí. “It asked for only vegetarian food” là bẫy dùng lại từ “vegetarian”: chỉ “one of the three platters” là bánh mì chay. Dòng “Delivery and setup” cho thấy bên dịch vụ giao tận nơi, khách không phải tự đến lấy."
+        },
+        {
+          "q": "What is the price of one fruit tray?",
+          "options": [
+            "$12.00",
+            "$25.00",
+            "$30.00",
+            "$60.00"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Dòng chứng minh: “Fruit tray | 2 | $30.00 | $60.00”. Cột thứ ba là “Unit price” (đơn giá), nên một khay trái cây giá 30 đô. “$60.00” là bẫy: đó là cột “Total”, tổng tiền của hai khay. Đọc hóa đơn cần phân biệt đơn giá với thành tiền."
+        },
+        {
+          "q": "What is the latest date on which the number of guests can be changed?",
+          "options": [
+            "March 27",
+            "April 3",
+            "April 7",
+            "April 10"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Hai chỗ cần ghép: “Event: Staff appreciation lunch, April 10” và “Changes to the number of guests must be made at least three days before the event.” Lùi ba ngày từ 10 tháng 4 là 7 tháng 4, nên muộn nhất phải báo vào ngày đó. “April 10” là bẫy vì đó là ngày đến hạn trả số tiền còn lại (“The balance is due on the day of the event”), không phải hạn đổi số khách; “April 3” chỉ là ngày xuất hóa đơn."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Greta Lindholm (10:02 A.M.): Hi, team. The client, Ostrava Foods, has moved the packaging presentation up from Friday to Wednesday. Where do we stand?\nSamir Haddad (10:04 A.M.): The label designs are done. I sent all three versions to Wen for the printed samples yesterday.\nWen Zhao (10:05 A.M.): The samples for versions 1 and 2 are finished. The third one uses a metallic ink we don't have in stock. The supplier can't deliver it until Thursday.\nGreta Lindholm (10:07 A.M.): That's too late. Samir, could we show version 3 on screen instead?\nSamir Haddad (10:08 A.M.): Sure. I can prepare a 3-D image of the box by tomorrow afternoon.\nGreta Lindholm (10:09 A.M.): Perfect. Wen, please bring the two finished samples to the meeting room by 9:00 on Wednesday.\nWen Zhao (10:10 A.M.): Will do.\nDaniel Okoye (10:12 A.M.): I'll update the slides with the new date and send the client a revised agenda."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Ms. Lindholm start the discussion?",
+          "options": [
+            "To check whether work will be ready for an earlier date",
+            "To introduce a new client to the team",
+            "To announce a change of ink supplier",
+            "To ask for volunteers to attend a presentation"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “The client... has moved the packaging presentation up from Friday to Wednesday. Where do we stand?” “Move up” là dời lên sớm hơn, và “Where do we stand?” là hỏi tình hình công việc đến đâu rồi. Vậy bà muốn biết mọi thứ có kịp cho ngày mới hay không. Phương án về nhà cung cấp mực dùng lại từ “supplier”, nhưng nhà cung cấp chỉ giao mực trễ, không ai nói đến chuyện đổi nhà cung cấp."
+        },
+        {
+          "q": "What problem does Ms. Zhao mention?",
+          "options": [
+            "A design file was sent to the wrong person",
+            "A supplier has raised its prices",
+            "A printing machine is out of order",
+            "A necessary material is not on hand"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The third one uses a metallic ink we don't have in stock.” “Don't have in stock” (không có sẵn trong kho) được diễn đạt lại thành “not on hand”, và “metallic ink” chính là “a necessary material”. Phương án về nhà cung cấp tăng giá dùng lại từ “supplier”, nhưng vấn đề với nhà cung cấp là thời gian giao hàng (“can't deliver it until Thursday”), không phải giá."
+        },
+        {
+          "q": "At 10:07 A.M., what does Ms. Lindholm most likely mean when she writes, \"That's too late\"?",
+          "options": [
+            "The client will not agree to meet on Wednesday",
+            "The ink will arrive after the presentation has taken place",
+            "Mr. Haddad finished the label designs behind schedule",
+            "The samples cannot be printed before Friday"
+          ],
+          "answer": 1,
+          "tag": "intention",
+          "explain": "“That” chỉ điều bà Zhao vừa nói: “The supplier can't deliver it until Thursday.” Buổi thuyết trình đã dời lên “Wednesday”, nên mực về thứ Năm là sau buổi thuyết trình rồi; vì thế bà hỏi tiếp “could we show version 3 on screen instead?”. Phương án về ông Haddad chậm tiến độ sai vì ông báo “The label designs are done” và đã gửi cả ba bản từ hôm qua."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "MEMO\n\nTo: All employees, Castellan Insurance, Rookwood office\nFrom: Bernard Achebe, Facilities Manager\nDate: August 18\nRe: Office renovation\n\nAs many of you know, the third floor will be renovated next month. Work begins on Monday, September 7, and is expected to last three weeks.\n\nDuring this period, the Claims and Accounting departments will work from temporary desks in the first-floor training center. Staff in those departments should pack their belongings in the boxes provided by Friday, September 4. Movers will transport the boxes over the weekend, so nothing needs to be carried by hand. Computers will be relocated by the IT team; please do not disconnect any equipment yourself.\n\nBecause the training center will be occupied, all training sessions planned for September will be conducted online. Ms. Farrow in Human Resources will send revised details to those who have enrolled.\n\nThe renovated floor will feature larger windows, a staff lounge, and four additional meeting rooms. We appreciate your cooperation."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What are some employees asked to do by September 4?",
+          "options": [
+            "Unplug their computers",
+            "Carry boxes to the first floor",
+            "Put their personal items into containers",
+            "Sign up for a training session"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Staff in those departments should pack their belongings in the boxes provided by Friday, September 4.” “Pack their belongings in the boxes” được diễn đạt lại thành “put their personal items into containers”. “Unplug their computers” là bẫy ngược hẳn với yêu cầu “please do not disconnect any equipment yourself”; còn việc chuyển thùng do “Movers” làm, “nothing needs to be carried by hand”."
+        },
+        {
+          "q": "What is indicated about the training sessions scheduled for September?",
+          "options": [
+            "They have been canceled",
+            "They will not be held in person",
+            "They will be taught by Ms. Farrow",
+            "They will take place on the third floor"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “all training sessions planned for September will be conducted online.” Học trực tuyến nghĩa là không gặp trực tiếp, tức “will not be held in person”. “They have been canceled” là bẫy: các buổi học vẫn diễn ra, chỉ đổi hình thức. Bà Farrow chỉ gửi thông tin cập nhật (“will send revised details”), bài không nói bà là người dạy."
+        },
+        {
+          "q": "The word \"feature\" in paragraph 4, line 1, is closest in meaning to",
+          "options": [
+            "advertise",
+            "resemble",
+            "report",
+            "include"
+          ],
+          "answer": 3,
+          "tag": "vocabulary",
+          "explain": "Trong câu “The renovated floor will feature larger windows, a staff lounge, and four additional meeting rooms”, “feature” nghĩa là có, bao gồm những điểm đáng chú ý; từ gần nghĩa nhất là “include”. “Advertise” là bẫy vì “feature” hay xuất hiện trong quảng cáo, và “report” gợi đến nghĩa bài báo chuyên đề (a feature article), nhưng một tầng nhà không thể quảng cáo hay đưa tin về cửa sổ và phòng họp."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Helena Moreau <hmoreau@brixtonlabs.example>\nFrom: Oliver Tran <otran@pinecresthotel.example>\nDate: February 11\nSubject: Your group booking\n\nDear Ms. Moreau,\n\nThank you for choosing the Pinecrest Hotel for your company's sales conference from March 20 to 22. [1] I am writing to confirm the details we discussed by phone this morning.\n\nWe have reserved 28 single rooms at the group rate of $115 per night, which includes breakfast. The Cedar Ballroom has been set aside for your use on all three days. [2] It seats up to 120 people and is equipped with a projector and a sound system.\n\nYou mentioned that some participants may arrive a day early. [3] Please send me their names by March 6 so that I can add the extra night to their reservations.\n\nFinally, a deposit of 20 percent is required to hold the booking. [4] An invoice for this amount is attached.\n\nKind regards,\nOliver Tran\nEvents Manager, Pinecrest Hotel"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Mr. Tran write the e-mail?",
+          "options": [
+            "To advertise a newly opened ballroom",
+            "To request a change to the dates of a conference",
+            "To apologize for a mistake on an invoice",
+            "To confirm the arrangements for an event"
+          ],
+          "answer": 3,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “I am writing to confirm the details we discussed by phone this morning.” Sau đó thư liệt kê số phòng, giá, phòng hội nghị và tiền đặt cọc cho “your company's sales conference”, tức xác nhận các sắp xếp cho một sự kiện. Phương án về hóa đơn dùng lại từ “invoice”, nhưng hóa đơn chỉ được gửi kèm để thu tiền cọc, không có sai sót nào cần xin lỗi."
+        },
+        {
+          "q": "What is Ms. Moreau asked to do by March 6?",
+          "options": [
+            "Pay for all of the rooms in full",
+            "Identify the guests who will come early",
+            "Choose a breakfast menu",
+            "Confirm how many projectors are needed"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “You mentioned that some participants may arrive a day early. Please send me their names by March 6.” “Their names” là tên những người đến sớm một ngày, nên việc cần làm là cho biết những khách nào sẽ đến sớm. “Pay for all of the rooms in full” là bẫy: thư chỉ yêu cầu “a deposit of 20 percent”, không phải toàn bộ, và khoản đó cũng không gắn với ngày 6 tháng 3."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"The group rate will apply to those guests as well.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 2,
+          "tag": "sentence-placement",
+          "explain": "“Those guests” phải chỉ một nhóm khách vừa được nhắc đến, và “as well” cho biết họ cũng được hưởng giá đoàn như những người khác. Câu duy nhất giới thiệu một nhóm khách riêng là “You mentioned that some participants may arrive a day early”, nên câu này đứng ở [3]; câu sau đó (“add the extra night to their reservations”) nối tiếp rất tự nhiên. Vị trí [2] nằm gần cụm “group rate” nhưng đứng sau câu nói về phòng Cedar Ballroom, nơi chưa có nhóm khách nào để “those guests” chỉ tới."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "Tidewater Aquarium: Plan Your Visit\nwww.tidewateraquarium.example/visit\n\nHours\nOpen daily from 9:30 A.M. to 6:00 P.M. Last admission is at 5:00 P.M. On the first Friday of each month, we stay open until 9:00 P.M. for our Evening Tides program, which includes live music.\n\nTickets\nAdults: $24 | Children (ages 4-12): $14 | Children under 4: free\nTickets purchased on this Web site at least one day in advance are 10 percent cheaper than those bought at the entrance.\n\nGetting Here\nThe aquarium is a five-minute walk from Harbor Station on the Blue Line. Parking is limited, so we encourage visitors to use public transportation. Bicycle racks are located beside the main entrance.\n\nGood to Know\nFeeding demonstrations take place at 11:00 A.M. and 3:00 P.M. in the Coral Hall. Large bags must be left in the lockers near the gift shop ($2 per locker). Photography is welcome, but please turn off your flash."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the Evening Tides program?",
+          "options": [
+            "It is held once a month",
+            "It begins at 9:00 P.M.",
+            "It takes place in the Coral Hall",
+            "It is intended for children under 4"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “On the first Friday of each month, we stay open until 9:00 P.M. for our Evening Tides program.” Thứ Sáu đầu tiên của mỗi tháng nghĩa là mỗi tháng một lần. “It begins at 9:00 P.M.” là bẫy dùng lại con số trong bài: 9:00 P.M. là giờ đóng cửa hôm đó (“stay open until”), không phải giờ bắt đầu. Coral Hall là nơi diễn ra buổi cho cá ăn."
+        },
+        {
+          "q": "According to the Web page, how can visitors pay less for admission?",
+          "options": [
+            "By arriving after 5:00 P.M.",
+            "By traveling on the Blue Line",
+            "By buying tickets online ahead of time",
+            "By visiting on a Friday"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Tickets purchased on this Web site at least one day in advance are 10 percent cheaper than those bought at the entrance.” “On this Web site” là “online”, “at least one day in advance” là “ahead of time”. “By arriving after 5:00 P.M.” là bẫy: 5:00 P.M. là giờ nhận khách cuối cùng (“Last admission”), đến sau giờ đó thì không được vào chứ không được giảm giá."
+        },
+        {
+          "q": "What is NOT mentioned as being available at the aquarium?",
+          "options": [
+            "A place to store bags",
+            "A place to leave bicycles",
+            "A shop selling gifts",
+            "A restaurant serving meals"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Trang web không nhắc đến nhà hàng hay chỗ ăn uống nào, nên “A restaurant serving meals” là điều không được nêu. Ba ý còn lại đều có: “Large bags must be left in the lockers” (chỗ gửi túi), “Bicycle racks are located beside the main entrance” (chỗ để xe đạp), và “near the gift shop” (cửa hàng quà lưu niệm). Bẫy nằm ở “Feeding demonstrations”: đó là buổi cho sinh vật biển ăn, không phải dịch vụ ăn uống cho khách."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Letter",
+          "text": "Wrenfield Public Library Foundation\n40 Alder Street, Wrenfield\n\nOctober 3\n\nMr. Anton Kovac\nKovac Hardware\n112 Mill Road, Wrenfield\n\nDear Mr. Kovac,\n\nOn behalf of the foundation, I would like to thank you for the generous donation of paint, brushes, and tools that Kovac Hardware made to our summer project. Thanks to your gift, forty volunteers were able to repaint the children's reading room in just two weekends. The room reopened on September 12, and attendance at our Saturday story hour has nearly doubled since then.\n\nI am also writing to invite you to our annual Friends of the Library dinner, which will take place at the Garrison Hotel on Friday, November 6, at 7:00 P.M. Each year at this event we recognize local businesses that have supported the library, and we would be honored to present you with a certificate of appreciation. You are welcome to bring one guest.\n\nIf you are able to join us, please call my assistant, Paula Ng, at 555-0142 by October 23. She will also ask whether you have any dietary requirements.\n\nWith sincere thanks,\n\nMargaret Osei\nDirector, Wrenfield Public Library Foundation"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is one purpose of the letter?",
+          "options": [
+            "To request a donation of supplies",
+            "To express gratitude for a contribution",
+            "To recruit volunteers for a project",
+            "To announce that a reading room will close"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “I would like to thank you for the generous donation of paint, brushes, and tools that Kovac Hardware made to our summer project.” “Thank you for the donation” được diễn đạt lại thành “express gratitude for a contribution”. “To request a donation of supplies” là bẫy đảo chiều: việc quyên tặng đã diễn ra rồi (“made”), thư cảm ơn chứ không xin thêm."
+        },
+        {
+          "q": "What is indicated about the children's reading room?",
+          "options": [
+            "It was repainted by unpaid helpers",
+            "It doubled in size after the project",
+            "It is where the annual dinner will be held",
+            "It was closed until October 3"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “forty volunteers were able to repaint the children's reading room in just two weekends.” “Volunteers” là người làm không lương, tức “unpaid helpers”. “It doubled in size after the project” là bẫy dùng lại từ “doubled”: thứ tăng gần gấp đôi là số người dự giờ kể chuyện (“attendance at our Saturday story hour”), không phải diện tích phòng. Phòng mở lại ngày 12 tháng 9; ngày 3 tháng 10 chỉ là ngày viết thư."
+        },
+        {
+          "q": "What will happen at the event on November 6?",
+          "options": [
+            "A new director will be introduced",
+            "Money will be collected for painting supplies",
+            "A story hour will be held for children",
+            "Some companies will be honored"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Each year at this event we recognize local businesses that have supported the library, and we would be honored to present you with a certificate of appreciation.” “Recognize local businesses” (ghi nhận các doanh nghiệp địa phương) được diễn đạt lại thành “some companies will be honored”. Giờ kể chuyện diễn ra vào thứ Bảy tại thư viện, không liên quan đến bữa tiệc tối thứ Sáu ở Garrison Hotel."
+        },
+        {
+          "q": "According to the letter, why should Mr. Kovac call Ms. Ng?",
+          "options": [
+            "To buy a ticket for a guest",
+            "To arrange a delivery of tools",
+            "To say that he will attend",
+            "To book a room at the Garrison Hotel"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “If you are able to join us, please call my assistant, Paula Ng, at 555-0142 by October 23.” Gọi cho bà Ng là để báo rằng ông sẽ đến dự. “To buy a ticket for a guest” là bẫy dùng lại từ “guest”: thư chỉ nói “You are welcome to bring one guest”, không hề nhắc đến chuyện mua vé. Garrison Hotel là nơi tổ chức tiệc, ông không cần đặt phòng ở đó."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "Family Bakery Turns to Online Sales\n\nSTONEBRIDGE (June 9) — For more than forty years, Paredes Bakery on Canal Street has sold its almond cookies to customers who walk in the door. Starting next week, the cookies will travel much farther. [1]\n\nThe bakery, founded by Ernesto Paredes and now run by his granddaughter Sofia, will launch an online store on June 15. Orders will be shipped anywhere in the country within two days. [2]\n\nMs. Paredes says the idea came from her customers. \"Tourists kept asking whether we could mail cookies to their homes,\" she explained. \"For a long time we had to say no because we had neither the staff nor the proper packaging.\" [3] The bakery has since hired three part-time workers and, with the help of a local design firm, developed a box that keeps the cookies fresh for up to three weeks.\n\nThe expansion was made possible by a $20,000 small-business loan from Stonebridge Community Bank. Ms. Paredes used part of the money to purchase a second oven, which will allow the bakery to triple its daily output. [4]\n\nShe stresses, however, that the shop itself will not change. \"Our regulars will still find us behind the counter every morning at six,\" she said. \"We are simply adding a new door.\""
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "options": [
+            "The opening of a second bakery on Canal Street",
+            "A bank's new loan program for small businesses",
+            "A local shop's plan to reach more customers",
+            "A change in the ownership of a family business"
+          ],
+          "answer": 2,
+          "tag": "main-idea",
+          "explain": "Tiêu đề “Family Bakery Turns to Online Sales” và câu “will launch an online store on June 15. Orders will be shipped anywhere in the country” cho thấy tiệm bánh bắt đầu bán qua mạng để phục vụ khách ở xa, tức “reach more customers”. “The opening of a second bakery” là bẫy dùng lại chữ “second”: thứ hai ở đây là chiếc lò nướng (“a second oven”), còn cửa tiệm thì “will not change”. Khoản vay ngân hàng chỉ là một chi tiết phụ."
+        },
+        {
+          "q": "According to Ms. Paredes, why did the bakery not mail its products in the past?",
+          "options": [
+            "It lacked employees and suitable packing materials",
+            "Its cookies stayed fresh for only two days",
+            "Its customers preferred to shop in person",
+            "Its only oven was too small"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “For a long time we had to say no because we had neither the staff nor the proper packaging.” “Neither the staff nor the proper packaging” được diễn đạt lại thành “lacked employees and suitable packing materials”. “Its customers preferred to shop in person” trái với bài: chính khách du lịch “kept asking” tiệm gửi bánh qua bưu điện. “Two days” trong bài là thời gian giao hàng, không phải thời hạn bánh còn tươi."
+        },
+        {
+          "q": "The word \"output\" in paragraph 4, line 2, is closest in meaning to",
+          "options": [
+            "expense",
+            "exit",
+            "schedule",
+            "production"
+          ],
+          "answer": 3,
+          "tag": "vocabulary",
+          "explain": "Trong câu “a second oven, which will allow the bakery to triple its daily output”, “output” là lượng bánh làm ra mỗi ngày; thêm một lò nướng thì sản lượng tăng, nên từ gần nghĩa nhất là “production”. “Exit” là bẫy do chữ “out” gợi đến lối ra; “expense” sai vì không ai mua lò để tăng gấp ba chi phí hằng ngày."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"A flat fee of $6 will be charged for each of these shipments.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 1,
+          "tag": "sentence-placement",
+          "explain": "“These shipments” (những chuyến hàng này) cần một câu ngay trước đó nói về việc gửi hàng. Đó là “Orders will be shipped anywhere in the country within two days”, nên câu về phí giao hàng đứng ở [2]. Vị trí [1] dễ gây nhầm vì câu trước nói “the cookies will travel much farther”, nhưng lúc đó bài chưa giới thiệu cửa hàng trực tuyến hay đơn hàng nào, nên “these shipments” chưa có gì để chỉ tới."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Press release",
+          "text": "FOR IMMEDIATE RELEASE\nContact: Nadia Ferrant, nferrant@solvanaair.example\n\nSolvana Air to Begin Flights from Harlow Bay\n\nHARLOW BAY (January 12) — Solvana Air announced today that it will add Harlow Bay Regional Airport to its network this spring. Beginning April 2, the airline will operate daily nonstop flights to Port Renner and, from May 1, flights to Kestrel City three times a week.\n\n\"Travelers in this region have long had to drive two hours to reach a major airport,\" said Chief Executive Officer Marco Belli. \"We are pleased to bring them a more convenient choice.\"\n\nTo mark the launch, tickets booked before February 28 for travel on either route will be discounted by 25 percent. Members of the airline's SkyCircle loyalty program will also earn double points on their first Harlow Bay flight.\n\nSolvana Air, based in Port Renner, serves 31 destinations and carried 4.2 million passengers last year."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Customer Service <help@solvanaair.example>\nFrom: Yusuf Demir <ydemir@demirconsulting.example>\nDate: March 9\nSubject: Booking SV-88216\n\nHello,\n\nYesterday I booked a round-trip ticket from Harlow Bay to Kestrel City, leaving on May 1, through your Web site. I was glad to see that I can finally fly from my hometown instead of driving to the airport in Port Renner.\n\nHowever, I paid the full fare of $180, although I read in a newspaper that tickets on the new routes were being sold at a reduced price. Could you tell me why the discount was not applied to my booking?\n\nIn addition, I entered my SkyCircle number when I booked, but it does not appear on my confirmation. I would like to make sure that the points for this trip are added to my account.\n\nThank you for your help.\n\nYusuf Demir"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the press release?",
+          "options": [
+            "To announce that an airline will serve an additional airport",
+            "To report the appointment of a chief executive officer",
+            "To explain an increase in ticket prices",
+            "To describe changes to a loyalty program"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “Solvana Air announced today that it will add Harlow Bay Regional Airport to its network this spring.” Thêm một sân bay vào mạng bay chính là “serve an additional airport”. Phương án về chương trình khách hàng thân thiết dùng lại ý “SkyCircle”, nhưng điểm thưởng gấp đôi chỉ là ưu đãi mừng khai trương, chương trình không thay đổi gì. Ông Belli chỉ được trích lời, không phải mới được bổ nhiệm."
+        },
+        {
+          "q": "What is indicated about Solvana Air?",
+          "options": [
+            "It was founded last year",
+            "It flies to Kestrel City every day",
+            "It carries 4.2 million passengers each month",
+            "It has its head office in Port Renner"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Solvana Air, based in Port Renner, serves 31 destinations and carried 4.2 million passengers last year.” “Based in” nghĩa là đặt trụ sở tại, tức “has its head office in Port Renner”. “It flies to Kestrel City every day” là bẫy đổi chỗ hai tuyến: tuyến bay hằng ngày (“daily”) là đi Port Renner, còn Kestrel City chỉ “three times a week”. Con số 4,2 triệu khách là của cả năm ngoái, không phải mỗi tháng."
+        },
+        {
+          "q": "Why most likely was Mr. Demir charged the full fare?",
+          "options": [
+            "He is not a member of SkyCircle",
+            "He made his reservation after an offer had ended",
+            "His flight is not on one of the new routes",
+            "He bought his ticket at the airport"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Thông cáo báo chí: “tickets booked before February 28 for travel on either route will be discounted by 25 percent.” E-mail đề ngày “March 9” và viết “Yesterday I booked a round-trip ticket”, tức ông đặt vé ngày 8 tháng 3, sau hạn 28 tháng 2, nên ưu đãi đã hết. “His flight is not on one of the new routes” là bẫy: Harlow Bay – Kestrel City chính là một trong hai tuyến mới. Ông cũng là hội viên SkyCircle và đặt vé qua trang web."
+        },
+        {
+          "q": "What is suggested about Mr. Demir?",
+          "options": [
+            "He has previously traveled to Port Renner to catch flights",
+            "He works for a newspaper",
+            "He recently moved to Kestrel City",
+            "He has canceled a booking"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “I was glad to see that I can finally fly from my hometown instead of driving to the airport in Port Renner.” “Finally” và “instead of driving” cho thấy trước đây muốn đi máy bay ông phải lái xe đến sân bay ở Port Renner. “He works for a newspaper” là bẫy dùng lại từ “newspaper”: ông chỉ đọc tin về giá vé trên báo (“I read in a newspaper”). Quê ông là Harlow Bay, Kestrel City chỉ là điểm đến."
+        },
+        {
+          "q": "What will Mr. Demir most likely receive for his trip on May 1?",
+          "options": [
+            "A refund of 25 percent of his fare",
+            "A free seat upgrade",
+            "Twice the usual number of loyalty points",
+            "A voucher for a future flight"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Thông cáo báo chí: “Members of the airline's SkyCircle loyalty program will also earn double points on their first Harlow Bay flight.” E-mail: “I entered my SkyCircle number when I booked” và “I can finally fly from my hometown”, tức ông là hội viên và đây là lần đầu ông bay từ Harlow Bay, nên được điểm gấp đôi. “A refund of 25 percent” là bẫy: mức giảm 25 phần trăm chỉ dành cho vé đặt trước ngày 28 tháng 2, mà ông đặt vào tháng 3; điểm thưởng thì không gắn với hạn đặt vé đó."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Schedule",
+          "text": "Greenmantle Walking Tours: Autumn Schedule\nOld Town, Varnham\n\nAll tours leave from the fountain in Abbey Square. Tours run in light rain; guests are advised to wear comfortable shoes.\n\nTour | Days | Start | Length | Price per person\nHistoric Old Town | Daily | 10:00 A.M. | 2 hours | $18\nMarkets and Street Food (tastings included) | Tuesday, Thursday, Saturday | 11:30 A.M. | 3 hours | $40\nRiverside Architecture | Wednesday, Sunday | 2:00 P.M. | 2 hours | $20\nVarnham by Night | Friday, Saturday | 7:30 P.M. | 90 minutes | $22\n\nGroups are limited to 12 guests. Children under 10 join any tour free of charge. Reservations can be canceled for a full refund up to 24 hours before the start time. Private tours for groups of eight or more are available on request: bookings@greenmantletours.example."
+        },
+        {
+          "kind": "review",
+          "title": "Customer review",
+          "text": "Greenmantle Walking Tours: Customer Reviews\n\nRating: 4 out of 5\nPosted by Camille Roux on October 14\n\nMy husband, our eight-year-old son, and I joined one of Greenmantle's tours last Saturday while visiting Varnham. Our guide, Stefan, was excellent. He knew every stall owner by name, and the samples of grilled fish and honey cake alone were worth the price. Even our son, who usually hates walking, did not complain once in three hours.\n\nMy only criticism concerns the meeting point. The confirmation e-mail said simply \"Abbey Square,\" and the square is large; we spent ten minutes looking for the group and nearly missed the departure. A small sign would solve the problem.\n\nWe had also hoped to take the night tour that evening, but it was fully booked. Next time I will reserve earlier."
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the schedule, what is true about all of the tours?",
+          "options": [
+            "They are offered every day",
+            "They last at least two hours",
+            "They include food tastings",
+            "They start from the same place"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “All tours leave from the fountain in Abbey Square.” Mọi tour đều xuất phát từ đài phun nước, tức cùng một địa điểm. “They last at least two hours” là bẫy vì ba tour đầu dài 2–3 tiếng, nhưng “Varnham by Night” chỉ “90 minutes”. Chỉ “Historic Old Town” chạy “Daily”, và chỉ tour chợ có “tastings included”."
+        },
+        {
+          "q": "Which tour did Ms. Roux most likely take?",
+          "options": [
+            "Historic Old Town",
+            "Markets and Street Food",
+            "Riverside Architecture",
+            "Varnham by Night"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Bài đánh giá: gia đình đi “last Saturday”, hướng dẫn viên “knew every stall owner by name”, có “samples of grilled fish and honey cake”, và kéo dài “three hours”. Lịch trình: “Markets and Street Food (tastings included) | Tuesday, Thursday, Saturday | 11:30 A.M. | 3 hours”. Chỉ tour này vừa có nếm thử, vừa chạy thứ Bảy, vừa dài ba tiếng. “Varnham by Night” cũng chạy thứ Bảy nhưng bà viết rõ tour đêm “was fully booked” nên gia đình không đi được."
+        },
+        {
+          "q": "How much did Ms. Roux's family most likely pay for the tour they took?",
+          "options": [
+            "$40",
+            "$60",
+            "$80",
+            "$120"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Bài đánh giá: “My husband, our eight-year-old son, and I”, tức hai người lớn và một bé tám tuổi, đi tour chợ dài ba tiếng. Lịch trình: tour “Markets and Street Food” giá “$40” mỗi người, và “Children under 10 join any tour free of charge.” Vậy chỉ tính tiền hai người lớn: 2 × 40 = 80 đô. “$120” là bẫy cho người tính cả ba người mà bỏ sót quy định miễn phí cho trẻ dưới 10 tuổi."
+        },
+        {
+          "q": "What does Ms. Roux suggest that the company do?",
+          "options": [
+            "Mark the spot where groups gather",
+            "Send confirmation e-mails sooner",
+            "Shorten one of its tours",
+            "Hire additional guides"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “My only criticism concerns the meeting point... we spent ten minutes looking for the group... A small sign would solve the problem.” Đặt một tấm biển nhỏ ở điểm hẹn chính là “mark the spot where groups gather”. Phương án về e-mail xác nhận dùng lại cụm “confirmation e-mail”, nhưng bà chê e-mail ghi địa điểm quá chung chung, không chê nó đến trễ."
+        },
+        {
+          "q": "What is indicated about Stefan?",
+          "options": [
+            "He owns a food stall in the market",
+            "He is familiar with the market vendors",
+            "He arrived ten minutes late",
+            "He also leads the night tour"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Our guide, Stefan, was excellent. He knew every stall owner by name.” Biết tên từng chủ sạp nghĩa là ông quen thuộc với những người bán hàng ở chợ (“stall owner” = “vendor”). “He owns a food stall” là bẫy dùng lại từ “stall”: ông biết các chủ sạp chứ không phải là chủ sạp. “Ten minutes” là thời gian gia đình bà Roux đi tìm đoàn, không phải ông Stefan đến trễ."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "Arden Workwear: Custom Embroidery\nwww.ardenworkwear.example/custom\n\nPut your company's logo on any item in our catalog. Here is how it works:\n\n1. Choose your garments and send us your logo as an image file.\n2. Within two business days, we will e-mail you a digital proof showing how the embroidery will look.\n3. Once you approve the proof, production takes ten business days.\n\nPricing\nA one-time setup fee of $45 applies to each new logo. Embroidery costs $6 per item for orders of fewer than 50 items and $4 per item for orders of 50 or more. Shipping is free on orders over $500.\n\nPlease note: Embroidered items cannot be returned unless they are defective. Rush production (five business days) is available for an additional 15 percent of the order total."
+        },
+        {
+          "kind": "form",
+          "title": "Order confirmation",
+          "text": "ARDEN WORKWEAR: ORDER CONFIRMATION\nOrder number: AW-20931\nOrder date: May 4\nCustomer: Juniper Café Group (contact: Elise Marchetti)\n\nItem | Color | Quantity | Unit price | Total\nCotton apron, style A12 | Forest green | 40 | $11.00 | $440.00\nPolo shirt, style P30 | White | 20 | $15.00 | $300.00\nEmbroidery (logo: Juniper leaf) | n/a | 60 | $4.00 | $240.00\nLogo setup fee | n/a | 1 | $45.00 | $45.00\n\nOrder total: $1,025.00\nShipping: $0.00\nProduction: Standard\n\nA digital proof will be sent to emarchetti@junipercafe.example. Production begins only after the proof is approved."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Arden Workwear Orders <orders@ardenworkwear.example>\nFrom: Elise Marchetti <emarchetti@junipercafe.example>\nDate: May 6\nSubject: Order AW-20931 (proof)\n\nHello,\n\nThank you for sending the proof so quickly. The leaf looks just right, but the lettering beneath it is hard to read against the green fabric. Could the words be stitched in white rather than gray? If so, I am happy to approve the design with that one change; there is no need to send me another proof.\n\nI also have a question about timing. Our third location opens on May 22, and the staff there will need the aprons that morning. Will the order arrive in time with standard production, or should I pay for the faster option?\n\nFinally, we expect to order another 30 aprons with the same logo in the autumn. Please let me know what the cost of the embroidery would be for that order.\n\nBest regards,\nElise Marchetti\nOperations Manager, Juniper Café Group"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the Web page, what does Arden Workwear send to customers before production begins?",
+          "options": [
+            "An image showing how the design will appear",
+            "A sample garment with the logo on it",
+            "A printed copy of its catalog",
+            "A list of defective items"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Within two business days, we will e-mail you a digital proof showing how the embroidery will look.” “A digital proof” là bản xem trước dạng hình ảnh, được diễn đạt lại thành “an image showing how the design will appear”. “A sample garment with the logo on it” là bẫy: bản xem trước được gửi qua e-mail ở dạng kỹ thuật số, không phải một món đồ thêu thật."
+        },
+        {
+          "q": "Why was Juniper Café Group charged $4 for each embroidered item?",
+          "options": [
+            "It chose rush production",
+            "It had used the same logo before",
+            "It ordered only one type of garment",
+            "It ordered at least 50 items"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Trang web: “Embroidery costs $6 per item for orders of fewer than 50 items and $4 per item for orders of 50 or more.” Phiếu xác nhận: “Embroidery (logo: Juniper leaf) | n/a | 60 | $4.00”, tức 40 tạp dề cộng 20 áo polo là 60 món, vượt mốc 50 nên được giá 4 đô. “It had used the same logo before” là bẫy: đơn này vẫn bị tính “Logo setup fee”, khoản chỉ áp dụng cho logo mới. Mục “Production: Standard” cho thấy công ty không chọn sản xuất gấp."
+        },
+        {
+          "q": "What does Ms. Marchetti ask Arden Workwear to change?",
+          "options": [
+            "The color of some text",
+            "The size of the leaf",
+            "The fabric of the aprons",
+            "The address for delivery"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “the lettering beneath it is hard to read against the green fabric. Could the words be stitched in white rather than gray?” Bà muốn đổi màu chữ từ xám sang trắng; “lettering”, “the words” chính là “some text”. “The size of the leaf” là bẫy dùng lại từ “leaf”, nhưng bà viết “The leaf looks just right”. Từ “fabric” có xuất hiện nhưng chỉ để giải thích vì sao chữ khó đọc trên nền xanh."
+        },
+        {
+          "q": "How much will Ms. Marchetti most likely be charged per item for embroidery on her autumn order?",
+          "options": [
+            "$4",
+            "$6",
+            "$11",
+            "$15"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: “we expect to order another 30 aprons with the same logo in the autumn.” Trang web: “Embroidery costs $6 per item for orders of fewer than 50 items.” Đơn mùa thu chỉ có 30 món, dưới 50, nên giá thêu là 6 đô mỗi món. “$4” là bẫy cho người lấy luôn mức giá của đơn hiện tại (60 món) mà không xét lại số lượng; “$11” là giá một chiếc tạp dề, không phải giá thêu."
+        },
+        {
+          "q": "According to the e-mail, what will happen on May 22?",
+          "options": [
+            "A corrected proof will be approved",
+            "Some polo shirts will be returned",
+            "An order for autumn uniforms will be placed",
+            "A new branch of a business will open"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Our third location opens on May 22, and the staff there will need the aprons that morning.” “Our third location opens” được diễn đạt lại thành “a new branch of a business will open”. Phương án về bản xem trước là bẫy: bà đã đồng ý duyệt ngay trong e-mail ngày 6 tháng 5 và nói “there is no need to send me another proof”. Đơn hàng mùa thu thì chưa có ngày cụ thể."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Job advertisement",
+          "text": "Ellery Museum of Science: Now Hiring\n\nPosition: Education Coordinator (full-time)\n\nThe Ellery Museum of Science is seeking an energetic coordinator to plan and lead programs for school groups. Responsibilities include designing hands-on workshops, training volunteer guides, and working with local teachers to schedule class visits.\n\nRequirements:\n- A university degree in science or education\n- At least three years of experience teaching or leading educational programs\n- Excellent public-speaking skills\n- Availability to work two Saturdays per month\n\nKnowledge of a second language is preferred but not required.\n\nTo apply, send a résumé and a cover letter to Human Resources at careers@ellerymuseum.example by March 15. Selected candidates will be invited to an interview, during which they will give a ten-minute sample lesson."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Rohan Bhatt <rbhatt@mailwave.example>\nFrom: Ingrid Solberg <isolberg@ellerymuseum.example>\nDate: March 20\nSubject: Interview for Education Coordinator\n\nDear Mr. Bhatt,\n\nThank you for applying for the position of Education Coordinator. We were impressed by your five years as a science teacher at Dalton Middle School and by your work leading its after-school robotics club. Your fluency in Spanish would also be a real advantage, as many of our visitors speak it.\n\nWe would like to invite you to an interview on Thursday, March 28. The schedule for the day is attached. Please prepare a sample lesson on a topic of your choice for children aged ten to twelve. A projector will be available, but you should bring any other materials you need.\n\nKindly confirm your attendance by replying to this message. If the assigned time does not suit you, let me know and I will try to exchange it with another candidate's.\n\nSincerely,\nIngrid Solberg\nHuman Resources Manager"
+        },
+        {
+          "kind": "schedule",
+          "title": "Interview schedule",
+          "text": "Ellery Museum of Science\nInterview Schedule: Education Coordinator\nThursday, March 28 | Discovery Room, second floor\n\nTime | Candidate | Sample lesson topic\n9:30 A.M. | Marisol Vega | Why volcanoes erupt\n10:30 A.M. | Rohan Bhatt | To be confirmed\n11:30 A.M. | Peter Lindgren | The water cycle\n1:30 P.M. | Aiko Morita | Building simple circuits\n\nInterview panel: Ingrid Solberg (Human Resources), Dr. Felix Amato (Director of Education), Joan Whitlock (Volunteer Program Manager)\n\nEach session lasts 45 minutes: a 10-minute sample lesson followed by questions from the panel. Candidates should report to the information desk in the main lobby 15 minutes before their scheduled time. After the last interview, all candidates are invited to join a guided tour of the museum at 2:30 P.M."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is NOT mentioned as a duty of the Education Coordinator?",
+          "options": [
+            "Creating workshops",
+            "Preparing volunteers for their work",
+            "Arranging visits with teachers",
+            "Raising money from local businesses"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Câu liệt kê nhiệm vụ: “Responsibilities include designing hands-on workshops, training volunteer guides, and working with local teachers to schedule class visits.” Ba việc này lần lượt ứng với “Creating workshops”, “Preparing volunteers for their work” và “Arranging visits with teachers”. Tin tuyển dụng không hề nói đến việc gây quỹ, nên “Raising money from local businesses” là đáp án. Chữ “local” có trong bài nhưng đi với “teachers”, không phải doanh nghiệp."
+        },
+        {
+          "q": "Which of Mr. Bhatt's qualifications does the advertisement describe as preferred but not necessary?",
+          "options": [
+            "His years of teaching experience",
+            "His ability to speak Spanish",
+            "His university degree",
+            "His work with a robotics club"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Tin tuyển dụng: “Knowledge of a second language is preferred but not required.” E-mail: “Your fluency in Spanish would also be a real advantage.” Tiếng Tây Ban Nha là ngoại ngữ thứ hai của ông, đúng với điều kiện được ưu tiên nhưng không bắt buộc. “His years of teaching experience” là bẫy: kinh nghiệm giảng dạy nằm trong mục “Requirements” (ít nhất ba năm), tức bắt buộc chứ không chỉ được ưu tiên. Câu lạc bộ robot thì tin tuyển dụng không nhắc tới."
+        },
+        {
+          "q": "What is Mr. Bhatt asked to do?",
+          "options": [
+            "Reply to say that he will come",
+            "Bring his own projector",
+            "Send another copy of his résumé",
+            "Select a date for the interview"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Kindly confirm your attendance by replying to this message.” Ông được yêu cầu trả lời thư để xác nhận sẽ đến. “Bring his own projector” là bẫy đảo ý: “A projector will be available, but you should bring any other materials you need”, tức máy chiếu đã có sẵn, ông chỉ cần mang những thứ khác. Ngày phỏng vấn đã được ấn định là 28 tháng 3; thứ có thể đổi chỉ là giờ."
+        },
+        {
+          "q": "What information has Mr. Bhatt most likely NOT yet given to the museum?",
+          "options": [
+            "The languages he speaks",
+            "The number of years he has taught",
+            "The subject of his sample lesson",
+            "The name of a school where he has worked"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “Please prepare a sample lesson on a topic of your choice”, tức chủ đề do ông tự chọn. Lịch phỏng vấn: “10:30 A.M. | Rohan Bhatt | To be confirmed”, trong khi ba ứng viên kia đều đã có chủ đề. Vậy ông chưa báo chủ đề bài dạy mẫu cho bảo tàng. Ba thông tin còn lại bảo tàng đều đã biết qua hồ sơ, vì e-mail nhắc lại “five years as a science teacher at Dalton Middle School” và “fluency in Spanish”."
+        },
+        {
+          "q": "By what time should Mr. Bhatt arrive at the information desk on March 28?",
+          "options": [
+            "9:30 A.M.",
+            "10:15 A.M.",
+            "10:30 A.M.",
+            "11:15 A.M."
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Lịch phỏng vấn: “10:30 A.M. | Rohan Bhatt” và “Candidates should report to the information desk in the main lobby 15 minutes before their scheduled time.” Trước 10:30 mười lăm phút là 10:15 A.M. “10:30 A.M.” là bẫy vì đó là giờ buổi phỏng vấn bắt đầu, không phải giờ có mặt; “11:15 A.M.” là giờ buổi của ông kết thúc (10:30 cộng 45 phút)."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "Call for Vendors: Millbrook Harvest Fair\n\nThe Millbrook Business Association invites local producers and craftspeople to sell their goods at the 12th annual Harvest Fair, to be held in Founders Park on Saturday, October 10, and Sunday, October 11, from 10:00 A.M. to 5:00 P.M.\n\nBooth options\nStandard booth (3 m x 3 m): $80 for the weekend\nLarge booth (3 m x 6 m): $140 for the weekend\nElectricity: $20 extra per booth\n\nA table and two chairs are supplied with every booth. Vendors must bring their own tents. Food vendors are required to include a copy of a valid health permit with their application.\n\nApplications must be received by September 1. Those who apply by August 15 will receive 10 percent off the booth fee. Spaces are assigned in the order in which applications arrive, and vendors who took part last year may request the same location."
+        },
+        {
+          "kind": "form",
+          "title": "Vendor application",
+          "text": "MILLBROOK HARVEST FAIR: VENDOR APPLICATION\n\nBusiness name: Thistle Hill Honey\nContact person: Gareth Pruitt\nPhone: 555-0177\nDate submitted: August 12\n\nProducts to be sold: Honey, beeswax candles, honey lemonade (served cold)\nBooth type: Standard\nElectricity required: Yes (for a small refrigerator)\nParticipated last year: Yes | Booth location last year: B7, near the main gate\nLocation request: Same as last year, if possible\n\nDocuments enclosed: Health permit (copy)\nPayment method: Bank transfer on receipt of invoice\n\nComments: We would like to give a short talk on beekeeping for children on one of the two days if the program allows."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Gareth Pruitt <gareth@thistlehillhoney.example>\nFrom: Lorna Fitch <lfitch@millbrookba.example>\nDate: August 20\nSubject: Your Harvest Fair application\n\nDear Mr. Pruitt,\n\nI am pleased to confirm that Thistle Hill Honey has been accepted as a vendor at this year's fair. An invoice is attached; payment is due by September 15.\n\nUnfortunately, I cannot give you booth B7. The area near the main gate will be occupied by a first-aid station this year. I have instead assigned you booth C2, which is next to the music stage and should attract plenty of visitors. It also has a power outlet directly behind it.\n\nWe love your idea of a beekeeping talk. The children's tent is free on Sunday at 1:00 P.M. for thirty minutes. Please let me know by the end of the month whether that time suits you so that we can print it in the program.\n\nBest regards,\nLorna Fitch\nEvents Coordinator, Millbrook Business Association"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the notice, what is provided to every vendor?",
+          "options": [
+            "Furniture for the booth",
+            "A tent",
+            "Electricity",
+            "A health permit"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “A table and two chairs are supplied with every booth.” Bàn và ghế chính là “furniture for the booth”. “A tent” là bẫy ngược với bài: “Vendors must bring their own tents.” Điện thì phải trả thêm 20 đô nên không phải ai cũng có, còn giấy phép vệ sinh là thứ người bán thực phẩm phải tự nộp."
+        },
+        {
+          "q": "What is most likely the total amount on the invoice sent to Mr. Pruitt?",
+          "options": [
+            "$72",
+            "$90",
+            "$92",
+            "$100"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Đơn đăng ký: “Booth type: Standard”, “Electricity required: Yes”, “Date submitted: August 12”. Thông báo: gian tiêu chuẩn “$80”, điện “$20 extra per booth”, và “Those who apply by August 15 will receive 10 percent off the booth fee.” Nộp ngày 12 tháng 8 nên phí gian hàng giảm 10 phần trăm còn 72 đô, cộng 20 đô tiền điện là 92 đô. “$90” là bẫy cho người giảm 10 phần trăm trên cả 100 đô, trong khi ưu đãi chỉ áp dụng cho “the booth fee”; “$72” thì quên tiền điện."
+        },
+        {
+          "q": "Why most likely did Mr. Pruitt enclose a document with his application?",
+          "options": [
+            "He requested a large booth",
+            "He needs an electrical connection",
+            "He took part in last year's fair",
+            "He plans to sell items that people eat or drink"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Thông báo: “Food vendors are required to include a copy of a valid health permit with their application.” Đơn đăng ký: “Products to be sold: Honey, beeswax candles, honey lemonade” và “Documents enclosed: Health permit (copy)”. Ông bán mật ong và nước chanh mật ong, tức thực phẩm và đồ uống, nên phải nộp kèm giấy phép. Việc cần điện hay đã tham gia năm trước đều có trong đơn nhưng thông báo không yêu cầu giấy tờ gì cho hai việc đó; ông cũng đặt gian “Standard”, không phải gian lớn."
+        },
+        {
+          "q": "Why is booth B7 unavailable to Mr. Pruitt?",
+          "options": [
+            "Another vendor applied for it first",
+            "The space will be used for a different purpose",
+            "It does not have a power outlet",
+            "His application arrived after the deadline"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Unfortunately, I cannot give you booth B7. The area near the main gate will be occupied by a first-aid station this year.” Khu vực đó năm nay dành cho trạm sơ cứu, tức được dùng vào việc khác. “Another vendor applied for it first” là bẫy dựa vào quy định “Spaces are assigned in the order in which applications arrive”, nhưng e-mail không nói có người bán nào khác lấy chỗ đó. Ổ điện là ưu điểm của gian C2, không phải lý do mất gian B7."
+        },
+        {
+          "q": "What is Mr. Pruitt asked to do by the end of August?",
+          "options": [
+            "Confirm the time of a presentation",
+            "Pay an invoice",
+            "Print a program",
+            "Choose between two booths"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The children's tent is free on Sunday at 1:00 P.M. for thirty minutes. Please let me know by the end of the month whether that time suits you.” E-mail đề ngày 20 tháng 8 nên “the end of the month” là cuối tháng 8; ông cần xác nhận giờ cho buổi nói chuyện về nuôi ong (“talk” = “presentation”). “Pay an invoice” là bẫy về thời hạn: hóa đơn đến “September 15” mới phải trả. Chương trình do ban tổ chức in, và gian C2 đã được chỉ định sẵn chứ không cho chọn."
+        }
+      ]
+    }
+  ]
+}

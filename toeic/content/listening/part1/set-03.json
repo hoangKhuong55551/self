@@ -1,0 +1,103 @@
+{
+  "id": "l1-03",
+  "part": 1,
+  "title": "Bộ 3",
+  "groups": [
+    {
+      "image": "l1-03-1.svg",
+      "image_alt": "Một người phụ nữ đang đẩy xe mua hàng có vài món đồ trong siêu thị, phía trước là kệ bày hàng hóa.",
+      "questions": [
+        {
+          "options": [
+            "A woman is pushing a shopping cart.",
+            "A woman is taking an item off a shelf.",
+            "A woman is paying with a credit card.",
+            "A woman is carrying a basket in her hand."
+          ],
+          "answer": 0,
+          "explain": "**A woman is pushing a shopping cart.** = Một người phụ nữ đang đẩy xe mua hàng.\nCác câu còn lại sai: “taking an item off a shelf” – có kệ hàng nhưng hai tay cô ấy đặt trên tay đẩy của xe; “paying with a credit card” – bẫy âm gần giống **cart** / **card**, không có quầy thu ngân hay thẻ; “carrying a basket” – cô ấy đẩy xe có bánh chứ không xách giỏ."
+        }
+      ]
+    },
+    {
+      "image": "l1-03-2.svg",
+      "image_alt": "Hai chiếc bàn trống ngoài sân, mỗi bàn có một chiếc ô che và hai chiếc ghế đặt hai bên, không có người.",
+      "questions": [
+        {
+          "options": [
+            "Some diners are eating at an outdoor table.",
+            "The tables have been covered with dishes.",
+            "Chairs have been arranged around some tables.",
+            "Some chairs have been stacked in a pile."
+          ],
+          "answer": 2,
+          "explain": "**Chairs have been arranged around some tables.** = Ghế đã được xếp quanh mấy chiếc bàn.\nCác câu còn lại sai: “diners are eating” – không có thực khách nào trong hình; “covered with dishes” – mặt bàn trống, không có bát đĩa; “stacked in a pile” – ghế đặt riêng từng chiếc bên bàn chứ không xếp chồng lên nhau."
+        }
+      ]
+    },
+    {
+      "image": "l1-03-3.svg",
+      "image_alt": "Một người đàn ông dùng hai tay đẩy một thùng hàng lên thùng sau đang mở của xe tải; trong xe đã có hai thùng và dưới đất còn ba thùng.",
+      "questions": [
+        {
+          "options": [
+            "A man is washing the back of a truck.",
+            "A man is loading a box into a truck.",
+            "A man is closing the door of a truck.",
+            "A man is changing a tire on a truck."
+          ],
+          "answer": 1,
+          "explain": "**A man is loading a box into a truck.** = Một người đàn ông đang chất một thùng hàng lên xe tải.\nCác câu còn lại sai: “washing the back of a truck” – ông ấy cầm thùng hàng, không có nước hay dụng cụ rửa xe; “closing the door” – cửa thùng xe đang mở và tay ông ấy đặt trên thùng hàng; “changing a tire” – ông ấy không chạm vào bánh xe."
+        }
+      ]
+    },
+    {
+      "image": "l1-03-4.svg",
+      "image_alt": "Một người phụ nữ đứng cạnh tấm bảng có biểu đồ cột, một tay chỉ vào biểu đồ, tay kia cầm một tập hồ sơ.",
+      "questions": [
+        {
+          "options": [
+            "A woman is erasing a board with a cloth.",
+            "A woman is handing out some documents.",
+            "A woman is sitting in front of a screen.",
+            "A woman is pointing at a chart."
+          ],
+          "answer": 3,
+          "explain": "**A woman is pointing at a chart.** = Một người phụ nữ đang chỉ vào biểu đồ.\nCác câu còn lại sai: “erasing a board” – cô ấy chỉ tay vào bảng, không cầm khăn để xóa; “handing out some documents” – tập hồ sơ vẫn ở trong tay cô ấy và không có ai để phát; “sitting in front of a screen” – cô ấy đang đứng."
+        }
+      ]
+    },
+    {
+      "image": "l1-03-5.svg",
+      "image_alt": "Một chiếc thuyền nhỏ được buộc dây vào cọc, đậu sát một cầu tàu bằng gỗ; không có người, phía xa là đồi và mặt trời.",
+      "questions": [
+        {
+          "options": [
+            "Some passengers are boarding a ferry.",
+            "A boat is docked at a pier.",
+            "A boat is passing under a bridge.",
+            "A man is fishing from the pier."
+          ],
+          "answer": 1,
+          "explain": "**A boat is docked at a pier.** = Một chiếc thuyền đang đậu ở cầu tàu.\nCác câu còn lại sai: “passengers are boarding” – không có hành khách nào trong hình; “passing under a bridge” – thuyền đang được buộc dây đứng yên và không có cây cầu nào bắc qua; “A man is fishing” – trên cầu tàu không có người."
+        }
+      ]
+    },
+    {
+      "image": "l1-03-6.svg",
+      "image_alt": "Một người đàn ông cầm chổi bằng hai tay đang quét sàn nhà, gần đó có một chiếc xô và một chiếc bàn.",
+      "questions": [
+        {
+          "options": [
+            "A man is wiping a table with a cloth.",
+            "A man is lifting a bucket off the floor.",
+            "A man is sleeping on the floor.",
+            "A man is sweeping the floor with a broom."
+          ],
+          "answer": 3,
+          "explain": "**A man is sweeping the floor with a broom.** = Một người đàn ông đang quét sàn bằng chổi.\nCác câu còn lại sai: “wiping a table” – có chiếc bàn nhưng ông ấy đứng xa bàn và cầm chổi chứ không cầm khăn; “lifting a bucket” – chiếc xô vẫn đặt dưới sàn, không ai nhấc; “sleeping on the floor” – bẫy âm gần giống **sweeping** / **sleeping**, ông ấy đang đứng làm việc."
+        }
+      ]
+    }
+  ]
+}

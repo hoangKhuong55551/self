@@ -1,0 +1,127 @@
+{
+  "id": "r6-02",
+  "part": 6,
+  "title": "Bộ 2 · Cơ bản",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Subject: Parking lot closure",
+          "text": "MEMO\n\nTo: All employees of Hartwell Logistics\nFrom: Facilities Department\nDate: June 3\nSubject: Parking lot closure\n\nThe employee parking lot behind our building will be repaved next week. The work [1] on Monday, June 10, and is expected to take four days.\n\nWhile the work is under way, employees may park at the Pine Street Garage free of charge. To enter the garage, show your company ID badge to the [2].\n\n[3] We therefore recommend that you leave home a little earlier than usual.\n\nThe lot will be open again on Friday, June 14. If you have any questions, please contact [4] at extension 204."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["began", "has begun", "will begin", "beginning"],
+          "answer": 2,
+          "explain": "Phải nhìn ngày ghi trên thông báo: 'Date: June 3', và câu trước nói bãi xe 'will be repaved next week'. Vậy ngày 'Monday, June 10' còn ở tương lai nên dùng 'will begin'. Nếu chỉ đọc riêng câu này thì 'began' cũng đúng ngữ pháp — chính ngày tháng ở phần đầu mới loại nó. 'beginning' không thể làm động từ chính của câu.",
+          "tag": "tense"
+        },
+        {
+          "options": ["attendant", "attendance", "attend", "attending"],
+          "answer": 0,
+          "explain": "Sau mạo từ 'the' cần danh từ, và ta xuất trình thẻ cho một người, nên chọn danh từ chỉ người 'attendant' (nhân viên trông bãi xe). 'attendance' cũng là danh từ nhưng nghĩa là 'sự có mặt/số người tham dự' — không thể đưa thẻ cho 'sự có mặt'. 'attend' là động từ.",
+          "tag": "word-form"
+        },
+        {
+          "options": [
+            "The garage was built more than twenty years ago.",
+            "Employees who drive to work must pay a monthly fee.",
+            "The repaving work was completed ahead of schedule.",
+            "The garage is a ten-minute walk from our office."
+          ],
+          "answer": 3,
+          "explain": "Câu sau có 'therefore' (vì vậy): 'We therefore recommend that you leave home a little earlier than usual'. Câu cần điền phải là lý do khiến nhân viên nên đi sớm hơn: nhà xe cách văn phòng mười phút đi bộ ('a ten-minute walk from our office'). Câu 'must pay a monthly fee' mâu thuẫn với 'free of charge'; câu 'was completed' sai vì công việc tuần sau mới bắt đầu.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["them", "us", "him", "yourself"],
+          "answer": 1,
+          "explain": "Người gửi thông báo là 'Facilities Department' và trong bài họ tự xưng là 'We' ('We therefore recommend ...'). Vì vậy 'liên hệ với chúng tôi' là 'contact us'. 'them' và 'him' không có danh từ nào trước đó để thay thế; 'yourself' vô nghĩa vì không ai tự liên hệ với chính mình.",
+          "tag": "pronoun"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Garden Living – Subscription Renewal",
+          "text": "Garden Living Magazine\n\nDear Mr. Okafor,\n\nThank you for being a loyal reader of Garden Living magazine. [1] We hope you will choose to stay with us.\n\nIf you renew before September 15, you will pay only $24 for twelve issues. This is 40 percent less than the regular price. [2], you will receive our Autumn Planting Guide as a free gift.\n\nRenewing is easy. Just complete the [3] form and mail [4] back in the envelope provided. You can also renew online at www.gardenliving.example.\n\nWe look forward to bringing you more gardening ideas next year.\n\nSincerely,\nPaula Renshaw\nCustomer Service Manager"
+        }
+      ],
+      "questions": [
+        {
+          "options": [
+            "We regret to inform you that the magazine will stop printing.",
+            "Your payment for the coming year has been received.",
+            "We are writing to welcome you as a new subscriber.",
+            "Our records show that your subscription will expire on September 30."
+          ],
+          "answer": 3,
+          "explain": "Câu sau chỗ trống là 'We hope you will choose to stay with us' và đoạn tiếp theo nói 'If you renew ...'. Vậy câu cần điền phải báo rằng thời hạn đặt báo sắp hết: 'your subscription will expire on September 30'. Câu 'Your payment ... has been received' sai vì nếu đã trả tiền thì không cần mời gia hạn; câu 'a new subscriber' mâu thuẫn với 'a loyal reader'.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["Instead", "Moreover", "Nevertheless", "Otherwise"],
+          "answer": 1,
+          "explain": "Câu trước nêu lợi ích thứ nhất khi gia hạn sớm: giá chỉ $24, '40 percent less than the regular price'. Câu sau nêu thêm lợi ích thứ hai: 'a free gift'. Hai ý cùng chiều nên dùng 'Moreover' (hơn nữa). 'Otherwise' (nếu không thì) dễ nhầm vì bài có điều kiện 'If you renew before September 15', nhưng nó sẽ biến câu thành 'nếu không gia hạn thì được tặng quà' — vô lý.",
+          "tag": "transition"
+        },
+        {
+          "options": ["enclosed", "enclosing", "encloses", "enclosure"],
+          "answer": 0,
+          "explain": "Chỗ trống đứng giữa 'the' và danh từ 'form' nên cần từ bổ nghĩa cho danh từ. Mẫu đơn là thứ 'được gửi kèm' nên dùng quá khứ phân từ mang nghĩa bị động: 'the enclosed form'. 'enclosing' mang nghĩa chủ động (mẫu đơn đang bao bọc thứ khác) nên sai; 'encloses' là động từ chia; 'enclosure' là danh từ.",
+          "tag": "word-form"
+        },
+        {
+          "options": ["them", "one", "it", "us"],
+          "answer": 2,
+          "explain": "Đại từ cần thay cho 'the enclosed form' (số ít, chỉ vật) vừa nhắc ngay trước đó: 'complete the form and mail it back'. 'them' là số nhiều, không khớp với 'form'; 'one' chỉ một cái bất kỳ chứ không phải chính mẫu đơn vừa điền; 'mail us back' không đúng cấu trúc.",
+          "tag": "pronoun"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Sunnyside Bike Rentals – How It Works",
+          "text": "Sunnyside Bike Rentals – How It Works\n\nExploring Port Alder by bicycle is easy with Sunnyside Bike Rentals. First, choose a bike on our website and reserve [1] for the dates you need. We have city bikes, mountain bikes, and children's bikes.\n\nNext, pick up your bike at our shop on Harbor Road. Please bring a photo ID with you. [2]\n\nAll rentals include a helmet and a lock at no extra [3]. Maps of local cycling routes are also available at the counter.\n\nBikes must be returned by 6 P.M. on the last day of your rental. [4], a late fee of $10 per hour will apply."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["it", "them", "those", "itself"],
+          "answer": 0,
+          "explain": "Đại từ thay cho 'a bike' (số ít) ở vế trước: 'choose a bike ... and reserve it'. 'them' và 'those' là số nhiều nên không khớp với 'a bike'. 'itself' là đại từ phản thân, chỉ dùng khi chủ ngữ và tân ngữ là một, trong khi người đặt xe là 'you'.",
+          "tag": "pronoun"
+        },
+        {
+          "options": [
+            "They will be mailed to your home address.",
+            "Thank you for returning it on time.",
+            "Our staff will check it before giving you the bike.",
+            "This is why our prices went up last year."
+          ],
+          "answer": 2,
+          "explain": "Câu trước yêu cầu 'Please bring a photo ID with you'. Câu cần điền giải thích giấy tờ đó dùng để làm gì: 'Our staff will check it before giving you the bike' — 'it' chính là 'a photo ID'. Câu 'Thank you for returning it on time' cũng có 'it' nhưng nói về việc trả xe, trong khi ở bước này khách mới đến nhận xe.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["value", "charge", "amount", "bill"],
+          "answer": 1,
+          "explain": "'at no extra charge' là cụm cố định, nghĩa là 'không tính thêm phí' (cũng có thể nói 'at no extra cost'). Các từ 'value', 'amount', 'bill' đều liên quan đến tiền nhưng không kết hợp với 'at no extra ...' trong tiếng Anh.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": ["Therefore", "Similarly", "Meanwhile", "Otherwise"],
+          "answer": 3,
+          "explain": "Câu trước là một yêu cầu: 'Bikes must be returned by 6 P.M.'. Câu sau nêu hậu quả nếu KHÔNG làm theo: 'a late fee of $10 per hour will apply'. Từ nối mang nghĩa 'nếu không thì' là 'Otherwise'. 'Therefore' (vì vậy) dễ nhầm, nhưng nó sẽ có nghĩa là trả xe đúng giờ nên bị phạt — ngược logic.",
+          "tag": "transition"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "id": "g24",
+  "order": 24,
+  "group": "Mệnh đề & câu phức",
+  "title": "Đảo ngữ & cấu trúc đặc biệt",
+  "summary": "Đảo trợ động từ lên trước chủ ngữ sau các trạng ngữ phủ định và Only, đồng thời nắm chắc so / such … that, too … to, enough, câu chẻ và các cấu trúc cố định hay gặp trong TOEIC.",
+  "sections": [
+    {
+      "heading": "Đảo ngữ sau trạng từ phủ định",
+      "body": [
+        {"t": "p", "text": "Khi một trạng từ / cụm trạng ngữ mang nghĩa **phủ định hoặc hạn chế** được đưa lên **đầu câu** để nhấn mạnh, phần còn lại phải đảo giống câu hỏi: **trợ động từ đứng trước chủ ngữ**."},
+        {"t": "formula", "text": "Trạng từ phủ định + trợ động từ (do / does / did / have / has / had / be / modal) + S + V chính"},
+        {"t": "table", "head": ["Từ mở đầu", "Nghĩa", "Ví dụ"], "rows": [
+          ["Never (before)", "chưa bao giờ", "**Never have we received** so many orders."],
+          ["Rarely / Seldom", "hiếm khi", "**Rarely does the director** attend these meetings."],
+          ["Little", "hầu như không (biết, nghĩ)", "**Little did they know** about the merger."],
+          ["Hardly / Scarcely / Barely … when", "vừa mới … thì", "**Hardly had the sale begun when** the website crashed."],
+          ["No sooner … than", "vừa mới … thì", "**No sooner had we arrived than** the meeting started."],
+          ["Nowhere", "không nơi nào", "**Nowhere will you find** a better price."],
+          ["At no time / On no account / In no way", "không lúc nào / không vì lý do gì / không hề", "**At no time was the data** at risk."],
+          ["Under no circumstances", "trong bất kỳ hoàn cảnh nào cũng không", "**Under no circumstances should you** share your password."]
+        ]},
+        {"t": "list", "items": [
+          "Câu có sẵn trợ động từ (have, be, will, can, should) → đưa trợ động từ đó lên trước chủ ngữ.",
+          "Câu ở hiện tại đơn / quá khứ đơn không có trợ động từ → mượn **do / does / did**, động từ chính về nguyên mẫu.",
+          "Động từ chính là **be** → đưa be lên trước chủ ngữ: Rarely **is the office** empty."
+        ]},
+        {"t": "formula", "text": "Hardly / Scarcely + had + S + V3 + when + S + V2   |   No sooner + had + S + V3 + than + S + V2"},
+        {"t": "example", "en": "Seldom do customers complain about our delivery service.", "vi": "Hiếm khi khách hàng phàn nàn về dịch vụ giao hàng của chúng tôi.", "note": "mượn do; động từ chính 'complain' nguyên mẫu"},
+        {"t": "example", "en": "No sooner had the product been launched than orders began to arrive.", "vi": "Sản phẩm vừa ra mắt thì đơn hàng đã bắt đầu đổ về.", "note": "No sooner … than (so sánh hơn 'sooner' đi với than)"},
+        {"t": "warn", "text": "Các từ này đã mang nghĩa phủ định nên **không thêm not**. Nếu trạng từ không đứng đầu câu thì **không đảo**: We have never received so many orders."}
+      ]
+    },
+    {
+      "heading": "Đảo ngữ với Only, Not until, Not only",
+      "body": [
+        {"t": "p", "text": "Với nhóm này, điểm khó là xác định **đảo ở mệnh đề nào**. Quy tắc: phần đi liền với Only / Not until giữ nguyên trật tự; **mệnh đề chính đứng sau mới đảo**. Riêng Not only thì đảo ngay ở mệnh đề chứa nó."},
+        {"t": "table", "head": ["Cấu trúc", "Đảo ở đâu", "Ví dụ"], "rows": [
+          ["Only after / when / if / once + mệnh đề hoặc cụm từ", "mệnh đề chính (phía sau)", "**Only after** the contract was signed **did we begin** production."],
+          ["Only by + V-ing / Only with + N / Only then / Only later / Only recently", "mệnh đề chính", "**Only by** cutting costs **can we remain** competitive."],
+          ["Not until + mệnh đề / mốc thời gian", "mệnh đề chính (phía sau)", "**Not until** Monday **will the results be** announced."],
+          ["Not only + mệnh đề 1, but S also + mệnh đề 2", "mệnh đề 1 (sau Not only)", "**Not only does the hotel offer** free parking, but it also provides a shuttle."],
+          ["Not once / Not a single + N", "ngay sau đó", "**Not once did he** mention the price."]
+        ]},
+        {"t": "example", "en": "Only when the payment has been received will the goods be shipped.", "vi": "Chỉ khi nhận được thanh toán thì hàng mới được gửi đi.", "note": "mệnh đề sau when không đảo; mệnh đề chính đảo 'will the goods be'"},
+        {"t": "example", "en": "Not until the manager arrived did the meeting start.", "vi": "Mãi đến khi trưởng phòng tới cuộc họp mới bắt đầu.", "note": "= The meeting did not start until the manager arrived."},
+        {"t": "example", "en": "Not only did sales increase, but customer satisfaction also improved.", "vi": "Không những doanh số tăng mà sự hài lòng của khách hàng cũng được cải thiện.", "note": "mệnh đề sau but không đảo"},
+        {"t": "warn", "text": "**Only** bổ nghĩa cho **chủ ngữ** thì không đảo: Only the manager can approve this request. Chỉ đảo khi Only đi với trạng ngữ (after, when, by, then…)."}
+      ]
+    },
+    {
+      "heading": "So do I, Neither do I và So + adj … that",
+      "body": [
+        {"t": "p", "text": "Để nói 'cũng vậy' / 'cũng không', tiếng Anh dùng cấu trúc đảo ngắn với trợ động từ **cùng thì và cùng loại** với câu trước."},
+        {"t": "formula", "text": "Khẳng định:  So + trợ động từ + S   (= S + trợ động từ, too)"},
+        {"t": "formula", "text": "Phủ định:  Neither / Nor + trợ động từ + S   (= S + trợ động từ + not, either)"},
+        {"t": "table", "head": ["Câu trước", "Đồng tình"], "rows": [
+          ["I work on Saturdays.", "So **do** I. / So **does** my manager."],
+          ["She has finished the report.", "So **have** we."],
+          ["The Hanoi branch is growing.", "So **is** the Da Nang branch."],
+          ["I did not receive the e-mail.", "Neither **did** I. / I did not, either."],
+          ["He cannot attend the meeting.", "Neither **can** his assistant."],
+          ["We will not renew the lease.", "Nor **will** they."]
+        ]},
+        {"t": "example", "en": "The marketing team exceeded its target, and so did the sales team.", "vi": "Nhóm tiếp thị vượt chỉ tiêu, và nhóm kinh doanh cũng vậy.", "note": "exceeded (quá khứ đơn) → did"},
+        {"t": "example", "en": "Mr. Phan has not replied yet, and neither has Ms. Do.", "vi": "Ông Phan chưa trả lời, và bà Đỗ cũng chưa.", "note": "has not → neither has"},
+        {"t": "p", "text": "Ngoài ra, **so / such** có thể đứng đầu câu để nhấn mạnh trong văn viết trang trọng:"},
+        {"t": "formula", "text": "So + adj + be + S + that + mệnh đề   |   Such + be + S + that + mệnh đề"},
+        {"t": "example", "en": "So popular was the exhibition that it was extended for two weeks.", "vi": "Triển lãm được ưa chuộng đến mức được kéo dài thêm hai tuần.", "note": "= The exhibition was so popular that…"},
+        {"t": "warn", "text": "Neither / Nor đã phủ định nên trợ động từ ở dạng **khẳng định**: Neither do I (không phải Neither don't I)."}
+      ]
+    },
+    {
+      "heading": "so … that, such … that, too … to, enough",
+      "body": [
+        {"t": "table", "head": ["Cấu trúc", "Công thức", "Ví dụ"], "rows": [
+          ["so … that (quá … đến nỗi)", "so + adj / adv + that + S + V", "The room was **so small that** we moved the meeting."],
+          ["so + từ chỉ lượng", "so many / few + N đếm được; so much / little + N không đếm được + that", "We had **so many orders that** we hired extra staff."],
+          ["such … that", "such + (a / an) + adj + N + that + S + V", "It was **such a small room that** we moved the meeting."],
+          ["so + adj + a / an + N", "so + adj + a / an + N số ít + that (trang trọng)", "It was **so small a room that** we moved the meeting."],
+          ["too … to (quá … nên không thể)", "too + adj / adv + (for sb) + to V", "The file is **too large to send** by e-mail."],
+          ["enough (đủ … để)", "adj / adv + enough + (for sb) + to V", "The room is **large enough to hold** fifty people."],
+          ["enough + N", "enough + N + (for sb) + to V", "We do not have **enough time to finish**."]
+        ]},
+        {"t": "list", "items": [
+          "**so** đi với tính từ / trạng từ; **such** đi với cụm danh từ. Mẹo: sau chỗ trống có **a / an** hoặc có danh từ ở cuối cụm → such; chỉ có tính từ / trạng từ → so.",
+          "Ngoại lệ: trước many, much, few, little luôn dùng **so** dù phía sau có danh từ. Riêng 'a lot of' dùng such: such a lot of work.",
+          "**too … to** đã mang nghĩa phủ định → không thêm not; và không lặp lại tân ngữ ở cuối khi nó chính là chủ ngữ của câu.",
+          "**enough** đứng **sau** tính từ / trạng từ nhưng **trước** danh từ.",
+          "**very** chỉ mức độ, không kết hợp với that-clause hay to V chỉ kết quả: không nói 'very heavy that' hay 'very heavy to carry' với nghĩa quá nặng."
+        ]},
+        {"t": "example", "en": "The instructions were so unclear that several users called the help desk.", "vi": "Hướng dẫn mơ hồ đến nỗi nhiều người dùng phải gọi bộ phận hỗ trợ.", "note": "so + adj + that"},
+        {"t": "example", "en": "It was such useful advice that everyone wrote it down.", "vi": "Đó là lời khuyên hữu ích đến mức ai cũng ghi lại.", "note": "advice không đếm được → such + adj + N, không có mạo từ"},
+        {"t": "example", "en": "The deadline is too tight for us to complete the design.", "vi": "Thời hạn quá gấp nên chúng tôi không thể hoàn thành bản thiết kế.", "note": "too + adj + for sb + to V"},
+        {"t": "example", "en": "She spoke clearly enough for everyone to understand.", "vi": "Cô ấy nói đủ rõ để mọi người hiểu.", "note": "adv + enough + for sb + to V"}
+      ]
+    },
+    {
+      "heading": "Câu chẻ nhấn mạnh: It is / was … that",
+      "body": [
+        {"t": "formula", "text": "It + is / was + thành phần cần nhấn mạnh + that (who) + phần còn lại của câu"},
+        {"t": "p", "text": "Câu chẻ tách một thành phần (chủ ngữ, tân ngữ, trạng ngữ thời gian / nơi chốn / lý do) ra để nhấn mạnh 'chính … là …'. Dùng **that** cho mọi trường hợp; có thể dùng **who** khi nhấn mạnh người. Không dùng which, when, where, what."},
+        {"t": "table", "head": ["Nhấn mạnh", "Ví dụ"], "rows": [
+          ["Câu gốc", "Ms. Ha signed the contract in Tokyo last week."],
+          ["Chủ ngữ", "It was **Ms. Ha** who / that signed the contract in Tokyo last week."],
+          ["Tân ngữ", "It was **the contract** that Ms. Ha signed in Tokyo last week."],
+          ["Nơi chốn", "It was **in Tokyo** that Ms. Ha signed the contract last week."],
+          ["Thời gian", "It was **last week** that Ms. Ha signed the contract in Tokyo."]
+        ]},
+        {"t": "example", "en": "It is the quality of our service that sets us apart from competitors.", "vi": "Chính chất lượng dịch vụ là điều làm chúng tôi khác biệt với đối thủ.", "note": "động từ sau that chia theo 'the quality' → sets"},
+        {"t": "example", "en": "It was not until the audit that the error was discovered.", "vi": "Mãi đến đợt kiểm toán thì lỗi mới được phát hiện.", "note": "It was not until … that: không đảo ngữ"},
+        {"t": "tip", "text": "So sánh: **Not until** the audit **was the error** discovered (đảo ngữ)  ↔  **It was not until** the audit **that the error was** discovered (câu chẻ, không đảo)."}
+      ]
+    },
+    {
+      "heading": "Các cấu trúc cố định hay gặp",
+      "body": [
+        {"t": "table", "head": ["Cấu trúc", "Công thức", "Ví dụ"], "rows": [
+          ["be likely to", "S + be + (un)likely + to V  |  It is likely that + S + V", "Prices **are likely to rise** next quarter."],
+          ["It takes", "It takes + (sb) + thời gian + to V", "**It takes** about two hours **to assemble** the unit."],
+          ["spend", "S + spend + thời gian / tiền + V-ing / on N", "We **spent** two hours **assembling** the unit."],
+          ["would rather … than", "S + would rather + V + than + V", "I **would rather** take the train **than** drive."],
+          ["would rather + mệnh đề", "S1 + would rather + S2 + V2 (hiện tại / tương lai)", "I **would rather** you **sent** the file today."],
+          ["prefer", "prefer + N / V-ing + to + N / V-ing  |  prefer to V rather than V", "She **prefers** e-mail **to** phone calls."],
+          ["had better", "S + had better + (not) + V", "You **had better** confirm the booking."],
+          ["be about to / be due to / be supposed to", "S + be + … + V", "The train **is due to arrive** at noon."]
+        ]},
+        {"t": "p", "text": "**Nhắc lại thể sai khiến (causative):**"},
+        {"t": "table", "head": ["Nghĩa", "Công thức", "Ví dụ"], "rows": [
+          ["Nhờ / bảo ai làm gì", "have + người + V nguyên mẫu", "I will **have my assistant book** the tickets."],
+          ["Thuyết phục / nhờ ai làm gì", "get + người + to V", "We **got the supplier to lower** the price."],
+          ["Có việc gì được (người khác) làm", "have / get + vật + V3", "We **had the office painted** last month."],
+          ["Bắt buộc ai làm gì", "make + người + V nguyên mẫu (bị động: be made to V)", "The manager **made us redo** the report."],
+          ["Cho phép ai làm gì", "let + người + V nguyên mẫu", "Please **let me know** your decision."],
+          ["Giúp ai làm gì", "help + người + (to) V", "This tool **helps users save** time."]
+        ]},
+        {"t": "example", "en": "The new policy is likely to affect all part-time employees.", "vi": "Chính sách mới nhiều khả năng sẽ ảnh hưởng tới toàn bộ nhân viên bán thời gian.", "note": "likely là tính từ: be likely to V"},
+        {"t": "example", "en": "It took the technician three days to repair the server.", "vi": "Kỹ thuật viên mất ba ngày để sửa máy chủ.", "note": "It takes + sb + time + to V"},
+        {"t": "example", "en": "Most clients would rather pay online than visit the bank.", "vi": "Phần lớn khách hàng thích thanh toán trực tuyến hơn là tới ngân hàng.", "note": "would rather + V nguyên mẫu, không có to"},
+        {"t": "warn", "text": "**likely** là tính từ nên cần **be** đứng trước; probably, possibly, maybe là trạng từ, không đi với 'to V' theo kiểu này. Sau **would rather** và **had better** là V nguyên mẫu **không to**."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "**Câu bắt đầu bằng Never, Rarely, Seldom, Hardly, Little, Not only, Only + trạng ngữ, Not until, Under no circumstances, At no time** → phương án đúng có dạng **trợ động từ + S**. Loại ngay các phương án S + V thông thường.",
+          "Ngược lại, chỗ trống ở đầu câu mà phía sau có trật tự **trợ động từ + S + V** (… have I seen, … did the firm cut) → chọn trạng từ phủ định (Never, Rarely, Not only, Only then…).",
+          "**Hardly / Scarcely ↔ when**; **No sooner ↔ than**. Thấy một nửa là điền nửa kia.",
+          "**so / such / too / enough:** sau chỗ trống có a / an + adj + N → such; chỉ adj / adv + that → so; adj + to V mang nghĩa không thể → too; chỗ trống đứng sau adj → enough.",
+          "Câu 'and ___ + trợ động từ + S': câu trước khẳng định → so; phủ định → neither / nor. Trợ động từ phải khớp thì với câu trước.",
+          "**It was + N + ___ + V**: chọn that (hoặc who cho người).",
+          "Thể sai khiến: nhìn tân ngữ sau have / get. Người → have sb V, get sb to V. Vật → V3."
+        ]},
+        {"t": "table", "head": ["Dấu hiệu", "Chọn"], "rows": [
+          ["Never / Rarely / Seldom + ___", "have / do / does / did + S + V"],
+          ["Only after … / Not until … , ___", "did / will / can + S + V"],
+          ["Hardly had S V3 ___", "when"],
+          ["No sooner had S V3 ___", "than"],
+          ["___ + adj + that", "so"],
+          ["___ + a / an + adj + N + that", "such"],
+          ["___ + adj + to V (không thể)", "too"],
+          ["It ___ + thời gian + to V", "takes / took"],
+          ["be ___ to V (có khả năng)", "likely"]
+        ]},
+        {"t": "tip", "text": "Với đảo ngữ, đừng dịch cả câu. Chỉ cần nhìn **từ đầu câu** và kiểm tra **vị trí trợ động từ** trong các phương án là đủ để chọn trong vài giây."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Quên đảo ngữ sau trạng từ phủ định", "wrong": "Never I have seen such a detailed proposal.", "right": "Never have I seen such a detailed proposal.", "why": "Never đứng đầu câu thì trợ động từ have phải đứng trước chủ ngữ I, giống trật tự câu hỏi."},
+    {"title": "Đảo sai mệnh đề với Not until / Only after", "wrong": "Not until did the client call we realized the mistake.", "right": "Not until the client called did we realize the mistake.", "why": "Mệnh đề đi liền với Not until giữ trật tự bình thường; mệnh đề chính phía sau mới đảo (did we realize)."},
+    {"title": "No sooner … when / Hardly … than", "wrong": "No sooner had we sat down when the presentation began.", "right": "No sooner had we sat down than the presentation began.", "why": "No sooner chứa dạng so sánh hơn 'sooner' nên đi với than; Hardly / Scarcely mới đi với when."},
+    {"title": "so thay cho such", "wrong": "It was so a difficult negotiation that both sides needed a break.", "right": "It was such a difficult negotiation that both sides needed a break.", "why": "Trước cụm 'a / an + tính từ + danh từ' dùng such. Với so thì trật tự phải là so + tính từ + a / an + danh từ: so difficult a negotiation."},
+    {"title": "enough đứng trước tính từ", "wrong": "The applicant is not enough experienced for the position.", "right": "The applicant is not experienced enough for the position.", "why": "enough đứng sau tính từ và trạng từ (experienced enough), chỉ đứng trước danh từ (enough experience)."},
+    {"title": "too … to kèm not hoặc lặp tân ngữ", "wrong": "The box is too heavy for me to lift it.", "right": "The box is too heavy for me to lift.", "why": "Chủ ngữ 'the box' chính là tân ngữ của lift nên không lặp lại 'it'. Tương tự, không thêm not sau too … to vì cấu trúc đã mang nghĩa phủ định."},
+    {"title": "Neither + trợ động từ phủ định / sai thì", "wrong": "Mr. Vu did not attend the workshop, and neither does his team.", "right": "Mr. Vu did not attend the workshop, and neither did his team.", "why": "Trợ động từ sau neither / so phải cùng thì với câu trước (did not → did) và ở dạng khẳng định."},
+    {"title": "would rather + to V", "wrong": "I would rather to work from home than commute every day.", "right": "I would rather work from home than commute every day.", "why": "Sau would rather là động từ nguyên mẫu không to; động từ sau than cũng ở dạng nguyên mẫu không to."},
+    {"title": "have + người + to V", "wrong": "The manager had the intern to copy the documents.", "right": "The manager had the intern copy the documents.", "why": "Thể sai khiến với have: have + người + V nguyên mẫu không to. Chỉ get mới đi với to V (got the intern to copy)."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The box was ___ heavy for one person to carry.", "options": ["so", "such", "enough", "too"], "answer": 3, "explain": "Cấu trúc **too + adj + for sb + to V** (quá nặng nên một người không mang nổi). 'so' cần that-clause phía sau; 'such' đi với cụm danh từ; 'enough' phải đứng sau tính từ (heavy enough)."},
+    {"type": "mcq", "q": "The presentation was ___ interesting that nobody left early.", "options": ["such", "so", "too", "very"], "answer": 1, "explain": "**so + adj + that** + mệnh đề chỉ kết quả. 'such' cần danh từ theo sau (such an interesting presentation); 'too' đi với to V; 'very' không kết hợp với that-clause chỉ kết quả."},
+    {"type": "fill", "q": "It was ___ (so / such) a successful campaign that sales doubled.", "answers": ["such"], "explain": "Sau chỗ trống là 'a + tính từ + danh từ' (a successful campaign) → **such**. Nếu dùng so thì trật tự phải là 'so successful a campaign'."},
+    {"type": "mcq", "q": "Never ___ such a well-organized conference.", "options": ["have I attended", "I have attended", "I attended", "did I attended"], "answer": 0, "explain": "Never đứng đầu câu → đảo trợ động từ lên trước chủ ngữ: **have I attended**. 'I have attended' và 'I attended' không đảo; 'did I attended' sai vì sau did phải là động từ nguyên mẫu."},
+    {"type": "mcq", "q": "Ms. Wong does not work on weekends, and ___ her assistant.", "options": ["so does", "neither is", "neither does", "so do"], "answer": 2, "explain": "Câu trước phủ định ở hiện tại đơn (does not work) → đồng tình phủ định: **neither does** + S. 'so does' dùng sau câu khẳng định; 'neither is' sai trợ động từ vì câu trước dùng does, không dùng be."},
+    {"type": "order", "words": ["the", "room", "is", "not", "large", "enough", "for", "fifty", "people"], "answers": ["The room is not large enough for fifty people."], "explain": "enough đứng sau tính từ: large enough + for + danh từ. Không viết 'enough large'."},
+    {"type": "mcq", "q": "It ___ about three weeks to process a visa application.", "options": ["spends", "takes", "costs", "lasts"], "answer": 1, "explain": "Cấu trúc **It takes + thời gian + to V** (mất bao lâu để làm gì). 'spend' cần chủ ngữ là người và đi với V-ing; 'cost' đi với tiền; 'last' không đi với 'to V' theo cách này."},
+    {"type": "fill", "q": "Not only ___ (does / do / is) the firm offer free delivery, but it also provides installation.", "answers": ["does"], "explain": "Not only đứng đầu câu → đảo ngữ. Động từ chính 'offer' ở dạng nguyên mẫu, chủ ngữ 'the firm' số ít, thì hiện tại (provides) → mượn trợ động từ **does**. 'is' không đi với động từ nguyên mẫu 'offer'."},
+    {"type": "mcq", "q": "No sooner had the meeting started ___ the fire alarm went off.", "options": ["than", "when", "then", "that"], "answer": 0, "explain": "Cặp cố định **No sooner … than** (vừa mới … thì). 'when' là bẫy vì nó đi với Hardly / Scarcely; 'then' và 'that' không nối được theo cấu trúc này."},
+    {"type": "error", "parts": ["Rarely", "the company has", "received so many", "complaints in one week."], "answer": 1, "fix": "has the company", "explain": "Rarely đứng đầu câu nên phải đảo trợ động từ lên trước chủ ngữ: Rarely **has the company** received…"},
+    {"type": "mcq", "q": "Only after the contract was signed ___ the terms to the press.", "options": ["the company revealed", "revealed the company", "did the company reveal", "the company did reveal"], "answer": 2, "explain": "Only after + mệnh đề đứng đầu câu → mệnh đề chính đảo: trợ động từ **did + S + V nguyên mẫu**. 'the company revealed' không đảo; 'revealed the company' đảo cả động từ chính là sai; 'the company did reveal' chưa đưa did lên trước chủ ngữ."},
+    {"type": "fill", "q": "I would rather ___ (work) from home than commute two hours a day.", "answers": ["work"], "explain": "would rather + **V nguyên mẫu không to** + than + V nguyên mẫu (commute). Không dùng 'to work' hay 'working'."},
+    {"type": "mcq", "q": "It was the marketing director ___ proposed the new slogan.", "options": ["what", "whom", "which", "who"], "answer": 3, "explain": "Câu chẻ It was + người + **who / that** + V để nhấn mạnh chủ ngữ. 'whom' không làm chủ ngữ của 'proposed'; 'which' dùng cho vật; 'what' không dùng trong câu chẻ."},
+    {"type": "order", "words": ["under", "no", "circumstances", "should", "you", "share", "your", "password"], "answers": ["Under no circumstances should you share your password."], "explain": "Under no circumstances đứng đầu câu → đảo: should + you + share. Không thêm not vì cụm này đã mang nghĩa phủ định."},
+    {"type": "mcq", "q": "The new model is ___ to sell well in Asian markets.", "options": ["likely", "probably", "possibly", "maybe"], "answer": 0, "explain": "Cấu trúc **be likely to V** (có khả năng sẽ): likely là tính từ đứng sau 'is'. 'probably', 'possibly', 'maybe' là trạng từ, không tạo được cấu trúc 'is … to sell'."},
+    {"type": "error", "parts": ["Not until", "the report was complete", "the manager allowed", "the team to leave."], "answer": 2, "fix": "did the manager allow", "explain": "Not until + mệnh đề đứng đầu câu thì mệnh đề chính phải đảo: **did the manager allow**. Mệnh đề ngay sau Not until (the report was complete) giữ nguyên trật tự."},
+    {"type": "fill", "q": "Hardly had we left the office ___ (when / than) it started to rain.", "answers": ["when"], "explain": "Cặp cố định **Hardly … when**. 'than' chỉ đi với No sooner (vì sooner là dạng so sánh hơn)."},
+    {"type": "mcq", "q": "___ was the demand for the product that the factory had to add a night shift.", "options": ["So", "Very", "So great", "Too great"], "answer": 2, "explain": "Đảo ngữ nhấn mạnh **So + adj + be + S + that**: So great was the demand that… (= The demand was so great that…). Chỉ riêng 'So' thì thiếu tính từ; 'Very' và 'Too great' không kết hợp với that-clause chỉ kết quả và không gây đảo ngữ."}
+  ]
+}

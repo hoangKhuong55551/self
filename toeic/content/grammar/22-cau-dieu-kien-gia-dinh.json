@@ -1,0 +1,193 @@
+{
+  "id": "g22",
+  "order": 22,
+  "group": "Mệnh đề & câu phức",
+  "title": "Câu điều kiện & câu giả định",
+  "summary": "Nắm công thức bốn loại câu điều kiện, dạng hỗn hợp và đảo ngữ (Should / Were / Had), cùng cấu trúc giả định dùng động từ nguyên mẫu sau suggest, recommend, It is essential that…",
+  "sections": [
+    {
+      "heading": "Tổng quan bốn loại câu điều kiện",
+      "body": [
+        {"t": "p", "text": "Câu điều kiện gồm **mệnh đề if** (điều kiện) và **mệnh đề chính** (kết quả). Mệnh đề if đứng trước thì có dấu phẩy; đứng sau thì không. Thì của hai mệnh đề đi theo cặp cố định – thấy một vế là suy ra vế còn lại."},
+        {"t": "table", "head": ["Loại", "Ý nghĩa", "Mệnh đề if", "Mệnh đề chính"], "rows": [
+          ["0", "Sự thật, quy tắc luôn đúng", "hiện tại đơn", "hiện tại đơn"],
+          ["1", "Có thể xảy ra ở hiện tại / tương lai", "hiện tại đơn", "will / can / may / should + V; câu mệnh lệnh"],
+          ["2", "Không có thật ở hiện tại, khó xảy ra", "quá khứ đơn (be → were)", "would / could / might + V"],
+          ["3", "Không có thật trong quá khứ", "had + V3", "would / could / might + have + V3"]
+        ]},
+        {"t": "example", "en": "If you press this button, the machine stops.", "vi": "Nếu bạn nhấn nút này, máy sẽ dừng.", "note": "loại 0: quy tắc vận hành"},
+        {"t": "example", "en": "If the client agrees, we will sign the contract next week.", "vi": "Nếu khách hàng đồng ý, chúng tôi sẽ ký hợp đồng vào tuần tới.", "note": "loại 1"},
+        {"t": "example", "en": "If we had more staff, we could finish the project sooner.", "vi": "Nếu chúng tôi có nhiều nhân viên hơn, chúng tôi có thể hoàn thành dự án sớm hơn.", "note": "loại 2: thực tế là không đủ nhân viên"},
+        {"t": "example", "en": "If we had left earlier, we would not have missed the flight.", "vi": "Nếu chúng tôi đi sớm hơn thì đã không lỡ chuyến bay.", "note": "loại 3: thực tế đã đi trễ và lỡ chuyến"},
+        {"t": "tip", "text": "Nhớ theo quy luật **lùi một thì**: nói về tương lai có thật → hiện tại đơn; hiện tại không thật → quá khứ đơn; quá khứ không thật → quá khứ hoàn thành."}
+      ]
+    },
+    {
+      "heading": "Loại 0 và loại 1; unless và các liên từ điều kiện khác",
+      "body": [
+        {"t": "formula", "text": "Loại 1:  If + S + V(s/es), S + will / can / may / should + V   |   If + S + V(s/es), (please) + V …"},
+        {"t": "p", "text": "Loại 1 xuất hiện dày đặc trong thư từ, thông báo, chính sách của TOEIC. Mệnh đề chính rất hay là **câu mệnh lệnh** hoặc dùng **modal** thay cho will."},
+        {"t": "example", "en": "If you have any questions, please contact the help desk.", "vi": "Nếu bạn có thắc mắc, vui lòng liên hệ bộ phận hỗ trợ.", "note": "mệnh đề chính là câu mệnh lệnh"},
+        {"t": "example", "en": "If the item is damaged, you can return it within 30 days.", "vi": "Nếu sản phẩm bị hư hỏng, bạn có thể trả lại trong vòng 30 ngày.", "note": "modal can"},
+        {"t": "example", "en": "If you have finished the report, please send it to Ms. Vo.", "vi": "Nếu bạn đã làm xong báo cáo, vui lòng gửi cho bà Võ.", "note": "mệnh đề if có thể dùng hiện tại hoàn thành"},
+        {"t": "table", "head": ["Liên từ", "Nghĩa", "Ví dụ"], "rows": [
+          ["unless", "trừ khi (= if … not)", "We cannot start **unless** everyone is present."],
+          ["provided (that) / providing (that)", "với điều kiện là", "You may leave early **provided that** your work is done."],
+          ["as long as / so long as", "miễn là", "The warranty is valid **as long as** you keep the receipt."],
+          ["in case", "phòng khi", "Bring a spare battery **in case** the first one runs out."],
+          ["once", "một khi", "**Once** you sign, the agreement becomes binding."],
+          ["even if", "ngay cả khi", "We will proceed **even if** costs rise."],
+          ["only if", "chỉ khi", "Refunds are given **only if** the seal is unbroken."],
+          ["supposing / suppose (that)", "giả sử", "**Supposing** the supplier refuses, what will we do?"]
+        ]},
+        {"t": "warn", "text": "Mệnh đề điều kiện **không dùng will / would**: If it **rains** (không phải will rain). Ngoại lệ duy nhất là lời đề nghị lịch sự: If you **will** wait a moment, I will check for you (nếu ông bà vui lòng chờ)."},
+        {"t": "warn", "text": "**unless** đã mang nghĩa phủ định nên động từ sau nó ở dạng khẳng định: unless you pay (không phải unless you do not pay)."}
+      ]
+    },
+    {
+      "heading": "Loại 2 và loại 3",
+      "body": [
+        {"t": "formula", "text": "Loại 2:  If + S + V2 / were, S + would / could / might + V"},
+        {"t": "formula", "text": "Loại 3:  If + S + had + V3, S + would / could / might + have + V3"},
+        {"t": "list", "items": [
+          "Loại 2: động từ **be** dùng **were** cho mọi ngôi trong văn viết trang trọng (If I were, If he were, If it were).",
+          "**If I were you, I would…** là công thức đưa lời khuyên.",
+          "Loại 2 cũng dùng để nói lịch sự về điều có thể xảy ra: It would be helpful if you could send the file today.",
+          "Loại 3 dùng để nói về sự tiếc nuối hoặc phân tích việc đã xảy ra trong quá khứ; dấu hiệu là các mốc quá khứ như last year, yesterday, at that time.",
+          "could have V3 = lẽ ra đã có thể; might have V3 = có lẽ đã."
+        ]},
+        {"t": "example", "en": "If I were you, I would ask for a written estimate.", "vi": "Nếu tôi là bạn, tôi sẽ yêu cầu một bản báo giá bằng văn bản.", "note": "loại 2, lời khuyên"},
+        {"t": "example", "en": "If the office were closer to the station, more people would apply.", "vi": "Nếu văn phòng gần ga hơn thì sẽ có nhiều người ứng tuyển hơn.", "note": "thực tế: văn phòng xa ga"},
+        {"t": "example", "en": "If the supplier had informed us sooner, we could have found another source.", "vi": "Nếu nhà cung cấp báo cho chúng tôi sớm hơn, chúng tôi lẽ ra đã tìm được nguồn khác.", "note": "loại 3"},
+        {"t": "example", "en": "The launch would have been a failure if the team had not worked overtime.", "vi": "Buổi ra mắt hẳn đã thất bại nếu nhóm không làm thêm giờ.", "note": "mệnh đề if đứng sau, không có dấu phẩy"},
+        {"t": "warn", "text": "Không dùng **would** trong mệnh đề if. Sai: If I would have known. Đúng: If I **had known**."}
+      ]
+    },
+    {
+      "heading": "Câu điều kiện hỗn hợp",
+      "body": [
+        {"t": "p", "text": "Khi thời gian của điều kiện và kết quả **khác nhau**, ta ghép hai nửa của loại 2 và loại 3. Luôn có trạng từ chỉ thời gian giúp nhận ra (now, today, currently ↔ yesterday, last year)."},
+        {"t": "formula", "text": "Điều kiện quá khứ – kết quả hiện tại:  If + S + had + V3, S + would + V (now)"},
+        {"t": "formula", "text": "Điều kiện hiện tại – kết quả quá khứ:  If + S + V2 / were, S + would have + V3"},
+        {"t": "example", "en": "If we had invested in that company, we would be rich now.", "vi": "Nếu hồi đó chúng tôi đầu tư vào công ty ấy thì bây giờ đã giàu.", "note": "quá khứ → hiện tại (now)"},
+        {"t": "example", "en": "If she had taken the earlier train, she would be here by now.", "vi": "Nếu cô ấy đi chuyến tàu sớm hơn thì giờ này đã ở đây rồi.", "note": "by now → would + V"},
+        {"t": "example", "en": "If Mr. Tanaka spoke English, he would have been sent to the London office last year.", "vi": "Nếu ông Tanaka nói được tiếng Anh thì năm ngoái ông đã được cử sang văn phòng London.", "note": "hiện tại (không biết tiếng Anh) → quá khứ"},
+        {"t": "tip", "text": "Thấy **now / today / at present** ở mệnh đề chính mà mệnh đề if là had + V3 → chọn **would + V**, không chọn would have + V3."}
+      ]
+    },
+    {
+      "heading": "Đảo ngữ câu điều kiện: Should, Were, Had",
+      "body": [
+        {"t": "p", "text": "Trong văn phong trang trọng (thư thương mại, thông báo), có thể **bỏ if** và đưa should / were / had lên **đầu câu**. Đây là dạng được TOEIC hỏi rất thường xuyên."},
+        {"t": "table", "head": ["Loại", "Câu với if", "Câu đảo ngữ"], "rows": [
+          ["1", "If you (should) need help, …", "**Should** + S + V nguyên mẫu, …"],
+          ["2", "If + S + were / V2, …", "**Were** + S + adj / N / to V, …"],
+          ["3", "If + S + had + V3, …", "**Had** + S + V3, …"]
+        ]},
+        {"t": "example", "en": "Should you require further assistance, please call our hotline.", "vi": "Nếu quý khách cần hỗ trợ thêm, vui lòng gọi đường dây nóng của chúng tôi.", "note": "= If you require; sau chủ ngữ là V nguyên mẫu"},
+        {"t": "example", "en": "Should the shipment be delayed, we will notify you immediately.", "vi": "Nếu lô hàng bị trễ, chúng tôi sẽ thông báo cho quý khách ngay.", "note": "bị động: Should + S + be + V3"},
+        {"t": "example", "en": "Were the company to relocate, many employees would resign.", "vi": "Nếu công ty chuyển địa điểm, nhiều nhân viên sẽ nghỉ việc.", "note": "= If the company relocated"},
+        {"t": "example", "en": "Had we known about the defect, we would have recalled the product.", "vi": "Nếu chúng tôi biết về lỗi đó, chúng tôi đã thu hồi sản phẩm.", "note": "= If we had known"},
+        {"t": "example", "en": "Had it not been for your support, the project would have failed.", "vi": "Nếu không có sự hỗ trợ của bạn, dự án đã thất bại.", "note": "= If it had not been for = But for / Without your support"},
+        {"t": "list", "items": [
+          "Dạng phủ định: **not** đứng sau chủ ngữ, không viết tắt: Had we **not** received…, Should you **not** wish to…",
+          "**Were it not for + N** = nếu không có (hiện tại); **Had it not been for + N** = nếu không có (quá khứ).",
+          "**But for / Without + N** cũng diễn đạt điều kiện giả định: Without your help, we would have failed."
+        ]},
+        {"t": "tip", "text": "Câu bắt đầu bằng chỗ trống + S + V, có dấu phẩy, mệnh đề sau có will / please → **Should**. Mệnh đề sau có would have V3 → **Had**. Mệnh đề sau có would + V và trước dấu phẩy có 'to V' hoặc tính từ → **Were**."}
+      ]
+    },
+    {
+      "heading": "wish, if only, as if",
+      "body": [
+        {"t": "table", "head": ["Ước về", "Cấu trúc", "Ví dụ"], "rows": [
+          ["Hiện tại (trái thực tế)", "wish + S + V2 / were", "I wish I **had** more time."],
+          ["Quá khứ (tiếc nuối)", "wish + S + had + V3", "She wishes she **had applied** earlier."],
+          ["Tương lai / phàn nàn", "wish + S + would / could + V", "I wish the supplier **would reply** faster."]
+        ]},
+        {"t": "p", "text": "**If only** dùng y hệt wish nhưng nhấn mạnh hơn: If only we had booked earlier! Còn **wish + to V** chỉ đơn giản là cách nói trang trọng của want: If you wish to cancel your order, please call us."},
+        {"t": "formula", "text": "S + V + as if / as though + S + V2 / were (không thật ở hiện tại) | had + V3 (không thật ở quá khứ)"},
+        {"t": "example", "en": "I wish the meeting room were bigger.", "vi": "Ước gì phòng họp rộng hơn.", "note": "thực tế: phòng họp nhỏ"},
+        {"t": "example", "en": "The manager wishes he had hired more staff last year.", "vi": "Trưởng phòng ước gì năm ngoái ông đã tuyển thêm người.", "note": "last year → had + V3"},
+        {"t": "example", "en": "He talks as if he were the owner of the company.", "vi": "Anh ta nói chuyện như thể mình là chủ công ty.", "note": "thực tế không phải chủ"},
+        {"t": "example", "en": "It looks as if the negotiations are going well.", "vi": "Có vẻ như các cuộc đàm phán đang tiến triển tốt.", "note": "khả năng có thật → dùng thì bình thường"},
+        {"t": "warn", "text": "Sau wish không dùng hiện tại đơn hay will: sai 'I wish I have', 'I wish it will'."}
+      ]
+    },
+    {
+      "heading": "Câu giả định (subjunctive) sau động từ và tính từ chỉ yêu cầu",
+      "body": [
+        {"t": "p", "text": "Sau các động từ, tính từ, danh từ mang nghĩa **đề nghị, yêu cầu, bắt buộc, cần thiết**, mệnh đề that dùng **động từ nguyên mẫu không to** cho mọi chủ ngữ và mọi thì (có thể thêm should trong tiếng Anh-Anh)."},
+        {"t": "formula", "text": "S + suggest / recommend / request / require / insist / demand / ask / propose / advise / urge + that + S + (should) + V nguyên mẫu"},
+        {"t": "formula", "text": "It is essential / important / imperative / necessary / vital / crucial / mandatory + that + S + (should) + V nguyên mẫu"},
+        {"t": "table", "head": ["Dạng", "Công thức", "Ví dụ"], "rows": [
+          ["Chủ động", "that + S + V", "… that he **submit** the form."],
+          ["Phủ định", "that + S + not + V", "… that staff **not use** personal e-mail."],
+          ["Bị động", "that + S + be + V3", "… that the form **be submitted** by Friday."],
+          ["Động từ be", "that + S + be", "… that everyone **be** on time."]
+        ]},
+        {"t": "example", "en": "The auditor recommended that the company update its accounting software.", "vi": "Kiểm toán viên khuyến nghị công ty cập nhật phần mềm kế toán.", "note": "the company + update (không thêm s, không lùi thì)"},
+        {"t": "example", "en": "It is essential that every visitor wear a safety helmet.", "vi": "Điều thiết yếu là mọi khách tham quan phải đội mũ bảo hộ.", "note": "every visitor + wear"},
+        {"t": "example", "en": "The client requested that the delivery be made before noon.", "vi": "Khách hàng yêu cầu việc giao hàng được thực hiện trước buổi trưa.", "note": "bị động: be + V3"},
+        {"t": "example", "en": "The policy requires that employees not share their passwords.", "vi": "Chính sách yêu cầu nhân viên không chia sẻ mật khẩu.", "note": "phủ định: not + V, không dùng do not"},
+        {"t": "list", "items": [
+          "Danh từ cùng họ cũng theo quy tắc này: the **recommendation / request / requirement / suggestion / proposal** that + S + V nguyên mẫu.",
+          "**suggest / recommend** không đi với tân ngữ + to V: sai 'suggest him to go'. Đúng: suggest that he go / suggest going.",
+          "**ask, require, request, advise, urge** còn có cấu trúc: + O + to V (They asked him to wait).",
+          "**It is (high) time + S + V2**: It is time we updated the website."
+        ]},
+        {"t": "warn", "text": "Khi **insist** và **suggest** chỉ nêu một sự thật chứ không yêu cầu ai làm gì thì chia thì bình thường: He insisted that he **was** innocent. Trong TOEIC, gần như mọi câu hỏi đều thuộc nghĩa yêu cầu → chọn động từ nguyên mẫu."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "**Câu có if:** tìm thì của vế còn lại rồi ghép cặp. will / can / mệnh lệnh ↔ hiện tại đơn; would + V ↔ V2 / were; would have V3 ↔ had V3.",
+          "**Câu bắt đầu bằng chỗ trống, không có if:** nhìn dạng động từ sau chủ ngữ. V nguyên mẫu → Should; V3 → Had; to V / tính từ / danh từ → Were.",
+          "**Thấy suggest, recommend, request, require, insist, demand, ask, propose + that** hoặc **It is essential / important / imperative / necessary / vital that** → chọn ngay V nguyên mẫu (hoặc be + V3 nếu chủ ngữ là vật bị tác động). Loại các phương án có -s, -ed, will.",
+          "**Thấy wish:** không chọn hiện tại; có mốc quá khứ → had + V3.",
+          "**Thấy unless:** động từ khẳng định, thì hiện tại đơn.",
+          "Luôn kiểm tra **trạng từ thời gian** (now, yesterday, last year, tomorrow) để phát hiện câu điều kiện hỗn hợp."
+        ]},
+        {"t": "table", "head": ["Dấu hiệu ở mệnh đề chính", "Mệnh đề if / đảo ngữ"], "rows": [
+          ["will + V, can + V, please + V", "If + hiện tại đơn  |  Should + S + V"],
+          ["would / could + V", "If + V2 / were  |  Were + S …"],
+          ["would / could + have + V3", "If + had + V3  |  Had + S + V3"],
+          ["would + V + now", "If + had + V3 (hỗn hợp)"]
+        ]},
+        {"t": "tip", "text": "Phương án bẫy thường gặp nhất trong câu giả định là động từ chia theo chủ ngữ (he attends, it is completed). Hãy nhìn động từ ở mệnh đề chính trước: nếu là động từ yêu cầu / đề nghị thì bỏ qua sự hòa hợp chủ ngữ – động từ."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "will trong mệnh đề if", "wrong": "If the client will accept our offer, we will begin work on Monday.", "right": "If the client accepts our offer, we will begin work on Monday.", "why": "Mệnh đề điều kiện loại 1 dùng hiện tại đơn để nói về tương lai; will chỉ nằm ở mệnh đề chính."},
+    {"title": "would trong mệnh đề if loại 3", "wrong": "If we would have known about the strike, we would have changed our flight.", "right": "If we had known about the strike, we would have changed our flight.", "why": "would (have) chỉ đứng ở mệnh đề kết quả. Mệnh đề if loại 3 dùng had + V3."},
+    {"title": "unless + not", "wrong": "The order will be canceled unless you do not pay by Friday.", "right": "The order will be canceled unless you pay by Friday.", "why": "unless = if … not, nên thêm not thành phủ định hai lần và đảo ngược nghĩa câu."},
+    {"title": "Sai dạng động từ sau Should đảo ngữ", "wrong": "Should you needed any help, please let us know.", "right": "Should you need any help, please let us know.", "why": "Should là động từ khuyết thiếu nên động từ sau chủ ngữ luôn ở dạng nguyên mẫu, không chia quá khứ, không thêm s, không thêm will."},
+    {"title": "Had + S + V2", "wrong": "Had the manager saw the report, he would have noticed the error.", "right": "Had the manager seen the report, he would have noticed the error.", "why": "Đảo ngữ loại 3 là Had + S + V3 (quá khứ phân từ), xuất phát từ 'If the manager had seen'."},
+    {"title": "Chia động từ sau recommend / suggest that", "wrong": "The doctor recommended that Mr. Lam takes a week off.", "right": "The doctor recommended that Mr. Lam take a week off.", "why": "Sau recommend that dùng động từ nguyên mẫu cho mọi chủ ngữ (hoặc should take), không thêm s và không lùi thì."},
+    {"title": "Bị động trong câu giả định", "wrong": "It is imperative that all invoices are paid within thirty days.", "right": "It is imperative that all invoices be paid within thirty days.", "why": "Sau It is imperative that, động từ ở dạng nguyên mẫu; bị động nên là be + V3, không dùng are / is / were."},
+    {"title": "wish + hiện tại", "wrong": "I wish I have enough experience for this position.", "right": "I wish I had enough experience for this position.", "why": "Điều ước trái với hiện tại dùng quá khứ đơn (lùi một thì), không dùng hiện tại."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "If you ___ the form today, we will process your application by Friday.", "options": ["will submit", "submit", "submitted", "had submitted"], "answer": 1, "explain": "Mệnh đề chính dùng 'will process' → câu điều kiện loại 1, mệnh đề if dùng hiện tại đơn: **submit**. 'will submit' là bẫy vì nghĩa tương lai, nhưng mệnh đề if không dùng will; 'submitted' và 'had submitted' thuộc loại 2 và 3."},
+    {"type": "mcq", "q": "If the company had a larger budget, it ___ more staff.", "options": ["hires", "will hire", "would hire", "would have hired"], "answer": 2, "explain": "Mệnh đề if dùng quá khứ đơn 'had' (= có) để nói điều trái thực tế ở hiện tại → loại 2, mệnh đề chính là **would hire**. 'would have hired' cần mệnh đề if 'had had'; 'will hire' cần mệnh đề if ở hiện tại đơn."},
+    {"type": "fill", "q": "If the supplier ___ (deliver) the parts late, we will cancel the order.", "answers": ["delivers"], "explain": "Mệnh đề chính có 'will cancel' → loại 1; mệnh đề if dùng hiện tại đơn, chủ ngữ 'the supplier' số ít → **delivers**. Không dùng 'will deliver' trong mệnh đề if."},
+    {"type": "mcq", "q": "The event will be held outdoors ___ it rains.", "options": ["unless", "if not", "otherwise", "without"], "answer": 0, "explain": "Nghĩa: sự kiện tổ chức ngoài trời **trừ khi** trời mưa → **unless** + mệnh đề khẳng định. 'if not' không đứng trước một mệnh đề như vậy (phải là if it does not rain); 'otherwise' là trạng từ; 'without' là giới từ, không đi với S + V."},
+    {"type": "mcq", "q": "If we had booked the venue earlier, we ___ a lower price last year.", "options": ["paid", "will pay", "would pay", "would have paid"], "answer": 3, "explain": "Mệnh đề if là 'had booked' và kết quả cũng thuộc quá khứ (last year) → loại 3: **would have paid**. 'would pay' chỉ đúng nếu kết quả ở hiện tại; 'paid' không diễn tả giả định."},
+    {"type": "order", "words": ["i", "wish", "i", "had", "more", "time", "to", "prepare"], "answers": ["I wish I had more time to prepare."], "explain": "wish + S + quá khứ đơn (had) diễn tả điều ước trái với hiện tại: thực tế tôi không có đủ thời gian chuẩn bị."},
+    {"type": "mcq", "q": "___ you have any questions, please do not hesitate to contact us.", "options": ["Would", "Had", "Should", "Were"], "answer": 2, "explain": "Không có if, sau chủ ngữ 'you' là động từ nguyên mẫu 'have' và mệnh đề chính là câu mệnh lệnh → đảo ngữ loại 1: **Should** you have = If you have. 'Had' cần V3 theo sau; 'Were' cần tính từ / danh từ / to V; 'Would' không dùng để đảo ngữ điều kiện."},
+    {"type": "fill", "q": "The manager insisted that every employee ___ (attend) the safety training.", "answers": ["attend", "should attend"], "explain": "Sau 'insisted that' (yêu cầu) dùng động từ nguyên mẫu không to cho mọi chủ ngữ: **attend** (hoặc should attend). 'attends' và 'attended' là bẫy do hòa hợp với 'every employee' và 'insisted'."},
+    {"type": "mcq", "q": "___ we known about the delay, we would have informed the client immediately.", "options": ["Had", "Have", "Should", "If"], "answer": 0, "explain": "Mệnh đề chính 'would have informed' → loại 3; không có if nên dùng đảo ngữ **Had** + S + V3 (Had we known = If we had known). 'If we known' thiếu had; 'Should' đi với V nguyên mẫu; 'Have' không tạo câu điều kiện."},
+    {"type": "error", "parts": ["If the director", "would have approved", "the plan, we", "could have started earlier."], "answer": 1, "fix": "had approved", "explain": "Mệnh đề if của câu điều kiện loại 3 dùng **had + V3**, không dùng would have. 'would / could have + V3' chỉ nằm ở mệnh đề kết quả."},
+    {"type": "mcq", "q": "It is essential that the report ___ before the board meeting.", "options": ["is completing", "completes", "will complete", "be completed"], "answer": 3, "explain": "Sau 'It is essential that' dùng động từ nguyên mẫu; 'the report' là vật được hoàn thành nên cần bị động: **be completed**. Các phương án còn lại đều ở thể chủ động (báo cáo không tự hoàn thành) và chia thì nên sai."},
+    {"type": "fill", "q": "If I ___ (be) you, I would accept the offer.", "answers": ["were"], "explain": "Câu điều kiện loại 2 dùng để khuyên: If I **were** you. Trong mệnh đề giả định, be dùng 'were' cho mọi ngôi."},
+    {"type": "mcq", "q": "Ms. Park wishes she ___ the job offer last month.", "options": ["accepted", "had accepted", "would accept", "accepts"], "answer": 1, "explain": "'last month' cho thấy điều ước về quá khứ (tiếc nuối) → wish + **had + V3**. 'accepted' là bẫy: quá khứ đơn sau wish chỉ dùng cho điều ước ở hiện tại; 'would accept' nói về tương lai."},
+    {"type": "order", "words": ["should", "you", "need", "assistance", "please", "call", "the", "front", "desk"], "answers": ["Should you need assistance, please call the front desk.", "Please call the front desk should you need assistance."], "explain": "Đảo ngữ loại 1: Should + S + V nguyên mẫu (= If you need assistance), mệnh đề chính là câu mệnh lệnh 'please call the front desk'."},
+    {"type": "mcq", "q": "If the team had followed the instructions, the machine ___ properly now.", "options": ["would be working", "would have worked", "will work", "had worked"], "answer": 0, "explain": "Điều kiện ở quá khứ (had followed) nhưng kết quả ở hiện tại (now) → câu hỗn hợp: **would be working**. 'would have worked' là bẫy vì nhìn giống loại 3, nhưng không đi được với 'now'."},
+    {"type": "error", "parts": ["The consultant recommended", "that the company", "reduces its", "operating costs."], "answer": 2, "fix": "reduce its", "explain": "Sau 'recommended that' dùng động từ nguyên mẫu không to cho mọi chủ ngữ: the company **reduce** (hoặc should reduce), không thêm s."},
+    {"type": "fill", "q": "Had the shipment arrived on time, we ___ (not lose) the contract.", "answers": ["would not have lost", "wouldn't have lost"], "explain": "'Had the shipment arrived' = If the shipment had arrived → loại 3, mệnh đề chính dùng would + have + V3: **would not have lost**."},
+    {"type": "mcq", "q": "___ it not for the generous support of our sponsors, this event would not be possible.", "options": ["If", "Had", "Should", "Were"], "answer": 3, "explain": "Mệnh đề chính 'would not be' → loại 2 (hiện tại); cấu trúc đảo ngữ cố định **Were it not for + N** = If it were not for (nếu không có). 'Had it not for' thiếu 'been' và thuộc loại 3; 'If it not for' thiếu động từ; 'Should' cần V nguyên mẫu."}
+  ]
+}

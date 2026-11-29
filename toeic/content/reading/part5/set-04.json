@@ -1,0 +1,112 @@
+{
+  "id": "r5-04",
+  "part": 5,
+  "title": "Bộ 4 · Trung bình",
+  "groups": [
+    {"questions": [{
+      "q": "The board will make a final ___ on the merger proposal at its meeting next Thursday.",
+      "options": ["decision", "decide", "decisive", "decisively"],
+      "answer": 0,
+      "explain": "Câu nói hội đồng quản trị sẽ đưa ra quyết định cuối cùng về đề xuất sáp nhập trong cuộc họp thứ Năm tới. Sau mạo từ + tính từ (**a final**) phải là danh từ, và **make a decision on** là cụm cố định. **decisive** cũng là tính từ (mang tính quyết định) nên nếu chọn thì sau **a final** vẫn thiếu danh từ làm tân ngữ cho **make**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Since joining Halvorsen Logistics in 2019, Mr. Achebe ___ three regional distribution centers.",
+      "options": ["is managing", "will manage", "has managed", "was managed"],
+      "answer": 2,
+      "explain": "Câu nói từ khi vào Halvorsen Logistics năm 2019, ông Achebe đã quản lý ba trung tâm phân phối khu vực. **Since** + mốc quá khứ cho biết việc kéo dài từ đó đến nay, nên mệnh đề chính dùng hiện tại hoàn thành: **has managed**. **is managing** chỉ nói việc đang diễn ra lúc này, không đi với **since**; **was managed** là bị động, trong khi sau chỗ trống có tân ngữ.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "Employees are eligible for paid leave ___ six months of continuous employment.",
+      "options": ["until", "after", "among", "toward"],
+      "answer": 1,
+      "explain": "Câu nói nhân viên đủ điều kiện nghỉ phép có lương sau sáu tháng làm việc liên tục. Quyền lợi chỉ có khi đã làm đủ sáu tháng, nên dùng **after** (sau). **until** (cho đến khi) cho nghĩa ngược lại: được nghỉ phép cho tới lúc làm đủ sáu tháng rồi thôi; **among** dùng cho 'giữa nhiều người/vật', không dùng với khoảng thời gian.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The survey results ___ that most customers prefer to receive invoices electronically.",
+      "options": ["persuade", "inform", "remind", "indicate"],
+      "answer": 3,
+      "explain": "Câu nói kết quả khảo sát cho thấy phần lớn khách hàng thích nhận hóa đơn điện tử. Chủ ngữ là số liệu và ngay sau chỗ trống là mệnh đề **that**, nên cần **indicate** (cho thấy, chỉ ra): results indicate that... **inform**, **remind** và **persuade** đều phải có tân ngữ chỉ người trước **that** (inform someone that...), nên không đứng trực tiếp trước **that** như ở đây.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "The renovated lobby is ___ larger than the original one, allowing more visitors to wait comfortably.",
+      "options": ["consider", "considerable", "considerably", "consideration"],
+      "answer": 2,
+      "explain": "Câu nói sảnh sau khi cải tạo rộng hơn đáng kể so với sảnh cũ. Chỗ trống đứng trước tính từ so sánh hơn **larger** nên cần trạng từ chỉ mức độ: **considerably larger** (rộng hơn đáng kể). **considerable** là tính từ, chỉ bổ nghĩa cho danh từ (a considerable amount), không bổ nghĩa cho một tính từ khác.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "___ the shipment arrived two days late, the client decided to renew the contract.",
+      "options": ["Despite", "Although", "However", "Because"],
+      "answer": 1,
+      "explain": "Câu nói mặc dù lô hàng đến trễ hai ngày, khách hàng vẫn quyết định gia hạn hợp đồng. Hai vế tương phản và sau chỗ trống là một mệnh đề đủ chủ ngữ - động từ (**the shipment arrived**), nên cần liên từ **Although**. **Despite** cùng nghĩa nhưng là giới từ, chỉ đi với danh từ hoặc V-ing (despite the late arrival); **However** là trạng từ, không nối hai mệnh đề bằng một dấu phẩy.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Customers ___ purchase a Vantage laptop this month will receive a free carrying case.",
+      "options": ["who", "whose", "whom", "which"],
+      "answer": 0,
+      "explain": "Câu nói khách hàng mua máy tính Vantage trong tháng này sẽ được tặng túi đựng. Chỗ trống thay cho **Customers** (người) và làm chủ ngữ của động từ **purchase**, nên dùng đại từ quan hệ **who**. **whom** làm tân ngữ nên không đứng ngay trước động từ; **whose** phải có danh từ theo sau; **which** dùng cho vật.",
+      "tag": "relative"
+    }]},
+    {"questions": [{
+      "q": "The quarterly budget report must ___ to the finance director no later than Friday.",
+      "options": ["submit", "submitting", "be submitting", "be submitted"],
+      "answer": 3,
+      "explain": "Câu nói báo cáo ngân sách quý phải được nộp cho giám đốc tài chính chậm nhất là thứ Sáu. Báo cáo là vật được nộp và sau chỗ trống không có tân ngữ, nên sau **must** cần bị động: **be submitted**. **submit** đúng dạng nguyên mẫu sau **must** nhưng là chủ động, đòi một tân ngữ và một chủ ngữ là người nộp.",
+      "tag": "voice"
+    }]},
+    {"questions": [{
+      "q": "Due to a scheduling ___, the product demonstration has been moved to Wednesday afternoon.",
+      "options": ["argument", "opposition", "contrast", "conflict"],
+      "answer": 3,
+      "explain": "Câu nói do trùng lịch, buổi giới thiệu sản phẩm được dời sang chiều thứ Tư. **a scheduling conflict** là cụm cố định nghĩa là trùng lịch, hai việc rơi vào cùng một thời điểm. **argument** là cuộc cãi vã giữa người với người, **opposition** là sự phản đối, **contrast** là sự tương phản; cả ba không kết hợp với **scheduling**.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "Trenton Bank's online service allows customers to transfer funds ___ between their accounts at any time.",
+      "options": ["secure", "securely", "security", "secured"],
+      "answer": 1,
+      "explain": "Câu nói dịch vụ trực tuyến của Trenton Bank cho phép khách chuyển tiền an toàn giữa các tài khoản bất cứ lúc nào. Cụm **transfer funds** đã đủ động từ và tân ngữ; chỗ trống nói cách thức chuyển tiền nên cần trạng từ **securely**. **secure** là tính từ hoặc động từ, **security** là danh từ; đặt sau **funds** đều không bổ nghĩa được cho **transfer**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "All online orders will be shipped ___ three business days of receiving full payment.",
+      "options": ["within", "by", "until", "since"],
+      "answer": 0,
+      "explain": "Câu nói mọi đơn hàng trực tuyến sẽ được gửi đi trong vòng ba ngày làm việc kể từ khi nhận đủ tiền. Trước một khoảng thời gian và có **of** theo sau, cấu trúc là **within** + khoảng thời gian + **of** (trong vòng ... kể từ). **by** và **until** đi với một mốc thời điểm (by Friday), không đi với khoảng thời gian như **three business days**.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The seminar will be moved to the larger auditorium ___ the number of participants exceeds fifty.",
+      "options": ["unless", "despite", "if", "so that"],
+      "answer": 2,
+      "explain": "Câu nói hội thảo sẽ được chuyển sang hội trường lớn hơn nếu số người tham dự vượt quá năm mươi. Vế sau là điều kiện dẫn đến việc đổi phòng, nên dùng **if**. **unless** (trừ khi) cho nghĩa ngược: đông người thì lại không chuyển sang phòng lớn; **despite** là giới từ nên không đứng trước mệnh đề; **so that** chỉ mục đích.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Ms. Castellano was promoted to regional director in ___ of her outstanding sales performance.",
+      "options": ["recognition", "attention", "admission", "permission"],
+      "answer": 0,
+      "explain": "Câu nói cô Castellano được thăng chức giám đốc khu vực để ghi nhận thành tích bán hàng xuất sắc. **in recognition of** là cụm cố định nghĩa là để ghi nhận, tôn vinh. **attention** đi với **to** (pay attention to) chứ không có cụm in attention of; **admission** là sự cho vào, sự thừa nhận; **permission** là sự cho phép.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "Rosewood Catering is known for its ___ service and creative seasonal menus.",
+      "options": ["rely", "reliably", "reliable", "reliability"],
+      "answer": 2,
+      "explain": "Câu nói Rosewood Catering nổi tiếng nhờ dịch vụ đáng tin cậy và thực đơn theo mùa sáng tạo. Chỗ trống nằm giữa tính từ sở hữu **its** và danh từ **service** nên cần tính từ: **reliable**. Cấu trúc song song cũng gợi ý điều đó: tính từ + danh từ (**reliable service**) và tính từ + danh từ (**creative menus**). **reliably** là trạng từ; **reliability** là danh từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Please ___ the attached form and return it to the human resources office by June 10.",
+      "options": ["fill", "complete", "apply", "respond"],
+      "answer": 1,
+      "explain": "Câu yêu cầu điền đầy đủ mẫu đơn đính kèm và gửi lại phòng nhân sự trước ngày 10 tháng Sáu. **complete a form** nghĩa là điền hoàn chỉnh một mẫu đơn. **fill** cũng mang nghĩa này nhưng phải có **out** hoặc **in** (fill out the form), đứng một mình thì thành 'đổ đầy'; **apply** cần **for**, **respond** cần **to**.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

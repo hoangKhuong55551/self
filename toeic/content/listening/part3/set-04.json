@@ -1,0 +1,155 @@
+{
+  "id": "l3-04",
+  "part": 3,
+  "title": "Bộ 4 · Trung bình",
+  "groups": [
+    {
+      "title": "Thắc mắc về hóa đơn Internet",
+      "audio": [
+        {"s": "M", "text": "Thank you for calling Vellacom Internet. This is Aaron speaking."},
+        {"s": "W", "text": "Hi. I just received this month's bill, and it's twenty dollars higher than usual. I haven't changed my plan."},
+        {"s": "M", "text": "Let me check your account. Could I have your customer number?"},
+        {"s": "W", "text": "It's 4, 4, 7, 1, 9."},
+        {"s": "M", "text": "Thank you. I see what happened. Your twelve-month promotional discount ended in May, so you're now being charged the regular rate."},
+        {"s": "W", "text": "Nobody told me about that. Honestly, I've been thinking about switching to another provider."},
+        {"s": "M", "text": "I understand. Since you've been with us for a year, I can offer you a loyalty discount of fifteen dollars a month if you sign up for another year."},
+        {"s": "W", "text": "Hmm. Could you e-mail me the details? I'd like to read them over first."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the woman calling?",
+          "options": ["To change her Internet plan", "To report a connection problem", "To update her payment method", "To ask about an increase in a charge"],
+          "answer": 3,
+          "explain": "“I just received this month's bill, and it's twenty dollars higher than usual.” Hóa đơn cao hơn thường lệ = “an increase in a charge”. Bẫy: “change her Internet plan” dùng lại từ “plan”, nhưng cô nói ngược lại: “I haven't changed my plan” – cô không đổi gói và cũng không gọi để đổi gói.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the man, what happened in May?",
+          "options": ["A new plan was introduced", "A special offer expired", "A payment was missed", "A contract was renewed"],
+          "answer": 1,
+          "explain": "“Your twelve-month promotional discount ended in May, so you're now being charged the regular rate.” “Promotional discount ended” = “a special offer expired”. Bẫy: “a contract was renewed” – việc ký thêm một năm (“sign up for another year”) mới chỉ là đề nghị của nhân viên, chưa xảy ra.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman ask the man to do?",
+          "options": ["Transfer her to a manager", "Apply a discount immediately", "Send some information in writing", "Recommend another provider"],
+          "answer": 2,
+          "explain": "“Could you e-mail me the details? I'd like to read them over first.” Gửi chi tiết qua e-mail = “send some information in writing”. Bẫy: “apply a discount immediately” – cô chưa nhận lời đề nghị giảm giá, cô muốn đọc kỹ trước (“first”); “another provider” là điều cô đang cân nhắc, không phải điều cô nhờ.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Chuẩn bị gian hàng hội chợ",
+      "audio": [
+        {"s": "M", "text": "Yuki, the trade fair in Hamburg is only three weeks away. Have the product brochures come back from the printer?"},
+        {"s": "W", "text": "They arrived yesterday, and they look great. But there's an issue with the booth. The organizers moved us from the main hall to Hall C."},
+        {"s": "M", "text": "Hall C? That's at the far end of the building. Hardly anyone walks down there."},
+        {"s": "W", "text": "I know. I asked if we could switch back, but the main hall is full. They did offer us a larger space for the same price."},
+        {"s": "M", "text": "Well, I suppose we could use the extra room for product demonstrations."},
+        {"s": "W", "text": "That's what I thought. And we could put up signs near the entrance to direct visitors to us."},
+        {"s": "M", "text": "Good. Can you find out how much the signs would cost?"}
+      ],
+      "questions": [
+        {
+          "q": "What event are the speakers preparing for?",
+          "options": ["An industry exhibition", "A product launch party", "A printing workshop", "A building inspection"],
+          "answer": 0,
+          "explain": "“…the trade fair in Hamburg is only three weeks away.” “Trade fair” (hội chợ thương mại) = “an industry exhibition”; các chi tiết “booth”, “main hall”, “visitors” củng cố điều đó. Bẫy: “a printing workshop” bám vào từ “printer” – nhà in chỉ là nơi in tờ rơi; “product” xuất hiện trong “product brochures/demonstrations” chứ không có buổi ra mắt sản phẩm nào.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the man imply when he says, \"Hardly anyone walks down there\"?",
+          "options": ["The fair will have few visitors", "A hall is closed to the public", "A location is not a good one", "A booth will be easy to set up"],
+          "answer": 2,
+          "explain": "Ngay trước đó anh nói Hall C nằm “at the far end of the building”. “Hardly anyone” = hầu như không ai, nên ý anh là gian hàng ở đó sẽ ít người ghé – vị trí bất lợi. Người phụ nữ đồng tình (“I know”) và cho biết cô đã xin đổi lại. Bẫy: “the fair will have few visitors” – ít người là ở riêng khu Hall C, không phải cả hội chợ.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the man ask the woman to do?",
+          "options": ["Reprint some brochures", "Look into an expense", "Reserve a larger booth", "Give a product demonstration"],
+          "answer": 1,
+          "explain": "Câu cuối: “Can you find out how much the signs would cost?” Tìm hiểu giá biển chỉ dẫn = “look into an expense”. Bẫy: “reserve a larger booth” – gian rộng hơn đã được ban tổ chức đề nghị sẵn với giá cũ (“They did offer us a larger space”), không cần đặt; tờ rơi thì “look great”, không phải in lại.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Chọn ứng viên trưởng phòng kinh doanh",
+      "audio": [
+        {"s": "W", "text": "So, we've interviewed all four candidates for the sales manager position. Ben, what did you think?"},
+        {"s": "M", "text": "I was most impressed by Ms. Tanaka. She ran a team of twelve at her last company, and her sales figures were excellent."},
+        {"s": "W2", "text": "I agree she's strong, but she can't start until September. We need someone before the summer campaign."},
+        {"s": "M", "text": "That's true. What about Mr. Hollis? He's available right away."},
+        {"s": "W2", "text": "He is, but he's never managed anyone."},
+        {"s": "W", "text": "Here's a thought. What if we ask Ms. Tanaka whether she could work part-time from home until September? She did mention she'd be flexible. Carla, would you mind contacting her today?"},
+        {"s": "W2", "text": "Not at all. I'll call her after lunch."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers discussing?",
+          "options": ["How to increase summer sales", "When to launch a campaign", "Where to hold interviews", "Whom to hire for a position"],
+          "answer": 3,
+          "explain": "“…we've interviewed all four candidates for the sales manager position. Ben, what did you think?” – sau đó họ so sánh bà Tanaka và ông Hollis, tức là bàn xem nên tuyển ai. Bẫy: “how to increase summer sales” ghép hai từ nghe được (“sales”, “summer campaign”) nhưng chiến dịch mùa hè chỉ là lý do cần người sớm; phỏng vấn thì đã xong hết.",
+          "tag": "gist"
+        },
+        {
+          "q": "What concern is raised about Ms. Tanaka?",
+          "options": ["She is not available immediately", "She lacks management experience", "She asked to work from home", "She has poor sales results"],
+          "answer": 0,
+          "explain": "“I agree she's strong, but she can't start until September.” Đến tháng Chín mới bắt đầu được = “not available immediately”. Bẫy lớn nhất: “lacks management experience” – đó là điểm yếu của ông Hollis (“he's never managed anyone”), còn bà Tanaka từng quản lý nhóm mười hai người. Làm việc tại nhà là ý tưởng của công ty, không phải yêu cầu của bà.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will Carla do after lunch?",
+          "options": ["Interview Mr. Hollis again", "Make a phone call to a candidate", "Review some sales figures", "Post a job advertisement"],
+          "answer": 1,
+          "explain": "“Carla, would you mind contacting her today?” – “Not at all. I'll call her after lunch.” “Her” là bà Tanaka, một ứng viên, nên Carla sẽ “make a phone call to a candidate”. Lưu ý “Not at all” đáp lại “would you mind…?” nghĩa là đồng ý. Bẫy: “interview Mr. Hollis again” – ông Hollis đã bị gạt sang bên vì thiếu kinh nghiệm quản lý.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Chỉnh sửa đơn đặt tiệc",
+      "docs": [
+        {
+          "kind": "invoice",
+          "title": "Greenleaf Catering — Invoice #2087",
+          "text": "Item | Quantity | Price\nSandwich platter | 4 | $120\nFruit tray | 2 | $50\nVegetarian pasta | 3 | $90\nBottled juice | 40 | $60\nTotal | | $320"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Greenleaf Catering, this is Monica."},
+        {"s": "M", "text": "Hi, Monica. It's Peter Voss from Darnell Law Office. I'm calling about the invoice for Friday's lunch seminar. The number of attendees has dropped, so we won't need as much food. I'd like to take the fifty-dollar item off the order completely."},
+        {"s": "W", "text": "That's no problem. Anything else?"},
+        {"s": "M", "text": "Yes. A few guests don't eat meat. Is the pasta definitely vegetarian?"},
+        {"s": "W", "text": "It is. It's made with a tomato and mushroom sauce."},
+        {"s": "M", "text": "Perfect. Oh, and we've moved the seminar to our new office on Kent Avenue, so please deliver there."},
+        {"s": "W", "text": "Understood. I'll revise the invoice and e-mail you the updated copy in a few minutes."}
+      ],
+      "questions": [
+        {
+          "q": "Why does the man want to change the order?",
+          "options": ["A budget has been reduced", "A seminar has been postponed", "Fewer people will attend an event", "Some food arrived late"],
+          "answer": 2,
+          "explain": "“…the number of attendees has dropped, so we won't need as much food.” Số người dự giảm = “fewer people will attend an event”. Bẫy: “a seminar has been postponed” – hội thảo đổi địa điểm (“moved the seminar to our new office”), không đổi ngày; từ “moved” ở đây nói về nơi chốn. Ngân sách không hề được nhắc tới.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Which item will be removed from the order?",
+          "options": ["Sandwich platter", "Vegetarian pasta", "Bottled juice", "Fruit tray"],
+          "answer": 3,
+          "explain": "Người đàn ông không nói tên món mà chỉ nói giá: “I'd like to take the fifty-dollar item off the order completely.” Trên hóa đơn, món có giá $50 là Fruit tray. Bẫy: “Vegetarian pasta” được nhắc tên rõ ràng trong hội thoại, nhưng ông chỉ hỏi xem món đó có đúng là món chay không, và vẫn giữ nó; “Bottled juice” giá $60 dễ nghe nhầm với fifty.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will the woman probably do next?",
+          "options": ["Update a bill", "Deliver food to Kent Avenue", "Prepare a mushroom sauce", "Call the law office"],
+          "answer": 0,
+          "explain": "“I'll revise the invoice and e-mail you the updated copy in a few minutes.” “Revise the invoice” = “update a bill”. Bẫy: “deliver food to Kent Avenue” – việc giao hàng là vào thứ Sáu, còn điều cô làm ngay trong vài phút tới là sửa hóa đơn.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

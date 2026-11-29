@@ -1,0 +1,31 @@
+{
+  "id": "d3",
+  "level": 3,
+  "title": "Câu hỏi & đáp Part 2",
+  "items": [
+    {"text": "Where should I leave these boxes of brochures?", "vi": "Tôi nên để mấy hộp tờ rơi quảng cáo này ở đâu?"},
+    {"text": "When does the next train to the airport leave?", "vi": "Chuyến tàu tiếp theo đi sân bay khởi hành lúc nào?"},
+    {"text": "Who is responsible for ordering the office supplies?", "vi": "Ai chịu trách nhiệm đặt mua văn phòng phẩm?"},
+    {"text": "Why don't we take a short break now?", "vi": "Hay là bây giờ chúng ta nghỉ giải lao một chút nhé?"},
+    {"text": "Would you like me to call a taxi for you?", "vi": "Bạn có muốn tôi gọi taxi giúp bạn không?"},
+    {"text": "I think the manager is still in a meeting.", "vi": "Tôi nghĩ quản lý vẫn đang họp."},
+    {"text": "Didn't you receive the memo about the new schedule?", "vi": "Bạn chưa nhận được thông báo nội bộ về lịch mới à?"},
+    {"text": "How long have you been working in this department?", "vi": "Bạn đã làm việc ở phòng này được bao lâu rồi?"},
+    {"text": "Let me check with the warehouse and get back to you.", "vi": "Để tôi hỏi bên kho rồi báo lại cho bạn."},
+    {"text": "Should we meet in your office or mine?", "vi": "Chúng ta nên gặp ở văn phòng của bạn hay của tôi?"},
+    {"text": "The report is due on Friday, isn't it?", "vi": "Báo cáo phải nộp vào thứ Sáu, đúng không?"},
+    {"text": "Could you tell me where the nearest bank is?", "vi": "Bạn có thể cho tôi biết ngân hàng gần nhất ở đâu không?"},
+    {"text": "Sorry, I have another appointment at that time.", "vi": "Xin lỗi, vào giờ đó tôi có một cuộc hẹn khác."},
+    {"text": "How often does the shuttle bus run on weekends?", "vi": "Vào cuối tuần, xe buýt đưa đón chạy bao lâu một chuyến?"},
+    {"text": "Have you already booked the hotel for the conference?", "vi": "Bạn đã đặt khách sạn cho hội nghị chưa?"},
+    {"text": "I'm not sure, but I can ask my supervisor.", "vi": "Tôi không chắc, nhưng tôi có thể hỏi người giám sát của mình."},
+    {"text": "What time would you like to schedule the interview?", "vi": "Bạn muốn xếp lịch phỏng vấn vào lúc mấy giờ?"},
+    {"text": "It's in the top drawer of the filing cabinet.", "vi": "Nó ở trong ngăn kéo trên cùng của tủ hồ sơ."},
+    {"text": "Do you mind if I open the window?", "vi": "Bạn có phiền nếu tôi mở cửa sổ không?"},
+    {"text": "Whose turn is it to lead the weekly meeting?", "vi": "Đến lượt ai chủ trì cuộc họp hằng tuần?"},
+    {"text": "Actually, it was postponed until the end of the month.", "vi": "Thật ra, nó đã bị hoãn đến cuối tháng."},
+    {"text": "Would you rather pay by cash or by credit card?", "vi": "Bạn muốn trả bằng tiền mặt hay bằng thẻ tín dụng?"},
+    {"text": "You haven't seen my reading glasses, have you?", "vi": "Bạn không thấy cặp kính đọc sách của tôi đâu, phải không?"},
+    {"text": "That sounds good, but let me check my calendar first.", "vi": "Nghe được đấy, nhưng để tôi xem lịch của mình trước đã."}
+  ]
+}

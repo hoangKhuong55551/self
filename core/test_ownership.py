@@ -20,6 +20,7 @@ from finance.models import (
 )
 from library.models import MediaItem
 from productivity.models import Goal, Habit, Task
+from toeic.models import PracticeAttempt
 
 User = get_user_model()
 
@@ -70,6 +71,7 @@ def make_objects(user):
         'automation:rule': AutomationRule.objects.create(user=user, trigger='task_done', action='award_xp', xp=5),
         'automation:keyword': CategoryRule.objects.create(user=user, keyword='highland', category=category),
         'automation:task': Task.objects.create(goal=goal, title='Task A4', due_date=date(2020, 1, 1)),
+        'toeic:attempt': PracticeAttempt.objects.create(user=user, kind='part5', ref='r5-01', correct=1, total=2),
     }
 
 

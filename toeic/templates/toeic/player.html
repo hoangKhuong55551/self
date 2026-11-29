@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Part {{ set.part }} · {{ set.title }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' with area=part.area %}
+{% if part.area == 'listening' %}{% url 'toeic:listening' as back %}{% else %}{% url 'toeic:reading' as back %}{% endif %}
+<div class="tq-stage {% if set.part >= 6 %}is-wide{% endif %}" data-toeic="player" data-submit="{% url 'toeic:practice' set.id %}" data-images="{% static 'toeic/p1/' %}">
+    {% include 'toeic/partials/stage_head.html' with back_url=back back_label=part.title heading=set.title %}
+    <p class="small text-dim mb-3">Part {{ set.part }} · {{ part.title }} — {{ part.intro }}</p>
+    <div class="card"><div class="card-body tq-part{{ set.part }}" data-role="body"></div></div>
+</div>
+{{ groups|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

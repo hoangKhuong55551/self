@@ -46,6 +46,10 @@ USER_OWNED_MODELS = [
     ('library.MediaItem', 'user'),
     ('library.LibraryGoal', 'user'),
     ('automation.AutomationRule', 'user'),
+    ('toeic.ToeicProfile', 'user'),
+    ('toeic.LessonProgress', 'user'),
+    ('toeic.WordProgress', 'user'),
+    ('toeic.PracticeAttempt', 'user'),
 ]
 
 

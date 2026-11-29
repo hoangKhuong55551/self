@@ -1,0 +1,112 @@
+{
+  "id": "r5-10",
+  "part": 5,
+  "title": "Bộ 10 · Nâng cao",
+  "groups": [
+    {"questions": [{
+      "q": "The supplier's failure to deliver on time was a clear ___ of the agreement.",
+      "options": ["violate", "violation", "violated", "violator"],
+      "answer": 1,
+      "explain": "Câu nói việc nhà cung cấp không giao hàng đúng hạn là một sự vi phạm rõ ràng đối với thỏa thuận. Sau **a clear** và trước **of** cần danh từ; chủ ngữ là một sự việc (**failure**) nên bổ ngữ phải là danh từ chỉ hành vi: **violation**. **violator** cũng là danh từ nhưng chỉ người vi phạm, mà **failure** không phải là người.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The warehouse will remain open on the holiday ___ enough volunteers agree to work.",
+      "options": ["in spite of", "so as to", "provided that", "as well as"],
+      "answer": 2,
+      "explain": "Câu nói nhà kho sẽ vẫn mở cửa vào ngày lễ với điều kiện có đủ người tình nguyện đi làm. Sau chỗ trống là mệnh đề (**enough volunteers agree**) nêu điều kiện, nên dùng **provided that** (miễn là, với điều kiện là). **in spite of** là giới từ, chỉ đi với danh từ; **so as to** phải theo sau bằng động từ nguyên mẫu; **as well as** nối hai thành phần ngang hàng chứ không nêu điều kiện.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The finance team conducted a ___ review of all expense claims submitted during the past year.",
+      "options": ["comprehensive", "comprehensible", "apprehensive", "compulsive"],
+      "answer": 0,
+      "explain": "Câu nói nhóm tài chính đã tiến hành rà soát toàn diện mọi yêu cầu thanh toán chi phí trong năm qua. Manh mối là **all expense claims**: xem xét tất cả tức là **a comprehensive review** (toàn diện, bao quát). **comprehensible** chỉ khác vài chữ cái nhưng nghĩa là 'dễ hiểu'; **apprehensive** là lo lắng và **compulsive** là không cưỡng lại được, đều tả người.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "The number of companies offering flexible working hours ___ risen steadily over the past decade.",
+      "options": ["have", "are", "were", "has"],
+      "answer": 3,
+      "explain": "Câu nói số lượng công ty áp dụng giờ làm linh hoạt đã tăng đều trong thập kỷ qua. Chủ ngữ chính là **The number** (con số) nên động từ chia số ít, và **over the past decade** đòi hiện tại hoàn thành: **has risen**. **have** là bẫy do nhìn vào danh từ số nhiều **companies** và **hours** đứng gần động từ; cần phân biệt với **A number of** + danh từ số nhiều (một số), khi đó mới chia số nhiều.",
+      "tag": "agreement"
+    }]},
+    {"questions": [{
+      "q": "Only ___ personnel are permitted to enter the server room after business hours.",
+      "options": ["authority", "authorized", "authorize", "authorization"],
+      "answer": 1,
+      "explain": "Câu nói chỉ những nhân viên được ủy quyền mới được vào phòng máy chủ sau giờ làm việc. Trước danh từ **personnel** cần một từ bổ nghĩa; nhân viên là người được cấp phép nên dùng phân từ bị động làm tính từ: **authorized personnel**. **authorization** và **authority** là danh từ, ghép với **personnel** không ra nghĩa 'nhân viên được phép'.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The new software is compatible ___ most operating systems currently on the market.",
+      "options": ["with", "to", "for", "on"],
+      "answer": 0,
+      "explain": "Câu nói phần mềm mới tương thích với hầu hết các hệ điều hành hiện có trên thị trường. Tính từ **compatible** luôn đi với **with**: be compatible with. **to** là bẫy vì nhiều tính từ gần nghĩa đi với **to** (similar to, equal to); **on** khiến ta nghĩ tới 'chạy trên hệ điều hành' (run on) nhưng không đi với **compatible**.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Ms. Fonseca was asked to ___ the dispute between the two departments over budget allocation.",
+      "options": ["meditate", "medicate", "mediate", "migrate"],
+      "answer": 2,
+      "explain": "Câu nói bà Fonseca được đề nghị đứng ra hòa giải tranh chấp giữa hai phòng ban về việc phân bổ ngân sách. **mediate a dispute** nghĩa là làm trung gian hòa giải, khớp với **between the two departments**. **meditate** (thiền, suy ngẫm) chỉ khác một chữ cái và là bẫy chính; **medicate** là cho dùng thuốc; **migrate** là di cư, di chuyển dữ liệu.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "___ in 1985, Thornbury Publishing has grown into one of the country's largest educational publishers.",
+      "options": ["Founding", "Found", "To found", "Founded"],
+      "answer": 3,
+      "explain": "Câu nói được thành lập năm 1985, Thornbury Publishing đã phát triển thành một trong những nhà xuất bản giáo dục lớn nhất nước. Cụm đầu câu bổ nghĩa cho chủ ngữ **Thornbury Publishing**; công ty là đối tượng được thành lập nên dùng phân từ bị động của **found** (thành lập): **Founded**. **Found** là bẫy: đó là quá khứ của **find** hoặc nguyên mẫu của **found**, không mở đầu cụm phân từ; **Founding** mang nghĩa chủ động và cần tân ngữ.",
+      "tag": "participle"
+    }]},
+    {"questions": [{
+      "q": "The two firms have agreed to work ___ on the development of the new vaccine.",
+      "options": ["collaborate", "collaborative", "collaboratively", "collaboration"],
+      "answer": 2,
+      "explain": "Câu nói hai công ty đã đồng ý hợp tác với nhau trong việc phát triển vắc-xin mới. **work** ở đây là nội động từ; chỗ trống bổ nghĩa cho cách làm việc nên cần trạng từ **collaboratively**. **collaborative** là tính từ, chỉ đứng trước danh từ (a collaborative project); **collaboration** là danh từ, muốn dùng phải có giới từ (work in collaboration).",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The manual explains not only how to install the device ___ how to maintain it properly.",
+      "options": ["but also", "as well", "and also", "in addition"],
+      "answer": 0,
+      "explain": "Câu nói sách hướng dẫn giải thích không chỉ cách lắp đặt thiết bị mà cả cách bảo dưỡng đúng cách. **not only** phía trước đòi vế thứ hai mở đầu bằng **but also**; hai vế song song đều có dạng **how to** + động từ. **and also** là bẫy vì hợp nghĩa khi dịch, nhưng không ghép thành cặp với **not only**; **as well** chỉ đứng cuối câu.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The company's profits fell ___ of analysts' expectations for the third consecutive quarter.",
+      "options": ["lack", "low", "behind", "short"],
+      "answer": 3,
+      "explain": "Câu nói lợi nhuận của công ty không đạt kỳ vọng của giới phân tích trong quý thứ ba liên tiếp. **fall short of** (không đạt tới, thấp hơn mức mong đợi) là cụm cố định, thường đi với **expectations**, **targets**. **behind** đi với **fall** thành fall behind (tụt lại phía sau) nhưng không có **of** theo sau; **lack** và **low** không tạo thành cụm với **fell ... of**.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "___ interested in joining the volunteer committee should contact Mr. Abara by Friday.",
+      "options": ["Who", "Anyone", "Whoever", "They"],
+      "answer": 1,
+      "explain": "Câu nói bất kỳ ai muốn tham gia ủy ban tình nguyện hãy liên hệ ông Abara trước thứ Sáu. Chỗ trống là chủ ngữ của **should contact** và được cụm **interested in...** (rút gọn của who is interested) bổ nghĩa: **Anyone interested in**. **Whoever** hợp nghĩa nhưng phải có động từ chia thì theo sau (Whoever is interested); **They** là đại từ nhân xưng, không nhận cụm bổ nghĩa đứng sau.",
+      "tag": "pronoun"
+    }]},
+    {"questions": [{
+      "q": "The shipment was delayed ___ account of a customs inspection at the port.",
+      "options": ["in", "by", "on", "for"],
+      "answer": 2,
+      "explain": "Câu nói lô hàng bị chậm do một đợt kiểm tra hải quan tại cảng. **on account of** là cụm giới từ cố định, nghĩa là bởi vì (= because of, due to). **by** là bẫy vì đứng sau bị động **was delayed** khiến ta nghĩ tới tác nhân, nhưng không có cụm by account of; **in** và **for** cũng không ghép được với **account of** theo nghĩa này.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The report offers a ___ analysis of consumer behavior across five countries.",
+      "options": ["compare", "comparison", "comparatively", "comparative"],
+      "answer": 3,
+      "explain": "Câu nói bản báo cáo đưa ra một phân tích so sánh về hành vi người tiêu dùng ở năm quốc gia. Giữa mạo từ **a** và danh từ **analysis** cần tính từ: **a comparative analysis** (phân tích so sánh), khớp với **across five countries**. **comparison** là danh từ, không đứng trước **analysis** làm từ bổ nghĩa; **comparatively** là trạng từ, chỉ bổ nghĩa cho tính từ (comparatively low).",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The city has ___ funds for the repair of roads damaged during last winter's storms.",
+      "options": ["allocated", "dislocated", "alleviated", "relocated"],
+      "answer": 0,
+      "explain": "Câu nói thành phố đã phân bổ ngân sách cho việc sửa các con đường bị hư hại trong những trận bão mùa đông năm ngoái. **allocate funds for** (phân bổ, dành kinh phí cho) là kết hợp chuẩn trong văn bản tài chính. **relocated** là chuyển địa điểm (văn phòng, nhân viên) chứ không dùng cho tiền; **alleviated** là làm giảm bớt (khó khăn, cơn đau); **dislocated** là làm trật khớp, xáo trộn.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

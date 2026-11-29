@@ -1,0 +1,351 @@
+{
+  "id": "g19",
+  "order": 19,
+  "group": "Động từ",
+  "title": "Phân từ & mệnh đề rút gọn",
+  "summary": "Phân từ hiện tại (V-ing) mang nghĩa chủ động, phân từ quá khứ (V3) mang nghĩa bị động; chúng dùng làm tính từ, rút gọn mệnh đề quan hệ và mệnh đề trạng ngữ.",
+  "sections": [
+    {
+      "heading": "Hai loại phân từ",
+      "body": [
+        {"t": "p", "text": "Phân từ là dạng của động từ được dùng như **tính từ** hoặc để **rút gọn mệnh đề**. Có hai loại, và toàn bộ bài học này xoay quanh một câu hỏi duy nhất: danh từ được bổ nghĩa **tự thực hiện** hành động hay **chịu tác động** của hành động?"},
+        {"t": "formula", "text": "Phân từ hiện tại  V-ing  → nghĩa CHỦ ĐỘNG / đang diễn ra  (danh từ tự làm hành động)\nPhân từ quá khứ   V3/ed  → nghĩa BỊ ĐỘNG / đã hoàn tất   (danh từ bị/được tác động)"},
+        {"t": "table", "head": ["", "V-ing", "V3/ed"], "rows": [
+          ["Quan hệ với danh từ", "danh từ là chủ thể của hành động", "danh từ là đối tượng của hành động"],
+          ["Ví dụ", "a growing company (công ty đang phát triển)", "a revised schedule (lịch đã được chỉnh sửa)"],
+          ["Diễn giải", "a company that is growing", "a schedule that has been revised"]
+        ]},
+        {"t": "example", "en": "The rising cost of fuel is affecting delivery companies.", "vi": "Chi phí nhiên liệu đang tăng ảnh hưởng đến các công ty giao hàng.", "note": "chi phí tự tăng → rising"},
+        {"t": "example", "en": "Please submit the completed form to the human resources office.", "vi": "Vui lòng nộp mẫu đơn đã điền cho phòng nhân sự.", "note": "mẫu đơn được điền → completed"},
+        {"t": "warn", "text": "Phân từ **không phải động từ chính**. Một mệnh đề vẫn cần một động từ chia thì: «The manager **reviewing** the report» chưa phải là câu; «The manager **is reviewing** the report» mới là câu hoàn chỉnh."}
+      ]
+    },
+    {
+      "heading": "Phân từ làm tính từ trước danh từ",
+      "body": [
+        {"t": "p", "text": "Part 5 rất hay hỏi dạng: **mạo từ/tính từ sở hữu + ___ + danh từ** với các phương án cùng gốc (attach / attaching / attached / attachment). Nhiều cụm đã thành cố định, nên học thuộc theo cụm."},
+        {"t": "table", "head": ["V3/ed + danh từ (bị động)", "Nghĩa", "V3/ed + danh từ (bị động)", "Nghĩa"], "rows": [
+          ["the attached file", "tệp đính kèm", "the enclosed brochure", "tập quảng cáo gửi kèm"],
+          ["an updated schedule", "lịch đã cập nhật", "a revised budget", "ngân sách đã điều chỉnh"],
+          ["the proposed plan", "kế hoạch được đề xuất", "a detailed report", "báo cáo chi tiết"],
+          ["experienced staff", "nhân viên có kinh nghiệm", "a qualified candidate", "ứng viên đủ năng lực"],
+          ["a limited time", "thời gian có hạn", "damaged goods", "hàng bị hư hỏng"],
+          ["the required documents", "giấy tờ bắt buộc", "written notice", "thông báo bằng văn bản"],
+          ["a reserved seat", "chỗ đã đặt trước", "the designated area", "khu vực quy định"],
+          ["the preferred method", "phương thức ưu tiên", "an established company", "công ty lâu đời, có uy tín"],
+          ["skilled workers", "công nhân lành nghề", "the estimated cost", "chi phí ước tính"],
+          ["a dedicated team", "đội ngũ tận tâm", "an authorized dealer", "đại lý ủy quyền"]
+        ]},
+        {"t": "table", "head": ["V-ing + danh từ (chủ động)", "Nghĩa", "V-ing + danh từ (chủ động)", "Nghĩa"], "rows": [
+          ["the remaining items", "những món còn lại", "a leading company", "công ty hàng đầu"],
+          ["existing customers", "khách hàng hiện có", "growing demand", "nhu cầu ngày càng tăng"],
+          ["rising costs", "chi phí leo thang", "an upcoming event", "sự kiện sắp tới"],
+          ["a promising candidate", "ứng viên triển vọng", "a demanding job", "công việc đòi hỏi cao"],
+          ["a challenging task", "nhiệm vụ đầy thách thức", "a lasting impression", "ấn tượng lâu dài"],
+          ["missing documents", "tài liệu bị thiếu", "outstanding performance", "thành tích xuất sắc"],
+          ["a rewarding career", "sự nghiệp đáng làm", "the following day", "ngày hôm sau"],
+          ["the surrounding area", "khu vực xung quanh", "misleading information", "thông tin gây hiểu lầm"],
+          ["an increasing number of", "ngày càng nhiều", "the opening / closing remarks", "lời khai mạc / bế mạc"]
+        ]},
+        {"t": "example", "en": "Please find the attached file for the meeting agenda.", "vi": "Vui lòng xem tệp đính kèm để biết chương trình cuộc họp.", "note": "tệp được đính kèm → attached"},
+        {"t": "example", "en": "The remaining items will be shipped separately.", "vi": "Các mặt hàng còn lại sẽ được giao riêng.", "note": "remain là nội động từ → chỉ dùng remaining"},
+        {"t": "example", "en": "Kestrel Logistics is a leading provider of freight services.", "vi": "Kestrel Logistics là nhà cung cấp dịch vụ vận tải hàng đầu.", "note": "công ty dẫn đầu → leading"},
+        {"t": "warn", "text": "**Nội động từ** (remain, exist, rise, last, emerge, grow = tăng lên) không có nghĩa bị động nên khi làm tính từ gần như luôn ở dạng **V-ing**: the remaining budget, existing clients, rising prices — không nói «the remained budget», «existed clients», «risen prices»."},
+        {"t": "tip", "text": "Nếu không nhớ cụm cố định, hãy tự hỏi: danh từ «tự làm» hay «được làm»? Lịch trình không tự cập nhật → **updated** schedule. Nhu cầu tự tăng → **growing** demand."}
+      ]
+    },
+    {
+      "heading": "Tính từ cảm xúc đuôi -ing và -ed",
+      "body": [
+        {"t": "formula", "text": "V-ing: mô tả người/vật GÂY RA cảm xúc   (The news is surprising.)\nV-ed:  mô tả người CẢM THẤY cảm xúc     (We are surprised.)"},
+        {"t": "table", "head": ["-ing (gây ra cảm xúc)", "-ed (cảm thấy)", "Nghĩa"], "rows": [
+          ["interesting", "interested (in)", "thú vị / quan tâm"],
+          ["exciting", "excited (about)", "hào hứng"],
+          ["surprising", "surprised (at / by)", "ngạc nhiên"],
+          ["disappointing", "disappointed (with / in)", "thất vọng"],
+          ["satisfying", "satisfied (with)", "hài lòng"],
+          ["pleasing", "pleased (with)", "vui lòng, hài lòng"],
+          ["confusing", "confused (about)", "bối rối"],
+          ["boring", "bored (with)", "chán"],
+          ["tiring / exhausting", "tired / exhausted", "mệt, kiệt sức"],
+          ["impressive (không dùng impressing)", "impressed (with / by)", "ấn tượng"],
+          ["encouraging", "encouraged (by)", "khích lệ"],
+          ["frustrating", "frustrated (with)", "bực bội"],
+          ["overwhelming", "overwhelmed (by)", "choáng ngợp"],
+          ["fascinating", "fascinated (by)", "bị cuốn hút"]
+        ]},
+        {"t": "example", "en": "The results of the survey were disappointing.", "vi": "Kết quả khảo sát thật đáng thất vọng.", "note": "kết quả gây ra sự thất vọng → -ing"},
+        {"t": "example", "en": "The director was disappointed with the results.", "vi": "Giám đốc thất vọng về kết quả.", "note": "giám đốc cảm thấy thất vọng → -ed"},
+        {"t": "example", "en": "Interested candidates should send their résumés by June 30.", "vi": "Các ứng viên quan tâm nên gửi hồ sơ trước ngày 30 tháng 6.", "note": "ứng viên có sự quan tâm → interested"},
+        {"t": "example", "en": "The sales figures for this quarter are very encouraging.", "vi": "Doanh số quý này rất đáng khích lệ.", "note": "số liệu mang lại sự khích lệ → -ing"},
+        {"t": "warn", "text": "Đừng suy luận máy móc «người → -ed, vật → -ing». Người cũng có thể gây ra cảm xúc: «He is a **boring** speaker» (diễn giả nhàm chán — ông ấy làm người nghe chán), khác với «He is **bored**» (ông ấy đang chán)."}
+      ]
+    },
+    {
+      "heading": "Rút gọn mệnh đề quan hệ",
+      "body": [
+        {"t": "p", "text": "Mệnh đề quan hệ có đại từ quan hệ làm chủ ngữ (who / which / that + động từ) có thể rút gọn bằng cách **bỏ đại từ quan hệ (và be nếu có)**, đưa động từ về dạng phân từ."},
+        {"t": "formula", "text": "Chủ động:  N + who/which/that + V (chia thì)      →  N + V-ing\nBị động:   N + who/which/that + be + V3          →  N + V3"},
+        {"t": "example", "en": "Employees who work the night shift receive extra pay. → Employees working the night shift receive extra pay.", "vi": "Nhân viên làm ca đêm được nhận thêm lương.", "note": "chủ động → V-ing (dù động từ gốc ở hiện tại đơn)"},
+        {"t": "example", "en": "The products that are listed in the catalog are in stock. → The products listed in the catalog are in stock.", "vi": "Các sản phẩm được liệt kê trong danh mục đều còn hàng.", "note": "bị động → V3"},
+        {"t": "example", "en": "Anyone wishing to attend the seminar must register in advance.", "vi": "Bất kỳ ai muốn dự hội thảo đều phải đăng ký trước.", "note": "= Anyone who wishes to attend"},
+        {"t": "example", "en": "The report submitted by Mr. Chen contains several errors.", "vi": "Bản báo cáo do ông Chen nộp có một số lỗi.", "note": "= The report that was submitted by Mr. Chen"},
+        {"t": "example", "en": "The bridge being built across the river will open next year.", "vi": "Cây cầu đang được xây qua sông sẽ thông xe vào năm tới.", "note": "being + V3 = đang được làm (bị động tiếp diễn)"},
+        {"t": "p", "text": "Cách chọn nhanh giữa V-ing và V3 sau danh từ:"},
+        {"t": "list", "items": [
+          "Sau chỗ trống **có tân ngữ** (danh từ) → **V-ing**: «a letter **confirming** the reservation».",
+          "Sau chỗ trống là **giới từ, by, trạng từ** (không có tân ngữ) và động từ là ngoại động từ → **V3**: «a letter **sent** by the hotel».",
+          "Động từ là **nội động từ** (remain, exist, arrive, work, live, participate…) → **V-ing**: «guests **arriving** after 10 p.m.»."
+        ]},
+        {"t": "warn", "text": "Câu đã có động từ chính thì chỗ trống sau danh từ **không thể** là động từ chia thì nữa. «The candidates ___ for the interview will be contacted» đã có «will be contacted» → chọn phân từ **selected**, không chọn «are selected» hay «were selected»."}
+      ]
+    },
+    {
+      "heading": "Mệnh đề phân từ làm trạng ngữ",
+      "body": [
+        {"t": "p", "text": "Khi mệnh đề trạng ngữ và mệnh đề chính **có cùng chủ ngữ**, có thể bỏ chủ ngữ của mệnh đề trạng ngữ và đưa động từ về dạng phân từ. Liên từ (when, while, before, after, once, if, unless, although) có thể giữ lại để rõ nghĩa."},
+        {"t": "formula", "text": "(When / While / Before / After / Since) + V-ing …, S + V     (chủ ngữ tự làm hành động)\n(When / Once / If / Unless / As / Although) + V3 …, S + V      (chủ ngữ bị/được tác động)\nHaving + V3 …, S + V                                           (hành động xảy ra trước, chủ động)\nHaving been + V3 …, S + V                                      (hành động xảy ra trước, bị động)"},
+        {"t": "example", "en": "When completing the form, please use black ink.", "vi": "Khi điền mẫu đơn, vui lòng dùng mực đen.", "note": "= When you complete the form; có tân ngữ the form → V-ing"},
+        {"t": "example", "en": "Before leaving the office, employees must turn off all equipment.", "vi": "Trước khi rời văn phòng, nhân viên phải tắt mọi thiết bị.", "note": "before + V-ing"},
+        {"t": "example", "en": "Once approved, the budget will be sent to all department heads.", "vi": "Sau khi được phê duyệt, ngân sách sẽ được gửi đến tất cả trưởng bộ phận.", "note": "= Once it is approved → V3"},
+        {"t": "example", "en": "Founded in 1998, the firm now has offices in twelve countries.", "vi": "Được thành lập năm 1998, công ty hiện có văn phòng tại mười hai quốc gia.", "note": "công ty được thành lập → V3 đầu câu"},
+        {"t": "example", "en": "Having reviewed all the applications, the committee selected five candidates.", "vi": "Sau khi đã xem xét tất cả hồ sơ, ủy ban chọn ra năm ứng viên.", "note": "Having + V3: hành động hoàn tất trước hành động chính"},
+        {"t": "example", "en": "The storm hit the coast, causing widespread power outages.", "vi": "Cơn bão đổ bộ vào bờ biển, gây mất điện trên diện rộng.", "note": "V-ing cuối câu chỉ kết quả"},
+        {"t": "p", "text": "Các cụm V3 cố định rất hay gặp trong văn bản thương mại:"},
+        {"t": "table", "head": ["Cụm", "Nghĩa"], "rows": [
+          ["as stated / mentioned / indicated / noted (in…)", "như đã nêu (trong…)"],
+          ["as requested / discussed / scheduled / planned / expected", "theo yêu cầu / như đã bàn / theo lịch / theo kế hoạch / như dự kiến"],
+          ["unless otherwise stated / noted / specified / indicated", "trừ khi có ghi chú khác"],
+          ["if needed / if required / when asked", "nếu cần / nếu được yêu cầu / khi được hỏi"],
+          ["once completed / when finished", "khi đã hoàn tất"],
+          ["compared with / to", "so với"],
+          ["given + N", "xét đến, căn cứ vào"],
+          ["based on + N", "dựa trên"]
+        ]},
+        {"t": "p", "text": "**with + danh từ + phân từ** diễn tả hoàn cảnh đi kèm: danh từ tự làm → V-ing; danh từ bị tác động → V3."},
+        {"t": "example", "en": "With the deadline approaching, the team is working overtime.", "vi": "Khi thời hạn đang đến gần, cả nhóm phải làm thêm giờ.", "note": "thời hạn tự đến gần → approaching"},
+        {"t": "example", "en": "With all the tickets sold, the organizers added an extra show.", "vi": "Vì toàn bộ vé đã được bán hết, ban tổ chức thêm một suất diễn.", "note": "vé được bán → sold"}
+      ]
+    },
+    {
+      "heading": "Bẫy phân từ lơ lửng (dangling modifier)",
+      "body": [
+        {"t": "p", "text": "Chủ ngữ ngầm của cụm phân từ đầu câu **bắt buộc phải là chủ ngữ của mệnh đề chính**. Nếu hai chủ ngữ khác nhau, câu sai logic — gọi là phân từ lơ lửng. Đề TOEIC khai thác điểm này theo hai cách: chọn dạng phân từ đúng theo chủ ngữ phía sau, hoặc chọn mệnh đề chính có chủ ngữ hợp lý."},
+        {"t": "formula", "text": "V-ing / V3 …,  [chủ ngữ = người/vật thực hiện hoặc chịu hành động của phân từ] + V"},
+        {"t": "example", "en": "While reviewing the contract, the lawyer found several errors.", "vi": "Trong khi xem xét hợp đồng, luật sư phát hiện một số lỗi.", "note": "đúng: luật sư là người xem xét"},
+        {"t": "example", "en": "Located near the airport, the hotel is popular with business travelers.", "vi": "Nằm gần sân bay, khách sạn được khách đi công tác ưa chuộng.", "note": "đúng: khách sạn «được đặt» gần sân bay → V3"},
+        {"t": "example", "en": "After receiving the complaint, the manager called the customer immediately.", "vi": "Sau khi nhận được khiếu nại, người quản lý gọi ngay cho khách hàng.", "note": "đúng: người quản lý là người nhận"},
+        {"t": "warn", "text": "Sai: «While reviewing the contract, **several errors** were found.» — câu này ngụ ý các lỗi tự xem xét hợp đồng. Sai: «Walking into the lobby, **the new sign** caught her attention.» — tấm biển không thể đi bộ."},
+        {"t": "tip", "text": "Khi chỗ trống ở đầu câu, hãy nhìn **chủ ngữ sau dấu phẩy** rồi hỏi: chủ ngữ ấy tự làm hành động (→ V-ing) hay được/bị làm (→ V3)? «___ in 1995, the company…» — công ty được thành lập → **Founded**."}
+      ]
+    },
+    {
+      "heading": "Đảo ngữ với Enclosed / Attached / Included",
+      "body": [
+        {"t": "p", "text": "Trong thư từ thương mại, phân từ quá khứ được đưa lên đầu câu để nhấn mạnh thứ gửi kèm. Chủ ngữ thật đứng **sau** động từ be, nên be chia theo danh từ phía sau."},
+        {"t": "formula", "text": "Enclosed / Attached / Included + is / are + chủ ngữ\n(= Chủ ngữ + is / are + enclosed / attached / included)"},
+        {"t": "example", "en": "Attached is the revised itinerary for your trip.", "vi": "Đính kèm là lịch trình đã chỉnh sửa cho chuyến đi của anh/chị.", "note": "itinerary số ít → is"},
+        {"t": "example", "en": "Enclosed are two copies of the signed contract.", "vi": "Gửi kèm là hai bản hợp đồng đã ký.", "note": "copies số nhiều → are"},
+        {"t": "example", "en": "Included in the package are a user manual and a warranty card.", "vi": "Trong gói hàng có kèm sách hướng dẫn sử dụng và phiếu bảo hành.", "note": "hai danh từ nối bằng and → are"},
+        {"t": "example", "en": "Please find enclosed a copy of your invoice.", "vi": "Xin gửi kèm một bản hóa đơn của quý khách.", "note": "mẫu câu cố định: Please find enclosed / attached + N"},
+        {"t": "warn", "text": "Luôn là **V3** (Enclosed, Attached, Included), không phải V-ing, vì tài liệu «được» gửi kèm. Các phương án «Enclosing is…» hay «Attaching are…» đều sai."},
+        {"t": "tip", "text": "Gặp câu mở đầu bằng chỗ trống + is/are + cụm danh từ trong một bức thư hay e-mail, hãy nghĩ ngay đến Enclosed / Attached."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Phân từ xuất hiện ở Part 5 và Part 6 dưới ba dạng chính: (1) chọn tính từ trước danh từ, (2) chọn dạng động từ đứng sau danh từ khi câu đã có động từ chính, (3) chọn phân từ mở đầu câu."},
+        {"t": "list", "items": [
+          "**Bước 1 – Đếm động từ chính.** Nếu câu đã có một động từ chia thì và không có liên từ/đại từ quan hệ nối thêm mệnh đề, chỗ trống **không thể** là động từ chia thì → chỉ còn V-ing hoặc V3.",
+          "**Bước 2 – Chủ động hay bị động.** Sau chỗ trống có tân ngữ → V-ing. Không có tân ngữ (sau đó là giới từ, by, trạng từ) → V3. Nội động từ → V-ing.",
+          "**Trước danh từ:** nhớ cụm cố định (attached file, updated schedule, remaining items, leading company, existing customers, experienced staff, qualified candidates).",
+          "**Tính từ cảm xúc:** danh từ được mô tả gây ra cảm xúc → -ing; cảm thấy → -ed. Sau chỗ trống có in / with / at / about / by → thường là -ed.",
+          "**Đầu câu + dấu phẩy:** xét chủ ngữ của mệnh đề chính. Hành động xảy ra trước và nhấn mạnh sự hoàn tất → Having + V3.",
+          "**Sau liên từ** when, while, before, after, once, unless, if, as mà không có chủ ngữ → phân từ, không phải động từ chia thì hay nguyên mẫu.",
+          "**before / after / since** (vừa là liên từ vừa là giới từ) → chỉ dùng **V-ing**; không dùng V3 trực tiếp («after **being** approved», không phải «after approved»)."
+        ]},
+        {"t": "tip", "text": "Mẹo kiểm tra: thử khôi phục mệnh đề đầy đủ bằng «which is / who is». Nếu «the file which is attached» có nghĩa → attached. Nếu «the company which is leading» có nghĩa → leading."},
+        {"t": "warn", "text": "Bẫy phổ biến nhất là phương án động từ chia thì trông rất «thuận tai» (ví dụ «are listed», «was sent») đặt vào chỗ lẽ ra là phân từ. Luôn đếm động từ chính trước khi chọn."}
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "title": "Nhầm -ing và -ed của tính từ cảm xúc",
+      "wrong": "The clients were very impressing with our presentation.",
+      "right": "The clients were very impressed with our presentation.",
+      "why": "Khách hàng là người **cảm thấy** ấn tượng → dùng -ed (impressed with). Dạng -ing dùng cho người/vật gây ra cảm xúc; riêng với «impress», tính từ đó là «impressive»."
+    },
+    {
+      "title": "Dùng V3 của nội động từ làm tính từ",
+      "wrong": "The remained budget will be carried over to next year.",
+      "right": "The remaining budget will be carried over to next year.",
+      "why": "«remain» là nội động từ, không có nghĩa bị động nên không dùng «remained» trước danh từ. Tương tự: existing customers, rising costs, lasting effect."
+    },
+    {
+      "title": "Rút gọn mệnh đề quan hệ sai thể",
+      "wrong": "The documents sending to the client yesterday contained an error.",
+      "right": "The documents sent to the client yesterday contained an error.",
+      "why": "Tài liệu «được gửi» và sau chỗ trống không có tân ngữ → rút gọn bị động bằng V3 (= which were sent)."
+    },
+    {
+      "title": "Đặt động từ chia thì vào chỗ của phân từ",
+      "wrong": "The candidates are selected for the final interview will be contacted by phone.",
+      "right": "The candidates selected for the final interview will be contacted by phone.",
+      "why": "Câu đã có động từ chính «will be contacted». Phần đứng sau «candidates» chỉ là cụm bổ nghĩa nên phải dùng phân từ «selected» (= who are selected), không thể thêm một động từ chia thì nữa."
+    },
+    {
+      "title": "Phân từ lơ lửng",
+      "wrong": "After reviewing the résumés, three applicants were invited for an interview.",
+      "right": "After reviewing the résumés, the manager invited three applicants for an interview.",
+      "why": "Chủ ngữ của mệnh đề chính phải là người thực hiện hành động «reviewing». Ba ứng viên không tự xem hồ sơ của mình; người xem là the manager."
+    },
+    {
+      "title": "When / While + V3 dù phía sau có tân ngữ",
+      "wrong": "When completed the application form, please write in capital letters.",
+      "right": "When completing the application form, please write in capital letters.",
+      "why": "Sau chỗ trống có tân ngữ «the application form» và chủ ngữ ngầm (you) là người điền → dùng V-ing. Chỉ dùng V3 khi chủ ngữ bị tác động: «When completed, the form should be returned»."
+    },
+    {
+      "title": "Attached / Enclosed chia sai số của be",
+      "wrong": "Attached is the files you requested last week.",
+      "right": "Attached are the files you requested last week.",
+      "why": "Đây là câu đảo ngữ; chủ ngữ thật là «the files» (số nhiều) đứng sau động từ nên phải dùng «are»."
+    },
+    {
+      "title": "experiencing staff, qualifying candidate",
+      "wrong": "We are looking for an experiencing accountant to join our team.",
+      "right": "We are looking for an experienced accountant to join our team.",
+      "why": "«experienced» (có kinh nghiệm) là tính từ cố định ở dạng V3; tương tự qualified, skilled, dedicated, motivated. Dạng -ing của các từ này không dùng để tả năng lực của người."
+    },
+    {
+      "title": "after / before + V3",
+      "wrong": "After approved by the board, the plan was announced to the staff.",
+      "right": "After being approved by the board, the plan was announced to the staff.",
+      "why": "«after» và «before» khi không có chủ ngữ theo sau hoạt động như giới từ nên cần V-ing; nghĩa bị động thì dùng «being + V3». Có thể dùng V3 trực tiếp sau once, when, if, unless, as: «Once approved by the board…»."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "mcq",
+      "q": "Please review the ___ document and return it by Friday.",
+      "options": ["attach", "attaching", "attached", "attachment"],
+      "answer": 2,
+      "explain": "Chỗ trống đứng giữa «the» và danh từ «document» nên cần tính từ; tài liệu «được đính kèm» → phân từ quá khứ **attached**. «attaching» mang nghĩa chủ động (tài liệu tự đính kèm cái gì đó) nên sai; «attach» là động từ; «attachment document» không phải cụm danh từ đúng."
+    },
+    {
+      "type": "mcq",
+      "q": "The workshop was so ___ that several participants left early.",
+      "options": ["boring", "bored", "bore", "boringly"],
+      "answer": 0,
+      "explain": "Buổi hội thảo là thứ **gây ra** sự nhàm chán → tính từ -ing: **boring**. «bored» dùng cho người cảm thấy chán (the participants were bored); «bore» là động từ/danh từ; trạng từ «boringly» không làm bổ ngữ sau «was so»."
+    },
+    {
+      "type": "fill",
+      "q": "Customers ___ (interest) in the new service can register online.",
+      "answers": ["interested"],
+      "explain": "Khách hàng là người **cảm thấy** quan tâm, và có giới từ «in» theo sau → **interested** (rút gọn của «who are interested in»)."
+    },
+    {
+      "type": "mcq",
+      "q": "Anyone ___ to attend the seminar should register by June 5.",
+      "options": ["wish", "wishes", "wished", "wishing"],
+      "answer": 3,
+      "explain": "Câu đã có động từ chính «should register», nên chỗ trống là phân từ rút gọn mệnh đề quan hệ. «Anyone» tự thực hiện hành động «wish» → V-ing: **wishing** (= who wishes). «wishes» là bẫy vì hợp với chủ ngữ số ít nhưng sẽ khiến câu có hai động từ chính; «wished» mang nghĩa bị động, không hợp."
+    },
+    {
+      "type": "mcq",
+      "q": "The products ___ in this catalog are available in all our stores.",
+      "options": ["listing", "listed", "list", "are listed"],
+      "answer": 1,
+      "explain": "Câu đã có động từ chính «are available». Sản phẩm «được liệt kê» và sau chỗ trống là giới từ «in», không có tân ngữ → phân từ quá khứ **listed** (= which are listed). «are listed» là bẫy vì nghe thuận tai nhưng tạo ra hai động từ chính; «listing» là chủ động và cần tân ngữ."
+    },
+    {
+      "type": "error",
+      "parts": ["The manager was", "disappointing", "with the results", "of the customer survey."],
+      "answer": 1,
+      "fix": "disappointed",
+      "explain": "Người quản lý **cảm thấy** thất vọng → dùng -ed: was **disappointed** with the results. «disappointing» dùng cho thứ gây ra sự thất vọng (the results were disappointing)."
+    },
+    {
+      "type": "mcq",
+      "q": "Morita Electronics is a ___ manufacturer of office equipment in Asia.",
+      "options": ["lead", "led", "leading", "leads"],
+      "answer": 2,
+      "explain": "Cần tính từ trước danh từ «manufacturer». Nhà sản xuất tự «dẫn đầu» thị trường → phân từ hiện tại **leading** (hàng đầu). «led» mang nghĩa bị động (được dẫn dắt) nên không hợp; «lead» và «leads» là động từ chia thì."
+    },
+    {
+      "type": "fill",
+      "q": "The ___ (remain) items will be shipped next week.",
+      "answers": ["remaining"],
+      "explain": "«remain» là nội động từ nên khi làm tính từ trước danh từ phải dùng V-ing: the **remaining** items (những mặt hàng còn lại). Không có dạng «the remained items»."
+    },
+    {
+      "type": "order",
+      "words": ["will", "overtime", "extra", "employees", "pay", "working", "receive"],
+      "answers": ["Employees working overtime will receive extra pay."],
+      "explain": "«working overtime» là mệnh đề quan hệ rút gọn (= who work overtime) bổ nghĩa cho «Employees»: Employees working overtime will receive extra pay (Nhân viên làm thêm giờ sẽ được trả thêm lương)."
+    },
+    {
+      "type": "mcq",
+      "q": "___ the application form, please make sure that all fields are filled in.",
+      "options": ["When completing", "When completed", "Complete", "To be completed"],
+      "answer": 0,
+      "explain": "Chủ ngữ ngầm của mệnh đề chính (you) là người điền đơn, và sau chỗ trống có tân ngữ «the application form» → liên từ + V-ing: **When completing**. «When completed» mang nghĩa bị động nên không thể có tân ngữ theo sau; «Complete» sẽ tạo hai mệnh lệnh không có liên từ nối; «To be completed» là bị động và cũng không nhận tân ngữ."
+    },
+    {
+      "type": "mcq",
+      "q": "___ in 1995, the company has grown into one of the largest retailers in the region.",
+      "options": ["Founding", "Found", "To found", "Founded"],
+      "answer": 3,
+      "explain": "Chủ ngữ sau dấu phẩy là «the company» — công ty **được thành lập** → phân từ quá khứ **Founded** (found – founded – founded). «Founding» là chủ động và cần tân ngữ; «Found» là nguyên mẫu của «thành lập» (hoặc quá khứ của find), không mở đầu được cụm này; «To found» chỉ mục đích, không hợp nghĩa."
+    },
+    {
+      "type": "fill",
+      "q": "All employees ___ (work) the night shift receive an additional allowance.",
+      "answers": ["working"],
+      "explain": "Câu đã có động từ chính «receive». Chỗ trống rút gọn mệnh đề quan hệ chủ động «who work the night shift» → V-ing: **working**."
+    },
+    {
+      "type": "mcq",
+      "q": "___ her presentation, Ms. Alvarez answered questions from the audience.",
+      "options": ["Finished", "Having finished", "Having been finished", "Finish"],
+      "answer": 1,
+      "explain": "Hành động kết thúc bài thuyết trình xảy ra trước, do chính Ms. Alvarez thực hiện, và có tân ngữ «her presentation» → **Having finished**. «Finished» và «Having been finished» mang nghĩa bị động nên không thể có tân ngữ theo sau; «Finish» là nguyên mẫu, không mở đầu được cụm trạng ngữ."
+    },
+    {
+      "type": "error",
+      "parts": ["According to", "the schedule", "posting on the website,", "the store opens at 9 a.m."],
+      "answer": 2,
+      "fix": "posted on the website,",
+      "explain": "Lịch «được đăng» trên trang web và sau đó không có tân ngữ → rút gọn bị động bằng V3: the schedule **posted** on the website (= which is posted)."
+    },
+    {
+      "type": "mcq",
+      "q": "With the deadline ___, the team decided to work through the weekend.",
+      "options": ["approaching", "approached", "approach", "to approach"],
+      "answer": 0,
+      "explain": "Mẫu «with + danh từ + phân từ»: thời hạn tự «đến gần» → V-ing **approaching**. «approached» mang nghĩa bị động (thời hạn bị ai đó tiếp cận) nên vô lý; «approach» và «to approach» không dùng trong mẫu này để tả hoàn cảnh đang diễn ra."
+    },
+    {
+      "type": "fill",
+      "q": "Unless otherwise ___ (state), all prices include tax.",
+      "answers": ["stated"],
+      "explain": "Cụm cố định «unless otherwise stated» (trừ khi có ghi chú khác) = unless it is otherwise stated → phân từ quá khứ **stated**."
+    },
+    {
+      "type": "order",
+      "words": ["week", "have", "the", "yet", "ordered", "not", "items", "arrived", "last"],
+      "answers": ["The items ordered last week have not arrived yet."],
+      "explain": "«ordered last week» là mệnh đề quan hệ rút gọn bị động (= that were ordered last week); động từ chính là «have not arrived»: The items ordered last week have not arrived yet (Những mặt hàng đặt tuần trước vẫn chưa đến)."
+    },
+    {
+      "type": "mcq",
+      "q": "While reviewing the contract, ___.",
+      "options": ["several errors were found by the lawyer", "there were several errors", "several errors appeared in it", "the lawyer found several errors"],
+      "answer": 3,
+      "explain": "Chủ ngữ ngầm của «While reviewing» phải trùng với chủ ngữ của mệnh đề chính. Người xem xét hợp đồng là luật sư → **the lawyer found several errors**. Ba phương án còn lại có chủ ngữ là «several errors» hoặc «there», khiến câu thành phân từ lơ lửng (các lỗi không thể tự xem xét hợp đồng) — kể cả phương án có «by the lawyer» trông đủ ý nhất."
+    }
+  ]
+}

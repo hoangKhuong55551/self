@@ -1,0 +1,112 @@
+{
+  "id": "r5-05",
+  "part": 5,
+  "title": "Bộ 5 · Trung bình",
+  "groups": [
+    {"questions": [{
+      "q": "The company will ___ employees for travel expenses within two weeks of receiving their receipts.",
+      "options": ["charge", "reward", "reimburse", "purchase"],
+      "answer": 2,
+      "explain": "Câu nói công ty sẽ hoàn lại chi phí đi công tác cho nhân viên trong vòng hai tuần sau khi nhận hóa đơn. **reimburse someone for expenses** là hoàn trả khoản tiền người đó đã ứng trước, khớp với việc nộp **receipts**. **charge** thì ngược nghĩa (tính tiền, thu tiền của nhân viên); **reward** là thưởng cho thành tích chứ không phải trả lại chi phí.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Mr. Nakamura's proposal was rejected by the committee because it was not financially ___.",
+      "options": ["practice", "practically", "practicality", "practical"],
+      "answer": 3,
+      "explain": "Câu nói đề xuất của ông Nakamura bị ủy ban bác bỏ vì không khả thi về mặt tài chính. Sau **was not** cần tính từ mô tả chủ ngữ **it**, và trạng từ **financially** đứng trước để bổ nghĩa cho tính từ đó: **financially practical**. **practically** là trạng từ, hai trạng từ đứng liền nhau thì sau **was** không còn từ nào mô tả chủ ngữ; **practicality** là danh từ nên không được trạng từ bổ nghĩa.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "___ the terms of the lease, tenants must give sixty days' notice before moving out.",
+      "options": ["According", "Under", "Along", "Onto"],
+      "answer": 1,
+      "explain": "Câu nói theo các điều khoản của hợp đồng thuê, người thuê phải báo trước sáu mươi ngày khi chuyển đi. **under the terms of** (theo điều khoản của) là cách nói chuẩn với hợp đồng, luật lệ, chính sách. **According** hợp nghĩa nhưng bắt buộc phải có **to** (according to the terms); ở đây không có **to** nên sai.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Each of the applicants ___ required to submit two letters of recommendation.",
+      "options": ["is", "are", "were", "being"],
+      "answer": 0,
+      "explain": "Câu nói mỗi ứng viên đều phải nộp hai thư giới thiệu. Chủ ngữ thật là **Each** (mỗi người), luôn chia động từ số ít, dù theo sau là **of the applicants** ở số nhiều: **Each ... is required**. **are** và **were** là bẫy do nhìn vào danh từ số nhiều đứng sát động từ; **being** không làm động từ chính.",
+      "tag": "agreement"
+    }]},
+    {"questions": [{
+      "q": "The city council approved the ___ of the riverside park despite some opposition from residents.",
+      "options": ["expand", "expansion", "expansive", "expansively"],
+      "answer": 1,
+      "explain": "Câu nói hội đồng thành phố đã thông qua việc mở rộng công viên ven sông dù có một số cư dân phản đối. Chỗ trống nằm giữa **the** và **of**, làm tân ngữ của **approved**, nên cần danh từ **expansion** (sự mở rộng). **expansive** là tính từ (rộng lớn) nên sau **the** vẫn thiếu danh từ; **expand** là động từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The factory will continue to operate at full capacity ___ the new equipment is being installed.",
+      "options": ["while", "during", "meanwhile", "throughout"],
+      "answer": 0,
+      "explain": "Câu nói nhà máy vẫn tiếp tục chạy hết công suất trong khi thiết bị mới đang được lắp đặt. Sau chỗ trống là mệnh đề đủ chủ ngữ - động từ (**the new equipment is being installed**) nên cần liên từ **while**. **during** và **throughout** cùng nghĩa 'trong suốt' nhưng là giới từ, chỉ đi với danh từ (during the installation); **meanwhile** là trạng từ, không nối hai mệnh đề.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Marlowe Pharmaceuticals has ___ a new policy that allows employees to work from home twice a week.",
+      "options": ["performed", "attended", "behaved", "implemented"],
+      "answer": 3,
+      "explain": "Câu nói Marlowe Pharmaceuticals đã áp dụng chính sách mới cho phép nhân viên làm việc tại nhà hai lần mỗi tuần. **implement a policy** (triển khai, đưa chính sách vào thực hiện) là kết hợp chuẩn. **perform** đi với nhiệm vụ, ca mổ, tiết mục (perform a task) chứ không đi với **policy**; **attend** là tham dự; **behave** là nội động từ, không có tân ngữ.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "The two candidates were equally qualified, so the committee interviewed ___ of them again.",
+      "options": ["every", "almost", "both", "much"],
+      "answer": 2,
+      "explain": "Câu nói hai ứng viên có năng lực ngang nhau nên ủy ban phỏng vấn lại cả hai người. Có **two candidates** và sau chỗ trống là **of them**, nên dùng **both of them** (cả hai). **every** không bao giờ đứng trước **of** (phải là every one of); **almost** là trạng từ, cần thêm **all**; **much** dùng với danh từ không đếm được.",
+      "tag": "pronoun"
+    }]},
+    {"questions": [{
+      "q": "By the time the auditors arrive next week, the accounting team ___ all of the records.",
+      "options": ["will have organized", "has organized", "organized", "was organizing"],
+      "answer": 0,
+      "explain": "Câu nói đến lúc kiểm toán viên tới vào tuần sau, nhóm kế toán sẽ sắp xếp xong toàn bộ hồ sơ. **By the time** + hiện tại đơn (**arrive**) + mốc tương lai (**next week**) cho biết một việc sẽ hoàn tất trước một thời điểm trong tương lai, nên mệnh đề chính dùng tương lai hoàn thành: **will have organized**. **has organized** là hiện tại hoàn thành, nói việc đã xong tính đến bây giờ, không khớp với **next week**.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "Visitors must be ___ by a staff member at all times while inside the laboratory.",
+      "options": ["accompany", "accompanying", "accompanied", "accompaniment"],
+      "answer": 2,
+      "explain": "Câu nói khách phải luôn có nhân viên đi cùng khi ở trong phòng thí nghiệm. Sau **must be** và trước **by a staff member** là cấu trúc bị động be + V3, nên chọn **accompanied** (được đi kèm). **accompanying** tạo thành thể tiếp diễn chủ động, khi đó phải có tân ngữ và không đi với **by** + người thực hiện.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The warranty does not cover damage resulting ___ improper use of the appliance.",
+      "options": ["in", "by", "to", "from"],
+      "answer": 3,
+      "explain": "Câu nói bảo hành không áp dụng cho hư hỏng do sử dụng thiết bị sai cách. **result from** + nguyên nhân (bắt nguồn từ), và việc dùng sai cách chính là nguyên nhân gây hư hỏng. **result in** thì ngược lại, theo sau là kết quả (dẫn đến); chọn **in** sẽ thành 'hư hỏng dẫn đến việc dùng sai cách'.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The technician gave a ___ explanation of the problem, covering every step of the repair process.",
+      "options": ["rapid", "thorough", "plentiful", "durable"],
+      "answer": 1,
+      "explain": "Câu nói kỹ thuật viên giải thích cặn kẽ về sự cố, trình bày từng bước của quá trình sửa chữa. Manh mối là **covering every step** (nói đủ mọi bước), tức lời giải thích **thorough** (kỹ lưỡng, đầy đủ). **rapid** (nhanh) không được vế sau ủng hộ; **plentiful** (dồi dào) dùng cho số lượng; **durable** (bền) dùng cho đồ vật.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Passengers may not board the aircraft ___ they present a valid passport and boarding pass.",
+      "options": ["except", "without", "unless", "otherwise"],
+      "answer": 2,
+      "explain": "Câu nói hành khách không được lên máy bay trừ khi xuất trình hộ chiếu hợp lệ và thẻ lên máy bay. Sau chỗ trống là mệnh đề **they present...** nên cần liên từ; **unless** (trừ khi = if not) hợp với câu phủ định phía trước. **without** hợp nghĩa nhưng là giới từ, phải theo sau bằng V-ing (without presenting); **otherwise** là trạng từ.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Lakeview Apartments are ___ located near the subway station and several shopping centers.",
+      "options": ["convenience", "convenient", "conveniences", "conveniently"],
+      "answer": 3,
+      "explain": "Câu nói khu căn hộ Lakeview nằm ở vị trí thuận tiện, gần ga tàu điện ngầm và nhiều trung tâm mua sắm. Chỗ trống nằm giữa **are** và phân từ **located**, vị trí của trạng từ: **conveniently located** là cụm rất hay gặp trong quảng cáo bất động sản. **convenient** là tính từ, không bổ nghĩa cho **located**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Because demand has risen sharply, the supplier is struggling to ___ the deadlines set in the contract.",
+      "options": ["meet", "reach", "arrive", "gather"],
+      "answer": 0,
+      "explain": "Câu nói do nhu cầu tăng mạnh, nhà cung cấp đang chật vật để kịp các thời hạn ghi trong hợp đồng. **meet a deadline** (kịp thời hạn) là cụm cố định; **meet** còn đi với **requirements**, **needs**, **expectations**. **reach** đi với nơi chốn, thỏa thuận hay mục tiêu (reach an agreement) chứ không đi với **deadline**; **arrive** không có tân ngữ trực tiếp.",
+      "tag": "collocation"
+    }]}
+  ]
+}

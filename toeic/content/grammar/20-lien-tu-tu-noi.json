@@ -1,0 +1,194 @@
+{
+  "id": "g20",
+  "order": 20,
+  "group": "Mệnh đề & câu phức",
+  "title": "Liên từ & từ nối",
+  "summary": "Phân biệt liên từ (+ mệnh đề), giới từ (+ danh từ) và trạng từ liên kết (đứng giữa hai câu) để chọn đúng từ nối trong Part 5 và Part 6.",
+  "sections": [
+    {
+      "heading": "Ba loại từ nối phải phân biệt",
+      "body": [
+        {"t": "p", "text": "Trong TOEIC, câu hỏi về từ nối gần như luôn đưa ra các phương án **cùng nghĩa nhưng khác từ loại** (ví dụ: because – because of – therefore). Vì vậy bước đầu tiên không phải là dịch nghĩa mà là xác định **phía sau chỗ trống là gì**."},
+        {"t": "table", "head": ["Loại từ", "Theo sau là", "Dấu câu", "Ví dụ"], "rows": [
+          ["Liên từ (conjunction)", "Mệnh đề: S + V", "Nối hai mệnh đề trong **một câu**", "because, although, while, if"],
+          ["Giới từ (preposition)", "Danh từ / cụm danh từ / V-ing", "Không nối được hai mệnh đề", "because of, despite, during"],
+          ["Trạng từ liên kết (conjunctive adverb)", "Dấu phẩy rồi tới một câu hoàn chỉnh", "Đứng sau dấu chấm hoặc dấu chấm phẩy", "however, therefore, moreover"]
+        ]},
+        {"t": "example", "en": "The flight was delayed because the weather was bad.", "vi": "Chuyến bay bị hoãn vì thời tiết xấu.", "note": "because + S + V (the weather was)"},
+        {"t": "example", "en": "The flight was delayed because of bad weather.", "vi": "Chuyến bay bị hoãn vì thời tiết xấu.", "note": "because of + cụm danh từ (bad weather)"},
+        {"t": "example", "en": "The weather was bad. Therefore, the flight was delayed.", "vi": "Thời tiết xấu. Do đó, chuyến bay bị hoãn.", "note": "therefore đứng đầu câu mới, sau nó là dấu phẩy"},
+        {"t": "tip", "text": "Đếm động từ đã chia: một câu có **hai** động từ chia thì thì cần **một liên từ** (hoặc đại từ quan hệ) để nối. Nếu sau chỗ trống không có động từ chia thì → chọn giới từ."}
+      ]
+    },
+    {
+      "heading": "Liên từ đẳng lập: and, but, or, so, yet",
+      "body": [
+        {"t": "p", "text": "Liên từ đẳng lập nối hai thành phần **ngang hàng về ngữ pháp**: từ với từ, cụm với cụm, mệnh đề với mệnh đề. Chúng luôn đứng **giữa** hai thành phần được nối, không đứng đầu câu trong văn viết trang trọng."},
+        {"t": "table", "head": ["Liên từ", "Nghĩa", "Ví dụ"], "rows": [
+          ["and", "và (bổ sung)", "Please sign **and** return the form."],
+          ["but", "nhưng (đối lập)", "The office is small **but** comfortable."],
+          ["or", "hoặc (lựa chọn); nếu không thì", "You can pay by card **or** in cash."],
+          ["so", "vì vậy (kết quả)", "The printer was broken, **so** we called a technician."],
+          ["yet", "tuy vậy, nhưng (đối lập mạnh, bất ngờ)", "The plan is simple, **yet** it is very effective."],
+          ["nor", "cũng không (sau mệnh đề phủ định, có đảo ngữ)", "He did not call, **nor** did he send an e-mail."],
+          ["for", "vì (văn viết trang trọng, hiếm gặp)", "We stayed inside, **for** it was raining."]
+        ]},
+        {"t": "formula", "text": "Cấu trúc song song: A + and / but / or + B (A và B cùng dạng: N – N, adj – adj, to V – (to) V, V-ing – V-ing)"},
+        {"t": "example", "en": "The new assistant is responsible for answering calls and scheduling meetings.", "vi": "Trợ lý mới chịu trách nhiệm trả lời điện thoại và sắp xếp lịch họp.", "note": "answering – scheduling: cùng là V-ing"},
+        {"t": "example", "en": "Our products are reliable, affordable, and easy to use.", "vi": "Sản phẩm của chúng tôi đáng tin cậy, giá phải chăng và dễ sử dụng.", "note": "ba tính từ song song"},
+        {"t": "warn", "text": "**so** (vì vậy) là liên từ, nối được hai mệnh đề bằng dấu phẩy. **therefore** là trạng từ, KHÔNG nối được hai mệnh đề bằng dấu phẩy. Sai: The printer was broken, therefore we called a technician."}
+      ]
+    },
+    {
+      "heading": "Liên từ tương quan (đi theo cặp)",
+      "body": [
+        {"t": "p", "text": "Liên từ tương quan luôn đi **thành cặp cố định**. Thấy nửa đầu là phải tìm ngay nửa sau – đây là dạng câu lấy điểm nhanh nhất của Part 5."},
+        {"t": "table", "head": ["Cặp liên từ", "Nghĩa", "Động từ chia theo"], "rows": [
+          ["both A and B", "cả A lẫn B", "luôn số nhiều"],
+          ["either A or B", "hoặc A hoặc B", "chủ ngữ gần động từ nhất (B)"],
+          ["neither A nor B", "không A cũng không B", "chủ ngữ gần động từ nhất (B)"],
+          ["not only A but (also) B", "không những A mà còn B", "chủ ngữ gần động từ nhất (B)"],
+          ["A as well as B", "A cũng như B", "chủ ngữ đứng trước (A)"],
+          ["whether A or B", "dù A hay B", "—"],
+          ["not A but B", "không phải A mà là B", "chủ ngữ gần động từ nhất (B)"]
+        ]},
+        {"t": "example", "en": "Both the manager and the assistant are attending the conference.", "vi": "Cả trưởng phòng lẫn trợ lý đều đang dự hội nghị.", "note": "both … and → động từ số nhiều"},
+        {"t": "example", "en": "Either the director or her assistants are going to sign the documents.", "vi": "Hoặc giám đốc hoặc các trợ lý của bà sẽ ký tài liệu.", "note": "động từ theo 'her assistants' (số nhiều)"},
+        {"t": "example", "en": "Neither the invoices nor the receipt has been found.", "vi": "Cả các hóa đơn lẫn tờ biên lai đều chưa được tìm thấy.", "note": "động từ theo 'the receipt' (số ít)"},
+        {"t": "example", "en": "The software is not only fast but also easy to install.", "vi": "Phần mềm không những nhanh mà còn dễ cài đặt.", "note": "fast – easy: hai tính từ song song"},
+        {"t": "warn", "text": "Không trộn cặp: **either … nor**, **neither … or**, **both … as well as**, **not only … and** đều sai. Bản thân neither … nor đã mang nghĩa phủ định nên động từ để ở dạng khẳng định."}
+      ]
+    },
+    {
+      "heading": "Liên từ phụ thuộc (mở đầu mệnh đề trạng ngữ)",
+      "body": [
+        {"t": "p", "text": "Liên từ phụ thuộc mở đầu một mệnh đề phụ và gắn nó vào mệnh đề chính. Mệnh đề phụ có thể đứng trước (có dấu phẩy) hoặc đứng sau mệnh đề chính (thường không có dấu phẩy)."},
+        {"t": "formula", "text": "Liên từ + S + V, S + V.   =   S + V + liên từ + S + V."},
+        {"t": "table", "head": ["Quan hệ", "Liên từ", "Ví dụ"], "rows": [
+          ["Nguyên nhân", "because, since, as, now that", "**Since** the elevator is out of order, please use the stairs."],
+          ["Nhượng bộ", "although, though, even though", "**Even though** the price rose, demand remained strong."],
+          ["Đối lập", "while, whereas", "The Hanoi branch is growing, **whereas** the Hue branch is losing customers."],
+          ["Điều kiện", "if, unless, provided (that), as long as, in case, once", "You may work from home **as long as** you meet your deadlines."],
+          ["Thời gian", "when, while, as, once, as soon as, before, after, until, since, by the time", "**Once** the payment is confirmed, we will ship the order."],
+          ["Mục đích", "so that, in order that", "Speak clearly **so that** everyone can hear you."],
+          ["Kết quả", "so … that, such … that", "The demand was **so** high **that** we ran out of stock."]
+        ]},
+        {"t": "list", "items": [
+          "**unless** = if … not: Unless you register = If you do not register.",
+          "**provided (that) / as long as** = chỉ khi, miễn là (điều kiện bắt buộc).",
+          "**in case** = phòng khi (chuẩn bị trước cho một khả năng): Take an umbrella in case it rains.",
+          "**once** = một khi, ngay sau khi; **as soon as** = ngay khi; **until** = cho đến khi; **by the time** = vào lúc mà (thường đi với thì hoàn thành ở mệnh đề chính).",
+          "**since** có hai nghĩa: vì (nguyên nhân) và từ khi (thời gian, mệnh đề chính dùng hiện tại hoàn thành).",
+          "**while** có hai nghĩa: trong khi (thời gian) và trong khi đó / mặc dù (đối lập)."
+        ]},
+        {"t": "example", "en": "We will send the contract as soon as the director approves it.", "vi": "Chúng tôi sẽ gửi hợp đồng ngay khi giám đốc phê duyệt.", "note": "mệnh đề thời gian dùng hiện tại đơn, không dùng will"},
+        {"t": "example", "en": "Please keep the receipt in case you need to return the item.", "vi": "Vui lòng giữ biên lai phòng khi bạn cần trả lại hàng.", "note": "in case + S + V (hiện tại đơn)"},
+        {"t": "example", "en": "The door is locked at night so that no one can enter the warehouse.", "vi": "Cửa được khóa vào ban đêm để không ai có thể vào kho.", "note": "so that + S + can/could/will/would + V"},
+        {"t": "warn", "text": "Trong mệnh đề chỉ **thời gian và điều kiện** (when, once, as soon as, until, before, after, if, unless, provided that, as long as, in case) KHÔNG dùng **will**: dùng hiện tại đơn hoặc hiện tại hoàn thành để nói về tương lai."}
+      ]
+    },
+    {
+      "heading": "Liên từ + mệnh đề hay giới từ + danh từ?",
+      "body": [
+        {"t": "p", "text": "Đây là điểm ngữ pháp được hỏi **nhiều nhất** về từ nối trong Part 5. Các cặp dưới đây cùng nghĩa nhưng khác cấu trúc theo sau."},
+        {"t": "table", "head": ["Nghĩa", "Liên từ + S + V", "Giới từ + N / V-ing", "Trạng từ liên kết (câu mới)"], "rows": [
+          ["Vì, do", "because, since, as, now that", "because of, due to, owing to, on account of, thanks to", "therefore, consequently, as a result, thus (chỉ kết quả)"],
+          ["Mặc dù", "although, though, even though", "despite, in spite of, notwithstanding", "however, nevertheless, nonetheless, even so"],
+          ["Trong khi, trong suốt", "while, when, as", "during, throughout", "meanwhile, in the meantime"],
+          ["Trước / sau / cho đến", "before, after, until, since, once, as soon as", "before, after, until, since, prior to, following, upon", "beforehand, afterward(s), then, subsequently"],
+          ["Nếu, trong trường hợp", "if, unless, in case, provided that", "in case of, in the event of, without", "otherwise"],
+          ["Ngoài ra, thêm vào", "and", "in addition to, besides, as well as, along with", "moreover, furthermore, in addition, besides, also"],
+          ["Ngoại trừ", "except that", "except (for), apart from, aside from", "—"],
+          ["Thay vì", "—", "instead of, rather than", "instead"]
+        ]},
+        {"t": "example", "en": "Although the budget was tight, the team finished the project on time.", "vi": "Mặc dù ngân sách eo hẹp, nhóm vẫn hoàn thành dự án đúng hạn.", "note": "although + S + V"},
+        {"t": "example", "en": "Despite the tight budget, the team finished the project on time.", "vi": "Bất chấp ngân sách eo hẹp, nhóm vẫn hoàn thành dự án đúng hạn.", "note": "despite + cụm danh từ"},
+        {"t": "example", "en": "Several employees took notes while the trainer was speaking.", "vi": "Một số nhân viên ghi chép trong khi giảng viên đang nói.", "note": "while + S + V"},
+        {"t": "example", "en": "Several employees took notes during the presentation.", "vi": "Một số nhân viên ghi chép trong suốt bài thuyết trình.", "note": "during + danh từ"},
+        {"t": "example", "en": "Due to a scheduling conflict, the workshop has been moved to Thursday.", "vi": "Do trùng lịch, buổi hội thảo đã được dời sang thứ Năm.", "note": "due to + cụm danh từ"},
+        {"t": "list", "items": [
+          "**despite / in spite of + the fact that + S + V** là cách duy nhất để đặt mệnh đề sau hai giới từ này.",
+          "**before, after, until, since** vừa là liên từ vừa là giới từ: after the meeting / after the meeting ended đều đúng.",
+          "Sau **while, when, although, if, once, unless** có thể rút gọn thành V-ing / V3 khi hai mệnh đề cùng chủ ngữ: While waiting for the client, she checked her e-mail. → Thấy V-ing sau chỗ trống chưa chắc là giới từ; nhưng **during + V-ing** thì luôn sai.",
+          "**in case** + S + V  ↔  **in case of** + N: In case of fire, use the stairs."
+        ]},
+        {"t": "warn", "text": "Không có **despite of**. Chỉ có **despite + N** hoặc **in spite of + N**."}
+      ]
+    },
+    {
+      "heading": "Trạng từ liên kết (trọng tâm Part 6)",
+      "body": [
+        {"t": "p", "text": "Trạng từ liên kết thể hiện quan hệ logic giữa **hai câu độc lập**. Chúng không phải liên từ nên không thể nối hai mệnh đề chỉ bằng dấu phẩy."},
+        {"t": "formula", "text": "Câu 1. However, câu 2.   |   Câu 1; however, câu 2.   |   Câu 1. S, however, V …"},
+        {"t": "table", "head": ["Quan hệ", "Trạng từ liên kết", "Nghĩa"], "rows": [
+          ["Đối lập", "however, nevertheless, nonetheless, even so, on the other hand, in contrast", "tuy nhiên, dù vậy, mặt khác, ngược lại"],
+          ["Kết quả", "therefore, consequently, as a result, thus, accordingly", "do đó, vì vậy, kết quả là"],
+          ["Bổ sung", "moreover, furthermore, in addition, additionally, besides, also", "hơn nữa, ngoài ra"],
+          ["Điều kiện ngược", "otherwise", "nếu không thì"],
+          ["Thay thế", "instead, alternatively", "thay vào đó, hoặc là"],
+          ["Thời gian", "meanwhile, in the meantime, afterward, then, subsequently", "trong lúc đó, sau đó"],
+          ["Minh họa / nhấn mạnh", "for example, for instance, in fact, indeed, in particular", "ví dụ, thực tế là, đặc biệt là"],
+          ["Tương tự", "similarly, likewise", "tương tự như vậy"]
+        ]},
+        {"t": "example", "en": "The first shipment arrived on time. However, the second one was delayed by a week.", "vi": "Lô hàng đầu tiên đến đúng hạn. Tuy nhiên, lô thứ hai bị trễ một tuần.", "note": "đối lập giữa hai câu"},
+        {"t": "example", "en": "Our costs have risen sharply; therefore, we must increase our prices.", "vi": "Chi phí của chúng tôi đã tăng mạnh; do đó, chúng tôi phải tăng giá.", "note": "dấu chấm phẩy + therefore + dấu phẩy"},
+        {"t": "example", "en": "Please confirm your booking by Friday. Otherwise, your reservation will be canceled.", "vi": "Vui lòng xác nhận đặt chỗ trước thứ Sáu. Nếu không, chỗ của bạn sẽ bị hủy.", "note": "otherwise = if you do not"},
+        {"t": "example", "en": "The elevator is being repaired. Meanwhile, please use the stairs.", "vi": "Thang máy đang được sửa. Trong thời gian đó, vui lòng dùng cầu thang bộ.", "note": "hai việc diễn ra cùng lúc"},
+        {"t": "example", "en": "We decided not to renew the lease. Instead, we will move to a larger office.", "vi": "Chúng tôi quyết định không gia hạn hợp đồng thuê. Thay vào đó, chúng tôi sẽ chuyển tới văn phòng lớn hơn.", "note": "instead đứng một mình; instead of + N"},
+        {"t": "tip", "text": "Part 6: đọc **câu đứng trước** và **câu chứa chỗ trống**, tự hỏi quan hệ là gì: trái ngược (however), kết quả (therefore), thêm ý cùng chiều (moreover / in addition), hay hậu quả nếu không làm (otherwise). Đừng chọn theo cảm giác nghe quen."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Câu hỏi từ nối chiếm khoảng 3–5 câu ở Part 5 và 2–4 câu ở Part 6. Làm theo ba bước sau, mỗi câu chỉ mất 10–15 giây."},
+        {"t": "list", "items": [
+          "**Bước 1 – Nhìn sau chỗ trống.** Có S + V chia thì → cần liên từ, loại ngay giới từ và trạng từ. Chỉ có danh từ / V-ing → cần giới từ, loại liên từ.",
+          "**Bước 2 – Nhìn dấu câu.** Chỗ trống đứng đầu câu, ngay sau nó là dấu phẩy rồi tới một câu hoàn chỉnh (___, S + V) → trạng từ liên kết. Chỗ trống nằm sau dấu chấm phẩy → trạng từ liên kết.",
+          "**Bước 3 – Xét nghĩa.** Chỉ khi còn hai phương án cùng từ loại mới cần dịch để chọn quan hệ: nguyên nhân, nhượng bộ, điều kiện hay thời gian.",
+          "Thấy **both, either, neither, not only, whether** → tìm ngay nửa còn lại của cặp (and, or, nor, but also, or).",
+          "Thấy mệnh đề thời gian / điều kiện nói về tương lai → động từ ở hiện tại đơn, loại phương án có will."
+        ]},
+        {"t": "table", "head": ["Dấu hiệu", "Chọn"], "rows": [
+          ["___ + S + V, S + V.", "Liên từ phụ thuộc (although, because, if, when…)"],
+          ["___ + cụm danh từ, S + V.", "Giới từ (despite, because of, during…)"],
+          ["S + V. ___, S + V.", "Trạng từ liên kết (however, therefore…)"],
+          ["S + V; ___, S + V.", "Trạng từ liên kết"],
+          ["S + V, ___ S + V. (chỉ có dấu phẩy)", "Liên từ (but, so, and, although, whereas…)"]
+        ]},
+        {"t": "tip", "text": "Các bộ phương án kinh điển: (because / because of / therefore / despite), (although / despite / however / nevertheless), (while / during / meanwhile / among). Mỗi bộ chỉ có **một** từ đúng từ loại – xác định từ loại là có đáp án, chưa cần dịch."},
+        {"t": "warn", "text": "Đừng để nghĩa tiếng Việt đánh lừa: 'mặc dù' có thể là although, despite hoặc (tuy vậy) nevertheless; 'vì' có thể là because hoặc because of. Cấu trúc phía sau mới quyết định đáp án."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "because of + mệnh đề", "wrong": "The store closed early because of the staff were sick.", "right": "The store closed early because the staff were sick.", "why": "because of là giới từ, chỉ đi với danh từ (because of illness). Sau chỗ trống có S + V (the staff were) thì phải dùng liên từ because."},
+    {"title": "despite + mệnh đề / despite of", "wrong": "Despite of the price was high, we bought the machine.", "right": "Although the price was high, we bought the machine. / Despite the high price, we bought the machine.", "why": "Không tồn tại despite of. despite / in spite of + danh từ; muốn dùng mệnh đề thì chọn although / even though."},
+    {"title": "although … but", "wrong": "Although the task was difficult, but she finished it on time.", "right": "Although the task was difficult, she finished it on time.", "why": "Tiếng Việt nói 'mặc dù … nhưng' nhưng tiếng Anh chỉ dùng MỘT liên từ cho hai mệnh đề: hoặc although, hoặc but. Tương tự: không dùng because … so."},
+    {"title": "during + mệnh đề", "wrong": "Please turn off your phone during the manager is speaking.", "right": "Please turn off your phone while the manager is speaking.", "why": "during là giới từ (during the speech). Trước một mệnh đề S + V phải dùng liên từ while."},
+    {"title": "however nối hai mệnh đề bằng dấu phẩy", "wrong": "The product is popular, however it is too expensive for students.", "right": "The product is popular; however, it is too expensive for students. / The product is popular, but it is too expensive for students.", "why": "however là trạng từ, không phải liên từ. Phải tách thành hai câu (dấu chấm hoặc chấm phẩy) hoặc đổi sang liên từ but."},
+    {"title": "unless + phủ định", "wrong": "You cannot enter unless you do not have an ID card.", "right": "You cannot enter unless you have an ID card.", "why": "unless đã mang nghĩa 'nếu … không' (if … not), nên mệnh đề sau unless để ở dạng khẳng định."},
+    {"title": "will trong mệnh đề thời gian / điều kiện", "wrong": "We will call you as soon as the parts will arrive.", "right": "We will call you as soon as the parts arrive.", "why": "Sau when, as soon as, once, until, before, after, if, unless… dùng hiện tại đơn để chỉ tương lai, không dùng will."},
+    {"title": "Trộn cặp liên từ tương quan", "wrong": "Neither the manager or the staff was informed of the change.", "right": "Neither the manager nor the staff was informed of the change.", "why": "neither luôn đi với nor, either luôn đi với or. Đây là cặp cố định, không thay thế cho nhau."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The meeting was postponed ___ the manager was out of town.", "options": ["because of", "because", "due to", "despite"], "answer": 1, "explain": "Sau chỗ trống là mệnh đề đầy đủ 'the manager was out of town' (S + V) nên cần liên từ **because**. 'because of' và 'due to' cùng nghĩa nhưng là giới từ, chỉ đi với danh từ; 'despite' cũng là giới từ và sai nghĩa."},
+    {"type": "mcq", "q": "___ the heavy rain, the outdoor product launch went ahead as planned.", "options": ["Although", "However", "Even though", "Despite"], "answer": 3, "explain": "'the heavy rain' là cụm danh từ, không có động từ, nên cần giới từ **Despite**. 'Although' và 'Even though' cùng nghĩa nhưng là liên từ, phải có S + V theo sau; 'However' là trạng từ, sau nó phải là dấu phẩy và một câu hoàn chỉnh."},
+    {"type": "fill", "q": "The shipment was delayed ___ (because / because of) a customs inspection.", "answers": ["because of"], "explain": "'a customs inspection' là cụm danh từ, không có động từ chia thì, nên dùng giới từ **because of**. 'because' là liên từ, phải đi với mệnh đề S + V."},
+    {"type": "mcq", "q": "Both the sales team ___ the marketing team will attend the workshop.", "options": ["and", "or", "nor", "but"], "answer": 0, "explain": "**both … and** là cặp liên từ tương quan cố định (cả … lẫn …). 'or' đi với either, 'nor' đi với neither, 'but' đi với not only nên đều không ghép được với both."},
+    {"type": "mcq", "q": "Please do not leave the building ___ the fire drill has ended.", "options": ["during", "by", "until", "while"], "answer": 2, "explain": "Nghĩa: đừng rời tòa nhà **cho đến khi** buổi diễn tập kết thúc → **until** + mệnh đề. 'during' và 'by' là giới từ, không đi với S + V; 'while' (trong khi) là liên từ nhưng không hợp với hành động đã kết thúc 'has ended'."},
+    {"type": "order", "words": ["although", "the", "price", "was", "high", "the", "client", "signed", "the", "contract"], "answers": ["Although the price was high, the client signed the contract.", "The client signed the contract although the price was high."], "explain": "although + S + V (the price was high) là mệnh đề nhượng bộ, có thể đứng trước (kèm dấu phẩy) hoặc sau mệnh đề chính 'the client signed the contract'. Không thêm but."},
+    {"type": "mcq", "q": "Employees may not access the server room ___ they have received written authorization.", "options": ["unless", "without", "otherwise", "despite"], "answer": 0, "explain": "Sau chỗ trống là mệnh đề 'they have received…' nên cần liên từ; **unless** (trừ khi) hợp nghĩa: không được vào trừ khi đã có giấy phép. 'without' và 'despite' là giới từ, phải đi với danh từ / V-ing (without receiving); 'otherwise' là trạng từ, không nối được hai mệnh đề."},
+    {"type": "fill", "q": "Ms. Tran reviewed the contract ___ (while / during) the flight to Singapore.", "answers": ["during"], "explain": "'the flight to Singapore' là cụm danh từ nên dùng giới từ **during**. 'while' là liên từ, cần mệnh đề (while she was flying to Singapore)."},
+    {"type": "mcq", "q": "The new software is expensive; ___, it will save the company a great deal of time.", "options": ["although", "despite", "because", "however"], "answer": 3, "explain": "Chỗ trống đứng sau dấu chấm phẩy và trước dấu phẩy → vị trí của trạng từ liên kết; hai ý đối lập (đắt nhưng tiết kiệm thời gian) nên chọn **however**. 'although' và 'because' là liên từ, không đứng tách bằng dấu phẩy như vậy; 'despite' là giới từ."},
+    {"type": "error", "parts": ["The seminar was canceled", "because of", "too few people", "had registered for it."], "answer": 1, "fix": "because", "explain": "Sau từ nối là mệnh đề 'too few people had registered' (S + V) nên phải dùng liên từ **because**. 'because of' chỉ đi với danh từ, ví dụ: because of low registration."},
+    {"type": "mcq", "q": "Mr. Lee will send the revised estimate ___ he receives the supplier's price list.", "options": ["as soon", "as soon as", "soon", "no sooner"], "answer": 1, "explain": "Cần liên từ thời gian nối hai mệnh đề: **as soon as** (ngay khi) + hiện tại đơn 'receives'. 'as soon' thiếu 'as' nên không phải liên từ; 'soon' là trạng từ; 'no sooner' phải đi với than và đảo ngữ."},
+    {"type": "fill", "q": "___ (Despite / Although) repeated reminders, several clients have not paid their invoices.", "answers": ["Despite"], "explain": "'repeated reminders' là cụm danh từ (repeated là tính từ, không phải động từ chia thì) nên dùng giới từ **Despite**. 'Although' cần một mệnh đề: Although we reminded them repeatedly."},
+    {"type": "mcq", "q": "Not only did the firm cut costs, ___ it also increased its market share.", "options": ["and", "so", "but", "or"], "answer": 2, "explain": "Cặp cố định **not only … but (also)**. Từ 'also' ở mệnh đề sau là dấu hiệu rõ ràng. 'and' dễ bị chọn vì nghĩa bổ sung nhưng không ghép với not only."},
+    {"type": "order", "words": ["please", "save", "your", "work", "in", "case", "the", "power", "goes", "out"], "answers": ["Please save your work in case the power goes out.", "In case the power goes out, please save your work."], "explain": "in case + S + V (hiện tại đơn) = phòng khi. Mệnh đề 'in case the power goes out' thường đứng sau mệnh đề chính, cũng có thể đứng đầu câu kèm dấu phẩy."},
+    {"type": "mcq", "q": "All invoices must be approved by Friday; ___, payments will be delayed until next month.", "options": ["therefore", "moreover", "meanwhile", "otherwise"], "answer": 3, "explain": "Câu sau nêu hậu quả nếu KHÔNG làm điều ở câu trước → **otherwise** (nếu không thì). 'therefore' chỉ kết quả của việc đã làm nên ngược logic (duyệt xong thì thanh toán không bị trễ); 'moreover' bổ sung ý; 'meanwhile' chỉ hai việc cùng lúc."},
+    {"type": "error", "parts": ["Although the hotel", "was fully booked,", "but the manager", "found us a room."], "answer": 2, "fix": "the manager", "explain": "Đã có liên từ Although ở mệnh đề đầu thì không dùng thêm **but** ở mệnh đề sau: hai mệnh đề chỉ cần một liên từ. Bỏ but → 'the manager found us a room'."},
+    {"type": "fill", "q": "Neither the director nor the team leaders ___ (be) aware of the schedule change yesterday.", "answers": ["were"], "explain": "Với neither … nor, động từ chia theo chủ ngữ gần nhất 'the team leaders' (số nhiều); 'yesterday' → quá khứ đơn: **were**. 'was' sai vì chia theo 'the director' ở xa."},
+    {"type": "mcq", "q": "Ms. Ortiz accepted the position ___ the salary was lower than she had expected.", "options": ["even though", "in spite of", "nevertheless", "even so"], "answer": 0, "explain": "Sau chỗ trống là mệnh đề 'the salary was lower…' và không có dấu câu ngăn cách nên cần liên từ nhượng bộ **even though**. 'in spite of' là giới từ (+ danh từ); 'nevertheless' và 'even so' là trạng từ liên kết, phải đứng đầu một câu mới."}
+  ]
+}

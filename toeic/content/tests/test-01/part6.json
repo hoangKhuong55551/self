@@ -1,0 +1,165 @@
+{
+  "part": 6,
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "Subject: Elevator maintenance on March 14",
+          "text": "To: All Tenants, Kestrel Tower\nFrom: Building Management\nSubject: Elevator maintenance on March 14\n\nDear Tenants,\n\nPlease be advised that the two passenger elevators in the north lobby [1] out of service on Saturday, March 14, from 7:00 A.M. to 3:00 P.M. A crew from Altamont Lift Services will be replacing the control panels during this time.\n\nThe freight elevator at the rear of the building will remain available. [2], it is quite slow, so please allow extra time if you have appointments that day.\n\nTenants who are planning deliveries of large items on March 14 should [3] our office beforehand. [4] We can then make sure that the loading dock is kept clear.\n\nThank you for your patience.\n\nRenata Vasquez\nProperty Manager"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["were", "will be", "have been", "being"],
+          "answer": 1,
+          "explain": "Phải nhìn sang câu sau để biết thời điểm: “A crew from Altamont Lift Services will be replacing the control panels during this time.” Việc thay bảng điều khiển còn ở tương lai, và cả thư là lời báo trước cho người thuê, nên thang máy “will be out of service” (sẽ ngừng hoạt động). “have been” là bẫy vì nghe hợp với thông báo sự cố, nhưng nó nói việc đã xảy ra đến hiện tại, mâu thuẫn với “will be replacing”; “being” không làm động từ chính.",
+          "tag": "tense"
+        },
+        {
+          "options": ["Therefore", "Similarly", "For example", "However"],
+          "answer": 3,
+          "explain": "Câu trước là tin tốt: “The freight elevator at the rear of the building will remain available.” Câu sau là mặt hạn chế: “it is quite slow”. Hai ý trái chiều nên cần “However” (tuy nhiên). “Therefore” là bẫy vì sau đó có “so please allow extra time”, nhưng quan hệ nguyên nhân – kết quả ấy đã do “so” đảm nhận; còn giữa “vẫn dùng được” và “khá chậm” không có quan hệ vì vậy.",
+          "tag": "transition"
+        },
+        {
+          "options": ["notify", "announce", "explain", "speak"],
+          "answer": 0,
+          "explain": "Sau chỗ trống là tân ngữ chỉ nơi nhận tin: “our office”. “notify + người/bộ phận” nghĩa là báo cho ai biết: “should notify our office beforehand”. “announce” là bẫy vì cùng nghĩa thông báo, nhưng tân ngữ của nó phải là điều được thông báo (announce a plan), không phải người nghe. “explain” và “speak” đều cần “to” trước người nghe.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "The control panels were installed ten years ago.",
+            "The elevators have already been repaired.",
+            "Please let us know the approximate time that you expect them.",
+            "Deliveries are not accepted at this building."
+          ],
+          "answer": 2,
+          "explain": "Câu trước nói người thuê có “deliveries of large items” nên báo cho văn phòng; câu sau: “We can then make sure that the loading dock is kept clear.” Từ “then” cho thấy câu chèn vào phải nêu thông tin mà ban quản lý cần để dọn sẵn khu bốc dỡ: “Please let us know the approximate time that you expect them”, trong đó “them” chỉ “deliveries”. Câu “Deliveries are not accepted at this building” lặp lại từ “deliveries” nhưng mâu thuẫn với việc tòa nhà đang sắp xếp khu bốc dỡ cho các chuyến giao hàng.",
+          "tag": "sentence-insert"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice to Members",
+          "text": "Halvorsen Community Center\nNotice to Members\n\nBeginning June 1, the fitness room will open at 6:00 A.M. on weekdays, one hour [1] than it does now. This change is being made in response to a survey conducted in April. [2] Many of them said they would like to exercise before going to work.\n\nTo cover the cost of the additional staff hours, the monthly membership fee will increase [3] $2, to $34. Members who have already paid for the full year will not be charged the difference.\n\nWeekend hours will not be affected. [4], the pool schedule, which is posted at the front desk, will stay the same.\n\nQuestions may be directed to the membership office."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["early", "earliest", "earlier", "earliness"],
+          "answer": 2,
+          "explain": "Ngay sau chỗ trống có “than it does now”, dấu hiệu của so sánh hơn, nên dùng “earlier”: mở cửa sớm hơn hiện nay một tiếng (“one hour earlier than”). “earliest” là so sánh nhất, không đi với “than”; “early” ở dạng nguyên thì không so sánh được với “than”.",
+          "tag": "word-form"
+        },
+        {
+          "options": [
+            "The fitness room was closed for cleaning that month.",
+            "New exercise machines will be delivered in July.",
+            "More than 300 members shared their opinions.",
+            "The survey will be sent out next week."
+          ],
+          "answer": 2,
+          "explain": "Câu sau chỗ trống bắt đầu bằng “Many of them said they would like to exercise before going to work”, nên câu chèn vào phải có một danh từ số nhiều chỉ người để “them” thay thế. Chỉ “More than 300 members shared their opinions” đáp ứng, đồng thời nối với “a survey conducted in April”. Câu “The survey will be sent out next week” lặp lại từ “survey” nhưng sai về thời gian: khảo sát đã làm xong từ tháng Tư.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["by", "at", "for", "with"],
+          "answer": 0,
+          "explain": "Với các động từ tăng, giảm, “by” nêu mức chênh lệch còn “to” nêu con số cuối cùng: “will increase by $2, to $34” (tăng thêm 2 đô, lên thành 34 đô). “at” là bẫy vì hay đi với giá tiền (sold at $34), nhưng nó chỉ một mức giá cố định chứ không chỉ khoản tăng thêm.",
+          "tag": "preposition"
+        },
+        {
+          "options": ["However", "Likewise", "As a result", "Otherwise"],
+          "answer": 1,
+          "explain": "Câu trước: “Weekend hours will not be affected.” Câu sau: “the pool schedule ... will stay the same.” Cả hai cùng nói về những thứ không thay đổi, nên cần từ nối chỉ sự tương tự: “Likewise” (cũng vậy). “However” là bẫy vì đoạn trên nói về thay đổi giờ và phí, nhưng hai câu trong chính đoạn này lại cùng chiều chứ không trái nhau; “As a result” sai vì lịch hồ bơi không phải là kết quả của giờ cuối tuần.",
+          "tag": "transition"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Port Averly Gets Its First Bike-Share Program",
+          "text": "Port Averly Gets Its First Bike-Share Program\n\nPORT AVERLY — City officials announced yesterday that a bicycle-sharing program will begin operating downtown this spring. Under the plan, 150 bicycles [1] at twelve stations near bus stops, offices, and shopping areas.\n\nRiders will unlock a bicycle with a mobile app and pay $1.50 for each thirty-minute trip. [2] Monthly passes will also be offered at a reduced rate for students.\n\nThe program is run by Pedalway, a company that manages similar [3] in four other cities. \"Traffic downtown has become a serious problem,\" said Mayor Lucia Barros. \"We hope many commuters will leave their cars at home. [4], the program should make our streets less crowded.\""
+        }
+      ],
+      "questions": [
+        {
+          "options": ["placed", "were placed", "have placed", "will be placed"],
+          "answer": 3,
+          "explain": "Câu trước cho biết chương trình “will begin operating downtown this spring”, tức chưa diễn ra, nên việc đặt xe ở các trạm cũng thuộc tương lai. Xe đạp là thứ được đặt (bị động), vì vậy dùng “will be placed”. “were placed” đúng thể bị động nhưng sai thì: nếu xe đã được đặt rồi thì mâu thuẫn với “Under the plan” (theo kế hoạch). “have placed” là chủ động, xe đạp không tự đặt thứ gì.",
+          "tag": "tense"
+        },
+        {
+          "options": [
+            "The bicycle can then be returned to any station.",
+            "The app was removed because of technical problems.",
+            "Bus fares, however, are expected to rise.",
+            "Most stations were closed last winter."
+          ],
+          "answer": 0,
+          "explain": "Câu trước mô tả các bước sử dụng: “Riders will unlock a bicycle with a mobile app and pay $1.50 for each thirty-minute trip.” Bước hợp lý tiếp theo là trả xe: “The bicycle can then be returned to any station”, với “then” nối tiếp trình tự. Câu “The app was removed because of technical problems” lặp lại từ “app” nhưng dùng quá khứ cho một chương trình chưa bắt đầu; “Most stations were closed last winter” cũng sai vì lý do đó.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["customers", "programs", "payments", "buildings"],
+          "answer": 1,
+          "explain": "“similar” đòi hỏi một thứ cùng loại với điều vừa nhắc. Mệnh đề chính nói “The program is run by Pedalway”, nên công ty này quản lý “similar programs in four other cities” (các chương trình tương tự ở bốn thành phố khác). “customers” là bẫy vì công ty nào cũng có khách hàng, nhưng “manages similar customers” không có gì trong câu để so sánh là tương tự.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": ["Instead", "Nevertheless", "For instance", "If so"],
+          "answer": 3,
+          "explain": "Câu trước là một hy vọng: “We hope many commuters will leave their cars at home.” Câu sau là kết quả sẽ có khi hy vọng đó thành sự thật: “the program should make our streets less crowded.” “If so” (nếu được như vậy) nối đúng quan hệ điều kiện – kết quả này. “Nevertheless” (tuy vậy) chỉ sự trái ngược, trong khi đường bớt đông là hệ quả thuận chiều của việc ít người lái xe; “Instead” chỉ sự thay thế.",
+          "tag": "transition"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Letter to a customer",
+          "text": "Dear Mr. Brandt,\n\nThank you for being a loyal customer of Northgate Office Supply for the past five years. To show our [1], we are enclosing a voucher worth $25, which may be used toward any purchase of $100 or more.\n\nWe would also like to tell you about a new service. Starting next month, orders placed before noon [2] on the same day within the city limits. There is no extra charge for this service. [3]\n\nThe voucher is valid until December 31. To [4] it, simply enter the code printed on the back when you check out online, or present it at any of our stores.\n\nSincerely,\nImogen Clarke\nCustomer Relations Manager"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["appreciation", "appreciate", "appreciative", "appreciatively"],
+          "answer": 0,
+          "explain": "Sau tính từ sở hữu “our” cần danh từ làm tân ngữ của “show”: “To show our appreciation” (để bày tỏ lòng biết ơn). “appreciative” là tính từ; sau “our” mà chỉ có tính từ thì vẫn thiếu danh từ. “appreciate” là động từ nên không đứng sau “our”.",
+          "tag": "word-form"
+        },
+        {
+          "options": ["delivered", "will be delivered", "were delivering", "have delivered"],
+          "answer": 1,
+          "explain": "Câu trước giới thiệu “a new service”, và câu này mở đầu bằng “Starting next month”, nên hành động thuộc tương lai. Đơn hàng là thứ được giao (bị động): “orders placed before noon will be delivered on the same day”. “delivered” là bẫy lớn: “placed” ngay trước đó chỉ là phân từ rút gọn bổ nghĩa cho “orders”, câu vẫn chưa có động từ chính, và quá khứ đơn không đi với “Starting next month”.",
+          "tag": "tense"
+        },
+        {
+          "options": [
+            "Unfortunately, the service has been discontinued.",
+            "Your order was shipped yesterday afternoon.",
+            "Please return the voucher to us by mail.",
+            "It is available for every item in our catalog."
+          ],
+          "answer": 3,
+          "explain": "Đoạn này đang giới thiệu dịch vụ giao hàng trong ngày, câu ngay trước là “There is no extra charge for this service.” Câu chèn vào phải nói thêm một ưu điểm của dịch vụ: “It is available for every item in our catalog”, với “It” chỉ “this service”. Câu “Unfortunately, the service has been discontinued” lặp lại từ “service” nhưng mâu thuẫn: dịch vụ đến tháng sau mới bắt đầu thì chưa thể bị ngừng.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["refund", "replace", "redeem", "reserve"],
+          "answer": 2,
+          "explain": "“it” thay cho “The voucher” ở câu trước, và phần sau mô tả cách dùng phiếu: “enter the code printed on the back when you check out online, or present it at any of our stores.” Đổi phiếu, mã giảm giá lấy quyền lợi là “redeem a voucher”. “refund” là bẫy vì cũng liên quan đến tiền, nhưng hoàn tiền là việc cửa hàng làm cho khách chứ không phải việc khách làm với phiếu quà tặng.",
+          "tag": "vocabulary"
+        }
+      ]
+    }
+  ]
+}

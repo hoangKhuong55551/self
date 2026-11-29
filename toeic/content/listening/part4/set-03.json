@@ -1,0 +1,142 @@
+{
+  "id": "l4-03",
+  "part": 4,
+  "title": "Bộ 3 · Trung bình",
+  "groups": [
+    {
+      "title": "Bản tin giao thông buổi sáng",
+      "audio": [
+        {"s": "W", "text": "This is Karen Mills with the WKLO traffic update."},
+        {"s": "W", "text": "If you're heading downtown this morning, expect delays on Highway 9. A truck carrying building materials lost part of its load near exit 14, and two of the three northbound lanes are closed while crews clear the road. Officials say it should reopen by ten o'clock."},
+        {"s": "W", "text": "In the meantime, drivers are advised to take Riverside Drive, where traffic is moving normally."},
+        {"s": "W", "text": "And a reminder: starting Monday, the Harlow Bridge will be closed for repairs for two weeks. Free shuttle buses will run between both sides of the river during that time. I'll be back with another update in fifteen minutes."}
+      ],
+      "questions": [
+        {
+          "q": "What is causing delays on Highway 9?",
+          "options": ["Road construction", "Items that fell off a vehicle", "Bad weather", "A broken traffic signal"],
+          "answer": 1,
+          "explain": "“A truck carrying building materials lost part of its load near exit 14…” “Lost part of its load” = hàng rơi khỏi xe = “items that fell off a vehicle”. Bẫy: “road construction” bám vào “building materials” và “crews”, nhưng vật liệu xây dựng chỉ là hàng trên xe tải, còn đội công nhân đang dọn đường chứ không thi công.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker recommend that drivers do?",
+          "options": ["Use an alternate route", "Leave home after ten o'clock", "Take a shuttle bus", "Avoid the downtown area"],
+          "answer": 0,
+          "explain": "“In the meantime, drivers are advised to take Riverside Drive, where traffic is moving normally.” Đi đường Riverside Drive thay cho Highway 9 = “use an alternate route”. Bẫy: “take a shuttle bus” – xe buýt đưa đón chỉ chạy từ thứ Hai, khi cầu Harlow đóng; “ten o'clock” là giờ đường dự kiến thông trở lại, không phải lời khuyên về giờ xuất phát.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will happen on Monday?",
+          "options": ["A highway will reopen", "Bus fares will go up", "A bridge will be shut temporarily", "A new bridge will open"],
+          "answer": 2,
+          "explain": "“…starting Monday, the Harlow Bridge will be closed for repairs for two weeks.” Đóng trong hai tuần = “shut temporarily”. Bẫy: “a highway will reopen” – đường cao tốc thông lại ngay trong sáng nay (“by ten o'clock”); xe buýt đưa đón thì miễn phí (“Free shuttle buses”), không tăng giá.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Trích cuộc họp: kết quả khảo sát khách hàng",
+      "audio": [
+        {"s": "M", "text": "OK, let's move on to the customer survey results."},
+        {"s": "M", "text": "Overall, the numbers are encouraging. Ninety percent of customers said our staff were friendly, and most were happy with our prices. Where we did poorly was delivery. Nearly a third of customers said their orders arrived later than promised. A third! We can't ignore that."},
+        {"s": "M", "text": "So, starting next month, we'll be working with a second delivery company, Swiftline, to handle orders outside the city."},
+        {"s": "M", "text": "I'd also like each of you to look through the written comments from the survey. I e-mailed them this morning. Please bring two ideas for improvement to Friday's meeting."}
+      ],
+      "questions": [
+        {
+          "q": "What is the speaker mainly discussing?",
+          "options": ["A price increase", "A staff evaluation", "A new product line", "Feedback from customers"],
+          "answer": 3,
+          "explain": "“OK, let's move on to the customer survey results.” Kết quả khảo sát khách hàng = “feedback from customers”. Bẫy: “a staff evaluation” bám vào chi tiết khách khen nhân viên thân thiện, và “a price increase” bám vào từ “prices” – cả hai chỉ là các mục trong khảo sát, không phải chủ đề.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the speaker say, \"A third!\"?",
+          "options": ["To correct a number he gave earlier", "To praise the team's results", "To emphasize how serious a problem is", "To express doubt about the survey"],
+          "answer": 2,
+          "explain": "Người nói vừa cho biết “Nearly a third of customers said their orders arrived later than promised”, rồi lặp lại riêng con số ấy và nói tiếp “We can't ignore that”. Việc lặp lại là để nhấn mạnh rằng tỷ lệ giao hàng trễ cao tới mức đáng lo. Bẫy: “correct a number” – ông không sửa con số, ông lặp lại đúng nó; “praise” trái với ngữ cảnh vì đây là mục công ty “did poorly”.",
+          "tag": "intention"
+        },
+        {
+          "q": "What are the listeners asked to do before Friday's meeting?",
+          "options": ["Review some written responses", "Call a delivery company", "E-mail the survey to customers", "Complete a survey"],
+          "answer": 0,
+          "explain": "“I'd also like each of you to look through the written comments from the survey… Please bring two ideas for improvement to Friday's meeting.” “Look through the written comments” = “review some written responses”. Bẫy: “e-mail the survey to customers” đảo ngược quan hệ: chính người nói đã e-mail các nhận xét cho nhân viên (“I e-mailed them this morning”).",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Tin nhắn thoại của thợ sơn",
+      "docs": [
+        {
+          "kind": "form",
+          "title": "Bellamy Painting — Estimate for Mr. Grant",
+          "text": "Room | Paint color | Cost\nLiving room | Light gray | $450\nKitchen | White | $300\nBedroom | Pale blue | $280\nHallway | Light gray | $180"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Hi, Mr. Grant. It's Denise from Bellamy Painting. I'm calling about the estimate I sent you yesterday."},
+        {"s": "W", "text": "I've just checked with our supplier, and I'm afraid the pale blue paint you chose has been discontinued. They do have a very similar shade called Sky Mist, and I'll drop off a sample at your house tomorrow morning so you can see it on the wall."},
+        {"s": "W", "text": "The good news is that Sky Mist is a little cheaper, so the cost for that room will go down by thirty dollars. Everything else stays the same."},
+        {"s": "W", "text": "We're still planning to start on the twelfth. Please call me back if that date no longer works for you."}
+      ],
+      "questions": [
+        {
+          "q": "What problem does the speaker mention?",
+          "options": ["A product is no longer made", "A supplier has gone out of business", "An estimate was sent to the wrong address", "A start date has to be changed"],
+          "answer": 0,
+          "explain": "“…I'm afraid the pale blue paint you chose has been discontinued.” “Discontinued” = ngừng sản xuất = “no longer made”. Bẫy: “a start date has to be changed” – ngày bắt đầu vẫn giữ nguyên (“We're still planning to start on the twelfth”); nhà cung cấp vẫn hoạt động và còn có màu tương tự.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will the speaker do tomorrow morning?",
+          "options": ["Begin painting a room", "Visit a supplier", "Send a new estimate", "Deliver a paint sample"],
+          "answer": 3,
+          "explain": "“…I'll drop off a sample at your house tomorrow morning so you can see it on the wall.” “Drop off” = mang đến để lại = “deliver”. Bẫy: “begin painting” – công việc sơn bắt đầu vào ngày mười hai; “visit a supplier” – cô đã liên hệ nhà cung cấp rồi (“I've just checked with our supplier”).",
+          "tag": "next-action"
+        },
+        {
+          "q": "Look at the graphic. What will the new cost be for the room that needs a different paint?",
+          "options": ["$150", "$250", "$270", "$420"],
+          "answer": 1,
+          "explain": "Màu sơn bị ngừng sản xuất là “pale blue”; theo bảng, màu này dùng cho Bedroom, giá $280. Người nói cho biết “the cost for that room will go down by thirty dollars”, nên giá mới là 280 − 30 = $250. Bẫy: các số còn lại là kết quả trừ 30 từ giá của phòng khác (hành lang $180, bếp $300, phòng khách $450). Phải tìm đúng phòng qua màu sơn rồi mới tính.",
+          "tag": "graphic"
+        }
+      ]
+    },
+    {
+      "title": "Podcast về thói quen kiểm tra e-mail",
+      "audio": [
+        {"s": "W", "text": "Welcome back to Work Smarter, the podcast for busy professionals. I'm your host, Amelia Frost."},
+        {"s": "W", "text": "Today's episode is about e-mail. Studies suggest that the average office worker checks their inbox more than seventy times a day. No wonder it's hard to concentrate!"},
+        {"s": "W", "text": "My guest today, productivity coach Daniel Reeve, has a simple answer: check your e-mail only three times a day, at fixed times. He tried this method with a team of engineers at a software firm, and they finished their projects almost twenty percent faster."},
+        {"s": "W", "text": "Daniel will explain how it works in just a moment. But first, a quick word from this week's sponsor, Lumo Office Chairs."}
+      ],
+      "questions": [
+        {
+          "q": "What is the topic of today's episode?",
+          "options": ["Choosing office furniture", "Hiring software engineers", "Managing e-mail habits", "Planning team projects"],
+          "answer": 2,
+          "explain": "“Today's episode is about e-mail”, và phần sau nói về việc kiểm tra hộp thư bao nhiêu lần mỗi ngày – tức thói quen dùng e-mail. Bẫy: “choosing office furniture” bám vào tên nhà tài trợ “Lumo Office Chairs”; “software engineers” chỉ là nhóm đã thử phương pháp, không phải chủ đề tuyển dụng.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the speaker, what did Daniel Reeve's method help a team do?",
+          "options": ["Cut costs by twenty percent", "Complete work more quickly", "Hire additional engineers", "Develop new software"],
+          "answer": 1,
+          "explain": "“He tried this method with a team of engineers at a software firm, and they finished their projects almost twenty percent faster.” “Finished their projects… faster” = “complete work more quickly”. Bẫy: “cut costs by twenty percent” giữ đúng con số nhưng sai đối tượng – hai mươi phần trăm là mức tăng tốc độ, không phải mức giảm chi phí.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will listeners hear next?",
+          "options": ["An interview with a coach", "A question from a listener", "A summary of the episode", "An advertisement"],
+          "answer": 3,
+          "explain": "“Daniel will explain how it works in just a moment. But first, a quick word from this week's sponsor, Lumo Office Chairs.” “A word from our sponsor” là cách dẫn vào quảng cáo, và “But first” cho biết nó được phát trước. Bẫy: “an interview with a coach” – phần trò chuyện với Daniel có diễn ra, nhưng sau phần quảng cáo.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

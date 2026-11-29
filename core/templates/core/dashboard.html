@@ -273,6 +273,34 @@
             </div>
         </div>
 
+        {% if toeic %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-translate me-2 text-primary"></i>TOEIC hôm nay</span>
+                <a href="{% url 'toeic:home' %}" class="btn btn-sm btn-link text-decoration-none p-0 text-muted">Luyện thi &rarr;</a>
+            </div>
+            <div class="list-group list-group-flush">
+                {% if toeic.due %}
+                <a href="{% url 'toeic:vocab_review' %}?scope=due" class="list-group-item today-row text-decoration-none">
+                    <span class="text-warning"><i class="bi bi-arrow-repeat"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">Ôn {{ toeic.due }} từ đến hạn</span>
+                    {% if toeic.hard %}<span class="small text-danger">{{ toeic.hard }} dễ quên</span>{% endif %}
+                </a>
+                {% endif %}
+                {% if toeic.lesson %}
+                <a href="{% url 'toeic:grammar_lesson' toeic.lesson.id %}" class="list-group-item today-row text-decoration-none">
+                    <span class="text-primary"><i class="bi bi-journal-text"></i></span>
+                    <span class="flex-grow-1 min-w-0 small text-white text-truncate">Ngữ pháp: {{ toeic.lesson.title }}</span>
+                </a>
+                {% endif %}
+                <div class="list-group-item today-row">
+                    <span class="text-success"><i class="bi bi-check2-circle"></i></span>
+                    <span class="flex-grow-1 small text-muted">{% if toeic.done_today %}Hôm nay đã làm {{ toeic.done_today }} bài{% else %}Hôm nay chưa làm bài nào{% endif %} · {{ toeic.learned }} từ đã học</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
         {% if reading %}
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">

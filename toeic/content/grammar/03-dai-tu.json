@@ -1,0 +1,172 @@
+{
+  "id": "g03",
+  "order": 3,
+  "group": "Từ loại & cấu trúc câu",
+  "title": "Đại từ",
+  "summary": "Chọn đúng dạng đại từ theo vị trí trong câu (chủ ngữ, tân ngữ, sở hữu, phản thân) và dùng đúng those who, one/ones, another/other/others cùng các đại từ bất định.",
+  "sections": [
+    {
+      "heading": "Bảng đại từ nhân xưng và sở hữu",
+      "body": [
+        {"t": "p", "text": "Đại từ thay cho danh từ đã được nhắc tới. Tiếng Anh có 5 dạng cho mỗi ngôi; câu hỏi Part 5 thường đưa ra 4 trong 5 dạng này và yêu cầu chọn dạng hợp với vị trí."},
+        {"t": "table", "head": ["Chủ ngữ", "Tân ngữ", "Tính từ sở hữu", "Đại từ sở hữu", "Phản thân"], "rows": [
+          ["I", "me", "my", "mine", "myself"],
+          ["you", "you", "your", "yours", "yourself / yourselves"],
+          ["he", "him", "his", "his", "himself"],
+          ["she", "her", "her", "hers", "herself"],
+          ["it", "it", "its", "(không dùng)", "itself"],
+          ["we", "us", "our", "ours", "ourselves"],
+          ["they", "them", "their", "theirs", "themselves"]
+        ]},
+        {"t": "warn", "text": "Không có các dạng hisself, theirselves, ourself. Dạng đúng là **himself, themselves, ourselves**. Đại từ sở hữu không bao giờ có dấu nháy: **hers, ours, yours, theirs** (không viết her's, our's)."}
+      ]
+    },
+    {
+      "heading": "Chọn dạng đại từ theo vị trí",
+      "body": [
+        {"t": "table", "head": ["Vị trí của chỗ trống", "Dạng cần chọn", "Ví dụ"], "rows": [
+          ["Trước động từ đã chia", "Chủ ngữ", "**She** manages the team."],
+          ["Sau động từ hoặc sau giới từ", "Tân ngữ", "Please contact **him**. / Send it to **us**."],
+          ["Trước danh từ (có thể cách một tính từ)", "Tính từ sở hữu", "**their** new office"],
+          ["Đứng một mình, thay cho 'sở hữu + danh từ'", "Đại từ sở hữu", "This desk is **mine**. (= my desk)"],
+          ["Tân ngữ trùng với chủ ngữ; hoặc để nhấn mạnh", "Phản thân", "He introduced **himself**."]
+        ]},
+        {"t": "example", "en": "Ms. Garcia asked her assistant to book the flight.", "vi": "Cô Garcia nhờ trợ lý của mình đặt chuyến bay.", "note": "trước danh từ assistant → tính từ sở hữu her"},
+        {"t": "example", "en": "Our prices are lower than theirs.", "vi": "Giá của chúng tôi thấp hơn giá của họ.", "note": "theirs = their prices; sau đó không có danh từ"},
+        {"t": "example", "en": "A colleague of mine recommended this firm.", "vi": "Một đồng nghiệp của tôi đã giới thiệu công ty này.", "note": "cấu trúc a/an + danh từ + of + đại từ sở hữu: a friend of mine, a client of ours"},
+        {"t": "example", "en": "Mr. Shaw started his own business.", "vi": "Ông Shaw đã mở doanh nghiệp riêng của mình.", "note": "tính từ sở hữu + own + danh từ; on one's own = một mình, tự mình"},
+        {"t": "tip", "text": "Nhìn ngay sau chỗ trống: có **danh từ** → tính từ sở hữu (my, her, their). **Không có gì** hoặc là động từ/dấu chấm → đại từ sở hữu, tân ngữ hoặc phản thân tùy ngữ cảnh."},
+        {"t": "warn", "text": "Tính từ sở hữu cũng đứng trước V-ing làm danh từ: We appreciate **your** coming on such short notice."}
+      ]
+    },
+    {
+      "heading": "Đại từ phản thân",
+      "body": [
+        {"t": "p", "text": "Đại từ phản thân (-self / -selves) có ba cách dùng, cả ba đều xuất hiện trong đề thi."},
+        {"t": "table", "head": ["Cách dùng", "Đặc điểm", "Ví dụ"], "rows": [
+          ["Tân ngữ trùng với chủ ngữ", "Không thể bỏ đi", "The interns introduced **themselves** to the team."],
+          ["Nhấn mạnh (chính người đó)", "Bỏ đi câu vẫn đủ nghĩa; đứng ngay sau chủ ngữ hoặc cuối câu", "The CEO **herself** answered the call."],
+          ["by + phản thân", "= một mình, không ai giúp (= on one's own)", "He finished the report **by himself**."]
+        ]},
+        {"t": "formula", "text": "S + V + O + (by) + oneself  →  câu đã đủ thành phần mà vẫn còn chỗ trống thì chọn đại từ phản thân"},
+        {"t": "example", "en": "Ms. Cho designed the entire brochure herself.", "vi": "Cô Cho đã tự mình thiết kế toàn bộ tờ quảng cáo.", "note": "câu đã đủ S + V + O; herself dùng để nhấn mạnh"},
+        {"t": "list", "items": [
+          "**help yourself to** + N: cứ tự nhiên dùng (đồ ăn, đồ uống)",
+          "**familiarize oneself with** + N: tự làm quen với",
+          "**pride oneself on** + N: tự hào về",
+          "**devote / dedicate oneself to** + N / V-ing: cống hiến hết mình cho",
+          "**make oneself at home**: cứ tự nhiên như ở nhà"
+        ]},
+        {"t": "warn", "text": "Không dùng đại từ phản thân làm chủ ngữ hay thay cho tân ngữ thường. Sai: Please contact Mr. Lee or myself. Đúng: Please contact Mr. Lee or **me**."}
+      ]
+    },
+    {
+      "heading": "Đại từ chỉ định: this, that, these, those",
+      "body": [
+        {"t": "table", "head": ["Đại từ", "Dùng với", "Ví dụ"], "rows": [
+          ["this / that", "Danh từ số ít hoặc không đếm được", "this report, that information"],
+          ["these / those", "Danh từ số nhiều", "these documents, those customers"],
+          ["that of", "Thay cho danh từ số ít / không đếm được trong so sánh", "Our revenue is higher than **that of** our rival."],
+          ["those of", "Thay cho danh từ số nhiều trong so sánh", "This year's sales are higher than **those of** last year."],
+          ["those who + V (số nhiều)", "= people who: những người mà", "**Those who** wish to attend should register."]
+        ]},
+        {"t": "formula", "text": "Those + who + V (số nhiều) / Those + V-ing / Those + V-ed / Those + cụm giới từ"},
+        {"t": "example", "en": "Those interested in the position should send a résumé.", "vi": "Những ai quan tâm đến vị trí này nên gửi hồ sơ.", "note": "= Those who are interested"},
+        {"t": "example", "en": "Anyone who wishes to attend should register.", "vi": "Bất kỳ ai muốn tham dự đều nên đăng ký.", "note": "anyone là số ít → wishes; those là số nhiều → wish"},
+        {"t": "warn", "text": "Trước who trong nghĩa 'những người mà' chỉ dùng **those** (hoặc anyone, everyone), không dùng they, them, these hay that. Viết They who wish to attend là sai; phải viết Those who wish to attend."}
+      ]
+    },
+    {
+      "heading": "one / ones và another / other / others",
+      "body": [
+        {"t": "p", "text": "**one** thay cho danh từ đếm được số ít, **ones** thay cho danh từ số nhiều đã nhắc tới, giúp tránh lặp từ: This copier is faster than the old **one**."},
+        {"t": "table", "head": ["Từ", "Cách dùng", "Ví dụ"], "rows": [
+          ["another + N số ít", "Một cái khác nữa (chưa xác định)", "We need **another** printer."],
+          ["another (đứng một mình)", "Một cái/người khác", "This pen doesn't work. Give me **another**."],
+          ["other + N số nhiều / không đếm được", "Những ... khác (chưa xác định)", "**other** branches, **other** information"],
+          ["others (đứng một mình)", "= other + N số nhiều", "Some agreed; **others** did not."],
+          ["the other + N số ít", "Cái còn lại (trong hai cái)", "One copy is here; **the other** copy is missing."],
+          ["the other + N số nhiều / the others", "Tất cả những cái còn lại", "Two staff left; **the others** stayed."],
+          ["each other / one another", "Lẫn nhau", "The teams help **each other**."]
+        ]},
+        {"t": "example", "en": "One of the two candidates accepted the offer, but the other declined.", "vi": "Một trong hai ứng viên đã nhận lời mời, còn người kia thì từ chối.", "note": "chỉ có hai → người còn lại là the other"},
+        {"t": "example", "en": "Some employees drive to work, while others take the bus.", "vi": "Một số nhân viên lái xe đi làm, trong khi những người khác đi xe buýt.", "note": "others đứng một mình làm chủ ngữ"},
+        {"t": "warn", "text": "**others** không bao giờ đứng trước danh từ (sai: others employees). **another** không đi với danh từ số nhiều (sai: another documents), trừ khi có số đếm chỉ một khoảng: another **two weeks**, another **ten dollars**."}
+      ]
+    },
+    {
+      "heading": "Đại từ bất định",
+      "body": [
+        {"t": "table", "head": ["Tiền tố", "-one / -body (người)", "-thing (vật)"], "rows": [
+          ["some-", "someone, somebody", "something"],
+          ["any-", "anyone, anybody", "anything"],
+          ["every-", "everyone, everybody", "everything"],
+          ["no-", "no one, nobody", "nothing"]
+        ]},
+        {"t": "list", "items": [
+          "Luôn đi với **động từ số ít**: Everyone **is** required to sign in.",
+          "Tính từ đứng **sau** đại từ bất định: something **important**, anyone **available**.",
+          "Thêm else để chỉ 'khác': someone **else**, anything **else**.",
+          "some- thường dùng trong câu khẳng định và lời mời; any- trong câu phủ định, câu hỏi, hoặc mang nghĩa 'bất kỳ' trong câu khẳng định.",
+          "Các từ both, either, neither, each, all, some, most, none cũng dùng như đại từ: **Each** of the rooms has a projector."
+        ]},
+        {"t": "example", "en": "If anyone calls, please take a message.", "vi": "Nếu có ai gọi, vui lòng ghi lại lời nhắn."},
+        {"t": "example", "en": "Nobody has replied to the invitation yet.", "vi": "Chưa ai trả lời thư mời cả.", "note": "nobody đã mang nghĩa phủ định, không thêm not"}
+      ]
+    },
+    {
+      "heading": "Hòa hợp giữa đại từ và danh từ nó thay thế",
+      "body": [
+        {"t": "p", "text": "Đại từ phải cùng số (ít/nhiều) và cùng loại (người/vật) với danh từ mà nó thay thế. Trong Part 6, bạn phải đọc **câu trước** để biết đại từ đang thay cho danh từ nào."},
+        {"t": "example", "en": "The company will relocate its headquarters next year.", "vi": "Công ty sẽ chuyển trụ sở chính vào năm tới.", "note": "the company là một tổ chức, số ít → its"},
+        {"t": "example", "en": "Employees must submit their timesheets every Friday.", "vi": "Nhân viên phải nộp bảng chấm công của mình vào thứ Sáu hằng tuần.", "note": "employees số nhiều → their"},
+        {"t": "example", "en": "The products were tested before they were shipped.", "vi": "Các sản phẩm đã được kiểm tra trước khi chúng được gửi đi."},
+        {"t": "warn", "text": "**its** (của nó) khác **it's** (= it is / it has). Trước danh từ luôn dùng its: The firm increased **its** budget."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Mỗi đề thường có 2–3 câu đại từ ở Part 5 và 1–2 câu ở Part 6. Đây là dạng câu dễ lấy điểm nhất nếu làm theo đúng trình tự."},
+        {"t": "list", "items": [
+          "**Nhìn sau chỗ trống trước.** Có danh từ → tính từ sở hữu. Có động từ đã chia → đại từ chủ ngữ.",
+          "**Nhìn trước chỗ trống.** Sau động từ hoặc giới từ → tân ngữ; nếu người đó trùng với chủ ngữ → phản thân; nếu thay cho 'sở hữu + danh từ' → đại từ sở hữu.",
+          "**Câu đã đủ S + V + O mà còn chỗ trống** (thường ở cuối câu hoặc ngay sau chủ ngữ) → đại từ phản thân nhấn mạnh. Sau **by** → phản thân; sau **on** và trước **own** → tính từ sở hữu.",
+          "**Thấy who ngay sau chỗ trống** và động từ ở số nhiều → those.",
+          "**another / other / others / the other:** đếm xem có bao nhiêu đối tượng, nhìn danh từ đứng sau (số ít, số nhiều hay không có) và nhìn động từ.",
+          "**Part 6:** xác định danh từ được thay thế ở câu trước rồi mới chọn he/she/it/they, this/these."
+        ]},
+        {"t": "tip", "text": "Câu đại từ nên làm trong 10 giây. Không cần dịch câu — chỉ cần nhìn một từ trước và một từ sau chỗ trống là đủ trong đa số trường hợp."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Dùng tân ngữ hoặc chủ ngữ trước danh từ", "wrong": "Mr. Tanaka and him team completed the audit.", "right": "Mr. Tanaka and his team completed the audit.", "why": "Trước danh từ team phải dùng tính từ sở hữu his, không dùng tân ngữ him."},
+    {"title": "by + tân ngữ thay vì phản thân", "wrong": "Ms. Lee prepared the whole presentation by her.", "right": "Ms. Lee prepared the whole presentation by herself.", "why": "by oneself nghĩa là tự mình, một mình. Sau by trong nghĩa này phải dùng đại từ phản thân."},
+    {"title": "Those who đi với động từ số ít", "wrong": "Those who wants to join must sign up today.", "right": "Those who want to join must sign up today.", "why": "those là số nhiều nên động từ trong mệnh đề who phải ở số nhiều. Nếu muốn dùng wants thì chủ ngữ phải là anyone who."},
+    {"title": "another + danh từ số nhiều, others + danh từ", "wrong": "Please check another documents and ask others employees.", "right": "Please check the other documents and ask other employees.", "why": "another chỉ đi với danh từ số ít; others là đại từ, không đứng trước danh từ. Trước danh từ số nhiều dùng other hoặc the other."},
+    {"title": "Nhầm its và it's", "wrong": "The company announced it's new return policy.", "right": "The company announced its new return policy.", "why": "its là tính từ sở hữu đứng trước danh từ; it's là dạng viết tắt của it is hoặc it has."},
+    {"title": "Đại từ sở hữu đứng trước danh từ", "wrong": "Please send ours invoice to the accounting team.", "right": "Please send our invoice to the accounting team.", "why": "Đại từ sở hữu (ours, mine, theirs) đứng một mình. Trước danh từ invoice phải dùng tính từ sở hữu our."},
+    {"title": "that of / those of không khớp số", "wrong": "This year's sales figures are higher than that of last year.", "right": "This year's sales figures are higher than those of last year.", "why": "Danh từ được thay thế là figures (số nhiều) nên dùng those. that chỉ thay cho danh từ số ít hoặc không đếm được."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "Ms. Garcia asked ___ assistant to book the flight.", "options": ["she", "her", "hers", "herself"], "answer": 1, "explain": "Sau chỗ trống là danh từ assistant nên cần tính từ sở hữu **her**. hers là đại từ sở hữu, phải đứng một mình chứ không đứng trước danh từ; she là chủ ngữ; herself là phản thân."},
+    {"type": "mcq", "q": "Please return the signed contract to ___ by Friday.", "options": ["we", "our", "us", "ours"], "answer": 2, "explain": "Sau giới từ to cần đại từ tân ngữ **us**. our phải có danh từ theo sau; we là chủ ngữ; ours (cái của chúng tôi) không hợp nghĩa vì hợp đồng được trả cho người, không phải cho một vật."},
+    {"type": "fill", "q": "Mr. Brown prides ___ (he) on his punctuality.", "answers": ["himself"], "explain": "Cụm cố định pride oneself on (tự hào về). Tân ngữ trùng với chủ ngữ Mr. Brown nên dùng đại từ phản thân **himself**."},
+    {"type": "mcq", "q": "The interns prepared the whole presentation by ___.", "options": ["them", "their", "theirs", "themselves"], "answer": 3, "explain": "by + đại từ phản thân = tự mình, không ai giúp. Chủ ngữ The interns số nhiều → **themselves**. them là bẫy vì đứng sau giới từ, nhưng by them sẽ không mang nghĩa 'tự làm'; their cần danh từ theo sau."},
+    {"type": "order", "words": ["please", "help", "yourself", "to", "the", "refreshments"], "answers": ["Please help yourself to the refreshments."], "explain": "Cụm cố định help yourself to + danh từ: cứ tự nhiên dùng (đồ ăn, thức uống). Câu mệnh lệnh lịch sự bắt đầu bằng Please + động từ nguyên mẫu."},
+    {"type": "mcq", "q": "___ who wish to attend the seminar should register online.", "options": ["Those", "They", "These", "Anyone"], "answer": 0, "explain": "Those who + động từ số nhiều = những người mà. Động từ wish ở số nhiều nên **Those** đúng. Anyone là bẫy: nghĩa hợp nhưng anyone là số ít, phải đi với wishes. They và These không đứng trước who theo nghĩa này."},
+    {"type": "fill", "q": "Our prices are lower than ___ (they).", "answers": ["theirs"], "explain": "So sánh giá của chúng tôi với giá của họ: their prices được thay bằng đại từ sở hữu **theirs**. Không dùng them vì sẽ thành so sánh giá cả với con người."},
+    {"type": "mcq", "q": "This printer is out of order, but the ___ on the third floor is working.", "options": ["ones", "one", "another", "it"], "answer": 1, "explain": "**one** thay cho danh từ đếm được số ít printer, và đi được với the: the one on the third floor. Động từ is cho thấy chủ ngữ số ít nên ones sai. another và it không đứng sau mạo từ the."},
+    {"type": "error", "parts": ["Mr. Tanaka and", "him team", "completed the audit", "ahead of schedule."], "answer": 1, "fix": "his team", "explain": "Trước danh từ team cần tính từ sở hữu **his**. him là đại từ tân ngữ, không đứng trước danh từ."},
+    {"type": "mcq", "q": "The company will relocate ___ headquarters to Singapore next year.", "options": ["it", "it's", "its", "itself"], "answer": 2, "explain": "Trước danh từ headquarters cần tính từ sở hữu **its** (của công ty). it's là dạng viết tắt của it is – bẫy chính tả rất phổ biến; it và itself không đứng trước danh từ để chỉ sở hữu."},
+    {"type": "fill", "q": "The director ___ (she) welcomed the visitors at the gate.", "answers": ["herself"], "explain": "Câu đã đủ chủ ngữ The director và động từ welcomed. Từ đứng ngay sau chủ ngữ để nhấn mạnh 'đích thân giám đốc' là đại từ phản thân **herself**."},
+    {"type": "mcq", "q": "One of the two candidates has accepted the offer, but ___ is still considering it.", "options": ["another", "other", "the other", "others"], "answer": 2, "explain": "Chỉ có hai ứng viên, một người đã nhận lời → người còn lại, đã xác định, là **the other** (đi với động từ số ít is). another chỉ một người khác chưa xác định trong nhiều người; others là số nhiều, không đi với is; other không đứng một mình làm chủ ngữ."},
+    {"type": "order", "words": ["should", "with", "familiarize", "new", "themselves", "employees", "handbook", "the"], "answers": ["New employees should familiarize themselves with the handbook."], "explain": "Cụm familiarize oneself with + danh từ (tự làm quen với). Chủ ngữ New employees số nhiều nên đại từ phản thân là themselves, đứng ngay sau động từ."},
+    {"type": "mcq", "q": "Some employees drive to work, while ___ take the company shuttle.", "options": ["other", "another", "the other", "others"], "answer": 3, "explain": "Cặp Some ... others ...: **others** (= other employees) đứng một mình làm chủ ngữ số nhiều của take. other phải có danh từ theo sau; another là số ít, phải đi với takes; the other đứng một mình chỉ một người còn lại nên cũng cần takes."},
+    {"type": "error", "parts": ["Those who", "wants to join", "the workshop", "must sign up today."], "answer": 1, "fix": "want to join", "explain": "Those là đại từ số nhiều nên động từ trong mệnh đề quan hệ phải ở số nhiều: **want to join**."},
+    {"type": "mcq", "q": "If the meeting room is occupied, we will have to find ___ place to hold the interview.", "options": ["other", "another", "others", "each other"], "answer": 1, "explain": "Trước danh từ đếm được số ít place, nghĩa 'một nơi khác' → **another**. other trước danh từ số ít phải có the/some/any đi kèm; others là đại từ, không đứng trước danh từ; each other nghĩa là lẫn nhau."},
+    {"type": "fill", "q": "A colleague of ___ (I) recommended this accounting firm.", "answers": ["mine"], "explain": "Cấu trúc a + danh từ + of + đại từ sở hữu: a colleague of **mine** (một đồng nghiệp của tôi). Không dùng of me hay of my."},
+    {"type": "mcq", "q": "The sales figures for this quarter are much higher than ___ of last quarter.", "options": ["those", "that", "these", "them"], "answer": 0, "explain": "Trong so sánh, danh từ số nhiều figures được thay bằng **those**: those of last quarter = the figures of last quarter. that chỉ thay cho danh từ số ít – đây là phương án dễ chọn nhầm nhất; these và them không dùng trước of trong cấu trúc này."}
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "id": "g15",
+  "order": 15,
+  "group": "Động từ",
+  "title": "Sự hòa hợp chủ ngữ – động từ",
+  "summary": "Động từ phải chia theo đúng chủ ngữ thật của câu (số ít hay số nhiều), dù chủ ngữ bị che bởi cụm giới từ, mệnh đề quan hệ hay các từ chỉ lượng.",
+  "sections": [
+    {
+      "heading": "Nguyên tắc cơ bản",
+      "body": [
+        {"t": "p", "text": "Trong tiếng Anh, động từ chia ở thì hiện tại (và động từ **be** ở quá khứ) phải khớp với chủ ngữ về số: chủ ngữ số ít đi với động từ số ít, chủ ngữ số nhiều đi với động từ số nhiều. Đây là dạng câu xuất hiện gần như trong mọi đề TOEIC Part 5."},
+        {"t": "formula", "text": "Chủ ngữ số ít (he / she / it / N số ít / N không đếm được) + V-s/es | is | was | has | does\nChủ ngữ số nhiều (we / you / they / N số nhiều) + V nguyên mẫu | are | were | have | do"},
+        {"t": "table", "head": ["Động từ", "Số ít", "Số nhiều"], "rows": [
+          ["be (hiện tại)", "is", "are"],
+          ["be (quá khứ)", "was", "were"],
+          ["have", "has", "have"],
+          ["do", "does", "do"],
+          ["động từ thường", "works, provides, goes", "work, provide, go"]
+        ]},
+        {"t": "example", "en": "The manager approves all travel requests.", "vi": "Trưởng phòng phê duyệt mọi yêu cầu đi công tác.", "note": "manager số ít → approves"},
+        {"t": "example", "en": "The managers approve all travel requests.", "vi": "Các trưởng phòng phê duyệt mọi yêu cầu đi công tác.", "note": "managers số nhiều → approve"},
+        {"t": "warn", "text": "Đừng nhầm: danh từ thêm **-s** là số nhiều, còn động từ thêm **-s** lại là số ít. «The reports show…» nhưng «The report shows…»."},
+        {"t": "tip", "text": "Động từ khuyết thiếu (will, can, must, should…) và thì quá khứ đơn của động từ thường (worked, sent) **không đổi dạng theo chủ ngữ**. Nếu các phương án chỉ khác nhau ở số ít/số nhiều thì câu đang kiểm tra sự hòa hợp; nếu có cả dạng quá khứ hay modal, hãy kiểm tra thêm dấu hiệu thời gian."}
+      ]
+    },
+    {
+      "heading": "Tìm chủ ngữ thật khi bị che khuất",
+      "body": [
+        {"t": "p", "text": "Đề thi hầu như không bao giờ đặt động từ ngay sau chủ ngữ. Giữa hai thành phần này thường có một phần chen vào để đánh lừa: cụm giới từ, mệnh đề quan hệ, cụm phân từ hoặc cụm đồng vị. Danh từ đứng ngay trước chỗ trống **thường không phải** là chủ ngữ."},
+        {"t": "formula", "text": "S thật + [giới từ + N] / [who, which, that + …] / [V-ing, V3 …] / [, cụm đồng vị ,] + V chia theo S thật"},
+        {"t": "example", "en": "The prices of the new model are higher than expected.", "vi": "Giá của mẫu mới cao hơn dự kiến.", "note": "chủ ngữ là prices, không phải model"},
+        {"t": "example", "en": "The list of approved suppliers is updated every quarter.", "vi": "Danh sách các nhà cung cấp được phê duyệt được cập nhật mỗi quý.", "note": "chủ ngữ là list (số ít), không phải suppliers"},
+        {"t": "example", "en": "The employee who handles customer complaints works on the second floor.", "vi": "Nhân viên xử lý khiếu nại của khách hàng làm việc ở tầng hai.", "note": "bỏ mệnh đề who… để thấy: The employee … works"},
+        {"t": "example", "en": "The documents attached to this e-mail need your signature.", "vi": "Các tài liệu đính kèm thư này cần chữ ký của anh/chị.", "note": "cụm phân từ attached to this e-mail chỉ bổ nghĩa cho documents"},
+        {"t": "example", "en": "Mr. Hale, the founder of two software companies, speaks at our conference every year.", "vi": "Ông Hale, người sáng lập hai công ty phần mềm, phát biểu tại hội nghị của chúng tôi hằng năm.", "note": "cụm đồng vị giữa hai dấu phẩy không ảnh hưởng động từ"},
+        {"t": "p", "text": "Động từ **trong mệnh đề quan hệ** thì chia theo danh từ mà mệnh đề ấy bổ nghĩa (danh từ đứng ngay trước who/which/that)."},
+        {"t": "example", "en": "The technicians who repair the machines are trained in Germany.", "vi": "Những kỹ thuật viên sửa máy được đào tạo tại Đức.", "note": "who thay cho technicians → repair; động từ chính are cũng theo technicians"},
+        {"t": "tip", "text": "Cách làm nhanh: gạch bỏ mọi thứ nằm giữa danh từ đầu câu và chỗ trống (từ giới từ of / in / for / with / at… hoặc từ who / which / that trở đi), rồi đọc lại chỉ «chủ ngữ + động từ»."}
+      ]
+    },
+    {
+      "heading": "Những chủ ngữ luôn chia số ít",
+      "body": [
+        {"t": "table", "head": ["Loại chủ ngữ", "Ví dụ", "Động từ"], "rows": [
+          ["each / every + N số ít", "Every employee has a locker.", "số ít"],
+          ["each of / either of / neither of / one of + the N số nhiều", "Each of the rooms is equipped with a projector.", "số ít"],
+          ["đại từ bất định: everyone, everybody, everything, someone, anyone, no one, nobody, nothing", "Everyone in the department was invited.", "số ít"],
+          ["danh động từ (V-ing) hoặc to V làm chủ ngữ", "Hiring temporary workers costs less.", "số ít"],
+          ["mệnh đề danh từ (What / That / Whether…)", "What the clients want is faster delivery.", "số ít"],
+          ["danh từ không đếm được", "The equipment was delivered yesterday.", "số ít"],
+          ["khoản tiền, khoảng thời gian, khoảng cách, trọng lượng coi như một khối", "Three weeks is not enough to finish the project.", "số ít"],
+          ["tên công ty, tên sách, tên môn học tận cùng bằng -s", "Brightwell Industries employs 2,000 people.", "số ít"]
+        ]},
+        {"t": "p", "text": "Các danh từ không đếm được hay gặp trong TOEIC: **information, equipment, furniture, advice, luggage / baggage, machinery, merchandise, software, research, feedback, knowledge, access, staffing, mail, cash, traffic**. Chúng không có dạng số nhiều và luôn đi với động từ số ít."},
+        {"t": "example", "en": "Each of the applicants is interviewed by two managers.", "vi": "Mỗi ứng viên được hai quản lý phỏng vấn.", "note": "each of + N số nhiều → động từ vẫn số ít"},
+        {"t": "example", "en": "Each manager and each supervisor has received a copy of the handbook.", "vi": "Mỗi quản lý và mỗi giám sát viên đều đã nhận một bản sổ tay.", "note": "each/every … and each/every … vẫn số ít"},
+        {"t": "example", "en": "Processing refund requests takes about five business days.", "vi": "Việc xử lý yêu cầu hoàn tiền mất khoảng năm ngày làm việc.", "note": "chủ ngữ là Processing, không phải requests"},
+        {"t": "example", "en": "Neither of the proposals was accepted by the board.", "vi": "Không đề xuất nào trong hai đề xuất được hội đồng chấp nhận.", "note": "neither of + N số nhiều → số ít trong văn viết chuẩn"},
+        {"t": "warn", "text": "Một số danh từ tận cùng bằng **-s** nhưng là số ít: **news, economics, mathematics, physics, politics** (tên môn học/lĩnh vực). Ngược lại, có những danh từ luôn ở dạng số nhiều và đi với động từ số nhiều: **goods, earnings, savings, proceeds, premises, belongings, funds, clothes, surroundings**."}
+      ]
+    },
+    {
+      "heading": "A number of / the number of và chủ ngữ số nhiều",
+      "body": [
+        {"t": "formula", "text": "A number of + N số nhiều + V số nhiều   (= nhiều, một số)\nThe number of + N số nhiều + V số ít   (= số lượng của…)"},
+        {"t": "example", "en": "A number of employees have requested flexible working hours.", "vi": "Nhiều nhân viên đã đề nghị được làm giờ linh hoạt.", "note": "a number of = many → have"},
+        {"t": "example", "en": "The number of employees has doubled since 2020.", "vi": "Số lượng nhân viên đã tăng gấp đôi kể từ năm 2020.", "note": "chủ ngữ là the number (một con số) → has"},
+        {"t": "tip", "text": "Sau **the number of** thường là các động từ chỉ sự thay đổi của con số: increase, decrease, rise, fall, grow, double, decline, remain. Sau **a number of** là hành động do nhiều người/vật thực hiện."},
+        {"t": "table", "head": ["Chủ ngữ số nhiều", "Ví dụ"], "rows": [
+          ["A and B", "The director and her assistant are in a meeting."],
+          ["both (of) / several / many / (a) few + N số nhiều", "Several branches have reported record sales."],
+          ["a variety of / a range of / a couple of + N số nhiều", "A variety of options are available."],
+          ["people, police", "The police are investigating the incident."],
+          ["the + tính từ chỉ nhóm người", "The unemployed are offered free training."]
+        ]},
+        {"t": "example", "en": "Both the invoice and the receipt were sent by e-mail.", "vi": "Cả hóa đơn lẫn biên lai đều đã được gửi qua e-mail.", "note": "both A and B → số nhiều"},
+        {"t": "warn", "text": "**A and B** chỉ cùng một người/một thứ thì chia số ít: «The founder and CEO of the company **is** retiring next month» (một người giữ hai chức danh — chỉ có một mạo từ the)."}
+      ]
+    },
+    {
+      "heading": "Từ chỉ lượng: động từ chia theo danh từ sau of",
+      "body": [
+        {"t": "p", "text": "Với các từ chỉ một phần của tổng thể, phải nhìn danh từ đứng sau **of** để chia động từ: danh từ đếm được số nhiều → động từ số nhiều; danh từ không đếm được hoặc số ít → động từ số ít."},
+        {"t": "formula", "text": "most / some / all / half / part / the rest / the majority / a lot / plenty / … percent / phân số  + of + the N số nhiều → V số nhiều\nmost / some / all / half / …  + of + the N không đếm được / N số ít → V số ít"},
+        {"t": "example", "en": "Most of the employees commute by train.", "vi": "Phần lớn nhân viên đi làm bằng tàu điện.", "note": "employees số nhiều → commute"},
+        {"t": "example", "en": "Most of the information on the website is out of date.", "vi": "Phần lớn thông tin trên trang web đã lỗi thời.", "note": "information không đếm được → is"},
+        {"t": "example", "en": "Sixty percent of the budget has already been spent.", "vi": "Sáu mươi phần trăm ngân sách đã được chi.", "note": "budget số ít → has"},
+        {"t": "example", "en": "Two-thirds of the respondents were satisfied with the service.", "vi": "Hai phần ba số người trả lời hài lòng với dịch vụ.", "note": "respondents số nhiều → were"},
+        {"t": "example", "en": "The rest of the equipment arrives tomorrow.", "vi": "Phần thiết bị còn lại sẽ đến vào ngày mai.", "note": "equipment không đếm được → arrives"},
+        {"t": "warn", "text": "Riêng **one of the + N số nhiều** luôn chia số ít vì chủ ngữ là «one»: «One of the elevators **is** out of service.» Với **none of the + N số nhiều**, cả số ít lẫn số nhiều đều được chấp nhận nên đề thi hiếm khi hỏi."}
+      ]
+    },
+    {
+      "heading": "Liên từ ghép, there is/are và danh từ tập hợp",
+      "body": [
+        {"t": "p", "text": "**1. Cụm chen vào không làm chủ ngữ thành số nhiều.** Với **as well as, along with, together with, in addition to, accompanied by, including, except**, động từ chỉ chia theo chủ ngữ đứng trước các cụm này."},
+        {"t": "example", "en": "The contract, along with two supporting documents, was mailed this morning.", "vi": "Bản hợp đồng, cùng với hai tài liệu kèm theo, đã được gửi qua bưu điện sáng nay.", "note": "chủ ngữ là contract → was"},
+        {"t": "example", "en": "The supervisors, as well as the plant manager, attend the safety briefing.", "vi": "Các giám sát viên, cũng như giám đốc nhà máy, đều dự buổi phổ biến an toàn.", "note": "chủ ngữ là supervisors → attend"},
+        {"t": "p", "text": "**2. Quy tắc gần nhất.** Với **either A or B, neither A nor B, not only A but also B, A or B**, động từ chia theo chủ ngữ đứng gần nó nhất (B)."},
+        {"t": "formula", "text": "Either / Neither / Not only + A + or / nor / but also + B + V chia theo B"},
+        {"t": "example", "en": "Neither the manager nor the employees were informed of the change.", "vi": "Cả quản lý lẫn nhân viên đều không được thông báo về sự thay đổi.", "note": "gần động từ là employees → were"},
+        {"t": "example", "en": "Either the sales reps or the manager is going to meet the client.", "vi": "Hoặc các đại diện bán hàng hoặc trưởng phòng sẽ gặp khách hàng.", "note": "gần động từ là manager → is"},
+        {"t": "p", "text": "**3. There is / there are và câu đảo ngữ.** Chủ ngữ thật đứng **sau** động từ, nên phải nhìn danh từ phía sau."},
+        {"t": "example", "en": "There are two vacancies in the accounting department.", "vi": "Phòng kế toán có hai vị trí đang tuyển.", "note": "vacancies số nhiều → are"},
+        {"t": "example", "en": "There is a great deal of interest in the new product.", "vi": "Có rất nhiều sự quan tâm đến sản phẩm mới.", "note": "interest không đếm được → is"},
+        {"t": "example", "en": "Attached are the minutes of yesterday's meeting.", "vi": "Đính kèm là biên bản cuộc họp hôm qua.", "note": "đảo ngữ: chủ ngữ là the minutes (số nhiều) → are"},
+        {"t": "p", "text": "**4. Danh từ tập hợp** (team, committee, board, management, company, department, staff, audience, family, crew, public): trong tiếng Anh Mỹ — chuẩn của đề TOEIC — nhóm được xem như một đơn vị nên thường chia **số ít**. Nếu muốn nói đến từng thành viên, người ta thêm *members*: «The committee members **have**…»."},
+        {"t": "example", "en": "The committee meets on the first Monday of every month.", "vi": "Ủy ban họp vào thứ Hai đầu tiên của mỗi tháng.", "note": "committee là một đơn vị → meets"},
+        {"t": "warn", "text": "Sau các động từ/tính từ chỉ đề nghị, yêu cầu (suggest, recommend, request, require, ask, insist, demand; it is essential / important / necessary that…), động từ trong mệnh đề **that** ở dạng **nguyên mẫu không chia** với mọi chủ ngữ: «The manager requested that every employee **submit** the form by Friday.» Đây không phải lỗi hòa hợp."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Trong Part 5 và Part 6, sự hòa hợp chủ ngữ – động từ hiếm khi được hỏi riêng lẻ: nó được trộn chung với thì và thể bị động trong cùng một bộ phương án (ví dụ: review / reviews / is reviewed / reviewing). Vì vậy hãy kiểm tra theo trình tự cố định."},
+        {"t": "list", "items": [
+          "**Bước 1 – Câu đã có động từ chính chưa?** Nếu chưa, loại ngay các dạng không chia (V-ing, to V) vì chỗ trống cần một động từ chia thì.",
+          "**Bước 2 – Tìm chủ ngữ thật.** Gạch bỏ cụm giới từ, mệnh đề quan hệ, cụm phân từ nằm giữa chủ ngữ và chỗ trống. Xác định chủ ngữ số ít hay số nhiều → loại các phương án sai số.",
+          "**Bước 3 – Chủ động hay bị động?** Sau chỗ trống có tân ngữ không, có **by** không.",
+          "**Bước 4 – Thì.** Tìm dấu hiệu thời gian (every month, last year, since, so far…).",
+          "Gặp các từ khóa **each, every, one of, the number of, V-ing đầu câu** → nghĩ ngay đến số ít. Gặp **a number of, both, several, many, few** → số nhiều.",
+          "Gặp **most of / some of / all of / half of / … percent of** → nhìn danh từ sau of.",
+          "Gặp **either…or / neither…nor / not only…but also** → nhìn danh từ sát động từ. Gặp **as well as / along with / together with** → nhìn danh từ đầu câu.",
+          "Gặp **There ___** hoặc câu mở đầu bằng Attached / Enclosed / Included → nhìn danh từ đứng sau chỗ trống."
+        ]},
+        {"t": "tip", "text": "Trong Part 6, chủ ngữ của chỗ trống có thể là đại từ (it, they, this, these) thay cho danh từ ở câu trước. Hãy đọc ngược lên một câu để biết đại từ đó chỉ cái gì và ở số nào."},
+        {"t": "warn", "text": "Chỉ loại theo số ít/số nhiều thì thường còn lại hai phương án (ví dụ has increased và was increased). Đừng chọn vội — luôn làm tiếp bước 3 và bước 4."}
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "title": "Chia theo danh từ đứng sát động từ",
+      "wrong": "The quality of our products are checked at every stage.",
+      "right": "The quality of our products is checked at every stage.",
+      "why": "Chủ ngữ thật là «the quality» (số ít). «of our products» chỉ là cụm giới từ bổ nghĩa, không quyết định động từ."
+    },
+    {
+      "title": "Nhầm a number of với the number of",
+      "wrong": "The number of complaints have fallen this quarter.",
+      "right": "The number of complaints has fallen this quarter.",
+      "why": "«The number of» nghĩa là «số lượng» — một con số duy nhất nên chia số ít. Chỉ «a number of» (= nhiều) mới chia số nhiều."
+    },
+    {
+      "title": "Each / every / one of đi với động từ số nhiều",
+      "wrong": "Each of the departments have its own budget.",
+      "right": "Each of the departments has its own budget.",
+      "why": "Dù sau «each of» là danh từ số nhiều, chủ ngữ vẫn là «each» (từng cái một) nên động từ ở số ít. Tương tự với every, one of, either of, neither of."
+    },
+    {
+      "title": "As well as / along with làm tưởng chủ ngữ số nhiều",
+      "wrong": "The director, as well as her two assistants, are attending the conference.",
+      "right": "The director, as well as her two assistants, is attending the conference.",
+      "why": "«as well as, along with, together with» không nối chủ ngữ như «and». Động từ chỉ chia theo danh từ đứng trước chúng (the director → is)."
+    },
+    {
+      "title": "Danh từ không đếm được chia số nhiều",
+      "wrong": "The equipment in the two laboratories were replaced last month.",
+      "right": "The equipment in the two laboratories was replaced last month.",
+      "why": "«equipment» là danh từ không đếm được nên luôn đi với động từ số ít; «laboratories» nằm trong cụm giới từ. Tương tự: information, furniture, advice, luggage, merchandise."
+    },
+    {
+      "title": "There is + danh từ số nhiều",
+      "wrong": "There is several reasons for the delay.",
+      "right": "There are several reasons for the delay.",
+      "why": "Trong cấu trúc there + be, chủ ngữ thật đứng sau động từ. «several reasons» là số nhiều nên dùng «are»."
+    },
+    {
+      "title": "Danh động từ làm chủ ngữ bị chia theo tân ngữ của nó",
+      "wrong": "Training new employees require a lot of patience.",
+      "right": "Training new employees requires a lot of patience.",
+      "why": "Chủ ngữ là hành động «Training» (việc đào tạo) nên động từ ở số ít; «new employees» chỉ là tân ngữ của training."
+    },
+    {
+      "title": "Either…or / neither…nor không theo quy tắc gần nhất",
+      "wrong": "Neither the supervisor nor the workers was aware of the new rule.",
+      "right": "Neither the supervisor nor the workers were aware of the new rule.",
+      "why": "Với either…or, neither…nor, not only…but also, động từ chia theo chủ ngữ đứng gần nó nhất — ở đây là «the workers» (số nhiều)."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "mcq",
+      "q": "The manager of the two branches ___ the sales figures every Monday.",
+      "options": ["review", "reviews", "reviewing", "have reviewed"],
+      "answer": 1,
+      "explain": "Chủ ngữ thật là «The manager» (số ít); «of the two branches» chỉ là cụm giới từ. «every Monday» chỉ thói quen → hiện tại đơn số ít **reviews**. «review» và «have reviewed» là dạng số nhiều, dễ chọn nhầm vì đứng sau «branches»; «reviewing» không thể làm động từ chính."
+    },
+    {
+      "type": "mcq",
+      "q": "Each of the new employees ___ required to attend the orientation session.",
+      "options": ["are", "were", "be", "is"],
+      "answer": 3,
+      "explain": "Chủ ngữ là «Each» nên động từ luôn ở số ít → **is**. «are» và «were» là bẫy vì đứng ngay sau danh từ số nhiều «employees»; «be» là dạng nguyên mẫu, không thể làm động từ chính ở đây."
+    },
+    {
+      "type": "fill",
+      "q": "There ___ (be – hiện tại đơn) three meeting rooms on this floor.",
+      "answers": ["are"],
+      "explain": "Với «there + be», động từ chia theo danh từ đứng sau. «three meeting rooms» là số nhiều → **are**."
+    },
+    {
+      "type": "mcq",
+      "q": "The number of online orders ___ sharply since the website was redesigned.",
+      "options": ["has increased", "have increased", "increasing", "were increased"],
+      "answer": 0,
+      "explain": "«The number of + N số nhiều» có chủ ngữ là «the number» (một con số) → động từ số ít; «since…» đòi thì hiện tại hoàn thành → **has increased**. «have increased» sai vì chia theo «orders»; «were increased» sai cả số lẫn thì; «increasing» không phải động từ chia thì."
+    },
+    {
+      "type": "mcq",
+      "q": "A number of customers ___ about the delayed shipment so far this week.",
+      "options": ["has complained", "is complaining", "have complained", "complains"],
+      "answer": 2,
+      "explain": "«A number of + N số nhiều» = «nhiều», động từ chia số nhiều; «so far this week» đi với hiện tại hoàn thành → **have complained**. Ba phương án còn lại đều là dạng số ít — «has complained» là bẫy cho người nhầm với «the number of»."
+    },
+    {
+      "type": "error",
+      "parts": ["The information", "in these reports", "are", "strictly confidential."],
+      "answer": 2,
+      "fix": "is",
+      "explain": "«information» là danh từ không đếm được nên động từ phải ở số ít: **is**. «in these reports» chỉ là cụm giới từ, không phải chủ ngữ."
+    },
+    {
+      "type": "mcq",
+      "q": "Neither the director nor the team leaders ___ aware of the schedule change yet.",
+      "options": ["is", "was", "has been", "are"],
+      "answer": 3,
+      "explain": "Với «neither A nor B», động từ chia theo chủ ngữ gần nhất: «the team leaders» (số nhiều) → **are**. «is», «was», «has been» đều là số ít — chỉ đúng nếu danh từ đứng sát động từ là «the director»."
+    },
+    {
+      "type": "fill",
+      "q": "Mr. Tanaka, along with two of his assistants, ___ (be – hiện tại) attending the trade fair in Osaka this week.",
+      "answers": ["is"],
+      "explain": "«along with…» là cụm chen vào, không làm chủ ngữ thành số nhiều. Chủ ngữ vẫn là «Mr. Tanaka» → **is** attending."
+    },
+    {
+      "type": "order",
+      "words": ["its", "department", "budget", "every", "own", "has"],
+      "answers": ["Every department has its own budget."],
+      "explain": "«Every + danh từ số ít» đi với động từ số ít «has» và tính từ sở hữu số ít «its»: Every department has its own budget (Mỗi phòng ban có ngân sách riêng)."
+    },
+    {
+      "type": "mcq",
+      "q": "Most of the equipment in the laboratory ___ replaced last year.",
+      "options": ["was", "were", "are", "have been"],
+      "answer": 0,
+      "explain": "Với «most of the + N», động từ chia theo danh từ sau of. «equipment» không đếm được → số ít; «last year» → quá khứ đơn: **was** replaced. «were» là bẫy vì «most» gợi cảm giác số nhiều; «are» và «have been» sai cả số lẫn thì."
+    },
+    {
+      "type": "mcq",
+      "q": "Reviewing applications from hundreds of candidates ___ a great deal of time.",
+      "options": ["take", "are taking", "takes", "have taken"],
+      "answer": 2,
+      "explain": "Chủ ngữ là danh động từ «Reviewing…» (việc xem xét) nên động từ ở số ít → **takes**. «take», «are taking», «have taken» đều chia số nhiều theo «applications / candidates», vốn chỉ là tân ngữ và cụm giới từ."
+    },
+    {
+      "type": "fill",
+      "q": "One of the printers on the second floor ___ (need – hiện tại đơn) to be repaired immediately.",
+      "answers": ["needs"],
+      "explain": "«One of the + N số nhiều» có chủ ngữ là «one» → động từ số ít: **needs**. Đừng chia theo «printers»."
+    },
+    {
+      "type": "mcq",
+      "q": "The CEO, as well as the board members, ___ the factory twice a year.",
+      "options": ["visit", "visits", "visiting", "have visited"],
+      "answer": 1,
+      "explain": "«as well as the board members» là cụm chen vào; chủ ngữ thật là «The CEO» (số ít). «twice a year» chỉ thói quen → **visits**. «visit» và «have visited» là bẫy chia theo «members»; «visiting» không phải động từ chia thì."
+    },
+    {
+      "type": "error",
+      "parts": ["The list of items", "that were ordered last week", "have been sent", "to the supplier."],
+      "answer": 2,
+      "fix": "has been sent",
+      "explain": "Chủ ngữ của câu là «The list» (số ít) → **has been sent**. Còn «were» trong mệnh đề quan hệ là đúng vì «that» thay cho «items» (số nhiều)."
+    },
+    {
+      "type": "mcq",
+      "q": "Either the invoices or the receipt ___ missing from the folder.",
+      "options": ["is", "are", "were", "have been"],
+      "answer": 0,
+      "explain": "Với «either A or B», động từ chia theo danh từ gần nhất: «the receipt» (số ít) → **is**. «are», «were», «have been» là dạng số nhiều, chỉ đúng nếu «the invoices» đứng sát động từ."
+    },
+    {
+      "type": "fill",
+      "q": "Fifty dollars ___ (be – hiện tại đơn) the minimum amount required to open an account.",
+      "answers": ["is"],
+      "explain": "Một khoản tiền được xem như một khối duy nhất nên chia số ít: Fifty dollars **is** the minimum amount."
+    },
+    {
+      "type": "order",
+      "words": ["doubled", "the", "this", "of", "has", "applicants", "year", "number"],
+      "answers": ["The number of applicants has doubled this year.", "This year the number of applicants has doubled."],
+      "explain": "«The number of + N số nhiều» đi với động từ số ít «has doubled»: The number of applicants has doubled this year (Số lượng ứng viên đã tăng gấp đôi trong năm nay)."
+    },
+    {
+      "type": "mcq",
+      "q": "The documents that ___ to the contract must be signed by both parties.",
+      "options": ["attaches", "is attached", "attaching", "are attached"],
+      "answer": 3,
+      "explain": "Động từ trong mệnh đề quan hệ chia theo danh từ mà «that» thay thế: «The documents» (số nhiều); tài liệu «được đính kèm» → bị động số nhiều **are attached**. «is attached» là bẫy vì trông hợp với «the contract» ở phía sau; «attaches» sai cả số lẫn thể; «attaching» không phải động từ chia thì."
+    }
+  ]
+}

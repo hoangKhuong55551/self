@@ -1,0 +1,201 @@
+{
+  "id": "g23",
+  "order": 23,
+  "group": "Mệnh đề & câu phức",
+  "title": "Mệnh đề danh từ & câu hỏi gián tiếp",
+  "summary": "Dùng that, whether / if và từ để hỏi để tạo mệnh đề đóng vai trò danh từ, giữ đúng trật tự chủ ngữ – động từ trong câu hỏi gián tiếp và lùi thì khi tường thuật.",
+  "sections": [
+    {
+      "heading": "Mệnh đề danh từ là gì?",
+      "body": [
+        {"t": "p", "text": "Mệnh đề danh từ là một mệnh đề (có S + V) đứng ở **vị trí của danh từ** trong câu: làm chủ ngữ, tân ngữ, bổ ngữ sau be, hoặc đứng sau giới từ. Nó được mở đầu bằng **that**, **whether / if**, hoặc **từ để hỏi** (what, who, which, when, where, why, how)."},
+        {"t": "table", "head": ["Vị trí", "Ví dụ", "Từ mở đầu"], "rows": [
+          ["Chủ ngữ", "**What the client wants** is a lower price.", "what, whether, that, wh-"],
+          ["Tân ngữ của động từ", "We know **that the deadline is tight**.", "that, whether / if, wh-"],
+          ["Bổ ngữ sau be", "The problem is **that we lack staff**.", "that, whether, wh-"],
+          ["Sau giới từ", "It depends on **whether the budget is approved**.", "whether, wh- (không dùng that, if)"],
+          ["Sau tính từ / danh từ", "I am sure **that he will agree**. / the fact **that sales fell**", "that"]
+        ]},
+        {"t": "table", "head": ["Từ mở đầu", "Mệnh đề phía sau", "Nghĩa"], "rows": [
+          ["that", "đầy đủ thành phần", "rằng, việc (một sự thật)"],
+          ["whether / if", "đầy đủ thành phần", "liệu … hay không"],
+          ["what, who, whom, which", "thiếu chủ ngữ hoặc tân ngữ", "cái gì, ai, cái nào"],
+          ["when, where, why, how", "đầy đủ thành phần", "khi nào, ở đâu, tại sao, như thế nào"]
+        ]},
+        {"t": "tip", "text": "Mệnh đề danh từ làm chủ ngữ luôn đi với **động từ số ít**: Whether the offers are accepted **is** not yet known."}
+      ]
+    },
+    {
+      "heading": "Mệnh đề với that",
+      "body": [
+        {"t": "formula", "text": "S + V (say, think, know, believe, announce, report, indicate, confirm…) + (that) + S + V"},
+        {"t": "formula", "text": "It + be + adj / V3 + that + S + V   |   The fact / news / idea / rumor + that + S + V"},
+        {"t": "list", "items": [
+          "**that** chỉ là từ nối, không giữ vai trò gì trong mệnh đề nên mệnh đề sau that **đầy đủ** chủ ngữ, động từ, tân ngữ.",
+          "Khi làm tân ngữ, that thường được **lược bỏ**: I think (that) the plan is good.",
+          "Khi mệnh đề that làm **chủ ngữ** thì không lược bỏ, và thường dùng chủ ngữ giả **It**: It is clear that the market is changing.",
+          "**that không đứng sau giới từ**. Muốn dùng phải thêm 'the fact': despite the fact that, due to the fact that.",
+          "Tính từ thường gặp: sure, certain, aware, confident, pleased, sorry, afraid, disappointed + that."
+        ]},
+        {"t": "example", "en": "The survey indicates that customers prefer online payment.", "vi": "Khảo sát cho thấy khách hàng thích thanh toán trực tuyến hơn.", "note": "that-clause làm tân ngữ"},
+        {"t": "example", "en": "It is likely that the merger will be completed this year.", "vi": "Nhiều khả năng vụ sáp nhập sẽ hoàn tất trong năm nay.", "note": "It là chủ ngữ giả"},
+        {"t": "example", "en": "The fact that sales have doubled proves the campaign was effective.", "vi": "Việc doanh số tăng gấp đôi chứng tỏ chiến dịch có hiệu quả.", "note": "that-clause giải thích cho 'the fact'"},
+        {"t": "example", "en": "We are pleased that you have accepted our invitation.", "vi": "Chúng tôi rất vui vì quý vị đã nhận lời mời.", "note": "tính từ + that"},
+        {"t": "warn", "text": "Sai: We are concerned **about that** costs are rising. Đúng: We are concerned **that** costs are rising / concerned **about the fact that** costs are rising."}
+      ]
+    },
+    {
+      "heading": "whether và if",
+      "body": [
+        {"t": "p", "text": "**whether** và **if** (liệu … hay không) dùng để đổi câu hỏi Yes/No thành mệnh đề danh từ. Sau các động từ như ask, know, wonder, check, decide, determine, find out, be not sure, cả hai đều dùng được. Tuy nhiên có nhiều vị trí **chỉ dùng whether**."},
+        {"t": "table", "head": ["Trường hợp", "whether", "if"], "rows": [
+          ["Làm tân ngữ: I wonder ___ he is free.", "Được", "Được"],
+          ["Làm chủ ngữ: ___ he will come is unclear.", "Được", "Không"],
+          ["Sau giới từ: depends on ___", "Được", "Không"],
+          ["Trước to V: decide ___ to accept", "Được", "Không"],
+          ["Đi liền với or not: ___ or not", "Được", "Không"],
+          ["Bổ ngữ sau be: The question is ___", "Được", "Không (văn viết)"]
+        ]},
+        {"t": "example", "en": "Please let me know whether you can attend the seminar.", "vi": "Vui lòng cho tôi biết liệu bạn có thể dự hội thảo hay không.", "note": "có thể thay bằng if"},
+        {"t": "example", "en": "Whether the project continues depends on the board's decision.", "vi": "Việc dự án có tiếp tục hay không phụ thuộc vào quyết định của hội đồng quản trị.", "note": "làm chủ ngữ → chỉ dùng whether"},
+        {"t": "example", "en": "The team is discussing whether to hire a consultant.", "vi": "Nhóm đang thảo luận xem có nên thuê tư vấn hay không.", "note": "whether + to V"},
+        {"t": "example", "en": "The bonus will be paid whether or not the target is met.", "vi": "Tiền thưởng sẽ được trả dù có đạt chỉ tiêu hay không.", "note": "whether or not = dù … hay không (mệnh đề trạng ngữ)"},
+        {"t": "tip", "text": "Phân biệt **that** và **whether**: that nêu một điều **chắc chắn** (know that, announce that); whether nêu một điều **chưa biết, còn phải lựa chọn** (not know whether, ask whether, decide whether). Có 'or' / 'or not' ở phía sau → whether."}
+      ]
+    },
+    {
+      "heading": "Mệnh đề với từ để hỏi và trật tự từ trong câu hỏi gián tiếp",
+      "body": [
+        {"t": "p", "text": "Khi một câu hỏi được đặt **bên trong** một câu khác (sau Could you tell me…, Do you know…, I wonder…, Please let me know…), nó trở thành mệnh đề danh từ và phải dùng **trật tự câu kể**: chủ ngữ đứng trước động từ, **không đảo trợ động từ, không dùng do / does / did**."},
+        {"t": "formula", "text": "Câu mở đầu + từ để hỏi + S + V (trật tự câu kể)"},
+        {"t": "table", "head": ["Câu hỏi trực tiếp", "Câu hỏi gián tiếp"], "rows": [
+          ["Where is the office?", "Could you tell me where **the office is**?"],
+          ["When does the store open?", "Do you know when **the store opens**?"],
+          ["How much did it cost?", "I wonder how much **it cost**."],
+          ["Who is the manager?", "Can you tell me who **the manager is**?"],
+          ["Who called this morning?", "Do you know who **called** this morning?"],
+          ["Will the flight be delayed?", "Please check whether **the flight will be** delayed."]
+        ]},
+        {"t": "example", "en": "Could you tell me where the conference room is?", "vi": "Bạn có thể cho tôi biết phòng hội nghị ở đâu không?", "note": "S (the conference room) + V (is)"},
+        {"t": "example", "en": "We have not been told when the new system will be installed.", "vi": "Chúng tôi chưa được thông báo khi nào hệ thống mới sẽ được lắp đặt.", "note": "wh-clause làm tân ngữ"},
+        {"t": "example", "en": "How the data was leaked is still under investigation.", "vi": "Dữ liệu bị rò rỉ như thế nào vẫn đang được điều tra.", "note": "wh-clause làm chủ ngữ, động từ số ít"},
+        {"t": "formula", "text": "Từ để hỏi / whether + to V  (khi chủ ngữ hai vế giống nhau):  I do not know what to do / where to go / how to apply."},
+        {"t": "example", "en": "The manual explains how to reset the password.", "vi": "Sách hướng dẫn giải thích cách đặt lại mật khẩu.", "note": "how + to V; không có 'why to V'"},
+        {"t": "warn", "text": "Dấu chấm hỏi phụ thuộc vào **câu mở đầu**: 'Could you tell me…?' có dấu hỏi; 'I would like to know…' kết thúc bằng dấu chấm. Khi từ để hỏi chính là chủ ngữ (who called, what happened) thì trật tự không thay đổi."}
+      ]
+    },
+    {
+      "heading": "what hay that?",
+      "body": [
+        {"t": "p", "text": "Đây là cặp dễ nhầm nhất vì cả hai đều dịch được là 'điều mà / rằng'. Cách phân biệt: **đếm thành phần trong mệnh đề phía sau**."},
+        {"t": "table", "head": ["", "that", "what"], "rows": [
+          ["Mệnh đề phía sau", "Đầy đủ (có S, V, O)", "Thiếu chủ ngữ hoặc tân ngữ"],
+          ["Vai trò của từ nối", "Chỉ là từ nối", "Vừa nối vừa làm S / O (= the thing that)"],
+          ["Ví dụ", "I know **that** he signed the contract.", "I know **what** he signed."],
+          ["Làm chủ ngữ", "**That** he resigned surprised us.", "**What** he said surprised us."]
+        ]},
+        {"t": "example", "en": "The report shows that profits increased by ten percent.", "vi": "Báo cáo cho thấy lợi nhuận tăng mười phần trăm.", "note": "'profits increased' đã đủ → that"},
+        {"t": "example", "en": "The report shows what the company needs to improve.", "vi": "Báo cáo cho thấy những gì công ty cần cải thiện.", "note": "'improve' thiếu tân ngữ → what"},
+        {"t": "example", "en": "What matters most to our customers is reliability.", "vi": "Điều quan trọng nhất đối với khách hàng của chúng tôi là sự tin cậy.", "note": "'matters' thiếu chủ ngữ → what"},
+        {"t": "tip", "text": "Mẹo thử: thay chỗ trống bằng 'the thing that'. Nếu câu vẫn đúng nghĩa và ngữ pháp → **what**. Nếu thừa → **that**."},
+        {"t": "warn", "text": "what không đứng sau danh từ. Nếu trước chỗ trống đã có danh từ (the report ___ he wrote) thì đó là mệnh đề quan hệ → that / which."}
+      ]
+    },
+    {
+      "heading": "whoever, whatever, whichever",
+      "body": [
+        {"t": "table", "head": ["Từ", "Tương đương", "Ví dụ"], "rows": [
+          ["whoever", "anyone who (bất kỳ ai mà)", "**Whoever** arrives first should turn on the lights."],
+          ["whomever", "anyone whom (tân ngữ, trang trọng)", "You may invite **whomever** you like."],
+          ["whatever", "anything that (bất cứ điều gì)", "Please order **whatever** you need."],
+          ["whichever", "any one that (bất cứ cái nào trong số đã biết)", "Choose **whichever** date suits you."],
+          ["wherever / whenever / however", "bất cứ đâu / khi nào / dù thế nào (mệnh đề trạng ngữ)", "Sit **wherever** you like."]
+        ]},
+        {"t": "p", "text": "Các từ có **-ever** đã bao gồm cả danh từ (anyone, anything) nên **trước chúng không có tiền ngữ**. Mệnh đề sau chúng thiếu chủ ngữ hoặc tân ngữ. whatever và whichever có thể đi kèm danh từ: whatever reason, whichever option."},
+        {"t": "example", "en": "Whoever wins the contract will have to start work in May.", "vi": "Bất kỳ ai thắng hợp đồng cũng sẽ phải bắt đầu công việc vào tháng Năm.", "note": "whoever làm chủ ngữ của wins; động từ số ít"},
+        {"t": "example", "en": "The manager will approve whichever proposal costs less.", "vi": "Trưởng phòng sẽ duyệt đề xuất nào tốn ít chi phí hơn.", "note": "whichever + danh từ"},
+        {"t": "example", "en": "Whatever the client decides, we will support the decision.", "vi": "Dù khách hàng quyết định thế nào, chúng tôi cũng sẽ ủng hộ.", "note": "whatever = no matter what (mệnh đề trạng ngữ)"},
+        {"t": "warn", "text": "Không viết 'anyone whoever' hay 'anyone finishes first will…'. Chỉ một trong hai: **Anyone who** finishes / **Whoever** finishes."}
+      ]
+    },
+    {
+      "heading": "Câu tường thuật: lùi thì cơ bản",
+      "body": [
+        {"t": "p", "text": "Khi động từ tường thuật ở **quá khứ** (said, told, asked, announced, explained), động từ trong mệnh đề danh từ thường **lùi một thì**, đồng thời đổi đại từ và trạng từ chỉ thời gian."},
+        {"t": "table", "head": ["Lời nói trực tiếp", "Lời tường thuật"], "rows": [
+          ["hiện tại đơn (work)", "quá khứ đơn (worked)"],
+          ["hiện tại tiếp diễn (is working)", "quá khứ tiếp diễn (was working)"],
+          ["hiện tại hoàn thành / quá khứ đơn", "quá khứ hoàn thành (had worked)"],
+          ["will / can / may", "would / could / might"],
+          ["must / have to", "had to"],
+          ["today / now / here / this", "that day / then / there / that"],
+          ["tomorrow / next week", "the next (following) day / the following week"],
+          ["yesterday / last week / two days ago", "the day before / the previous week / two days before"]
+        ]},
+        {"t": "formula", "text": "say (to sb) + (that) + S + V   |   tell + sb + (that) + S + V   |   ask + (sb) + if / whether / wh- + S + V"},
+        {"t": "formula", "text": "Mệnh lệnh, yêu cầu:  tell / ask / advise / remind + sb + (not) + to V"},
+        {"t": "example", "en": "The director said that the company would open a new branch.", "vi": "Giám đốc nói rằng công ty sẽ mở một chi nhánh mới.", "note": "will → would"},
+        {"t": "example", "en": "Ms. Lee told us that she had already sent the invoice.", "vi": "Bà Lee nói với chúng tôi rằng bà đã gửi hóa đơn rồi.", "note": "tell + người nghe; has sent → had sent"},
+        {"t": "example", "en": "The customer asked whether the price included delivery.", "vi": "Khách hàng hỏi liệu giá đã bao gồm phí giao hàng chưa.", "note": "câu hỏi Yes/No → whether / if + trật tự câu kể"},
+        {"t": "example", "en": "The supervisor reminded the staff to lock the storage room.", "vi": "Giám sát nhắc nhân viên khóa phòng kho.", "note": "yêu cầu → to V"},
+        {"t": "list", "items": [
+          "**say** không có tân ngữ chỉ người trực tiếp (say that… / say to me that…); **tell** bắt buộc có người nghe (tell me that…). Tương tự tell: inform, notify, remind, assure, advise + sb + that.",
+          "Không lùi thì khi động từ tường thuật ở **hiện tại** (He says that he is busy) hoặc khi nội dung là sự thật hiển nhiên, lịch trình cố định vẫn còn đúng.",
+          "**explain, announce, mention, suggest, report + (to sb) + that**: không đặt người nghe ngay sau động từ (sai: explained me that)."
+        ]}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "**Bước 1:** Xác định chỗ trống mở đầu một mệnh đề đứng ở vị trí danh từ (sau động từ, sau giới từ, đầu câu trước động từ chính thứ hai).",
+          "**Bước 2:** Kiểm tra mệnh đề phía sau **đủ hay thiếu**. Thiếu S hoặc O → what / who / which / whoever / whatever. Đủ → that / whether / if / when / where / why / how.",
+          "**Bước 3:** Nếu đủ, xét nghĩa: sự thật → that; chưa chắc, có or → whether; còn lại chọn theo nghĩa của từ để hỏi.",
+          "Chỗ trống đứng **sau giới từ**, **trước to V**, hoặc **đầu câu làm chủ ngữ** → loại if và that (với to V), chọn whether hoặc từ để hỏi.",
+          "Phương án có trật tự đảo (is the office, does it cost, will the seminar begin) trong câu hỏi gián tiếp → loại ngay.",
+          "Câu có **said / told / asked** ở quá khứ → chọn động từ đã lùi thì (would, had + V3). Sau chỗ trống có người nghe (me, us, the staff) → told / informed / notified; không có → said / announced."
+        ]},
+        {"t": "table", "head": ["Dấu hiệu", "Chọn"], "rows": [
+          ["V + ___ + mệnh đề đủ (sự thật)", "that"],
+          ["V + ___ + mệnh đề đủ … or (not)", "whether"],
+          ["___ + V … + is / was …  (thiếu chủ ngữ)", "What / Whoever"],
+          ["giới từ + ___ + S + V", "whether / wh- (không that, không if)"],
+          ["___ + to V", "whether / what / how / where / when"],
+          ["the fact / news / belief + ___ + mệnh đề đủ", "that"]
+        ]},
+        {"t": "tip", "text": "Part 5 rất hay đặt that, what, which, whether cạnh nhau. Chỉ cần hỏi hai câu: trước chỗ trống có danh từ không (có → that / which của mệnh đề quan hệ)? mệnh đề sau thiếu gì không (thiếu và không có danh từ trước → what)?"}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Đảo ngữ trong câu hỏi gián tiếp", "wrong": "Could you tell me where is the meeting room?", "right": "Could you tell me where the meeting room is?", "why": "Câu hỏi nằm trong một câu khác trở thành mệnh đề danh từ nên dùng trật tự câu kể: chủ ngữ rồi mới tới động từ."},
+    {"title": "Giữ do / does / did", "wrong": "I would like to know when does the next bus leave.", "right": "I would like to know when the next bus leaves.", "why": "Mệnh đề danh từ không dùng trợ động từ do / does / did để hỏi; động từ chính được chia trực tiếp theo chủ ngữ (leaves)."},
+    {"title": "if sau giới từ hoặc trước to V", "wrong": "The decision depends on if the bank approves the loan.", "right": "The decision depends on whether the bank approves the loan.", "why": "Sau giới từ, trước to V và khi làm chủ ngữ, chỉ dùng whether; if chỉ dùng khi mệnh đề làm tân ngữ trực tiếp của động từ."},
+    {"title": "that thay cho what", "wrong": "That the customers need is a clearer return policy.", "right": "What the customers need is a clearer return policy.", "why": "Mệnh đề 'the customers need' thiếu tân ngữ nên cần what (= the thing that). that chỉ đi với mệnh đề đã đầy đủ."},
+    {"title": "what thay cho that", "wrong": "The manager announced what the office would be closed on Monday.", "right": "The manager announced that the office would be closed on Monday.", "why": "Mệnh đề 'the office would be closed on Monday' đã đủ thành phần nên chỉ cần từ nối that; what phải giữ vai trò chủ ngữ hoặc tân ngữ."},
+    {"title": "say + người nghe", "wrong": "The receptionist said me that Mr. Bui was in a meeting.", "right": "The receptionist told me that Mr. Bui was in a meeting.", "why": "say không nhận tân ngữ chỉ người trực tiếp (chỉ có say to me); khi có người nghe ngay sau động từ phải dùng tell."},
+    {"title": "Giới từ + that", "wrong": "We were surprised at that the order was canceled.", "right": "We were surprised that the order was canceled. / We were surprised at the fact that the order was canceled.", "why": "Mệnh đề that không đứng ngay sau giới từ. Bỏ giới từ hoặc thêm 'the fact' trước that."},
+    {"title": "Động từ số nhiều sau chủ ngữ là mệnh đề", "wrong": "Whether the new products will sell well are still uncertain.", "right": "Whether the new products will sell well is still uncertain.", "why": "Cả mệnh đề danh từ làm chủ ngữ được tính là một ý, nên động từ chính chia số ít (is), không chia theo danh từ 'products' bên trong mệnh đề."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The manager announced ___ the office would close early on Friday.", "options": ["that", "what", "which", "about"], "answer": 0, "explain": "Mệnh đề 'the office would close early on Friday' đã đủ thành phần và nêu một thông tin chắc chắn → **that**. 'what' và 'which' cần mệnh đề thiếu chủ ngữ / tân ngữ; 'about' là giới từ, không đi trước mệnh đề."},
+    {"type": "mcq", "q": "Could you tell me where ___?", "options": ["is the nearest bank", "does the nearest bank", "the nearest bank is", "the nearest bank"], "answer": 2, "explain": "Câu hỏi gián tiếp dùng trật tự câu kể: chủ ngữ + động từ → **the nearest bank is**. 'is the nearest bank' là trật tự của câu hỏi trực tiếp nên sai; 'the nearest bank' thiếu động từ; 'does the nearest bank' thừa trợ động từ và thiếu động từ chính."},
+    {"type": "fill", "q": "Please let us know ___ (that / whether) you will attend the dinner or not.", "answers": ["whether"], "explain": "Có 'or not' và nội dung chưa biết chắc (có dự hay không) → **whether**. 'that' chỉ dùng cho một sự thật đã xác định, không đi với or not."},
+    {"type": "mcq", "q": "___ the customers want most is faster delivery.", "options": ["That", "What", "Which", "Whether"], "answer": 1, "explain": "Mệnh đề 'the customers want most' thiếu tân ngữ của want và cả cụm làm chủ ngữ của 'is' → **What** (= the thing that). 'That' và 'Whether' cần mệnh đề đầy đủ; 'Which' cần danh từ đứng trước hoặc một nhóm lựa chọn đã biết."},
+    {"type": "mcq", "q": "We have not decided ___ to renew the lease.", "options": ["if", "that", "what", "whether"], "answer": 3, "explain": "Trước 'to V' chỉ dùng **whether** (whether to renew = có nên gia hạn không). 'if' cùng nghĩa nhưng không đi với to V; 'that' không đi với to V; 'what to renew the lease' sai vì 'renew' đã có tân ngữ 'the lease'."},
+    {"type": "order", "words": ["do", "you", "know", "when", "the", "next", "train", "leaves"], "answers": ["Do you know when the next train leaves?"], "explain": "Câu hỏi gián tiếp: Do you know + when + S (the next train) + V (leaves). Không đảo và không dùng does trong mệnh đề sau when."},
+    {"type": "mcq", "q": "The receptionist asked the visitor ___ he had an appointment with.", "options": ["that", "what", "how", "whom"], "answer": 3, "explain": "Mệnh đề 'he had an appointment with' thiếu tân ngữ chỉ người sau giới từ 'with' → **whom** (hẹn với ai). 'what' dùng cho vật, không hợp với 'an appointment with'; 'that' và 'how' cần mệnh đề đầy đủ."},
+    {"type": "fill", "q": "Mr. Chen asked what time ___ (the store closed / did the store close).", "answers": ["the store closed"], "explain": "Sau 'asked what time' là mệnh đề danh từ nên dùng trật tự câu kể, không có trợ động từ did: **the store closed**."},
+    {"type": "mcq", "q": "___ finishes the task first will receive a bonus.", "options": ["Anyone", "Whoever", "Who", "Whomever"], "answer": 1, "explain": "Cần một từ vừa làm chủ ngữ của 'finishes' vừa tạo mệnh đề làm chủ ngữ cho 'will receive' → **Whoever** (= anyone who). 'Anyone' thiếu who nên câu có hai động từ chính; 'Whomever' là dạng tân ngữ; 'Who' không mang nghĩa 'bất kỳ ai' trong câu kể."},
+    {"type": "error", "parts": ["Can you tell me", "what time", "will the seminar", "begin tomorrow?"], "answer": 2, "fix": "the seminar will", "explain": "Trong câu hỏi gián tiếp, chủ ngữ đứng trước trợ động từ: what time **the seminar will** begin. 'will the seminar' là trật tự của câu hỏi trực tiếp."},
+    {"type": "mcq", "q": "The fact ___ sales have doubled shows the campaign was effective.", "options": ["what", "which", "that", "whether"], "answer": 2, "explain": "'the fact' + **that** + mệnh đề đầy đủ (sales have doubled) giải thích nội dung của 'the fact'. 'which' cần mệnh đề thiếu chủ ngữ / tân ngữ; 'what' không đứng sau danh từ; 'whether' không đi với 'the fact'."},
+    {"type": "fill", "q": "She told the staff that the shipment ___ (arrive) the day before.", "answers": ["had arrived"], "explain": "Động từ tường thuật 'told' ở quá khứ và 'the day before' (= yesterday trong lời nói trực tiếp) → lùi từ quá khứ đơn về quá khứ hoàn thành: **had arrived**."},
+    {"type": "mcq", "q": "Ms. Davis ___ the team that the deadline had been extended.", "options": ["told", "said", "spoke", "talked"], "answer": 0, "explain": "Ngay sau chỗ trống là người nghe 'the team' rồi tới that-clause → **told** (tell + sb + that). 'said' không nhận tân ngữ chỉ người trực tiếp (phải là said to the team); 'spoke' và 'talked' cần giới từ to và không đi với that-clause."},
+    {"type": "order", "words": ["whether", "the", "merger", "will", "succeed", "remains", "unclear"], "answers": ["Whether the merger will succeed remains unclear."], "explain": "Mệnh đề 'Whether the merger will succeed' làm chủ ngữ, động từ chính 'remains' chia số ít, 'unclear' là bổ ngữ."},
+    {"type": "mcq", "q": "Employees may choose ___ training course best fits their schedule.", "options": ["whoever", "that", "whichever", "how"], "answer": 2, "explain": "**whichever + danh từ** (training course) = bất kỳ khóa nào phù hợp nhất, làm chủ ngữ của 'fits'. 'whoever' chỉ người và không đi kèm danh từ; 'that training course best fits…' khiến mệnh đề thiếu liên kết với 'choose'; 'how' cần mệnh đề đầy đủ."},
+    {"type": "error", "parts": ["That the company needs", "is a manager", "who can lead", "large teams."], "answer": 0, "fix": "What the company needs", "explain": "Mệnh đề 'the company needs' thiếu tân ngữ nên phải mở đầu bằng **What** (= the thing that). That chỉ dùng khi mệnh đề sau đã đầy đủ thành phần."},
+    {"type": "fill", "q": "The supervisor said that he ___ (will) review the applications the following week.", "answers": ["would"], "explain": "Động từ tường thuật 'said' ở quá khứ, 'the following week' là dạng đã đổi của 'next week' → will lùi thành **would**."},
+    {"type": "mcq", "q": "We are concerned about ___ the changes will affect our regular customers.", "options": ["that", "how", "which", "what"], "answer": 1, "explain": "Sau giới từ 'about' cần mệnh đề mở đầu bằng từ để hỏi; mệnh đề 'the changes will affect our regular customers' đã đủ chủ ngữ và tân ngữ → **how** (ảnh hưởng như thế nào). 'that' không đứng sau giới từ; 'what' và 'which' cần mệnh đề thiếu chủ ngữ hoặc tân ngữ."}
+  ]
+}

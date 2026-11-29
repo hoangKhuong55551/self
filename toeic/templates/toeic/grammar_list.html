@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Ngữ pháp TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">📘 Ngữ pháp TOEIC</h2>
+    <p class="text-muted mb-0 small">Mỗi bài gồm lý thuyết, các bẫy hay gặp và bài tập. Học xong lý thuyết rồi làm bài tập thì bài được tính là hoàn thành.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+<div class="card mb-4"><div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3">
+    <div class="flex-grow-1">
+        <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Đã hoàn thành {{ overview.done }}/{{ overview.total }} bài</span><span class="text-dim">{{ overview.percent }}%</span></div>
+        <div class="tq-progress-bar"><span style="width: {{ overview.percent|css_pct }}%"></span></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-sm {% if not show %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'toeic:grammar' %}">Tất cả</a>
+        <a class="btn btn-sm {% if show == 'todo' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=todo">Chưa xong</a>
+        <a class="btn btn-sm {% if show == 'done' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=done"><i class="bi bi-check2-circle me-1"></i>Đã hoàn thành</a>
+        <a class="btn btn-sm {% if show == 'starred' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=starred"><i class="bi bi-star-fill me-1"></i>Gắn sao ({{ overview.starred }})</a>
+    </div>
+</div></div>
+
+{% for group in overview.groups %}
+<h5 class="fw-bold mb-3 mt-4">{{ group.title }}</h5>
+<div class="row g-3">
+    {% for item in group.items %}
+    <div class="col-md-6 col-xl-4">
+        <div class="tq-lesson {% if item.progress.is_completed %}is-done{% endif %}">
+            <a class="tq-lesson-main" href="{% url 'toeic:grammar_lesson' item.lesson.id %}">
+                <span class="tq-lesson-no">{{ item.lesson.order }}</span>
+                <span class="min-w-0">
+                    <span class="d-block fw-semibold">{{ item.lesson.title }}</span>
+                    <span class="d-block small text-dim tq-clamp">{{ item.lesson.summary }}</span>
+                </span>
+            </a>
+            <div class="tq-lesson-foot">
+                {% if item.progress.is_completed %}
+                <span class="badge text-bg-success"><i class="bi bi-check2 me-1"></i>Hoàn thành · {{ item.progress.best_percent }}%</span>
+                {% elif item.progress.theory_done %}
+                <span class="badge text-bg-warning">Đã học lý thuyết</span>
+                {% else %}
+                <span class="badge text-bg-secondary">Chưa học</span>
+                {% endif %}
+                <span class="small text-dim">{{ item.lesson.exercises|length }} bài tập</span>
+                <form method="post" action="{% url 'toeic:grammar_flag' item.lesson.id %}" class="ms-auto">
+                    {% csrf_token %}<input type="hidden" name="action" value="star"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="tq-star {% if item.progress.starred %}is-on{% endif %}" title="Gắn sao để xem lại sau" aria-label="Gắn sao"><i class="bi {% if item.progress.starred %}bi-star-fill{% else %}bi-star{% endif %}"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% empty %}
+<div class="card"><div class="card-body text-center text-muted py-5">Không có bài nào trong mục này.</div></div>
+{% endfor %}
+{% endblock %}
