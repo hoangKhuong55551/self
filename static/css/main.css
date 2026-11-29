@@ -2465,3 +2465,92 @@ span.progress { display: flex; }
 .skill-dot.is-next { border-style: dashed; border-color: var(--accent-light); }
 .skill-branch { scroll-margin-top: 5rem; }
 [data-bs-theme="light"] .skill-node { background: #fff; }
+
+/* ─── Trang Hôm nay (bố cục 3 cột) ─── */
+.today-hero {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.4rem 1.5rem; border-radius: 1.25rem; position: relative; overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(var(--accent-2-rgb), 0.28), transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(14, 165, 233, 0.16), transparent 60%),
+    var(--glass-bg);
+}
+.today-hero h2 { font-size: clamp(1.4rem, 3.2vw, 2rem); letter-spacing: -0.02em; }
+.today-tagline { color: var(--text-main); opacity: 0.85; }
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline-item {
+  display: grid; grid-template-columns: 3.4rem 14px minmax(0, 1fr) auto; align-items: center; column-gap: 0.7rem;
+  position: relative; padding: 0.55rem 0; --tone: var(--accent-light);
+}
+.timeline-item.tone-info { --tone: #38bdf8; }
+.timeline-item.tone-warning { --tone: #f59e0b; }
+.timeline-item.tone-danger { --tone: #f43f5e; }
+.timeline-item.tone-primary { --tone: rgb(var(--accent-2-rgb)); }
+.timeline-time { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.timeline-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--tone); justify-self: center; z-index: 1;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 22%, transparent);
+}
+/* Đường nối chạy dọc qua các chấm */
+.timeline-item::before {
+  content: ""; position: absolute; left: calc(3.4rem + 0.7rem + 6px); top: 0; bottom: 0; width: 2px;
+  background: var(--border-subtle);
+}
+.timeline-item:first-child::before { top: 50%; }
+.timeline-item:last-child::before { bottom: 50%; }
+.timeline-item:only-child::before { display: none; }
+.timeline-item.is-past { opacity: 0.5; }
+.timeline-item.is-next .timeline-time { color: var(--text-strong); }
+.timeline-item.is-next .timeline-dot { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 35%, transparent), 0 0 12px var(--tone); }
+
+.habit-rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 0.9rem 0.5rem; }
+.habit-ring {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+  background: none; border: 0; padding: 0; color: var(--text-main); --ring: var(--accent-emerald);
+}
+.habit-ring-art { position: relative; width: 58px; height: 58px; display: grid; place-items: center; transition: transform 0.15s var(--ease); }
+.habit-ring:hover .habit-ring-art, .habit-ring:focus-visible .habit-ring-art { transform: scale(1.07); }
+.habit-ring:focus-visible { outline: none; }
+.habit-ring:focus-visible .habit-ring-name { text-decoration: underline; }
+.habit-ring svg, .budget-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--border-subtle); stroke-width: 4; }
+.ring-fill { fill: none; stroke: var(--ring, currentColor); stroke-width: 4; stroke-linecap: round; }
+.habit-ring-icon { font-size: 1.25rem; line-height: 1; }
+.habit-ring.is-done .habit-ring-art { background: color-mix(in srgb, var(--ring) 14%, transparent); border-radius: 50%; }
+.habit-ring-flag {
+  position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.65rem; color: #fff; background: var(--ring);
+  box-shadow: 0 0 0 2px var(--bg-base);
+}
+.habit-ring-flag.is-idle { background: var(--menu-solid); color: var(--text-dim); }
+.habit-ring-count { font-size: 0.78rem; font-weight: 700; margin-top: 0.25rem; }
+.habit-ring-name { font-size: 0.72rem; color: var(--text-muted); max-width: 100%; }
+
+.goal-swatch {
+  width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center;
+  color: var(--goal); background: color-mix(in srgb, var(--goal) 16%, transparent);
+}
+
+.focus-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; align-items: end; }
+.focus-day { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.focus-value { font-size: 0.65rem; color: var(--text-dim); height: 0.9rem; }
+.focus-bar {
+  width: 100%; max-width: 30px; height: 84px; border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden;
+  background: var(--bg-surface-elevated);
+}
+.focus-bar span { display: block; width: 100%; border-radius: 8px; background: rgba(var(--accent-light-rgb), 0.45); }
+.focus-day.is-today .focus-bar span { background: var(--gradient-brand); }
+.focus-day.is-today .focus-label { color: var(--text-strong); font-weight: 700; }
+.focus-day.is-future .focus-bar { opacity: 0.45; }
+.focus-label { font-size: 0.7rem; color: var(--text-dim); }
+
+.budget-ring {
+  position: relative; width: 72px; height: 72px; flex: none; display: grid; place-items: center;
+  font-weight: 700; font-size: 0.9rem; text-decoration: none;
+}
+.budget-ring span { color: var(--text-strong); }
+.money-cats { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.45rem; font-size: 0.82rem; color: var(--text-muted); }
+.money-cats li { display: flex; align-items: center; gap: 0.55rem; }
+.money-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
