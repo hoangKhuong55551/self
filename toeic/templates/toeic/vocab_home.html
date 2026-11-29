@@ -6,7 +6,7 @@
 {% block content %}
 <div class="mb-3">
     <h2 class="fw-bold mb-1">🔤 Từ vựng TOEIC</h2>
-    <p class="text-muted mb-0 small">Học từ mới theo chủ đề rồi ôn tập. Từ nào trả lời sai sẽ tự vào mục Dễ quên.</p>
+    <p class="text-muted mb-0 small">Học từ mới theo chủ đề, tick vào từ đã học xong rồi ôn tập. Từ nào trả lời sai sẽ tự vào mục Dễ quên.</p>
 </div>
 {% include 'toeic/partials/nav.html' %}
 
@@ -39,7 +39,8 @@
 {% endwith %}
 
 <div class="d-flex flex-wrap gap-2 mb-4">
-    <a class="btn btn-primary btn-sm" href="{% url 'toeic:vocab_review' %}?scope=due"><i class="bi bi-arrow-repeat me-1"></i>Ôn từ đến hạn</a>
+    <a class="btn btn-primary btn-sm" href="{% url 'toeic:vocab_review' %}"><i class="bi bi-sliders me-1"></i>Ôn tập: chọn phần và chủ đề</a>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'toeic:vocab_review' %}?scope=due"><i class="bi bi-arrow-repeat me-1"></i>Ôn từ đến hạn</a>
     <a class="btn btn-outline-danger btn-sm" href="{% url 'toeic:vocab_review' %}?scope=hard"><i class="bi bi-exclamation-diamond me-1"></i>Ôn từ dễ quên</a>
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:vocab_review' %}?scope=all"><i class="bi bi-shuffle me-1"></i>Ôn tất cả từ đã học</a>
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:vocab_words' 'starred' %}"><i class="bi bi-star me-1"></i>Từ đã gắn sao</a>

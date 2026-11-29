@@ -79,6 +79,63 @@ def grammar_lesson(lesson_id):
 
 # ── Từ vựng ───────────────────────────────────────────────
 
+_BE = {'be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'}
+_IRREGULAR = {
+    'chose': 'choose', 'chosen': 'choose', 'held': 'hold', 'bore': 'bear', 'borne': 'bear', 'drew': 'draw',
+    'drawn': 'draw', 'forgot': 'forget', 'forgotten': 'forget', 'ran': 'run', 'gave': 'give', 'given': 'give',
+    'took': 'take', 'taken': 'take', 'brought': 'bring', 'came': 'come', 'kept': 'keep', 'made': 'make',
+    'sold': 'sell', 'fell': 'fall', 'fallen': 'fall', 'threw': 'throw', 'thrown': 'throw', 'withheld': 'withhold',
+    'paid': 'pay', 'built': 'build', 'caught': 'catch', 'dealt': 'deal', 'got': 'get', 'went': 'go', 'gone': 'go',
+    'rose': 'rise', 'risen': 'rise', 'lent': 'lend', 'left': 'leave', 'sent': 'send', 'spent': 'spend',
+    'bought': 'buy', 'sought': 'seek', 'taught': 'teach', 'told': 'tell', 'found': 'find', 'led': 'lead',
+    'met': 'meet', 'won': 'win', 'wrote': 'write', 'written': 'write', 'began': 'begin', 'begun': 'begin',
+    'broke': 'break', 'broken': 'break', 'knew': 'know', 'known': 'know', 'grew': 'grow', 'grown': 'grow',
+    'laid': 'lay', 'said': 'say', 'saw': 'see', 'seen': 'see', 'stood': 'stand', 'withdrew': 'withdraw',
+    'withdrawn': 'withdraw', 'undertook': 'undertake', 'overcame': 'overcome', 'fed': 'feed', 'hung': 'hang',
+    'worn': 'wear', 'wore': 'wear', 'driven': 'drive', 'drove': 'drive', 'shown': 'show', 'lost': 'lose',
+    'meant': 'mean', 'felt': 'feel', 'heard': 'hear', 'ridden': 'ride', 'rode': 'ride', 'spoke': 'speak',
+    'spoken': 'speak', 'hidden': 'hide', 'swept': 'sweep', 'slept': 'sleep', 'shook': 'shake', 'bound': 'bind',
+}
+_TOKEN = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*")
+
+
+def _forms(part):
+    """Các dạng biến đổi thường gặp của một từ: số nhiều, quá khứ, V-ing."""
+    forms = {part, part + 's', part + 'es', part + 'd', part + 'ed', part + 'ing', part + 'r', part + 'er'}
+    if part.endswith('e'):
+        forms |= {part[:-1] + 'ing'}
+    if part.endswith('y'):
+        forms |= {part[:-1] + 'ies', part[:-1] + 'ied'}
+    if part.endswith('f'):
+        forms |= {part[:-1] + 'ves'}
+    if part.endswith('fe'):
+        forms |= {part[:-2] + 'ves'}
+    if len(part) > 2:
+        forms |= {part + part[-1] + 'ed', part + part[-1] + 'ing'}
+    return forms
+
+
+def make_cloze(word, sentence):
+    """Tách câu ví dụ thành câu điền chỗ trống: tìm đúng dạng của từ trong câu. None nếu không tìm thấy."""
+    exact = re.search(r'(?<![A-Za-z])' + re.escape(word) + r'(?![A-Za-z])', sentence, re.IGNORECASE)
+    if exact:
+        return {'before': sentence[:exact.start()], 'answer': exact.group(), 'after': sentence[exact.end():]}
+    parts = word.lower().split()
+    tokens = [(m.group().lower(), m.start(), m.end()) for m in _TOKEN.finditer(sentence)]
+
+    def fits(token, part):
+        return token in _forms(part) or _IRREGULAR.get(token) == part or (part == 'be' and token in _BE)
+
+    for candidate in (parts, parts[1:] if parts[0] == 'be' and len(parts) > 1 else None):
+        if not candidate:
+            continue
+        for i in range(len(tokens) - len(candidate) + 1):
+            if all(fits(tokens[i + k][0], part) for k, part in enumerate(candidate)):
+                start, end = tokens[i][1], tokens[i + len(candidate) - 1][2]
+                return {'before': sentence[:start], 'answer': sentence[start:end], 'after': sentence[end:]}
+    return None
+
+
 @lru_cache(maxsize=None)
 def vocab_topics():
     topics = []
@@ -89,6 +146,7 @@ def vocab_topics():
             for word in topic['words']:
                 word['id'] = f"{topic['id']}:{slugify(word['w'])}"[:120]
                 word['topic_id'] = topic['id']
+                word['cloze'] = make_cloze(word['w'], word['ex'])
             topics.append(topic)
     return tuple(topics)
 

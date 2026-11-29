@@ -175,6 +175,10 @@ def grammar_flag(request, lesson_id):
 
 # ── Từ vựng ───────────────────────────────────────────────
 
+REVIEW_SCOPES = {'all': 'Từ đã học', 'topic': 'Mọi từ của chủ đề', 'due': 'Từ đến hạn ôn',
+                 'hard': 'Từ dễ quên', 'starred': 'Từ đã gắn sao'}
+
+
 @login_required
 def vocab_home(request):
     return render(request, 'toeic/vocab_home.html', {'stats': services.vocab_stats(request.user)})
@@ -228,18 +232,44 @@ def vocab_review(request):
             return JsonResponse({'ok': False}, status=400)
         correct, total = services.save_quiz_result(request.user, [r for r in results if isinstance(r, dict)])
         return JsonResponse({'ok': True, 'correct': correct, 'total': total})
-    scope = request.GET.get('scope', 'due')
-    topic_id = request.GET.get('topic', '')
+    if 'scope' not in request.GET:                        # chưa chọn gì: trang chọn phạm vi ôn tập
+        return render(request, 'toeic/vocab_review_setup.html', {'stats': services.vocab_stats(request.user)})
+    scope = request.GET.get('scope')
+    if scope not in REVIEW_SCOPES:
+        scope = 'due'
+    topics = [t for t in dict.fromkeys(request.GET.getlist('topic')) if content.vocab_topic(t)]
     section = request.GET.get('section', '')
-    topic = content.vocab_topic(topic_id) if topic_id else None
-    labels = {'due': 'Từ đến hạn ôn', 'hard': 'Từ dễ quên', 'starred': 'Từ đã gắn sao', 'all': 'Tất cả từ đã học'}
-    title = topic['title_vi'] if topic else labels.get(scope, labels['due'])
-    if scope == 'all' and section in content.SECTIONS:
-        title = f'{content.SECTIONS[section]["title"]} · đã học'
+    try:
+        size = min(max(int(request.GET.get('size', services.QUIZ_SIZE)), 5), 60)
+    except ValueError:
+        size = services.QUIZ_SIZE
+    title = REVIEW_SCOPES[scope]
+    if len(topics) == 1:
+        title = content.vocab_topic(topics[0])['title_vi'] + (f' · {title.lower()}' if scope != 'topic' else '')
+    elif topics:
+        title = f'{len(topics)} chủ đề · {title.lower()}'
+    elif section in content.SECTIONS:
+        title = f'{content.SECTIONS[section]["title"]} · {title.lower()}'
     return render(request, 'toeic/vocab_review.html', {
-        'title': title, 'topic': topic, 'scope': scope,
-        'questions': services.build_quiz(request.user, scope, topic_id, section),
+        'title': title, 'scope': scope, 'need_topic': scope == 'topic' and not topics and section not in content.SECTIONS,
+        'questions': services.build_quiz(request.user, scope, '', section, size, topics),
     })
+
+
+@login_required
+@require_POST
+def word_learned(request):
+    """Tick/bỏ tick "đã học" cho một từ."""
+    data = _payload(request)
+    word = content.word_index().get(str(data.get('id', '')))
+    if word is None:
+        return JsonResponse({'ok': False}, status=404)
+    if data.get('learned'):
+        services.mark_learned(request.user, [word['id']])
+    else:
+        services.unmark_learned(request.user, word['id'])
+    count = WordProgress.objects.filter(user=request.user, topic_id=word['topic_id']).count()
+    return JsonResponse({'ok': True, 'learned': bool(data.get('learned')), 'topic_learned': count})
 
 
 @login_required

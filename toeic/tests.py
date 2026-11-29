@@ -188,13 +188,53 @@ class VocabTests(Base):
         self.assertEqual({q['id'] for q in due}, set(self.ids[:3]))
         topic_quiz = services.build_quiz(self.user, 'topic', self.topic['id'])
         self.assertEqual(len(topic_quiz), 12)
-        for q in topic_quiz:
-            if 'options' in q:
-                self.assertEqual(len(q['options']), 4)
-                self.assertEqual(len(set(q['options'])), 4)
-                self.assertEqual(q['options'][q['answer']], q['vi'] if q['kind'] == 'en2vi' else q['w'])
+        for q in topic_quiz:                                                               # câu điền chỗ trống ghép lại đúng câu ví dụ
+            self.assertEqual(q['cloze']['before'] + q['cloze']['answer'] + q['cloze']['after'], q['ex'])
+        other = content.section_topics('lc')[0]
+        both = services.build_quiz(self.user, 'topic', size=60, topics=[self.topic['id'], other['id']])
+        self.assertEqual({q['id'].split(':')[0] for q in both}, {self.topic['id'], other['id']})
+        self.assertEqual(len(both), 32)
+        self.assertEqual(len(services.build_quiz(self.user, 'all', topics=[other['id']])), 0)   # chưa học từ nào ở chủ đề kia
+        self.assertEqual(len(services.build_quiz(self.user, 'all', section='topics')), 6)
         services.record_answer(self.user, self.ids[0], False)
         self.assertEqual([q['id'] for q in services.build_quiz(self.user, 'hard')], [self.ids[0]])
+
+    def test_cloze_covers_almost_every_word(self):
+        words = list(content.word_index().values())
+        missing = [w['id'] for w in words if not w['cloze']]
+        self.assertLess(len(missing), 30)
+        self.assertEqual(content.make_cloze('bring up', 'Mr. Chen brought up the parking problem.')['answer'], 'brought up')
+        self.assertEqual(content.make_cloze('be exposed to', 'New staff are exposed to every procedure.')['answer'], 'are exposed to')
+        self.assertIsNone(content.make_cloze('rate', 'I would rather stay at home.'))
+
+    def test_tick_learned_and_untick(self):
+        url = reverse('toeic:word_learned')
+        r = self.post_json(url, {'id': self.ids[0], 'learned': True})
+        self.assertEqual(r.json(), {'ok': True, 'learned': True, 'topic_learned': 1})
+        self.assertTrue(WordProgress.objects.filter(user=self.user, word_id=self.ids[0]).exists())
+        page = self.client.get(reverse('toeic:vocab_topic', args=[self.topic['id']]))
+        self.assertContains(page, 'data-learn-word', count=12)
+        self.assertContains(page, ' checked', count=1)
+        r = self.post_json(url, {'id': self.ids[0], 'learned': False})
+        self.assertEqual(r.json()['topic_learned'], 0)
+        self.assertFalse(WordProgress.objects.filter(user=self.user).exists())
+        self.assertEqual(self.post_json(url, {'id': 'khong-co', 'learned': True}).status_code, 404)
+
+    def test_review_setup_and_custom_selection(self):
+        setup = self.client.get(reverse('toeic:vocab_review'))
+        self.assertTemplateUsed(setup, 'toeic/vocab_review_setup.html')
+        self.assertContains(setup, 'name="topic"', count=len(content.vocab_topics()))
+        other = content.section_topics('rc')[0]
+        services.mark_learned(self.user, self.ids[:2])
+        url = reverse('toeic:vocab_review')
+        page = self.client.get(url, {'scope': 'topic', 'topic': [self.topic['id'], other['id']], 'size': '60'})
+        self.assertEqual(len(page.context['questions']), 32)
+        self.assertIn('2 chủ đề', page.context['title'])
+        learned = self.client.get(url, {'scope': 'all', 'topic': [self.topic['id'], other['id']]})
+        self.assertEqual({q['id'] for q in learned.context['questions']}, set(self.ids[:2]))
+        empty = self.client.get(url, {'scope': 'topic'})
+        self.assertEqual(empty.context['questions'], [])
+        self.assertContains(empty, 'chưa chọn chủ đề nào')
 
     def test_star_requires_learned_word(self):
         url = reverse('toeic:word_star')
