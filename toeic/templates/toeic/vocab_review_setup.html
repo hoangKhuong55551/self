@@ -35,6 +35,8 @@
                 <span class="form-check-label fw-semibold"><i class="bi {{ s.icon }} me-1 text-primary"></i>{{ s.title }}</span>
                 <span class="small text-dim">· chọn cả {{ s.topics|length }} chủ đề · đã học {{ s.stat.learned }}/{{ s.stat.total }}</span>
             </label>
+            <details class="tq-pick-details" {% if not s.level %}open{% endif %}>
+            <summary class="small text-dim mb-2">Xem {{ s.topics|length }} chủ đề</summary>
             <div class="row g-1">
                 {% for t in s.topics %}
                 <div class="col-sm-6 col-xl-4"><label class="tq-pick is-small">
@@ -44,6 +46,7 @@
                 </label></div>
                 {% endfor %}
             </div>
+            </details>
         </div>
         {% endfor %}
     </div></div>

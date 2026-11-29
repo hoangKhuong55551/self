@@ -1,0 +1,11 @@
+{"id": "lv2-24", "section": "lv2", "order": 24, "title": "Ordering Supplies", "title_vi": "Đặt mua vật tư", "source": "https://navsenglish.com/kham-pha/290563",
+ "words": [
+  {"w": "purchase order", "pos": "n", "ipa": "/ˈpɜːr.tʃəs ˈɔːr.dɚ/", "vi": "đơn đặt hàng (po)", "ex": "Please issue a purchase order for the supplies.", "ex_vi": "Vui lòng phát hành đơn đặt hàng cho vật tư."},
+  {"w": "requisition", "pos": "n", "ipa": "/ˌrɛk.wɪˈzɪʃ.ən/", "vi": "phiếu đề xuất mua hàng, yêu cầu cấp phát", "ex": "Submit the requisition form to the manager.", "ex_vi": "Nộp phiếu đề xuất cho quản lý."},
+  {"w": "procure", "pos": "v", "ipa": "/prəˈkjʊr/", "vi": "mua sắm, thu mua (thường mang tính chính thức)", "ex": "We need to procure new office supplies.", "ex_vi": "Chúng ta cần thu mua vật tư văn phòng mới."},
+  {"w": "in bulk", "pos": "adv", "ipa": "/ɪn bʌlk/", "vi": "theo số lượng lớn, mua sỉ", "ex": "Ordering in bulk saves money long-term.", "ex_vi": "Đặt hàng số lượng lớn tiết kiệm tiền về lâu dài."},
+  {"w": "terms and conditions", "pos": "n", "ipa": "/tɜːrmz ænd kənˈdɪʃ.ənz/", "vi": "điều khoản và điều kiện", "ex": "Please review the terms and conditions carefully.", "ex_vi": "Vui lòng xem xét kỹ các điều khoản và điều kiện."},
+  {"w": "sourcing", "pos": "n", "ipa": "/ˈsɔːr.sɪŋ/", "vi": "tìm nguồn cung, tìm nhà cung cấp", "ex": "Strategic sourcing lowers procurement costs.", "ex_vi": "Tìm nguồn cung chiến lược giúp giảm chi phí thu mua."},
+  {"w": "unit price", "pos": "n", "ipa": "/ˈjuː.nɪt praɪs/", "vi": "đơn giá, giá theo từng đơn vị sản phẩm", "ex": "The unit price drops with larger orders.", "ex_vi": "Đơn giá giảm khi đặt số lượng lớn hơn."},
+  {"w": "fulfill", "pos": "v", "ipa": "/fʊlˈfɪl/", "vi": "hoàn tất (đơn hàng), thực hiện (yêu cầu)", "ex": "The vendor fulfilled our order within three days.", "ex_vi": "Nhà cung cấp hoàn tất đơn hàng của chúng tôi trong ba ngày."}
+ ]}

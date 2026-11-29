@@ -1,0 +1,23 @@
+{"id": "lv2-25", "section": "lv2", "order": 25, "title": "Warehousing", "title_vi": "Kho bãi & Lưu trữ", "source": "https://navsenglish.com/kham-pha/196852",
+ "words": [
+  {"w": "forklift", "pos": "n", "ipa": "/ˈfɔːrk.lɪft/", "vi": "xe nâng (hàng)", "ex": "A forklift is moving the pallets.", "ex_vi": "Một chiếc xe nâng đang di chuyển các pallet."},
+  {"w": "pallet", "pos": "n", "ipa": "/ˈpæl.ɪt/", "vi": "tấm kê hàng (pallet)", "ex": "Pallets are stacked near the warehouse door.", "ex_vi": "Các tấm pallet được xếp gần cửa kho."},
+  {"w": "load", "pos": "v", "ipa": "/loʊd/", "vi": "chất hàng (lên xe); tải trọng", "ex": "Workers are loading boxes onto the truck.", "ex_vi": "Công nhân đang chất thùng lên xe tải."},
+  {"w": "unload", "pos": "v", "ipa": "/ʌnˈloʊd/", "vi": "dỡ hàng (khỏi xe)", "ex": "The crew is unloading crates from the truck.", "ex_vi": "Đội nhân viên đang dỡ kiện hàng khỏi xe tải."},
+  {"w": "stack", "pos": "v", "ipa": "/stæk/", "vi": "xếp chồng; đống hàng xếp chồng", "ex": "Boxes are stacked high along the wall.", "ex_vi": "Các thùng được xếp chồng cao dọc tường."},
+  {"w": "crate", "pos": "n", "ipa": "/kreɪt/", "vi": "thùng gỗ (đóng kiện hàng)", "ex": "Large crates are lined up at the loading dock.", "ex_vi": "Những thùng gỗ lớn được xếp hàng tại bến dỡ hàng."},
+  {"w": "foreman", "pos": "n", "ipa": "/ˈfɔːr.mən/", "vi": "đốc công; trưởng nhóm (trong kho/xưởng)", "ex": "The foreman checks the schedule every morning.", "ex_vi": "Đốc công kiểm tra lịch làm việc mỗi sáng."},
+  {"w": "wrap", "pos": "v", "ipa": "/ræp/", "vi": "bọc, quấn (hàng hoá)", "ex": "Workers are wrapping pallets with plastic film.", "ex_vi": "Công nhân đang quấn pallet bằng màng nhựa."},
+  {"w": "sort", "pos": "v", "ipa": "/sɔːrt/", "vi": "phân loại (hàng hoá)", "ex": "Workers sort packages by size and destination.", "ex_vi": "Công nhân phân loại kiện hàng theo kích thước và điểm đến."},
+  {"w": "seal", "pos": "v", "ipa": "/siːl/", "vi": "niêm phong, dán kín; con dấu niêm phong", "ex": "The security guard seals the container before departure.", "ex_vi": "Bảo vệ niêm phong container trước khi khởi hành."},
+  {"w": "packing", "pos": "n", "ipa": "/ˈpæk.ɪŋ/", "vi": "đóng gói; vật liệu đóng gói", "ex": "The packing department prepares goods for shipping.", "ex_vi": "Bộ phận đóng gói chuẩn bị hàng hoá để giao."},
+  {"w": "dock", "pos": "n", "ipa": "/dɑːk/", "vi": "bến tàu; bến nhận hàng", "ex": "Trucks line up at the dock to unload.", "ex_vi": "Xe tải xếp hàng ở bến để dỡ hàng."},
+  {"w": "bin", "pos": "n", "ipa": "/bɪn/", "vi": "thùng chứa hàng; ô chứa (trong kho)", "ex": "Small parts are stored in labeled bins.", "ex_vi": "Linh kiện nhỏ được lưu trong các thùng có nhãn."},
+  {"w": "weigh", "pos": "v", "ipa": "/weɪ/", "vi": "cân (hàng hoá)", "ex": "The clerk weighs each package before labeling.", "ex_vi": "Nhân viên cân từng kiện hàng trước khi dán nhãn."},
+  {"w": "haul", "pos": "v", "ipa": "/hɔːl/", "vi": "chuyên chở (hàng nặng); lô hàng vận chuyển", "ex": "Trucks haul goods from the port to warehouses.", "ex_vi": "Xe tải chuyên chở hàng từ cảng đến các kho."},
+  {"w": "stockroom", "pos": "n", "ipa": "/ˈstɑːk.ruːm/", "vi": "kho dự trữ (nhỏ, trong cửa hàng)", "ex": "Extra supplies are kept in the stockroom.", "ex_vi": "Vật tư dự trữ được cất trong kho nhỏ."},
+  {"w": "shrink wrap", "pos": "n", "ipa": "/ˈʃrɪŋk ræp/", "vi": "màng co nhiệt; đóng gói màng co", "ex": "Pallets are covered with shrink wrap for protection.", "ex_vi": "Pallet được bọc màng co nhiệt để bảo vệ hàng."},
+  {"w": "stockpile", "pos": "n", "ipa": "/ˈstɑːk.paɪl/", "vi": "dự trữ lớn; tích trữ", "ex": "The company maintains a stockpile of raw materials.", "ex_vi": "Công ty duy trì kho dự trữ nguyên liệu thô."},
+  {"w": "offload", "pos": "v", "ipa": "/ˌɒfˈloʊd/", "vi": "dỡ hàng, giảm tải", "ex": "The crew offloads cargo at the shipping terminal.", "ex_vi": "Đội nhân viên dỡ hàng tại trạm vận chuyển."},
+  {"w": "turnaround", "pos": "n", "ipa": "/ˈtɜːr.nə.raʊnd/", "vi": "thời gian xoay vòng; hiệu suất xử lý", "ex": "The warehouse aims for a 24-hour turnaround.", "ex_vi": "Kho hướng đến thời gian xoay vòng 24 giờ."}
+ ]}

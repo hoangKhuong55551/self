@@ -1,0 +1,19 @@
+{"id": "lv2-20", "section": "lv2", "order": 20, "title": "Manufacturing", "title_vi": "Sản xuất", "source": "https://navsenglish.com/kham-pha/793344",
+ "words": [
+  {"w": "produce", "pos": "v", "ipa": "/prəˈduːs/", "vi": "sản xuất, tạo ra", "ex": "This factory produces car parts daily.", "ex_vi": "Nhà máy này sản xuất linh kiện ô tô hằng ngày."},
+  {"w": "production", "pos": "n", "ipa": "/prəˈdʌk.ʃən/", "vi": "sản xuất; quá trình sản xuất", "ex": "Production stopped due to a machine fault.", "ex_vi": "Sản xuất bị dừng do lỗi máy móc."},
+  {"w": "assemble", "pos": "v", "ipa": "/əˈsɛm.bəl/", "vi": "lắp ráp", "ex": "Workers assemble the parts by hand.", "ex_vi": "Công nhân lắp ráp các bộ phận bằng tay."},
+  {"w": "machinery", "pos": "n", "ipa": "/məˈʃiː.nər.i/", "vi": "máy móc (tập hợp)", "ex": "The machinery on the floor runs 24 hours.", "ex_vi": "Máy móc trên xưởng chạy 24 giờ."},
+  {"w": "operate", "pos": "v", "ipa": "/ˈɒp.ər.eɪt/", "vi": "vận hành, điều khiển (máy)", "ex": "She operates the forklift in the warehouse.", "ex_vi": "Cô ấy vận hành xe nâng trong kho."},
+  {"w": "output", "pos": "n", "ipa": "/ˈaʊt.pʊt/", "vi": "sản lượng, đầu ra", "ex": "Monthly output reached a record high.", "ex_vi": "Sản lượng tháng đạt mức kỷ lục."},
+  {"w": "automate", "pos": "v", "ipa": "/ˈɔː.tə.meɪt/", "vi": "tự động hóa", "ex": "They automated the packing process last year.", "ex_vi": "Họ tự động hóa quy trình đóng gói năm ngoái."},
+  {"w": "conveyor", "pos": "n", "ipa": "/kənˈveɪ.ər/", "vi": "băng chuyền, hệ thống vận chuyển", "ex": "Boxes move along the conveyor belt.", "ex_vi": "Các hộp di chuyển dọc theo băng chuyền."},
+  {"w": "component", "pos": "n", "ipa": "/kəmˈpoʊ.nənt/", "vi": "linh kiện, bộ phận cấu thành", "ex": "Each component is inspected before assembly.", "ex_vi": "Mỗi linh kiện được kiểm tra trước khi lắp ráp."},
+  {"w": "batch", "pos": "n", "ipa": "/bætʃ/", "vi": "lô (hàng), mẻ (sản xuất)", "ex": "Each batch is tested before shipping.", "ex_vi": "Mỗi lô hàng được kiểm tra trước khi vận chuyển."},
+  {"w": "raw material", "pos": "n", "ipa": "/ˌrɔː məˈtɪər.i.əl/", "vi": "nguyên liệu thô", "ex": "Raw materials are delivered every Monday.", "ex_vi": "Nguyên liệu thô được giao mỗi thứ Hai."},
+  {"w": "assembly line", "pos": "n", "ipa": "/əˈsɛm.bli laɪn/", "vi": "dây chuyền lắp ráp", "ex": "Workers stand along the assembly line.", "ex_vi": "Công nhân đứng dọc theo dây chuyền lắp ráp."},
+  {"w": "shift", "pos": "n", "ipa": "/ʃɪft/", "vi": "ca (làm việc)", "ex": "She works the night shift at the factory.", "ex_vi": "Cô ấy làm ca đêm tại nhà máy."},
+  {"w": "productivity", "pos": "n", "ipa": "/ˌprɒd.ʌkˈtɪv.ɪ.ti/", "vi": "năng suất làm việc", "ex": "Productivity increased after the new system.", "ex_vi": "Năng suất tăng sau khi có hệ thống mới."},
+  {"w": "protective gear", "pos": "n", "ipa": "/prəˈtɛk.tɪv ɡɪr/", "vi": "trang bị bảo hộ", "ex": "All staff must wear protective gear on site.", "ex_vi": "Toàn bộ nhân viên phải đeo trang bị bảo hộ tại công trường."},
+  {"w": "logistics", "pos": "n", "ipa": "/ləˈdʒɪs.tɪks/", "vi": "hậu cần, logistics (vận tải và phân phối)", "ex": "Logistics is key to on-time delivery.", "ex_vi": "Hậu cần là yếu tố then chốt cho giao hàng đúng hạn."}
+ ]}

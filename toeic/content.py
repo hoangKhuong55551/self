@@ -8,6 +8,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent / 'content'
 
 SECTIONS = {
+    # Ba chặng theo mức điểm: bộ từ lấy từ NAVSEnglish (xem content/README.md)
+    'lv1': {'title': 'TOEIC 0–300+', 'short': '0–300+', 'icon': 'bi-1-circle', 'level': 1, 'band': '0–300+',
+            'name': 'Mất gốc → Nền tảng', 'tone': 'success',
+            'intro': 'Từ nền tảng cho người mất gốc: từ loại cơ bản, đời sống, văn phòng và tranh Part 1.'},
+    'lv2': {'title': 'TOEIC 300–600', 'short': '300–600', 'icon': 'bi-2-circle', 'level': 2, 'band': '300–600',
+            'name': 'Trung cấp công sở', 'tone': 'primary',
+            'intro': 'Từ vựng công sở trung cấp theo các tình huống hay gặp trong đề thi.'},
+    'lv3': {'title': 'TOEIC 600–900+', 'short': '600–900+', 'icon': 'bi-3-circle', 'level': 3, 'band': '600–900+',
+            'name': 'Cao cấp', 'tone': 'danger',
+            'intro': 'Từ nâng cao: nhóm đồng nghĩa, phrasal verb, collocation và từ học thuật để bứt điểm.'},
     'lc': {'title': 'Từ vựng Listening', 'short': 'LC', 'icon': 'bi-headphones',
            'intro': 'Từ và cụm từ hay nghe thấy ở Part 1–4.'},
     'rc': {'title': 'Từ vựng Reading', 'short': 'RC', 'icon': 'bi-book',
@@ -94,6 +104,8 @@ _IRREGULAR = {
     'withdrawn': 'withdraw', 'undertook': 'undertake', 'overcame': 'overcome', 'fed': 'feed', 'hung': 'hang',
     'worn': 'wear', 'wore': 'wear', 'driven': 'drive', 'drove': 'drive', 'shown': 'show', 'lost': 'lose',
     'meant': 'mean', 'felt': 'feel', 'heard': 'hear', 'ridden': 'ride', 'rode': 'ride', 'spoke': 'speak',
+    'became': 'become', 'overrode': 'override', 'overridden': 'override', 'outshone': 'outshine',
+    'shrank': 'shrink', 'shrunk': 'shrink', 'underwent': 'undergo', 'undergone': 'undergo',
     'spoken': 'speak', 'hidden': 'hide', 'swept': 'sweep', 'slept': 'sleep', 'shook': 'shake', 'bound': 'bind',
 }
 _TOKEN = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*")
@@ -151,8 +163,16 @@ def vocab_topics():
     return tuple(topics)
 
 
+LEVELS = tuple(key for key, meta in SECTIONS.items() if meta.get('level'))
+
+
+@lru_cache(maxsize=None)
+def _topic_index():
+    return {t['id']: t for t in vocab_topics()}
+
+
 def vocab_topic(topic_id):
-    return next((t for t in vocab_topics() if t['id'] == topic_id), None)
+    return _topic_index().get(topic_id)
 
 
 def section_topics(section):
@@ -258,5 +278,5 @@ def client_groups(groups, part=None, with_keys=True):
 
 
 def clear_cache():
-    for fn in (grammar_lessons, vocab_topics, word_index, practice_sets, dictations, tests):
+    for fn in (grammar_lessons, vocab_topics, _topic_index, word_index, practice_sets, dictations, tests):
         fn.cache_clear()

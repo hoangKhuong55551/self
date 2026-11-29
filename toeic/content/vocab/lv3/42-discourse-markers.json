@@ -1,0 +1,22 @@
+{"id": "lv3-42", "section": "lv3", "order": 42, "title": "Discourse Markers", "title_vi": "Cụm diễn ngôn", "source": "https://navsenglish.com/kham-pha/107184",
+ "words": [
+  {"w": "in essence", "pos": "phr", "ipa": "/ɪn ˈɛs.əns/", "vi": "về cơ bản, nói tóm lại", "ex": "In essence, the proposal saves money.", "ex_vi": "Về cơ bản, đề xuất giúp tiết kiệm tiền."},
+  {"w": "that said", "pos": "phr", "ipa": "/ðæt sɛd/", "vi": "tuy nhiên, dù vậy", "ex": "That said, the project still needs funding.", "ex_vi": "Tuy nhiên, dự án vẫn cần nguồn vốn."},
+  {"w": "to clarify", "pos": "phr", "ipa": "/tə ˈklær.ɪ.faɪ/", "vi": "để làm rõ, nói thêm cho rõ", "ex": "To clarify, the deadline is Friday, not Thursday.", "ex_vi": "Để làm rõ, hạn chót là thứ Sáu, không phải thứ Năm."},
+  {"w": "specifically", "pos": "adv", "ipa": "/spəˈsɪf.ɪ.kli/", "vi": "cụ thể là, đặc biệt là", "ex": "Specifically, the report covers Q3 results only.", "ex_vi": "Cụ thể là, báo cáo chỉ đề cập kết quả quý 3."},
+  {"w": "ultimately", "pos": "adv", "ipa": "/ˈʌl.tɪ.mɪt.li/", "vi": "cuối cùng, xét cho cùng", "ex": "Ultimately, quality determines long-term success.", "ex_vi": "Xét cho cùng, chất lượng quyết định thành công lâu dài."},
+  {"w": "on the whole", "pos": "phr", "ipa": "/ɒn ðə hoʊl/", "vi": "nhìn chung, nói chung", "ex": "On the whole, staff responded positively to the changes.", "ex_vi": "Nhìn chung, nhân viên phản ứng tích cực với những thay đổi."},
+  {"w": "by and large", "pos": "phr", "ipa": "/baɪ ænd lɑːrdʒ/", "vi": "nhìn chung, phần lớn", "ex": "By and large, the feedback has been favorable.", "ex_vi": "Nhìn chung, phản hồi khá thuận lợi."},
+  {"w": "for instance", "pos": "phr", "ipa": "/fər ˈɪn.stəns/", "vi": "chẳng hạn, ví dụ như", "ex": "For instance, the Chicago office cut costs by 15%.", "ex_vi": "Chẳng hạn, văn phòng Chicago đã giảm chi phí 15%."},
+  {"w": "in particular", "pos": "phr", "ipa": "/ɪn pəˈtɪk.jʊ.lər/", "vi": "đặc biệt là, nhất là", "ex": "In particular, the finance team exceeded targets.", "ex_vi": "Đặc biệt là, nhóm tài chính đã vượt chỉ tiêu."},
+  {"w": "as a result", "pos": "phr", "ipa": "/æz ə rɪˈzʌlt/", "vi": "kết quả là, do đó", "ex": "As a result, production slowed significantly last month.", "ex_vi": "Kết quả là, sản xuất chậm lại đáng kể tháng trước."},
+  {"w": "in other words", "pos": "phr", "ipa": "/ɪn ˈʌð.ər wɜːrdz/", "vi": "nói cách khác, tức là", "ex": "In other words, the deal is no longer viable.", "ex_vi": "Nói cách khác, thỏa thuận này không còn khả thi."},
+  {"w": "to sum up", "pos": "phr", "ipa": "/tə sʌm ʌp/", "vi": "tóm lại, tổng kết lại", "ex": "To sum up, the new policy benefits all departments.", "ex_vi": "Tóm lại, chính sách mới mang lại lợi ích cho mọi bộ phận."},
+  {"w": "as a matter of fact", "pos": "phr", "ipa": "/æz ə ˈmæt.ər əv fækt/", "vi": "thực ra, thực tế là", "ex": "As a matter of fact, sales have never been higher.", "ex_vi": "Thực ra, doanh số chưa bao giờ cao hơn thế."},
+  {"w": "above all", "pos": "phr", "ipa": "/əˈbʌv ɔːl/", "vi": "quan trọng hơn cả, trên hết", "ex": "Above all, employees value a safe workplace.", "ex_vi": "Quan trọng hơn cả, nhân viên coi trọng môi trường làm việc an toàn."},
+  {"w": "to this end", "pos": "phr", "ipa": "/tə ðɪs ɛnd/", "vi": "vì mục đích này, để đạt được điều đó", "ex": "To this end, a task force was established last week.", "ex_vi": "Vì mục đích này, một nhóm đặc nhiệm đã được thành lập tuần trước."},
+  {"w": "with that in mind", "pos": "phr", "ipa": "/wɪð ðæt ɪn maɪnd/", "vi": "với điều đó trong đầu, lưu ý điều này", "ex": "With that in mind, we have revised our approach.", "ex_vi": "Với điều đó trong đầu, chúng tôi đã điều chỉnh cách tiếp cận."},
+  {"w": "as previously mentioned", "pos": "phr", "ipa": "/æz ˈpriː.vi.əs.li ˈmen.ʃənd/", "vi": "như đã đề cập trước đó", "ex": "As previously mentioned, the merger is still pending.", "ex_vi": "Như đã đề cập trước đó, vụ sáp nhập vẫn đang chờ xử lý."},
+  {"w": "for the most part", "pos": "phr", "ipa": "/fər ðə moʊst pɑːrt/", "vi": "phần lớn, hầu hết", "ex": "For the most part, clients were satisfied with service.", "ex_vi": "Phần lớn, khách hàng hài lòng với dịch vụ."},
+  {"w": "in the long run", "pos": "phr", "ipa": "/ɪn ðə lɒŋ rʌn/", "vi": "về lâu dài, xét về dài hạn", "ex": "In the long run, automation reduces operating costs.", "ex_vi": "Về lâu dài, tự động hóa giảm chi phí vận hành."}
+ ]}

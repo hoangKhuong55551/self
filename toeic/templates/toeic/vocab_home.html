@@ -6,7 +6,7 @@
 {% block content %}
 <div class="mb-3">
     <h2 class="fw-bold mb-1">🔤 Từ vựng TOEIC</h2>
-    <p class="text-muted mb-0 small">Học từ mới theo chủ đề, tick vào từ đã học xong rồi ôn tập. Từ nào trả lời sai sẽ tự vào mục Dễ quên.</p>
+    <p class="text-muted mb-0 small">Học từ theo 3 chặng điểm 0–300+, 300–600, 600–900+ hoặc theo chủ đề, tick vào từ đã học xong rồi ôn tập. Từ nào trả lời sai sẽ tự vào mục Dễ quên.</p>
 </div>
 {% include 'toeic/partials/nav.html' %}
 
@@ -46,7 +46,13 @@
     <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:vocab_words' 'starred' %}"><i class="bi bi-star me-1"></i>Từ đã gắn sao</a>
 </div>
 
-{% for s in stats.sections %}
+<h5 class="fw-bold mb-1"><i class="bi bi-signpost-split me-2 text-primary"></i>Lộ trình theo mức điểm</h5>
+<p class="text-muted small mb-3">Ba chặng từ dễ đến khó. Chọn chặng hợp với trình độ hiện tại rồi học lần lượt từng bộ từ.</p>
+{% include 'toeic/partials/level_cards.html' %}
+
+<h5 class="fw-bold mb-1"><i class="bi bi-collection me-2 text-primary"></i>Bộ từ bổ sung</h5>
+<p class="text-muted small mb-3">Từ vựng theo kỹ năng Nghe, Đọc và 600 từ thiết yếu theo chủ đề.</p>
+{% for s in stats.extras %}
 <div class="card mb-4" id="{{ s.key }}">
     <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
         <div>
@@ -59,24 +65,7 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="row g-2">
-            {% for t in s.topics %}
-            <div class="col-md-6 col-xl-4">
-                <a class="tq-topic {% if t.stat.learned >= t.stat.total %}is-done{% endif %}" href="{% url 'toeic:vocab_topic' t.topic.id %}">
-                    <span class="tq-topic-no">{{ t.topic.order }}</span>
-                    <span class="flex-grow-1 min-w-0">
-                        <span class="d-block fw-semibold text-truncate">{{ t.topic.title_vi }}</span>
-                        <span class="d-block small text-dim text-truncate">{{ t.topic.title }}</span>
-                        <span class="tq-progress-bar is-thin mt-1"><span style="width: {{ t.stat.percent|css_pct }}%"></span></span>
-                    </span>
-                    <span class="text-end small text-nowrap">
-                        <span class="d-block fw-semibold">{{ t.stat.learned }}/{{ t.stat.total }}</span>
-                        {% if t.stat.hard %}<span class="text-danger">{{ t.stat.hard }} dễ quên</span>{% elif t.stat.due %}<span class="text-warning">{{ t.stat.due }} đến hạn</span>{% endif %}
-                    </span>
-                </a>
-            </div>
-            {% endfor %}
-        </div>
+        {% include 'toeic/partials/topic_grid.html' %}
     </div>
 </div>
 {% endfor %}

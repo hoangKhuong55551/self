@@ -1,0 +1,20 @@
+{"id": "lv2-50", "section": "lv2", "order": 50, "title": "Internet & Software", "title_vi": "Internet & Phần mềm", "source": "https://navsenglish.com/kham-pha/422960",
+ "words": [
+  {"w": "download", "pos": "v", "ipa": "/ˈdaʊn.loʊd/", "vi": "tải xuống", "ex": "Download the app from our website.", "ex_vi": "Tải ứng dụng từ trang web của chúng tôi."},
+  {"w": "upload", "pos": "v", "ipa": "/ˈʌp.loʊd/", "vi": "tải lên", "ex": "Please upload your resume to the portal.", "ex_vi": "Vui lòng tải CV của bạn lên cổng thông tin."},
+  {"w": "browse", "pos": "v", "ipa": "/braʊz/", "vi": "duyệt (web); xem lướt", "ex": "Users can browse the catalog without logging in.", "ex_vi": "Người dùng có thể duyệt danh mục mà không cần đăng nhập."},
+  {"w": "access", "pos": "v", "ipa": "/ˈæk.ses/", "vi": "quyền truy cập", "ex": "You can access the system remotely via VPN.", "ex_vi": "Bạn có thể truy cập hệ thống từ xa qua VPN."},
+  {"w": "subscribe", "pos": "v", "ipa": "/səbˈskraɪb/", "vi": "đăng ký (dịch vụ/bản tin)", "ex": "Subscribe to the newsletter for weekly updates.", "ex_vi": "Đăng ký nhận bản tin để nhận cập nhật hàng tuần."},
+  {"w": "cache", "pos": "n", "ipa": "/kæʃ/", "vi": "bộ nhớ đệm", "ex": "Clear the cache to fix loading issues.", "ex_vi": "Xóa bộ nhớ đệm để khắc phục sự cố tải trang."},
+  {"w": "log out", "pos": "v", "ipa": "/lɔɡ aʊt/", "vi": "đăng xuất", "ex": "Always log out of shared computers when finished.", "ex_vi": "Luôn đăng xuất khỏi máy tính dùng chung khi xong việc."},
+  {"w": "malware", "pos": "n", "ipa": "/ˈmæl.wer/", "vi": "phần mềm độc hại", "ex": "The scan detected malware on the company laptop.", "ex_vi": "Quá trình quét đã phát hiện phần mềm độc hại trên laptop công ty."},
+  {"w": "notification", "pos": "n", "ipa": "/ˌnoʊ.t̬ɪ.fɪˈkeɪ.ʃən/", "vi": "thông báo (từ ứng dụng/hệ thống)", "ex": "Turn off notifications during meetings to avoid distraction.", "ex_vi": "Tắt thông báo trong cuộc họp để tránh mất tập trung."},
+  {"w": "permission", "pos": "n", "ipa": "/pɚˈmɪʃ.ən/", "vi": "quyền truy cập; sự cho phép", "ex": "You need admin permission to edit this file.", "ex_vi": "Bạn cần quyền quản trị để chỉnh sửa tệp này."},
+  {"w": "database", "pos": "n", "ipa": "/ˈdeɪ.t̬ə.beɪs/", "vi": "cơ sở dữ liệu", "ex": "Search the employee database for contact information.", "ex_vi": "Tìm kiếm cơ sở dữ liệu nhân viên để lấy thông tin liên hệ."},
+  {"w": "migrate", "pos": "v", "ipa": "/ˈmaɪ.ɡreɪt/", "vi": "di chuyển (dữ liệu/hệ thống)", "ex": "Migrate all data to the new cloud system by Friday.", "ex_vi": "Di chuyển toàn bộ dữ liệu sang hệ thống đám mây mới trước thứ Sáu."},
+  {"w": "debug", "pos": "v", "ipa": "/ˌdiːˈbʌɡ/", "vi": "gỡ lỗi (phần mềm)", "ex": "The developer spent hours debugging the application.", "ex_vi": "Nhà phát triển đã dành hàng giờ để gỡ lỗi ứng dụng."},
+  {"w": "plugin", "pos": "n", "ipa": "/ˈplʌɡ.ɪn/", "vi": "tiện ích mở rộng; plugin", "ex": "Install a plugin to add new features to the browser.", "ex_vi": "Cài đặt plugin để thêm tính năng mới vào trình duyệt."},
+  {"w": "dashboard", "pos": "n", "ipa": "/ˈdæʃ.bɔːrd/", "vi": "bảng điều khiển (giao diện tổng quan)", "ex": "View all reports from the analytics dashboard.", "ex_vi": "Xem tất cả báo cáo từ bảng điều khiển phân tích."},
+  {"w": "alert", "pos": "n", "ipa": "/əˈlɝːt/", "vi": "cảnh báo; thông báo khẩn", "ex": "Set up an alert for unusual account activity.", "ex_vi": "Thiết lập cảnh báo cho hoạt động tài khoản bất thường."},
+  {"w": "portal", "pos": "n", "ipa": "/ˈpɔːr.t̬əl/", "vi": "cổng thông tin (web portal)", "ex": "Employees access HR forms through the company portal.", "ex_vi": "Nhân viên truy cập biểu mẫu HR qua cổng thông tin công ty."}
+ ]}

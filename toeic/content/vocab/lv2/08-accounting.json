@@ -1,0 +1,21 @@
+{"id": "lv2-08", "section": "lv2", "order": 8, "title": "Accounting", "title_vi": "Kế toán", "source": "https://navsenglish.com/kham-pha/684925",
+ "words": [
+  {"w": "audit", "pos": "n", "ipa": "/ˈɔːdɪt/", "vi": "kiểm toán, cuộc kiểm tra tài chính", "ex": "An external audit found several discrepancies.", "ex_vi": "Cuộc kiểm toán bên ngoài phát hiện một số sai lệch."},
+  {"w": "figure", "pos": "n", "ipa": "/ˈfɪɡjər/", "vi": "con số, số liệu (tài chính)", "ex": "The sales figures exceeded expectations.", "ex_vi": "Các con số doanh số đã vượt kỳ vọng."},
+  {"w": "calculate", "pos": "v", "ipa": "/ˈkælkjʊleɪt/", "vi": "tính toán, tính", "ex": "She calculated the total tax owed.", "ex_vi": "Cô ấy tính tổng số thuế phải nộp."},
+  {"w": "accurate", "pos": "adj", "ipa": "/ˈækjərɪt/", "vi": "chính xác, đúng", "ex": "The accountant provided accurate financial data.", "ex_vi": "Kế toán viên cung cấp dữ liệu tài chính chính xác."},
+  {"w": "record", "pos": "n", "ipa": "/ˈrɛkərd/", "vi": "hồ sơ, tài liệu ghi chép", "ex": "Keep detailed records of all transactions.", "ex_vi": "Lưu giữ hồ sơ chi tiết của tất cả giao dịch."},
+  {"w": "depreciation", "pos": "n", "ipa": "/dɪˌpriːʃiˈeɪʃən/", "vi": "khấu hao (tài sản)", "ex": "Annual depreciation is listed in the report.", "ex_vi": "Khấu hao hàng năm được liệt kê trong báo cáo."},
+  {"w": "reconcile", "pos": "v", "ipa": "/ˈrɛkənsaɪl/", "vi": "đối chiếu, điều chỉnh (sổ sách)", "ex": "The accountant reconciled the bank statement.", "ex_vi": "Kế toán viên đối chiếu bản sao kê ngân hàng."},
+  {"w": "overhead", "pos": "n", "ipa": "/ˈoʊvərˌhɛd/", "vi": "chi phí chung, chi phí gián tiếp", "ex": "Reducing overhead helps improve profit margins.", "ex_vi": "Giảm chi phí chung giúp cải thiện biên lợi nhuận."},
+  {"w": "fiscal", "pos": "adj", "ipa": "/ˈfɪskəl/", "vi": "thuộc tài khóa, tài chính (chính phủ/doanh nghiệp)", "ex": "The fiscal year ends on December 31.", "ex_vi": "Năm tài khóa kết thúc vào ngày 31 tháng 12."},
+  {"w": "gross", "pos": "adj", "ipa": "/ɡroʊs/", "vi": "gộp, tổng (trước khi trừ thuế/khấu trừ)", "ex": "Gross profit equals revenue minus cost of goods.", "ex_vi": "Lợi nhuận gộp bằng doanh thu trừ giá vốn hàng bán."},
+  {"w": "net", "pos": "adj", "ipa": "/nɛt/", "vi": "ròng (sau khi trừ thuế và các khoản khấu trừ)", "ex": "Net income after taxes was lower than expected.", "ex_vi": "Thu nhập ròng sau thuế thấp hơn dự kiến."},
+  {"w": "variance", "pos": "n", "ipa": "/ˈvɛriəns/", "vi": "chênh lệch (giữa thực tế và kế hoạch)", "ex": "The budget variance was within acceptable limits.", "ex_vi": "Chênh lệch ngân sách nằm trong giới hạn chấp nhận được."},
+  {"w": "ledger", "pos": "n", "ipa": "/ˈlɛdʒər/", "vi": "sổ cái kế toán", "ex": "All transactions are entered in the general ledger.", "ex_vi": "Tất cả giao dịch được ghi vào sổ cái."},
+  {"w": "bookkeeping", "pos": "n", "ipa": "/ˈbʊkˌkiːpɪŋ/", "vi": "ghi sổ kế toán, công việc ghi chép tài chính", "ex": "She handles bookkeeping for small businesses.", "ex_vi": "Cô ấy phụ trách ghi sổ kế toán cho các doanh nghiệp nhỏ."},
+  {"w": "amortize", "pos": "v", "ipa": "/ˈæmərtaɪz/", "vi": "khấu hao dần (tài sản vô hình); trả dần (nợ)", "ex": "The loan is amortized over ten years.", "ex_vi": "Khoản vay được trả dần trong mười năm."},
+  {"w": "write off", "pos": "phr", "ipa": "/raɪt ɒf/", "vi": "xóa nợ, xóa tài sản khỏi sổ sách", "ex": "The company wrote off the bad debt this year.", "ex_vi": "Công ty đã xóa khoản nợ xấu năm nay."},
+  {"w": "projection", "pos": "n", "ipa": "/prəˈdʒɛkʃən/", "vi": "dự kiến, ước tính (tài chính tương lai)", "ex": "The revenue projection for Q4 is optimistic.", "ex_vi": "Dự kiến doanh thu quý 4 rất lạc quan."},
+  {"w": "deficit", "pos": "n", "ipa": "/ˈdɛfɪsɪt/", "vi": "thâm hụt, thiếu hụt ngân sách", "ex": "The government faces a large budget deficit.", "ex_vi": "Chính phủ đối mặt với thâm hụt ngân sách lớn."}
+ ]}

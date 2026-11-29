@@ -10,7 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / 'content'
 IMAGES = Path(__file__).resolve().parent.parent / 'static' / 'toeic' / 'p1'
-POS = {'n', 'v', 'adj', 'adv', 'prep', 'conj', 'phr', 'idiom'}
+POS = {'n', 'v', 'adj', 'adv', 'prep', 'conj', 'phr', 'idiom', 'pron', 'det', 'num', 'interj'}
+LEVEL_SECTIONS = {'lv1', 'lv2', 'lv3'}      # bộ từ theo mức điểm: số từ mỗi chủ đề không cố định
 BLOCKS = {'p': ['text'], 'formula': ['text'], 'list': ['items'], 'table': ['head', 'rows'],
           'example': ['en', 'vi'], 'tip': ['text'], 'warn': ['text']}
 DOC_KINDS = {'email', 'letter', 'memo', 'notice', 'article', 'ad', 'form', 'chat', 'schedule', 'review',
@@ -59,7 +60,13 @@ def check_vocab(path, data):
             err(path, f'thiếu {key}')
     words = data.get('words') or []
     need = 12 if section == 'topics' else 20
-    if len(words) != need:
+    if section in LEVEL_SECTIONS:
+        if len(words) < 5:
+            err(path, f'cần ít nhất 5 từ, đang có {len(words)}')
+        keys = [(w.get('w') or '').strip().lower() for w in words]
+        if len(set(keys)) != len(keys):
+            err(path, 'có từ lặp trong cùng chủ đề')
+    elif len(words) != need:
         err(path, f'cần {need} từ, đang có {len(words)}')
     for i, w in enumerate(words):
         for key in ('w', 'ipa', 'vi', 'ex', 'ex_vi'):
@@ -217,7 +224,7 @@ def main(only=''):
         elif top == 'dictation':
             check_dictation(path, data)
     for (section, word), count in seen.items():
-        if count > 1 and section != 'topics':   # mục chủ đề theo sách: một từ có thể thuộc hai bài
+        if count > 1 and section != 'topics' and section not in LEVEL_SECTIONS:   # mục theo sách/mức điểm: một từ có thể thuộc hai bài
             errors.append(f'vocab/{section}: từ "{word}" lặp {count} lần')
     for key in sorted(stats):
         print(f'{key}: {stats[key]}')

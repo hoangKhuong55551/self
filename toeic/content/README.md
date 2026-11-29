@@ -5,8 +5,8 @@ Database chỉ lưu tiến độ của người học. Kiểm tra định dạng
 
     python toeic/validate.py
 
-Mọi nội dung là bản soạn mới theo định dạng đề TOEIC Listening & Reading, không sao chép
-đề thi hay sách đã xuất bản.
+Nội dung là bản soạn mới theo định dạng đề TOEIC Listening & Reading, không sao chép đề thi hay sách đã
+xuất bản — **ngoại trừ** ba mục từ vựng theo mức điểm `lv1`–`lv3` lấy từ NAVSEnglish (xem bên dưới).
 
 ## Quy ước chung
 
@@ -35,6 +35,19 @@ trong cùng một mục lớn.
 Mục `topics` gồm 50 chủ đề × 12 từ (mã `ess-01` … `ess-50`). Danh sách từ và tên chủ đề đi theo 50 bài của
 cuốn *600 Essential Words for the TOEIC* (Barron's); nghĩa tiếng Việt, phiên âm và câu ví dụ là bản soạn mới,
 không chép định nghĩa hay câu ví dụ của sách. Một từ có thể xuất hiện ở hai chủ đề (ví dụ `productive`, `express`).
+
+### Ba chặng theo mức điểm — `vocab/lv1`, `vocab/lv2`, `vocab/lv3`
+
+| Mục | Mức điểm | Số bộ từ | Số từ |
+|---|---|---|---|
+| `lv1` | 0–300+ (Mất gốc → Nền tảng) | 40 | 1034 |
+| `lv2` | 300–600 (Trung cấp công sở) | 62 | 1520 |
+| `lv3` | 600–900+ (Cao cấp) | 90 | 2212 |
+
+Từ, phiên âm, nghĩa và câu ví dụ của ba mục này được lấy từ các bộ từ công khai của NAVSEnglish
+(navsenglish.com); mỗi file ghi trang gốc ở trường `source`. Đây là nội dung của bên thứ ba, chỉ dùng để tự học
+cá nhân — không phát hành lại. Số từ mỗi bộ không cố định; `pos` có thêm `pron`, `det`, `num`, `interj`;
+một từ có thể xuất hiện ở nhiều bộ.
 
 ## Ngữ pháp — `grammar/NN-slug.json`
 

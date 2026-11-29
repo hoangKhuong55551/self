@@ -235,7 +235,8 @@ def vocab_stats(user, today=None):
         for k in empty:
             overall[k] += section[k]
         sections.append({'key': key, **meta, 'topics': topics, 'stat': finish(section, total)})
-    return {'sections': sections, 'overall': finish(overall, sum(s['stat']['total'] for s in sections))}
+    return {'sections': sections, 'overall': finish(overall, sum(s['stat']['total'] for s in sections)),
+            'levels': [s for s in sections if s.get('level')], 'extras': [s for s in sections if not s.get('level')]}
 
 
 # ── Bộ luyện Nghe / Đọc, chép chính tả, đề thi ────────────
@@ -356,7 +357,8 @@ def area_overview(user, area):
 def home_summary(user, today=None):
     today = today or timezone.localdate()
     grammar = grammar_overview(user)
-    vocab = vocab_stats(user, today)['overall']
+    vocab_all = vocab_stats(user, today)
+    vocab = vocab_all['overall']
     areas = {}
     for area in ('listening', 'reading'):
         parts = area_overview(user, area)
@@ -388,6 +390,6 @@ def home_summary(user, today=None):
     while day in active:
         streak += 1
         day -= timedelta(days=1)
-    return {'grammar': grammar, 'vocab': vocab, 'areas': areas, 'tests': tests, 'last_test': tests[0] if tests else None,
+    return {'grammar': grammar, 'vocab': vocab, 'levels': vocab_all['levels'], 'areas': areas, 'tests': tests, 'last_test': tests[0] if tests else None,
             'best_test': max(tests, key=lambda a: a.score or 0) if tests else None,
             'days': days, 'week_questions': sum(by_day.values()), 'streak': streak}

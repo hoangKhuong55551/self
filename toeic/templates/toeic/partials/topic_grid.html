@@ -1,0 +1,19 @@
+{% load core_tags %}
+<div class="row g-2">
+    {% for t in s.topics %}
+    <div class="col-md-6 col-xl-4">
+        <a class="tq-topic {% if t.stat.learned >= t.stat.total %}is-done{% endif %}" href="{% url 'toeic:vocab_topic' t.topic.id %}">
+            <span class="tq-topic-no">{{ t.topic.order }}</span>
+            <span class="flex-grow-1 min-w-0">
+                <span class="d-block fw-semibold text-truncate">{{ t.topic.title_vi }}</span>
+                <span class="d-block small text-dim text-truncate">{{ t.topic.title }}</span>
+                <span class="tq-progress-bar is-thin mt-1"><span style="width: {{ t.stat.percent|css_pct }}%"></span></span>
+            </span>
+            <span class="text-end small text-nowrap">
+                <span class="d-block fw-semibold">{{ t.stat.learned }}/{{ t.stat.total }}</span>
+                {% if t.stat.hard %}<span class="text-danger">{{ t.stat.hard }} dễ quên</span>{% elif t.stat.due %}<span class="text-warning">{{ t.stat.due }} đến hạn</span>{% endif %}
+            </span>
+        </a>
+    </div>
+    {% endfor %}
+</div>

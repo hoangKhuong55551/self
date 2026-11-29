@@ -35,8 +35,9 @@ class ContentTests(TestCase):
         self.assertEqual(len(content.grammar_lessons()), 24)
         self.assertEqual([lesson['order'] for lesson in content.grammar_lessons()], list(range(1, 25)))
         counts = {s: sum(len(t['words']) for t in content.section_topics(s)) for s in content.SECTIONS}
-        self.assertEqual(counts, {'lc': 400, 'rc': 400, 'topics': 600})
-        self.assertEqual(len(content.word_index()), 1400)          # mã từ không trùng nhau
+        self.assertEqual(counts, {'lv1': 1034, 'lv2': 1520, 'lv3': 2212, 'lc': 400, 'rc': 400, 'topics': 600})
+        self.assertEqual([len(content.section_topics(s)) for s in content.LEVELS], [40, 62, 90])
+        self.assertEqual(len(content.word_index()), 6166)          # mã từ không trùng nhau
         for part in content.PARTS:
             self.assertTrue(content.part_sets(part), f'Part {part} chưa có bộ câu hỏi')
         self.assertTrue(content.dictations())
@@ -170,7 +171,7 @@ class VocabTests(Base):
             services.record_answer(self.user, word_id, i < 3)
         stats = services.vocab_stats(self.user)
         overall = stats['overall']
-        self.assertEqual((overall['learned'], overall['total'], overall['correct'], overall['wrong']), (12, 1400, 3, 1))
+        self.assertEqual((overall['learned'], overall['total'], overall['correct'], overall['wrong']), (12, 6166, 3, 1))
         self.assertEqual((overall['correct_percent'], overall['wrong_percent'], overall['hard']), (75, 25, 1))
         section = next(s for s in stats['sections'] if s['key'] == 'topics')
         self.assertEqual((section['stat']['learned'], section['topics'][0]['stat']['percent']), (12, 100))
@@ -202,7 +203,7 @@ class VocabTests(Base):
     def test_cloze_covers_almost_every_word(self):
         words = list(content.word_index().values())
         missing = [w['id'] for w in words if not w['cloze']]
-        self.assertLess(len(missing), 30)
+        self.assertLess(len(missing) / len(words), 0.02)       # từ không tách được chỗ trống chỉ bỏ dạng điền câu
         self.assertEqual(content.make_cloze('bring up', 'Mr. Chen brought up the parking problem.')['answer'], 'brought up')
         self.assertEqual(content.make_cloze('be exposed to', 'New staff are exposed to every procedure.')['answer'], 'are exposed to')
         self.assertIsNone(content.make_cloze('rate', 'I would rather stay at home.'))
@@ -219,6 +220,24 @@ class VocabTests(Base):
         self.assertEqual(r.json()['topic_learned'], 0)
         self.assertFalse(WordProgress.objects.filter(user=self.user).exists())
         self.assertEqual(self.post_json(url, {'id': 'khong-co', 'learned': True}).status_code, 404)
+
+    def test_three_score_levels(self):
+        home = self.client.get(reverse('toeic:home'))
+        for band in ('0–300+', '300–600', '600–900+'):
+            self.assertContains(home, band)
+        vocab = self.client.get(reverse('toeic:vocab'))
+        self.assertEqual([s['key'] for s in vocab.context['levels']], ['lv1', 'lv2', 'lv3'])
+        self.assertEqual(self.client.get(reverse('toeic:vocab_level', args=['topics'])).status_code, 404)
+        first = content.section_topics('lv1')[0]
+        services.mark_learned(self.user, [w['id'] for w in first['words']])
+        page = self.client.get(reverse('toeic:vocab_level', args=['lv1']))
+        self.assertContains(page, 'TOEIC 0–300+')
+        self.assertEqual(page.context['s']['stat']['learned'], len(first['words']))
+        self.assertEqual(page.context['next_topic']['topic']['id'], content.section_topics('lv1')[1]['id'])
+        topic = self.client.get(reverse('toeic:vocab_topic', args=[first['id']]))
+        self.assertContains(topic, reverse('toeic:vocab_level', args=['lv1']))
+        self.assertTrue(services.build_quiz(self.user, 'all', section='lv1'))
+        self.assertFalse(services.build_quiz(self.user, 'all', section='lv3'))
 
     def test_review_setup_and_custom_selection(self):
         setup = self.client.get(reverse('toeic:vocab_review'))

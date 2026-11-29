@@ -1,0 +1,17 @@
+{"id": "lv2-51", "section": "lv2", "order": 51, "title": "Project Management", "title_vi": "Quản lý dự án", "source": "https://navsenglish.com/kham-pha/598911",
+ "words": [
+  {"w": "deliverable", "pos": "n", "ipa": "/dɪˈlɪv.ər.ə.bəl/", "vi": "kết quả bàn giao (sản phẩm/tài liệu phải nộp)", "ex": "Submit all deliverables by Friday.", "ex_vi": "Nộp tất cả kết quả bàn giao trước thứ Sáu."},
+  {"w": "scope", "pos": "n", "ipa": "/skoʊp/", "vi": "phạm vi (dự án)", "ex": "Define the scope before you start.", "ex_vi": "Xác định phạm vi trước khi bắt đầu."},
+  {"w": "stakeholder", "pos": "n", "ipa": "/ˈsteɪk.hoʊl.dər/", "vi": "các bên liên quan (có quyền lợi trong dự án)", "ex": "All stakeholders approved the new plan.", "ex_vi": "Tất cả các bên liên quan đã phê duyệt kế hoạch mới."},
+  {"w": "timeline", "pos": "n", "ipa": "/ˈtaɪm.laɪn/", "vi": "lịch trình, khung thời gian", "ex": "The timeline was revised after delays.", "ex_vi": "Lịch trình đã được điều chỉnh sau những chậm trễ."},
+  {"w": "allocate", "pos": "v", "ipa": "/ˈæl.ə.keɪt/", "vi": "phân bổ (nguồn lực, ngân sách)", "ex": "We allocated more funds to marketing.", "ex_vi": "Chúng tôi đã phân bổ thêm kinh phí cho marketing."},
+  {"w": "coordinate", "pos": "v", "ipa": "/koʊˈɔːr.dɪ.neɪt/", "vi": "phối hợp, điều phối", "ex": "She coordinates work between two offices.", "ex_vi": "Cô ấy điều phối công việc giữa hai văn phòng."},
+  {"w": "oversee", "pos": "v", "ipa": "/ˌoʊ.vərˈsiː/", "vi": "giám sát, trông coi (toàn bộ)", "ex": "He oversees all construction projects.", "ex_vi": "Anh ấy giám sát tất cả các dự án xây dựng."},
+  {"w": "on track", "pos": "adj", "ipa": "/ɒn træk/", "vi": "đúng tiến độ, đúng lộ trình", "ex": "Is the launch still on track?", "ex_vi": "Buổi ra mắt có còn đúng tiến độ không?"},
+  {"w": "bottleneck", "pos": "n", "ipa": "/ˈbɒt.əl.nek/", "vi": "nút thắt cổ chai, điểm gây tắc nghẽn", "ex": "Approval delays create a bottleneck.", "ex_vi": "Sự chậm trễ trong phê duyệt tạo ra nút thắt cổ chai."},
+  {"w": "sign off", "pos": "v", "ipa": "/saɪn ɒf/", "vi": "phê duyệt, ký xác nhận (chính thức)", "ex": "The director must sign off on all contracts.", "ex_vi": "Giám đốc phải ký xác nhận tất cả hợp đồng."},
+  {"w": "proactive", "pos": "adj", "ipa": "/proʊˈæk.tɪv/", "vi": "chủ động (hành động trước khi vấn đề xảy ra)", "ex": "Take a proactive approach to risk.", "ex_vi": "Áp dụng cách tiếp cận chủ động với rủi ro."},
+  {"w": "status update", "pos": "n", "ipa": "/ˈsteɪ.təs ˈʌp.deɪt/", "vi": "báo cáo tình trạng, cập nhật tiến độ", "ex": "Send a status update every Friday.", "ex_vi": "Gửi báo cáo tình trạng vào mỗi thứ Sáu."},
+  {"w": "constraint", "pos": "n", "ipa": "/kənˈstreɪnt/", "vi": "hạn chế, ràng buộc (về thời gian/ngân sách/nguồn lực)", "ex": "Budget constraints limited our options.", "ex_vi": "Hạn chế về ngân sách đã thu hẹp lựa chọn của chúng tôi."},
+  {"w": "matrix", "pos": "n", "ipa": "/ˈmeɪ.trɪks/", "vi": "ma trận (cơ cấu tổ chức hai chiều); bảng phân tích", "ex": "Use a risk matrix to prioritize issues.", "ex_vi": "Dùng ma trận rủi ro để ưu tiên các vấn đề."}
+ ]}
