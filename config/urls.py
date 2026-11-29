@@ -17,6 +17,7 @@ urlpatterns = [
     path('academic/', include('academic.urls', namespace='academic')),
     path('auto/', include('automation.urls', namespace='automation')),
     path('library/', include('library.urls', namespace='library')),
+    path('toeic/', include('toeic.urls', namespace='toeic')),
     path('cron/<path:secret>/', views_deploy.cron_run, name='cron_run'),
 ]
 

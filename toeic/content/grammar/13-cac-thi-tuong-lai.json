@@ -1,0 +1,182 @@
+{
+  "id": "g13",
+  "order": 13,
+  "group": "Các thì",
+  "title": "Các thì tương lai",
+  "summary": "Tiếng Anh có nhiều cách nói về tương lai (will, be going to, hiện tại tiếp diễn, hiện tại đơn, tương lai tiếp diễn, be to V...), và mệnh đề thời gian/điều kiện luôn dùng thì hiện tại thay cho will.",
+  "sections": [
+    {
+      "heading": "1. will + V: tương lai đơn",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + will + V nguyên mẫu"},
+        {"t": "formula", "text": "Phủ định: S + will not (won't) + V nguyên mẫu"},
+        {"t": "formula", "text": "Nghi vấn: Will + S + V nguyên mẫu ...?"},
+        {"t": "list", "items": [
+          "**Quyết định ngay lúc nói**, lời đề nghị giúp đỡ, lời hứa.",
+          "**Dự đoán** dựa trên ý kiến cá nhân: I think, I believe, I am sure, probably, perhaps, analysts predict/expect that...",
+          "**Thông báo trang trọng** về sự việc tương lai trong thư từ, thông cáo.",
+          "Mệnh đề chính của **câu điều kiện loại 1** và câu có mệnh đề thời gian."
+        ]},
+        {"t": "table", "head": ["Dấu hiệu tương lai", "Ví dụ"], "rows": [
+          ["tomorrow, tonight, soon, shortly", "tomorrow morning, the day after tomorrow"],
+          ["next + thời gian", "next week, next month, next quarter, next year"],
+          ["in + khoảng thời gian (tính từ bây giờ)", "in two days, in a few minutes, in three weeks"],
+          ["this coming / the following / upcoming", "this coming Friday, the upcoming conference"],
+          ["later, later this week, by + mốc, within + khoảng thời gian", "later today, within 24 hours"]
+        ]},
+        {"t": "example", "en": "The new branch will open next month.", "vi": "Chi nhánh mới sẽ khai trương vào tháng sau.", "note": "thông báo — next month"},
+        {"t": "example", "en": "Don't worry, I will call the technician right away.", "vi": "Đừng lo, tôi sẽ gọi kỹ thuật viên ngay.", "note": "quyết định ngay lúc nói"},
+        {"t": "example", "en": "Analysts predict that the new model will sell very well next year.", "vi": "Các nhà phân tích dự đoán mẫu mới sẽ bán rất chạy vào năm sau.", "note": "dự đoán — predict that"},
+        {"t": "warn", "text": "Sau **will** luôn là động từ nguyên mẫu không *to*: *will attend* (không phải *will attends, will to attend, will attending, will attended*)."}
+      ]
+    },
+    {
+      "heading": "2. be going to + V",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + am / is / are + going to + V nguyên mẫu"},
+        {"t": "formula", "text": "Phủ định: S + am / is / are + not + going to + V"},
+        {"t": "formula", "text": "Nghi vấn: Am / Is / Are + S + going to + V ...?"},
+        {"t": "table", "head": ["", "will", "be going to"], "rows": [
+          ["Quyết định", "Vừa nảy ra lúc nói: I'll get it.", "Đã có dự định từ trước: We are going to hire two more engineers."],
+          ["Dự đoán", "Theo ý kiến: I think it will rain.", "Có bằng chứng trước mắt: Look at the figures — we are going to exceed our target."],
+          ["Văn phong", "Trang trọng, thông báo chính thức", "Thân mật hơn, hay gặp trong hội thoại (Part 3)"]
+        ]},
+        {"t": "example", "en": "We are going to replace all the office computers next quarter.", "vi": "Chúng tôi dự định thay toàn bộ máy tính văn phòng vào quý tới.", "note": "dự định đã có từ trước"},
+        {"t": "example", "en": "Look at those clouds. The outdoor event is going to be cancelled.", "vi": "Nhìn những đám mây kia kìa. Sự kiện ngoài trời sắp bị hủy rồi.", "note": "dự đoán có căn cứ trước mắt"},
+        {"t": "tip", "text": "Trong Part 5, đề hiếm khi bắt chọn giữa *will* và *be going to*. Điều cần kiểm tra là **hình thức**: sau *going to* là V nguyên mẫu, và phải có đủ *be*."}
+      ]
+    },
+    {
+      "heading": "3. Thì hiện tại mang nghĩa tương lai",
+      "body": [
+        {"t": "table", "head": ["Thì", "Dùng khi", "Ví dụ"], "rows": [
+          ["Hiện tại tiếp diễn", "Kế hoạch cá nhân/công việc **đã sắp xếp** (đã đặt vé, đã hẹn, đã ghi lịch)", "Mr. Ortiz is visiting the Berlin office next week."],
+          ["Hiện tại đơn", "**Lịch trình, thời gian biểu cố định** (tàu xe, chuyến bay, hội nghị, giờ mở cửa)", "The flight leaves at 7:15 tomorrow morning."]
+        ]},
+        {"t": "example", "en": "I am meeting the auditors at 2 P.M. tomorrow.", "vi": "Tôi sẽ gặp các kiểm toán viên lúc 2 giờ chiều mai.", "note": "lịch hẹn đã sắp xếp → hiện tại tiếp diễn"},
+        {"t": "example", "en": "The workshop begins at 9:00 A.M. on Monday and ends at noon.", "vi": "Buổi hội thảo bắt đầu lúc 9 giờ sáng thứ Hai và kết thúc lúc trưa.", "note": "chương trình cố định → hiện tại đơn"},
+        {"t": "p", "text": "Các động từ hay dùng hiện tại đơn cho lịch trình: *start, begin, end, finish, open, close, leave, depart, arrive, take place*."},
+        {"t": "warn", "text": "Hiện tại tiếp diễn mang nghĩa tương lai phải có **mốc thời gian tương lai** hoặc ngữ cảnh rõ ràng; nếu không, người đọc sẽ hiểu là việc đang diễn ra."}
+      ]
+    },
+    {
+      "heading": "4. Thì tương lai tiếp diễn (Future Continuous)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + will be + V-ing"},
+        {"t": "formula", "text": "Phủ định: S + will not be + V-ing"},
+        {"t": "formula", "text": "Nghi vấn: Will + S + be + V-ing ...?"},
+        {"t": "list", "items": [
+          "Việc **đang diễn ra tại một thời điểm cụ thể trong tương lai**: at 10 A.M. tomorrow, this time next week, at this time tomorrow.",
+          "Việc sẽ diễn ra **theo kế hoạch, như một lẽ tự nhiên**: thông báo lịch sự trong thư từ.",
+          "Hỏi lịch sự về kế hoạch của người khác: *Will you be using the meeting room this afternoon?*"
+        ]},
+        {"t": "example", "en": "At 10 A.M. tomorrow, the committee will be interviewing the candidates.", "vi": "Lúc 10 giờ sáng mai, ủy ban sẽ đang phỏng vấn các ứng viên.", "note": "thời điểm cụ thể trong tương lai"},
+        {"t": "example", "en": "This time tomorrow, Ms. Hall will be flying to Sydney.", "vi": "Giờ này ngày mai, cô Hall sẽ đang bay tới Sydney.", "note": "this time tomorrow → will be + V-ing"},
+        {"t": "example", "en": "Our representative will be contacting you shortly.", "vi": "Đại diện của chúng tôi sẽ sớm liên hệ với quý khách.", "note": "thông báo lịch sự"},
+        {"t": "warn", "text": "Phân biệt **will be + V-ing** (chủ động, đang làm) với **will be + V3** (bị động): *The staff will be training the interns* / *The interns will be trained by the staff*. Không có dạng *will be attend*."}
+      ]
+    },
+    {
+      "heading": "5. Mệnh đề thời gian và điều kiện: dùng hiện tại, không dùng will",
+      "body": [
+        {"t": "p", "text": "Đây là bẫy thì xuất hiện đều đặn nhất trong Part 5. Trong **mệnh đề phụ** bắt đầu bằng liên từ thời gian hoặc điều kiện, dù nói về tương lai vẫn dùng **hiện tại đơn** (hoặc hiện tại hoàn thành để nhấn mạnh việc đã xong); *will* chỉ nằm ở **mệnh đề chính**."},
+        {"t": "formula", "text": "Liên từ + S + V (hiện tại đơn / hiện tại hoàn thành), S + will + V"},
+        {"t": "table", "head": ["Loại", "Liên từ"], "rows": [
+          ["Thời gian", "when, as soon as, once, after, before, until / till, by the time, while, the moment, whenever"],
+          ["Điều kiện", "if, unless, as long as, provided (that), in case, on condition that"]
+        ]},
+        {"t": "example", "en": "When Mr. Kim returns from his trip, we will discuss the proposal.", "vi": "Khi ông Kim đi công tác về, chúng ta sẽ thảo luận về đề xuất.", "note": "returns (không phải will return)"},
+        {"t": "example", "en": "I will call you as soon as the shipment arrives.", "vi": "Tôi sẽ gọi cho anh ngay khi lô hàng đến.", "note": "as soon as + hiện tại đơn"},
+        {"t": "example", "en": "Once the manager has approved the budget, we will order the equipment.", "vi": "Một khi quản lý đã duyệt ngân sách, chúng tôi sẽ đặt mua thiết bị.", "note": "hiện tại hoàn thành nhấn mạnh việc xong trước"},
+        {"t": "example", "en": "The order will not be shipped unless payment is received by Friday.", "vi": "Đơn hàng sẽ không được gửi đi trừ khi nhận được thanh toán trước thứ Sáu.", "note": "unless + hiện tại đơn (bị động)"},
+        {"t": "warn", "text": "Ngoại lệ cần biết: khi **when / if** mở đầu **mệnh đề danh từ** (làm tân ngữ, nghĩa là 'khi nào / liệu có'), vẫn dùng *will*: *I do not know when the shipment will arrive. Please let us know if you will attend.* Cách thử: thay cả mệnh đề bằng 'điều đó' mà câu vẫn có nghĩa thì đó là mệnh đề danh từ."}
+      ]
+    },
+    {
+      "heading": "6. be to V, be about to V, be scheduled / expected / due to V",
+      "body": [
+        {"t": "table", "head": ["Cấu trúc", "Nghĩa", "Ví dụ"], "rows": [
+          ["be to + V", "Kế hoạch chính thức, chỉ thị (văn phong trang trọng, báo chí)", "The president is to visit the new plant next Thursday."],
+          ["be about to + V", "Sắp sửa (ngay lập tức); không đi với mốc thời gian cụ thể", "Please take your seats. The presentation is about to begin."],
+          ["be scheduled to + V", "Được lên lịch", "The CEO is scheduled to speak on May 3."],
+          ["be expected to + V", "Được dự kiến, được mong đợi", "The work is expected to be completed by March."],
+          ["be due to + V", "Đến hạn, theo lịch sẽ", "The new director is due to start work on Monday."],
+          ["be supposed to + V", "Theo quy định/dự tính thì phải", "All staff are supposed to attend the briefing."],
+          ["be likely to + V", "Có khả năng sẽ", "Prices are likely to rise next year."],
+          ["be set to + V", "Sẵn sàng, sắp sửa", "The firm is set to launch its new app in June."]
+        ]},
+        {"t": "example", "en": "The construction work is expected to be completed by the end of March.", "vi": "Công trình xây dựng được dự kiến hoàn thành trước cuối tháng Ba.", "note": "be expected to + be V3 (bị động)"},
+        {"t": "example", "en": "The board meeting is about to begin.", "vi": "Cuộc họp hội đồng quản trị sắp bắt đầu.", "note": "sắp sửa, ngay bây giờ"},
+        {"t": "warn", "text": "Sau *to* trong các cấu trúc này là **V nguyên mẫu**: *is scheduled to open* (không phải *to opening*). Các cấu trúc này ở dạng **bị động** (is scheduled / is expected), nên không chọn *is scheduling / is expecting* khi chủ ngữ là sự việc được lên lịch."},
+        {"t": "tip", "text": "**due to + danh từ** = 'do, vì' (giới từ): *The flight was delayed due to fog.* **be due to + V** = 'theo lịch sẽ'. Nhìn từ đứng sau *due to* để phân biệt."}
+      ]
+    },
+    {
+      "heading": "7. Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "Thấy **tomorrow, next..., soon, in + khoảng thời gian, upcoming** → tìm phương án tương lai (will V, be going to V, hiện tại tiếp diễn).",
+          "**Trước chỗ trống có when / as soon as / once / until / before / after / if / unless** và vế kia có *will* → chọn **hiện tại đơn**, loại *will + V*.",
+          "**at + giờ + tomorrow / this time next...** → *will be + V-ing*.",
+          "**by + mốc tương lai** → *will have + V3* (bài 12).",
+          "Sau **to** của *be scheduled/expected/due/about to* → V nguyên mẫu; kiểm tra chủ động hay bị động."
+        ]},
+        {"t": "example", "en": "Please wait here until the manager comes back.", "vi": "Xin vui lòng đợi ở đây cho đến khi quản lý quay lại.", "note": "until + hiện tại đơn"},
+        {"t": "tip", "text": "Mẹo nhớ: **'Vế có liên từ thì không có will'**. Tìm liên từ trước, sau đó xác định chỗ trống nằm ở vế nào: vế liên từ → hiện tại; vế chính → will."},
+        {"t": "tip", "text": "Bẫy ngược: chỗ trống nằm ở **vế chính** của câu có *when/if + hiện tại đơn*. Lúc này phải chọn **will + V**, đừng chọn hiện tại đơn chỉ vì vế kia dùng hiện tại."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "when + will", "wrong": "When Mr. Kim will return from his trip, we will discuss the proposal.", "right": "When Mr. Kim returns from his trip, we will discuss the proposal.", "why": "Mệnh đề thời gian với when dùng hiện tại đơn thay cho tương lai; will chỉ ở mệnh đề chính."},
+    {"title": "if + will", "wrong": "If the client will accept our offer, we will sign the contract on Friday.", "right": "If the client accepts our offer, we will sign the contract on Friday.", "why": "Mệnh đề điều kiện loại 1 dùng hiện tại đơn, không dùng will."},
+    {"title": "will + dạng động từ sai", "wrong": "The director will attends the conference in Seoul.", "right": "The director will attend the conference in Seoul.", "why": "Sau will luôn là động từ nguyên mẫu, không thêm -s, -ed, -ing hay to."},
+    {"title": "will be + V nguyên mẫu", "wrong": "Our representative will be contact you shortly.", "right": "Our representative will be contacting you shortly.", "why": "Sau will be phải là V-ing (chủ động) hoặc V3 (bị động); ở đây người đại diện thực hiện hành động nên dùng contacting (hoặc đơn giản là will contact)."},
+    {"title": "be scheduled to + V-ing", "wrong": "The new store is scheduled to opening on June 1.", "right": "The new store is scheduled to open on June 1.", "why": "Sau be scheduled to là động từ nguyên mẫu."},
+    {"title": "until / as soon as + will", "wrong": "The store will not reopen until the renovation will be complete.", "right": "The store will not reopen until the renovation is complete.", "why": "until mở đầu mệnh đề thời gian nên dùng hiện tại đơn."},
+    {"title": "Chủ động thay cho bị động trong be expected to", "wrong": "The construction work is expecting to be completed by March.", "right": "The construction work is expected to be completed by March.", "why": "Công trình 'được dự kiến' nên phải dùng bị động is expected."},
+    {"title": "Quên will ở mệnh đề chính", "wrong": "As soon as the parts arrive, we contact you.", "right": "As soon as the parts arrive, we will contact you.", "why": "Chỉ mệnh đề có liên từ mới dùng hiện tại thay tương lai; mệnh đề chính nói về một việc tương lai cụ thể vẫn cần will."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The new branch ___ next month.", "options": ["opened", "will open", "has opened", "was opening"], "answer": 1,
+     "explain": "**next month** là mốc tương lai → **will open**. Ba phương án còn lại đều là thì quá khứ hoặc hiện tại hoàn thành, không đi với next month."},
+    {"type": "mcq", "q": "When Mr. Kim ___ from his trip, we will discuss the proposal.", "options": ["will return", "returned", "returns", "would return"], "answer": 2,
+     "explain": "**When** mở đầu mệnh đề thời gian và vế chính có **will discuss** → dùng hiện tại đơn **returns**. 'will return' là bẫy lớn nhất: mệnh đề thời gian không dùng will."},
+    {"type": "fill", "q": "I will call you as soon as the shipment ___ (arrive).", "answers": ["arrives", "has arrived"],
+     "explain": "**as soon as** mở đầu mệnh đề thời gian nói về tương lai → hiện tại đơn **arrives** (không dùng will arrive). Hiện tại hoàn thành 'has arrived' cũng đúng, nhấn mạnh hàng đã đến xong."},
+    {"type": "mcq", "q": "The projector is not working. Don't worry, I ___ the technician right away.", "options": ["will call", "called", "have called", "was calling"], "answer": 0,
+     "explain": "Quyết định đưa ra ngay lúc nói + **right away** → **will call**. 'called' và 'have called' chỉ việc đã làm, mâu thuẫn với right away (ngay bây giờ sẽ làm)."},
+    {"type": "error", "parts": ["If the client", "will accept our offer,", "we will sign", "the contract on Friday."], "answer": 1, "fix": "accepts our offer,",
+     "explain": "Mệnh đề **If** (điều kiện loại 1) dùng hiện tại đơn: **accepts**; will chỉ ở mệnh đề chính."},
+    {"type": "mcq", "q": "The CEO ___ to speak at the annual shareholders' meeting on May 3.", "options": ["schedules", "is scheduled", "is scheduling", "has scheduled"], "answer": 1,
+     "explain": "Cấu trúc **be scheduled to + V** (được lên lịch): CEO được xếp lịch phát biểu → bị động **is scheduled**. Các dạng chủ động (schedules, is scheduling, has scheduled) cần một tân ngữ chứ không đi thẳng với to speak."},
+    {"type": "fill", "q": "This time tomorrow, Ms. Hall ___ (fly) to Sydney for the conference.", "answers": ["will be flying", "'ll be flying"],
+     "explain": "**This time tomorrow** — một thời điểm cụ thể trong tương lai, hành động đang diễn ra lúc đó → tương lai tiếp diễn: **will be flying**."},
+    {"type": "order", "words": ["about", "meeting", "is", "begin", "the", "to", "board"], "answers": ["The board meeting is about to begin."],
+     "explain": "Cấu trúc be about to + V (sắp sửa): S (The board meeting) + is about to + begin."},
+    {"type": "mcq", "q": "At 10 A.M. tomorrow, the committee ___ the candidates, so please do not disturb them.", "options": ["will be interviewing", "interviewed", "has interviewed", "was interviewing"], "answer": 0,
+     "explain": "**At 10 A.M. tomorrow** là thời điểm cụ thể trong tương lai, việc đang diễn ra lúc đó → **will be interviewing**. 'was interviewing' là bẫy: đúng dạng tiếp diễn nhưng là quá khứ."},
+    {"type": "mcq", "q": "The construction work is ___ to be completed by the end of March.", "options": ["expecting", "expect", "expects", "expected"], "answer": 3,
+     "explain": "Cấu trúc **be expected to + V**: công trình 'được dự kiến' hoàn thành → sau is cần V3 **expected**. 'expecting' là bẫy vì is + V-ing đúng hình thức nhưng sai nghĩa (công trình không thể tự mong đợi)."},
+    {"type": "fill", "q": "The store will not reopen until the renovation ___ (be) complete.", "answers": ["is"],
+     "explain": "**until** mở đầu mệnh đề thời gian, vế chính có will → hiện tại đơn: **is** (không dùng will be)."},
+    {"type": "mcq", "q": "Once the manager ___ the budget, we will order the equipment.", "options": ["will approve", "approved", "is approving", "approves"], "answer": 3,
+     "explain": "**Once** (một khi) mở đầu mệnh đề thời gian, vế chính là **will order** → hiện tại đơn **approves**. 'will approve' sai vì mệnh đề thời gian không dùng will; 'approved' không khớp với will order."},
+    {"type": "error", "parts": ["Next Thursday,", "the president", "is to visiting", "the new plant."], "answer": 2, "fix": "is to visit",
+     "explain": "Cấu trúc **be to + V nguyên mẫu** diễn tả kế hoạch chính thức: **is to visit**, không dùng V-ing sau to."},
+    {"type": "mcq", "q": "The flight to Tokyo ___ at 7:15 tomorrow morning, so we need to be at the airport by 5:30.", "options": ["left", "has left", "leaves", "leaving"], "answer": 2,
+     "explain": "Lịch bay cố định dùng hiện tại đơn dù có **tomorrow morning** → **leaves**. 'left' và 'has left' là việc đã xảy ra; 'leaving' đứng một mình không làm động từ chính."},
+    {"type": "fill", "q": "The new CEO is due ___ (start) work on the first of next month.", "answers": ["to start"],
+     "explain": "Cấu trúc **be due to + V nguyên mẫu** (theo lịch sẽ): is due **to start**."},
+    {"type": "mcq", "q": "The order will not be shipped unless payment ___ by Friday.", "options": ["is received", "will be received", "received", "was received"], "answer": 0,
+     "explain": "**unless** mở đầu mệnh đề điều kiện, vế chính có will → hiện tại đơn; khoản thanh toán 'được nhận' nên là bị động: **is received**. 'will be received' sai vì có will; 'received' là chủ động nên sai nghĩa."},
+    {"type": "order", "words": ["room", "will", "afternoon", "be", "the", "you", "this", "using", "meeting"], "answers": ["Will you be using the meeting room this afternoon?"],
+     "explain": "Câu hỏi tương lai tiếp diễn (hỏi lịch sự về kế hoạch): Will + S (you) + be + V-ing (using) + the meeting room + this afternoon."},
+    {"type": "mcq", "q": "Mr. Ortiz ___ the Berlin office next week; the tickets have already been booked.", "options": ["visited", "visit", "has visited", "is visiting"], "answer": 3,
+     "explain": "**next week** + vé đã đặt → kế hoạch tương lai đã sắp xếp → hiện tại tiếp diễn **is visiting**. 'has visited' và 'visited' là việc đã xảy ra; 'visit' sai với chủ ngữ số ít."},
+    {"type": "fill", "q": "If it ___ (rain) tomorrow, the company picnic will be postponed.", "answers": ["rains"],
+     "explain": "Mệnh đề **If** nói về tương lai (tomorrow), vế chính có will → hiện tại đơn: **rains** (không dùng will rain)."},
+    {"type": "mcq", "q": "Analysts predict that the new model ___ very well next year.", "options": ["sells", "sold", "will sell", "has sold"], "answer": 2,
+     "explain": "**predict that** + **next year** → dự đoán về tương lai → **will sell**. Đây là mệnh đề danh từ sau that (không phải mệnh đề thời gian/điều kiện) nên vẫn dùng will; 'sells' không phù hợp vì đây không phải lịch trình cố định."}
+  ]
+}

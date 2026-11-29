@@ -1,0 +1,159 @@
+{
+  "id": "g12",
+  "order": 12,
+  "group": "Các thì",
+  "title": "Thì quá khứ hoàn thành & tương lai hoàn thành",
+  "summary": "Quá khứ hoàn thành diễn tả việc xảy ra trước một mốc trong quá khứ, tương lai hoàn thành diễn tả việc sẽ xong trước một mốc trong tương lai — chìa khóa là xác định mốc và thì của mệnh đề đi sau by the time.",
+  "sections": [
+    {
+      "heading": "1. Thì quá khứ hoàn thành (Past Perfect)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + had + V3"},
+        {"t": "formula", "text": "Phủ định: S + had not (hadn't) + V3"},
+        {"t": "formula", "text": "Nghi vấn: Had + S + V3 ...?"},
+        {"t": "p", "text": "Quá khứ hoàn thành là 'quá khứ của quá khứ': khi có **hai việc trong quá khứ**, việc xảy ra **trước** dùng *had + V3*, việc xảy ra **sau** dùng quá khứ đơn. *had* dùng cho mọi chủ ngữ."},
+        {"t": "example", "en": "When we arrived at the station, the train had already left.", "vi": "Khi chúng tôi đến ga, tàu đã rời đi rồi.", "note": "tàu rời đi trước (had left), chúng tôi đến sau (arrived)"},
+        {"t": "example", "en": "Mr. Brandt realized that he had left his passport at the hotel.", "vi": "Ông Brandt nhận ra rằng mình đã để quên hộ chiếu ở khách sạn.", "note": "để quên xảy ra trước khi nhận ra"},
+        {"t": "example", "en": "Ms. Aoki had never worked in sales before she joined our firm.", "vi": "Cô Aoki chưa từng làm kinh doanh trước khi gia nhập công ty chúng tôi.", "note": "kinh nghiệm tính đến một mốc quá khứ"},
+        {"t": "warn", "text": "Không dùng quá khứ hoàn thành cho một việc quá khứ đứng một mình. *The company had opened a branch in 2015* (không có mốc quá khứ nào khác) là sai; phải dùng *opened*."}
+      ]
+    },
+    {
+      "heading": "2. Dấu hiệu của quá khứ hoàn thành",
+      "body": [
+        {"t": "table", "head": ["Cấu trúc", "Thì", "Ví dụ"], "rows": [
+          ["By the time + S + V2, ...", "Mệnh đề chính: had + V3", "By the time the manager arrived, the meeting had started."],
+          ["By + mốc quá khứ", "had + V3", "By the end of last year, we had opened ten stores."],
+          ["Before + S + V2, ...", "had + V3 (việc xảy ra trước)", "Before the audit began, the staff had prepared all the files."],
+          ["After + S + had V3, ...", "Mệnh đề chính: V2", "After the auditors had examined the accounts, they wrote their report."],
+          ["When + S + V2, ... already / just", "had + already / just + V3", "When I called, she had just left."],
+          ["S + V2 + that + ...", "had + V3 (việc xảy ra trước lời nói/nhận thức)", "He said that he had sent the file."],
+          ["for + khoảng thời gian + when/before + V2", "had + V3", "She had worked there for 20 years when she retired."]
+        ]},
+        {"t": "example", "en": "By the end of last quarter, the factory had produced 5,000 units.", "vi": "Tính đến cuối quý trước, nhà máy đã sản xuất được 5.000 sản phẩm.", "note": "by + mốc quá khứ → had + V3"},
+        {"t": "example", "en": "The staff had completed the training before the new system was installed.", "vi": "Nhân viên đã hoàn thành khóa đào tạo trước khi hệ thống mới được lắp đặt.", "note": "xong đào tạo trước, lắp đặt sau"},
+        {"t": "tip", "text": "Với **before / after**, thứ tự đã rõ nên tiếng Anh thực tế cũng chấp nhận quá khứ đơn ở cả hai vế (*After he finished, he left*). Nhưng trong TOEIC, khi các phương án có *had + V3* và vế kia ở quá khứ đơn, đó chính là đáp án cho việc xảy ra trước."},
+        {"t": "p", "text": "**Quá khứ hoàn thành tiếp diễn** (*had been + V-ing*) nhấn mạnh quá trình kéo dài liên tục đến một mốc quá khứ:"},
+        {"t": "formula", "text": "S + had been + V-ing + for / since ... + when / before + S + V2"},
+        {"t": "example", "en": "The team had been negotiating for six months when the deal was finally signed.", "vi": "Nhóm đã đàm phán suốt sáu tháng thì thỏa thuận cuối cùng mới được ký.", "note": "quá trình kéo dài đến mốc quá khứ"}
+      ]
+    },
+    {
+      "heading": "3. Thì tương lai hoàn thành (Future Perfect)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + will have + V3"},
+        {"t": "formula", "text": "Phủ định: S + will not (won't) have + V3"},
+        {"t": "formula", "text": "Nghi vấn: Will + S + have + V3 ...?"},
+        {"t": "p", "text": "Tương lai hoàn thành diễn tả việc **sẽ hoàn tất trước một mốc trong tương lai**. Sau *will have* luôn là V3, không đổi theo chủ ngữ (không có *will has*)."},
+        {"t": "table", "head": ["Dấu hiệu", "Ví dụ"], "rows": [
+          ["by + mốc tương lai", "by Friday, by next June, by 2035, by the end of this year, by then"],
+          ["by the time + S + V (hiện tại đơn)", "by the time you return, by the time the meeting ends"],
+          ["by this time next week/month/year", "By this time next year, we will have moved to the new office."],
+          ["before + mốc tương lai / mệnh đề hiện tại đơn", "The work will have finished before the guests arrive."],
+          ["for + khoảng thời gian (tính đến mốc tương lai)", "By next June, she will have worked here for ten years."]
+        ]},
+        {"t": "example", "en": "By the end of this year, the company will have opened twenty new stores.", "vi": "Tính đến cuối năm nay, công ty sẽ mở được hai mươi cửa hàng mới.", "note": "by + mốc tương lai → will have + V3"},
+        {"t": "example", "en": "The shipment will have arrived by the time you return next week.", "vi": "Lô hàng sẽ đến nơi trước khi anh quay về vào tuần sau.", "note": "by the time + hiện tại đơn (return)"},
+        {"t": "p", "text": "**Tương lai hoàn thành tiếp diễn** (*will have been + V-ing*) nhấn mạnh độ dài của một quá trình tính đến mốc tương lai, thường có *for + khoảng thời gian*:"},
+        {"t": "formula", "text": "By + mốc tương lai, S + will have been + V-ing + for + khoảng thời gian"},
+        {"t": "example", "en": "By this time next year, the engineers will have been working on the bridge for five years.", "vi": "Đến thời điểm này năm sau, các kỹ sư sẽ làm việc với cây cầu được năm năm.", "note": "độ dài quá trình tính đến mốc tương lai"}
+      ]
+    },
+    {
+      "heading": "4. by the time — bảng phải thuộc",
+      "body": [
+        {"t": "p", "text": "*by the time* = 'vào lúc / trước khi'. Thì của **mệnh đề by the time** quyết định thì của **mệnh đề chính**:"},
+        {"t": "table", "head": ["Mệnh đề by the time", "Mệnh đề chính", "Ví dụ"], "rows": [
+          ["Quá khứ đơn (V2)", "Quá khứ hoàn thành (had + V3)", "By the time the CEO arrived, we had finished the preparations."],
+          ["Hiện tại đơn (V / V-s) — mang nghĩa tương lai", "Tương lai hoàn thành (will have + V3)", "By the time the CEO arrives, we will have finished the preparations."]
+        ]},
+        {"t": "formula", "text": "By the time + S + V2, S + had + V3"},
+        {"t": "formula", "text": "By the time + S + V(s/es), S + will have + V3"},
+        {"t": "warn", "text": "Sau **by the time** không bao giờ dùng *will*: *By the time the CEO ~~will arrive~~ arrives...* Đây là mệnh đề thời gian nên dùng hiện tại đơn thay cho tương lai."},
+        {"t": "example", "en": "By the time the merger is announced next month, both firms will have informed their staff.", "vi": "Vào lúc vụ sáp nhập được công bố tháng sau, cả hai công ty sẽ đã thông báo cho nhân viên.", "note": "mệnh đề by the time bị động ở hiện tại đơn: is announced"},
+        {"t": "tip", "text": "Đề có thể để trống **một trong hai vế**. Nếu trống vế by the time: nhìn vế chính (had V3 → điền V2; will have V3 → điền hiện tại đơn). Nếu trống vế chính: nhìn động từ sau by the time."}
+      ]
+    },
+    {
+      "heading": "5. Trình tự sự kiện: ba thì hoàn thành",
+      "body": [
+        {"t": "table", "head": ["Thì", "Mốc so sánh", "Công thức", "Ví dụ"], "rows": [
+          ["Quá khứ hoàn thành", "Trước một mốc quá khứ", "had + V3", "By 2020, she had worked here for 5 years."],
+          ["Hiện tại hoàn thành", "Tính đến hiện tại", "have/has + V3", "She has worked here for 5 years (so far)."],
+          ["Tương lai hoàn thành", "Trước một mốc tương lai", "will have + V3", "By 2030, she will have worked here for 15 years."]
+        ]},
+        {"t": "p", "text": "Cách xác định: vẽ trục thời gian, đánh dấu **mốc** (quá khứ / hiện tại / tương lai), rồi hỏi 'việc cần chia xảy ra trước mốc đó hay không?'."},
+        {"t": "example", "en": "Ms. Novak had worked for the company for 20 years when she retired in 2019.", "vi": "Bà Novak đã làm cho công ty được 20 năm khi bà nghỉ hưu năm 2019.", "note": "mốc quá khứ: retired in 2019"},
+        {"t": "example", "en": "When I asked about the agenda, the secretary said she had already sent it.", "vi": "Khi tôi hỏi về chương trình họp, thư ký nói cô ấy đã gửi nó rồi.", "note": "gửi xảy ra trước khi nói (said)"},
+        {"t": "warn", "text": "Dạng bị động: *had been + V3* và *will have been + V3*. Ví dụ: *The order will have been shipped by Friday* (đơn hàng sẽ đã được gửi đi trước thứ Sáu)."}
+      ]
+    },
+    {
+      "heading": "6. Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "Thấy **by + mốc thời gian**: mốc ở tương lai → *will have + V3*; mốc ở quá khứ → *had + V3*.",
+          "Thấy **by the time**: xem động từ ngay sau nó. V2 → vế chính *had + V3*; hiện tại đơn → vế chính *will have + V3*.",
+          "Câu có **hai động từ quá khứ**: việc nào xảy ra trước → *had + V3*.",
+          "Kiểm tra V3 bất quy tắc: *had gone* (không phải *had went*), *had written, had chosen, had begun*.",
+          "Kiểm tra chủ động/bị động: chủ ngữ là vật chịu tác động → *had been + V3 / will have been + V3*."
+        ]},
+        {"t": "example", "en": "By next June, Ms. Lopez will have worked here for ten years.", "vi": "Đến tháng Sáu tới, cô Lopez sẽ làm ở đây được mười năm.", "note": "by next June + for ten years → will have worked"},
+        {"t": "tip", "text": "Bẫy phổ biến nhất: thấy *by next month / by the end of the year* mà chọn **will + V**. Hãy nhớ: **by + mốc tương lai** gần như luôn gọi *will have + V3* khi phương án này có mặt."},
+        {"t": "tip", "text": "Phân biệt **by** (trước hoặc đúng mốc — việc hoàn tất) với **until** (kéo dài liên tục đến mốc): *We will have finished by Friday* nhưng *We will work until Friday*."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "by the time + will", "wrong": "By the time the CEO will arrive, we will have finished the preparations.", "right": "By the time the CEO arrives, we will have finished the preparations.", "why": "Mệnh đề thời gian sau by the time dùng hiện tại đơn thay cho tương lai, không dùng will."},
+    {"title": "by + mốc tương lai + will V", "wrong": "By next June, Ms. Lopez will work here for ten years.", "right": "By next June, Ms. Lopez will have worked here for ten years.", "why": "by + mốc tương lai diễn tả việc hoàn tất/tính đến mốc đó nên dùng tương lai hoàn thành."},
+    {"title": "by the time + quá khứ nhưng vế chính sai thì", "wrong": "By the time the manager arrived, the meeting has already started.", "right": "By the time the manager arrived, the meeting had already started.", "why": "Mốc so sánh là quá khứ (arrived) nên việc xảy ra trước đó phải ở quá khứ hoàn thành, không phải hiện tại hoàn thành."},
+    {"title": "had + V2", "wrong": "The client had went to another supplier before we sent our quotation.", "right": "The client had gone to another supplier before we sent our quotation.", "why": "Sau had phải là quá khứ phân từ (V3): go – went – gone."},
+    {"title": "Quá khứ hoàn thành cho việc đứng một mình", "wrong": "The company had opened its first store in 2015.", "right": "The company opened its first store in 2015.", "why": "Không có mốc quá khứ nào khác để so sánh nên chỉ dùng quá khứ đơn."},
+    {"title": "by + mốc quá khứ + hiện tại hoàn thành", "wrong": "By the end of last quarter, the factory has produced 5,000 units.", "right": "By the end of last quarter, the factory had produced 5,000 units.", "why": "Mốc 'the end of last quarter' nằm trong quá khứ nên dùng quá khứ hoàn thành."},
+    {"title": "Thiếu had cho việc xảy ra trước", "wrong": "When we got to the front desk, the courier already left.", "right": "When we got to the front desk, the courier had already left.", "why": "Người giao hàng rời đi trước khi chúng tôi đến nên cần quá khứ hoàn thành; already là dấu hiệu việc đã xong trước mốc đó."},
+    {"title": "will have + V nguyên mẫu / will has", "wrong": "By Friday, the team will have complete the report.", "right": "By Friday, the team will have completed the report.", "why": "Sau will have phải là V3; và luôn là have, không bao giờ là has."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "By the time the manager arrived, the meeting ___.", "options": ["already starts", "had already started", "has already started", "will have already started"], "answer": 1,
+     "explain": "**By the time + quá khứ đơn (arrived)** → vế chính dùng quá khứ hoàn thành **had already started**. 'has already started' lấy hiện tại làm mốc; 'will have already started' chỉ dùng khi sau by the time là hiện tại đơn."},
+    {"type": "mcq", "q": "By next June, Ms. Lopez ___ here for ten years.", "options": ["will work", "has worked", "had worked", "will have worked"], "answer": 3,
+     "explain": "**By next June** (mốc tương lai) + **for ten years** → tương lai hoàn thành **will have worked**. 'will work' là bẫy vì thấy next; 'has worked' tính đến hiện tại; 'had worked' tính đến mốc quá khứ."},
+    {"type": "fill", "q": "The courier ___ (already/leave) when we brought the parcel to the front desk.", "answers": ["had already left"],
+     "explain": "Mốc quá khứ là **when we brought**; người giao hàng đã đi trước đó (already) → quá khứ hoàn thành: **had already left**."},
+    {"type": "mcq", "q": "By the time you ___ this letter, I will have left for London.", "options": ["receive", "will receive", "received", "had received"], "answer": 0,
+     "explain": "Vế chính là **will have left** (tương lai hoàn thành) → mệnh đề by the time dùng hiện tại đơn **receive**. 'will receive' sai vì mệnh đề thời gian không dùng will; 'received' chỉ đi với vế chính had + V3."},
+    {"type": "mcq", "q": "After the auditors ___ the accounts, they wrote their report.", "options": ["have examined", "examine", "had examined", "will have examined"], "answer": 2,
+     "explain": "Vế chính ở quá khứ đơn (**wrote**); việc kiểm tra xảy ra trước đó (After) → quá khứ hoàn thành **had examined**. 'have examined' và 'examine' là thì hiện tại, không khớp với wrote."},
+    {"type": "fill", "q": "By the end of this year, the company ___ (open) twenty new stores.", "answers": ["will have opened", "'ll have opened"],
+     "explain": "**By the end of this year** là mốc tương lai → tương lai hoàn thành: **will have opened**."},
+    {"type": "error", "parts": ["We will have finished", "the preparations", "by the time", "the CEO will arrive."], "answer": 3, "fix": "the CEO arrives.",
+     "explain": "Sau **by the time** là mệnh đề thời gian → dùng hiện tại đơn **arrives** thay cho will arrive."},
+    {"type": "mcq", "q": "Mr. Brandt realized that he ___ his passport at the hotel.", "options": ["leaves", "has left", "had left", "will have left"], "answer": 2,
+     "explain": "**realized** là mốc quá khứ; việc để quên xảy ra trước khi nhận ra → **had left**. 'has left' là bẫy: hiện tại hoàn thành lấy hiện tại làm mốc, không khớp với realized."},
+    {"type": "order", "words": ["before", "had", "software", "she", "used", "the", "never"], "answers": ["She had never used the software before."],
+     "explain": "Quá khứ hoàn thành với never: S (She) + had + never + V3 (used) + tân ngữ (the software) + before."},
+    {"type": "mcq", "q": "The factory ___ 5,000 units by the end of last quarter.", "options": ["has produced", "had produced", "will have produced", "produces"], "answer": 1,
+     "explain": "**by the end of last quarter** — mốc nằm trong quá khứ → quá khứ hoàn thành **had produced**. 'will have produced' chỉ dùng khi mốc ở tương lai; 'has produced' tính đến hiện tại."},
+    {"type": "mcq", "q": "By 2035, the firm ___ its carbon emissions by half.", "options": ["will have cut", "had cut", "has cut", "cuts"], "answer": 0,
+     "explain": "**By 2035** là mốc tương lai → tương lai hoàn thành **will have cut** (cut – cut – cut). 'had cut' dùng cho mốc quá khứ; 'has cut' tính đến hiện tại."},
+    {"type": "fill", "q": "When Ms. Aoki joined the firm, she ___ (never/work) in sales before.", "answers": ["had never worked", "'d never worked"],
+     "explain": "Mốc quá khứ **joined**; kinh nghiệm tính đến trước mốc đó (before) → quá khứ hoàn thành: **had never worked**."},
+    {"type": "mcq", "q": "The shipment ___ by the time you return from your trip next week.", "options": ["had arrived", "arrived", "has arrived", "will have arrived"], "answer": 3,
+     "explain": "**by the time you return** — động từ return ở hiện tại đơn mang nghĩa tương lai (next week) → vế chính **will have arrived**. 'had arrived' chỉ dùng khi sau by the time là quá khứ đơn."},
+    {"type": "error", "parts": ["The client", "had went", "to another supplier", "before we sent our quotation."], "answer": 1, "fix": "had gone",
+     "explain": "Sau **had** phải là quá khứ phân từ: go – went – **gone** → had gone."},
+    {"type": "fill", "q": "By the time the conference ends next Friday, the speakers ___ (give) more than forty talks.", "answers": ["will have given", "'ll have given"],
+     "explain": "**By the time + hiện tại đơn (ends)** với mốc tương lai next Friday → tương lai hoàn thành: **will have given** (give – gave – given)."},
+    {"type": "mcq", "q": "Ms. Novak ___ for the company for 20 years when she retired in 2019.", "options": ["had worked", "has worked", "will have worked", "works"], "answer": 0,
+     "explain": "Mốc quá khứ **when she retired in 2019**; 20 năm làm việc tính đến trước mốc đó → **had worked**. 'has worked' là bẫy vì thấy for 20 years, nhưng bà đã nghỉ hưu nên không kéo dài đến hiện tại."},
+    {"type": "order", "words": ["lobby", "the", "by", "will", "finished", "builders", "friday", "have", "the"], "answers": ["Will the builders have finished the lobby by Friday?"],
+     "explain": "Câu hỏi tương lai hoàn thành: Will + S (the builders) + have + V3 (finished) + tân ngữ (the lobby) + by Friday."},
+    {"type": "mcq", "q": "By this time next year, the engineers ___ on the bridge for five years.", "options": ["had been working", "have been working", "will have been working", "are working"], "answer": 2,
+     "explain": "**By this time next year** (mốc tương lai) + **for five years** → tương lai hoàn thành tiếp diễn **will have been working**. 'have been working' tính đến hiện tại; 'had been working' tính đến mốc quá khứ."},
+    {"type": "fill", "q": "When I asked about the agenda, the secretary said she ___ (already/send) it.", "answers": ["had already sent", "'d already sent"],
+     "explain": "Động từ tường thuật **said** ở quá khứ; việc gửi xảy ra trước lúc nói (already) → quá khứ hoàn thành: **had already sent**."},
+    {"type": "mcq", "q": "By the time the merger ___ next month, both firms will have informed their staff.", "options": ["will be announced", "is announced", "was announced", "had been announced"], "answer": 1,
+     "explain": "Vế chính **will have informed** → sau by the time dùng hiện tại đơn; vụ sáp nhập 'được công bố' nên là bị động: **is announced**. 'will be announced' là bẫy vì thấy next month, nhưng mệnh đề thời gian không dùng will."}
+  ]
+}

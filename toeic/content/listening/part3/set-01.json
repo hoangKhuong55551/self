@@ -1,0 +1,154 @@
+{
+  "id": "l3-01",
+  "part": 3,
+  "title": "Bộ 1 · Cơ bản",
+  "groups": [
+    {
+      "title": "Đặt lại lịch giao hàng",
+      "audio": [
+        {"s": "W", "text": "Hello, Brightway Furniture. How can I help you?"},
+        {"s": "M", "text": "Hi, this is Daniel Reyes. I ordered a desk last week, and it's supposed to arrive tomorrow morning. The problem is, I've just been asked to attend a training session, so nobody will be at my apartment."},
+        {"s": "W", "text": "I see. We could deliver on Thursday afternoon or Saturday morning instead. Which one suits you?"},
+        {"s": "M", "text": "Saturday morning would be perfect. Is there an extra fee for changing the date?"},
+        {"s": "W", "text": "Not at all. I'll update the order now. You'll get a text message with the new time slot within an hour."},
+        {"s": "M", "text": "Great. And could the driver call me when he's about ten minutes away?"},
+        {"s": "W", "text": "Certainly. I'll add a note for him."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the man calling?",
+          "options": ["To order a new desk", "To reschedule a delivery", "To sign up for a training session", "To complain about a damaged item"],
+          "answer": 1,
+          "explain": "Người đàn ông nói bàn sẽ đến “tomorrow morning” nhưng “nobody will be at my apartment”, rồi hỏi về việc “changing the date”. Đổi ngày giao hàng = “reschedule a delivery”. Bẫy: “order a new desk” – ông ấy đã đặt bàn từ tuần trước (“I ordered a desk last week”), cuộc gọi này không phải để đặt hàng; “training session” chỉ là lý do ông vắng nhà.",
+          "tag": "gist"
+        },
+        {
+          "q": "When will the item be delivered?",
+          "options": ["Tomorrow morning", "Thursday afternoon", "Friday evening", "Saturday morning"],
+          "answer": 3,
+          "explain": "Nhân viên đưa ra hai lựa chọn “Thursday afternoon or Saturday morning”, và người đàn ông trả lời “Saturday morning would be perfect”. Bẫy: “Tomorrow morning” là lịch giao ban đầu đã bị đổi; “Thursday afternoon” có được nhắc tới nhưng ông không chọn. Phải nghe đến câu trả lời của người đàn ông mới biết đáp án.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will the man receive within an hour?",
+          "options": ["A confirmation by text", "A phone call from the driver", "A refund for the fee", "A training schedule"],
+          "answer": 0,
+          "explain": "Người phụ nữ nói: “You'll get a text message with the new time slot within an hour.” Tin nhắn báo khung giờ mới chính là “a confirmation by text”. Bẫy: “a phone call from the driver” – tài xế sẽ gọi khi còn cách khoảng mười phút (“when he's about ten minutes away”), tức là vào ngày giao hàng chứ không phải trong vòng một giờ tới.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Máy in bị kẹt giấy",
+      "audio": [
+        {"s": "M", "text": "Hi, Sandra. Do you know why the printer on our floor isn't working? I've sent the sales report three times, and nothing comes out."},
+        {"s": "W", "text": "Oh, it's been showing a paper jam message since this morning. I opened the tray, but I couldn't find anything stuck inside."},
+        {"s": "M", "text": "That's a pity. I need twenty copies for the two o'clock client meeting."},
+        {"s": "W", "text": "Well, the one in accounting was just serviced last week."},
+        {"s": "M", "text": "Good idea. I'll go down there right now. Should someone report the problem here?"},
+        {"s": "W", "text": "I already e-mailed the technician. He said he'd stop by after lunch."}
+      ],
+      "questions": [
+        {
+          "q": "What problem are the speakers discussing?",
+          "options": ["A report contains errors", "A client meeting was canceled", "A machine is out of order", "Some supplies were not delivered"],
+          "answer": 2,
+          "explain": "Ngay câu đầu: “Do you know why the printer on our floor isn't working?” – máy in không hoạt động = “a machine is out of order”. Bẫy: “a report contains errors” dùng lại từ “report”, nhưng bản báo cáo không sai gì cả, chỉ là không in ra được (“nothing comes out”). Cuộc họp với khách vẫn diễn ra lúc hai giờ.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the woman say, \"the one in accounting was just serviced last week\"?",
+          "options": ["To suggest using another printer", "To explain why a technician is late", "To complain about a repair cost", "To recommend a repair company"],
+          "answer": 0,
+          "explain": "Người đàn ông vừa nói anh cần hai mươi bản cho cuộc họp; người phụ nữ đáp rằng máy ở phòng kế toán mới được bảo dưỡng (“serviced”), ý là máy đó đang chạy tốt, hãy dùng nó. Phản ứng của người đàn ông xác nhận điều này: “Good idea. I'll go down there right now.” Bẫy: “recommend a repair company” bám vào từ “serviced”, nhưng cô không hề giới thiệu công ty sửa chữa nào.",
+          "tag": "intention"
+        },
+        {
+          "q": "What has the woman already done?",
+          "options": ["Printed twenty copies", "Rescheduled a meeting", "Replaced a paper tray", "Contacted a technician"],
+          "answer": 3,
+          "explain": "Câu cuối: “I already e-mailed the technician.” Gửi e-mail cho kỹ thuật viên = “contacted a technician”. Bẫy: “replaced a paper tray” – cô chỉ mở khay ra xem (“I opened the tray”), không thay khay; “twenty copies” là số bản người đàn ông cần in, chưa ai in cả.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Tổ chức tiệc nghỉ hưu cho đồng nghiệp",
+      "audio": [
+        {"s": "W", "text": "Tom, Kevin, do you have a minute? I'd like to talk about Ms. Alvarez's retirement party next Friday."},
+        {"s": "M", "text": "Sure. Have you booked a place yet?"},
+        {"s": "W", "text": "Not yet. I was thinking about the Italian restaurant across the street, but it only seats thirty people."},
+        {"s": "M2", "text": "That won't be enough. Almost fifty people have said they're coming. Why don't we use the conference room on the fifth floor and order catering?"},
+        {"s": "M", "text": "I like that. It's free, and nobody has to travel."},
+        {"s": "W", "text": "OK, let's do that. Kevin, could you call a few catering companies and compare prices?"},
+        {"s": "M2", "text": "No problem. I'll get some quotes this afternoon."},
+        {"s": "M", "text": "And I'll collect money for the gift."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers planning?",
+          "options": ["A lunch with clients", "A celebration for a retiring coworker", "The opening of a restaurant", "A training conference"],
+          "answer": 1,
+          "explain": "Người phụ nữ mở đầu: “I'd like to talk about Ms. Alvarez's retirement party next Friday.” “Retirement party” được diễn đạt lại thành “a celebration for a retiring coworker”. Bẫy: “a training conference” dùng lại từ “conference”, nhưng “conference room” chỉ là nơi tổ chức tiệc; “restaurant” là địa điểm được cân nhắc rồi bỏ.",
+          "tag": "gist"
+        },
+        {
+          "q": "What problem does the woman mention about the restaurant?",
+          "options": ["It is too expensive", "It is far from the office", "It is too small", "It is closed on Fridays"],
+          "answer": 2,
+          "explain": "“…the Italian restaurant across the street, but it only seats thirty people”, trong khi gần năm mươi người sẽ đến (“Almost fifty people”). Chỉ đủ chỗ cho 30 người = “too small”. Bẫy: “far from the office” sai vì nhà hàng ở ngay “across the street”; giá cả của nhà hàng không hề được nhắc đến (từ “free” là nói về phòng họp).",
+          "tag": "detail"
+        },
+        {
+          "q": "What will Kevin do this afternoon?",
+          "options": ["Request price estimates", "Collect money from coworkers", "Reserve a conference room", "Buy a gift"],
+          "answer": 0,
+          "explain": "Người phụ nữ nhờ: “Kevin, could you call a few catering companies and compare prices?” và Kevin đáp: “I'll get some quotes this afternoon.” “Quotes” (báo giá) = “price estimates”. Bẫy: “collect money” là việc của người đàn ông còn lại, Tom (“And I'll collect money for the gift”) – câu hỏi có ba người nói nên phải nghe rõ ai nhận việc gì.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Đăng ký lớp học ở phòng tập",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Lakeside Fitness Center — Evening Classes",
+          "text": "Class | Day | Time | Instructor\nYoga | Monday | 6:00 P.M. | Priya\nSwimming | Tuesday | 7:00 P.M. | Marco\nDance | Wednesday | 6:30 P.M. | Elena\nCycling | Thursday | 7:30 P.M. | Jun"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Welcome to Lakeside Fitness Center. What can I do for you?"},
+        {"s": "W", "text": "Hi, I became a member last month, and I'd like to join one of your evening classes. I finish work at six thirty, so I can't get here before seven."},
+        {"s": "M", "text": "OK, here's the schedule. That leaves you two choices."},
+        {"s": "W", "text": "Hmm, I hurt my knee recently, so cycling is probably not a good idea. I'll take the other one."},
+        {"s": "M", "text": "Good choice. It's a popular class, though, so you should register today. It's ten dollars a month for members."},
+        {"s": "W", "text": "That's fine. Can I pay by credit card?"},
+        {"s": "M", "text": "Of course. Let me just get the registration form from the office."}
+      ],
+      "questions": [
+        {
+          "q": "Where does the conversation take place?",
+          "options": ["At a doctor's office", "At a bicycle shop", "At a bank", "At a fitness center"],
+          "answer": 3,
+          "explain": "Người đàn ông chào: “Welcome to Lakeside Fitness Center”, và người phụ nữ muốn tham gia “one of your evening classes”. Bẫy: “a doctor's office” bám vào chi tiết “I hurt my knee”, “a bicycle shop” bám vào “cycling”, “a bank” bám vào “credit card” – đều là từ có nghe thấy nhưng không phải nơi diễn ra hội thoại.",
+          "tag": "gist"
+        },
+        {
+          "q": "Look at the graphic. Who will be the woman's instructor?",
+          "options": ["Priya", "Marco", "Elena", "Jun"],
+          "answer": 1,
+          "explain": "Người phụ nữ nói “I can't get here before seven”, nên chỉ còn hai lớp bắt đầu từ 7 giờ trở đi: Swimming (7:00) và Cycling (7:30) – đúng như lời người đàn ông “That leaves you two choices”. Cô loại lớp đạp xe vì đau đầu gối (“cycling is probably not a good idea. I'll take the other one”), vậy cô học Swimming, và bảng cho biết giáo viên lớp này là Marco. Bẫy: “Jun” dạy Cycling – lớp cô vừa từ chối.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will the man probably do next?",
+          "options": ["Process a card payment", "Call an instructor", "Bring a document", "Show the woman the pool"],
+          "answer": 2,
+          "explain": "Câu cuối: “Let me just get the registration form from the office.” “Registration form” (phiếu đăng ký) được nói khái quát thành “a document”. Bẫy: “process a card payment” – cô có hỏi trả bằng thẻ, nhưng việc người đàn ông làm ngay bây giờ là đi lấy phiếu đăng ký trước.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Lịch sử làm bài TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">🕘 Lịch sử làm bài</h2>
+    <p class="text-muted mb-0 small">Mọi lần làm bài đều được lưu để bạn xem lại lời giải.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-sm {% if not kind %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'toeic:history' %}">Tất cả</a>
+    <a class="btn btn-sm {% if kind == 'test' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?kind=test">Đề thi</a>
+    <a class="btn btn-sm {% if kind == 'listening' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?kind=listening">Nghe</a>
+    <a class="btn btn-sm {% if kind == 'reading' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?kind=reading">Đọc</a>
+    <a class="btn btn-sm {% if kind == 'grammar' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?kind=grammar">Ngữ pháp</a>
+    <a class="btn btn-sm {% if kind == 'vocab' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?kind=vocab">Từ vựng</a>
+</div>
+
+<div class="card"><div class="card-body">
+    {% for a in page %}
+    {% include 'toeic/partials/attempt_row.html' %}
+    {% empty %}
+    <p class="text-muted small mb-0">Chưa có lần làm bài nào ở mục này.</p>
+    {% endfor %}
+</div></div>
+
+{% if page.paginator.num_pages > 1 %}
+<nav class="d-flex justify-content-between align-items-center mt-3">
+    {% if page.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?kind={{ kind }}&page={{ page.previous_page_number }}">← Mới hơn</a>{% else %}<span></span>{% endif %}
+    <span class="small text-dim">Trang {{ page.number }}/{{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn btn-sm btn-outline-secondary" href="?kind={{ kind }}&page={{ page.next_page_number }}">Cũ hơn →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

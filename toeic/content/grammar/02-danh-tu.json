@@ -1,0 +1,199 @@
+{
+  "id": "g02",
+  "order": 2,
+  "group": "Từ loại & cấu trúc câu",
+  "title": "Danh từ",
+  "summary": "Nhận diện vị trí và hậu tố của danh từ, phân biệt danh từ đếm được – không đếm được, danh từ chỉ người – chỉ vật, danh từ ghép và sở hữu cách trong đề TOEIC.",
+  "sections": [
+    {
+      "heading": "Vị trí và chức năng của danh từ",
+      "body": [
+        {"t": "p", "text": "Danh từ làm chủ ngữ, tân ngữ của động từ, tân ngữ của giới từ hoặc bổ ngữ. Trong Part 5, bạn nhận ra chỗ trống cần danh từ nhờ các từ đứng ngay trước nó."},
+        {"t": "table", "head": ["Dấu hiệu đứng trước chỗ trống", "Ví dụ"], "rows": [
+          ["Mạo từ a / an / the", "the **agreement**, an **increase**"],
+          ["Tính từ sở hữu: my, your, his, her, its, our, their", "your **cooperation**"],
+          ["Sở hữu cách 's", "the manager's **approval**"],
+          ["Tính từ", "a careful **analysis**"],
+          ["Giới từ", "in **accordance** with, for **reference**"],
+          ["Lượng từ / từ chỉ định: some, many, each, this, these", "many **applicants**, this **proposal**"],
+          ["Ngoại động từ (cần tân ngữ)", "to request **permission**"]
+        ]},
+        {"t": "formula", "text": "(mạo từ / sở hữu) + (trạng từ) + (tính từ) + DANH TỪ + (cụm giới từ)"},
+        {"t": "example", "en": "We appreciate your prompt response to our inquiry.", "vi": "Chúng tôi cảm ơn sự hồi đáp nhanh chóng của quý vị đối với thắc mắc của chúng tôi.", "note": "your + tính từ prompt + danh từ response"},
+        {"t": "tip", "text": "Thấy **mạo từ/sở hữu ___ giới từ** (ví dụ: the ___ of, your ___ in) thì gần như chắc chắn điền danh từ."}
+      ]
+    },
+    {
+      "heading": "Danh từ đếm được và không đếm được",
+      "body": [
+        {"t": "table", "head": ["Tiêu chí", "Đếm được", "Không đếm được"], "rows": [
+          ["Số ít / số nhiều", "Có cả hai: a report, two reports", "Chỉ có một dạng, không thêm -s: information"],
+          ["a / an", "Dùng được với số ít: a desk", "Không dùng (viết an equipment là sai)"],
+          ["Đứng một mình không có từ hạn định", "Số ít **không được** đứng một mình; số nhiều thì được", "Được: We need information."],
+          ["Lượng từ", "many, few, a few, several, a number of", "much, little, a little, an amount of, a great deal of"],
+          ["Động từ", "Số ít hoặc số nhiều", "Luôn số ít: The equipment **is** new."]
+        ]},
+        {"t": "p", "text": "Những danh từ **không đếm được** xuất hiện nhiều nhất trong TOEIC (nhiều từ trong số này lại đếm được trong tiếng Việt, nên rất dễ sai):"},
+        {"t": "list", "items": [
+          "**Đồ vật nói chung:** equipment, furniture, machinery, luggage, baggage, merchandise, stationery, software, clothing, mail, cash",
+          "**Thông tin – ý kiến:** information, advice, feedback, news, knowledge, research, evidence",
+          "**Khái niệm – hoạt động:** access, permission, progress, work, traffic, advertising, funding, training, assistance, consent"
+        ]},
+        {"t": "table", "head": ["Không đếm được", "Từ đếm được có nghĩa tương ứng"], "rows": [
+          ["equipment", "a device, a tool"],
+          ["machinery", "a machine"],
+          ["furniture", "a chair, a desk"],
+          ["luggage / baggage", "a suitcase, a bag"],
+          ["advice", "a suggestion, a recommendation, a tip"],
+          ["information", "a detail, a fact"],
+          ["work", "a job, a task"],
+          ["permission", "a permit"],
+          ["advertising", "an advertisement"],
+          ["merchandise", "a product, an item"],
+          ["mail", "a letter, a package"],
+          ["funding", "a fund, a grant"]
+        ]},
+        {"t": "example", "en": "The laboratory purchased new equipment last month.", "vi": "Phòng thí nghiệm đã mua thiết bị mới vào tháng trước.", "note": "không viết equipments hay a new equipment"},
+        {"t": "example", "en": "She gave me two pieces of advice.", "vi": "Cô ấy cho tôi hai lời khuyên.", "note": "muốn đếm danh từ không đếm được, dùng a piece of / an item of"},
+        {"t": "warn", "text": "Danh từ đếm được **số ít** không bao giờ đứng trơ trọi. Câu như 'We hired consultant' là sai — phải là a consultant, the consultant hoặc consultants. Đây là manh mối để loại phương án trong Part 5."}
+      ]
+    },
+    {
+      "heading": "Hậu tố của danh từ",
+      "body": [
+        {"t": "table", "head": ["Hậu tố", "Ví dụ"], "rows": [
+          ["-tion / -sion", "production, promotion, decision, extension"],
+          ["-ment", "agreement, payment, requirement, shipment"],
+          ["-ance / -ence", "performance, maintenance, attendance, preference"],
+          ["-ness", "awareness, effectiveness, willingness"],
+          ["-ity / -ty", "ability, security, productivity, safety"],
+          ["-al", "approval, proposal, renewal, arrival, removal, withdrawal"],
+          ["-ure", "departure, failure, procedure, signature"],
+          ["-th", "growth, length, strength"],
+          ["-ship", "membership, partnership, leadership"],
+          ["-cy", "accuracy, efficiency, policy, vacancy"],
+          ["-ing", "training, opening, meeting, funding, seating"],
+          ["-er / -or / -ant / -ent / -ee / -ist (chỉ người)", "employer, supervisor, applicant, resident, employee, analyst"]
+        ]},
+        {"t": "warn", "text": "Một số danh từ có đuôi trông giống tính từ. Đuôi **-al**: proposal, approval, renewal, arrival, rental, referral, potential, professional, individual. Đuôi **-ive**: representative, alternative, objective, initiative, executive, incentive, perspective. Đừng loại chúng chỉ vì 'đuôi tính từ'."},
+        {"t": "example", "en": "The board gave its approval for the new initiative.", "vi": "Hội đồng quản trị đã chấp thuận sáng kiến mới.", "note": "approval và initiative đều là danh từ"}
+      ]
+    },
+    {
+      "heading": "Danh từ chỉ người và danh từ chỉ vật / sự việc",
+      "body": [
+        {"t": "p", "text": "Rất nhiều câu Part 5 đưa ra **hai danh từ cùng gốc** trong bốn phương án. Khi đó phải xét nghĩa và xét mạo từ, số ít/số nhiều."},
+        {"t": "table", "head": ["Chỉ người", "Chỉ vật / sự việc"], "rows": [
+          ["applicant (ứng viên)", "application (đơn xin, sự ứng dụng)"],
+          ["employer / employee", "employment (việc làm)"],
+          ["consultant", "consultation (sự tư vấn)"],
+          ["attendee (người dự), attendant (người phục vụ)", "attendance (sự có mặt)"],
+          ["supervisor", "supervision (sự giám sát)"],
+          ["participant", "participation (sự tham gia)"],
+          ["accountant", "accounting (ngành kế toán), account (tài khoản)"],
+          ["assistant", "assistance (sự hỗ trợ)"],
+          ["competitor", "competition (sự cạnh tranh, cuộc thi)"],
+          ["distributor", "distribution (sự phân phối)"],
+          ["manufacturer", "manufacturing (ngành sản xuất)"],
+          ["analyst", "analysis (bản phân tích)"],
+          ["subscriber", "subscription (sự đăng ký dài hạn)"],
+          ["investor", "investment (khoản đầu tư)"],
+          ["resident", "residence (nơi cư trú)"],
+          ["representative", "representation (sự đại diện)"]
+        ]},
+        {"t": "example", "en": "Participation in the workshop is limited to thirty people.", "vi": "Số người tham gia hội thảo được giới hạn ở ba mươi người.", "note": "không có mạo từ và động từ số ít is → danh từ không đếm được participation, không phải participant"},
+        {"t": "tip", "text": "Danh từ chỉ người là danh từ **đếm được**: số ít phải có a/an/the, nếu không thì phải ở số nhiều. Vì vậy khi chỗ trống **không có mạo từ** và phương án chỉ người lại ở **số ít** → loại ngay."}
+      ]
+    },
+    {
+      "heading": "Danh từ ghép (danh từ + danh từ)",
+      "body": [
+        {"t": "p", "text": "Trong danh từ ghép, danh từ thứ nhất đóng vai trò như tính từ, cho biết **loại** của danh từ thứ hai. Phải học thuộc các cụm phổ biến vì đề thi thường cho một tính từ cùng gốc làm bẫy."},
+        {"t": "formula", "text": "Danh từ 1 (thường ở số ít) + Danh từ 2 (danh từ chính, thêm -s khi ở số nhiều)"},
+        {"t": "table", "head": ["Danh từ ghép", "Nghĩa"], "rows": [
+          ["sales representative", "nhân viên kinh doanh"],
+          ["customer satisfaction", "sự hài lòng của khách hàng"],
+          ["application form", "mẫu đơn"],
+          ["safety regulations / safety inspection", "quy định an toàn / kiểm tra an toàn"],
+          ["job opening / job description", "vị trí tuyển dụng / bản mô tả công việc"],
+          ["expiration date", "ngày hết hạn"],
+          ["assembly line", "dây chuyền lắp ráp"],
+          ["office supplies", "văn phòng phẩm"],
+          ["performance evaluation", "đánh giá hiệu quả làm việc"],
+          ["retail price / price reduction", "giá bán lẻ / sự giảm giá"],
+          ["registration fee", "phí đăng ký"],
+          ["return policy", "chính sách đổi trả"],
+          ["quality control", "kiểm soát chất lượng"],
+          ["travel arrangements", "việc thu xếp chuyến đi"],
+          ["confirmation number", "mã xác nhận"],
+          ["replacement part", "linh kiện thay thế"],
+          ["delivery schedule", "lịch giao hàng"],
+          ["keynote speaker", "diễn giả chính"]
+        ]},
+        {"t": "p", "text": "Một số danh từ thứ nhất **luôn có -s**: sales department, savings account, customs office, awards ceremony, earnings report, benefits package, electronics store, sports complex."},
+        {"t": "example", "en": "Please fill out two application forms.", "vi": "Vui lòng điền hai mẫu đơn.", "note": "số nhiều chỉ thêm vào danh từ chính forms"},
+        {"t": "warn", "text": "Số từ trước danh từ, nối bằng gạch ngang, không thêm -s: a **three-day** conference, a **ten-page** report, a **five-year** contract."}
+      ]
+    },
+    {
+      "heading": "Sở hữu cách",
+      "body": [
+        {"t": "table", "head": ["Trường hợp", "Cách viết", "Ví dụ"], "rows": [
+          ["Danh từ số ít", "thêm 's", "the manager's office"],
+          ["Danh từ số nhiều tận cùng -s", "chỉ thêm '", "the employees' lounge"],
+          ["Danh từ số nhiều bất quy tắc", "thêm 's", "the children's menu, women's clothing"],
+          ["Tổ chức, địa điểm", "'s hoặc of", "the company's policy / the policy of the company"],
+          ["Thời gian, khoảng thời gian", "'s hoặc s'", "today's meeting, a week's notice, two weeks' notice"],
+          ["Vật vô tri", "thường dùng of", "the end of the month, the top of the page"]
+        ]},
+        {"t": "example", "en": "Ms. Park's presentation impressed the clients.", "vi": "Bài thuyết trình của cô Park đã gây ấn tượng với khách hàng."},
+        {"t": "example", "en": "Tenants must give one month's notice before moving out.", "vi": "Người thuê phải báo trước một tháng trước khi chuyển đi."},
+        {"t": "warn", "text": "Sau sở hữu cách 's luôn là **danh từ**: the director's **decision** (không phải decide hay decisive). Và không dùng mạo từ trước danh từ đã có sở hữu cách của tên riêng: Mr. Kim's office (viết the Mr. Kim's office là sai)."},
+        {"t": "tip", "text": "Phân biệt: **its** là tính từ sở hữu (the company and its staff); **it's** = it is / it has."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Mỗi đề Part 5 thường có 3–5 câu mà đáp án là danh từ. Có ba kiểu hỏi chính và cách xử lý nhanh như sau."},
+        {"t": "list", "items": [
+          "**Kiểu 1 – Chọn từ loại:** bốn phương án là danh từ, động từ, tính từ, trạng từ cùng gốc. Nhìn từ đứng trước chỗ trống (mạo từ, sở hữu, tính từ, giới từ) → chọn danh từ.",
+          "**Kiểu 2 – Hai danh từ cùng gốc (người / vật):** kiểm tra mạo từ và động từ trước. Không có mạo từ + danh từ chỉ người số ít → sai. Sau đó mới xét nghĩa: người thì 'được phỏng vấn, được thuê', đơn từ thì 'được nộp, được xử lý'.",
+          "**Kiểu 3 – Số ít hay số nhiều:** nhìn từ hạn định (a, each, every, this → số ít; many, several, these, a number of, one of the → số nhiều) và nhìn động từ (is/has hay are/have).",
+          "**Danh từ ghép:** nếu trước chỗ trống đã là một danh từ và sau chỗ trống là động từ → chỗ trống thường là danh từ chính của một danh từ ghép (customer ___ is → satisfaction)."
+        ]},
+        {"t": "tip", "text": "Khi phân vân giữa danh từ và V-ing sau mạo từ: nếu có danh từ thường (the **development** of) thì ưu tiên danh từ thường; V-ing chỉ dùng khi sau nó có tân ngữ trực tiếp và không có mạo từ (by **developing** new products)."},
+        {"t": "warn", "text": "Thấy **-s** ở cuối các từ equipment, information, advice, furniture, luggage, baggage, machinery, merchandise, feedback, research → phương án đó chắc chắn sai."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Thêm -s hoặc a/an cho danh từ không đếm được", "wrong": "The factory bought a new equipment and received many informations.", "right": "The factory bought new equipment and received a lot of information.", "why": "equipment và information không đếm được: không có dạng số nhiều, không đi với a/an và không dùng với many."},
+    {"title": "Nhầm danh từ chỉ người với danh từ chỉ vật", "wrong": "Please submit your applicant by May 5.", "right": "Please submit your application by May 5.", "why": "Thứ được nộp là đơn (application), không phải ứng viên (applicant). Hai từ cùng gốc nhưng nghĩa khác hẳn."},
+    {"title": "Danh từ đếm được số ít đứng một mình", "wrong": "The firm is looking for experienced accountant.", "right": "The firm is looking for an experienced accountant.", "why": "accountant là danh từ đếm được số ít nên phải có a/an/the hoặc chuyển sang số nhiều accountants."},
+    {"title": "Thêm -s cho danh từ thứ nhất của danh từ ghép", "wrong": "Customers satisfaction is our priority, so please fill out the applications form.", "right": "Customer satisfaction is our priority, so please fill out the application form.", "why": "Danh từ thứ nhất trong danh từ ghép đóng vai trò như tính từ nên thường ở số ít (trừ các ngoại lệ như sales, savings, customs)."},
+    {"title": "Dùng tính từ thay cho danh từ trong danh từ ghép", "wrong": "All workers must follow the safe regulations.", "right": "All workers must follow the safety regulations.", "why": "safety regulations (quy định về an toàn) là danh từ ghép cố định. safe regulations sẽ có nghĩa 'những quy định an toàn, không nguy hiểm' – sai ý."},
+    {"title": "Quên dấu sở hữu với khoảng thời gian", "wrong": "Employees must give two weeks notice.", "right": "Employees must give two weeks' notice.", "why": "Khoảng thời gian bổ nghĩa cho danh từ theo quan hệ sở hữu: one week's notice, two weeks' notice."},
+    {"title": "Sau one of the dùng danh từ số ít", "wrong": "She is one of the most trusted sales representative.", "right": "She is one of the most trusted sales representatives.", "why": "one of the + danh từ số nhiều (một trong số những...). Động từ theo sau thì chia số ít theo one."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "Please send us more ___ about the training program.", "options": ["informations", "information", "inform", "informative"], "answer": 1, "explain": "Sau more và trước giới từ about cần danh từ làm tân ngữ của send. **information** là danh từ không đếm được nên không có dạng informations. inform là động từ, informative là tính từ."},
+    {"type": "mcq", "q": "The ___ for the manager position must be submitted by Friday.", "options": ["applicant", "apply", "applied", "application"], "answer": 3, "explain": "Sau The cần danh từ làm chủ ngữ. Thứ 'được nộp' (must be submitted) là đơn xin việc → **application**. applicant (ứng viên) cũng là danh từ nhưng người thì không thể 'được nộp'."},
+    {"type": "fill", "q": "The hotel received many ___ (complain) about the noise.", "answers": ["complaints"], "explain": "Sau many cần danh từ đếm được số nhiều. Danh từ của complain là complaint → **complaints**."},
+    {"type": "mcq", "q": "All ___ must show their badges at the entrance.", "options": ["visitors", "visitor", "visit", "visiting"], "answer": 0, "explain": "Chủ ngữ phải là người (show their badges) và ở số nhiều vì đi với All và their → **visitors**. visitor số ít không hợp với All ... their; visit là sự việc, không thể xuất trình thẻ."},
+    {"type": "order", "words": ["manager's", "on", "the", "is", "second", "the", "office", "floor"], "answers": ["The manager's office is on the second floor."], "explain": "Sở hữu cách đứng trước danh từ: The manager's office (chủ ngữ) + is + on the second floor (cụm giới từ chỉ nơi chốn)."},
+    {"type": "mcq", "q": "The factory installed new ___ to speed up production.", "options": ["machine", "machineries", "machinery", "machinist"], "answer": 2, "explain": "Sau tính từ new và không có mạo từ → cần danh từ không đếm được hoặc số nhiều. **machinery** (máy móc nói chung) không đếm được nên đúng. machine và machinist là danh từ đếm được số ít nên phải có a/the; machineries sai vì machinery không có số nhiều."},
+    {"type": "fill", "q": "We appreciate your ___ (assist) with the annual audit.", "answers": ["assistance"], "explain": "Sau tính từ sở hữu your cần danh từ. Ở đây nói về sự giúp đỡ → **assistance**. assistant (người trợ lý) không hợp nghĩa với appreciate ... with the audit."},
+    {"type": "mcq", "q": "Ms. Kim gave me several useful ___ on how to negotiate with suppliers.", "options": ["advice", "advices", "suggestion", "suggestions"], "answer": 3, "explain": "several chỉ đi với danh từ đếm được số nhiều → **suggestions**. advice hợp nghĩa nhưng không đếm được nên không đi với several và không có dạng advices; suggestion đang ở số ít."},
+    {"type": "error", "parts": ["The hotel provides", "free transportation", "and stores guests'", "luggages at no charge."], "answer": 3, "fix": "luggage at no charge.", "explain": "luggage là danh từ không đếm được nên không thêm -s. Sửa thành **luggage**. (guests' là sở hữu cách của danh từ số nhiều, viết đúng.)"},
+    {"type": "mcq", "q": "Customer ___ is the top priority of our service team.", "options": ["satisfy", "satisfied", "satisfaction", "satisfactory"], "answer": 2, "explain": "Chỗ trống đứng sau danh từ Customer và trước động từ is → cần danh từ chính của danh từ ghép: **customer satisfaction** (sự hài lòng của khách hàng). satisfied và satisfactory là tính từ, không làm chủ ngữ của is được."},
+    {"type": "fill", "q": "Employees must give two ___ (week) notice before resigning.", "answers": ["weeks'", "weeks’"], "explain": "Khoảng thời gian đứng trước danh từ theo quan hệ sở hữu. Số nhiều tận cùng bằng -s chỉ thêm dấu nháy: **two weeks' notice** (báo trước hai tuần). Với số ít: one week's notice."},
+    {"type": "mcq", "q": "The firm is seeking an experienced ___ to manage its tax filings.", "options": ["accountant", "accounting", "account", "accountable"], "answer": 0, "explain": "Sau an experienced cần danh từ đếm được số ít chỉ người, vì người này sẽ quản lý hồ sơ thuế → **accountant** (kế toán viên). accounting là ngành kế toán (không đếm được, không đi với an); account là tài khoản; accountable là tính từ."},
+    {"type": "order", "words": ["the", "sales", "representative", "will", "visit", "the", "factory", "tomorrow"], "answers": ["The sales representative will visit the factory tomorrow.", "Tomorrow the sales representative will visit the factory."], "explain": "sales representative là danh từ ghép (nhân viên kinh doanh) làm chủ ngữ: The sales representative + will visit + the factory + tomorrow. Trạng từ thời gian tomorrow cũng có thể đặt ở đầu câu."},
+    {"type": "mcq", "q": "___ in the workshop is limited to thirty people.", "options": ["Participant", "Participate", "Participants", "Participation"], "answer": 3, "explain": "Chủ ngữ không có mạo từ và đi với động từ số ít is → cần danh từ không đếm được **Participation** (sự tham gia). Participant là danh từ đếm được số ít nên phải có mạo từ; Participants là số nhiều, không đi với is; Participate là động từ."},
+    {"type": "error", "parts": ["The supplier", "delivered all of", "the equipments", "ahead of schedule."], "answer": 2, "fix": "the equipment", "explain": "equipment là danh từ không đếm được, không có dạng số nhiều. Sửa thành **the equipment**."},
+    {"type": "mcq", "q": "The ___ of the lease must be requested at least one month before it expires.", "options": ["renew", "renewal", "renewable", "renewed"], "answer": 1, "explain": "Giữa The và of cần danh từ → **renewal** (sự gia hạn). Đuôi -al ở đây là đuôi danh từ (giống approval, proposal). renewable có đuôi -able là tính từ; renew là động từ; renewed là phân từ."},
+    {"type": "fill", "q": "There are three job ___ (open) in the finance department.", "answers": ["openings"], "explain": "job opening là danh từ ghép nghĩa là vị trí đang tuyển. Sau three phải ở số nhiều, và số nhiều thêm vào danh từ chính → **openings**."},
+    {"type": "mcq", "q": "Ms. Ito is one of the company's most trusted sales ___.", "options": ["represent", "representation", "representatives", "representative"], "answer": 2, "explain": "Cấu trúc one of + danh từ số nhiều, và danh từ ghép sales representative chỉ người → **representatives**. representative số ít là bẫy vì chủ ngữ Ms. Ito là một người, nhưng sau one of the... luôn là số nhiều. representation (sự đại diện) không chỉ người."}
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "l3-03",
+  "part": 3,
+  "title": "Bộ 3 · Trung bình",
+  "groups": [
+    {
+      "title": "Đổi chuyến bay bị hủy",
+      "audio": [
+        {"s": "M", "text": "Excuse me, I was booked on the 9:40 flight to Denver, but the board says it's been canceled."},
+        {"s": "W", "text": "Yes, I'm sorry, sir. There's a mechanical issue with the aircraft. I can put you on the next direct flight, which leaves at 2:15."},
+        {"s": "M", "text": "That's too late. I'm giving a presentation at a trade show at three o'clock."},
+        {"s": "W", "text": "Let me see what else there is. There's an 11:05 flight with a short stop in Salt Lake City. It lands in Denver at 1:50."},
+        {"s": "M", "text": "I'll take that one. Will my checked bag be transferred automatically?"},
+        {"s": "W", "text": "It will. And because of the inconvenience, here's a voucher for the airport café."},
+        {"s": "M", "text": "Thanks. Which gate do I go to?"},
+        {"s": "W", "text": "Gate 22. Boarding starts in forty minutes."}
+      ],
+      "questions": [
+        {
+          "q": "Why was the man's flight canceled?",
+          "options": ["The plane has a technical problem", "The weather is bad in Denver", "A crew member is absent", "Too few tickets were sold"],
+          "answer": 0,
+          "explain": "Nhân viên giải thích: “There's a mechanical issue with the aircraft.” “Mechanical issue” = “technical problem”, “aircraft” = “plane”. Các phương án còn lại (thời tiết, phi hành đoàn, số vé) đều là lý do hủy chuyến thường gặp nhưng không được nói đến trong bài.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why does the man turn down the 2:15 flight?",
+          "options": ["It is not a direct flight", "It costs more than his original ticket", "He would miss a work commitment", "He has to pick up a checked bag"],
+          "answer": 2,
+          "explain": "“That's too late. I'm giving a presentation at a trade show at three o'clock.” Bay lúc 2:15 thì không kịp buổi thuyết trình lúc ba giờ – “a presentation at a trade show” được khái quát thành “a work commitment”. Bẫy: “It is not a direct flight” ngược với bài: chuyến 2:15 chính là chuyến bay thẳng (“the next direct flight”), còn chuyến ông chọn mới là chuyến có điểm dừng.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman give the man?",
+          "options": ["A refund for his ticket", "A coupon for refreshments", "A baggage claim tag", "A pass to a trade show"],
+          "answer": 1,
+          "explain": "“…because of the inconvenience, here's a voucher for the airport café.” “Voucher” = “coupon”, và phiếu dùng ở quán cà phê tức là để mua đồ ăn uống (“refreshments”). Bẫy: “a baggage claim tag” bám vào câu hỏi về “checked bag”, nhưng nhân viên chỉ nói hành lý sẽ tự động được chuyển, không đưa thẻ nào.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Góp ý bản thiết kế trang chủ",
+      "audio": [
+        {"s": "W", "text": "Raj, did you get a chance to look at the new homepage design the agency sent over?"},
+        {"s": "M", "text": "I did. The layout's much cleaner than the old one, and the product photos really stand out."},
+        {"s": "W", "text": "I agree. But I showed it to the client this morning, and she thinks the font is too small for mobile screens."},
+        {"s": "M", "text": "Hmm. Most of their customers shop on their phones."},
+        {"s": "W", "text": "Exactly. So I'd like the agency to send a revised version before we meet her again on Monday."},
+        {"s": "M", "text": "That's tight. They usually need a week for revisions."},
+        {"s": "W", "text": "I know, but it's a minor change. Could you give them a call and explain the situation?"},
+        {"s": "M", "text": "Sure. I'll call as soon as I finish this budget summary."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers mainly discussing?",
+          "options": ["A product photo shoot", "A mobile phone purchase", "A marketing budget", "A Web page design"],
+          "answer": 3,
+          "explain": "Câu mở đầu nêu chủ đề: “the new homepage design the agency sent over”, và cả bài xoay quanh bố cục, cỡ chữ, bản chỉnh sửa. “Homepage” = “Web page”. Bẫy: “a marketing budget” bám vào “budget summary” ở câu cuối – đó chỉ là việc người đàn ông đang làm dở; “product photos” là một chi tiết của bản thiết kế, không ai bàn chuyện chụp ảnh.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the man say, \"Most of their customers shop on their phones\"?",
+          "options": ["To recommend developing a new product", "To acknowledge that a concern is reasonable", "To disagree with the client's opinion", "To explain why sales have increased"],
+          "answer": 1,
+          "explain": "Khách hàng chê “the font is too small for mobile screens”. Người đàn ông nói thêm rằng phần lớn người mua dùng điện thoại – tức là lời chê đó đáng được xem trọng. Người phụ nữ đáp “Exactly”, xác nhận hai người cùng quan điểm. Bẫy: “disagree with the client's opinion” ngược hẳn với ngữ cảnh: câu nói này ủng hộ ý kiến của khách chứ không phản đối.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the woman ask the man to do?",
+          "options": ["Meet a client on Monday", "Finish a budget summary", "Contact a design agency", "Take new product photographs"],
+          "answer": 2,
+          "explain": "“Could you give them a call and explain the situation?” – “them” là “the agency” vừa được nhắc ở câu trước, nên việc được nhờ là “contact a design agency”. Bẫy: “finish a budget summary” là việc người đàn ông tự nói mình sẽ làm xong trước khi gọi, không phải điều người phụ nữ yêu cầu.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Sửa máy điều hòa phòng họp",
+      "audio": [
+        {"s": "W", "text": "Thanks for coming so quickly. The air conditioner in this meeting room has been leaking water since yesterday."},
+        {"s": "M", "text": "Let me take a look. Ah, the drain pipe is blocked. I can clear it today, but the filter also needs replacing, and I don't have that model in my van."},
+        {"s": "W", "text": "How long will it take to get one?"},
+        {"s": "M", "text": "I'll have to order it from the manufacturer. About three business days."},
+        {"s": "W", "text": "I see. Oh, Victor, weren't you planning to use this room on Thursday?"},
+        {"s": "M2", "text": "Yes, for the new employee orientation. But I can move it to the cafeteria. It holds more people anyway."},
+        {"s": "W", "text": "Great. Then please go ahead and order the part."},
+        {"s": "M", "text": "Will do. I'll e-mail you a cost estimate tonight."}
+      ],
+      "questions": [
+        {
+          "q": "Who most likely is the first man?",
+          "options": ["A new employee", "A cafeteria manager", "A repair technician", "A delivery driver"],
+          "answer": 2,
+          "explain": "Người đàn ông thứ nhất kiểm tra máy điều hòa, tìm ra nguyên nhân (“the drain pipe is blocked”), nói “I can clear it today” và sẽ gửi “a cost estimate” – đó là công việc của thợ sửa chữa. Bẫy: “a delivery driver” bám vào từ “van”, nhưng chiếc xe đó là xe chở đồ nghề của thợ; “a new employee” bám vào “new employee orientation” do Victor nhắc.",
+          "tag": "inference"
+        },
+        {
+          "q": "Why is the first man unable to finish the job today?",
+          "options": ["He needs a part that he does not have", "He has another appointment", "The room is being used", "The manufacturer is closed"],
+          "answer": 0,
+          "explain": "“…the filter also needs replacing, and I don't have that model in my van.” Anh phải đặt bộ lọc từ nhà sản xuất, mất khoảng ba ngày làm việc. Không có sẵn bộ lọc = “needs a part that he does not have”. Bẫy: “the manufacturer is closed” dùng lại từ “manufacturer”, nhưng bài chỉ nói phải đặt hàng từ nhà sản xuất, không nói họ đóng cửa.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does Victor say he will do?",
+          "options": ["Postpone an orientation until next week", "Order a replacement filter", "Send a cost estimate", "Hold an event in a different place"],
+          "answer": 3,
+          "explain": "Victor nói: “…for the new employee orientation. But I can move it to the cafeteria.” Chuyển buổi định hướng sang nhà ăn = “hold an event in a different place”. Bẫy: “postpone an orientation” – anh đổi địa điểm chứ không đổi ngày; còn đặt bộ lọc và gửi báo giá là việc của người thợ.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Đặt phòng họp cho đoàn khách",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Meeting Room Bookings — Tuesday",
+          "text": "Room | Capacity | Booked\nMaple | 6 people | 9:00–11:00\nCedar | 10 people | 1:00–3:00\nBirch | 12 people | 9:00–12:00\nWillow | 20 people | Not booked"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Angela, I need a meeting room for Tuesday morning. The team from the Osaka office is visiting, and I'd like to walk them through the new inventory software."},
+        {"s": "W", "text": "How many people will there be?"},
+        {"s": "M", "text": "Eight, including me. We'd start at nine thirty and finish by eleven."},
+        {"s": "W", "text": "Let me pull up the bookings. Well, Willow is open all day, but it's far too big for eight, and the director may want it at short notice. There's only one other room that's free then and large enough."},
+        {"s": "M", "text": "I'll take that one. Does it have a projector?"},
+        {"s": "W", "text": "It does, but the remote control is missing. I'll ask the facilities team to bring a spare one."},
+        {"s": "M", "text": "Thanks. I'll send the visitors the room details now."}
+      ],
+      "questions": [
+        {
+          "q": "Why does the man need a meeting room?",
+          "options": ["To interview job candidates", "To demonstrate a computer program to visitors", "To hold a video conference with Osaka", "To count some inventory"],
+          "answer": 1,
+          "explain": "“The team from the Osaka office is visiting, and I'd like to walk them through the new inventory software.” “Walk someone through” = hướng dẫn từng bước, “software” = “a computer program”. Bẫy: “a video conference with Osaka” – nhóm Osaka sẽ đến tận nơi (“is visiting”), không họp trực tuyến; “count some inventory” chỉ mượn từ “inventory” trong tên phần mềm.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Which room will the man use?",
+          "options": ["Maple", "Birch", "Willow", "Cedar"],
+          "answer": 3,
+          "explain": "Người đàn ông cần phòng cho tám người, từ 9:30 đến 11:00 sáng thứ Ba. Người phụ nữ loại Willow (“far too big”) và nói chỉ còn một phòng “free then and large enough”. Theo bảng: Maple chỉ chứa 6 người và đã kín 9:00–11:00; Birch kín 9:00–12:00; Cedar chứa 10 người và chỉ bận buổi chiều (1:00–3:00). Vậy đó là Cedar. Bẫy: “Birch” đủ rộng nhưng trùng giờ.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the woman say she will do?",
+          "options": ["Request a piece of equipment", "Send room details to the visitors", "Speak to the director", "Repair a projector"],
+          "answer": 0,
+          "explain": "“…the remote control is missing. I'll ask the facilities team to bring a spare one.” Nhờ mang điều khiển dự phòng đến = “request a piece of equipment”. Bẫy: “send room details to the visitors” là việc người đàn ông nói mình sẽ làm; máy chiếu không hỏng nên không có chuyện “repair a projector”.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

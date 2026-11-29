@@ -1,0 +1,182 @@
+{
+  "id": "g08",
+  "order": 8,
+  "group": "Từ loại & cấu trúc câu",
+  "title": "Dạng từ (word form) — chiến thuật Part 5",
+  "summary": "Quy trình từng bước để chọn danh từ, động từ, tính từ hay trạng từ dựa vào vị trí và hậu tố, giúp giải câu hỏi dạng từ ở Part 5 trong 15 giây mà không cần dịch.",
+  "sections": [
+    {
+      "heading": "Nhận diện câu hỏi dạng từ",
+      "body": [
+        {"t": "p", "text": "Câu hỏi dạng từ (word form) là câu mà **bốn phương án có chung một gốc từ**, chỉ khác đuôi. Mỗi đề Part 5 có khoảng 8–10 câu loại này trên tổng số 30 câu — nhóm câu hỏi lớn nhất và dễ lấy điểm nhất."},
+        {"t": "table", "head": ["Bộ bốn phương án điển hình", "Động từ", "Danh từ", "Tính từ", "Trạng từ"], "rows": [
+          ["Gốc compete", "compete", "competition", "competitive", "competitively"],
+          ["Gốc succeed", "succeed", "success", "successful", "successfully"],
+          ["Gốc decide", "decide", "decision", "decisive", "decisively"],
+          ["Gốc rely", "rely", "reliability", "reliable", "reliably"],
+          ["Gốc efficient", "(không có)", "efficiency", "efficient", "efficiently"]
+        ]},
+        {"t": "p", "text": "Các biến thể khác: hai danh từ (applicant / application), hai tính từ (-ed / -ing), các dạng động từ (to V / V-ing / V-ed), hoặc dạng so sánh (more efficient). Dù biến thể nào, cách làm vẫn là: **xác định vị trí trước, xét nghĩa sau**."},
+        {"t": "tip", "text": "Luôn liếc qua bốn phương án **trước khi đọc câu**. Nếu thấy cùng gốc từ, bạn chỉ cần đọc 2–3 từ quanh chỗ trống chứ không cần đọc cả câu."}
+      ]
+    },
+    {
+      "heading": "Quy trình 4 bước",
+      "body": [
+        {"t": "list", "items": [
+          "**Bước 1 – Phân loại phương án.** Gắn nhãn nhanh cho từng phương án bằng hậu tố: N (danh từ), V (động từ), Adj (tính từ), Adv (trạng từ).",
+          "**Bước 2 – Nhìn từ ngay TRƯỚC và ngay SAU chỗ trống.** Đây là bước quyết định 80% số câu. Ví dụ: the ___ of → N; be ___ adj → Adv; a ___ noun → Adj.",
+          "**Bước 3 – Nếu chưa rõ, tìm động từ chính của câu.** Câu đã có động từ chia chưa? Đã đủ S + V + O chưa? Đủ rồi → Adv; thiếu V → động từ chia; thiếu S/O → N; thiếu bổ ngữ → Adj.",
+          "**Bước 4 – Còn hai phương án cùng từ loại → xét nghĩa và chi tiết.** Danh từ người hay vật, số ít hay số nhiều, -ed hay -ing, chủ động hay bị động."
+        ]},
+        {"t": "formula", "text": "Phương án cùng gốc → nhìn trước & sau chỗ trống → xác định từ loại → (nếu cần) xét nghĩa"},
+        {"t": "example", "en": "The company hired a ___ consultant to improve sales. → professional", "vi": "Công ty đã thuê một chuyên gia tư vấn chuyên nghiệp để cải thiện doanh số.", "note": "trước là mạo từ a, sau là danh từ consultant → tính từ"},
+        {"t": "example", "en": "The manager ___ approved the request. → quickly", "vi": "Người quản lý đã nhanh chóng phê duyệt yêu cầu.", "note": "giữa chủ ngữ và động từ chia, câu đã đủ thành phần → trạng từ"}
+      ]
+    },
+    {
+      "heading": "Vị trí của danh từ và động từ",
+      "body": [
+        {"t": "table", "head": ["Dấu hiệu", "Từ loại", "Ví dụ"], "rows": [
+          ["a / an / the ___ (of / giới từ / động từ)", "Danh từ", "the **construction** of the bridge"],
+          ["my / your / its / their / Mr. Kim's ___", "Danh từ", "thank you for your **cooperation**"],
+          ["tính từ ___ (không còn danh từ phía sau)", "Danh từ", "after careful **consideration**"],
+          ["giới từ ___ (không có tân ngữ phía sau)", "Danh từ", "in **compliance** with, for **reference**"],
+          ["ngoại động từ ___", "Danh từ (tân ngữ)", "demonstrate **proficiency** in"],
+          ["danh từ ___ + động từ (danh từ ghép)", "Danh từ", "customer **satisfaction** is"],
+          ["chủ ngữ ___ (+ tân ngữ), câu chưa có động từ chia", "Động từ đã chia", "The firm **provides** legal advice."],
+          ["can / will / must / should / may ___", "Động từ nguyên mẫu", "We must **simplify** the process."],
+          ["to ___ (chỉ mục đích, sau want / need / plan / decide)", "Động từ nguyên mẫu", "We need to **simplify** it."],
+          ["Please ___ ; đầu câu mệnh lệnh", "Động từ nguyên mẫu", "Please **confirm** your attendance."],
+          ["have / has / had ___", "Quá khứ phân từ", "has **increased**"],
+          ["be ___ + by / không có tân ngữ", "Quá khứ phân từ (bị động)", "was **approved** by the board"],
+          ["be ___ + tân ngữ", "V-ing (tiếp diễn)", "is **reviewing** the proposal"]
+        ]},
+        {"t": "example", "en": "After careful consideration, the board decided to postpone the merger.", "vi": "Sau khi cân nhắc kỹ lưỡng, hội đồng quản trị quyết định hoãn vụ sáp nhập.", "note": "giới từ + tính từ + danh từ"},
+        {"t": "warn", "text": "Giới từ + ___ + **tân ngữ** thì chọn V-ing chứ không chọn danh từ: by **reducing** costs, before **signing** the contract. Giới từ + ___ + **of** thì chọn danh từ: the **reduction** of costs."}
+      ]
+    },
+    {
+      "heading": "Vị trí của tính từ và trạng từ",
+      "body": [
+        {"t": "table", "head": ["Dấu hiệu", "Từ loại", "Ví dụ"], "rows": [
+          ["a / an / the / sở hữu ___ danh từ", "Tính từ", "an **impressive** speech"],
+          ["be / become / remain / seem / stay ___ (hết câu hoặc + giới từ)", "Tính từ", "is **responsible** for"],
+          ["make / keep / find / consider + tân ngữ ___", "Tính từ", "keep costs **low**"],
+          ["very / so / too / quite / extremely ___ (không có danh từ sau)", "Tính từ hoặc trạng từ (tùy động từ)", "is very **useful** / works very **efficiently**"],
+          ["the most ___ + danh từ; more ___ than (sau be)", "Tính từ", "the most **creative** entry"],
+          ["chủ ngữ ___ động từ", "Trạng từ", "The manager **quickly** approved it."],
+          ["have ___ p.p. / be ___ p.p. / be ___ V-ing / will ___ V", "Trạng từ", "has been **warmly** welcomed"],
+          ["S + V (+ O) ___ (cuối câu, câu đã đủ)", "Trạng từ", "increased **significantly**"],
+          ["be ___ tính từ; a ___ tính từ + danh từ", "Trạng từ", "**reasonably** priced laptops"],
+          ["___ , S + V (đầu câu)", "Trạng từ", "**Fortunately**, no one was hurt."],
+          ["___ + con số", "Trạng từ", "**approximately** 50 people"]
+        ]},
+        {"t": "example", "en": "The factory's output has increased significantly over the past six months.", "vi": "Sản lượng của nhà máy đã tăng đáng kể trong sáu tháng qua.", "note": "increase là nội động từ, câu đã đủ → trạng từ"},
+        {"t": "example", "en": "The reasonably priced laptops sold out within hours.", "vi": "Những chiếc máy tính xách tay có giá hợp lý đã bán hết trong vòng vài giờ.", "note": "bổ nghĩa cho phân từ priced → trạng từ, không phải tính từ reasonable"},
+        {"t": "tip", "text": "Phép thử cuối cùng: **che chỗ trống**. Câu vẫn đúng ngữ pháp → trạng từ (hoặc tính từ nếu ngay sau là danh từ). Câu bị thiếu → danh từ, động từ hoặc tính từ bổ ngữ."}
+      ]
+    },
+    {
+      "heading": "Bảng hậu tố nhận diện từ loại",
+      "body": [
+        {"t": "table", "head": ["Từ loại", "Hậu tố", "Ví dụ"], "rows": [
+          ["Danh từ", "-tion / -sion, -ment, -ness, -ity, -ance / -ence, -cy, -ure, -ship, -th, -ism", "expansion, shipment, awareness, capacity, assistance, accuracy, failure, growth"],
+          ["Danh từ chỉ người", "-er / -or, -ant / -ent, -ee, -ist, -ian", "supplier, inspector, applicant, attendee, specialist, technician"],
+          ["Động từ", "-ize / -ise, -ify, -ate, -en", "organize, finalize, simplify, notify, evaluate, widen, strengthen"],
+          ["Tính từ", "-able / -ible, -al, -ful, -less, -ive, -ous, -ic, -ary, -ant / -ent", "affordable, seasonal, careful, effective, various, specific, necessary, efficient"],
+          ["Trạng từ", "tính từ + -ly", "carefully, effectively, efficiently, necessarily"]
+        ]},
+        {"t": "p", "text": "Những hậu tố **đánh lừa** cần nhớ:"},
+        {"t": "table", "head": ["Hậu tố", "Thường là", "Nhưng những từ này lại là"], "rows": [
+          ["-al", "tính từ (financial)", "danh từ: approval, proposal, renewal, arrival, removal, rental, referral, potential, professional, individual"],
+          ["-ive", "tính từ (effective)", "danh từ: representative, alternative, objective, initiative, executive, incentive, perspective"],
+          ["-ly", "trạng từ (quickly)", "tính từ: friendly, costly, timely, likely, lively, orderly, elderly"],
+          ["-ant / -ent", "tính từ (important)", "danh từ: applicant, consultant, assistant, accountant, resident, client"],
+          ["-ing", "động từ dạng V-ing", "danh từ: opening, training, meeting, funding, seating, housing, pricing, marketing"],
+          ["-ed", "động từ quá khứ", "tính từ: experienced, qualified, detailed, limited, skilled"],
+          ["-ate", "động từ (evaluate)", "tính từ: accurate, adequate, appropriate, separate, moderate; danh từ: candidate, certificate, estimate"],
+          ["-en", "động từ (widen)", "phân từ / tính từ: written, broken, hidden"]
+        ]},
+        {"t": "warn", "text": "Một số từ giữ nguyên dạng cho nhiều từ loại: **increase, decrease, request, change, offer, review, purchase, estimate, delay, visit, schedule** vừa là danh từ vừa là động từ. Khi đó phải dựa vào vị trí chứ không dựa được vào hậu tố."}
+      ]
+    },
+    {
+      "heading": "Những vị trí dễ nhầm",
+      "body": [
+        {"t": "table", "head": ["Vị trí", "Dễ chọn nhầm", "Đáp án đúng và lý do"], "rows": [
+          ["be ___ p.p. (was ___ damaged)", "tính từ", "**Trạng từ**: was **severely** damaged – bổ nghĩa cho phân từ"],
+          ["be ___ (+ for/to/of...)", "trạng từ", "**Tính từ**: is **responsible** for – bổ ngữ sau be"],
+          ["a ___ + danh từ", "trạng từ", "**Tính từ**: a **successful** launch; hoặc **danh từ** nếu là danh từ ghép: a **safety** inspection"],
+          ["a ___ + tính từ + danh từ", "tính từ", "**Trạng từ**: a **highly** competitive market"],
+          ["V + tân ngữ ___", "tính từ", "**Trạng từ**: handle complaints **professionally** (trừ make / keep / find / consider + O + tính từ)"],
+          ["nội động từ ___ (rise, fall, arrive, work, grow)", "tính từ / danh từ", "**Trạng từ**: prices rose **sharply**"],
+          ["work / worked ___ with", "close", "**closely**: work closely with = hợp tác chặt chẽ"],
+          ["giới từ ___ + danh từ", "trạng từ", "**Tính từ**: with **great** care; in a **timely** manner"],
+          ["giới từ ___ + the + danh từ", "danh từ", "**V-ing**: by **reducing** the costs"],
+          ["sở hữu ___ + giới từ", "tính từ", "**Danh từ**: her **appreciation** for the team"],
+          ["one of the ___", "số ít", "**Danh từ số nhiều**: one of the **representatives**"],
+          ["It is ___ that / to V", "trạng từ", "**Tính từ**: It is **important** to check; It is **necessary** that"]
+        ]},
+        {"t": "example", "en": "The marketing team worked closely with the designers on the new logo.", "vi": "Nhóm tiếp thị đã phối hợp chặt chẽ với các nhà thiết kế cho logo mới."},
+        {"t": "example", "en": "The CEO expressed her appreciation for the team's hard work.", "vi": "Giám đốc điều hành bày tỏ sự cảm kích đối với nỗ lực của cả nhóm.", "note": "sau tính từ sở hữu her → danh từ appreciation, không phải tính từ appreciative"},
+        {"t": "example", "en": "Ms. Wong is directly responsible for the annual shareholders' meeting.", "vi": "Cô Wong chịu trách nhiệm trực tiếp về cuộc họp cổ đông thường niên.", "note": "be + trạng từ + tính từ"},
+        {"t": "warn", "text": "Sau **be** có thể là tính từ **hoặc** danh từ. Chọn danh từ khi chủ ngữ và bổ ngữ là một (Ms. Lee is a **consultant**; Safety is our **priority**) và thường có mạo từ/sở hữu đứng trước. Nếu không có mạo từ và nghĩa là mô tả tính chất → tính từ."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Tóm tắt toàn bộ bài học thành một bảng tra nhanh. Hãy luyện đến mức nhìn thấy mẫu là bật ra đáp án."},
+        {"t": "table", "head": ["Nhìn thấy", "Chọn"], "rows": [
+          ["the / a / my / tính từ ___ of / giới từ / động từ", "Danh từ"],
+          ["a / the ___ danh từ", "Tính từ"],
+          ["be / become / remain / seem ___ .", "Tính từ"],
+          ["be ___ tính từ / p.p.; have ___ p.p.; will ___ V", "Trạng từ"],
+          ["S ___ V; S + V + O ___ .", "Trạng từ"],
+          ["will / can / must / to ___", "Động từ nguyên mẫu"],
+          ["S ___ O (câu chưa có động từ chia)", "Động từ đã chia"],
+          ["giới từ ___ + tân ngữ", "V-ing"]
+        ]},
+        {"t": "list", "items": [
+          "**Thời gian:** 10–15 giây cho mỗi câu dạng từ. Làm hết các câu dạng từ và giới từ trước, để dành thời gian cho câu từ vựng và Part 7.",
+          "**Không dịch cả câu** khi phương án cùng gốc. Chỉ dịch khi còn hai phương án cùng từ loại.",
+          "**Loại trừ theo cặp:** đề thường có hai phương án chắc chắn sai từ loại; loại chúng trước, rồi cân nhắc hai phương án còn lại.",
+          "**Kiểm tra số ít/số nhiều** khi đáp án là danh từ: có a/an không, động từ là is hay are.",
+          "**Part 6:** câu hỏi dạng từ làm y hệt Part 5 — chỉ cần đọc câu chứa chỗ trống."
+        ]},
+        {"t": "tip", "text": "Khi hoàn toàn không biết nghĩa của từ, bạn vẫn làm được: xác định vị trí cần từ loại gì, rồi chọn phương án có hậu tố của từ loại đó."},
+        {"t": "warn", "text": "Phương án 'nghe hay nhất' thường là bẫy. Trong câu hỏi dạng từ, mọi phương án đều hợp nghĩa — chỉ có một phương án hợp **vị trí**."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Tính từ thay cho trạng từ trước phân từ", "wrong": "The reasonable priced laptops sold out quickly.", "right": "The reasonably priced laptops sold out quickly.", "why": "Từ bổ nghĩa cho phân từ priced phải là trạng từ. Tính từ không bổ nghĩa cho tính từ hay phân từ khác."},
+    {"title": "Trạng từ sau be", "wrong": "Ms. Wong is responsibly for coordinating the event.", "right": "Ms. Wong is responsible for coordinating the event.", "why": "Sau be cần tính từ làm bổ ngữ; cụm cố định là be responsible for."},
+    {"title": "Tính từ sau tính từ sở hữu", "wrong": "The CEO expressed her appreciative for the team's work.", "right": "The CEO expressed her appreciation for the team's work.", "why": "Sau tính từ sở hữu (her) và trước giới từ phải là danh từ, làm tân ngữ của expressed."},
+    {"title": "Danh từ sau động từ khuyết thiếu", "wrong": "We must simplification our delivery process.", "right": "We must simplify our delivery process.", "why": "Sau must, can, will, should là động từ nguyên mẫu. Đuôi -ify là đuôi động từ; -ification là đuôi danh từ."},
+    {"title": "Loại nhầm danh từ đuôi -al / -ive", "wrong": "The board gave its approve for the new initiate.", "right": "The board gave its approval for the new initiative.", "why": "approval và initiative là danh từ dù có đuôi -al, -ive giống tính từ. Sau its và sau the new cần danh từ; approve và initiate là động từ."},
+    {"title": "Tính từ bổ nghĩa cho động từ", "wrong": "The team worked close with the designers.", "right": "The team worked closely with the designers.", "why": "Từ bổ nghĩa cho động từ worked là trạng từ. work closely with là cụm cố định nghĩa là hợp tác chặt chẽ với."},
+    {"title": "Danh từ thay cho V-ing sau giới từ khi có tân ngữ", "wrong": "The firm cut costs by reduction its workforce.", "right": "The firm cut costs by reducing its workforce.", "why": "Sau giới từ by mà phía sau còn tân ngữ its workforce thì phải dùng V-ing. Danh từ reduction cần of: the reduction of its workforce."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The company hired a ___ consultant to improve sales.", "options": ["profession", "professional", "professionally", "professionalism"], "answer": 1, "explain": "Chỗ trống nằm giữa mạo từ a và danh từ consultant nên cần tính từ → **professional**. Trạng từ professionally không bổ nghĩa cho danh từ; profession và professionalism là danh từ, không tạo thành danh từ ghép có nghĩa với consultant."},
+    {"type": "mcq", "q": "The manager ___ approved the request.", "options": ["quick", "quickness", "quickly", "quicken"], "answer": 2, "explain": "Câu đã đủ chủ ngữ, động từ approved và tân ngữ. Từ đứng giữa chủ ngữ và động từ là trạng từ **quickly**. Tính từ quick là bẫy quen thuộc nhưng tính từ không bổ nghĩa cho động từ."},
+    {"type": "fill", "q": "Thank you for your ___ (cooperate).", "answers": ["cooperation"], "explain": "Sau tính từ sở hữu your cần danh từ → **cooperation** (sự hợp tác)."},
+    {"type": "mcq", "q": "We need to ___ our delivery process.", "options": ["simple", "simply", "simplicity", "simplify"], "answer": 3, "explain": "Sau need to là động từ nguyên mẫu, phía sau có tân ngữ our delivery process → **simplify** (đơn giản hóa; đuôi -ify là đuôi động từ). simple là tính từ, simply là trạng từ, simplicity là danh từ."},
+    {"type": "order", "words": ["was", "the", "extremely", "training", "helpful"], "answers": ["The training was extremely helpful."], "explain": "Cấu trúc S + be + trạng từ + tính từ: trạng từ extremely đứng trước và bổ nghĩa cho tính từ helpful."},
+    {"type": "mcq", "q": "The ___ of the new bridge will take two years.", "options": ["construction", "construct", "constructive", "constructively"], "answer": 0, "explain": "Giữa The và of cần danh từ làm chủ ngữ của will take → **construction** (việc xây dựng). construct là động từ, constructive là tính từ, constructively là trạng từ."},
+    {"type": "fill", "q": "The new policy has been ___ (warm) welcomed by the staff.", "answers": ["warmly"], "explain": "Chỗ trống nằm giữa has been và quá khứ phân từ welcomed nên cần trạng từ → **warmly** (nồng nhiệt)."},
+    {"type": "mcq", "q": "Mr. Hale gave a very ___ speech at the awards ceremony.", "options": ["impress", "impression", "impressive", "impressively"], "answer": 2, "explain": "Chỗ trống đứng sau very và trước danh từ speech → cần tính từ **impressive**. impressively là trạng từ, không bổ nghĩa cho danh từ; impression là danh từ, không đứng sau very."},
+    {"type": "error", "parts": ["The marketing team", "worked close", "with the designers", "on the new logo."], "answer": 1, "fix": "worked closely", "explain": "Từ bổ nghĩa cho động từ worked phải là trạng từ. Cụm cố định work **closely** with = phối hợp chặt chẽ với."},
+    {"type": "mcq", "q": "All applicants must demonstrate ___ in at least two foreign languages.", "options": ["proficient", "proficiently", "proficiency", "more proficient"], "answer": 2, "explain": "demonstrate là ngoại động từ nên cần danh từ làm tân ngữ → **proficiency** (sự thành thạo). Tính từ proficient là bẫy vì cụm proficient in rất quen, nhưng tính từ không làm tân ngữ của động từ."},
+    {"type": "fill", "q": "Ms. Shah's proposal was the most ___ (create) of all the entries.", "answers": ["creative"], "explain": "Sau was the most cần tính từ để tạo so sánh nhất và mô tả chủ ngữ proposal → **creative** (sáng tạo)."},
+    {"type": "mcq", "q": "The factory's output has increased ___ over the past six months.", "options": ["significance", "significant", "signify", "significantly"], "answer": 3, "explain": "increase ở đây là nội động từ, câu đã đủ S + V. Từ bổ nghĩa cho has increased là trạng từ **significantly**. Tính từ significant chỉ bổ nghĩa cho danh từ (a significant increase)."},
+    {"type": "order", "words": ["is", "satisfaction", "our", "priority", "customer", "top"], "answers": ["Customer satisfaction is our top priority.", "Our top priority is customer satisfaction."], "explain": "customer satisfaction là danh từ ghép; our top priority là cụm danh từ (sở hữu + tính từ + danh từ). Hai cụm này nối với nhau bằng is và có thể đổi chỗ cho nhau."},
+    {"type": "mcq", "q": "Ms. Wong is ___ for coordinating the annual shareholders' meeting.", "options": ["responsible", "responsibly", "responsibility", "responsibilities"], "answer": 0, "explain": "Sau is cần tính từ, và cụm cố định là be **responsible** for. Danh từ responsibility là bẫy: muốn dùng danh từ thì phải nói has responsibility for; trạng từ responsibly không làm bổ ngữ sau be."},
+    {"type": "error", "parts": ["The CEO expressed", "her appreciative", "for the team's", "hard work."], "answer": 1, "fix": "her appreciation", "explain": "Sau tính từ sở hữu her và trước giới từ for cần danh từ làm tân ngữ của expressed → **her appreciation**. appreciative là tính từ."},
+    {"type": "mcq", "q": "The ___ priced laptops sold out within hours of the store's opening.", "options": ["reasonable", "reasonably", "reason", "reasoning"], "answer": 1, "explain": "Chỗ trống đứng trước phân từ priced (đóng vai trò tính từ bổ nghĩa cho laptops) nên cần trạng từ → **reasonably** priced (có giá hợp lý). reasonable là bẫy vì đứng sau The và trước cụm danh từ, nhưng tính từ không bổ nghĩa cho phân từ priced."},
+    {"type": "fill", "q": "The city plans to ___ (wide) the main road to reduce traffic.", "answers": ["widen"], "explain": "Sau plans to là động từ nguyên mẫu, có tân ngữ the main road. Động từ của wide là **widen** (mở rộng; đuôi -en tạo động từ)."},
+    {"type": "mcq", "q": "After careful ___, the board decided to postpone the merger.", "options": ["consider", "considerate", "considerable", "consideration"], "answer": 3, "explain": "Sau giới từ After và tính từ careful cần danh từ → **consideration** (sự cân nhắc). considerate (chu đáo) và considerable (đáng kể) đều là tính từ; consider là động từ."}
+  ]
+}

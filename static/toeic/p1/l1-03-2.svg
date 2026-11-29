@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#CFE6F2"/>
+<rect y="150" width="480" height="64" fill="#6FAE7C"/>
+<g fill="#6FAE7C"><circle cx="40" cy="152" r="26"/><circle cx="120" cy="150" r="30"/><circle cx="200" cy="154" r="24"/><circle cx="280" cy="150" r="30"/><circle cx="360" cy="153" r="26"/><circle cx="440" cy="150" r="30"/></g>
+<rect y="210" width="480" height="150" fill="#D9CDB8"/>
+<path d="M0 250H480M0 300H480" stroke="#C6B89F" stroke-width="2"/>
+<defs><g id="s"><rect x="137" y="70" width="6" height="150" fill="#8793A1"/><path d="M70 96Q140 30 210 96Z" fill="currentColor"/><rect x="136" y="226" width="8" height="66" fill="#8793A1"/><rect x="114" y="290" width="52" height="8" rx="3" fill="#8793A1"/><rect x="92" y="216" width="96" height="10" rx="3" fill="#fff" stroke="#8793A1" stroke-width="2"/><path d="M48 192V296M48 252H84V296M232 192V296M232 252H196V296" fill="none" stroke="#8A5C30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></defs>
+<use href="#s" x="-12" style="color:#D65A4F"/>
+<use href="#s" x="212" style="color:#EDB54A"/>
+</svg>

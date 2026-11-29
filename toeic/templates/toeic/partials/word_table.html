@@ -1,0 +1,22 @@
+<div class="tq-words">
+    {% for item in words %}
+    <div class="tq-word {% if item.progress.hard %}is-hard{% endif %}">
+        <button type="button" class="tq-word-say" data-say="{{ item.word.w }}" title="Nghe phát âm" aria-label="Nghe phát âm"><i class="bi bi-volume-up"></i></button>
+        <div class="flex-grow-1 min-w-0">
+            <div><strong>{{ item.word.w }}</strong> <span class="tq-pos">{{ item.word.pos }}</span> <span class="text-dim small">{{ item.word.ipa }}</span></div>
+            <div>{{ item.word.vi }}</div>
+            <div class="small text-muted mt-1">{{ item.word.ex }}</div>
+            <div class="small text-dim">{{ item.word.ex_vi }}</div>
+        </div>
+        <div class="text-end small text-nowrap">
+            {% if item.progress %}
+            <div>{% if item.progress.hard %}<span class="badge text-bg-danger">Dễ quên</span>{% elif item.progress.box >= 4 %}<span class="badge text-bg-success">Đã thuộc</span>{% else %}<span class="badge text-bg-secondary">Đang học</span>{% endif %}</div>
+            <div class="text-dim mt-1"><span class="text-success">{{ item.progress.correct }} đúng</span> · <span class="text-danger">{{ item.progress.wrong }} sai</span></div>
+            <button type="button" class="tq-star mt-1 {% if item.progress.starred %}is-on{% endif %}" data-star-word="{{ item.word.id }}" data-url="{% url 'toeic:word_star' %}" title="Gắn sao" aria-label="Gắn sao"><i class="bi {% if item.progress.starred %}bi-star-fill{% else %}bi-star{% endif %}"></i></button>
+            {% else %}
+            <span class="badge text-bg-secondary">Chưa học</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>

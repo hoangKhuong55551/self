@@ -1,0 +1,127 @@
+{
+  "id": "r6-01",
+  "part": 6,
+  "title": "Bộ 1 · Cơ bản",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "Subject: New printers on the third floor",
+          "text": "To: All Staff\nFrom: Linda Farrow, Office Manager\nSubject: New printers on the third floor\n\nDear colleagues,\n\nI am pleased to announce that two new printers [1] on the third floor next Monday. The old machines have broken down several times this year, and repairs have become too [2].\n\nThe new printers are faster and can also scan and copy documents. [3] Jared Combs from the IT team will lead these sessions and answer any questions.\n\nUntil Monday, please continue to use the printer on the second floor, which is working normally. We apologize for the inconvenience and thank you for [4] patience.\n\nBest regards,\nLinda Farrow"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["were installed", "will be installed", "have installed", "are installing"],
+          "answer": 1,
+          "explain": "Dấu hiệu thời gian 'next Monday' cho biết việc chưa xảy ra nên cần thì tương lai; chủ ngữ 'two new printers' là vật được lắp đặt nên phải dùng bị động: 'will be installed'. Câu sau 'Until Monday, please continue to use the printer on the second floor' cũng xác nhận máy mới chưa có. 'are installing' dễ gây nhầm vì hiện tại tiếp diễn có thể chỉ tương lai, nhưng đây là dạng chủ động — máy in không tự lắp đặt và sau nó cũng không có tân ngữ.",
+          "tag": "tense"
+        },
+        {
+          "options": ["expensive", "expense", "expensively", "expenses"],
+          "answer": 0,
+          "explain": "Sau động từ nối 'become' và trạng từ 'too' cần một tính từ: 'repairs have become too expensive' (việc sửa chữa đã trở nên quá tốn kém). 'expense' và 'expenses' là danh từ, không đứng sau 'too' được; 'expensively' là trạng từ, không làm bổ ngữ cho 'become'.",
+          "tag": "word-form"
+        },
+        {
+          "options": [
+            "The second floor will be closed for cleaning next week.",
+            "Please send your repair requests to the manufacturer.",
+            "Short training sessions will be held on Tuesday and Wednesday at 10 A.M.",
+            "Paper should be ordered from our usual supplier."
+          ],
+          "answer": 2,
+          "explain": "Câu ngay sau chỗ trống viết 'Jared Combs ... will lead these sessions' — cụm 'these sessions' (những buổi này) bắt buộc câu trước phải nhắc tới các buổi nào đó. Chỉ có câu 'Short training sessions will be held on Tuesday and Wednesday at 10 A.M.' giới thiệu các buổi hướng dẫn. Câu về 'repair requests' nghe có vẻ liên quan đến máy in nhưng không có 'sessions' nào để 'these sessions' chỉ tới.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["their", "its", "our", "your"],
+          "answer": 3,
+          "explain": "Người viết cảm ơn người đọc thư ('thank you'), nên sự kiên nhẫn là của người đọc: 'thank you for your patience' — cụm cố định rất hay gặp cuối thư thông báo. 'our' dễ nhầm vì đứng gần 'We apologize', nhưng người viết không thể cảm ơn người khác vì sự kiên nhẫn của chính mình.",
+          "tag": "pronoun"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Brookdale Public Library – Temporary Closure",
+          "text": "Brookdale Public Library – Temporary Closure\n\nBrookdale Public Library will be closed from March 4 to March 17 while new carpets and lighting are installed. [1] this period, visitors will not be able to enter the building.\n\nBooks that are due during the closure may be returned to the drop box beside the main entrance. [2], no late fees will be charged for these items.\n\nOur online services will not be affected. [3] If you need help using the digital collection, please call our staff at 555-0142.\n\nThe library will [4] on Monday, March 18, at 9 A.M. We look forward to welcoming you back."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["During", "While", "Among", "Between"],
+          "answer": 0,
+          "explain": "Sau chỗ trống là cụm danh từ 'this period' (khoảng thời gian này) nên cần giới từ chỉ thời gian 'During' (trong suốt). 'While' cũng mang nghĩa 'trong khi' nhưng là liên từ, phải theo sau bởi một mệnh đề có chủ ngữ và động từ (như 'while new carpets ... are installed' ở câu trước). 'Between' cần hai mốc (between A and B).",
+          "tag": "preposition"
+        },
+        {
+          "options": ["However", "Otherwise", "In addition", "For example"],
+          "answer": 2,
+          "explain": "Câu trước đưa ra một tiện ích cho bạn đọc: sách đến hạn 'may be returned to the drop box'. Câu sau thêm một tiện ích nữa: 'no late fees will be charged'. Hai ý cùng chiều, bổ sung cho nhau nên dùng 'In addition' (ngoài ra). 'However' chỉ sự đối lập, mà ở đây không có ý nào trái ngược; 'Otherwise' (nếu không thì) sẽ làm câu vô lý.",
+          "tag": "transition"
+        },
+        {
+          "options": [
+            "The new carpets were chosen by library members.",
+            "Late fees must be paid in cash at the front desk.",
+            "Printed newspapers are available in the reading room.",
+            "Members can still borrow e-books and audiobooks through our website."
+          ],
+          "answer": 3,
+          "explain": "Câu trước nói 'Our online services will not be affected' và câu sau nhắc tới 'the digital collection'. Câu cần điền phải nói rõ dịch vụ trực tuyến nào vẫn hoạt động: 'Members can still borrow e-books and audiobooks through our website.' Câu về 'Late fees' mâu thuẫn với 'no late fees will be charged'; câu về 'reading room' cũng sai vì tòa nhà đang đóng cửa.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["renew", "reopen", "return", "repeat"],
+          "answer": 1,
+          "explain": "Cả thông báo nói về việc thư viện 'will be closed from March 4 to March 17', nên ngày 18/3 là ngày thư viện mở cửa trở lại: 'reopen'. Câu cuối 'welcoming you back' củng cố ý này. 'renew' (gia hạn) và 'return' (trả lại) đều là từ quen thuộc về thư viện nhưng dùng cho sách, không dùng cho việc thư viện hoạt động lại.",
+          "tag": "vocabulary"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Greenleaf Café Now Offers Catering",
+          "text": "Greenleaf Café Now Offers Catering\n\nAre you planning an office lunch or a birthday party? Let Greenleaf Café take care of the food! For more than five years, we [1] fresh sandwiches, salads, and desserts to customers in downtown Milton. Now we can bring the same great meals to your event.\n\nOur catering menu includes options for every budget. [2] Simply tell us about any special dietary needs when you place your order.\n\nOrders must be placed at least 48 hours in advance. Delivery is free for orders over $100 [3] the city limits.\n\nTo see the full menu, visit www.greenleafcafe.example. First-time catering customers will receive a 10 percent [4]."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["will serve", "are served", "have served", "serving"],
+          "answer": 2,
+          "explain": "'For more than five years' chỉ một khoảng thời gian kéo dài từ quá khứ đến hiện tại, và câu sau bắt đầu bằng 'Now we can ...', cho thấy quán vẫn đang hoạt động. Vì vậy dùng hiện tại hoàn thành 'have served'. 'are served' là bị động (chúng tôi được phục vụ) nên sai nghĩa và không đi được với tân ngữ 'fresh sandwiches'; 'serving' thiếu trợ động từ nên câu không có động từ chính.",
+          "tag": "tense"
+        },
+        {
+          "options": [
+            "Our café is closed on public holidays.",
+            "We can also prepare vegetarian and gluten-free dishes.",
+            "We are currently hiring part-time kitchen staff.",
+            "The party was enjoyed by everyone who attended."
+          ],
+          "answer": 1,
+          "explain": "Câu sau chỗ trống là 'Simply tell us about any special dietary needs' (chỉ cần cho chúng tôi biết nhu cầu ăn uống đặc biệt). Câu cần điền phải mở ra ý này: 'We can also prepare vegetarian and gluten-free dishes' (món chay, món không gluten). Câu 'The party was enjoyed ...' dùng thì quá khứ để nói về một bữa tiệc cụ thể chưa hề được nhắc đến nên không hợp mạch.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["among", "into", "onto", "within"],
+          "answer": 3,
+          "explain": "'within the city limits' = trong phạm vi thành phố; 'within' chỉ việc nằm bên trong một ranh giới. 'among' dùng khi ở giữa nhiều người/vật; 'into' và 'onto' chỉ sự chuyển động vào trong/lên trên nên không dùng để nêu khu vực được giao hàng miễn phí.",
+          "tag": "preposition"
+        },
+        {
+          "options": ["discount", "refund", "receipt", "charge"],
+          "answer": 0,
+          "explain": "Quảng cáo đang mời khách hàng lần đầu đặt tiệc, nên ưu đãi hợp lý là 'a 10 percent discount' (giảm giá 10%). 'refund' là tiền hoàn lại sau khi đã trả và có vấn đề với đơn hàng — không phải ưu đãi chào mời; 'charge' (khoản phí) thì trái với mục đích thu hút khách; 'receipt' là hóa đơn.",
+          "tag": "vocabulary"
+        }
+      ]
+    }
+  ]
+}

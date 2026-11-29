@@ -1,0 +1,224 @@
+{
+  "id": "r7-05",
+  "part": 7,
+  "title": "Bộ 5 · Nâng cao",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Voucher",
+          "text": "GRAND REOPENING\nTessaly Garden Centre\n\nAfter a four-month renovation, we are back, now with a larger greenhouse and our first-ever café!\n\nPresent this voucher at the checkout between May 2 and May 17 to receive 20% off any single plant or tree priced at $25 or more.\n\nConditions: One voucher per household. Not valid for tools, soil, pots, or café purchases. Cannot be combined with the loyalty-card discount. Photocopies will not be accepted.\n\nBonus: The first 50 customers each Saturday will receive a free packet of wildflower seeds. No purchase is necessary.\n\nTessaly Garden Centre, 310 Orchard Way, Linfield\nOpen daily, 8 A.M.-6 P.M."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is suggested about Tessaly Garden Centre?",
+          "options": [
+            "It has been in business for four months",
+            "It is opening a second store in Linfield",
+            "It did not previously sell food and drinks on site",
+            "It is closed to shoppers on Saturdays"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “we are back, now with a larger greenhouse and our first-ever café!” “First-ever” nghĩa là lần đầu tiên có, nên trước đợt cải tạo trung tâm chưa có quán cà phê, tức chưa bán đồ ăn thức uống tại chỗ. “It has been in business for four months” là bẫy dùng lại con số: bốn tháng là thời gian cải tạo (“a four-month renovation”), còn chữ “Reopening” cho thấy trung tâm đã hoạt động từ trước đó."
+        },
+        {
+          "q": "For which purchase could the voucher be used?",
+          "options": [
+            "A $40 apple tree",
+            "A $30 set of gardening tools",
+            "A $12 rose bush",
+            "A $28 lunch at the café"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Điều kiện: “20% off any single plant or tree priced at $25 or more” và “Not valid for tools, soil, pots, or café purchases.” Cây táo giá $40 vừa là “tree” vừa trên $25 nên hợp lệ. “A $12 rose bush” là bẫy tinh vi nhất: đúng là cây nhưng giá dưới $25. Bộ dụng cụ và bữa trưa ở quán cà phê thì đủ giá nhưng thuộc nhóm bị loại trừ."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Letter",
+          "text": "Verhoeven Foundation\n40 Strand Avenue, Lindholm\n\nMay 6\n\nDear Dr. Okonkwo,\n\nThank you for submitting your proposal, \"Low-Cost Water Filtration for Rural Clinics,\" to the Verhoeven Foundation's Innovation Grant program. [1] The selection committee was impressed by the originality of your design and by the results of your pilot study in the Maru district.\n\nI am pleased to inform you that your project has been shortlisted. Of the 214 applications received this year, only twelve have advanced to this stage. [2] Finalists are asked to present their work in person to the committee at our offices in Lindholm on June 9 or 10. Each presentation should last no more than twenty minutes and will be followed by questions. The foundation will cover reasonable travel and accommodation costs for one presenter per project.\n\nBefore the presentation, the committee would like clarification on one point. Your budget allocates a substantial portion of the funds to laboratory testing, yet the proposal does not name the facility that would carry it out. [3] Please send a revised budget addressing this by May 22.\n\nGrants of up to $80,000 will be awarded to four projects, and the recipients will be announced on June 30. [4]\n\nYours sincerely,\nHenrik Aalto\nProgram Director"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main purpose of the letter?",
+          "options": [
+            "To announce the winner of a grant",
+            "To tell an applicant that a proposal has reached the final round",
+            "To invite a researcher to join a selection committee",
+            "To request the results of a pilot study"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu chứng minh: “I am pleased to inform you that your project has been shortlisted. Of the 214 applications received this year, only twelve have advanced to this stage.” “Shortlisted” nghĩa là lọt vào danh sách rút gọn, tức vào vòng cuối, chưa phải thắng giải. Vì vậy “To announce the winner of a grant” là bẫy lớn nhất: người nhận tài trợ đến ngày 30 tháng 6 mới được công bố (“the recipients will be announced on June 30”)."
+        },
+        {
+          "q": "What is suggested about the Innovation Grant program?",
+          "options": [
+            "It is being offered for the first time",
+            "It pays travel costs for every member of a project team",
+            "It supports only projects that are tested in laboratories",
+            "It will not fund most of the shortlisted projects"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Ghép hai chi tiết: “only twelve have advanced to this stage” và “Grants of up to $80,000 will be awarded to four projects”. Mười hai dự án vào vòng cuối nhưng chỉ bốn dự án được cấp tiền, nghĩa là tám dự án, tức phần lớn, sẽ không được tài trợ. Phương án về chi phí đi lại sai ở chữ “every member”: quỹ chỉ chi cho “one presenter per project”. “This year” cũng không cho biết chương trình mới có lần đầu."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"A written estimate from the laboratory you intend to use would be especially helpful.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 2,
+          "tag": "sentence-placement",
+          "explain": "Câu cần chèn nhắc “the laboratory you intend to use”, nên phải theo sau chỗ bài nói về phòng thí nghiệm chưa được nêu tên: “Your budget allocates a substantial portion of the funds to laboratory testing, yet the proposal does not name the facility that would carry it out.” Vị trí [3] nằm ngay sau câu này và ngay trước yêu cầu “Please send a revised budget addressing this”, tạo thành mạch: vấn đề – tài liệu nên bổ sung – hạn nộp. Ở [4], câu sẽ đứng sau thông tin về ngày công bố kết quả, không còn liên quan."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Helena Brückner (3:02 P.M.): I've just come out of a call with Corvane Retail. They want to bring the launch of the Aero kettle forward from October 6 to September 22 so that it appears in their autumn catalog. They say they would increase their order if we agree. Thoughts?\nOluwaseun Bello (3:05 P.M.): From a production standpoint, it's doable. The factory finished the first run of 5,000 units last week. Packaging is what worries me. The boxes with the revised safety text aren't due from the printer until September 18.\nSunita Rao (3:07 P.M.): And the user manual is still with the translators. We have English and French, but the Spanish and Portuguese versions were promised for the 25th.\nHelena Brückner (3:09 P.M.): Corvane sells only in the domestic market, so English and French would cover them. The other languages are for the export orders in November.\nSunita Rao (3:10 P.M.): In that case, I'm less concerned.\nOluwaseun Bello (3:12 P.M.): That still leaves just four days to box 5,000 kettles and get them to Corvane's distribution center. We'd need a second shift on the packing line.\nHelena Brückner (3:14 P.M.): What would that cost us?\nOluwaseun Bello (3:16 P.M.): Roughly $6,000 in overtime. I can have exact figures by tomorrow noon.\nHelena Brückner (3:18 P.M.): Do that. If the larger order more than covers it, I'll say yes. I told Corvane they'd hear from us by Friday.\nSunita Rao (3:19 P.M.): I'll ask the printer whether the 18th can be moved up at all. Even a day or two would help."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Ms. Brückner start the discussion?",
+          "options": [
+            "To get opinions on a client's request for an earlier launch",
+            "To report a defect found in the first production run",
+            "To announce the company's entry into export markets",
+            "To complain about a printing company's service"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Tin nhắn đầu tiên: “They want to bring the launch of the Aero kettle forward from October 6 to September 22... Thoughts?” “Bring forward” nghĩa là dời lên sớm hơn, và “Thoughts?” là lời hỏi ý kiến cả nhóm. Phương án về lỗi trong đợt sản xuất đầu chỉ mượn cụm “first run”: đợt 5,000 chiếc đã hoàn tất bình thường, điều thay đổi là đoạn chữ an toàn in trên hộp."
+        },
+        {
+          "q": "At 3:10 P.M., what does Ms. Rao most likely mean when she writes, \"In that case, I'm less concerned\"?",
+          "options": [
+            "The translators have promised to finish early",
+            "The packaging problem has been solved",
+            "Corvane has agreed to wait until November",
+            "The missing translations are not needed for Corvane's order"
+          ],
+          "answer": 3,
+          "tag": "intention",
+          "explain": "Bà Rao lo vì bản tiếng Tây Ban Nha và Bồ Đào Nha đến ngày 25 mới có, tức sau ngày ra mắt 22 tháng 9. Bà Brückner đáp: “Corvane sells only in the domestic market, so English and French would cover them. The other languages are for the export orders in November.” “In that case” chỉ chính thông tin này: đơn của Corvane chỉ cần hai ngôn ngữ đã có. “Corvane has agreed to wait until November” là bẫy: tháng 11 là thời điểm của các đơn xuất khẩu, không phải của Corvane."
+        },
+        {
+          "q": "According to Mr. Bello, what would be needed to meet the earlier date?",
+          "options": [
+            "A second production run",
+            "Extra working hours on the packing line",
+            "A different printing company",
+            "Direct delivery to Corvane's stores"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “We'd need a second shift on the packing line”, và sau đó “Roughly $6,000 in overtime.” Ca làm thứ hai và tiền làm thêm giờ đều là “extra working hours”. “A second production run” là bẫy ghép từ “second” với “first run”: khâu sản xuất đã xong (“it's doable”), chỗ thiếu thời gian là khâu đóng hộp."
+        },
+        {
+          "q": "What is implied about Ms. Brückner's decision?",
+          "options": [
+            "It has already been communicated to Corvane",
+            "It must first be approved by the factory",
+            "It depends on whether the extra sales outweigh the added cost",
+            "It will be made after the export orders are shipped"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “If the larger order more than covers it, I'll say yes.” “It” là khoản làm thêm giờ khoảng $6,000; bà chỉ đồng ý nếu doanh thu từ đơn hàng lớn hơn bù được chi phí đó. Phương án nói quyết định đã được báo cho Corvane sai vì bà mới hứa sẽ trả lời (“they'd hear from us by Friday”), tức chưa quyết định."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Job posting",
+          "text": "Careers at Marlowe & Finch Publishing\n\nPosition: Senior Rights Manager (Reference SRM-08)\nLocation: Head office, Aldgrove\n\nMarlowe & Finch, an independent publisher of travel and nature writing, seeks a Senior Rights Manager to sell translation and audio rights to our catalog of more than 900 titles. The successful candidate will negotiate contracts with overseas publishers, represent the company at book fairs at least three times a year, and supervise two rights assistants.\n\nRequirements:\n- A minimum of six years' experience in publishing rights or licensing\n- A proven record of negotiating contracts\n- Fluency in English and at least one of the following: German, Spanish, or Mandarin\n- Willingness to travel\n\nExperience managing staff is desirable but not essential.\n\nTo apply, send a résumé and cover letter to Ruth Castellano at careers@marlowefinch.example by March 14. Interviews will be held in Aldgrove during the week of March 23. The position begins on May 1."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Ruth Castellano\nFrom: Adrien Lefèvre\nDate: March 10\nSubject: Senior Rights Manager (SRM-08)\n\nDear Ms. Castellano,\n\nI am writing to apply for the position of Senior Rights Manager. I learned of the opening from Ms. Ingrid Solheim, one of your editors, with whom I worked on a joint publishing project two years ago.\n\nFor the past eight years I have worked in the rights department of Éditions Clairmont in Lyon, where I am currently responsible for licensing our illustrated nonfiction list in Europe and Latin America. Last year I concluded forty-three contracts, the highest number in my department. I conduct business daily in French, English, and Spanish. I have not yet had formal responsibility for a team, although I regularly train new colleagues.\n\nI will be attending the Castelnau Book Fair from March 23 to 27 and would be unable to travel to your offices that week. Would it be possible to meet by video call, or in person the following week? I should also mention that my current contract requires two months' notice, so the earliest I could begin is June 1.\n\nMy résumé is attached. Thank you for your consideration.\n\nYours sincerely,\nAdrien Lefèvre"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is NOT mentioned as a duty of the Senior Rights Manager?",
+          "options": [
+            "Reaching agreements with foreign publishers",
+            "Attending book fairs on the company's behalf",
+            "Overseeing junior staff",
+            "Editing manuscripts before publication"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Tin tuyển dụng nêu ba nhiệm vụ: “negotiate contracts with overseas publishers, represent the company at book fairs at least three times a year, and supervise two rights assistants.” Chúng lần lượt ứng với “Reaching agreements with foreign publishers”, “Attending book fairs on the company's behalf” và “Overseeing junior staff”. Không có nhiệm vụ biên tập bản thảo; công việc này là bán bản quyền chứ không phải biên tập, dù công ty là nhà xuất bản."
+        },
+        {
+          "q": "Which qualification mentioned in the job posting does Mr. Lefèvre lack?",
+          "options": [
+            "At least six years in rights or licensing",
+            "Experience supervising employees",
+            "Fluency in one of the listed languages",
+            "A history of negotiating contracts"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Tin tuyển dụng: “Experience managing staff is desirable but not essential.” E-mail: “I have not yet had formal responsibility for a team, although I regularly train new colleagues.” Ông chưa từng quản lý nhân viên. Các tiêu chí khác ông đều đạt: “For the past eight years” (hơn sáu năm), “concluded forty-three contracts” (đàm phán hợp đồng), và tiếng Tây Ban Nha là một trong các ngôn ngữ được liệt kê. Tiếng Pháp không có trong danh sách nhưng ông không cần đến nó để đáp ứng yêu cầu."
+        },
+        {
+          "q": "What is suggested about Mr. Lefèvre?",
+          "options": [
+            "He could not start work on the date given in the posting",
+            "He will be in Aldgrove during the week of March 23",
+            "He sent his application after the deadline",
+            "He used to work with Ms. Castellano"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Tin tuyển dụng: “The position begins on May 1.” E-mail: “my current contract requires two months' notice, so the earliest I could begin is June 1.” Sớm nhất ông chỉ bắt đầu được vào ngày 1 tháng 6, muộn hơn ngày công ty đưa ra một tháng. Phương án về Aldgrove trái với bài: tuần 23 tháng 3 ông dự hội chợ sách Castelnau và “would be unable to travel to your offices that week”. Ông nộp đơn ngày 10 tháng 3, trước hạn 14 tháng 3; người ông từng cộng tác là bà Solheim, không phải bà Castellano."
+        },
+        {
+          "q": "In the e-mail, the word \"concluded\" in paragraph 2, line 3, is closest in meaning to",
+          "options": [
+            "finalized",
+            "ended",
+            "decided",
+            "guessed"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “Last year I concluded forty-three contracts, the highest number in my department”, “conclude a contract” nghĩa là đàm phán xong và ký kết hợp đồng; từ gần nghĩa nhất là “finalized”. “Ended” là bẫy mạnh nhất vì “conclude” thường có nghĩa kết thúc, nhưng chấm dứt 43 hợp đồng không thể là thành tích để khoe trong thư xin việc. “Decided” và “guessed” ứng với nghĩa “rút ra kết luận”, không đi với tân ngữ “contracts”."
+        },
+        {
+          "q": "What does Mr. Lefèvre indicate about his work last year?",
+          "options": [
+            "He trained forty-three new colleagues",
+            "He completed more deals than anyone else in his department",
+            "He managed the rights to travel books",
+            "He opened an office in Latin America"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Last year I concluded forty-three contracts, the highest number in my department.” “The highest number in my department” được diễn đạt lại thành “more deals than anyone else in his department”. Phương án “He trained forty-three new colleagues” ghép sai con số 43 (số hợp đồng) với chi tiết “train new colleagues”. Sách du lịch là lĩnh vực của Marlowe & Finch, còn ông phụ trách “illustrated nonfiction”."
+        }
+      ]
+    }
+  ]
+}

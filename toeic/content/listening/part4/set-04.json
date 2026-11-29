@@ -1,0 +1,142 @@
+{
+  "id": "l4-04",
+  "part": 4,
+  "title": "Bộ 4 · Trung bình",
+  "groups": [
+    {
+      "title": "Thông báo về hệ thống chấm công mới",
+      "audio": [
+        {"s": "M", "text": "Good afternoon, everyone. This is Victor from Human Resources with an important announcement."},
+        {"s": "M", "text": "Starting the first of next month, we'll be replacing paper time sheets with an online system called TimeTrack. You'll record your hours on your computer or phone, and your manager will approve them electronically. This should mean fewer payroll errors, which I know have frustrated many of you."},
+        {"s": "M", "text": "Training sessions will be held in the third-floor lab every day next week, at ten and at two. Each session takes only thirty minutes, but attendance is required, so please reserve your place through the company intranet by Friday."},
+        {"s": "M", "text": "If you have questions, stop by my office."}
+      ],
+      "questions": [
+        {
+          "q": "What is the announcement mainly about?",
+          "options": ["A change in the pay date", "A revised vacation policy", "A new way of recording working hours", "The opening of a computer lab"],
+          "answer": 2,
+          "explain": "“…we'll be replacing paper time sheets with an online system called TimeTrack. You'll record your hours on your computer or phone.” Thay bảng chấm công giấy bằng hệ thống trực tuyến = “a new way of recording working hours”. Bẫy: “a change in the pay date” bám vào từ “payroll”, nhưng bài chỉ nói sẽ ít sai sót tiền lương hơn, không nói đổi ngày trả lương; “lab” chỉ là nơi tập huấn.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the speaker, what is a benefit of the change?",
+          "options": ["Pay will be calculated more accurately", "Managers will hold fewer meetings", "Employees can work from home", "Training will no longer be needed"],
+          "answer": 0,
+          "explain": "“This should mean fewer payroll errors, which I know have frustrated many of you.” Ít lỗi bảng lương hơn = lương được tính chính xác hơn. Bẫy: “employees can work from home” suy diễn quá xa từ chi tiết ghi giờ bằng “computer or phone”; “training will no longer be needed” trái với bài vì buổi tập huấn là bắt buộc.",
+          "tag": "detail"
+        },
+        {
+          "q": "What must the listeners do by Friday?",
+          "options": ["Submit their paper time sheets", "Visit the Human Resources office", "Approve some working hours", "Sign up for a session"],
+          "answer": 3,
+          "explain": "“…attendance is required, so please reserve your place through the company intranet by Friday.” “Reserve your place” = “sign up for a session”. Bẫy: “visit the Human Resources office” – ghé văn phòng của Victor chỉ dành cho người có thắc mắc, không bắt buộc và không có hạn; phê duyệt giờ làm là việc của quản lý.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Quảng cáo dịch vụ giao rau quả",
+      "audio": [
+        {"s": "W", "text": "Tired of spending your weekends in crowded supermarkets? Let GreenCrate do the shopping for you."},
+        {"s": "W", "text": "Every week, we deliver a box of fresh vegetables and fruit straight from farms within fifty kilometers of the city. Because nothing travels far, everything arrives within a day of being picked. Each box also includes recipe cards written by local chefs, so you'll never run out of ideas for dinner."},
+        {"s": "W", "text": "You choose the size of the box, and you can pause or cancel anytime. There's no contract."},
+        {"s": "W", "text": "Order before the end of March, and your second box is on us. Visit our Web site at GreenCrate dot com to get started."}
+      ],
+      "questions": [
+        {
+          "q": "What is being advertised?",
+          "options": ["A supermarket chain", "A produce delivery service", "A cooking school", "A guided farm tour"],
+          "answer": 1,
+          "explain": "“Every week, we deliver a box of fresh vegetables and fruit straight from farms…” Rau và trái cây tươi = “produce” (danh từ, nhấn âm đầu), nên đây là “a produce delivery service”. Bẫy: “a supermarket chain” – siêu thị được nhắc ở câu đầu như thứ khách hàng muốn tránh; “a cooking school” bám vào “recipe cards” và “chefs”.",
+          "tag": "gist"
+        },
+        {
+          "q": "What comes with each box?",
+          "options": ["A discount coupon", "A list of local farms", "A reusable bag", "Suggestions for preparing meals"],
+          "answer": 3,
+          "explain": "“Each box also includes recipe cards written by local chefs, so you'll never run out of ideas for dinner.” Thẻ công thức nấu ăn = “suggestions for preparing meals”. Bẫy: “a list of local farms” ghép hai từ nghe được (“farms”, “local”), nhưng “local” đi với “chefs” và trong hộp không có danh sách nông trại nào.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will customers receive if they order before the end of March?",
+          "options": ["One delivery at no charge", "A larger box", "A one-year contract", "A visit from a chef"],
+          "answer": 0,
+          "explain": "“Order before the end of March, and your second box is on us.” “On us” là thành ngữ nghĩa là chúng tôi trả tiền, tức hộp thứ hai miễn phí = “one delivery at no charge”. Bẫy: “a larger box” – cỡ hộp là do khách tự chọn (“You choose the size”), không phải quà tặng; “contract” được nhắc tới chỉ để nói là không có.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Thông báo trên tàu tốc hành",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Northern Line — Express 52",
+          "text": "Station | Arrival\nAshby | 10:05\nBrookfield | 10:40\nCarrow | 11:15\nDunmore | 11:50"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Good morning, passengers, and welcome aboard Express 52 to Dunmore."},
+        {"s": "M", "text": "I'm sorry to inform you that because of signal repairs on the line ahead, this train will not be stopping at Carrow today. Passengers for Carrow should get off at the station before it, where a replacement bus will be waiting outside the main exit. Your train ticket is valid on the bus."},
+        {"s": "M", "text": "We expect to reach all other stations on time."},
+        {"s": "M", "text": "The café car, located in the middle of the train, is now open and serving hot drinks and sandwiches. Please note that it accepts card payments only. Thank you for traveling with Northern Line."}
+      ],
+      "questions": [
+        {
+          "q": "Why will the train skip a station?",
+          "options": ["Maintenance work is being done", "A bus has broken down", "The train is behind schedule", "There are too few passengers"],
+          "answer": 0,
+          "explain": "“…because of signal repairs on the line ahead, this train will not be stopping at Carrow today.” Sửa chữa tín hiệu = “maintenance work”. Bẫy: “the train is behind schedule” – ngược lại, tàu dự kiến đến các ga khác đúng giờ (“on time”); xe buýt là phương tiện thay thế chứ không bị hỏng.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. When will passengers going to Carrow leave the train?",
+          "options": ["At 10:05", "At 10:40", "At 11:15", "At 11:50"],
+          "answer": 1,
+          "explain": "Thông báo nói: “Passengers for Carrow should get off at the station before it.” Trong bảng, ga ngay trước Carrow là Brookfield, tàu đến lúc 10:40 và đúng giờ (“We expect to reach all other stations on time”). Bẫy: “11:15” là giờ ghi cho ga Carrow, nhưng hôm nay tàu không dừng ở đó.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the speaker say about the café car?",
+          "options": ["It is at the front of the train", "It will open after the next station", "It does not take cash", "It sells only cold food"],
+          "answer": 2,
+          "explain": "“Please note that it accepts card payments only.” Chỉ nhận thanh toán bằng thẻ = không nhận tiền mặt (“does not take cash”). Bẫy: “at the front of the train” sai vì toa nằm “in the middle of the train”; toa đã mở (“is now open”) và có bán đồ uống nóng.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Tham quan nhà máy sô-cô-la",
+      "audio": [
+        {"s": "W", "text": "Welcome to the Bellrose Chocolate Factory. I'm Hannah, and I'll be showing you around this morning."},
+        {"s": "W", "text": "We'll begin in the roasting room, where cocoa beans from Ghana and Ecuador are heated to bring out their flavor. Then we'll watch the mixing machines, some of which have been running since the factory opened in 1952."},
+        {"s": "W", "text": "For safety reasons, everyone must wear the hairnets and coats I'm handing out now, and I'm afraid cameras aren't permitted beyond this door."},
+        {"s": "W", "text": "At the end, you'll get to taste our newest product, a dark chocolate with sea salt that isn't in stores yet. I think you'll be glad you didn't have a big breakfast!"}
+      ],
+      "questions": [
+        {
+          "q": "Where is the talk taking place?",
+          "options": ["At a cooking school", "At a kitchen equipment store", "At a supermarket", "At a food production facility"],
+          "answer": 3,
+          "explain": "“Welcome to the Bellrose Chocolate Factory.” Nhà máy sô-cô-la = “a food production facility”. Bẫy: “a kitchen equipment store” bám vào “mixing machines”, và “a supermarket” bám vào “stores” – nhưng câu trong bài nói sản phẩm mới chưa có ở cửa hàng (“isn't in stores yet”).",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the speaker say is prohibited?",
+          "options": ["Wearing coats", "Taking photographs", "Touching the machines", "Eating during the tour"],
+          "answer": 1,
+          "explain": "“…I'm afraid cameras aren't permitted beyond this door.” Không được mang máy ảnh vào = cấm chụp ảnh (“taking photographs”). Bẫy: “wearing coats” ngược với bài – áo khoác bảo hộ là thứ bắt buộc phải mặc (“everyone must wear the hairnets and coats”); việc ăn thì còn được mời ở cuối chuyến tham quan.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why does the speaker say, \"I think you'll be glad you didn't have a big breakfast\"?",
+          "options": ["To apologize that no meal will be served", "To recommend a nearby café", "To build interest in a tasting", "To explain why the tour starts early"],
+          "answer": 2,
+          "explain": "Câu này đi ngay sau thông tin “At the end, you'll get to taste our newest product”. Nói đùa rằng khách sẽ mừng vì chưa ăn sáng no là cách gợi sự háo hức với phần nếm thử sô-cô-la ở cuối chuyến tham quan. Bẫy: “apologize that no meal will be served” – giọng điệu ở đây vui vẻ, không phải xin lỗi, và bài không nói gì về bữa ăn.",
+          "tag": "intention"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#CFE8F5"/>
+<g fill="#B8C4D0"><rect x="30" y="70" width="40" height="80"/><rect x="80" y="92" width="50" height="58"/><rect x="150" y="60" width="34" height="90"/><rect x="300" y="82" width="46" height="68"/><rect x="360" y="56" width="36" height="94"/><rect x="410" y="98" width="50" height="52"/></g>
+<rect y="150" width="480" height="140" fill="#7FB6D6"/>
+<g fill="#8793A1"><rect x="148" y="200" width="24" height="34"/><rect x="308" y="200" width="24" height="34"/></g>
+<path d="M0 168H480V204H468Q400 172 332 204H308Q240 172 172 204H148Q80 172 12 204H0z" fill="#A9B3BD"/>
+<path d="M0 158H480M20 158V168M60 158V168M100 158V168M140 158V168M180 158V168M220 158V168M260 158V168M300 158V168M340 158V168M380 158V168M420 158V168M460 158V168" stroke="#56616E" stroke-width="3"/>
+<rect y="284" width="480" height="8" fill="#A9B3BD"/>
+<rect y="292" width="480" height="68" fill="#D9CDB8"/>
+<path d="M0 258H480M30 258V286M90 258V286M150 258V286M210 258V286M270 258V286M330 258V286M390 258V286M450 258V286" stroke="#56616E" stroke-width="4"/>
+<g fill="#2C3540"><rect x="77" y="198" width="6" height="100"/><rect x="237" y="198" width="6" height="100"/><rect x="397" y="198" width="6" height="100"/><rect x="70" y="296" width="20" height="6"/><rect x="230" y="296" width="20" height="6"/><rect x="390" y="296" width="20" height="6"/></g>
+<g fill="#F4E3A1" stroke="#2C3540" stroke-width="3"><circle cx="80" cy="190" r="10"/><circle cx="240" cy="190" r="10"/><circle cx="400" cy="190" r="10"/></g>
+</svg>

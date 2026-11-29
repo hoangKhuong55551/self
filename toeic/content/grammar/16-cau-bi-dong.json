@@ -1,0 +1,351 @@
+{
+  "id": "g16",
+  "order": 16,
+  "group": "Động từ",
+  "title": "Câu bị động",
+  "summary": "Câu bị động (be + V3) dùng khi chủ ngữ là đối tượng chịu tác động của hành động; trong TOEIC, dấu hiệu quan trọng nhất là sau chỗ trống không có tân ngữ.",
+  "sections": [
+    {
+      "heading": "Cấu trúc và cách dùng",
+      "body": [
+        {"t": "p", "text": "Ở câu chủ động, chủ ngữ **thực hiện** hành động. Ở câu bị động, chủ ngữ **chịu tác động** của hành động; người thực hiện (nếu cần nêu) đứng sau **by**. Văn bản thương mại — thông báo, e-mail, hợp đồng — dùng bị động rất nhiều vì người ta quan tâm đến việc được làm hơn là ai làm."},
+        {"t": "formula", "text": "Chủ động:  S + V + O\nBị động:   O (thành chủ ngữ) + be + V3/ed (+ by + người thực hiện)"},
+        {"t": "example", "en": "The technician repaired the copier.", "vi": "Kỹ thuật viên đã sửa máy photocopy.", "note": "chủ động: sau repaired có tân ngữ the copier"},
+        {"t": "example", "en": "The copier was repaired by the technician.", "vi": "Máy photocopy đã được kỹ thuật viên sửa.", "note": "bị động: sau was repaired không còn tân ngữ"},
+        {"t": "list", "items": [
+          "Động từ **be** mang thì và số (is / are / was / were / has been / will be…); **V3** không bao giờ đổi.",
+          "Chỉ ngoại động từ (động từ có tân ngữ) mới có dạng bị động.",
+          "Cụm **by + người thực hiện** thường được lược bỏ khi không quan trọng hoặc đã rõ."
+        ]},
+        {"t": "example", "en": "Applications are accepted until the end of March.", "vi": "Hồ sơ được nhận đến hết tháng Ba.", "note": "không cần nêu ai nhận"}
+      ]
+    },
+    {
+      "heading": "Bị động ở các thì và với động từ khuyết thiếu",
+      "body": [
+        {"t": "table", "head": ["Thì / dạng", "Cấu trúc bị động", "Ví dụ"], "rows": [
+          ["Hiện tại đơn", "am / is / are + V3", "The office is cleaned every evening."],
+          ["Hiện tại tiếp diễn", "am / is / are + being + V3", "The lobby is being renovated."],
+          ["Hiện tại hoàn thành", "has / have + been + V3", "The invoice has been paid."],
+          ["Quá khứ đơn", "was / were + V3", "The order was shipped on Monday."],
+          ["Quá khứ tiếp diễn", "was / were + being + V3", "The system was being tested at that time."],
+          ["Quá khứ hoàn thành", "had + been + V3", "The tickets had been sold before we arrived."],
+          ["Tương lai đơn", "will + be + V3", "The results will be announced tomorrow."],
+          ["Tương lai gần", "am / is / are going to + be + V3", "A new branch is going to be opened."],
+          ["Tương lai hoàn thành", "will + have been + V3", "The work will have been completed by Friday."],
+          ["Động từ khuyết thiếu", "can / may / must / should… + be + V3", "Payment must be made in advance."],
+          ["Khuyết thiếu hoàn thành", "should / could / must… + have been + V3", "The client should have been informed."],
+          ["Nguyên mẫu có to", "to be + V3", "The report needs to be revised."],
+          ["Danh động từ", "being + V3", "He dislikes being interrupted."]
+        ]},
+        {"t": "example", "en": "The new guidelines are being reviewed by the legal team.", "vi": "Các hướng dẫn mới đang được nhóm pháp lý xem xét.", "note": "hiện tại tiếp diễn bị động: are being + V3"},
+        {"t": "example", "en": "All safety equipment has been inspected this month.", "vi": "Tất cả thiết bị an toàn đã được kiểm tra trong tháng này.", "note": "hiện tại hoàn thành bị động; equipment số ít → has"},
+        {"t": "warn", "text": "Sau động từ khuyết thiếu, bị động **bắt buộc có be**: «must **be** submitted», không phải «must submitted» hay «must submit» (khi chủ ngữ là vật được nộp)."},
+        {"t": "tip", "text": "Phân biệt nhanh: **be + V-ing** là chủ động tiếp diễn (is preparing = đang chuẩn bị cái gì đó), **be + V3** là bị động (is prepared = được chuẩn bị), **be + being + V3** là bị động tiếp diễn (is being prepared = đang được chuẩn bị)."}
+      ]
+    },
+    {
+      "heading": "Nhận biết chỗ trống cần bị động",
+      "body": [
+        {"t": "p", "text": "Trong Part 5, các phương án thường là nhiều dạng của cùng một động từ. Không cần dịch cả câu — hãy nhìn **phía sau chỗ trống**."},
+        {"t": "list", "items": [
+          "**Sau chỗ trống không có tân ngữ** (là giới từ, trạng từ, to V, hoặc hết câu) mà động từ là ngoại động từ → **bị động**.",
+          "**Sau chỗ trống có danh từ/đại từ làm tân ngữ** → **chủ động**.",
+          "Có **by + người/tổ chức** thực hiện hành động → bị động.",
+          "Chủ ngữ là vật, văn bản, sự kiện (report, order, meeting, payment…) và động từ là hành động của con người (send, review, hold, approve…) → thường bị động."
+        ]},
+        {"t": "example", "en": "The proposal was approved at yesterday's meeting.", "vi": "Bản đề xuất đã được thông qua tại cuộc họp hôm qua.", "note": "sau chỗ trống là giới từ at → bị động"},
+        {"t": "example", "en": "The board approved the proposal at yesterday's meeting.", "vi": "Hội đồng quản trị đã thông qua bản đề xuất tại cuộc họp hôm qua.", "note": "sau approved có tân ngữ the proposal → chủ động"},
+        {"t": "example", "en": "The survey was conducted by an independent research firm.", "vi": "Cuộc khảo sát do một công ty nghiên cứu độc lập thực hiện.", "note": "by + tổ chức thực hiện"},
+        {"t": "warn", "text": "Không phải chữ **by** nào cũng là dấu hiệu bị động: «by Friday» (trước thứ Sáu), «by e-mail» (bằng e-mail), «by 10 percent» (thêm/bớt 10%) chỉ thời hạn, phương tiện, mức độ. «Sales increased by 10 percent» là câu chủ động."},
+        {"t": "tip", "text": "Sau khi xác định chủ động/bị động, vẫn phải kiểm tra **số của chủ ngữ** (is / are, has / have) và **dấu hiệu thời gian** để chọn đúng thì."}
+      ]
+    },
+    {
+      "heading": "Động từ không dùng ở bị động",
+      "body": [
+        {"t": "p", "text": "Nội động từ không có tân ngữ nên **không có dạng bị động**, dù nghĩa tiếng Việt nghe như «bị/được». Sau chỗ trống không có tân ngữ nhưng động từ thuộc nhóm này thì vẫn chọn **chủ động**."},
+        {"t": "table", "head": ["Nhóm", "Động từ", "Ví dụ đúng"], "rows": [
+          ["Xảy ra, diễn ra", "occur, happen, take place, arise, result (in / from)", "The error occurred during the update."],
+          ["Tồn tại, duy trì", "exist, remain, stay, last, continue", "The price remained stable."],
+          ["Xuất hiện, biến mất", "appear, disappear, emerge, seem", "A new competitor has emerged."],
+          ["Di chuyển, đến, đi", "arrive, depart, come, go, travel, return (= quay về)", "The delegation arrived on time."],
+          ["Tăng, giảm (tự thân)", "rise, fall, decline, grow (= tăng lên)", "Profits rose by 8 percent."],
+          ["Hết hạn, hoạt động", "expire, function, work, proceed, succeed", "The warranty expires next month."],
+          ["Gồm có, thuộc về", "consist of, belong to", "The team consists of five engineers."]
+        ]},
+        {"t": "example", "en": "The annual shareholders' meeting will take place on May 12.", "vi": "Đại hội cổ đông thường niên sẽ diễn ra vào ngày 12 tháng 5.", "note": "không nói «will be taken place»"},
+        {"t": "example", "en": "Several problems arose during the installation.", "vi": "Một số vấn đề đã nảy sinh trong quá trình lắp đặt.", "note": "arise là nội động từ"},
+        {"t": "table", "head": ["Nội động từ (không bị động)", "Ngoại động từ (có bị động)", "Ví dụ"], "rows": [
+          ["rise – rose – risen (tự tăng)", "raise – raised – raised (nâng cái gì lên)", "Prices rose. / Prices were raised by the supplier."],
+          ["lie – lay – lain (nằm)", "lay – laid – laid (đặt cái gì xuống)", "The files lay on the desk. / The carpet was laid last week."],
+          ["arrive (đến)", "deliver (giao)", "The parcel arrived. / The parcel was delivered."],
+          ["take place (diễn ra)", "hold (tổ chức)", "The event took place. / The event was held."]
+        ]},
+        {"t": "warn", "text": "Một số ngoại động từ chỉ trạng thái cũng không dùng bị động: **have** (có), **lack** (thiếu), **resemble** (giống), **cost** (có giá), **fit / suit** (vừa, hợp). Không nói «A car is had by him»."}
+      ]
+    },
+    {
+      "heading": "Động từ có hai tân ngữ và bị động theo sau bởi danh từ",
+      "body": [
+        {"t": "p", "text": "Quy tắc «sau bị động không có tân ngữ» có ngoại lệ quan trọng: các động từ có **hai tân ngữ** (cho ai cái gì). Khi chuyển sang bị động với chủ ngữ là người nhận, tân ngữ chỉ vật **vẫn còn** phía sau."},
+        {"t": "formula", "text": "give / send / offer / award / grant / show / pay / lend / tell / teach / bring / hand / issue\nChủ động:  S + V + người + vật\nBị động 1: Người + be + V3 + vật\nBị động 2: Vật + be + V3 + to + người"},
+        {"t": "example", "en": "The company offered Ms. Rivera a promotion.", "vi": "Công ty đề nghị thăng chức cho cô Rivera.", "note": "chủ động, hai tân ngữ"},
+        {"t": "example", "en": "Ms. Rivera was offered a promotion.", "vi": "Cô Rivera được đề nghị thăng chức.", "note": "bị động nhưng sau was offered vẫn có danh từ"},
+        {"t": "example", "en": "A promotion was offered to Ms. Rivera.", "vi": "Một vị trí thăng chức đã được đề nghị cho cô Rivera.", "note": "chủ ngữ là vật → to + người"},
+        {"t": "example", "en": "Each participant will be given a certificate at the end of the course.", "vi": "Mỗi học viên sẽ được trao một chứng chỉ khi kết thúc khóa học.", "note": "người nhận làm chủ ngữ → bị động + danh từ"},
+        {"t": "p", "text": "Tương tự, các động từ **name, appoint, elect, call, consider, make** có tân ngữ + bổ ngữ là danh từ; ở bị động, danh từ bổ ngữ đứng ngay sau V3."},
+        {"t": "example", "en": "Mr. Osei was appointed regional director last month.", "vi": "Ông Osei được bổ nhiệm làm giám đốc khu vực tháng trước.", "note": "be appointed + chức danh"},
+        {"t": "tip", "text": "Khi sau chỗ trống có danh từ mà chủ ngữ là **người nhận** của các động từ give / offer / award / send / grant…, hãy hỏi: chủ ngữ «cho» hay «được cho»? Nếu được cho → bị động."}
+      ]
+    },
+    {
+      "heading": "be + V3 + to V và have / get something done",
+      "body": [
+        {"t": "p", "text": "Các động từ theo mẫu **V + tân ngữ + to V** (ask someone to do) khi chuyển sang bị động cho ra mẫu **be + V3 + to V**. Đây là mẫu xuất hiện dày đặc trong thông báo, nội quy và e-mail công việc."},
+        {"t": "formula", "text": "S + be + V3 + to V"},
+        {"t": "table", "head": ["Cụm bị động", "Nghĩa", "Ví dụ"], "rows": [
+          ["be expected to", "được kỳ vọng, dự kiến sẽ", "Sales are expected to rise next quarter."],
+          ["be required to", "bị yêu cầu, bắt buộc phải", "Drivers are required to carry a license."],
+          ["be asked / requested to", "được yêu cầu", "Guests are asked to check out by noon."],
+          ["be allowed / permitted to", "được phép", "Employees are allowed to work from home on Fridays."],
+          ["be advised to", "được khuyên", "Passengers are advised to arrive early."],
+          ["be encouraged to", "được khuyến khích", "Employees are encouraged to share ideas."],
+          ["be invited to", "được mời", "You are invited to attend the opening ceremony."],
+          ["be reminded to", "được nhắc", "Visitors are reminded to wear a badge."],
+          ["be scheduled to", "được lên lịch", "The flight is scheduled to depart at 9 a.m."],
+          ["be supposed to", "có nhiệm vụ, lẽ ra phải", "The shipment was supposed to arrive yesterday."],
+          ["be intended / designed to", "nhằm để, được thiết kế để", "The course is designed to improve writing skills."],
+          ["be told / instructed to", "được bảo, được chỉ thị", "We were instructed to wait outside."]
+        ]},
+        {"t": "warn", "text": "Sau các cụm này là **to V**, không phải V-ing: «are allowed **to use**», không phải «are allowed using». Và phải có **be**: «Employees **are** required to…», không phải «Employees required to…» khi câu chưa có động từ chính."},
+        {"t": "p", "text": "**Thể nhờ vả (causative)** — nhờ/thuê người khác làm việc gì cho mình. Vật đứng trước, động từ ở dạng V3 vì vật «được làm»."},
+        {"t": "formula", "text": "have / get + vật + V3   (nhờ làm việc gì)\nhave + người + V nguyên mẫu   |   get + người + to V"},
+        {"t": "example", "en": "We had the contract reviewed by a lawyer.", "vi": "Chúng tôi đã nhờ luật sư xem lại hợp đồng.", "note": "have + vật + V3"},
+        {"t": "example", "en": "You should get your computer checked before the trip.", "vi": "Anh nên mang máy tính đi kiểm tra trước chuyến đi.", "note": "get + vật + V3"},
+        {"t": "example", "en": "The manager had her assistant book the tickets.", "vi": "Trưởng phòng nhờ trợ lý đặt vé.", "note": "have + người + V nguyên mẫu (chủ động)"}
+      ]
+    },
+    {
+      "heading": "Bị động + giới từ cố định",
+      "body": [
+        {"t": "p", "text": "Nhiều V3 được dùng như tính từ và đi với một giới từ cố định (không phải **by**). Part 5 hỏi theo hai chiều: cho giới từ để chọn V3, hoặc cho V3 để chọn giới từ. Cần học thuộc theo cụm."},
+        {"t": "table", "head": ["Cụm", "Nghĩa", "Cụm", "Nghĩa"], "rows": [
+          ["be interested in", "quan tâm đến", "be involved in", "tham gia vào"],
+          ["be satisfied with", "hài lòng với", "be engaged in", "tham gia, bận làm"],
+          ["be pleased with", "hài lòng với", "be located in / at", "tọa lạc tại"],
+          ["be disappointed with / in / at", "thất vọng về", "be based on", "dựa trên"],
+          ["be surprised at / by", "ngạc nhiên về", "be related to", "liên quan đến"],
+          ["be concerned about", "lo ngại về", "be dedicated / committed / devoted to", "tận tâm, cam kết với"],
+          ["be concerned with", "liên quan đến, đề cập đến", "be accustomed / used to", "quen với"],
+          ["be worried about", "lo lắng về", "be entitled to", "có quyền được hưởng"],
+          ["be known for", "nổi tiếng về", "be exposed to", "tiếp xúc với"],
+          ["be known as", "được biết đến như là", "be associated with", "gắn liền với"],
+          ["be equipped with", "được trang bị", "be faced with", "đối mặt với"],
+          ["be covered with / in", "được phủ bởi", "be composed of", "gồm có"],
+          ["be filled with", "chứa đầy", "be made of / from", "được làm từ"],
+          ["be crowded with", "đông nghẹt", "be qualified for", "đủ điều kiện cho"]
+        ]},
+        {"t": "example", "en": "Our clients are very satisfied with the quality of the service.", "vi": "Khách hàng của chúng tôi rất hài lòng với chất lượng dịch vụ.", "note": "satisfied with"},
+        {"t": "example", "en": "The hotel is known for its excellent customer service.", "vi": "Khách sạn nổi tiếng về dịch vụ khách hàng xuất sắc.", "note": "known for + lý do nổi tiếng"},
+        {"t": "example", "en": "All conference rooms are equipped with video projectors.", "vi": "Tất cả phòng hội nghị đều được trang bị máy chiếu.", "note": "equipped with"},
+        {"t": "warn", "text": "Trong «be dedicated to, be committed to, be devoted to, be accustomed to, be used to», **to là giới từ** nên theo sau là danh từ hoặc **V-ing**: «We are committed to **providing** excellent service.»"}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Chủ động/bị động là một trong những điểm ngữ pháp được hỏi nhiều nhất ở Part 5 và Part 6, thường lồng với thì và sự hòa hợp chủ ngữ – động từ trong cùng bộ phương án (ví dụ: sends / sent / is sent / sending)."},
+        {"t": "list", "items": [
+          "**Bước 1:** Chỗ trống có phải động từ chính không? Nếu câu chưa có động từ chia thì → loại V-ing, to V.",
+          "**Bước 2:** Nhìn ngay sau chỗ trống. Có tân ngữ (danh từ/đại từ) → chủ động. Không có tân ngữ (giới từ, trạng từ, by, to V, dấu chấm) → bị động.",
+          "**Bước 3:** Kiểm tra ngoại lệ: động từ có phải nội động từ (occur, happen, take place, arrive, rise, remain, exist, expire…) không? Nếu có → chủ động dù không có tân ngữ.",
+          "**Bước 4:** Kiểm tra ngoại lệ thứ hai: động từ hai tân ngữ (give, offer, award, send, grant) với chủ ngữ là người nhận → bị động dù có danh từ phía sau.",
+          "**Bước 5:** Chọn thì và số theo dấu hiệu thời gian và chủ ngữ.",
+          "Sau **be** mà phía sau là **to V** → nghĩ đến be expected / required / asked / allowed / scheduled to.",
+          "Sau chỗ trống là giới từ **in / with / at / to / for / about** → nhớ lại cụm cố định (interested in, satisfied with…)."
+        ]},
+        {"t": "tip", "text": "Chủ ngữ là vật + động từ chỉ hành động của con người (send, ship, hold, review, sign, deliver, complete, postpone, cancel) → gần như chắc chắn bị động. Chỉ cần xác nhận lại bằng việc sau chỗ trống không có tân ngữ."},
+        {"t": "warn", "text": "Bẫy kinh điển: phương án bị động của nội động từ như «was occurred», «were remained», «has been risen», «will be taken place». Thấy các dạng này là loại ngay."}
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "title": "Dùng bị động với nội động từ",
+      "wrong": "The annual conference was taken place in Singapore last year.",
+      "right": "The annual conference took place in Singapore last year.",
+      "why": "«take place» (diễn ra) là nội động từ, không có tân ngữ nên không có dạng bị động. Tương tự: occur, happen, arrive, remain, exist, rise, expire."
+    },
+    {
+      "title": "Dùng chủ động khi sau động từ không có tân ngữ",
+      "wrong": "The packages delivered to the wrong address yesterday.",
+      "right": "The packages were delivered to the wrong address yesterday.",
+      "why": "«deliver» là ngoại động từ; sau nó là giới từ «to», không có tân ngữ, và các kiện hàng không tự giao được → phải dùng bị động were delivered."
+    },
+    {
+      "title": "Thiếu be sau động từ khuyết thiếu",
+      "wrong": "All expense reports must submit by the fifth of each month.",
+      "right": "All expense reports must be submitted by the fifth of each month.",
+      "why": "Báo cáo «được nộp» nên cần bị động: modal + be + V3. «by the fifth» ở đây chỉ thời hạn, không phải người thực hiện."
+    },
+    {
+      "title": "Nhầm rise và raise",
+      "wrong": "Shipping costs have been risen twice this year.",
+      "right": "Shipping costs have risen twice this year.",
+      "why": "«rise» (tự tăng) là nội động từ, không có bị động. Nếu muốn nhấn mạnh có người nâng giá, dùng «raise»: Shipping costs have been raised twice."
+    },
+    {
+      "title": "be allowed / required + V-ing",
+      "wrong": "Visitors are not allowed taking photographs inside the factory.",
+      "right": "Visitors are not allowed to take photographs inside the factory.",
+      "why": "Các cụm bị động be allowed, be required, be asked, be expected, be advised… luôn đi với «to V»."
+    },
+    {
+      "title": "Sai giới từ sau V3",
+      "wrong": "Most customers are satisfied about the new delivery service.",
+      "right": "Most customers are satisfied with the new delivery service.",
+      "why": "«satisfied» đi với giới từ cố định «with». Cần học theo cụm: interested in, pleased with, known for, based on, involved in, equipped with."
+    },
+    {
+      "title": "Động từ hai tân ngữ: thấy danh từ phía sau liền chọn chủ động",
+      "wrong": "All new employees gave a copy of the handbook on their first day.",
+      "right": "All new employees were given a copy of the handbook on their first day.",
+      "why": "Nhân viên mới là người **nhận** sổ tay. Với give / offer / send / award, khi người nhận làm chủ ngữ thì dùng bị động và vật được cho vẫn đứng sau V3."
+    },
+    {
+      "title": "Thể nhờ vả: have + vật + to V / V nguyên mẫu",
+      "wrong": "We had the office walls to paint last weekend.",
+      "right": "We had the office walls painted last weekend.",
+      "why": "Tường «được sơn» bởi người khác → have + vật + V3. Chỉ dùng V nguyên mẫu khi tân ngữ là người thực hiện: «We had a contractor paint the walls»."
+    },
+    {
+      "title": "Nhầm be + V-ing với be + V3",
+      "wrong": "The budget is currently reviewing by the finance director.",
+      "right": "The budget is currently being reviewed by the finance director.",
+      "why": "«is reviewing» là chủ động (đang xem xét cái gì đó). Ngân sách «đang được xem xét» và có «by + người thực hiện» → bị động tiếp diễn: is being reviewed."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "mcq",
+      "q": "The quarterly report ___ by the finance team every three months.",
+      "options": ["prepares", "is preparing", "is prepared", "has prepared"],
+      "answer": 2,
+      "explain": "Báo cáo «được chuẩn bị» và có «by the finance team» chỉ người thực hiện → bị động; «every three months» → hiện tại đơn: **is prepared**. «prepares», «is preparing», «has prepared» đều là chủ động và sẽ cần tân ngữ phía sau."
+    },
+    {
+      "type": "mcq",
+      "q": "All visitors are ___ to sign in at the front desk.",
+      "options": ["required", "requiring", "require", "requirement"],
+      "answer": 0,
+      "explain": "Mẫu bị động «be required to V» (bị yêu cầu phải làm gì) → **required**. «requiring» tạo thành chủ động tiếp diễn và cần tân ngữ (requiring someone to…); «require» không đứng sau are; danh từ «requirement» không hợp nghĩa vì khách không phải là «yêu cầu»."
+    },
+    {
+      "type": "fill",
+      "q": "The new software ___ (install – quá khứ đơn, bị động) on all office computers last weekend.",
+      "answers": ["was installed"],
+      "explain": "Phần mềm «được cài đặt»; «software» không đếm được → số ít; «last weekend» → quá khứ đơn bị động: **was installed**."
+    },
+    {
+      "type": "mcq",
+      "q": "The conference room ___ at the moment, so please use the lounge instead.",
+      "options": ["cleans", "is cleaning", "has cleaned", "is being cleaned"],
+      "answer": 3,
+      "explain": "Phòng họp «đang được dọn»; «at the moment» → hiện tại tiếp diễn bị động: **is being cleaned**. «is cleaning» là bẫy vì đúng thì nhưng là chủ động — căn phòng không tự dọn và sau chỗ trống không có tân ngữ."
+    },
+    {
+      "type": "mcq",
+      "q": "Customers who are not ___ with their purchase may return it within 30 days.",
+      "options": ["satisfy", "satisfied", "satisfying", "satisfaction"],
+      "answer": 1,
+      "explain": "Cụm cố định «be satisfied with» (hài lòng với) → **satisfied**. «satisfying» (làm hài lòng) dùng để tả sự vật gây ra cảm xúc chứ không tả cảm xúc của khách hàng, và không đi với «with» theo nghĩa này; «satisfy» và «satisfaction» không đứng được trong cấu trúc «are not ___ with»."
+    },
+    {
+      "type": "error",
+      "parts": ["A serious accident", "was occurred", "at the factory", "yesterday morning."],
+      "answer": 1,
+      "fix": "occurred",
+      "explain": "«occur» (xảy ra) là nội động từ nên không có dạng bị động. Phải viết: A serious accident **occurred** at the factory."
+    },
+    {
+      "type": "mcq",
+      "q": "The shipment must ___ before the end of the business day.",
+      "options": ["deliver", "be delivering", "be delivered", "have delivered"],
+      "answer": 2,
+      "explain": "Lô hàng «được giao», sau chỗ trống không có tân ngữ → bị động sau modal: must + be + V3 = **be delivered**. «deliver», «be delivering», «have delivered» đều là chủ động và cần tân ngữ."
+    },
+    {
+      "type": "fill",
+      "q": "The annual meeting ___ (hold – hiện tại hoàn thành, bị động) in the same hotel since 2015.",
+      "answers": ["has been held"],
+      "explain": "Cuộc họp «được tổ chức»; «since 2015» → hiện tại hoàn thành; chủ ngữ số ít → **has been held** (hold – held – held)."
+    },
+    {
+      "type": "order",
+      "words": ["be", "contract", "tomorrow", "the", "signed", "will"],
+      "answers": ["The contract will be signed tomorrow.", "Tomorrow the contract will be signed."],
+      "explain": "Bị động thì tương lai: will + be + V3 → The contract will be signed tomorrow (Hợp đồng sẽ được ký vào ngày mai)."
+    },
+    {
+      "type": "mcq",
+      "q": "Ms. Chen ___ the Employee of the Year award by the board of directors at last night's banquet.",
+      "options": ["gave", "was given", "was giving", "has been given"],
+      "answer": 1,
+      "explain": "«give» có hai tân ngữ; cô Chen là người **nhận** giải và có «by the board of directors» → bị động, «last night» → quá khứ đơn: **was given**. «gave» là bẫy vì sau chỗ trống có danh từ, nhưng khi đó cô Chen phải là người trao giải và không thể có «by…»; «has been given» không đi với mốc quá khứ «last night»."
+    },
+    {
+      "type": "mcq",
+      "q": "Oil prices ___ steadily over the past six months.",
+      "options": ["have been risen", "are raising", "have raised", "have risen"],
+      "answer": 3,
+      "explain": "«rise – rose – risen» (tự tăng) là nội động từ, chỉ dùng ở chủ động; «over the past six months» → hiện tại hoàn thành: **have risen**. «have been risen» là bị động của nội động từ nên sai; «have raised» và «are raising» dùng ngoại động từ «raise», cần tân ngữ phía sau."
+    },
+    {
+      "type": "fill",
+      "q": "We are having the air conditioner ___ (repair) this afternoon.",
+      "answers": ["repaired"],
+      "explain": "Thể nhờ vả: have + vật + V3. Máy điều hòa «được sửa» bởi người khác → **repaired**."
+    },
+    {
+      "type": "mcq",
+      "q": "The construction of the new terminal is expected ___ by next spring.",
+      "options": ["to be completed", "to complete", "completing", "be completed"],
+      "answer": 0,
+      "explain": "Sau «is expected» là to V; việc xây dựng «được hoàn thành» và sau chỗ trống không có tân ngữ → nguyên mẫu bị động **to be completed**. «to complete» là bẫy: đúng mẫu «be expected to» nhưng là chủ động, cần tân ngữ; «completing» và «be completed» không đứng sau «is expected»."
+    },
+    {
+      "type": "error",
+      "parts": ["Employees", "are not allowed", "using", "personal devices in the laboratory."],
+      "answer": 2,
+      "fix": "to use",
+      "explain": "Mẫu bị động «be allowed + to V» (được phép làm gì). Phải viết: are not allowed **to use** personal devices."
+    },
+    {
+      "type": "mcq",
+      "q": "The proposal ___ by the committee when the director suddenly announced his resignation.",
+      "options": ["was reviewing", "was being reviewed", "has been reviewed", "reviewed"],
+      "answer": 1,
+      "explain": "Đề xuất «đang được xem xét» (có «by the committee») tại thời điểm một hành động quá khứ khác xen vào → quá khứ tiếp diễn bị động: **was being reviewed**. «was reviewing» đúng thì nhưng là chủ động; «has been reviewed» không đi với mốc quá khứ «when… announced»; «reviewed» là chủ động, cần tân ngữ."
+    },
+    {
+      "type": "fill",
+      "q": "The new policy ___ (announce – tương lai đơn với will, bị động) at next Monday's staff meeting.",
+      "answers": ["will be announced"],
+      "explain": "Chính sách «được công bố»; «next Monday» → tương lai đơn bị động: will + be + V3 = **will be announced**."
+    },
+    {
+      "type": "order",
+      "words": ["to", "encouraged", "suggestions", "employees", "online", "are", "submit"],
+      "answers": ["Employees are encouraged to submit suggestions online."],
+      "explain": "Mẫu be + V3 + to V: Employees are encouraged to submit suggestions online (Nhân viên được khuyến khích gửi đề xuất trực tuyến)."
+    },
+    {
+      "type": "mcq",
+      "q": "Several issues ___ unresolved despite hours of negotiation.",
+      "options": ["remained", "were remained", "remaining", "have been remained"],
+      "answer": 0,
+      "explain": "«remain» (vẫn còn) là nội động từ, theo sau bởi tính từ «unresolved» và không có dạng bị động → **remained**. «were remained» và «have been remained» là bẫy vì sau chỗ trống không có tân ngữ nên dễ tưởng là bị động; «remaining» không phải động từ chia thì."
+    }
+  ]
+}

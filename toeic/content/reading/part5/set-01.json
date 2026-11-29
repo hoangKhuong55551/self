@@ -1,0 +1,112 @@
+{
+  "id": "r5-01",
+  "part": 5,
+  "title": "Bộ 1 · Cơ bản",
+  "groups": [
+    {"questions": [{
+      "q": "Ms. Tanaka gave a very ___ presentation about the new sales software at yesterday's staff meeting.",
+      "options": ["inform", "information", "informative", "informatively"],
+      "answer": 2,
+      "explain": "Câu nói cô Tanaka đã có một bài thuyết trình rất bổ ích về phần mềm bán hàng mới. Chỗ trống đứng sau trạng từ **very** và trước danh từ **presentation** nên cần một tính từ: **informative** (nhiều thông tin, bổ ích). **information** là danh từ, không đứng sau **very** để bổ nghĩa cho danh từ khác; **informatively** là trạng từ nên không bổ nghĩa được cho danh từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The Harlow Street branch will be closed ___ Monday for the installation of new carpets and lighting.",
+      "options": ["on", "at", "in", "to"],
+      "answer": 0,
+      "explain": "Câu thông báo chi nhánh phố Harlow sẽ đóng cửa vào thứ Hai để lắp thảm và đèn mới. Trước thứ trong tuần và ngày cụ thể luôn dùng **on** (on Monday, on July 14). **at** đi với giờ (at 9 A.M.), còn **in** đi với tháng, năm, mùa (in March, in 2025) nên không hợp với **Monday**.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Mr. Okafor ___ the signed contract to the client's office last Friday afternoon.",
+      "options": ["deliver", "delivers", "will deliver", "delivered"],
+      "answer": 3,
+      "explain": "Câu nói ông Okafor đã mang bản hợp đồng đã ký đến văn phòng khách hàng chiều thứ Sáu tuần trước. Dấu hiệu thời gian **last Friday afternoon** chỉ một thời điểm đã kết thúc trong quá khứ nên động từ chia quá khứ đơn: **delivered**. **delivers** là hiện tại đơn (thói quen) và **will deliver** là tương lai, đều mâu thuẫn với **last**.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "Customers who are not satisfied with a purchase may ___ the item within thirty days for a full refund.",
+      "options": ["reply", "return", "repeat", "remain"],
+      "answer": 1,
+      "explain": "Câu nói khách không hài lòng có thể trả lại món hàng trong vòng 30 ngày để được hoàn tiền đầy đủ. Manh mối là **for a full refund** (để được hoàn tiền): muốn hoàn tiền thì phải **return the item** (trả lại hàng). **reply** nghĩa là trả lời (thư, tin nhắn) và phải đi với **to**, không dùng với món hàng; **remain** (vẫn còn, ở lại) không có tân ngữ.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Please read the enclosed instructions ___ before you begin to assemble the Belmont bookshelf.",
+      "options": ["careful", "carefully", "care", "caring"],
+      "answer": 1,
+      "explain": "Câu yêu cầu đọc kỹ hướng dẫn kèm theo trước khi lắp kệ sách Belmont. Câu đã đủ động từ **read** và tân ngữ **the enclosed instructions**; chỗ trống đứng sau tân ngữ để nói đọc như thế nào nên cần trạng từ **carefully**. **careful** là tính từ, chỉ bổ nghĩa cho danh từ (a careful reader) chứ không bổ nghĩa cho động từ **read**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The company picnic was moved indoors ___ heavy rain was expected throughout the afternoon.",
+      "options": ["so", "but", "although", "because"],
+      "answer": 3,
+      "explain": "Câu nói buổi dã ngoại của công ty được chuyển vào trong nhà vì dự báo có mưa to suốt buổi chiều. Vế sau (mưa to) là nguyên nhân của vế trước (chuyển vào trong nhà) nên dùng **because**. **so** chỉ kết quả, đặt vào đây thành ra 'chuyển vào nhà nên trời mưa' là ngược logic; **although** (mặc dù) chỉ sự tương phản, trong khi hai vế ở đây thuận chiều nhau.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "All employees must show ___ identification badges to the guard when entering the Drexel Building.",
+      "options": ["their", "they", "them", "theirs"],
+      "answer": 0,
+      "explain": "Câu nói mọi nhân viên phải xuất trình thẻ nhận dạng của mình cho bảo vệ khi vào tòa nhà Drexel. Chỗ trống đứng trước cụm danh từ **identification badges** nên cần tính từ sở hữu **their**. **theirs** là đại từ sở hữu, đứng một mình và không có danh từ theo sau; **them** là tân ngữ, **they** là chủ ngữ nên đều không đứng trước danh từ.",
+      "tag": "pronoun"
+    }]},
+    {"questions": [{
+      "q": "The ___ of the new parking garage will begin in early March and take about six months.",
+      "options": ["construct", "constructive", "construction", "constructed"],
+      "answer": 2,
+      "explain": "Câu nói việc xây dựng nhà để xe mới sẽ bắt đầu đầu tháng Ba và kéo dài khoảng sáu tháng. Chỗ trống nằm giữa mạo từ **The** và giới từ **of**, đồng thời làm chủ ngữ của **will begin**, nên phải là danh từ: **construction** (việc xây dựng). **constructive** là tính từ (mang tính xây dựng) và **constructed** là dạng quá khứ/phân từ, đều không làm chủ ngữ được.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The conference room on the second floor is large enough to ___ up to forty people.",
+      "options": ["attend", "gather", "invite", "accommodate"],
+      "answer": 3,
+      "explain": "Câu nói phòng hội nghị ở tầng hai đủ rộng để chứa tối đa bốn mươi người. Chủ ngữ là căn phòng và manh mối là **large enough**: một căn phòng thì **accommodate** (có đủ chỗ cho) một số người. **attend** (tham dự) và **invite** (mời) là hành động của con người chứ không phải của căn phòng; **gather** là tập hợp người lại, cũng cần chủ ngữ là người.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Visitors are asked to wait ___ the reception desk until a staff member comes to meet them.",
+      "options": ["at", "on", "into", "among"],
+      "answer": 0,
+      "explain": "Câu yêu cầu khách đợi tại quầy lễ tân cho đến khi có nhân viên ra đón. Để chỉ một điểm, một vị trí cụ thể (quầy, cửa, trạm xe) ta dùng **at**: wait at the reception desk. **on** nghĩa là ở trên bề mặt (ngồi trên bàn), **into** chỉ chuyển động đi vào trong nên không đi với **wait**; **among** dùng cho 'giữa nhiều người/vật'.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "All invoices ___ by the accounting department before they are mailed to customers.",
+      "options": ["check", "are checking", "are checked", "have checked"],
+      "answer": 2,
+      "explain": "Câu nói mọi hóa đơn đều được phòng kế toán kiểm tra trước khi gửi cho khách. Hóa đơn không tự kiểm tra mà là đối tượng bị kiểm tra, lại có **by the accounting department** chỉ người thực hiện, nên cần thể bị động **are checked** (be + V3). **are checking** và **have checked** là chủ động, khi đó câu phải có tân ngữ đứng sau và mang nghĩa 'hóa đơn đi kiểm tra' là vô lý.",
+      "tag": "voice"
+    }]},
+    {"questions": [{
+      "q": "Lindqvist Bakery is looking for a part-time cashier with at least one year of ___ in retail.",
+      "options": ["experiment", "experience", "expense", "expression"],
+      "answer": 1,
+      "explain": "Câu nói tiệm bánh Lindqvist đang tìm thu ngân bán thời gian có ít nhất một năm kinh nghiệm bán lẻ. Trong tin tuyển dụng, cụm cố định là **one year of experience in** + lĩnh vực. **experiment** (thí nghiệm) trông rất giống nhưng khác nghĩa hoàn toàn; **expense** là chi phí và **expression** là sự diễn đạt, đều không hợp ngữ cảnh tuyển người.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Kestrel Airlines is proud of its friendly and ___ cabin crew on every international flight.",
+      "options": ["helpful", "help", "helpfully", "helps"],
+      "answer": 0,
+      "explain": "Câu nói hãng Kestrel Airlines tự hào về đội tiếp viên thân thiện và nhiệt tình giúp đỡ. Liên từ **and** nối hai từ cùng loại: phía trước là tính từ **friendly**, phía sau cũng phải là tính từ bổ nghĩa cho **cabin crew**, tức **helpful**. Lưu ý **friendly** tận cùng bằng -ly nhưng là tính từ, nên đừng chọn trạng từ **helpfully** cho 'giống đuôi'.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Staff may park either in the east lot ___ in the garage behind the main building.",
+      "options": ["and", "nor", "but", "or"],
+      "answer": 3,
+      "explain": "Câu nói nhân viên có thể đỗ xe ở bãi phía đông hoặc trong nhà xe sau tòa nhà chính. Từ **either** phía trước là dấu hiệu của cặp liên từ **either ... or** (hoặc ... hoặc). **nor** chỉ đi với **neither**, còn **and** đi với **both**; ghép sai cặp là lỗi rất hay gặp trong Part 5.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The repair technician will arrive ___ at 9 A.M., so please make sure someone is at the office.",
+      "options": ["nearly", "promptly", "recently", "hardly"],
+      "answer": 1,
+      "explain": "Câu nói thợ sửa chữa sẽ đến đúng 9 giờ sáng nên cần có người ở văn phòng. Trước một mốc giờ cụ thể, **promptly at 9 A.M.** nghĩa là đúng giờ, không chậm trễ. **recently** (gần đây) chỉ dùng với quá khứ hoặc hiện tại hoàn thành nên không đi với **will arrive**; **hardly** nghĩa là hầu như không, làm câu vô nghĩa; **nearly** (gần như) không đứng trước **at** + giờ như vậy.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

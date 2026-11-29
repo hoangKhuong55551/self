@@ -103,6 +103,25 @@ def month_money(user, today, budgets):
     }
 
 
+def toeic_card(user, today):
+    """Việc TOEIC của hôm nay. None khi người dùng chưa học TOEIC lần nào."""
+    from toeic import services
+    from toeic.models import LessonProgress, PracticeAttempt, WordProgress
+
+    words = WordProgress.objects.filter(user=user)
+    if not (words.exists() or LessonProgress.objects.filter(user=user).exists()
+            or PracticeAttempt.objects.filter(user=user).exists()):
+        return None
+    lesson = services.next_lesson(user)
+    return {
+        'due': words.filter(due__lte=today).count(),
+        'hard': words.filter(hard=True).count(),
+        'learned': words.count(),
+        'lesson': lesson,
+        'done_today': PracticeAttempt.objects.filter(user=user, created_at__date=today).count(),
+    }
+
+
 def body_card(user, today):
     """Cân nặng mới nhất kèm BMI (nếu đã có chiều cao). None khi chưa đo lần nào."""
     from finance import body
@@ -215,6 +234,7 @@ def build_today(user):
         'week_focus': week_focus(user, today),
         'month': month_money(user, today, budgets),
         'body': body_card(user, today),
+        'toeic': toeic_card(user, today),
         'tasks_open': len(tasks),
         'overdue_count': overdue_count,
         'done_today': done_today,

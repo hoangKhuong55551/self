@@ -1,0 +1,229 @@
+{
+  "id": "r7-04",
+  "part": 7,
+  "title": "Bộ 4 · Trung bình",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "form",
+          "title": "Service request form",
+          "text": "Halvorsen Appliance Repair: Service Request\n\nCustomer: Ms. Bettina Kraus | Phone: 555-0163\nAddress: 14 Wren Court, Apartment 3B, Eastfield\nAppliance: Dishwasher | Model: Norvik D-420 | Purchased: about 4 years ago\nDescription of problem: Water remains in the bottom of the machine after every cycle. It also makes a loud humming noise.\nPreferred appointment: Wednesday, April 15, between 1:00 and 5:00 P.M.\nTechnician assigned: R. Dalton\nDiagnostic fee: $45 (credited toward the cost of the repair if the work is approved)\nNotes from customer: Please call 30 minutes before arriving. The building entrance is on Finch Street, not Wren Court. I work from home on Wednesdays only."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What problem does Ms. Kraus report?",
+          "options": [
+            "Her dishwasher will not turn on",
+            "Her dishwasher does not drain properly",
+            "Her dishwasher was delivered with a part missing",
+            "Her dishwasher leaks onto the floor"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Water remains in the bottom of the machine after every cycle.” Nước đọng lại trong máy sau mỗi lần rửa nghĩa là máy không thoát nước được, tức “does not drain properly”. “Her dishwasher leaks onto the floor” là bẫy vì cũng liên quan đến nước, nhưng nước ở lại bên trong máy chứ không chảy ra sàn. Máy vẫn chạy hết chu trình (“after every cycle”), nên không phải là không bật được."
+        },
+        {
+          "q": "What is indicated about the diagnostic fee?",
+          "options": [
+            "It must be paid before the appointment",
+            "It is charged only for appliances over four years old",
+            "It will be refunded if the technician arrives late",
+            "It will be deducted from the repair cost if Ms. Kraus agrees to the work"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Diagnostic fee: $45 (credited toward the cost of the repair if the work is approved)”. “Credited toward” nghĩa là được tính trừ vào chi phí sửa chữa; “if the work is approved” ứng với “if Ms. Kraus agrees to the work”. Phương án về thiết bị trên bốn năm tuổi chỉ mượn chi tiết “about 4 years ago”, vốn là thời điểm mua máy chứ không liên quan gì đến phí kiểm tra."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Gareth Nolan, Purchasing, Solway Hotels\nFrom: Mei-Ling Tao, Calder Linen Supply\nDate: February 9\nSubject: Order 7731\n\nDear Mr. Nolan,\n\nI am writing with an update on your order of 600 bath towels and 300 sets of bed linen, which was due to be delivered to your Port Rennick hotel on February 16. [1]\n\nThe bed linen is in stock and will be shipped as planned. However, the mill that weaves our towels has had a shortage of cotton yarn, and our next shipment from them will not reach us until February 24. [2] I realize this is frustrating, particularly as you are preparing for the hotel's reopening on March 1.\n\nTo make up for the delay, we will send the towels by express courier at our expense, so they should reach you by February 26. [3] We will also take 8 percent off the price of the towels.\n\nAlternatively, we have 600 towels from our Classic line available now. They are slightly thinner than the Premier towels you selected but come in the same colors. [4] Please let me know by Thursday which option you prefer.\n\nSincerely,\nMei-Ling Tao\nAccount Manager"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why did Ms. Tao write to Mr. Nolan?",
+          "options": [
+            "To confirm that an order has been shipped",
+            "To advertise a new line of towels",
+            "To report a delay affecting part of an order",
+            "To request payment for a delivery"
+          ],
+          "answer": 2,
+          "tag": "main-idea",
+          "explain": "Bà Tao viết “I am writing with an update on your order”, rồi giải thích: “The bed linen is in stock and will be shipped as planned. However... our next shipment from them will not reach us until February 24.” Chỉ khăn tắm bị trễ còn bộ ga giường vẫn giao đúng hẹn, nên đây là sự chậm trễ ảnh hưởng đến một phần đơn hàng. “To advertise a new line of towels” là bẫy: dòng Classic chỉ được nêu như một lựa chọn thay thế, không phải mục đích của thư."
+        },
+        {
+          "q": "What is suggested about the Classic towels?",
+          "options": [
+            "They are sold at 8 percent off",
+            "They could be sent sooner than the Premier towels",
+            "They come in fewer colors than the Premier towels",
+            "They are thicker than the Premier towels"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Alternatively, we have 600 towels from our Classic line available now.” Khăn Classic có sẵn ngay, trong khi khăn Premier phải chờ lô hàng ngày 24 tháng 2, nên Classic có thể gửi sớm hơn. “They are sold at 8 percent off” là bẫy: mức giảm 8% gắn với phương án chờ khăn đã đặt (“To make up for the delay... take 8 percent off the price of the towels”). Bài cũng nói Classic “slightly thinner” và “come in the same colors”, ngược với hai phương án còn lại."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Unfortunately, we will be able to deliver only part of it on that date.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 0,
+          "tag": "sentence-placement",
+          "explain": "“It” phải chỉ “your order” và “that date” phải chỉ một ngày giao hàng vừa được nhắc: “your order... was due to be delivered to your Port Rennick hotel on February 16.” Đặt ở [1], câu này báo tin xấu ngay sau ngày hẹn; đoạn kế tiếp giải thích phần nào giao được (bed linen) và phần nào không (towels). Ở [2], “that date” sẽ thành ngày 24 tháng 2 — ngày hàng mới về kho của Calder, mâu thuẫn với việc khăn đến tay khách vào ngày 26."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Tobias Lindgren (9:31 A.M.): Morning, all. The movers have confirmed for Friday the 14th. They'll start with the third floor at 8 A.M. Is everyone on track with packing?\nFarah Qureshi (9:33 A.M.): Marketing is nearly done. We have about ten boxes left. But we still haven't received the orange labels for our boxes.\nTobias Lindgren (9:34 A.M.): They're at the front desk. Each department has its own color so that the movers know which floor everything goes to.\nCallum Reid (9:36 A.M.): IT has a concern. The network at the Harbor Road building won't be switched on until Monday. If people expect to work there on Friday afternoon, they'll be disappointed.\nTobias Lindgren (9:38 A.M.): Understood. I'll tell the managers that staff can work from home on Friday.\nFarah Qureshi (9:39 A.M.): What about the large printers? Ours is leased.\nCallum Reid (9:41 A.M.): Leave those to us. The leasing company is sending its own technicians on Thursday to disconnect and transport them.\nFarah Qureshi (9:42 A.M.): One less thing to worry about.\nTobias Lindgren (9:44 A.M.): Last reminder: personal items like plants and photos go home with you. The movers won't take them.\nCallum Reid (9:45 A.M.): Noted. I'll pass that along to my team."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What are the writers mainly discussing?",
+          "options": [
+            "Hiring a new moving company",
+            "Leasing additional office equipment",
+            "Setting up a work-from-home policy",
+            "Getting ready to relocate an office"
+          ],
+          "answer": 3,
+          "tag": "main-idea",
+          "explain": "Ông Lindgren mở đầu: “The movers have confirmed for Friday the 14th... Is everyone on track with packing?” Các tin nhắn sau đều bàn việc chuẩn bị chuyển sang tòa nhà Harbor Road: đóng thùng, dán nhãn, mạng, máy in. “Setting up a work-from-home policy” là bẫy: làm việc ở nhà chỉ là giải pháp riêng cho ngày thứ Sáu vì mạng chưa bật, không phải chủ đề chính."
+        },
+        {
+          "q": "Why are colored labels being used?",
+          "options": [
+            "To show where each department's items should go",
+            "To mark boxes that contain fragile items",
+            "To identify equipment that is leased",
+            "To separate personal items from company property"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Each department has its own color so that the movers know which floor everything goes to.” Mỗi phòng ban một màu để đội chuyển nhà biết đồ đạc phải mang đến tầng nào. Phương án về “personal items” mượn chi tiết ở cuối đoạn chat: đồ cá nhân nhân viên phải tự mang về (“go home with you”), không liên quan đến nhãn màu."
+        },
+        {
+          "q": "At 9:42 A.M., what does Ms. Qureshi most likely mean when she writes, \"One less thing to worry about\"?",
+          "options": [
+            "She has finished packing her department's boxes",
+            "She is relieved that her team does not have to deal with the printer",
+            "She thinks the leasing company charges too much",
+            "She no longer needs the orange labels"
+          ],
+          "answer": 1,
+          "tag": "intention",
+          "explain": "Bà Qureshi vừa hỏi “What about the large printers? Ours is leased”, và ông Reid trả lời: “Leave those to us. The leasing company is sending its own technicians on Thursday to disconnect and transport them.” Vì đã có người khác lo việc máy in, bà nhẹ nhõm vì bớt được một việc. Phương án nói bà đã đóng xong thùng sai vì bà cho biết “We have about ten boxes left”."
+        },
+        {
+          "q": "What is suggested about the Harbor Road building?",
+          "options": [
+            "It has only three floors",
+            "It belongs to a leasing company",
+            "It is closer to most employees' homes",
+            "Its network will not be working on the day of the move"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “The network at the Harbor Road building won't be switched on until Monday.” Ngày chuyển là “Friday the 14th”, nên hôm đó mạng ở tòa nhà mới chưa hoạt động; vì thế nhân viên được làm ở nhà. “It has only three floors” là bẫy: “the third floor” là nơi đội chuyển nhà bắt đầu dọn ở văn phòng hiện tại, và không có thông tin nào về số tầng của tòa nhà mới."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "Stannard Office Furnishings\nSpring Sale: April 1-30\n\nItem | Model | Regular price | Sale price\nAdjustable standing desk | Rise 140 | $480 | $420\nErgonomic task chair | Flexa 2 | $260 | $215\nFour-drawer filing cabinet | Vault 4 | $190 | $165\nMeeting table (seats 8) | Forum 8 | $640 | $560\n\nDelivery: free on orders of $1,500 or more; otherwise a flat fee of $60.\nAssembly service: $25 per item (optional).\nBusiness customers who order ten or more of any single item on one order receive an additional 5 percent off that item.\nReturns and exchanges are accepted within 30 days if the item is in its original packaging."
+        },
+        {
+          "kind": "invoice",
+          "title": "Invoice",
+          "text": "Stannard Office Furnishings\nInvoice No. 20418 | Date: April 12\nBill to: Penhallow Design Studio, 9 Tarn Street, Wexley\nContact: Ms. Odette Marchand\n\nQuantity | Item | Unit price | Total\n4 | Rise 140 | $420 | $1,680\n4 | Flexa 2 | $215 | $860\n1 | Vault 4 | $165 | $165\n\nSubtotal: $2,705\nAssembly (8 items): $200\nDelivery: $0\nTotal due: $2,905\n\nScheduled delivery: April 20\nPayment is due within 14 days of delivery."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Customer Service, Stannard Office Furnishings\nFrom: Odette Marchand\nDate: April 21\nSubject: Invoice No. 20418\n\nHello,\n\nOur order arrived yesterday as scheduled, and your crew put the desks and chairs together quickly and professionally. Thank you. However, there are two matters I need to raise.\n\nFirst, the filing cabinet has a deep dent in one side. The delivery team noticed it as well and took a photograph. I would like a replacement, since we need the storage space. I have kept the box it came in.\n\nSecond, my colleagues are so pleased with the chairs that we would like to order six more for the staff who joined us this month. Could you tell me how soon they could be delivered?\n\nI look forward to your reply.\n\nOdette Marchand\nOffice Manager, Penhallow Design Studio"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why was Penhallow Design Studio not charged for delivery?",
+          "options": [
+            "Its order was worth more than a set amount",
+            "It ordered ten or more of one item",
+            "It paid for the assembly service",
+            "It is a returning business customer"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Trang web: “Delivery: free on orders of $1,500 or more; otherwise a flat fee of $60.” Hóa đơn: “Subtotal: $2,705” và “Delivery: $0”. Đơn hàng vượt mốc $1,500 nên được miễn phí giao hàng. “It ordered ten or more of one item” là bẫy: điều kiện đó dẫn đến giảm thêm 5% chứ không liên quan đến phí giao hàng, và công ty cũng chỉ mua 4 bàn, 4 ghế."
+        },
+        {
+          "q": "Which item does Ms. Marchand want replaced?",
+          "options": [
+            "Rise 140",
+            "Flexa 2",
+            "Vault 4",
+            "Forum 8"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “the filing cabinet has a deep dent in one side... I would like a replacement.” E-mail không nêu tên mẫu, nên phải đối chiếu với trang web: “Four-drawer filing cabinet | Vault 4”. Hóa đơn cũng xác nhận công ty mua một chiếc Vault 4. “Flexa 2” là bẫy: đó là mẫu ghế mà bà rất hài lòng và muốn mua thêm, không phải món cần đổi."
+        },
+        {
+          "q": "If Ms. Marchand orders only six more Flexa 2 chairs at the sale price, how much will she most likely pay for delivery?",
+          "options": [
+            "$0",
+            "$25",
+            "$60",
+            "$150"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Trang web: “Ergonomic task chair | Flexa 2 | $260 | $215” và “Delivery: free on orders of $1,500 or more; otherwise a flat fee of $60.” Sáu ghế giá khuyến mãi là 6 × $215 = $1,290, thấp hơn $1,500, nên phải trả phí cố định $60. “$0” là bẫy vì đơn hàng đầu tiên được miễn phí giao, nhưng đơn mới được tính riêng. “$25” là phí lắp ráp mỗi món và “$150” là phí lắp ráp sáu ghế."
+        },
+        {
+          "q": "In the e-mail, the word \"raise\" in paragraph 1, line 2, is closest in meaning to",
+          "options": [
+            "lift",
+            "mention",
+            "increase",
+            "collect"
+          ],
+          "answer": 1,
+          "tag": "vocabulary",
+          "explain": "Trong câu “there are two matters I need to raise”, “raise a matter” nghĩa là nêu ra, đề cập một vấn đề; từ gần nghĩa nhất là “mention”. “Lift” (nâng lên), “increase” (tăng) và “collect” (quyên góp, như trong “raise money”) đều là nghĩa khác của “raise”, không đi được với tân ngữ “two matters” trong ngữ cảnh khiếu nại này."
+        },
+        {
+          "q": "What does Ms. Marchand NOT mention in her e-mail?",
+          "options": [
+            "A delay in the delivery",
+            "Damage to a piece of furniture",
+            "The quality of the assembly work",
+            "New employees at her company"
+          ],
+          "answer": 0,
+          "tag": "not-true",
+          "explain": "Bà viết “Our order arrived yesterday as scheduled” — hàng đến đúng hẹn (hóa đơn ghi “Scheduled delivery: April 20”, e-mail gửi ngày 21), nên không có sự chậm trễ nào được nhắc tới. Ba ý còn lại đều có: “a deep dent in one side” (hư hỏng), “put the desks and chairs together quickly and professionally” (chất lượng lắp ráp), và “the staff who joined us this month” (nhân viên mới)."
+        }
+      ]
+    }
+  ]
+}

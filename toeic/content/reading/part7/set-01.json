@@ -1,0 +1,224 @@
+{
+  "id": "r7-01",
+  "part": 7,
+  "title": "Bộ 1 · Cơ bản",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Text-message chain",
+          "text": "Dana Whitfield (8:47 A.M.): Hi, Marcus. I'm at the Larch Street office, but the front door is locked and my key card isn't working. Are you inside?\nMarcus Oyelaran (8:49 A.M.): Not yet. I'm still on the bus, and traffic is terrible. The security system was updated last night, so old cards may have stopped working.\nDana Whitfield (8:50 A.M.): That explains it. The client from Bexley Foods arrives at 9:30, and I still need to set up the projector in the meeting room.\nMarcus Oyelaran (8:52 A.M.): Go to the side entrance on Alder Lane. The building manager, Mr. Pruitt, is usually there until nine. He can let you in and give you a new card.\nDana Whitfield (8:53 A.M.): Good to know. I'll head there now.\nMarcus Oyelaran (8:54 A.M.): Great. I should arrive in about twenty minutes."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What does Ms. Whitfield need to do before 9:30?",
+          "options": [
+            "Meet a client at a bus stop",
+            "Get some equipment ready for a meeting",
+            "Update the building's security system",
+            "Give Mr. Pruitt a new key card"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The client from Bexley Foods arrives at 9:30, and I still need to set up the projector in the meeting room.” Cụm “set up the projector” (lắp đặt máy chiếu) được diễn đạt lại thành “get some equipment ready for a meeting”. Bẫy dễ chọn nhất là “Meet a client at a bus stop”: có nhắc đến “client” và “bus”, nhưng người đang đi xe buýt là Marcus, còn khách hàng thì tự đến văn phòng."
+        },
+        {
+          "q": "At 8:53 A.M., what does Ms. Whitfield most likely mean when she writes, \"Good to know\"?",
+          "options": [
+            "She already knew about the security update",
+            "She is relieved that the client will arrive late",
+            "She remembers where the projector is stored",
+            "She is glad to learn how she can get inside"
+          ],
+          "answer": 3,
+          "tag": "intention",
+          "explain": "Ngay trước đó Marcus chỉ cách vào tòa nhà: “Go to the side entrance on Alder Lane... He can let you in and give you a new card.” “Good to know” (may mà biết được điều này) là lời đáp cho thông tin hữu ích đó, và cô nói tiếp “I'll head there now”. Phương án “She already knew about the security update” sai vì cô chỉ vừa được Marcus cho biết hệ thống đã cập nhật (“That explains it”)."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Priya Raman\nFrom: Member Services, Corbin Street Fitness\nDate: March 3\nSubject: Your membership\n\nDear Ms. Raman,\n\nThank you for being a member of Corbin Street Fitness for the past two years. Your annual membership will expire on March 31. If you renew before March 20, you will pay the same rate as last year, $420. After that date, the new annual rate of $465 will apply.\n\nRenewing is easy. You can do it on our Web site, by phone at 555-0142, or in person at the front desk. Please note that we no longer accept personal checks; payment must be made by credit card or bank transfer.\n\nAs a thank-you to returning members, we are offering two free sessions with a personal trainer and a guest pass that is valid for one month. These will be added to your account automatically when you renew.\n\nWe have also extended our weekend hours. Beginning April 1, the center will stay open until 10 P.M. on Saturdays and Sundays.\n\nSincerely,\nOwen Castell\nMember Services Manager"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the main purpose of the e-mail?",
+          "options": [
+            "To remind a customer that a membership will end soon",
+            "To apologize for an increase in fees",
+            "To confirm that a payment was received",
+            "To introduce a new personal trainer"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Mục đích nằm ngay đoạn đầu: “Your annual membership will expire on March 31. If you renew before March 20...” — thư nhắc thẻ hội viên sắp hết hạn và mời gia hạn. “Expire” được diễn đạt lại bằng “will end soon”. Phương án “To apologize for an increase in fees” dễ gây nhầm vì thư có nhắc giá mới $465, nhưng không có lời xin lỗi nào và đó chỉ là chi tiết phụ."
+        },
+        {
+          "q": "How much will Ms. Raman most likely pay if she renews on March 25?",
+          "options": [
+            "$45",
+            "$420",
+            "$465",
+            "$885"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “If you renew before March 20, you will pay the same rate as last year, $420. After that date, the new annual rate of $465 will apply.” Ngày 25 tháng 3 là sau ngày 20 nên áp dụng giá mới $465. “$420” là bẫy: đó là giá chỉ dành cho người gia hạn trước ngày 20; “$45” chỉ là phần chênh lệch giữa hai mức giá."
+        },
+        {
+          "q": "What is NOT mentioned as a way to renew a membership?",
+          "options": [
+            "Going online",
+            "Making a telephone call",
+            "Mailing a form",
+            "Visiting the center"
+          ],
+          "answer": 2,
+          "tag": "not-true",
+          "explain": "Thư liệt kê ba cách: “You can do it on our Web site, by phone at 555-0142, or in person at the front desk.” Ba cách này ứng với “Going online”, “Making a telephone call” và “Visiting the center”. Không có chỗ nào nói đến việc gửi mẫu đơn qua bưu điện, nên “Mailing a form” là phương án không được nhắc tới. Với câu hỏi NOT, hãy gạch lần lượt từng phương án có trong bài."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "HARWICK (June 4)—Pellam's Bakery, a favorite among Harwick residents for more than fifteen years, will open a second shop next month. The new location, at 28 Quay Road near the ferry terminal, is scheduled to welcome its first customers on July 12. [1]\n\nOwner Lucia Pellam said the decision was driven by demand. \"On weekends, the line at our Mill Street shop often goes out the door,\" she said. \"Many of our regular customers live on the east side of town, and they have been asking us to come closer for years.\" [2]\n\nThe Quay Road shop will be nearly twice the size of the original and will have seating for thirty people. Unlike the Mill Street shop, which sells only bread and pastries, it will also serve hot breakfast and lunch dishes. [3] Ms. Pellam has hired Tomas Wren, formerly a chef at the Grand Alder Hotel, to run the kitchen.\n\nTo staff the new shop, the bakery plans to hire twelve employees, including bakers, servers, and cashiers. Applications are being accepted through June 20 on the company's Web site. [4]\n\nMs. Pellam added that the Mill Street location will keep its current hours and menu. \"Nothing is changing for the customers who have supported us from the start,\" she said."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "options": [
+            "A hotel restaurant that hired a new chef",
+            "A local business that is adding a location",
+            "A ferry terminal that is being rebuilt",
+            "A bakery that is changing its opening hours"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu mở đầu nêu chủ đề: “Pellam's Bakery... will open a second shop next month.” “Open a second shop” được diễn đạt lại thành “adding a location”. Phương án “A bakery that is changing its opening hours” sai vì bài nói ngược lại: “the Mill Street location will keep its current hours and menu”. Đầu bếp và bến phà chỉ là chi tiết phụ."
+        },
+        {
+          "q": "What will be offered only at the Quay Road shop?",
+          "options": [
+            "Cooked meals",
+            "Fresh bread",
+            "Online ordering",
+            "Baking classes"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Unlike the Mill Street shop, which sells only bread and pastries, it will also serve hot breakfast and lunch dishes.” “Hot breakfast and lunch dishes” chính là “cooked meals” (món nấu chín). “Fresh bread” là bẫy vì bánh mì được bán ở cả hai cửa hàng, không phải chỉ riêng cửa hàng mới."
+        },
+        {
+          "q": "The word \"driven\" in paragraph 2, line 1, is closest in meaning to",
+          "options": [
+            "prompted",
+            "transported",
+            "steered",
+            "operated"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “the decision was driven by demand”, “driven by” nghĩa là được thúc đẩy bởi: nhu cầu của khách hàng là lý do dẫn đến quyết định mở cửa hàng. Từ gần nghĩa nhất là “prompted”. “Transported”, “steered” và “operated” là các nghĩa của “drive” khi nói về xe cộ hay máy móc (chở, lái, vận hành), không hợp với chủ ngữ “the decision”."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"No previous experience is required for the server and cashier positions.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 3,
+          "tag": "sentence-placement",
+          "explain": "Câu cần chèn nói về yêu cầu tuyển dụng cho “server and cashier positions”, nên phải đứng trong đoạn nói về việc tuyển người: “the bakery plans to hire twelve employees, including bakers, servers, and cashiers. Applications are being accepted through June 20...” Vị trí [4] nằm ngay sau hai câu này. Vị trí [3] dễ gây nhầm vì gần câu nói về đầu bếp Tomas Wren, nhưng lúc đó bài chưa hề nhắc đến vị trí phục vụ hay thu ngân."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertisement",
+          "text": "Brightwell Business Center\nMeeting rooms for every occasion in the heart of downtown Sorrel\n\nRoom | Capacity | Half day (4 hours) | Full day (8 hours)\nMaple | 8 people | $90 | $160\nCedar | 16 people | $140 | $250\nBirch | 30 people | $220 | $400\nAspen Hall | 80 people | $450 | $800\n\nAll rooms include wireless Internet, a whiteboard, and bottled water. A projector and screen are built into Birch and Aspen Hall; in the other rooms they can be rented for $25 per day.\n\nLunch can be delivered to your room by our partner, Greenleaf Catering, for $14 per person. Orders must be placed at least three business days in advance.\n\nBook on a Monday or Friday and take 10 percent off the room rate. Free parking is available for up to five vehicles per booking.\n\nTo reserve, e-mail bookings@brightwellcenter.example or call 555-0177."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: bookings@brightwellcenter.example\nFrom: Samuel Okafor\nDate: May 6\nSubject: Room reservation\n\nHello,\n\nI would like to reserve a room for a training workshop for our new sales staff on Thursday, May 21, from 9:00 A.M. to 5:00 P.M. There will be fourteen participants plus two trainers. Please reserve the least expensive room that is large enough for our group. We will need a projector for the whole day, so please add one if the room does not have it.\n\nWe would also like lunch for everyone at noon. Two of our participants are vegetarian; I hope that will not be a problem.\n\nSeveral of us will be driving from our office in Dunmore, and we expect to bring six cars. Could you tell me where the nearest public parking garage is?\n\nFinally, I held a meeting at your center last autumn and was very pleased with the service. I am glad to be coming back.\n\nBest regards,\nSamuel Okafor\nTraining Coordinator, Tindall Logistics"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the advertisement, what is provided with every room?",
+          "options": [
+            "A built-in projector",
+            "A catered lunch",
+            "Unlimited free parking",
+            "Internet access"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “All rooms include wireless Internet, a whiteboard, and bottled water.” “Wireless Internet” được diễn đạt lại là “Internet access”. “A built-in projector” là bẫy: máy chiếu chỉ gắn sẵn ở Birch và Aspen Hall (“built into Birch and Aspen Hall”), các phòng khác phải thuê thêm. Bữa trưa phải trả $14 mỗi người và chỗ đỗ xe miễn phí chỉ tối đa năm xe."
+        },
+        {
+          "q": "Which room will Mr. Okafor's group most likely use?",
+          "options": [
+            "Maple",
+            "Cedar",
+            "Birch",
+            "Aspen Hall"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Phải ghép hai văn bản. Trong e-mail: “There will be fourteen participants plus two trainers. Please reserve the least expensive room that is large enough for our group.” — tổng cộng 16 người. Trong quảng cáo: “Cedar | 16 people”. Maple chỉ chứa 8 người nên quá nhỏ; Birch chứa được 30 người nhưng đắt hơn, trong khi ông yêu cầu phòng rẻ nhất đủ chỗ. Vì vậy phòng phù hợp là “Cedar”."
+        },
+        {
+          "q": "What is suggested about Mr. Okafor's group?",
+          "options": [
+            "It will need a room for only half a day",
+            "It qualifies for a discount on the room rate",
+            "It will bring more cars than can be parked for free",
+            "It includes thirty participants"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail viết: “we expect to bring six cars. Could you tell me where the nearest public parking garage is?” Quảng cáo viết: “Free parking is available for up to five vehicles per booking.” Sáu xe nhiều hơn giới hạn năm xe miễn phí. Phương án “It qualifies for a discount on the room rate” là bẫy: giảm 10% chỉ áp dụng khi đặt vào “a Monday or Friday”, còn buổi tập huấn diễn ra vào thứ Năm (“Thursday, May 21”). Buổi học kéo dài từ 9 giờ đến 5 giờ nên là cả ngày, không phải nửa ngày."
+        },
+        {
+          "q": "What is indicated about Mr. Okafor?",
+          "options": [
+            "He has used the Brightwell Business Center before",
+            "He works in downtown Sorrel",
+            "He will lead the workshop himself",
+            "He recently joined Tindall Logistics"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “I held a meeting at your center last autumn and was very pleased with the service. I am glad to be coming back.” Ông đã từng tổ chức họp tại trung tâm này, tức là đã dùng dịch vụ trước đây. “He recently joined Tindall Logistics” là bẫy dùng lại từ “new”: người mới là “new sales staff”, không phải ông Okafor. Văn phòng của ông ở Dunmore chứ không phải Sorrel."
+        },
+        {
+          "q": "What does Mr. Okafor mention about lunch?",
+          "options": [
+            "It should be served after the workshop ends",
+            "It must be ordered three days ahead",
+            "It will be paid for by each participant",
+            "It should include meals without meat"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Two of our participants are vegetarian; I hope that will not be a problem.” Người ăn chay cần suất ăn không có thịt, tức “meals without meat”. Phương án “It must be ordered three days ahead” là bẫy điển hình: thông tin này có thật nhưng nằm trong quảng cáo (“Orders must be placed at least three business days in advance”), không phải điều ông Okafor nói. Luôn kiểm tra câu hỏi đang hỏi về văn bản nào."
+        }
+      ]
+    }
+  ]
+}

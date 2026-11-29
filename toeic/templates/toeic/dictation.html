@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chép chính tả · {{ lesson.title }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' with area='listening' %}
+{% url 'toeic:listening' as back %}
+<div class="tq-stage is-narrow" data-toeic="dictation" data-submit="{% url 'toeic:dictation' lesson.id %}">
+    {% include 'toeic/partials/stage_head.html' with back_url=back back_label='Luyện nghe' heading=lesson.title %}
+    <div class="card"><div class="card-body" data-role="body"></div></div>
+</div>
+{{ lesson.items|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

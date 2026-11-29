@@ -1,0 +1,197 @@
+{
+  "id": "g04",
+  "order": 4,
+  "group": "Từ loại & cấu trúc câu",
+  "title": "Tính từ & trạng từ",
+  "summary": "Phân biệt vị trí của tính từ và trạng từ, nhận diện hậu tố, tránh các bẫy -ly (hard/hardly, late/lately, friendly, timely) và chọn đúng tính từ đuôi -ed hay -ing.",
+  "sections": [
+    {
+      "heading": "Vị trí của tính từ",
+      "body": [
+        {"t": "p", "text": "Tính từ chỉ làm một việc: **bổ nghĩa cho danh từ** (hoặc đại từ). Nó xuất hiện ở ba vị trí."},
+        {"t": "table", "head": ["Vị trí", "Cấu trúc", "Ví dụ"], "rows": [
+          ["Trước danh từ", "(mạo từ / sở hữu) + (trạng từ) + tính từ + danh từ", "a **reliable** supplier, our **annual** report"],
+          ["Sau động từ nối", "be, become, remain, stay, seem, appear, look, feel, sound, prove, get + tính từ", "The offer sounds **attractive**."],
+          ["Bổ ngữ cho tân ngữ", "make, keep, find, consider, leave, deem + tân ngữ + tính từ", "Keep the documents **safe**."]
+        ]},
+        {"t": "example", "en": "The new accounting software is very useful.", "vi": "Phần mềm kế toán mới rất hữu ích.", "note": "sau be → tính từ"},
+        {"t": "example", "en": "The manager made the instructions clear.", "vi": "Người quản lý đã làm cho các hướng dẫn trở nên rõ ràng.", "note": "make + tân ngữ + tính từ; không dùng clearly"},
+        {"t": "example", "en": "Please let us know if you need anything special for the meeting.", "vi": "Vui lòng cho chúng tôi biết nếu quý vị cần điều gì đặc biệt cho cuộc họp.", "note": "tính từ đứng sau đại từ bất định something, anything, nothing"},
+        {"t": "warn", "text": "Sau động từ nối là tính từ, không phải trạng từ. Sai: The plan seems **reasonably**. Đúng: The plan seems **reasonable**."}
+      ]
+    },
+    {
+      "heading": "Vị trí của trạng từ",
+      "body": [
+        {"t": "p", "text": "Trạng từ bổ nghĩa cho **mọi thứ trừ danh từ**: động từ, tính từ, trạng từ khác, con số và cả câu. Trạng từ là thành phần có thể bỏ đi — nếu che chỗ trống mà câu vẫn đúng ngữ pháp thì nhiều khả năng đó là trạng từ."},
+        {"t": "table", "head": ["Bổ nghĩa cho", "Vị trí thường gặp", "Ví dụ"], "rows": [
+          ["Động từ", "Giữa chủ ngữ và động từ", "She **carefully** checked the figures."],
+          ["Động từ", "Giữa trợ động từ và động từ chính (have ___ p.p., be ___ V-ing/p.p., will ___ V)", "The team has **successfully** completed the project."],
+          ["Động từ", "Sau động từ (+ tân ngữ), cuối câu", "Sales rose **steadily**. / Read it **carefully**."],
+          ["Tính từ / phân từ", "Ngay trước tính từ", "a **highly** qualified candidate, **extremely** busy"],
+          ["Trạng từ khác", "Ngay trước trạng từ", "It works **very** well."],
+          ["Con số", "Trước con số", "**approximately** 200 guests, **nearly** 30 percent"],
+          ["Cả câu", "Đầu câu, trước dấu phẩy", "**Unfortunately**, the flight was canceled."]
+        ]},
+        {"t": "p", "text": "Trạng từ đứng trước con số: **approximately, about, around, roughly, nearly, almost, at least, at most, up to, more than, over, just, only**."},
+        {"t": "example", "en": "The seminar attracted nearly 300 participants.", "vi": "Hội thảo đã thu hút gần 300 người tham dự."},
+        {"t": "example", "en": "The newly renovated lobby will reopen on Monday.", "vi": "Sảnh vừa được cải tạo sẽ mở cửa trở lại vào thứ Hai.", "note": "trạng từ newly bổ nghĩa cho phân từ renovated"},
+        {"t": "warn", "text": "Trạng từ **không** đứng giữa động từ và tân ngữ của nó. Sai: She checked carefully the figures. Đúng: She carefully checked the figures / She checked the figures carefully."}
+      ]
+    },
+    {
+      "heading": "Hậu tố của tính từ và trạng từ",
+      "body": [
+        {"t": "table", "head": ["Hậu tố tính từ", "Ví dụ"], "rows": [
+          ["-able / -ible", "reliable, affordable, available, flexible, eligible"],
+          ["-al", "financial, additional, annual, official, optional"],
+          ["-ful / -less", "successful, helpful, careful / careless, wireless"],
+          ["-ive", "effective, competitive, extensive, innovative"],
+          ["-ous", "various, spacious, numerous, previous"],
+          ["-ic", "economic, specific, realistic, domestic"],
+          ["-ant / -ent", "important, significant, efficient, convenient"],
+          ["-ary / -ory", "necessary, temporary, mandatory, satisfactory"],
+          ["-y", "busy, easy, healthy, wealthy"],
+          ["-ed / -ing", "experienced, detailed / leading, growing"]
+        ]},
+        {"t": "formula", "text": "Tính từ + -ly = Trạng từ  (careful → carefully, final → finally, easy → easily)"},
+        {"t": "p", "text": "Một số từ **vừa là tính từ vừa là trạng từ**, không thêm -ly: fast, hard, late, early, long, high, far, enough, daily, weekly, monthly, quarterly, yearly. Trạng từ của good là **well**."},
+        {"t": "example", "en": "The report is published monthly.", "vi": "Bản báo cáo được xuất bản hằng tháng.", "note": "monthly là trạng từ; trong a monthly report thì là tính từ"}
+      ]
+    },
+    {
+      "heading": "Bẫy -ly: cặp trạng từ khác nghĩa",
+      "body": [
+        {"t": "p", "text": "Một số từ có **hai dạng trạng từ** với nghĩa khác hẳn nhau. Đây là bẫy kinh điển của Part 5: cả hai phương án đều là trạng từ, phải chọn theo nghĩa."},
+        {"t": "table", "head": ["Không -ly", "Nghĩa", "Có -ly", "Nghĩa"], "rows": [
+          ["hard", "chăm chỉ, vất vả, mạnh", "hardly", "hầu như không"],
+          ["late", "muộn", "lately", "gần đây (= recently)"],
+          ["near", "gần (khoảng cách)", "nearly", "gần như, suýt (= almost)"],
+          ["high", "cao (vị trí)", "highly", "rất, hết sức (highly recommended)"],
+          ["close", "gần, sát", "closely", "một cách chặt chẽ, kỹ lưỡng"],
+          ["most", "nhất; hầu hết", "mostly", "chủ yếu, phần lớn"],
+          ["short", "ngắn; thiếu", "shortly", "sớm, chẳng bao lâu nữa (= soon)"],
+          ["free", "miễn phí", "freely", "một cách tự do"]
+        ]},
+        {"t": "example", "en": "The team worked hard to meet the deadline.", "vi": "Cả nhóm đã làm việc chăm chỉ để kịp hạn chót."},
+        {"t": "example", "en": "He could hardly hear the speaker.", "vi": "Anh ấy hầu như không nghe được diễn giả nói gì.", "note": "hardly mang nghĩa phủ định, đứng trước động từ chính"},
+        {"t": "example", "en": "The shipment arrived late. / Sales have improved lately.", "vi": "Lô hàng đến muộn. / Gần đây doanh số đã cải thiện.", "note": "lately thường đi với thì hiện tại hoàn thành"},
+        {"t": "warn", "text": "hardly, rarely, seldom, barely, scarcely đã mang nghĩa phủ định → không dùng thêm not: He **can hardly** wait (không phải can't hardly)."}
+      ]
+    },
+    {
+      "heading": "Tính từ có đuôi -ly",
+      "body": [
+        {"t": "p", "text": "Không phải từ nào có đuôi -ly cũng là trạng từ. Các từ sau là **tính từ** (danh từ + -ly) và rất hay xuất hiện trong đề:"},
+        {"t": "table", "head": ["Tính từ đuôi -ly", "Nghĩa", "Cụm thường gặp"], "rows": [
+          ["friendly", "thân thiện", "friendly staff, user-friendly"],
+          ["costly", "tốn kém", "a costly mistake"],
+          ["timely", "kịp thời, đúng lúc", "in a timely manner"],
+          ["lively", "sôi nổi", "a lively discussion"],
+          ["likely / unlikely", "có khả năng / khó xảy ra", "be likely to + V"],
+          ["orderly", "trật tự, ngăn nắp", "in an orderly fashion"],
+          ["elderly", "cao tuổi", "elderly customers"],
+          ["lovely", "đáng yêu, dễ chịu", "a lovely view"],
+          ["leisurely", "thong thả", "a leisurely walk"],
+          ["daily / weekly / monthly / yearly / quarterly", "hằng ngày / tuần / tháng / năm / quý", "a weekly meeting (cũng là trạng từ)"]
+        ]},
+        {"t": "example", "en": "Please respond to customer inquiries in a timely manner.", "vi": "Vui lòng trả lời thắc mắc của khách hàng một cách kịp thời.", "note": "muốn diễn đạt ý trạng từ với các tính từ này, dùng in a ... manner / way"}
+      ]
+    },
+    {
+      "heading": "Tính từ đuôi -ed và -ing",
+      "body": [
+        {"t": "formula", "text": "-ing: gây ra cảm xúc (thường tả vật, sự việc)   |   -ed: cảm nhận cảm xúc (thường tả người)"},
+        {"t": "table", "head": ["-ing (gây ra)", "-ed (cảm thấy)"], "rows": [
+          ["interesting", "interested (in)"],
+          ["exciting", "excited (about)"],
+          ["disappointing", "disappointed (with / in)"],
+          ["satisfying", "satisfied (with)"],
+          ["surprising", "surprised (at / by)"],
+          ["confusing", "confused (about)"],
+          ["tiring / exhausting", "tired / exhausted"],
+          ["pleasing", "pleased (with)"],
+          ["overwhelming", "overwhelmed (by)"],
+          ["fascinating", "fascinated (by)"]
+        ]},
+        {"t": "example", "en": "The survey results were disappointing.", "vi": "Kết quả khảo sát thật đáng thất vọng.", "note": "kết quả gây ra sự thất vọng → -ing"},
+        {"t": "example", "en": "The manager was disappointed with the results.", "vi": "Người quản lý thất vọng về kết quả.", "note": "người cảm thấy thất vọng → -ed"},
+        {"t": "p", "text": "Với các phân từ không chỉ cảm xúc: **-ed mang nghĩa bị động** (được/bị), **-ing mang nghĩa chủ động** (đang, có tính chất). Nên thuộc các cụm cố định sau:"},
+        {"t": "list", "items": [
+          "**-ed:** experienced staff, qualified candidates, a detailed report, limited time, the attached file, the enclosed form, an updated schedule, the revised contract, skilled workers, a complicated process, dedicated employees, the proposed plan, a damaged item, preferred customers",
+          "**-ing:** a leading company, growing demand, existing customers, the remaining items, a promising market, a demanding job, a challenging task, a rewarding career, outstanding service, lasting impression, missing luggage, rising costs, the upcoming event, the following day"
+        ]},
+        {"t": "warn", "text": "Quy tắc 'người dùng -ed, vật dùng -ing' chỉ là mẹo gần đúng. Người cũng có thể gây ra cảm xúc: He is a **boring** speaker (ông ấy làm người nghe chán). Hãy hỏi: danh từ này **gây ra** hay **cảm nhận** cảm xúc?"}
+      ]
+    },
+    {
+      "heading": "Cặp tính từ cùng gốc khác nghĩa",
+      "body": [
+        {"t": "p", "text": "Khi hai phương án đều là tính từ cùng gốc, bạn phải chọn theo nghĩa. Các cặp sau lặp lại rất nhiều lần trong đề TOEIC."},
+        {"t": "table", "head": ["Từ 1", "Nghĩa", "Từ 2", "Nghĩa"], "rows": [
+          ["considerable", "đáng kể", "considerate", "chu đáo, ân cần"],
+          ["confident", "tự tin", "confidential", "bí mật"],
+          ["economic", "thuộc về kinh tế", "economical", "tiết kiệm"],
+          ["successful", "thành công", "successive", "liên tiếp"],
+          ["responsible (for)", "chịu trách nhiệm", "responsive (to)", "phản hồi nhanh"],
+          ["favorable", "thuận lợi, có thiện cảm", "favorite", "được ưa thích nhất"],
+          ["comprehensive", "toàn diện", "comprehensible", "dễ hiểu"],
+          ["dependent (on)", "phụ thuộc", "dependable", "đáng tin cậy"],
+          ["respectful", "kính trọng, lễ phép", "respective", "tương ứng, riêng từng"],
+          ["sensible", "hợp lý, khôn ngoan", "sensitive", "nhạy cảm"],
+          ["extensive", "rộng, sâu rộng (extensive experience)", "extended", "được kéo dài (extended hours)"],
+          ["informative", "nhiều thông tin", "informed", "am hiểu, có hiểu biết"]
+        ]},
+        {"t": "example", "en": "The company made a considerable investment in new equipment.", "vi": "Công ty đã đầu tư một khoản đáng kể vào thiết bị mới."},
+        {"t": "example", "en": "All customer records are strictly confidential.", "vi": "Mọi hồ sơ khách hàng đều được bảo mật tuyệt đối."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Tính từ – trạng từ là nhóm câu hỏi nhiều nhất ở Part 5 (thường 5–7 câu mỗi đề). Hầu hết giải được chỉ bằng cách nhìn hai bên chỗ trống."},
+        {"t": "list", "items": [
+          "**Sau chỗ trống là danh từ** (và trước là mạo từ/sở hữu) → tính từ.",
+          "**Trước chỗ trống là be/become/remain/seem** và sau chỗ trống không có gì → tính từ.",
+          "**Sau chỗ trống là tính từ hoặc phân từ** (be ___ adj, a ___ adj noun) → trạng từ.",
+          "**Chỗ trống nằm giữa trợ động từ và động từ chính** (has ___ increased, will ___ be, is ___ reviewed) → trạng từ.",
+          "**Câu đã đủ S + V (+ O)** và chỗ trống ở cuối câu → trạng từ.",
+          "**Sau make/keep/find/consider + tân ngữ** → tính từ.",
+          "**Trước con số** → trạng từ chỉ mức độ: approximately, nearly, almost, about.",
+          "Hai phương án cùng là trạng từ (hard/hardly, late/lately) hoặc cùng là tính từ (-ed/-ing, economic/economical) → dịch nghĩa."
+        ]},
+        {"t": "tip", "text": "Phép thử 'che chỗ trống': che đi mà câu vẫn đúng → trạng từ (hoặc tính từ đứng trước danh từ). Che đi mà câu thiếu → tính từ làm bổ ngữ."},
+        {"t": "warn", "text": "Đừng chọn trạng từ chỉ vì nó có đuôi -ly, và đừng loại friendly, costly, timely, likely vì nghĩ chúng là trạng từ."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Trạng từ sau động từ nối", "wrong": "The new assistant seems very reliably.", "right": "The new assistant seems very reliable.", "why": "Sau seem (động từ nối) cần tính từ làm bổ ngữ cho chủ ngữ."},
+    {"title": "Tính từ bổ nghĩa cho động từ", "wrong": "Please read the instructions careful.", "right": "Please read the instructions carefully.", "why": "Từ bổ nghĩa cho động từ read phải là trạng từ. Tính từ chỉ bổ nghĩa cho danh từ."},
+    {"title": "hard và hardly", "wrong": "The staff worked hardly to finish the order.", "right": "The staff worked hard to finish the order.", "why": "hard (trạng từ) = chăm chỉ. hardly = hầu như không, nên worked hardly sẽ thành 'hầu như không làm việc'."},
+    {"title": "late và lately", "wrong": "The train arrived lately this morning.", "right": "The train arrived late this morning.", "why": "late = muộn; lately = gần đây và thường đi với thì hiện tại hoàn thành."},
+    {"title": "Nhầm -ed và -ing", "wrong": "The customers were disappointing with the service.", "right": "The customers were disappointed with the service.", "why": "Khách hàng là người cảm thấy thất vọng nên dùng -ed. disappointing dùng cho thứ gây ra sự thất vọng."},
+    {"title": "Coi tính từ đuôi -ly là trạng từ", "wrong": "The receptionist greeted us friendly.", "right": "The receptionist greeted us in a friendly manner.", "why": "friendly là tính từ, không bổ nghĩa cho động từ được. Phải dùng cụm in a friendly manner/way."},
+    {"title": "Tính từ bổ nghĩa cho tính từ", "wrong": "Ms. Cole is a high respected lawyer.", "right": "Ms. Cole is a highly respected lawyer.", "why": "Từ bổ nghĩa cho phân từ/tính từ respected phải là trạng từ; highly nghĩa là 'rất, hết sức'."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The new accounting software is very ___.", "options": ["use", "useful", "usefully", "usefulness"], "answer": 1, "explain": "Sau động từ nối is và trạng từ very cần tính từ làm bổ ngữ → **useful**. Trạng từ usefully không làm bổ ngữ sau be; very không đứng trước danh từ use hay usefulness."},
+    {"type": "mcq", "q": "Please read the instructions ___ before operating the machine.", "options": ["careful", "care", "carefully", "caring"], "answer": 2, "explain": "Câu mệnh lệnh đã đủ động từ read và tân ngữ the instructions; từ bổ nghĩa cho động từ read phải là trạng từ **carefully**. Tính từ careful là bẫy vì đứng sau danh từ, nhưng tính từ không bổ nghĩa cho động từ."},
+    {"type": "fill", "q": "The prices at this store are ___ (reason).", "answers": ["reasonable"], "explain": "Sau động từ nối are cần tính từ mô tả chủ ngữ The prices → **reasonable** (hợp lý, phải chăng)."},
+    {"type": "mcq", "q": "Sales have risen ___ since the advertising campaign began.", "options": ["steady", "steadiness", "steadied", "steadily"], "answer": 3, "explain": "rise là nội động từ, mệnh đề Sales have risen đã đủ thành phần. Từ bổ nghĩa cho động từ là trạng từ **steadily** (đều đặn). Tính từ steady và danh từ steadiness không đứng sau nội động từ để bổ nghĩa cho nó."},
+    {"type": "order", "words": ["was", "the", "surprisingly", "presentation", "short"], "answers": ["The presentation was surprisingly short."], "explain": "Cấu trúc S + be + trạng từ + tính từ: trạng từ surprisingly đứng ngay trước tính từ short để bổ nghĩa cho nó."},
+    {"type": "mcq", "q": "The audience was ___ by the keynote speaker's story.", "options": ["fascinated", "fascinating", "fascinate", "fascination"], "answer": 0, "explain": "Khán giả là người cảm nhận cảm xúc, và sau chỗ trống có by + tác nhân → dùng dạng -ed: **fascinated** (bị cuốn hút). fascinating dùng cho thứ gây ra sự cuốn hút, ví dụ a fascinating story."},
+    {"type": "fill", "q": "The team worked ___ (hard) to meet the deadline.", "answers": ["hard"], "explain": "Trạng từ của hard vẫn là **hard** (chăm chỉ). hardly có nghĩa 'hầu như không', sẽ làm câu sai nghĩa."},
+    {"type": "mcq", "q": "The receptionist at the front desk was very ___ to all the guests.", "options": ["friend", "friendship", "friendly", "befriend"], "answer": 2, "explain": "Sau was very cần tính từ → **friendly**. Tuy có đuôi -ly nhưng friendly là tính từ (thân thiện), không phải trạng từ. friend và friendship là danh từ, không đi sau very; befriend là động từ."},
+    {"type": "error", "parts": ["The shipment arrived", "lately because of", "a severe storm", "at the port."], "answer": 1, "fix": "late because of", "explain": "Ý của câu là lô hàng đến muộn → dùng trạng từ **late**. lately có nghĩa 'gần đây', không hợp nghĩa."},
+    {"type": "mcq", "q": "The seminar attracted ___ 300 participants from around the country.", "options": ["near", "nearly", "nearby", "nearness"], "answer": 1, "explain": "Trước con số 300 cần trạng từ chỉ mức độ: **nearly** = gần như, xấp xỉ. near và nearby chỉ khoảng cách về địa điểm, không dùng để ước lượng con số."},
+    {"type": "fill", "q": "Ms. Cole is a ___ (high) respected lawyer.", "answers": ["highly"], "explain": "Chỗ trống đứng trước phân từ respected nên cần trạng từ. **highly** = rất, hết sức (highly respected: rất được kính trọng). high khi là trạng từ chỉ độ cao theo nghĩa đen."},
+    {"type": "mcq", "q": "The results of the customer survey were quite ___.", "options": ["disappoint", "disappointed", "disappointment", "disappointing"], "answer": 3, "explain": "Chủ ngữ The results là thứ gây ra sự thất vọng nên dùng tính từ đuôi -ing: **disappointing**. disappointed dùng cho người cảm thấy thất vọng (The manager was disappointed)."},
+    {"type": "order", "words": ["has", "the", "completed", "team", "successfully", "project", "the"], "answers": ["The team has successfully completed the project.", "The team has completed the project successfully."], "explain": "Trạng từ successfully bổ nghĩa cho động từ: đứng giữa trợ động từ has và phân từ completed, hoặc đứng cuối câu sau tân ngữ. Không đặt trạng từ giữa completed và tân ngữ the project."},
+    {"type": "mcq", "q": "We need a more ___ way to reduce our monthly electricity costs.", "options": ["economic", "economical", "economically", "economy"], "answer": 1, "explain": "Trước danh từ way cần tính từ, và nghĩa là 'tiết kiệm' → **economical**. economic cũng là tính từ nhưng nghĩa là 'thuộc về kinh tế' (economic growth) nên không hợp; economically là trạng từ."},
+    {"type": "error", "parts": ["Mr. Davis was", "so tired that he", "could hard", "keep his eyes open."], "answer": 2, "fix": "could hardly", "explain": "Ý câu: mệt đến mức hầu như không mở nổi mắt → dùng **hardly** (hầu như không), đứng giữa could và động từ chính keep."},
+    {"type": "mcq", "q": "The manager made the instructions ___ so that every new employee could follow them.", "options": ["clear", "clearly", "clearness", "clearing"], "answer": 0, "explain": "Mẫu make + tân ngữ + tính từ: **clear** mô tả tân ngữ the instructions (làm cho hướng dẫn rõ ràng). clearly là bẫy vì đứng sau tân ngữ giống vị trí trạng từ, nhưng make ở đây cần bổ ngữ cho tân ngữ."},
+    {"type": "fill", "q": "The company needs to make a ___ (time) decision about the merger.", "answers": ["timely"], "explain": "Giữa mạo từ a và danh từ decision cần tính từ. Tính từ của time là **timely** (kịp thời) – một tính từ có đuôi -ly."},
+    {"type": "mcq", "q": "Employees who are ___ late for work will receive a written warning.", "options": ["repeat", "repeated", "repetition", "repeatedly"], "answer": 3, "explain": "Chỗ trống nằm giữa are và tính từ late, bổ nghĩa cho late → cần trạng từ **repeatedly** (nhiều lần). repeated là tính từ/phân từ, không bổ nghĩa cho tính từ khác được."}
+  ]
+}

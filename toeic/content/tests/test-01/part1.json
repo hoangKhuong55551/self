@@ -1,0 +1,101 @@
+{
+  "part": 1,
+  "groups": [
+    {
+      "image": "t01-1.svg",
+      "image_alt": "Một người đàn ông đứng cầm cây lăn sơn bằng hai tay, đang lăn sơn lên tường; dưới sàn có một thùng sơn, một khay sơn và tấm bạt lót.",
+      "questions": [
+        {
+          "options": [
+            "A man is carrying a can of paint.",
+            "A man is using a roller to paint a wall.",
+            "A man is hanging a painting on a wall.",
+            "A man is washing a paintbrush."
+          ],
+          "answer": 1,
+          "explain": "**A man is using a roller to paint a wall.** = Một người đàn ông đang dùng con lăn để sơn tường – hai tay ông cầm cán, con lăn đang áp vào tường ngay mép phần đã sơn.\nCác câu còn lại sai: “carrying a can of paint” – thùng sơn đặt dưới sàn, ông ấy không xách nó; “hanging a painting” – bẫy từ gần âm **paint** (sơn) / **painting** (bức tranh), trên tường không có bức tranh nào; “washing a paintbrush” – trong hình không có cọ sơn hay bồn rửa, dụng cụ ông dùng là con lăn (**roller**)."
+        }
+      ]
+    },
+    {
+      "image": "t01-2.svg",
+      "image_alt": "Một người phụ nữ ngồi trên ghế băng trong công viên, hai tay cầm một quyển sách đang mở; trên ghế phía sau cô có một chiếc túi, gần đó có cái cây và cột đèn.",
+      "questions": [
+        {
+          "options": [
+            "A woman is walking along a path.",
+            "A woman is putting a book in her bag.",
+            "A woman is painting a bench.",
+            "A woman is reading on a bench."
+          ],
+          "answer": 3,
+          "explain": "**A woman is reading on a bench.** = Một người phụ nữ đang đọc sách trên ghế băng – cô ngồi trên ghế, hai tay cầm quyển sách mở và mắt nhìn vào sách.\nCác câu còn lại sai: “walking along a path” – có lối đi nhưng cô đang ngồi chứ không đi bộ; “putting a book in her bag” – quyển sách đang mở trên tay cô, chiếc túi nằm trên ghế phía sau và không ai chạm vào; “painting a bench” – có nhắc đúng vật **bench** nhưng sai hành động: cô ngồi trên ghế chứ không sơn ghế."
+        }
+      ]
+    },
+    {
+      "image": "t01-3.svg",
+      "image_alt": "Bốn chiếc ghế xếp chồng lên nhau ở góc phòng; giữa phòng là một chiếc bàn gỗ trống, trên bàn có lọ hoa; trên tường có đồng hồ và cửa sổ; không có người.",
+      "questions": [
+        {
+          "options": [
+            "Some chairs have been stacked in a corner.",
+            "Some chairs are arranged around a table.",
+            "A vase is being filled with flowers.",
+            "A table has been covered with a cloth."
+          ],
+          "answer": 0,
+          "explain": "**Some chairs have been stacked in a corner.** = Mấy chiếc ghế đã được xếp chồng lên nhau ở góc phòng (bị động hoàn thành: tả trạng thái đã xong, không cần có người).\nCác câu còn lại sai: “arranged around a table” – ghế nằm chồng ở góc, quanh bàn không có chiếc nào; “is being filled with flowers” – bị động tiếp diễn đòi hỏi có người đang cắm hoa, mà hình không có ai (hoa đã ở sẵn trong lọ); “covered with a cloth” – mặt bàn gỗ để trần, không có khăn trải."
+        }
+      ]
+    },
+    {
+      "image": "t01-4.svg",
+      "image_alt": "Một người đàn ông đang đẩy chiếc xe cút kít chở đầy đất trong vườn; phía sau là hàng rào gỗ có một cái xẻng dựng tựa vào, bên trái có hai chậu cây đặt trên cỏ.",
+      "questions": [
+        {
+          "options": [
+            "A man is digging with a shovel.",
+            "A wheelbarrow has been propped against a fence.",
+            "A man is pushing a wheelbarrow.",
+            "Some plants are being loaded onto a cart."
+          ],
+          "answer": 2,
+          "explain": "**A man is pushing a wheelbarrow.** = Một người đàn ông đang đẩy xe cút kít – hai tay ông nắm càng xe, người hơi ngả về trước, chân đang bước.\nCác câu còn lại sai: “digging with a shovel” – có cái xẻng nhưng nó dựng ở hàng rào, ông ấy không cầm; “A wheelbarrow has been propped against a fence” – thứ tựa vào hàng rào (**propped against**) là cái xẻng, còn xe cút kít đang được đẩy đi; “Some plants are being loaded onto a cart” – hai chậu cây vẫn nằm trên cỏ, trên xe chỉ có đất và không ai đang chất cây lên."
+        }
+      ]
+    },
+    {
+      "image": "t01-5.svg",
+      "image_alt": "Một cây cầu có vòm bắc ngang mặt nước, phía xa là các tòa nhà; phía trước là lối đi ven sông có lan can và ba cột đèn; không có người hay tàu thuyền.",
+      "questions": [
+        {
+          "options": [
+            "Some boats are passing under a bridge.",
+            "Pedestrians are strolling along a riverbank.",
+            "Some lampposts are being installed along a path.",
+            "A bridge spans a body of water."
+          ],
+          "answer": 3,
+          "explain": "**A bridge spans a body of water.** = Một cây cầu bắc ngang qua mặt nước. Động từ **span** (bắc qua, trải dài qua) rất hay gặp trong tranh phong cảnh; **a body of water** là cách nói chung cho sông, hồ.\nCác câu còn lại sai: “boats are passing under a bridge” – dưới cầu không có chiếc thuyền nào; “Pedestrians are strolling” – lối đi ven sông hoàn toàn vắng người; “are being installed” – các cột đèn đã đứng sẵn dọc lối đi, còn bị động tiếp diễn thì phải có người đang lắp đặt."
+        }
+      ]
+    },
+    {
+      "image": "t01-6.svg",
+      "image_alt": "Trong cửa hàng quần áo, một người phụ nữ đứng cạnh giá treo có bốn chiếc áo, một tay chạm vào chiếc áo ngoài cùng, tay kia xách một chiếc túi mua hàng; trên tường có tấm gương.",
+      "questions": [
+        {
+          "options": [
+            "A woman is trying on a jacket.",
+            "Some clothing is hanging on a rack.",
+            "A woman is paying at a counter.",
+            "A shopping bag has been set on the floor."
+          ],
+          "answer": 1,
+          "explain": "**Some clothing is hanging on a rack.** = Một số quần áo đang được treo trên giá. Tranh có người nhưng câu đúng lại tả đồ vật – đừng chỉ chờ câu bắt đầu bằng “A woman…”.\nCác câu còn lại sai: “trying on a jacket” – cô chỉ đưa tay chạm vào chiếc áo trên giá chứ không mặc thử (**try on**); “paying at a counter” – trong hình không có quầy thanh toán; “has been set on the floor” – chiếc túi mua hàng đang được cô xách trên tay, không đặt dưới sàn."
+        }
+      ]
+    }
+  ]
+}

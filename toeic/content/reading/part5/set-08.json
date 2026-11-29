@@ -1,0 +1,112 @@
+{
+  "id": "r5-08",
+  "part": 5,
+  "title": "Bộ 8 · Nâng cao",
+  "groups": [
+    {"questions": [{
+      "q": "The committee found the consultant's analysis highly ___ and adopted most of its recommendations.",
+      "options": ["persuade", "persuasion", "persuasive", "persuasively"],
+      "answer": 2,
+      "explain": "Câu nói ủy ban thấy bản phân tích của chuyên gia tư vấn rất thuyết phục và đã áp dụng phần lớn khuyến nghị. Cấu trúc **find + tân ngữ + tính từ** (thấy cái gì như thế nào): tân ngữ là **the consultant's analysis**, bổ ngữ phải là tính từ **persuasive**, được trạng từ **highly** bổ nghĩa. **persuasively** là bẫy vì đứng sau **highly**, nhưng trạng từ không làm bổ ngữ cho tân ngữ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The contract ___ that all payments be made within thirty days of the invoice date.",
+      "options": ["speculates", "stipulates", "stimulates", "simulates"],
+      "answer": 1,
+      "explain": "Câu nói hợp đồng quy định mọi khoản thanh toán phải được thực hiện trong vòng ba mươi ngày kể từ ngày hóa đơn. Chủ ngữ là hợp đồng và mệnh đề sau dùng dạng giả định **be made**, nên cần động từ mang nghĩa quy định, yêu cầu: **stipulates**. **speculates** là suy đoán, **stimulates** là kích thích, **simulates** là mô phỏng; bốn từ chỉ giống nhau về hình thức.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "___ the new system has been fully tested, it will be introduced at all regional branches.",
+      "options": ["Soon", "Upon", "Following", "Once"],
+      "answer": 3,
+      "explain": "Câu nói một khi hệ thống mới được kiểm thử đầy đủ, nó sẽ được triển khai ở tất cả chi nhánh khu vực. Sau chỗ trống là mệnh đề có động từ chia thì (**has been fully tested**) nên cần liên từ: **Once** (một khi, ngay sau khi). **Upon** và **Following** hợp nghĩa nhưng là giới từ, chỉ đi với danh từ hoặc V-ing (following the testing); **Soon** là trạng từ, phải là **As soon as** mới nối được mệnh đề.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Employees ___ to transfer to the Singapore office should notify their supervisors by March 1.",
+      "options": ["wishing", "wished", "wish", "are wishing"],
+      "answer": 0,
+      "explain": "Câu nói nhân viên muốn chuyển sang văn phòng Singapore cần báo cho cấp trên trước ngày 1 tháng Ba. Câu đã có động từ chính **should notify**, nên chỗ trống không thể là một động từ chia thì nữa mà phải là phân từ rút gọn mệnh đề quan hệ: **Employees wishing** = Employees who wish. **wish** và **are wishing** làm câu có hai động từ chính; **wished** là phân từ bị động, sai nghĩa vì nhân viên là người chủ động mong muốn.",
+      "tag": "participle"
+    }]},
+    {"questions": [{
+      "q": "The merger is expected to ___ the company's position in the Asian market.",
+      "options": ["strong", "strength", "strongly", "strengthen"],
+      "answer": 3,
+      "explain": "Câu nói vụ sáp nhập được kỳ vọng sẽ củng cố vị thế của công ty tại thị trường châu Á. Sau **is expected to** phải là động từ nguyên mẫu, và phía sau có tân ngữ **the company's position**: **strengthen** (làm mạnh lên). **strength** là danh từ, hay bị chọn nhầm vì trông giống động từ; **strong** là tính từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "___ receipt of your application, our admissions office will send a confirmation e-mail.",
+      "options": ["Upon", "Among", "Besides", "Toward"],
+      "answer": 0,
+      "explain": "Câu nói ngay khi nhận được hồ sơ của bạn, phòng tuyển sinh sẽ gửi e-mail xác nhận. **upon receipt of** (ngay khi nhận được) là cụm trang trọng rất hay gặp trong thư từ; **upon** + danh từ/V-ing nghĩa là ngay sau khi. **Besides** (ngoài ra) không tạo ra quan hệ thời gian giữa việc nhận hồ sơ và việc gửi xác nhận; **Among** và **Toward** không đi với **receipt**.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Ms. Oyelaran has a proven track ___ of managing large-scale construction projects.",
+      "options": ["history", "record", "report", "account"],
+      "answer": 1,
+      "explain": "Câu nói bà Oyelaran có thành tích đã được chứng minh trong việc quản lý các dự án xây dựng quy mô lớn. **a proven track record of** (thành tích, bề dày kinh nghiệm đã được kiểm chứng) là cụm cố định trong hồ sơ và tin tuyển dụng. **history** gần nghĩa nhưng không kết hợp với **track**; **report** và **account** là bản báo cáo, bản tường thuật.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "Had the supplier notified us earlier, we ___ an alternative source of materials.",
+      "options": ["will find", "would find", "could have found", "had found"],
+      "answer": 2,
+      "explain": "Câu nói nếu nhà cung cấp báo cho chúng tôi sớm hơn, chúng tôi đã có thể tìm được nguồn nguyên liệu thay thế. **Had + chủ ngữ + V3** là dạng đảo ngữ của **If the supplier had notified**, tức câu điều kiện loại 3 (trái với quá khứ), nên mệnh đề chính dùng **would/could have + V3**: **could have found**. **would find** thuộc điều kiện loại 2, dùng khi vế điều kiện ở quá khứ đơn.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "The company surveyed 300 clients, most of ___ said they were satisfied with the service.",
+      "options": ["whom", "them", "who", "which"],
+      "answer": 0,
+      "explain": "Câu nói công ty đã khảo sát 300 khách hàng, phần lớn trong số họ cho biết hài lòng với dịch vụ. Hai mệnh đề chỉ cách nhau bằng dấu phẩy, không có liên từ, nên phải dùng đại từ quan hệ; sau giới từ **of** và chỉ người thì dùng **whom**: **most of whom**. **them** hợp nghĩa nhưng tạo ra hai câu độc lập nối bằng dấu phẩy, sai ngữ pháp; **who** không đứng sau giới từ.",
+      "tag": "relative"
+    }]},
+    {"questions": [{
+      "q": "The firm is seeking an experienced ___ to oversee its annual financial reporting.",
+      "options": ["accounting", "accountable", "accounted", "accountant"],
+      "answer": 3,
+      "explain": "Câu nói công ty đang tìm một kế toán viên giàu kinh nghiệm để phụ trách báo cáo tài chính hằng năm. Sau **an experienced** cần danh từ đếm được chỉ người, vì người đó sẽ **oversee** công việc: **accountant**. **accounting** cũng là danh từ nhưng chỉ ngành/công việc kế toán, không đếm được và không thể 'giám sát' gì; **accountable** là tính từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The product launch will proceed as planned ___ the minor delays in packaging production.",
+      "options": ["even though", "nevertheless", "notwithstanding", "whereas"],
+      "answer": 2,
+      "explain": "Câu nói việc ra mắt sản phẩm vẫn diễn ra theo kế hoạch bất chấp những chậm trễ nhỏ trong khâu sản xuất bao bì. Sau chỗ trống chỉ có cụm danh từ (**the minor delays...**), không có động từ, nên cần một giới từ chỉ sự nhượng bộ: **notwithstanding** (= despite). **even though** và **whereas** là liên từ, phải theo sau bằng mệnh đề; **nevertheless** là trạng từ, không đứng trước cụm danh từ.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The CEO expressed ___ about the proposed expansion, citing uncertain market conditions.",
+      "options": ["reserves", "reservations", "reservoirs", "preserves"],
+      "answer": 1,
+      "explain": "Câu nói giám đốc điều hành bày tỏ sự e ngại về kế hoạch mở rộng, viện dẫn tình hình thị trường bất ổn. **express reservations about** nghĩa là bày tỏ sự dè dặt, nghi ngại; đây là nghĩa thứ hai của **reservation** ngoài nghĩa 'đặt chỗ'. **reserves** là lượng dự trữ (cash reserves); **reservoirs** là hồ chứa; **preserves** là mứt hoặc khu bảo tồn.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "The research team is ___ pressure to release its findings before the end of the fiscal year.",
+      "options": ["in", "on", "with", "under"],
+      "answer": 3,
+      "explain": "Câu nói nhóm nghiên cứu đang chịu áp lực phải công bố kết quả trước khi kết thúc năm tài chính. **be under pressure to do something** (chịu áp lực phải làm gì) là cụm cố định; **under** còn đi với **construction**, **review**, **consideration**. **in** và **with** là lỗi do dịch thẳng từ tiếng Việt 'trong áp lực', 'với áp lực'.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Because the two reports reached ___ conclusions, the director asked for an independent review.",
+      "options": ["reluctant", "hesitant", "conflicting", "argumentative"],
+      "answer": 2,
+      "explain": "Câu nói vì hai báo cáo đưa ra kết luận trái ngược nhau, giám đốc yêu cầu một cuộc rà soát độc lập. Việc phải nhờ bên độc lập xem lại cho thấy hai kết luận mâu thuẫn: **conflicting conclusions**. **reluctant** (miễn cưỡng), **hesitant** (do dự) và **argumentative** (hay tranh cãi) đều mô tả thái độ của con người, không dùng cho **conclusions**.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Staff are reminded that client information must be handled ___ at all times.",
+      "options": ["confidentially", "confidential", "confidence", "confident"],
+      "answer": 0,
+      "explain": "Câu nhắc nhân viên rằng thông tin khách hàng phải luôn được xử lý một cách bảo mật. Cụm bị động **must be handled** đã hoàn chỉnh; chỗ trống chỉ cách thức xử lý nên cần trạng từ **confidentially**. **confidential** là tính từ, chỉ đứng sau **be** hoặc trước danh từ (confidential information), không bổ nghĩa cho **handled**; **confident** (tự tin) thuộc một nghĩa khác hẳn.",
+      "tag": "word-form"
+    }]}
+  ]
+}

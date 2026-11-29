@@ -1,0 +1,31 @@
+{
+  "id": "d1",
+  "level": 1,
+  "title": "Câu ngắn – số, giờ, ngày tháng",
+  "items": [
+    {"text": "The store opens at nine thirty.", "vi": "Cửa hàng mở cửa lúc chín giờ ba mươi."},
+    {"text": "The meeting starts at two o'clock.", "vi": "Cuộc họp bắt đầu lúc hai giờ."},
+    {"text": "My flight leaves at seven fifteen.", "vi": "Chuyến bay của tôi cất cánh lúc bảy giờ mười lăm."},
+    {"text": "The ticket costs twenty dollars.", "vi": "Vé có giá hai mươi đô la."},
+    {"text": "Please call me before five.", "vi": "Vui lòng gọi cho tôi trước năm giờ."},
+    {"text": "The office is on the third floor.", "vi": "Văn phòng ở tầng ba."},
+    {"text": "We close at six on Fridays.", "vi": "Chúng tôi đóng cửa lúc sáu giờ vào các ngày thứ Sáu."},
+    {"text": "Your order will arrive on Monday.", "vi": "Đơn hàng của bạn sẽ đến vào thứ Hai."},
+    {"text": "The train departs from platform four.", "vi": "Tàu khởi hành từ sân ga số bốn."},
+    {"text": "Lunch is from twelve to one.", "vi": "Giờ ăn trưa từ mười hai giờ đến một giờ."},
+    {"text": "The sale ends on June tenth.", "vi": "Đợt giảm giá kết thúc vào ngày mười tháng Sáu."},
+    {"text": "I need fifteen copies of this.", "vi": "Tôi cần mười lăm bản sao của cái này."},
+    {"text": "The total is forty dollars.", "vi": "Tổng cộng là bốn mươi đô la."},
+    {"text": "Her birthday is on March first.", "vi": "Sinh nhật của cô ấy là ngày một tháng Ba."},
+    {"text": "The bus comes every ten minutes.", "vi": "Cứ mười phút lại có một chuyến xe buýt."},
+    {"text": "We have thirty employees in total.", "vi": "Chúng tôi có tổng cộng ba mươi nhân viên."},
+    {"text": "My room is on the twelfth floor.", "vi": "Phòng của tôi ở tầng mười hai."},
+    {"text": "The class begins on the fifth of May.", "vi": "Lớp học bắt đầu vào ngày năm tháng Năm."},
+    {"text": "It takes about fifty minutes by car.", "vi": "Đi bằng ô tô mất khoảng năm mươi phút."},
+    {"text": "The deadline is next Wednesday at noon.", "vi": "Hạn chót là mười hai giờ trưa thứ Tư tuần sau."},
+    {"text": "Prices went up by eight percent.", "vi": "Giá cả đã tăng tám phần trăm."},
+    {"text": "I waited for half an hour.", "vi": "Tôi đã đợi nửa tiếng đồng hồ."},
+    {"text": "The shop is closed on Sundays.", "vi": "Cửa hàng đóng cửa vào các ngày Chủ nhật."},
+    {"text": "He arrived at a quarter past eight.", "vi": "Anh ấy đến lúc tám giờ mười lăm."}
+  ]
+}

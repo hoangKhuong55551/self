@@ -1,0 +1,154 @@
+{
+  "id": "l3-05",
+  "part": 3,
+  "title": "Bộ 5 · Nâng cao",
+  "groups": [
+    {
+      "title": "Thương lượng thời hạn giao máy",
+      "audio": [
+        {"s": "W", "text": "Stefan, I've gone over your quotation for the packaging machines. The price is in line with what we expected, but the eight-week lead time is going to be a problem."},
+        {"s": "M", "text": "I was afraid you'd say that. Our factory's running at full capacity through the end of the quarter."},
+        {"s": "W", "text": "The thing is, our new production line opens on the first of March. If the machines aren't installed by then, we'll have workers standing around with nothing to do."},
+        {"s": "M", "text": "Understood. What if we shipped two of the four units in five weeks, and the remaining two a month later?"},
+        {"s": "W", "text": "That might be enough to get us started. I'd have to run it by our operations director, though."},
+        {"s": "M", "text": "Of course. I'll put the revised schedule in writing so you have something to show her."}
+      ],
+      "questions": [
+        {
+          "q": "What is the woman concerned about?",
+          "options": ["The cost of some machines", "A delivery time frame", "The quality of some packaging", "A shortage of workers"],
+          "answer": 1,
+          "explain": "“The price is in line with what we expected, but the eight-week lead time is going to be a problem.” “Lead time” là khoảng thời gian từ lúc đặt đến lúc nhận hàng = “a delivery time frame”. Bẫy: “the cost of some machines” – cô nói rõ giá đúng như dự tính (“in line with what we expected”); “a shortage of workers” ngược với bài: công nhân có đủ, chỉ sợ họ không có việc để làm.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the man propose?",
+          "options": ["Sending an order in two parts", "Lowering a price", "Extending a contract", "Hiring temporary workers"],
+          "answer": 0,
+          "explain": "“What if we shipped two of the four units in five weeks, and the remaining two a month later?” Giao trước hai máy, một tháng sau giao hai máy còn lại = “sending an order in two parts”. “What if we…?” là cách đưa ra đề xuất. Bẫy: “lowering a price” – giá không phải là vấn đề nên không ai đề nghị giảm.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman imply when she says, \"I'd have to run it by our operations director, though\"?",
+          "options": ["She disagrees with the proposal", "She wants the director to visit the factory", "She cannot approve the offer by herself", "She plans to ask for a lower price"],
+          "answer": 2,
+          "explain": "“Run something by someone” = trình bày để xin ý kiến hoặc sự chấp thuận. Cô vừa nói phương án này “might be enough to get us started” (tức là cô thấy ổn), nhưng từ “though” cho biết còn một điều kiện: giám đốc vận hành phải đồng ý. Người đàn ông hiểu vậy nên hứa viết lịch mới ra giấy “so you have something to show her”. Bẫy: “disagrees with the proposal” – cô không phản đối, chỉ chưa có quyền quyết.",
+          "tag": "intention"
+        }
+      ]
+    },
+    {
+      "title": "Lỗi thanh toán trên ứng dụng",
+      "audio": [
+        {"s": "M", "text": "Priya, the support line's been ringing nonstop. Customers say they're being charged twice when they book through the mobile app."},
+        {"s": "W", "text": "I saw the tickets. It started right after last night's update. The payment page doesn't show a confirmation, so people tap the button again."},
+        {"s": "M", "text": "Can we roll back to the previous version?"},
+        {"s": "W", "text": "We could, but then we'd lose the new seat-selection feature that marketing has been advertising all week."},
+        {"s": "M", "text": "I'd rather disappoint a few people than keep double-charging them."},
+        {"s": "W", "text": "Fair enough. I'll have the old version restored within the hour. What about the customers who've already paid twice?"},
+        {"s": "M", "text": "I'll get the finance team to issue refunds today, and I'll draft an apology e-mail myself."}
+      ],
+      "questions": [
+        {
+          "q": "What problem are the speakers discussing?",
+          "options": ["An app cannot be downloaded", "A feature was advertised incorrectly", "Support calls are not being answered", "Customers are being billed more than once"],
+          "answer": 3,
+          "explain": "“Customers say they're being charged twice when they book through the mobile app.” “Charged twice” = “billed more than once”. Bẫy: “support calls are not being answered” – đường dây hỗ trợ reo liên tục (“ringing nonstop”) vì có nhiều người phàn nàn, không có nghĩa là không ai nghe máy; tính năng chọn ghế được quảng cáo đúng, vấn đề nằm ở trang thanh toán.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the man mean when he says, \"I'd rather disappoint a few people than keep double-charging them\"?",
+          "options": ["He thinks the marketing campaign was a mistake", "He expects only a few customers to complain", "He wants the update reversed despite a drawback", "He prefers to wait for more information"],
+          "answer": 2,
+          "explain": "Người phụ nữ vừa nêu cái giá của việc quay lại bản cũ: “we'd lose the new seat-selection feature that marketing has been advertising”. “I'd rather A than B” = thà A còn hơn B: anh chấp nhận để khách thất vọng vì mất tính năng mới, miễn là không ai bị trừ tiền hai lần nữa. Cô hiểu đó là quyết định (“Fair enough. I'll have the old version restored”). Bẫy: “wait for more information” – anh quyết ngay chứ không chờ.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the man say he will write?",
+          "options": ["A message expressing regret", "A refund policy", "A report for the finance team", "An advertisement for a new feature"],
+          "answer": 0,
+          "explain": "“…I'll draft an apology e-mail myself.” “Apology e-mail” = “a message expressing regret”; “draft” = soạn thảo. Bẫy: “a report for the finance team” – anh sẽ nhờ phòng tài chính hoàn tiền (“get the finance team to issue refunds”), chứ không viết báo cáo cho họ.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Kế hoạch chuyển văn phòng",
+      "audio": [
+        {"s": "M", "text": "Before we wrap up, let's talk about the office move. Elena, where do we stand?"},
+        {"s": "W", "text": "The lease for the Carlton Street space is signed, and the movers are booked for the last weekend of the month. The only thing outstanding is the Internet installation. The provider can't send anyone until the following Wednesday. That's three working days with no connection."},
+        {"s": "M2", "text": "That's not acceptable for my department. We process customer orders online around the clock."},
+        {"s": "M", "text": "Could your team work remotely for those days, Darius?"},
+        {"s": "M2", "text": "Most of them, yes. But the two who handle returns need the warehouse scanners."},
+        {"s": "W", "text": "They could stay in the current building. We have access here until the fifteenth."},
+        {"s": "M", "text": "Good. Elena, please confirm that with the landlord in writing."}
+      ],
+      "questions": [
+        {
+          "q": "What is the main topic of the conversation?",
+          "options": ["Arranging a company relocation", "Renewing a lease", "Choosing an Internet provider", "Hiring a moving crew"],
+          "answer": 0,
+          "explain": "“…let's talk about the office move.” Cả đoạn bàn về hợp đồng thuê nơi mới, đội chuyển đồ và việc lắp Internet – đều là các phần của việc chuyển văn phòng (“relocation”). Bẫy: “hiring a moving crew” và “renewing a lease” chỉ là chi tiết đã xong (“the movers are booked”, “the lease… is signed” – ký mới chứ không gia hạn), không phải chủ đề chính.",
+          "tag": "gist"
+        },
+        {
+          "q": "What problem does the woman mention?",
+          "options": ["The movers are unavailable", "A lease has not been signed", "Some scanners are broken", "A service cannot be set up in time"],
+          "answer": 3,
+          "explain": "“The only thing outstanding is the Internet installation… The provider can't send anyone until the following Wednesday. That's three working days with no connection.” “Outstanding” ở đây nghĩa là còn tồn đọng, chưa giải quyết. Internet không lắp kịp = “a service cannot be set up in time”. Bẫy: “some scanners are broken” – máy quét vẫn dùng được, chỉ là chúng nằm ở kho của tòa nhà hiện tại.",
+          "tag": "detail"
+        },
+        {
+          "q": "What is the woman asked to do?",
+          "options": ["Contact the Internet provider", "Get written confirmation from a property owner", "Train two employees to use scanners", "Extend the lease on Carlton Street"],
+          "answer": 1,
+          "explain": "“Elena, please confirm that with the landlord in writing.” “Landlord” = “property owner”, “in writing” = “written”. “That” là việc được dùng tòa nhà hiện tại đến ngày mười lăm. Bẫy: “extend the lease on Carlton Street” – Carlton Street là văn phòng mới, hợp đồng đã ký; điều cần xác nhận liên quan đến tòa nhà cũ.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Đổi thứ tự diễn giả hội nghị",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Regional Sales Conference — Day 1",
+          "text": "Time | Session | Speaker\n9:00 | Opening remarks | Dana Whitfield\n10:00 | Market trends | Omar Haddad\n11:30 | Digital tools for sales teams | Lucy Tran\n2:00 | Negotiation workshop | Greg Polanski"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Hi, Martin. I've just heard from one of tomorrow's presenters. His train's been canceled, and he won't get here until eleven."},
+        {"s": "M", "text": "Oh, no. Which session is that?"},
+        {"s": "W", "text": "Market trends. I was wondering whether we could simply swap him with the speaker right after him."},
+        {"s": "M", "text": "That depends. Is she already in town?"},
+        {"s": "W", "text": "She checked into the hotel an hour ago. I haven't asked her yet, but her slides are already loaded on the system."},
+        {"s": "M", "text": "Then let's do it. But the printed programs went out this morning."},
+        {"s": "W", "text": "I thought of that. We can post the change on the conference app and put a notice at the registration desk."},
+        {"s": "M", "text": "Fine. You'd better talk to her first, though, before we announce anything."}
+      ],
+      "questions": [
+        {
+          "q": "What problem does the woman report?",
+          "options": ["A hotel reservation was lost", "Some slides are missing", "A presenter will arrive late", "A session has been canceled"],
+          "answer": 2,
+          "explain": "“His train's been canceled, and he won't get here until eleven.” Diễn giả đến muộn hơn giờ trình bày = “a presenter will arrive late”. Bẫy: “a session has been canceled” – thứ bị hủy là chuyến tàu, còn phiên trình bày chỉ được đổi giờ; slide thì “already loaded on the system”, không thiếu.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Who will most likely speak at 10:00?",
+          "options": ["Dana Whitfield", "Lucy Tran", "Omar Haddad", "Greg Polanski"],
+          "answer": 1,
+          "explain": "Diễn giả đến muộn phụ trách phiên “Market trends” – theo lịch là Omar Haddad, lúc 10:00. Người phụ nữ đề nghị “swap him with the speaker right after him”, tức người nói ngay sau ông: Lucy Tran (11:30). Người đàn ông đồng ý (“Then let's do it”), nên Lucy Tran sẽ lên lúc 10:00. Bẫy: “Omar Haddad” là tên in ở ô 10:00, nhưng ông chính là người bị trễ tàu.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the man advise the woman to do?",
+          "options": ["Reprint the programs", "Update the conference app right away", "Book a different train", "Speak with a presenter before making an announcement"],
+          "answer": 3,
+          "explain": "“You'd better talk to her first, though, before we announce anything.” “You'd better” (= you had better) là lời khuyên mạnh; “her” là nữ diễn giả sẽ bị đổi giờ mà người phụ nữ thừa nhận “I haven't asked her yet”. Bẫy: “update the conference app right away” – đăng thay đổi lên ứng dụng là ý của người phụ nữ, và người đàn ông muốn việc đó làm sau khi đã hỏi diễn giả.",
+          "tag": "detail"
+        }
+      ]
+    }
+  ]
+}

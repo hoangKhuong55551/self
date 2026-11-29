@@ -1,0 +1,157 @@
+{
+  "id": "l3-02",
+  "part": 3,
+  "title": "Bộ 2 · Cơ bản",
+  "groups": [
+    {
+      "title": "Nhận phòng khách sạn",
+      "audio": [
+        {"s": "W", "text": "Good evening, and welcome to the Harbor View Hotel. Are you checking in?"},
+        {"s": "M", "text": "Yes, I have a reservation under Marcus Lindqvist, for three nights."},
+        {"s": "W", "text": "Let me see. Here it is. A single room with a city view. I'm afraid the room isn't quite ready, though. Housekeeping needs about twenty more minutes."},
+        {"s": "M", "text": "Oh. I have a video call with my manager at seven, and I was hoping to prepare for it."},
+        {"s": "W", "text": "I'm sorry about that. You're welcome to use our business center on the second floor. It's quiet, and the Internet connection is free."},
+        {"s": "M", "text": "That would work. Could you keep my suitcase here in the meantime?"},
+        {"s": "W", "text": "Of course. I'll have it sent up to your room."}
+      ],
+      "questions": [
+        {
+          "q": "Where does the conversation take place?",
+          "options": ["At an airport", "At a travel agency", "At a hotel", "At an Internet café"],
+          "answer": 2,
+          "explain": "Người phụ nữ nói: “welcome to the Harbor View Hotel. Are you checking in?” – đây là quầy lễ tân khách sạn. Bẫy: “an Internet café” bám vào cụm “the Internet connection is free”, nhưng đó là tiện ích của “business center” trong khách sạn.",
+          "tag": "gist"
+        },
+        {
+          "q": "What problem does the woman mention?",
+          "options": ["A room is still being cleaned", "A reservation cannot be found", "An Internet connection is down", "A city view room is unavailable"],
+          "answer": 0,
+          "explain": "“I'm afraid the room isn't quite ready, though. Housekeeping needs about twenty more minutes.” “Housekeeping” là bộ phận dọn phòng, nên phòng chưa sẵn sàng = “still being cleaned”. Bẫy: “a reservation cannot be found” – thực tế cô tìm thấy đặt phòng ngay (“Here it is”); phòng “city view” vẫn có, chỉ là chưa dọn xong.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the man ask the woman to do?",
+          "options": ["Call his manager", "Upgrade his room", "Send up a meal", "Look after his luggage"],
+          "answer": 3,
+          "explain": "Người đàn ông hỏi: “Could you keep my suitcase here in the meantime?” “Keep my suitcase” = “look after his luggage”. Bẫy: “call his manager” – chính ông có cuộc gọi video với quản lý lúc bảy giờ, không nhờ lễ tân gọi; “send up” nghe giống “sent up to your room” nhưng thứ được đưa lên phòng là va li, không phải bữa ăn.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Hẹn lịch phỏng vấn xin việc",
+      "audio": [
+        {"s": "W", "text": "Hello, Mr. Okafor? This is Helen Park from Norvale Publishing. We've reviewed your application for the editor position, and we'd like to invite you for an interview."},
+        {"s": "M", "text": "That's wonderful news. Thank you!"},
+        {"s": "W", "text": "Would Wednesday at ten A.M. work for you?"},
+        {"s": "M", "text": "Actually, I teach a writing class on Wednesday mornings. Is there any chance we could do it later in the day?"},
+        {"s": "W", "text": "How about three o'clock, then?"},
+        {"s": "M", "text": "Three is perfect. Should I bring anything with me?"},
+        {"s": "W", "text": "Yes, please bring two samples of articles you've edited. Oh, and our building is being renovated, so use the side entrance on Pine Street."},
+        {"s": "M", "text": "Got it. I'll see you on Wednesday."}
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the call?",
+          "options": ["To register for a writing class", "To set up a job interview", "To order some publications", "To confirm a renovation schedule"],
+          "answer": 1,
+          "explain": "“We've reviewed your application for the editor position, and we'd like to invite you for an interview.” Mời phỏng vấn rồi bàn ngày giờ = “set up a job interview”. Bẫy: “register for a writing class” dùng lại “writing class”, nhưng đó là lớp ông Okafor đang dạy; “renovation” chỉ là lời dặn thêm ở cuối, không phải mục đích cuộc gọi.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why is the man unable to come at ten A.M.?",
+          "options": ["He has another interview", "He is editing an article", "He will be out of town", "He has a class to teach"],
+          "answer": 3,
+          "explain": "“Actually, I teach a writing class on Wednesday mornings.” Từ “Actually” báo hiệu lời từ chối khéo, lý do theo ngay sau. Bẫy: “editing an article” bám vào “articles you've edited” – đó là mẫu bài ông cần mang theo, không phải lý do bận.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman tell the man about the building?",
+          "options": ["He should enter through a side door", "It has moved to Pine Street", "It is closed on Wednesdays", "It has no parking area"],
+          "answer": 0,
+          "explain": "“…our building is being renovated, so use the side entrance on Pine Street.” “Use the side entrance” = “enter through a side door”. Bẫy: “It has moved to Pine Street” lặp lại tên đường, nhưng tòa nhà không chuyển đi đâu cả – Pine Street chỉ là nơi có lối vào bên hông.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Đơn văn phòng phẩm giao thiếu",
+      "audio": [
+        {"s": "M", "text": "Lisa, the office supply order just arrived, but there are only five boxes of paper. Didn't we ask for fifteen?"},
+        {"s": "W", "text": "We did. I have the order form right here. Fifteen boxes of paper and four ink cartridges."},
+        {"s": "M", "text": "The cartridges are all here. It's just the paper."},
+        {"s": "W", "text": "Let me ask Nadia. She's dealt with this supplier before. Nadia, has Peyton Supplies ever sent us an incomplete order?"},
+        {"s": "W2", "text": "Oh, all the time. They usually ship the rest a few days later without telling anyone."},
+        {"s": "M", "text": "A few days? We're printing the conference handouts tomorrow."},
+        {"s": "W2", "text": "Then I'd phone them right away. Ask for same-day delivery. They've done it for us before."},
+        {"s": "W", "text": "OK. I'll call them now."}
+      ],
+      "questions": [
+        {
+          "q": "What problem are the speakers discussing?",
+          "options": ["Part of an order is missing", "A supplier raised its prices", "Some ink cartridges are the wrong type", "A printer has stopped working"],
+          "answer": 0,
+          "explain": "“…there are only five boxes of paper. Didn't we ask for fifteen?” – đặt mười lăm hộp mà chỉ nhận năm hộp, tức là một phần đơn hàng bị thiếu (“an incomplete order”). Bẫy: “ink cartridges are the wrong type” – hộp mực đã đủ (“The cartridges are all here. It's just the paper”), không có gì sai loại.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the man say, \"We're printing the conference handouts tomorrow\"?",
+          "options": ["To ask for help with a task", "To explain why he is busy", "To indicate that a matter is urgent", "To suggest postponing a conference"],
+          "answer": 2,
+          "explain": "Nadia vừa nói nhà cung cấp thường gửi phần còn lại “a few days later”. Người đàn ông lặp lại “A few days?” rồi nói ngày mai đã phải in tài liệu – ý là không thể chờ vài ngày, cần giấy gấp. Nadia hiểu đúng ý đó nên khuyên: “Then I'd phone them right away.” Bẫy: “suggest postponing a conference” – không ai đề nghị hoãn hội nghị cả.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will Lisa probably do next?",
+          "options": ["Print some handouts", "Contact a supplier", "Fill out an order form", "Visit a store"],
+          "answer": 1,
+          "explain": "Lisa (người phụ nữ thứ nhất) nói câu cuối: “OK. I'll call them now.” – “them” là Peyton Supplies, nên cô sẽ “contact a supplier”. Bẫy: “fill out an order form” – phiếu đặt hàng đã có sẵn (“I have the order form right here”); “print some handouts” là việc của ngày mai.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Đặt in áp phích",
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "QuickPrint Shop — Poster Prices",
+          "text": "Size | Price per poster\nSmall (A4) | $3\nMedium (A3) | $5\nLarge (A2) | $8\nExtra large (A1) | $12\nOrders of more than 20 posters: free delivery"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Good morning. I need some posters printed for a music festival our community center is hosting."},
+        {"s": "M", "text": "Sure. What size are you thinking of?"},
+        {"s": "W", "text": "I wanted the extra large ones at first, but they won't fit on the notice boards around town. I'll go one size down."},
+        {"s": "M", "text": "No problem. And how many do you need?"},
+        {"s": "W", "text": "Twenty-five. Can they be ready by Friday?"},
+        {"s": "M", "text": "Friday's fine. Since you're ordering more than twenty, we'll deliver them at no charge. I just need the design file."},
+        {"s": "W", "text": "I have it on this memory stick. Could you check that the colors look right before printing?"},
+        {"s": "M", "text": "Sure. Let me open it on my computer."}
+      ],
+      "questions": [
+        {
+          "q": "What event is the woman preparing for?",
+          "options": ["A store opening", "An art exhibition", "A town meeting", "A music festival"],
+          "answer": 3,
+          "explain": "Câu đầu tiên của người phụ nữ: “I need some posters printed for a music festival our community center is hosting.” Bẫy: “a town meeting” bám vào cụm “around town” – đó chỉ là nơi đặt các bảng thông báo để dán áp phích.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. How much will the woman pay for each poster?",
+          "options": ["$3", "$5", "$8", "$12"],
+          "answer": 2,
+          "explain": "Người phụ nữ nói ban đầu muốn cỡ “extra large” nhưng không vừa bảng thông báo, nên “I'll go one size down” – lùi xuống một cỡ. Trong bảng, cỡ ngay dưới Extra large là Large (A2), giá $8 mỗi tấm. Bẫy: “$12” là giá cỡ Extra large mà cô đã bỏ. Hội thoại không hề đọc con số nào, phải kết hợp lời nói với bảng giá.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will the man probably do next?",
+          "options": ["Deliver some posters", "Look at a file", "Call the community center", "Print a receipt"],
+          "answer": 1,
+          "explain": "Người phụ nữ nhờ kiểm tra màu trong tệp thiết kế, và người đàn ông đáp: “Let me open it on my computer.” – “it” là “the design file”, nên việc tiếp theo là “look at a file”. Bẫy: “deliver some posters” – việc giao hàng miễn phí có được nhắc đến, nhưng phải đến thứ Sáu áp phích mới xong.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{% load toeic_extras %}
+{% for b in body %}
+{% if b.t == 'p' %}<p>{{ b.text|rich }}</p>
+{% elif b.t == 'formula' %}<div class="tq-formula">{{ b.text|rich }}</div>
+{% elif b.t == 'list' %}<ul>{% for i in b.items %}<li>{{ i|rich }}</li>{% endfor %}</ul>
+{% elif b.t == 'table' %}<div class="table-responsive"><table class="table table-sm tq-table"><thead><tr>{% for h in b.head %}<th>{{ h|rich }}</th>{% endfor %}</tr></thead><tbody>{% for r in b.rows %}<tr>{% for c in r %}<td>{{ c|rich }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% elif b.t == 'example' %}<div class="tq-example"><div class="tq-example-en">{{ b.en|rich }}</div><div class="tq-example-vi">{{ b.vi|rich }}{% if b.note %} <span class="tq-example-note">· {{ b.note|rich }}</span>{% endif %}</div></div>
+{% elif b.t == 'tip' %}<div class="tq-note is-tip"><i class="bi bi-lightbulb-fill"></i><div>{{ b.text|rich }}</div></div>
+{% elif b.t == 'warn' %}<div class="tq-note is-warn"><i class="bi bi-exclamation-triangle-fill"></i><div>{{ b.text|rich }}</div></div>
+{% endif %}
+{% endfor %}

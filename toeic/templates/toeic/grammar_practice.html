@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bài tập: {{ lesson.title }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+{% url 'toeic:grammar_lesson' lesson.id as lesson_url %}
+<div class="tq-stage" data-toeic="grammar" data-submit="{{ submit_url }}" data-lesson="{{ lesson_url }}" data-list="{% url 'toeic:grammar' %}"
+     data-next="{% if next %}{% url 'toeic:grammar_lesson' next.id %}{% endif %}">
+    {% include 'toeic/partials/stage_head.html' with back_url=lesson_url back_label='Xem lại lý thuyết' heading=lesson.title %}
+    <div class="card"><div class="card-body" data-role="body"></div></div>
+</div>
+{{ lesson.exercises|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

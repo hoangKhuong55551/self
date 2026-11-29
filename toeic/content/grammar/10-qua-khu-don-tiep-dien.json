@@ -1,0 +1,178 @@
+{
+  "id": "g10",
+  "order": 10,
+  "group": "Các thì",
+  "title": "Thì quá khứ đơn & quá khứ tiếp diễn",
+  "summary": "Quá khứ đơn kể việc đã xảy ra và kết thúc tại một thời điểm xác định; quá khứ tiếp diễn mô tả việc đang diễn ra tại một thời điểm trong quá khứ, thường bị một hành động khác xen vào.",
+  "sections": [
+    {
+      "heading": "1. Thì quá khứ đơn (Past Simple)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + V2 / V-ed"},
+        {"t": "formula", "text": "Phủ định: S + did not (didn't) + V nguyên mẫu"},
+        {"t": "formula", "text": "Nghi vấn: Did + S + V nguyên mẫu ...?  |  Wh- + did + S + V nguyên mẫu ...?"},
+        {"t": "formula", "text": "Động từ to be: I / he / she / it + was  |  you / we / they + were  (+ not)"},
+        {"t": "list", "items": [
+          "Việc **đã xảy ra và kết thúc** tại thời điểm xác định trong quá khứ.",
+          "**Chuỗi hành động nối tiếp nhau** trong quá khứ.",
+          "Thói quen hoặc tình trạng trong quá khứ, nay không còn."
+        ]},
+        {"t": "table", "head": ["Dấu hiệu quá khứ đơn", "Ví dụ"], "rows": [
+          ["yesterday, the day before yesterday", "yesterday morning, yesterday's meeting"],
+          ["last + thời gian", "last week, last month, last quarter, last year"],
+          ["khoảng thời gian + ago", "two days ago, a year ago, an hour ago"],
+          ["in + năm / tháng đã qua", "in 2015, in March (đã qua)"],
+          ["when + mệnh đề quá khứ", "when the company was founded"],
+          ["Khác", "at that time, then, earlier this week, previously, formerly, once (đã từng)"]
+        ]},
+        {"t": "example", "en": "The board approved the budget at last week's meeting.", "vi": "Hội đồng quản trị đã phê duyệt ngân sách tại cuộc họp tuần trước.", "note": "last week's → quá khứ đơn"},
+        {"t": "example", "en": "The supplier did not deliver the parts on time.", "vi": "Nhà cung cấp đã không giao linh kiện đúng hạn.", "note": "did not + V nguyên mẫu (deliver)"},
+        {"t": "example", "en": "Ms. Ortiz checked the figures, signed the report, and sent it to the head office.", "vi": "Cô Ortiz kiểm tra số liệu, ký báo cáo rồi gửi về trụ sở chính.", "note": "chuỗi hành động nối tiếp"},
+        {"t": "warn", "text": "Sau **did / did not** động từ luôn ở dạng nguyên mẫu: *did not receive* (không phải *did not received*), *Did you attend...?* (không phải *Did you attended...?*)."}
+      ]
+    },
+    {
+      "heading": "2. Quy tắc -ed và động từ bất quy tắc cần thuộc",
+      "body": [
+        {"t": "table", "head": ["Quy tắc thêm -ed", "Ví dụ"], "rows": [
+          ["Tận cùng -e: thêm -d", "approve → approved, arrive → arrived"],
+          ["Phụ âm + y: đổi thành -ied", "apply → applied, notify → notified"],
+          ["1 nguyên âm + 1 phụ âm (âm tiết được nhấn): gấp đôi phụ âm", "plan → planned, ship → shipped, refer → referred"],
+          ["Còn lại: thêm -ed", "deliver → delivered, visit → visited, employ → employed"]
+        ]},
+        {"t": "p", "text": "Động từ bất quy tắc hay xuất hiện trong TOEIC — học theo nhóm để dễ nhớ (nguyên mẫu – V2 – V3):"},
+        {"t": "table", "head": ["Nhóm", "Động từ"], "rows": [
+          ["Ba dạng giống nhau", "cut – cut – cut; cost – cost – cost; put – put – put; set – set – set; let – let – let; shut – shut – shut; quit – quit – quit; spread – spread – spread; forecast – forecast – forecast"],
+          ["V2 = V3", "send – sent – sent; spend – spent – spent; build – built – built; lend – lent – lent; pay – paid – paid; sell – sold – sold; tell – told – told; hold – held – held; lead – led – led; leave – left – left; meet – met – met; keep – kept – kept; lose – lost – lost; make – made – made; find – found – found; buy – bought – bought; bring – brought – brought; think – thought – thought; teach – taught – taught; seek – sought – sought; deal – dealt – dealt; mean – meant – meant; win – won – won; feel – felt – felt"],
+          ["Ba dạng khác nhau", "begin – began – begun; choose – chose – chosen; give – gave – given; take – took – taken; write – wrote – written; speak – spoke – spoken; know – knew – known; grow – grew – grown; draw – drew – drawn; withdraw – withdrew – withdrawn; fly – flew – flown; rise – rose – risen; fall – fell – fallen; see – saw – seen; oversee – oversaw – overseen; undergo – underwent – undergone; drive – drove – driven"],
+          ["V1 = V3", "become – became – become; come – came – come; run – ran – run"]
+        ]},
+        {"t": "table", "head": ["Cặp dễ nhầm", "Nghĩa và dạng"], "rows": [
+          ["rise – rose – risen / raise – raised – raised", "rise: tự tăng lên (không có tân ngữ) / raise: nâng, tăng cái gì (có tân ngữ)"],
+          ["lie – lay – lain / lay – laid – laid", "lie: nằm, nằm ở (không tân ngữ) / lay: đặt, để cái gì (có tân ngữ)"],
+          ["find – found – found / found – founded – founded", "find: tìm thấy / found: thành lập"],
+          ["fall – fell – fallen / feel – felt – felt", "fall: giảm, rơi / feel: cảm thấy"]
+        ]},
+        {"t": "example", "en": "Prices rose by 5 percent last year, so the firm raised its service fees.", "vi": "Giá cả tăng 5 phần trăm năm ngoái nên công ty đã tăng phí dịch vụ.", "note": "rose: tự tăng; raised + tân ngữ"},
+        {"t": "example", "en": "Mr. Watts founded the company in 1998.", "vi": "Ông Watts thành lập công ty vào năm 1998.", "note": "founded = thành lập, không phải found (tìm thấy)"}
+      ]
+    },
+    {
+      "heading": "3. Thì quá khứ tiếp diễn (Past Continuous)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + was / were + V-ing"},
+        {"t": "formula", "text": "Phủ định: S + was / were + not + V-ing"},
+        {"t": "formula", "text": "Nghi vấn: Was / Were + S + V-ing ...?"},
+        {"t": "list", "items": [
+          "Việc **đang diễn ra tại một thời điểm cụ thể** trong quá khứ: at 3 P.M. yesterday, at this time last week, at that moment.",
+          "Việc đang diễn ra (nền) thì **một việc khác xen vào** (quá khứ đơn).",
+          "**Hai việc diễn ra song song** trong quá khứ (while... while).",
+          "Mô tả bối cảnh khi kể chuyện."
+        ]},
+        {"t": "example", "en": "At 3 P.M. yesterday, the auditors were reviewing the financial records.", "vi": "Lúc 3 giờ chiều hôm qua, các kiểm toán viên đang xem xét sổ sách tài chính.", "note": "thời điểm cụ thể trong quá khứ"},
+        {"t": "example", "en": "While the engineers were testing the system, the sales team was preparing the launch.", "vi": "Trong khi các kỹ sư thử nghiệm hệ thống, đội kinh doanh chuẩn bị cho buổi ra mắt.", "note": "hai việc song song"},
+        {"t": "warn", "text": "Động từ trạng thái (know, want, need, own, belong, seem...) không chia tiếp diễn ở cả quá khứ: *The building belonged to...* (không phải *was belonging to*)."}
+      ]
+    },
+    {
+      "heading": "4. when / while và hành động xen ngang",
+      "body": [
+        {"t": "formula", "text": "S + was/were + V-ing (việc đang diễn ra) + when + S + V2 (việc xen vào)"},
+        {"t": "formula", "text": "While + S + was/were + V-ing, S + V2"},
+        {"t": "table", "head": ["Cấu trúc", "Ý nghĩa", "Ví dụ"], "rows": [
+          ["QK tiếp diễn + when + QK đơn", "Đang làm A thì B xảy ra", "I was writing the report when the power went out."],
+          ["While + QK tiếp diễn, QK đơn", "Trong lúc đang A thì B xảy ra", "While I was writing the report, the power went out."],
+          ["When + QK đơn, QK đơn", "A xảy ra rồi B xảy ra ngay sau", "When the alarm rang, everyone left the building."],
+          ["While + QK tiếp diễn, QK tiếp diễn", "A và B song song", "While he was talking, she was taking notes."]
+        ]},
+        {"t": "example", "en": "Ms. Lim was speaking with a customer when her manager called her.", "vi": "Cô Lim đang nói chuyện với khách hàng thì quản lý gọi cô.", "note": "hành động dài (was speaking) bị hành động ngắn (called) xen vào"},
+        {"t": "example", "en": "When the fire alarm rang, everyone was working at their desks.", "vi": "Khi chuông báo cháy reo, mọi người đang làm việc tại bàn.", "note": "rang: hành động ngắn; was working: bối cảnh"},
+        {"t": "tip", "text": "Hành động **dài, làm nền** → quá khứ tiếp diễn; hành động **ngắn, xen vào** → quá khứ đơn. *while* thường đi với tiếp diễn, *when* thường đi với quá khứ đơn."}
+      ]
+    },
+    {
+      "heading": "5. used to, be used to, get used to",
+      "body": [
+        {"t": "formula", "text": "S + used to + V nguyên mẫu  (đã từng, nay không còn)"},
+        {"t": "formula", "text": "Phủ định: S + did not use to + V  |  Nghi vấn: Did + S + use to + V ...?"},
+        {"t": "formula", "text": "S + be used to + V-ing / danh từ  (đã quen với)  |  S + get used to + V-ing / danh từ  (dần quen với)"},
+        {"t": "table", "head": ["Cấu trúc", "Nghĩa", "Ví dụ"], "rows": [
+          ["used to + V", "Thói quen/tình trạng cũ, nay đã hết", "We used to send invoices by mail."],
+          ["be used to + V-ing", "Đã quen với việc gì", "The staff are used to working overtime."],
+          ["get used to + V-ing", "Dần quen với việc gì", "She is getting used to using the new system."],
+          ["be used to + V (bị động của use)", "Được dùng để làm gì", "This card is used to open the gate."]
+        ]},
+        {"t": "example", "en": "Mr. Gomez used to work in the Chicago office before he transferred to Dallas.", "vi": "Ông Gomez từng làm ở văn phòng Chicago trước khi chuyển đến Dallas.", "note": "used to + V: việc trong quá khứ nay không còn"},
+        {"t": "example", "en": "The company did not use to offer online support.", "vi": "Trước đây công ty không cung cấp hỗ trợ trực tuyến.", "note": "sau did not là use to (không có -d)"},
+        {"t": "warn", "text": "Sau **used to** là V nguyên mẫu; sau **be/get used to** là **V-ing**. Trong TOEIC, hãy nhìn xem trước *used to* có *be/get* hay không."}
+      ]
+    },
+    {
+      "heading": "6. Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "Thấy **yesterday, last..., ...ago, in + năm đã qua** → quá khứ đơn; loại ngay hiện tại hoàn thành (have/has + V3).",
+          "Thấy **at + giờ + yesterday, at that time, at this time last...** → quá khứ tiếp diễn.",
+          "Câu có **when/while**: xác định việc nào dài (tiếp diễn), việc nào ngắn (đơn).",
+          "Kiểm tra dạng bất quy tắc: phương án kiểu *teached, rised, costed, sended* luôn sai.",
+          "Kiểm tra **was/were** theo chủ ngữ và có tân ngữ hay không (rise/raise, lie/lay)."
+        ]},
+        {"t": "example", "en": "The company opened its first overseas branch in 2015.", "vi": "Công ty mở chi nhánh nước ngoài đầu tiên vào năm 2015.", "note": "in 2015 → quá khứ đơn, không dùng has opened"},
+        {"t": "tip", "text": "Trong Part 6, thì của chỗ trống thường được quyết định bởi **câu trước hoặc câu sau**: nếu cả đoạn đang kể lại một sự kiện đã diễn ra (ngày tháng ở đầu thư đã qua), hãy giữ quá khứ đơn."},
+        {"t": "warn", "text": "Đừng chọn hiện tại hoàn thành chỉ vì việc đó 'vừa mới' xảy ra theo cảm giác. Có mốc thời gian quá khứ xác định (*two minutes ago, this morning lúc đã qua buổi sáng, last night*) là dùng quá khứ đơn."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "did not + V2", "wrong": "The supplier did not delivered the parts on time.", "right": "The supplier did not deliver the parts on time.", "why": "Sau did / did not động từ phải ở dạng nguyên mẫu."},
+    {"title": "ago với hiện tại hoàn thành", "wrong": "Ms. Park has signed the contract two days ago.", "right": "Ms. Park signed the contract two days ago.", "why": "ago chỉ thời điểm xác định trong quá khứ nên chỉ đi với quá khứ đơn."},
+    {"title": "Hành động đang diễn ra bị xen ngang", "wrong": "I wrote the report when the power went out.", "right": "I was writing the report when the power went out.", "why": "Việc viết báo cáo đang diễn ra thì mất điện, nên việc làm nền phải ở quá khứ tiếp diễn; 'wrote' khiến câu mang nghĩa mất điện rồi mới viết."},
+    {"title": "used to và be used to", "wrong": "Mr. Gomez was used to work in the Chicago office.", "right": "Mr. Gomez used to work in the Chicago office.", "why": "'Đã từng làm' là used to + V; be used to phải đi với V-ing và mang nghĩa 'quen với'."},
+    {"title": "didn't used to", "wrong": "The firm did not used to offer online support.", "right": "The firm did not use to offer online support.", "why": "Sau did not động từ trở về nguyên mẫu: use to."},
+    {"title": "rise và raise", "wrong": "Sales raised sharply after the launch.", "right": "Sales rose sharply after the launch.", "why": "raise cần tân ngữ (raise prices); tự tăng lên thì dùng rise – rose – risen."},
+    {"title": "Động từ trạng thái ở quá khứ tiếp diễn", "wrong": "The factory was belonging to Harmon Industries until 2018.", "right": "The factory belonged to Harmon Industries until 2018.", "why": "belong to là động từ trạng thái nên không chia tiếp diễn ở bất kỳ thì nào."},
+    {"title": "Dạng bất quy tắc sai", "wrong": "The manager teached the new assistant how to use the database.", "right": "The manager taught the new assistant how to use the database.", "why": "teach là động từ bất quy tắc: teach – taught – taught."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The board ___ the merger at last week's meeting.", "options": ["approves", "approved", "has approved", "approve"], "answer": 1,
+     "explain": "**at last week's meeting** là mốc quá khứ xác định → quá khứ đơn **approved**. 'has approved' là bẫy: hiện tại hoàn thành không đi với thời điểm quá khứ xác định."},
+    {"type": "mcq", "q": "Ms. Park ___ the contract two days ago.", "options": ["signs", "has signed", "signed", "was signing"], "answer": 2,
+     "explain": "**two days ago** → quá khứ đơn **signed**. 'has signed' không đi với ago; 'was signing' chỉ việc đang diễn ra tại một thời điểm, không hợp với hành động ký đã hoàn tất."},
+    {"type": "fill", "q": "The company ___ (open) its first overseas branch in 2015.", "answers": ["opened"],
+     "explain": "**in 2015** là năm đã qua → quá khứ đơn: **opened**."},
+    {"type": "mcq", "q": "I ___ the quarterly report when the power went out.", "options": ["was writing", "wrote", "am writing", "have written"], "answer": 0,
+     "explain": "Việc viết báo cáo đang diễn ra thì bị 'the power went out' xen vào → quá khứ tiếp diễn **was writing**. 'wrote' khiến câu thành mất điện rồi mới viết; 'am writing' và 'have written' không cùng mốc quá khứ với went out."},
+    {"type": "fill", "q": "While the technicians ___ (install) the new server, the staff worked from home.", "answers": ["were installing"],
+     "explain": "**While** + việc kéo dài làm nền trong quá khứ (vế sau dùng worked) → quá khứ tiếp diễn; technicians số nhiều nên dùng **were installing**."},
+    {"type": "error", "parts": ["Last month,", "the supplier", "did not delivered", "the parts on time."], "answer": 2, "fix": "did not deliver",
+     "explain": "Sau **did not** động từ phải ở dạng nguyên mẫu: **did not deliver**."},
+    {"type": "mcq", "q": "Mr. Gomez ___ in the Chicago office before he transferred to Dallas.", "options": ["use to work", "is used to work", "was used to work", "used to work"], "answer": 3,
+     "explain": "Việc từng làm trong quá khứ, nay không còn (before he transferred) → **used to work**. 'use to work' thiếu -d; 'is used to work' và 'was used to work' sai cấu trúc vì be used to phải đi với V-ing và mang nghĩa 'quen với'."},
+    {"type": "order", "words": ["invoice", "did", "yesterday", "cho", "send", "ms", "the"], "answers": ["Did Ms. Cho send the invoice yesterday?"],
+     "explain": "Câu hỏi quá khứ đơn: Did + S (Ms. Cho) + V nguyên mẫu (send) + tân ngữ (the invoice) + yesterday."},
+    {"type": "mcq", "q": "Sales ___ sharply after the company launched its online store.", "options": ["rise", "risen", "rose", "raised"], "answer": 2,
+     "explain": "Vế sau dùng **launched** (quá khứ) nên chỗ trống cũng là quá khứ đơn; doanh số tự tăng, không có tân ngữ → **rose** (rise – rose – risen). 'raised' cần tân ngữ; 'risen' thiếu have; 'rise' là hiện tại."},
+    {"type": "mcq", "q": "At 3 P.M. yesterday, the auditors ___ the financial records.", "options": ["were reviewing", "review", "have reviewed", "are reviewing"], "answer": 0,
+     "explain": "**At 3 P.M. yesterday** là một thời điểm cụ thể trong quá khứ → việc đang diễn ra lúc đó: **were reviewing**. 'have reviewed' không đi với yesterday; 'are reviewing' là hiện tại."},
+    {"type": "fill", "q": "The CEO ___ (give) a speech at the awards ceremony last night.", "answers": ["gave"],
+     "explain": "**last night** → quá khứ đơn; give là động từ bất quy tắc: give – **gave** – given."},
+    {"type": "mcq", "q": "When the fire alarm ___, everyone was working at their desks.", "options": ["rings", "ring", "has rung", "rang"], "answer": 3,
+     "explain": "Vế chính 'was working' là bối cảnh trong quá khứ; chuông reo là hành động ngắn xen vào → quá khứ đơn **rang** (ring – rang – rung). 'rings' và 'has rung' là thì hiện tại, không khớp với was working."},
+    {"type": "mcq", "q": "The manager ___ the new assistant how to use the database yesterday.", "options": ["teached", "taught", "was taught", "has taught"], "answer": 1,
+     "explain": "**yesterday** → quá khứ đơn; teach bất quy tắc → **taught**. 'teached' không tồn tại; 'was taught' là bị động (người quản lý được dạy) nên sai nghĩa và không thể có tân ngữ 'the new assistant' theo sau như vậy; 'has taught' không đi với yesterday."},
+    {"type": "error", "parts": ["Our firm", "employed only twelve people", "when it", "has started in 2012."], "answer": 3, "fix": "started in 2012.",
+     "explain": "**in 2012** là mốc quá khứ xác định nên phải dùng quá khứ đơn **started**, không dùng hiện tại hoàn thành has started."},
+    {"type": "fill", "q": "The receptionist ___ (not/see) the visitor leave the building yesterday evening.", "answers": ["did not see", "didn't see"],
+     "explain": "**yesterday evening** → quá khứ đơn; phủ định: **did not see** (sau did not là nguyên mẫu, không dùng saw)."},
+    {"type": "mcq", "q": "The team ___ on the design when the client suddenly changed the requirements.", "options": ["still works", "is still working", "was still working", "has still worked"], "answer": 2,
+     "explain": "**when the client suddenly changed** là hành động ngắn xen vào một việc đang dở trong quá khứ → **was still working**. Các phương án hiện tại (still works, is still working) không khớp với changed."},
+    {"type": "order", "words": ["used", "a", "mr", "bank", "work", "reed", "for", "to"], "answers": ["Mr. Reed used to work for a bank."],
+     "explain": "Cấu trúc used to + V nguyên mẫu: S (Mr. Reed) + used to + work + for a bank — việc từng làm trước đây."},
+    {"type": "mcq", "q": "Before the merger, employees ___ their own office supplies.", "options": ["used to buy", "are used to buying", "use to buy", "were used to buy"], "answer": 0,
+     "explain": "**Before the merger** → thói quen cũ nay không còn: **used to buy**. 'are used to buying' là hiện tại (đã quen với), mâu thuẫn với before the merger; 'use to buy' thiếu -d; 'were used to buy' sai cấu trúc."},
+    {"type": "fill", "q": "Ms. Lim ___ (speak) with a customer when her manager called her into the office.", "answers": ["was speaking"],
+     "explain": "Việc nói chuyện đang diễn ra thì bị **called** xen vào → quá khứ tiếp diễn: **was speaking**."},
+    {"type": "mcq", "q": "The director ___ the proposal on the desk and left for the airport.", "options": ["lay", "lied", "lain", "laid"], "answer": 3,
+     "explain": "Động từ song song với **left** nên là quá khứ đơn, và có tân ngữ 'the proposal' → dùng lay (đặt) – **laid** – laid. 'lay' là quá khứ của lie (nằm), không có tân ngữ; 'lied' là quá khứ của lie (nói dối); 'lain' là V3 của lie."}
+  ]
+}

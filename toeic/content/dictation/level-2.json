@@ -1,0 +1,31 @@
+{
+  "id": "d2",
+  "level": 2,
+  "title": "Câu văn phòng thường gặp",
+  "items": [
+    {"text": "Please send me the report by Friday afternoon.", "vi": "Vui lòng gửi cho tôi bản báo cáo trước chiều thứ Sáu."},
+    {"text": "The printer on the second floor is broken.", "vi": "Máy in ở tầng hai bị hỏng."},
+    {"text": "I will be out of the office tomorrow.", "vi": "Ngày mai tôi sẽ không có mặt ở văn phòng."},
+    {"text": "Could you make ten copies of this document?", "vi": "Bạn có thể sao tài liệu này ra mười bản được không?"},
+    {"text": "The manager wants to see you right away.", "vi": "Quản lý muốn gặp bạn ngay bây giờ."},
+    {"text": "We need to order more paper and ink.", "vi": "Chúng ta cần đặt thêm giấy và mực."},
+    {"text": "I left the files on your desk this morning.", "vi": "Sáng nay tôi đã để các tập hồ sơ trên bàn của bạn."},
+    {"text": "Our team meeting has been moved to Thursday.", "vi": "Cuộc họp nhóm của chúng ta đã được dời sang thứ Năm."},
+    {"text": "Please sign the form and return it to me.", "vi": "Vui lòng ký vào mẫu đơn và gửi lại cho tôi."},
+    {"text": "The new employee starts work next Monday.", "vi": "Nhân viên mới bắt đầu làm việc vào thứ Hai tuần sau."},
+    {"text": "I am calling to confirm my appointment.", "vi": "Tôi gọi để xác nhận cuộc hẹn của mình."},
+    {"text": "Can you help me set up the projector?", "vi": "Bạn có thể giúp tôi lắp đặt máy chiếu không?"},
+    {"text": "The conference room is booked until four o'clock.", "vi": "Phòng họp đã được đặt kín đến bốn giờ."},
+    {"text": "She is on another call at the moment.", "vi": "Hiện giờ cô ấy đang bận một cuộc gọi khác."},
+    {"text": "Let me check the schedule and call you back.", "vi": "Để tôi kiểm tra lịch rồi gọi lại cho bạn."},
+    {"text": "The invoice was sent to the wrong address.", "vi": "Hóa đơn đã bị gửi đến sai địa chỉ."},
+    {"text": "Don't forget to turn off the lights.", "vi": "Đừng quên tắt đèn nhé."},
+    {"text": "We are still waiting for the client's reply.", "vi": "Chúng tôi vẫn đang chờ phản hồi của khách hàng."},
+    {"text": "I attached the contract to my last email.", "vi": "Tôi đã đính kèm hợp đồng trong email gần nhất của mình."},
+    {"text": "The budget must be approved by the director.", "vi": "Ngân sách phải được giám đốc phê duyệt."},
+    {"text": "He works in the accounting department upstairs.", "vi": "Anh ấy làm ở phòng kế toán trên lầu."},
+    {"text": "Your package is waiting at the front desk.", "vi": "Bưu kiện của bạn đang chờ ở quầy lễ tân."},
+    {"text": "Please update your password before the weekend.", "vi": "Vui lòng cập nhật mật khẩu của bạn trước cuối tuần."},
+    {"text": "Thank you for your help with the presentation.", "vi": "Cảm ơn bạn đã giúp đỡ tôi với bài thuyết trình."}
+  ]
+}

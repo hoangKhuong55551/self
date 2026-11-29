@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Học từ: {{ topic.title_vi }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+{% url 'toeic:vocab_topic' topic.id as topic_url %}
+<div class="tq-stage is-narrow" data-toeic="cards" data-submit="{% url 'toeic:vocab_learn' topic.id %}" data-topic="{{ topic_url }}" data-review="{{ review_url }}">
+    {% include 'toeic/partials/stage_head.html' with back_url=topic_url back_label=topic.title_vi heading='Học từ mới' %}
+    <div data-role="body"></div>
+</div>
+{{ cards|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

@@ -1,0 +1,225 @@
+{
+  "part": 6,
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "Subject: Second interview",
+          "text": "To: Nadia Trevelyan\nFrom: Colm Brannigan, Tideway Logistics\nDate: August 4\nSubject: Second interview\n\nDear Ms. Trevelyan,\n\nThank you for meeting with us last week. The hiring committee was impressed by your experience in warehouse management, and we would like to invite you to a second interview. It [1] on Thursday, August 14, at 10:00 A.M. at our head office.\n\nThis time you will meet our operations director, Ms. Aldous. [2] Please prepare a ten-minute presentation on how you would reduce shipping errors. A projector will be available; [3], you may wish to bring printed copies in case of technical problems.\n\nKindly confirm your [4] by replying to this e-mail before Friday.\n\nSincerely,\nColm Brannigan"
+        }
+      ],
+      "questions": [
+        {
+          "options": [
+            "was held",
+            "will be held",
+            "has been held",
+            "is holding"
+          ],
+          "answer": 1,
+          "explain": "E-mail ghi “Date: August 4”, còn buổi phỏng vấn diễn ra “on Thursday, August 14”, tức mười ngày sau; câu trước cũng là lời mời (“we would like to invite you to a second interview”). Vì sự việc chưa xảy ra và “It” (buổi phỏng vấn) là thứ được tổ chức, cần thì tương lai ở thể bị động: “will be held”. “was held” đúng thể bị động nhưng sai thời điểm, dễ chọn nhầm nếu chỉ nhìn “last week” ở câu đầu, vốn nói về buổi gặp thứ nhất. “is holding” là chủ động, buổi phỏng vấn không tự tổ chức thứ gì.",
+          "tag": "tense"
+        },
+        {
+          "options": [
+            "She joined the company after you were hired.",
+            "Unfortunately, the position has already been filled.",
+            "Your first interview has been moved to next month.",
+            "She is especially interested in ways of improving delivery accuracy."
+          ],
+          "answer": 3,
+          "explain": "Câu trước giới thiệu “our operations director, Ms. Aldous”, câu sau yêu cầu “Please prepare a ten-minute presentation on how you would reduce shipping errors”. Câu cần điền phải nối hai ý này: “She” chỉ bà Aldous, và “improving delivery accuracy” (nâng cao độ chính xác khi giao hàng) giải thích vì sao đề tài thuyết trình là giảm lỗi giao hàng. Câu “She joined the company after you were hired” cũng bắt đầu bằng “She” nhưng vô lý vì bà Trevelyan chưa được tuyển. Câu nói vị trí đã có người nhận mâu thuẫn với lời mời phỏng vấn; buổi phỏng vấn đầu thì đã diễn ra (“last week”).",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": [
+            "however",
+            "therefore",
+            "for instance",
+            "similarly"
+          ],
+          "answer": 0,
+          "explain": "Vế trước: “A projector will be available” (sẽ có máy chiếu). Vế sau: “you may wish to bring printed copies in case of technical problems” (nên mang bản in phòng khi trục trặc kỹ thuật). Có máy chiếu nhưng vẫn nên chuẩn bị bản in là quan hệ tương phản, nhượng bộ, nên dùng “however”. “therefore” là bẫy: nếu là quan hệ nhân quả thì có máy chiếu sẽ dẫn đến không cần bản in, ngược với lời khuyên trong câu.",
+          "tag": "transition"
+        },
+        {
+          "options": [
+            "attend",
+            "attended",
+            "attendance",
+            "attendant"
+          ],
+          "answer": 2,
+          "explain": "Sau tính từ sở hữu “your” cần một danh từ làm tân ngữ của “confirm”: “confirm your attendance” (xác nhận việc bạn sẽ tham dự). “attendant” cũng là danh từ nhưng chỉ người phục vụ, tiếp viên, nên “confirm your attendant” vô nghĩa trong thư mời phỏng vấn. “attend” và “attended” là động từ, không đứng sau “your”.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Aldane Railways – Notice to Passengers",
+          "text": "Aldane Railways\nNotice to Passengers\n\nPlatform 4 at Haverbrook Junction station will be closed from Monday, March 9, through Friday, March 13, while the roof is repaired. We apologize for any [1] this may cause.\n\nDuring the closure, trains to Easterby will depart from Platform 2. [2] Passengers who need help finding their train should speak to a member of staff at the information desk, which will stay open late [3] the work is finished.\n\nThe new roof will let in far more natural light than the old one. It will [4] give waiting passengers better protection from the wind. Thank you for your patience.\n\nAldane Railways Customer Service"
+        }
+      ],
+      "questions": [
+        {
+          "options": [
+            "improvement",
+            "appointment",
+            "inconvenience",
+            "attention"
+          ],
+          "answer": 2,
+          "explain": "Câu trước báo sân ga số 4 sẽ đóng cửa năm ngày (“will be closed from Monday, March 9, through Friday, March 13”), điều gây phiền cho hành khách. “We apologize for any inconvenience this may cause” (xin lỗi vì mọi sự bất tiện) là câu xin lỗi chuẩn trong thông báo. “improvement” là bẫy vì thông báo có nói mái mới tốt hơn mái cũ, nhưng không ai xin lỗi vì một sự cải thiện.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "All other services will continue to use their usual platforms.",
+            "The platform reopened last Friday, as planned.",
+            "Trains to Easterby have therefore been cancelled.",
+            "Tickets must now be bought on board the train."
+          ],
+          "answer": 0,
+          "explain": "Câu trước nêu thay đổi duy nhất: “trains to Easterby will depart from Platform 2”. Câu cần điền bổ sung cho ý đó bằng cách nói về các chuyến còn lại: “All other services will continue to use their usual platforms” — “other” đối lập với các chuyến đi Easterby vừa nhắc. Câu “Trains to Easterby have therefore been cancelled” mâu thuẫn trực tiếp với câu trước, vì tàu chỉ đổi sân ga chứ không bị hủy. Câu “The platform reopened last Friday” dùng quá khứ trong khi việc đóng cửa còn chưa bắt đầu.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": [
+            "by",
+            "during",
+            "since",
+            "until"
+          ],
+          "answer": 3,
+          "explain": "Sau chỗ trống là mệnh đề “the work is finished”, nên cần một liên từ chỉ thời gian. Quầy thông tin mở cửa muộn liên tục cho đến lúc công việc sửa chữa xong: “until the work is finished”. “by” và “during” chỉ là giới từ, không đứng trước mệnh đề. “since” nối được mệnh đề nhưng chỉ mốc bắt đầu trong quá khứ và cần thì hoàn thành, trong khi công việc chưa kết thúc.",
+          "tag": "conjunction"
+        },
+        {
+          "options": [
+            "instead",
+            "also",
+            "however",
+            "otherwise"
+          ],
+          "answer": 1,
+          "explain": "Câu trước nêu ưu điểm thứ nhất của mái mới: “let in far more natural light than the old one”. Câu này nêu thêm ưu điểm thứ hai: “give waiting passengers better protection from the wind”. Hai ý cùng chiều nên dùng “also” (cũng, ngoài ra). “instead” (thay vào đó) là bẫy: nó sẽ có nghĩa là mái che gió thay cho việc lấy sáng, trong khi hai lợi ích cùng tồn tại. “however” cần hai ý trái ngược.",
+          "tag": "transition"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Pellham Airport Opens Second Terminal",
+          "text": "Pellham Airport Opens Second Terminal\n\nPELLHAM (May 2) — Pellham Regional Airport opened its long-awaited second terminal yesterday. The $90 million building, [1] took three years to complete, has twelve gates and a rooftop viewing area.\n\nAirport director Delphine Quintero said the terminal was badly needed. Passenger numbers have doubled over the past decade. [2] \"Travelers often waited more than an hour at security,\" she said. \"With the extra space, those delays should [3].\"\n\nFor now, only domestic flights will use the new terminal. International services are expected to move there in the autumn, once a customs hall [4]."
+        }
+      ],
+      "questions": [
+        {
+          "options": [
+            "which",
+            "what",
+            "where",
+            "whose"
+          ],
+          "answer": 0,
+          "explain": "Phần giữa hai dấu phẩy là mệnh đề quan hệ bổ sung thông tin cho “The $90 million building”. Động từ “took” đang thiếu chủ ngữ, nên cần đại từ quan hệ chỉ vật làm chủ ngữ: “which”. “where” là bẫy vì tòa nhà là một nơi chốn, nhưng “where” đóng vai trạng ngữ và phải theo sau bằng một mệnh đề đã có chủ ngữ (where passengers wait). “whose” cần danh từ theo sau; “what” không thay cho danh từ đứng trước.",
+          "tag": "relative-pronoun"
+        },
+        {
+          "options": [
+            "Even so, the airport has rarely been busy.",
+            "The viewing area will be closed to the public.",
+            "As a result, the original terminal had become severely overcrowded.",
+            "Ms. Quintero plans to leave the airport next year."
+          ],
+          "answer": 2,
+          "explain": "Câu trước: “Passenger numbers have doubled over the past decade.” Câu sau: “Travelers often waited more than an hour at security.” Ở giữa cần hệ quả của việc khách tăng gấp đôi, đồng thời là nguyên nhân của cảnh xếp hàng: nhà ga cũ quá tải, tức “the original terminal had become severely overcrowded”. Câu “Even so, the airport has rarely been busy” mâu thuẫn với cả hai câu xung quanh. Hai câu còn lại không liên quan đến lý do nhà ga mới “was badly needed”.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": [
+            "appear",
+            "disappear",
+            "extend",
+            "increase"
+          ],
+          "answer": 1,
+          "explain": "“those delays” chỉ lại việc chờ hơn một tiếng ở khu an ninh trong câu trích ngay trước. Bà Quintero nói nhà ga mới rất cần thiết và “With the extra space” (có thêm không gian), nên kỳ vọng hợp lý là tình trạng chậm trễ sẽ biến mất: “disappear”. “increase” và “extend” đều nghĩa là dài thêm, nhiều thêm, trái với mục đích mở nhà ga; “appear” là xuất hiện, trong khi sự chậm trễ đã có từ trước.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": [
+            "will be built",
+            "was built",
+            "had been built",
+            "has been built"
+          ],
+          "answer": 3,
+          "explain": "Mệnh đề chính nói về tương lai: “International services are expected to move there in the autumn”, còn bài đăng ngày 2 tháng Năm. Trong mệnh đề thời gian bắt đầu bằng “once”, không dùng “will”; dùng hiện tại hoàn thành để nhấn mạnh việc này phải xong trước: “once a customs hall has been built”. “will be built” là bẫy lớn nhất vì đúng về nghĩa tương lai nhưng sai quy tắc mệnh đề thời gian. “was built” và “had been built” sẽ có nghĩa khu hải quan đã xây xong, khi đó các chuyến quốc tế không phải chờ đến mùa thu.",
+          "tag": "tense"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Dovecote Cleaning Services",
+          "text": "Is your office as clean as it should be?\n\nFor more than twenty years, Dovecote Cleaning Services [1] businesses across the Ashby region keep their workplaces spotless. Our trained staff work in the evenings or on weekends. [2], your employees can concentrate on their jobs without interruption.\n\nEvery client receives a cleaning plan designed around the size and needs of its premises. [3] You pay only for the services you actually use.\n\nCall 555-0142 this month to arrange a free visit from one of our supervisors. After [4] your office, he or she will give you a written price estimate within 24 hours.\n\nDovecote Cleaning Services — a brighter place to work."
+        }
+      ],
+      "questions": [
+        {
+          "options": [
+            "helps",
+            "will help",
+            "was helping",
+            "has helped"
+          ],
+          "answer": 3,
+          "explain": "Cụm “For more than twenty years” chỉ một khoảng thời gian bắt đầu trong quá khứ và kéo dài đến nay; các câu sau đều ở hiện tại (“Our trained staff work”, “Every client receives”) cho thấy công ty vẫn đang hoạt động. Vì vậy dùng hiện tại hoàn thành: “has helped”. “helps” là bẫy vì quảng cáo thường dùng hiện tại đơn, nhưng hiện tại đơn không đi với “for + khoảng thời gian” để chỉ việc kéo dài đến nay. “was helping” sẽ ngụ ý việc đó đã chấm dứt.",
+          "tag": "tense"
+        },
+        {
+          "options": [
+            "Nevertheless",
+            "Consequently",
+            "Otherwise",
+            "For instance"
+          ],
+          "answer": 1,
+          "explain": "Câu trước: “Our trained staff work in the evenings or on weekends” (nhân viên vệ sinh làm buổi tối hoặc cuối tuần). Câu sau: “your employees can concentrate on their jobs without interruption”. Việc nhân viên của khách không bị làm phiền là kết quả của việc dọn dẹp ngoài giờ làm, nên dùng “Consequently” (nhờ vậy). “Nevertheless” (tuy nhiên) cần hai ý trái ngược; “Otherwise” (nếu không thì) sẽ đảo ngược ý thành nếu không dọn ngoài giờ thì nhân viên mới tập trung được.",
+          "tag": "transition"
+        },
+        {
+          "options": [
+            "All of our plans are therefore exactly the same.",
+            "Our supervisors visited your office yesterday.",
+            "There are no fixed packages or long-term contracts.",
+            "Cleaning products are also sold in our shop."
+          ],
+          "answer": 2,
+          "explain": "Câu trước nói mỗi khách có “a cleaning plan designed around the size and needs of its premises” (kế hoạch thiết kế riêng), câu sau nói “You pay only for the services you actually use”. Câu “There are no fixed packages or long-term contracts” nối đúng hai ý: không có gói cố định nên kế hoạch mới linh hoạt và khách chỉ trả cho những gì mình dùng. Câu “All of our plans are therefore exactly the same” mâu thuẫn với chữ “designed around”. Câu về chuyến thăm hôm qua trái với đoạn sau, nơi khách còn phải gọi điện để hẹn buổi khảo sát.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": [
+            "inspecting",
+            "inspected",
+            "inspection",
+            "inspects"
+          ],
+          "answer": 0,
+          "explain": "“After” ở đây là giới từ, theo sau phải là danh từ hoặc V-ing; chỗ trống lại có tân ngữ “your office” ngay phía sau, nên chỉ V-ing mới nhận được tân ngữ: “After inspecting your office”. Người thực hiện là “he or she” (người giám sát) ở mệnh đề chính. “inspection” là bẫy vì danh từ đứng được sau giới từ, nhưng khi đó phải viết “the inspection of your office”. “inspected” sẽ thành nghĩa bị động, người giám sát bị kiểm tra.",
+          "tag": "word-form"
+        }
+      ]
+    }
+  ]
+}

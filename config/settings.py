@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'academic.apps.AcademicConfig',
     'library.apps.LibraryConfig',
     'automation.apps.AutomationConfig',
+    'toeic.apps.ToeicConfig',
 ]
 
 MIDDLEWARE = [

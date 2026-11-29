@@ -1,0 +1,103 @@
+{
+  "id": "l1-01",
+  "part": 1,
+  "title": "Bộ 1",
+  "groups": [
+    {
+      "image": "l1-01-1.svg",
+      "image_alt": "Một người phụ nữ ngồi ở bàn làm việc, hai tay đặt trên bàn phím trước màn hình máy tính, bên cạnh có một chiếc cốc.",
+      "questions": [
+        {
+          "options": [
+            "A woman is drinking from a coffee cup.",
+            "A woman is opening a window.",
+            "A woman is typing on a keyboard.",
+            "A woman is writing on a notepad."
+          ],
+          "answer": 2,
+          "explain": "**A woman is typing on a keyboard.** = Một người phụ nữ đang gõ bàn phím – hai tay cô ấy đặt trên bàn phím.\nCác câu còn lại sai: “drinking from a coffee cup” – chiếc cốc chỉ đặt trên bàn, cô ấy không cầm lên uống; “opening a window” – có cửa sổ nhưng nó đang đóng và cô ấy ngồi quay lưng lại; “writing on a notepad” – trong hình không có sổ hay bút (bẫy **typing** / **writing**)."
+        }
+      ]
+    },
+    {
+      "image": "l1-01-2.svg",
+      "image_alt": "Sáu thùng các-tông xếp chồng thành ba tầng sát tường trong nhà kho, bên cạnh là một xe đẩy hàng trống và một cánh cửa đóng.",
+      "questions": [
+        {
+          "options": [
+            "Some boxes have been stacked against a wall.",
+            "Some boxes are being carried through a doorway.",
+            "A cart has been loaded with boxes.",
+            "Some boxes have been placed on a shelf."
+          ],
+          "answer": 0,
+          "explain": "**Some boxes have been stacked against a wall.** = Một số thùng hàng đã được xếp chồng sát tường.\nCác câu còn lại sai: “are being carried through a doorway” – thể bị động tiếp diễn cần có người đang làm, mà hình không có ai và cửa đang đóng; “A cart has been loaded” – chiếc xe đẩy đang trống; “on a shelf” – các thùng nằm trên sàn, không có kệ nào."
+        }
+      ]
+    },
+    {
+      "image": "l1-01-3.svg",
+      "image_alt": "Một người đàn ông mặc vest cầm cặp tài liệu và một người phụ nữ đang đứng bắt tay nhau trong văn phòng.",
+      "questions": [
+        {
+          "options": [
+            "The man is opening his briefcase.",
+            "The people are sitting across from each other.",
+            "The people are waving to each other.",
+            "A man and a woman are shaking hands."
+          ],
+          "answer": 3,
+          "explain": "**A man and a woman are shaking hands.** = Một người đàn ông và một người phụ nữ đang bắt tay nhau.\nCác câu còn lại sai: “opening his briefcase” – ông ấy chỉ xách chiếc cặp, cặp vẫn đóng; “sitting across from each other” – cả hai đang đứng; “waving to each other” – họ nắm tay nhau chứ không vẫy tay (bẫy cùng là động tác tay)."
+        }
+      ]
+    },
+    {
+      "image": "l1-01-4.svg",
+      "image_alt": "Một người đàn ông đứng trên thang, một tay vịn thang, một tay với lên bóng đèn trần; gần đó có cửa sổ và hộp dụng cụ dưới sàn.",
+      "questions": [
+        {
+          "options": [
+            "A man is washing a window.",
+            "A man is standing on a ladder.",
+            "A man is folding up a ladder.",
+            "A man is writing a letter at a desk."
+          ],
+          "answer": 1,
+          "explain": "**A man is standing on a ladder.** = Một người đàn ông đang đứng trên thang.\nCác câu còn lại sai: “washing a window” – có cửa sổ nhưng ông ấy đang với tay lên đèn trần, không chạm vào cửa sổ; “folding up a ladder” – chiếc thang đang dựng và ông ấy đứng trên đó, không gấp nó lại; “writing a letter” – bẫy âm gần giống **ladder** / **letter**, trong hình không có thư hay bàn."
+        }
+      ]
+    },
+    {
+      "image": "l1-01-5.svg",
+      "image_alt": "Ba chiếc xe đạp dựng thành hàng dọc theo lan can bên bờ sông, không có người.",
+      "questions": [
+        {
+          "options": [
+            "Some bicycles are parked along a railing.",
+            "Some cyclists are riding across a bridge.",
+            "A bicycle is being locked to a post.",
+            "Some bicycles have been left lying on the ground."
+          ],
+          "answer": 0,
+          "explain": "**Some bicycles are parked along a railing.** = Mấy chiếc xe đạp được dựng dọc theo lan can.\nCác câu còn lại sai: “cyclists are riding” – không có người đi xe nào trong hình; “is being locked” – thể bị động tiếp diễn đòi hỏi có người đang khóa xe, mà hình không có ai; “lying on the ground” – các xe đều dựng đứng, không nằm trên mặt đất."
+        }
+      ]
+    },
+    {
+      "image": "l1-01-6.svg",
+      "image_alt": "Một nam phục vụ đứng rót nước từ bình vào ly trên bàn ăn, một nữ khách ngồi đối diện đang cầm thực đơn.",
+      "questions": [
+        {
+          "options": [
+            "A waiter is wiping off a table.",
+            "A woman is pouring herself some coffee.",
+            "A waiter is pouring water into a glass.",
+            "A waiter is handing a menu to a customer."
+          ],
+          "answer": 2,
+          "explain": "**A waiter is pouring water into a glass.** = Người phục vụ đang rót nước vào ly.\nCác câu còn lại sai: “wiping off a table” – anh ấy cầm bình nước, không lau bàn; “A woman is pouring” – người rót là nam phục vụ, còn người phụ nữ đang cầm thực đơn; “handing a menu” – thực đơn đã ở trong tay khách, người phục vụ không đưa nó."
+        }
+      ]
+    }
+  ]
+}

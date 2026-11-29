@@ -1,0 +1,267 @@
+{
+  "id": "g14",
+  "order": 14,
+  "group": "Các thì",
+  "title": "Bẫy các thì trong TOEIC — bài tổng hợp",
+  "summary": "Tổng hợp có hệ thống mọi bẫy về thì trong Part 5 và Part 6: bảng dấu hiệu thời gian, quy tắc hiện tại thay tương lai, since/for/ago/in, by the time, thì kết hợp bị động và hòa hợp chủ vị, lùi thì, cùng quy trình 4 bước để giải.",
+  "sections": [
+    {
+      "heading": "1. Bảng dấu hiệu thời gian → thì",
+      "body": [
+        {"t": "p", "text": "Hơn 80% câu hỏi về thì trong Part 5 có một **dấu hiệu thời gian** hoặc một **động từ ở mệnh đề khác** quyết định đáp án. Hãy thuộc bảng dưới đây như thuộc bảng cửu chương."},
+        {"t": "table", "head": ["Dấu hiệu", "Thì", "Ví dụ"], "rows": [
+          ["always, usually, often, every..., once a week, on Mondays", "Hiện tại đơn", "The team meets every Monday."],
+          ["now, right now, at the moment, at present, currently, this week (tạm thời)", "Hiện tại tiếp diễn (động từ trạng thái: hiện tại đơn)", "We are currently hiring."],
+          ["yesterday, last + thời gian, ...ago, in + năm đã qua, at that time, previously, formerly", "Quá khứ đơn", "The firm moved three years ago."],
+          ["at + giờ + yesterday, at this time last week, while, when + V2", "Quá khứ tiếp diễn", "At 3 P.M. yesterday, we were meeting."],
+          ["since + mốc, for + khoảng (đến nay), already, yet, just, ever, never, so far, to date, recently, lately, over/in/during the past (last) + khoảng thời gian", "Hiện tại hoàn thành", "Sales have risen over the past year."],
+          ["by the time + V2, by + mốc quá khứ, before/after/when + V2 (việc xảy ra trước)", "Quá khứ hoàn thành", "By the time he arrived, we had left."],
+          ["tomorrow, next + thời gian, soon, shortly, in + khoảng thời gian, upcoming", "Tương lai (will V, be going to V, hiện tại tiếp diễn)", "The store will reopen soon."],
+          ["at + giờ + tomorrow, this time next week", "Tương lai tiếp diễn", "This time next week, I will be flying."],
+          ["by + mốc tương lai, by the time + hiện tại đơn, by this time next year", "Tương lai hoàn thành", "By Friday, we will have finished."]
+        ]},
+        {"t": "tip", "text": "Dấu hiệu thời gian không phải lúc nào cũng nằm gần chỗ trống. Hãy đọc **đến hết câu** — rất nhiều bẫy đặt mốc thời gian ở tận cuối câu, sau một cụm giới từ dài."},
+        {"t": "warn", "text": "Một dấu hiệu chưa đủ kết luận khi động từ là **động từ trạng thái** (không tiếp diễn), khi câu cần **bị động**, hoặc khi chỗ trống nằm trong **mệnh đề thời gian/điều kiện**. Bảng này là bước đầu, chưa phải bước cuối."}
+      ]
+    },
+    {
+      "heading": "2. Mệnh đề thời gian và mệnh đề if: hiện tại thay tương lai",
+      "body": [
+        {"t": "formula", "text": "when / as soon as / once / after / before / until / by the time / if / unless + S + V (hiện tại đơn), S + will + V"},
+        {"t": "table", "head": ["Chỗ trống nằm ở", "Vế kia có", "Chọn"], "rows": [
+          ["Vế có liên từ (when, if...)", "will + V / câu mệnh lệnh / can, should", "Hiện tại đơn (hoặc hiện tại hoàn thành)"],
+          ["Vế chính", "liên từ + hiện tại đơn, nói về một việc tương lai cụ thể", "will + V"],
+          ["Vế có liên từ", "quá khứ đơn", "Quá khứ đơn / quá khứ hoàn thành"]
+        ]},
+        {"t": "example", "en": "As soon as the technician finishes the repairs, the production line will restart.", "vi": "Ngay khi kỹ thuật viên sửa xong, dây chuyền sản xuất sẽ chạy lại.", "note": "vế as soon as: finishes, không dùng will finish"},
+        {"t": "example", "en": "If the shipment arrives before noon, we will deliver it the same day.", "vi": "Nếu lô hàng đến trước buổi trưa, chúng tôi sẽ giao trong ngày.", "note": "if + hiện tại đơn"},
+        {"t": "example", "en": "We will contact you as soon as the parts arrive.", "vi": "Chúng tôi sẽ liên hệ với quý khách ngay khi linh kiện về.", "note": "bẫy ngược: vế chính vẫn cần will"},
+        {"t": "example", "en": "Please let us know when you will arrive.", "vi": "Xin cho chúng tôi biết khi nào anh sẽ đến.", "note": "when = 'khi nào' (mệnh đề danh từ làm tân ngữ) → vẫn dùng will"},
+        {"t": "warn", "text": "Quy tắc 'không will' chỉ áp dụng cho mệnh đề **trạng ngữ** chỉ thời gian/điều kiện. Khi *when/if* nghĩa là 'khi nào / liệu có... không' sau *know, ask, tell, wonder, let someone know*, mệnh đề đó là mệnh đề danh từ và vẫn dùng *will*."}
+      ]
+    },
+    {
+      "heading": "3. since, for, ago, in và by the time",
+      "body": [
+        {"t": "table", "head": ["Từ", "Đi với", "Thì", "Ví dụ"], "rows": [
+          ["since", "mốc bắt đầu / mệnh đề V2", "Hiện tại hoàn thành (mệnh đề chính)", "She has managed the office since 2021."],
+          ["for", "khoảng thời gian — kéo đến nay", "Hiện tại hoàn thành", "She has managed the office for three years."],
+          ["for", "khoảng thời gian — đã kết thúc trong quá khứ", "Quá khứ đơn", "He worked in Paris for six years, from 2014 to 2020."],
+          ["for", "khoảng thời gian — trong tương lai", "Tương lai", "The road will be closed for two weeks."],
+          ["ago", "khoảng thời gian + ago", "Quá khứ đơn", "The firm moved to Austin three years ago."],
+          ["in", "in + năm/tháng đã qua", "Quá khứ đơn", "She met the client in 2019."],
+          ["in", "in + khoảng thời gian (tính từ bây giờ)", "Tương lai", "The results will be announced in two weeks."],
+          ["in", "in the last/past + khoảng thời gian", "Hiện tại hoàn thành", "Prices have doubled in the last ten years."]
+        ]},
+        {"t": "warn", "text": "**for** không tự động có nghĩa là hiện tại hoàn thành. Hãy hỏi: khoảng thời gian đó **còn kéo đến bây giờ** không? Nếu câu có thêm mốc quá khứ (*in 2020, before she moved, when he was young*) thì dùng quá khứ đơn hoặc quá khứ hoàn thành."},
+        {"t": "p", "text": "**by the time** và **by + mốc**:"},
+        {"t": "table", "head": ["Cấu trúc", "Mệnh đề chính"], "rows": [
+          ["By the time + S + V2", "had + V3"],
+          ["By the time + S + V (hiện tại đơn)", "will have + V3"],
+          ["By + mốc quá khứ (by the end of last year)", "had + V3"],
+          ["By + mốc tương lai (by next Friday, by 2035)", "will have + V3"]
+        ]},
+        {"t": "example", "en": "By the time the auditors arrive next Monday, we will have prepared all the financial statements.", "vi": "Vào lúc các kiểm toán viên đến thứ Hai tới, chúng tôi sẽ chuẩn bị xong toàn bộ báo cáo tài chính.", "note": "arrive (hiện tại đơn) → will have prepared"},
+        {"t": "example", "en": "Dr. Lin had worked at the company for five years before she moved abroad in 2020.", "vi": "Tiến sĩ Lin đã làm ở công ty năm năm trước khi bà ra nước ngoài năm 2020.", "note": "for + mốc quá khứ → quá khứ hoàn thành"}
+      ]
+    },
+    {
+      "heading": "4. last / next / this + thời gian; yesterday; recently, currently, soon",
+      "body": [
+        {"t": "table", "head": ["Cụm thời gian", "Thì", "Lưu ý"], "rows": [
+          ["last week / last year", "Quá khứ đơn", "Không có *the*: thời điểm đã kết thúc"],
+          ["in / over / during the last (past) week, year", "Hiện tại hoàn thành", "Có *the* + giới từ: khoảng thời gian kéo đến nay"],
+          ["next week / next year", "Tương lai", "Trong mệnh đề thời gian/if: hiện tại đơn"],
+          ["the next day / the following week (trong lời tường thuật)", "would + V / quá khứ", "Mốc tính từ một thời điểm quá khứ"],
+          ["this week / this month / this year / today", "Tùy ngữ cảnh", "Đã xong, tính đến nay: hiện tại hoàn thành; đang diễn ra: tiếp diễn; sắp tới: tương lai"],
+          ["yesterday, yesterday's meeting", "Quá khứ đơn", "Không bao giờ đi với have/has + V3"],
+          ["recently, lately", "Hiện tại hoàn thành (recently cũng đi với quá khứ đơn)", "Không đi với hiện tại đơn hay tương lai"],
+          ["currently, at present, presently", "Hiện tại tiếp diễn / hiện tại đơn", "Không đi với quá khứ hay hoàn thành"],
+          ["soon, shortly, before long", "Tương lai", "Không đi với quá khứ đơn khi nói về việc chưa xảy ra"],
+          ["previously, formerly, once (đã từng), then, at that time", "Quá khứ đơn", ""],
+          ["just now (vừa nãy)", "Quá khứ đơn", "Khác với just (vừa mới) + hiện tại hoàn thành"]
+        ]},
+        {"t": "example", "en": "The marketing team presented the survey results at yesterday's meeting.", "vi": "Nhóm marketing đã trình bày kết quả khảo sát tại cuộc họp hôm qua.", "note": "yesterday's → quá khứ đơn, không dùng has presented"},
+        {"t": "example", "en": "The renovated cafeteria will reopen soon.", "vi": "Nhà ăn sau khi cải tạo sẽ sớm mở cửa trở lại.", "note": "soon → tương lai"},
+        {"t": "example", "en": "Sales of the X-200 printer have dropped recently.", "vi": "Doanh số máy in X-200 gần đây đã giảm.", "note": "recently → hiện tại hoàn thành; sales số nhiều → have"},
+        {"t": "tip", "text": "Ba trạng từ hay bị đổi chỗ cho nhau trong câu hỏi từ vựng–ngữ pháp: **recently** (đã xảy ra) – **currently** (đang) – **soon** (sắp). Nhìn thì của động từ để chọn trạng từ, và ngược lại."}
+      ]
+    },
+    {
+      "heading": "5. Động từ trạng thái và thì kết hợp bị động",
+      "body": [
+        {"t": "p", "text": "**Động từ trạng thái** (know, believe, understand, want, need, prefer, own, have = có, belong to, contain, include, consist of, seem, appear, cost, owe) không chia ở các thì tiếp diễn, kể cả khi câu có *now, currently, at the moment*."},
+        {"t": "example", "en": "Every employee has a security badge.", "vi": "Mọi nhân viên đều có thẻ an ninh.", "note": "have = có → không dùng is having"},
+        {"t": "p", "text": "Khi chủ ngữ **chịu tác động** của hành động, phải dùng bị động — và bị động vẫn phải **đúng thì**. Câu hỏi khó thường kết hợp cả hai: chọn đúng thì nhưng sai thể là mất điểm."},
+        {"t": "table", "head": ["Thì", "Chủ động", "Bị động"], "rows": [
+          ["Hiện tại đơn", "approves", "is / are approved"],
+          ["Hiện tại tiếp diễn", "is approving", "is / are being approved"],
+          ["Quá khứ đơn", "approved", "was / were approved"],
+          ["Quá khứ tiếp diễn", "was approving", "was / were being approved"],
+          ["Hiện tại hoàn thành", "has approved", "has / have been approved"],
+          ["Quá khứ hoàn thành", "had approved", "had been approved"],
+          ["Tương lai đơn", "will approve", "will be approved"],
+          ["Tương lai hoàn thành", "will have approved", "will have been approved"]
+        ]},
+        {"t": "example", "en": "The new safety regulations were approved last month by the city council.", "vi": "Các quy định an toàn mới đã được hội đồng thành phố phê duyệt tháng trước.", "note": "bị động (by...) + last month → were approved"},
+        {"t": "example", "en": "At this moment, the contract is being reviewed by our legal team.", "vi": "Ngay lúc này, hợp đồng đang được bộ phận pháp lý xem xét.", "note": "at this moment + bị động → is being reviewed"},
+        {"t": "tip", "text": "Dấu hiệu bị động: sau chỗ trống **không có tân ngữ** dù động từ là ngoại động từ, có **by + tác nhân**, hoặc chủ ngữ là vật/sự việc không thể tự thực hiện hành động (the report, the order, the regulations)."},
+        {"t": "warn", "text": "Nội động từ không có bị động: *happen, occur, take place, arrive, rise, exist, remain, appear*. Không viết *was happened, was occurred, has been arrived*."}
+      ]
+    },
+    {
+      "heading": "6. Thì kết hợp hòa hợp chủ vị",
+      "body": [
+        {"t": "p", "text": "Ở các thì có trợ động từ **is/are, was/were, has/have, does/do** và ở hiện tại đơn (V / V-s), sau khi chọn đúng thì vẫn phải chọn đúng số. Đề thường đặt hai phương án cùng thì nhưng khác số (*has increased / have increased*)."},
+        {"t": "table", "head": ["Chủ ngữ", "Động từ", "Ví dụ"], "rows": [
+          ["Danh từ chính + cụm giới từ (of, in, for...)", "Theo danh từ chính", "The prices of fuel have risen."],
+          ["The number of + N số nhiều", "Số ít", "The number of visitors has increased."],
+          ["A number of + N số nhiều", "Số nhiều", "A number of visitors have complained."],
+          ["Each / Every + N số ít; Each of + N số nhiều", "Số ít", "Every employee has a badge."],
+          ["S, along with / as well as / together with / including ..., ", "Theo chủ ngữ đứng trước", "Our CFO, along with two accountants, is reviewing the budget."],
+          ["V-ing / To V làm chủ ngữ", "Số ít", "Hiring new staff takes time."],
+          ["Đại từ quan hệ who / which / that", "Theo danh từ đứng trước nó", "The seminar, which takes place every March, ..."],
+          ["There + be + N", "Theo danh từ sau be", "There have been several delays."]
+        ]},
+        {"t": "example", "en": "The number of visitors to our website has increased considerably over the last two years.", "vi": "Số lượt truy cập trang web của chúng tôi đã tăng đáng kể trong hai năm qua.", "note": "over the last two years → hoàn thành; the number → has"},
+        {"t": "tip", "text": "Không cần lo về số ít/số nhiều với **will, would, had, can, must** và **quá khứ đơn của động từ thường** — các dạng này giống nhau cho mọi chủ ngữ. Chỉ kiểm tra khi phương án có *is/are, was/were, has/have, V/V-s*."}
+      ]
+    },
+    {
+      "heading": "7. Lùi thì trong câu tường thuật; have + V3, had + V3, will have + V3",
+      "body": [
+        {"t": "p", "text": "Khi động từ tường thuật ở **quá khứ** (said, told, announced, reported, explained, asked, thought, knew), động từ trong mệnh đề sau thường **lùi một thì**."},
+        {"t": "table", "head": ["Lời nói trực tiếp", "Lời tường thuật"], "rows": [
+          ["Hiện tại đơn: 'I work...'", "Quá khứ đơn: He said he worked..."],
+          ["Hiện tại tiếp diễn: 'I am working...'", "Quá khứ tiếp diễn: He said he was working..."],
+          ["Hiện tại hoàn thành / Quá khứ đơn: 'I have sent / I sent...'", "Quá khứ hoàn thành: He said he had sent..."],
+          ["will: 'I will send...'", "would: He said he would send..."],
+          ["can / may / must", "could / might / had to"],
+          ["tomorrow / next week", "the next (following) day / the following week"],
+          ["yesterday / last year / ...ago", "the day before / the previous year / ...before (earlier)"],
+          ["now / today / this", "then / that day / that"]
+        ]},
+        {"t": "example", "en": "Mr. Hale said that he would send the documents the following day.", "vi": "Ông Hale nói rằng ông ấy sẽ gửi tài liệu vào ngày hôm sau.", "note": "said + the following day → would send"},
+        {"t": "example", "en": "The director announced that the company had made a record profit the previous year.", "vi": "Giám đốc thông báo rằng công ty đã đạt lợi nhuận kỷ lục vào năm trước đó.", "note": "the previous year → had made"},
+        {"t": "p", "text": "Ba thì hoàn thành khác nhau ở **mốc so sánh**:"},
+        {"t": "table", "head": ["Dạng", "Mốc", "Dấu hiệu", "Ví dụ"], "rows": [
+          ["have / has + V3", "Hiện tại", "since, for (đến nay), so far, yet, recently", "We have finished the report."],
+          ["had + V3", "Một mốc quá khứ", "by the time + V2, before + V2, said that..., by + mốc quá khứ", "We had finished the report before the client called."],
+          ["will have + V3", "Một mốc tương lai", "by + mốc tương lai, by the time + hiện tại đơn", "We will have finished the report by Friday."]
+        ]},
+        {"t": "warn", "text": "Sau các động từ yêu cầu, đề nghị (*suggest, recommend, request, ask, require, insist, propose, demand*) + **that**, động từ ở dạng **nguyên mẫu không chia** cho mọi chủ ngữ và mọi thì: *The manager requested that the report **be** submitted by Friday. She recommended that he **attend** the workshop.* Đừng chọn *submits, attended* hay *will attend*."}
+      ]
+    },
+    {
+      "heading": "8. Chiến thuật làm bài TOEIC: quy trình 4 bước",
+      "body": [
+        {"t": "p", "text": "Khi bốn phương án là bốn dạng của cùng một động từ, hãy làm đúng thứ tự sau — mỗi câu chỉ mất khoảng 15–20 giây."},
+        {"t": "list", "items": [
+          "**Bước 1 — Loại phương án sai hình thức.** Chỗ trống cần động từ chính đã chia hay chưa? Loại V-ing/to V đứng một mình, loại dạng sai sau trợ động từ (will + V-s, did + V2, have + V2).",
+          "**Bước 2 — Quét dấu hiệu thời gian từ đầu đến cuối câu.** Khoanh các từ: yesterday, last, ago, since, for, by, next, soon, recently, currently, every... rồi đối chiếu bảng ở mục 1.",
+          "**Bước 3 — Nhìn động từ của mệnh đề kia và liên từ nối.** Có when/if/as soon as/until/by the time không? Vế kia ở quá khứ, hiện tại hay có will? Có động từ tường thuật ở quá khứ (said, announced) không?",
+          "**Bước 4 — Kiểm tra ba điểm cuối:** chủ động hay bị động (có tân ngữ không, có by không); chủ ngữ số ít hay số nhiều; động từ có phải động từ trạng thái không."
+        ]},
+        {"t": "example", "en": "The annual report will have been sent to shareholders by the end of next week.", "vi": "Báo cáo thường niên sẽ được gửi đến các cổ đông trước cuối tuần sau.", "note": "Bước 2: by the end of next week → will have V3; Bước 4: báo cáo 'được gửi' → will have been sent"},
+        {"t": "tip", "text": "Trong **Part 6**, nếu câu chứa chỗ trống không có dấu hiệu thời gian, hãy xem **ngày tháng ở đầu thư/thông báo** và thì của **các câu xung quanh**. Sự kiện được nhắc tới đã diễn ra hay sắp diễn ra so với ngày viết? Đó chính là 'dấu hiệu thời gian' của câu."},
+        {"t": "tip", "text": "Khi còn hai phương án cùng hợp lý về nghĩa, phương án đúng là phương án **khớp với dấu hiệu thời gian cụ thể nhất** trong câu. Đừng chọn theo cảm giác 'nghe quen tai'."},
+        {"t": "warn", "text": "Ba lỗi làm mất điểm nhiều nhất: (1) thấy *next/tomorrow* là chọn *will* dù chỗ trống nằm sau *when/if*; (2) thấy *for* hoặc việc 'vừa xảy ra' là chọn hiện tại hoàn thành dù có mốc quá khứ; (3) chọn đúng thì nhưng quên bị động hoặc quên số ít/số nhiều."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "yesterday trong câu hiện tại hoàn thành", "wrong": "The team has presented the results at yesterday's meeting.", "right": "The team presented the results at yesterday's meeting.", "why": "yesterday là mốc quá khứ xác định nên chỉ dùng quá khứ đơn, dù việc đó mới xảy ra."},
+    {"title": "ago với hiện tại hoàn thành", "wrong": "The company has moved its headquarters three years ago.", "right": "The company moved its headquarters three years ago.", "why": "ago luôn đi với quá khứ đơn."},
+    {"title": "since với quá khứ đơn hoặc hiện tại đơn", "wrong": "Ms. Reyes managed the Tokyo office since 2021.", "right": "Ms. Reyes has managed the Tokyo office since 2021.", "why": "since + mốc chỉ việc kéo dài đến hiện tại nên mệnh đề chính dùng hiện tại hoàn thành."},
+    {"title": "Mệnh đề sau since dùng hoàn thành", "wrong": "Since the new policy has come into effect, absenteeism has fallen.", "right": "Since the new policy came into effect, absenteeism has fallen.", "why": "Mệnh đề sau since nêu mốc bắt đầu trong quá khứ nên chia quá khứ đơn."},
+    {"title": "for + khoảng thời gian đã kết thúc", "wrong": "Mr. Odell has worked at our Paris branch for six years, from 2014 to 2020.", "right": "Mr. Odell worked at our Paris branch for six years, from 2014 to 2020.", "why": "Khoảng thời gian đã kết thúc trong quá khứ (đến 2020) nên dùng quá khứ đơn; for không tự động đòi hỏi hiện tại hoàn thành."},
+    {"title": "when / as soon as + will", "wrong": "As soon as the technician will finish the repairs, the line will restart.", "right": "As soon as the technician finishes the repairs, the line will restart.", "why": "Mệnh đề thời gian dùng hiện tại đơn thay cho tương lai."},
+    {"title": "if + will", "wrong": "If the shipment will arrive before noon, we will deliver it the same day.", "right": "If the shipment arrives before noon, we will deliver it the same day.", "why": "Mệnh đề điều kiện loại 1 dùng hiện tại đơn."},
+    {"title": "by the time + hiện tại → will have", "wrong": "By the time the auditors arrive, we prepare all the statements.", "right": "By the time the auditors arrive, we will have prepared all the statements.", "why": "by the time + hiện tại đơn (nghĩa tương lai) đòi hỏi mệnh đề chính ở tương lai hoàn thành."},
+    {"title": "by the time + quá khứ → had", "wrong": "By the time we reached the station, the last train has already left.", "right": "By the time we reached the station, the last train had already left.", "why": "Mốc so sánh là quá khứ (reached) nên việc xảy ra trước dùng quá khứ hoàn thành."},
+    {"title": "by + mốc tương lai + will V", "wrong": "The report will send to shareholders by the end of next week.", "right": "The report will have been sent to shareholders by the end of next week.", "why": "by + mốc tương lai cần tương lai hoàn thành, và báo cáo 'được gửi' nên phải ở bị động."},
+    {"title": "recently với hiện tại đơn", "wrong": "Sales of the X-200 drop recently.", "right": "Sales of the X-200 have dropped recently.", "why": "recently nói về việc đã xảy ra gần đây nên dùng hiện tại hoàn thành (hoặc quá khứ đơn), không dùng hiện tại đơn."},
+    {"title": "currently với thì hoàn thành hoặc quá khứ", "wrong": "Our CFO has currently reviewed the budget.", "right": "Our CFO is currently reviewing the budget.", "why": "currently chỉ việc đang diễn ra ở hiện tại nên dùng hiện tại tiếp diễn."},
+    {"title": "soon với quá khứ", "wrong": "The renovated cafeteria reopened soon, so employees will no longer need to eat off-site.", "right": "The renovated cafeteria will reopen soon, so employees will no longer need to eat off-site.", "why": "soon ở đây chỉ việc sắp xảy ra, và vế sau dùng will nên phải dùng tương lai."},
+    {"title": "Động từ trạng thái chia tiếp diễn", "wrong": "Every employee is having a security badge.", "right": "Every employee has a security badge.", "why": "have nghĩa là 'có' là động từ trạng thái nên không chia tiếp diễn."},
+    {"title": "Đúng thì nhưng quên bị động", "wrong": "The new regulations approved last month by the city council.", "right": "The new regulations were approved last month by the city council.", "why": "Quy định 'được phê duyệt' (có by the city council) nên cần bị động quá khứ đơn were approved."},
+    {"title": "Đúng thì nhưng sai số", "wrong": "The number of visitors have increased over the last two years.", "right": "The number of visitors has increased over the last two years.", "why": "Chủ ngữ thật là the number (số ít) nên dùng has."},
+    {"title": "Không lùi thì trong câu tường thuật", "wrong": "Mr. Hale said that he will send the documents the following day.", "right": "Mr. Hale said that he would send the documents the following day.", "why": "Động từ tường thuật ở quá khứ (said) và mốc 'the following day' nên will lùi thành would."},
+    {"title": "last year và over the last year", "wrong": "Profits rose by 10 percent over the last year, and they are still rising.", "right": "Profits have risen by 10 percent over the last year, and they are still rising.", "why": "over the last year là khoảng thời gian kéo đến hiện tại nên dùng hiện tại hoàn thành; chỉ 'last year' (không có the) mới dùng quá khứ đơn."},
+    {"title": "Động từ sau suggest/request that", "wrong": "The manager requested that the report is submitted by Friday.", "right": "The manager requested that the report be submitted by Friday.", "why": "Sau request/suggest/recommend + that, động từ ở dạng nguyên mẫu không chia (be), không phụ thuộc vào thì hay chủ ngữ."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The marketing team ___ the survey results at yesterday's meeting.", "options": ["has presented", "presented", "presents", "will present"], "answer": 1,
+     "explain": "**yesterday's meeting** là mốc quá khứ xác định → quá khứ đơn **presented**. 'has presented' là bẫy: hiện tại hoàn thành không bao giờ đi với yesterday."},
+    {"type": "fill", "q": "The package ___ (arrive) two days ago.", "answers": ["arrived"],
+     "explain": "**two days ago** → quá khứ đơn: **arrived**. Không dùng has arrived với ago."},
+    {"type": "mcq", "q": "The company ___ its headquarters to Austin three years ago.", "options": ["moved", "has moved", "had moved", "moves"], "answer": 0,
+     "explain": "**three years ago** → quá khứ đơn **moved**. 'has moved' không đi với ago; 'had moved' cần một mốc quá khứ khác để so sánh mà câu không có."},
+    {"type": "mcq", "q": "Ms. Reyes ___ the Tokyo office since she was promoted in 2021.", "options": ["managed", "manages", "has managed", "is managing"], "answer": 2,
+     "explain": "**since + mệnh đề quá khứ** (since she was promoted) → mệnh đề chính dùng hiện tại hoàn thành **has managed**. 'managed' là bẫy vì thấy was promoted và in 2021, nhưng các từ đó thuộc mệnh đề since chứ không phải mệnh đề chính."},
+    {"type": "error", "parts": ["The CEO has visited", "the Hanoi factory", "last Tuesday", "to meet the new plant manager."], "answer": 0, "fix": "The CEO visited",
+     "explain": "**last Tuesday** là mốc quá khứ xác định → phải dùng quá khứ đơn **visited** thay cho has visited."},
+    {"type": "mcq", "q": "As soon as the technician ___ the repairs, the production line will restart.", "options": ["will finish", "finishes", "finished", "is finishing"], "answer": 1,
+     "explain": "**As soon as** mở đầu mệnh đề thời gian, vế chính có **will restart** → hiện tại đơn **finishes**. 'will finish' là bẫy: mệnh đề thời gian không dùng will; 'finished' không khớp với will restart."},
+    {"type": "fill", "q": "I will send you the file when I ___ (get) back to the office.", "answers": ["get"],
+     "explain": "**when** mở đầu mệnh đề thời gian nói về tương lai (vế chính: will send) → hiện tại đơn: **get**, không dùng will get."},
+    {"type": "mcq", "q": "If the shipment ___ before noon, we will deliver it the same day.", "options": ["will arrive", "would arrive", "arrived", "arrives"], "answer": 3,
+     "explain": "Vế chính **will deliver** → câu điều kiện loại 1, mệnh đề **If** dùng hiện tại đơn **arrives**. 'will arrive' sai vì mệnh đề if không dùng will; 'arrived' thuộc điều kiện loại 2 (vế chính phải là would deliver)."},
+    {"type": "order", "words": ["paid", "the", "yet", "has", "been", "invoice"], "answers": ["Has the invoice been paid yet?"],
+     "explain": "Câu hỏi hiện tại hoàn thành bị động với yet: Has + S (the invoice) + been + V3 (paid) + yet?"},
+    {"type": "mcq", "q": "The renovated cafeteria ___ soon, so employees will no longer need to eat off-site.", "options": ["reopened", "has reopened", "will reopen", "was reopening"], "answer": 2,
+     "explain": "**soon** + vế sau **will no longer need** → việc chưa xảy ra → **will reopen**. 'has reopened' và 'reopened' là bẫy vì nghe hợp lý, nhưng soon không đi với việc đã xong và vế sau đang nói về tương lai."},
+    {"type": "mcq", "q": "Every employee ___ a security badge, which must be worn at all times.", "options": ["is having", "have", "has", "are having"], "answer": 2,
+     "explain": "have nghĩa là 'có' là **động từ trạng thái** → không chia tiếp diễn; **Every employee** là số ít → **has**. 'have' là bẫy về hòa hợp chủ vị; 'is having' là bẫy về động từ trạng thái."},
+    {"type": "fill", "q": "The interns ___ (not/complete) the safety training yet.", "answers": ["have not completed", "haven't completed"],
+     "explain": "**yet** trong câu phủ định → hiện tại hoàn thành; interns số nhiều: **have not completed**."},
+    {"type": "mcq", "q": "The new safety regulations ___ last month by the city council.", "options": ["approved", "have been approved", "are approved", "were approved"], "answer": 3,
+     "explain": "Có **by the city council** và không có tân ngữ → bị động; **last month** → quá khứ đơn → **were approved**. 'have been approved' đúng thể bị động nhưng sai thì vì last month; 'approved' đúng thì nhưng là chủ động."},
+    {"type": "mcq", "q": "Our CFO, along with two senior accountants, ___ currently reviewing the budget.", "options": ["is", "are", "were", "have"], "answer": 0,
+     "explain": "**currently** + V-ing → hiện tại tiếp diễn; chủ ngữ thật là **Our CFO** (số ít), cụm along with... không làm đổi số → **is**. 'are' là bẫy vì thấy two senior accountants; 'were' không đi với currently."},
+    {"type": "error", "parts": ["When the new printer", "will be delivered,", "we will remove", "the old one."], "answer": 1, "fix": "is delivered,",
+     "explain": "Mệnh đề thời gian với **When** không dùng will → hiện tại đơn bị động **is delivered**."},
+    {"type": "mcq", "q": "The number of visitors to our website ___ considerably over the last two years.", "options": ["have increased", "increased", "has increased", "is increasing"], "answer": 2,
+     "explain": "**over the last two years** → hiện tại hoàn thành; chủ ngữ thật là **The number** (số ít) → **has increased**. 'have increased' sai số vì nhìn vào visitors; 'increased' cần mốc đã kết thúc như 'last year'; 'is increasing' không đi với khoảng thời gian tính đến nay."},
+    {"type": "fill", "q": "Mr. Odell ___ (work) at our Paris branch for six years, from 2014 to 2020.", "answers": ["worked"],
+     "explain": "**for six years** dễ khiến chọn has worked, nhưng **from 2014 to 2020** cho thấy khoảng thời gian đã kết thúc → quá khứ đơn: **worked**."},
+    {"type": "mcq", "q": "Ms. Vega ___ the client in 2019, when she was working in the Madrid office.", "options": ["has met", "met", "had been met", "meets"], "answer": 1,
+     "explain": "**in 2019** + bối cảnh quá khứ (was working) → quá khứ đơn **met**. 'has met' không đi với năm đã qua; 'had been met' là bị động nên không thể có tân ngữ the client."},
+    {"type": "mcq", "q": "The consultant ___ the report yet, so we cannot make a decision.", "options": ["does not finish", "has not finished", "had not finished", "will not finish"], "answer": 1,
+     "explain": "**yet** + hệ quả ở hiện tại (so we cannot) → hiện tại hoàn thành **has not finished**. 'had not finished' cần mốc quá khứ, không khớp với cannot ở hiện tại; 'does not finish' không đi với yet."},
+    {"type": "mcq", "q": "Do not worry about the delay; we ___ you as soon as the parts arrive.", "options": ["will contact", "contact", "contacted", "have contacted"], "answer": 0,
+     "explain": "Bẫy ngược: chỗ trống nằm ở **vế chính**, còn vế as soon as đã dùng hiện tại đơn (arrive) để chỉ tương lai → vế chính cần **will contact**. 'contact' là bẫy vì thấy arrive ở hiện tại; 'contacted' và 'have contacted' là việc đã làm, trong khi linh kiện chưa về."},
+    {"type": "fill", "q": "At this moment, the contract ___ (review) by our legal team.", "answers": ["is being reviewed"],
+     "explain": "**At this moment** → hiện tại tiếp diễn; có **by our legal team** và hợp đồng 'được xem xét' → bị động tiếp diễn: **is being reviewed**."},
+    {"type": "mcq", "q": "Mr. Hale said that he ___ the documents the following day.", "options": ["will send", "sends", "has sent", "would send"], "answer": 3,
+     "explain": "Động từ tường thuật **said** ở quá khứ + **the following day** (ngày hôm sau tính từ lúc nói) → will lùi thành **would send**. 'will send' là bẫy vì nghĩa tương lai nhưng chưa lùi thì; 'has sent' mâu thuẫn với the following day."},
+    {"type": "error", "parts": ["Ms. Kato said", "that she", "will join us", "the next day."], "answer": 2, "fix": "would join us",
+     "explain": "**said** ở quá khứ và **the next day** là mốc tính từ lúc nói → will phải lùi thành **would**."},
+    {"type": "mcq", "q": "Sales of the X-200 printer ___ recently, so the firm is cutting production.", "options": ["have dropped", "has dropped", "drop", "will drop"], "answer": 0,
+     "explain": "**recently** + hệ quả ở hiện tại (is cutting) → hiện tại hoàn thành; chủ ngữ **Sales** là số nhiều → **have dropped**. 'has dropped' là bẫy vì nhìn vào printer số ít; 'drop' và 'will drop' không đi với recently."},
+    {"type": "mcq", "q": "The seminar, which ___ place every March, attracts over 500 participants.", "options": ["take", "is taking", "took", "takes"], "answer": 3,
+     "explain": "**every March** → hiện tại đơn; which thay cho **The seminar** (số ít) → **takes**. 'took' không khớp với every March và attracts; 'take' sai số; 'is taking' không dùng cho việc lặp lại hằng năm."},
+    {"type": "fill", "q": "By the end of next year, the firm ___ (hire) 200 new employees.", "answers": ["will have hired", "'ll have hired"],
+     "explain": "**By the end of next year** — by + mốc tương lai → tương lai hoàn thành: **will have hired**, không phải will hire."},
+    {"type": "mcq", "q": "By the time the auditors arrive next Monday, we ___ all the financial statements.", "options": ["will have prepared", "prepared", "had prepared", "prepare"], "answer": 0,
+     "explain": "**By the time + hiện tại đơn (arrive)** với mốc next Monday → vế chính ở tương lai hoàn thành **will have prepared**. 'had prepared' là bẫy: chỉ dùng khi sau by the time là quá khứ đơn (arrived)."},
+    {"type": "mcq", "q": "Dr. Lin ___ at the company for five years before she moved abroad in 2020.", "options": ["has worked", "had worked", "works", "will have worked"], "answer": 1,
+     "explain": "Mốc quá khứ **before she moved abroad in 2020**; năm năm làm việc diễn ra trước mốc đó → quá khứ hoàn thành **had worked**. 'has worked' là bẫy vì thấy for five years, nhưng khoảng thời gian này không kéo đến hiện tại."},
+    {"type": "order", "words": ["shipped", "asked", "the", "had", "he", "order", "whether", "been"], "answers": ["He asked whether the order had been shipped."],
+     "explain": "Câu hỏi tường thuật lùi thì: He asked + whether + S (the order) + had been + V3 (shipped) — quá khứ hoàn thành bị động, trật tự như câu khẳng định."},
+    {"type": "mcq", "q": "Since the new policy ___ into effect, absenteeism has fallen by 20 percent.", "options": ["came", "comes", "will come", "had come"], "answer": 0,
+     "explain": "Mệnh đề chính ở hiện tại hoàn thành (**has fallen**) → mệnh đề **Since** nêu mốc bắt đầu, dùng quá khứ đơn **came**. 'had come' cần mốc so sánh ở quá khứ, trong khi câu này lấy hiện tại làm mốc; 'comes' và 'will come' không thể là mốc bắt đầu của một việc đã diễn ra."},
+    {"type": "error", "parts": ["By the time", "we reached the station,", "the last train", "has already left."], "answer": 3, "fix": "had already left.",
+     "explain": "**By the time + quá khứ đơn (reached)** → việc xảy ra trước đó dùng quá khứ hoàn thành **had already left**, không dùng hiện tại hoàn thành."},
+    {"type": "fill", "q": "The receptionist said that Ms. Carr ___ (leave) the office ten minutes earlier.", "answers": ["had left"],
+     "explain": "**said** ở quá khứ + **ten minutes earlier** (trước lúc nói) → lùi thành quá khứ hoàn thành: **had left**."},
+    {"type": "mcq", "q": "The director announced that the company ___ a record profit the previous year.", "options": ["makes", "has made", "had made", "will make"], "answer": 2,
+     "explain": "**announced** ở quá khứ và **the previous year** (năm trước thời điểm thông báo) → quá khứ hoàn thành **had made**. 'has made' là bẫy vì chưa lùi thì; 'will make' mâu thuẫn với the previous year."},
+    {"type": "mcq", "q": "This time next month, the team ___ the product at the Berlin trade fair.", "options": ["demonstrated", "has demonstrated", "was demonstrating", "will be demonstrating"], "answer": 3,
+     "explain": "**This time next month** — một thời điểm cụ thể trong tương lai, việc đang diễn ra lúc đó → tương lai tiếp diễn **will be demonstrating**. 'was demonstrating' đúng dạng tiếp diễn nhưng là quá khứ (hợp với this time last month)."},
+    {"type": "fill", "q": "The list of approved suppliers ___ (update) twice since January.", "answers": ["has been updated"],
+     "explain": "**since January** + số lần (twice) → hiện tại hoàn thành; danh sách 'được cập nhật' → bị động; chủ ngữ thật là **The list** (số ít) → **has been updated**."},
+    {"type": "mcq", "q": "The annual report ___ to shareholders by the end of next week.", "options": ["has been sent", "will have been sent", "had been sent", "will have sent"], "answer": 1,
+     "explain": "**by the end of next week** (by + mốc tương lai) → tương lai hoàn thành; báo cáo 'được gửi' và sau chỗ trống không có tân ngữ → bị động **will have been sent**. 'will have sent' đúng thì nhưng là chủ động; 'has been sent' và 'had been sent' đúng thể nhưng sai mốc thời gian."}
+  ]
+}

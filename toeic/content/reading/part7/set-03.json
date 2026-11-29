@@ -1,0 +1,224 @@
+{
+  "id": "r7-03",
+  "part": 7,
+  "title": "Bộ 3 · Trung bình",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Text-message chain",
+          "text": "Ines Castillo (2:14 P.M.): Raj, are you still at the Dalby warehouse? The count for the Hartwell order doesn't match what's in the system.\nRaj Mehta (2:16 P.M.): I'm here. What numbers do you have?\nInes Castillo (2:17 P.M.): The system shows 240 cartons of ceramic tiles ready to ship. The driver says he was given only 200.\nRaj Mehta (2:21 P.M.): Just checked. The other 40 are sitting in Bay 6. They came in late from the factory and were never moved to the loading area.\nInes Castillo (2:22 P.M.): Can they go on today's truck? Hartwell is expecting everything tomorrow morning.\nRaj Mehta (2:23 P.M.): The driver leaves at 3:00. I'll need a forklift operator, and both of ours are at lunch until 2:45.\nInes Castillo (2:24 P.M.): I'll ask the driver to hold off for half an hour.\nRaj Mehta (2:25 P.M.): That should do it. I'll let you know once everything is loaded."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What problem does Ms. Castillo report?",
+          "options": [
+            "A driver arrived at the wrong warehouse",
+            "A customer canceled part of an order",
+            "Some tiles were damaged at the factory",
+            "Fewer cartons were loaded than the records show"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The system shows 240 cartons of ceramic tiles ready to ship. The driver says he was given only 200.” Hệ thống ghi 240 thùng nhưng tài xế chỉ nhận 200, tức số thùng được chất lên ít hơn số trong sổ sách (“the records” = “the system”). “Some tiles were damaged at the factory” là bẫy dùng lại từ “factory”: 40 thùng chỉ về trễ từ nhà máy (“came in late”), không hề bị hư hỏng."
+        },
+        {
+          "q": "At 2:25 P.M., what does Mr. Mehta most likely mean when he writes, \"That should do it\"?",
+          "options": [
+            "A thirty-minute delay will allow enough time to load the cartons",
+            "The driver should leave at 3:00 as planned",
+            "The forklift operators have returned from lunch",
+            "The records in the system have been corrected"
+          ],
+          "answer": 0,
+          "tag": "intention",
+          "explain": "“That should do it” nghĩa là “như vậy là đủ”. Nó đáp lại câu “I'll ask the driver to hold off for half an hour”: xe vốn rời đi lúc 3:00, người lái xe nâng 2:45 mới ăn trưa xong, nên lùi thêm nửa tiếng sẽ đủ thời gian chất 40 thùng còn lại. Phương án “The driver should leave at 3:00 as planned” trái ngược hẳn với đề nghị hoãn giờ xuất phát."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "MEMO\n\nTo: All staff, Orrin Engineering\nFrom: Valerie Chu, Finance Director\nDate: November 2\nRe: Travel expense claims\n\nStarting December 1, all travel expense claims must be submitted through Ledgerly, our new online expense system. Paper claim forms will no longer be accepted for trips taken on or after that date.\n\nThe new system should considerably shorten the time it takes to be reimbursed. At present, employees wait an average of three weeks; with Ledgerly, approved claims will be paid within five business days. You will simply photograph each receipt with your phone and upload the image. Claims must still be approved by your department manager.\n\nTraining sessions of forty-five minutes will be held in Conference Room B on November 12, 17, and 24 at 2:00 P.M. Attendance at one session is mandatory for anyone who travels on company business. To sign up, contact Dev Anand in Finance at extension 214.\n\nPlease note that claims for trips completed before December 1 may be filed using either method until December 15."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the memo?",
+          "options": [
+            "To announce a reduction in the travel budget",
+            "To introduce a new way of claiming travel costs",
+            "To remind managers to approve claims more quickly",
+            "To invite employees to a meeting of the Finance department"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Câu mở đầu: “Starting December 1, all travel expense claims must be submitted through Ledgerly, our new online expense system.” Bản ghi nhớ giới thiệu quy trình mới để yêu cầu hoàn tiền công tác, tức “a new way of claiming travel costs”. Phương án về quản lý phê duyệt nhanh hơn là bẫy: thời gian hoàn tiền rút ngắn là nhờ hệ thống mới, không phải vì quản lý bị nhắc nhở."
+        },
+        {
+          "q": "According to the memo, what will stay the same after December 1?",
+          "options": [
+            "Claims will need a manager's approval",
+            "Employees will be repaid in about three weeks",
+            "Claims for new trips will be submitted on paper",
+            "Receipts will be mailed to the Finance department"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Claims must still be approved by your department manager.” Từ “still” cho biết yêu cầu này không thay đổi. “Employees will be repaid in about three weeks” là bẫy: ba tuần là thời gian chờ hiện tại (“At present, employees wait an average of three weeks”), còn với Ledgerly chỉ mất năm ngày làm việc. Mẫu đơn giấy thì không còn được nhận cho các chuyến đi từ ngày 1 tháng 12."
+        },
+        {
+          "q": "The word \"filed\" in paragraph 4, line 1, is closest in meaning to",
+          "options": [
+            "stored",
+            "arranged",
+            "smoothed",
+            "submitted"
+          ],
+          "answer": 3,
+          "tag": "vocabulary",
+          "explain": "Trong câu “claims for trips completed before December 1 may be filed using either method”, “file a claim” nghĩa là nộp đơn yêu cầu; từ gần nghĩa nhất là “submitted” — chính động từ đã dùng ở câu đầu bản ghi nhớ (“must be submitted through Ledgerly”). “Stored” (lưu trữ) và “arranged” (sắp xếp) là nghĩa của “file” khi nói về cất hồ sơ; “smoothed” là nghĩa “giũa cho nhẵn”. Không nghĩa nào hợp với “claims... using either method”."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "DELMONT (September 14)—The Delmont Transit Authority (DTA) announced on Monday that it will replace one-third of its diesel bus fleet with electric vehicles over the next two years. The first twenty buses, built by Voltara Motors, are due to enter service in January on Routes 4 and 9, the city's busiest lines.\n\nAccording to DTA director Miriam Achterberg, the change is expected to pay for itself. [1] \"Electric buses cost more to buy, but they are far cheaper to run and maintain,\" she said. \"We estimate savings of about $40,000 per bus each year in fuel alone.\" [2]\n\nThe project is being financed partly by a $12 million grant from the regional government, with the remainder coming from the DTA's own budget. Fares will not be raised as a result, Ms. Achterberg stressed. [3]\n\nBefore the buses arrive, charging stations must be installed at the Harlow Street depot. Construction is set to begin next month and will take roughly ten weeks. During that time, some buses that normally park at Harlow Street will be kept at the Eastgate depot, which may cause minor delays to early-morning services. [4]\n\nResidents can see one of the new buses on display at City Hall Plaza this Saturday from 10 A.M. to 4 P.M."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "options": [
+            "The opening of two new bus routes",
+            "A rise in the cost of diesel fuel",
+            "A transit agency's plan to adopt a different kind of bus",
+            "A bus manufacturer's move to Delmont"
+          ],
+          "answer": 2,
+          "tag": "main-idea",
+          "explain": "Câu chủ đề: “The Delmont Transit Authority (DTA) announced on Monday that it will replace one-third of its diesel bus fleet with electric vehicles over the next two years.” Thay xe buýt chạy dầu bằng xe điện chính là “adopt a different kind of bus”. “The opening of two new bus routes” là bẫy: Routes 4 và 9 là hai tuyến đang hoạt động đông khách nhất, không phải tuyến mới mở."
+        },
+        {
+          "q": "How will the project be paid for?",
+          "options": [
+            "By raising passenger fares",
+            "With a regional grant and the agency's own money",
+            "Entirely with regional government funds",
+            "With money already saved on fuel"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The project is being financed partly by a $12 million grant from the regional government, with the remainder coming from the DTA's own budget.” Từ “partly” và “the remainder” cho thấy có hai nguồn tiền. Vì vậy “Entirely with regional government funds” sai ở chữ “entirely”. “By raising passenger fares” cũng sai vì bài khẳng định “Fares will not be raised”."
+        },
+        {
+          "q": "What is suggested about the Eastgate depot?",
+          "options": [
+            "It will temporarily hold more buses than usual",
+            "It will be closed for about ten weeks",
+            "It is where the charging stations will be built",
+            "It is located beside City Hall Plaza"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “During that time, some buses that normally park at Harlow Street will be kept at the Eastgate depot.” Trong khoảng mười tuần thi công, Eastgate phải nhận thêm xe vốn đỗ ở nơi khác, tức tạm thời chứa nhiều xe hơn bình thường. “It is where the charging stations will be built” là bẫy đổi chỗ hai bãi xe: trạm sạc được lắp ở “the Harlow Street depot”."
+        },
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"In fact, she added, the price of a monthly pass will stay at $58 through the end of next year.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 2,
+          "tag": "sentence-placement",
+          "explain": "“In fact” dùng để nhấn mạnh và bổ sung cho ý vừa nêu. Câu cần chèn nói giá vé tháng giữ nguyên, nên phải đi ngay sau câu “Fares will not be raised as a result, Ms. Achterberg stressed.” — tức vị trí [3]; “she added” cũng nối tiếp “Ms. Achterberg stressed”. Vị trí [2] đứng sau một câu trích lời của bà, nhưng câu đó nói về tiền nhiên liệu tiết kiệm được, không phải giá vé."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Program",
+          "text": "Northern Retail Forum\nDay 2 Program: Thursday, October 22, Castell Convention Center\n\n9:00-9:45 A.M. | Keynote: The Shop of Tomorrow (Dr. Anneke Visser) | Main Auditorium\n10:00-11:00 A.M. | Workshop A: Reducing Product Returns (Paolo Renzi) | Room 201\n10:00-11:00 A.M. | Workshop B: Social Media for Small Stores (Chidi Eze) | Room 204\n11:15 A.M.-12:15 P.M. | Panel: Keeping Seasonal Staff (moderated by Rosalind Park) | Main Auditorium\n12:15-1:30 P.M. | Lunch (included for all registered attendees) | Garden Terrace\n1:30-2:30 P.M. | Workshop C: Smarter Inventory Software (Yuki Tanabe) | Room 201\n2:45-3:45 P.M. | Workshop D: Designing Window Displays (Marguerite Olsen) | Room 204\n4:00-4:30 P.M. | Closing remarks and prize drawing | Main Auditorium\n\nNotes: Workshops are limited to 40 participants each; sign up at the registration desk by 9:00 A.M. Presentation slides will be posted on the forum's Web site within one week."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Rosalind Park\nFrom: Yuki Tanabe\nDate: October 19\nSubject: Thursday's program\n\nDear Ms. Park,\n\nI am afraid I have a scheduling problem. My flight from Kessport has been rescheduled, and I will not land until 1:15 P.M. on Thursday. Since the convention center is forty minutes from the airport, I cannot be there in time for my session.\n\nI spoke with Marguerite Olsen this morning, and she has kindly agreed to exchange time slots with me. Would this be acceptable to you? If so, could the change be announced early in the day, perhaps right after Dr. Visser's talk?\n\nOne more request: my demonstration requires a stable Internet connection. When I presented at last year's forum, the wireless network failed for much of the afternoon. Could a wired connection be made available in my room?\n\nI am sorry for the trouble, and I look forward to joining your panel next year, as we discussed.\n\nSincerely,\nYuki Tanabe"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is NOT stated about the forum?",
+          "options": [
+            "Lunch is provided for registered attendees",
+            "Presentation slides will be made available online",
+            "The number of people in each workshop is restricted",
+            "Each workshop is offered twice during the day"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Trong chương trình, mỗi workshop A, B, C, D chỉ xuất hiện một lần, nên “Each workshop is offered twice during the day” không được nêu. Ba ý còn lại đều có: “Lunch (included for all registered attendees)”; “Presentation slides will be posted on the forum's Web site”; “Workshops are limited to 40 participants each”. Bẫy nằm ở khung giờ 10:00-11:00 xuất hiện hai lần, nhưng đó là hai workshop khác nhau diễn ra cùng lúc."
+        },
+        {
+          "q": "Why did Ms. Tanabe write the e-mail?",
+          "options": [
+            "To propose a change to the program",
+            "To cancel her presentation",
+            "To ask for directions from the airport",
+            "To recommend another speaker"
+          ],
+          "answer": 0,
+          "tag": "main-idea",
+          "explain": "Bà Tanabe nêu vấn đề “I cannot be there in time for my session” rồi đề xuất: “she has kindly agreed to exchange time slots with me. Would this be acceptable to you?” Đổi khung giờ với bà Olsen là đề nghị thay đổi chương trình. “To cancel her presentation” sai vì bà vẫn thuyết trình, chỉ đổi giờ. Bà Olsen vốn đã có tên trong chương trình nên không phải diễn giả được giới thiệu thêm."
+        },
+        {
+          "q": "At what time will Ms. Tanabe's workshop most likely begin?",
+          "options": [
+            "10:00 A.M.",
+            "1:30 P.M.",
+            "2:45 P.M.",
+            "4:00 P.M."
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “I spoke with Marguerite Olsen this morning, and she has kindly agreed to exchange time slots with me.” Chương trình: “2:45-3:45 P.M. | Workshop D: Designing Window Displays (Marguerite Olsen)”. Đổi giờ với bà Olsen nghĩa là bà Tanabe sẽ bắt đầu lúc 2:45 P.M. “1:30 P.M.” là giờ ban đầu của bà — đúng khung giờ bà không thể đến kịp vì 1:15 mới hạ cánh và còn mất bốn mươi phút di chuyển."
+        },
+        {
+          "q": "When does Ms. Tanabe suggest that the change be announced?",
+          "options": [
+            "At about 9:00 A.M.",
+            "At about 9:45 A.M.",
+            "At about 12:15 P.M.",
+            "At about 4:00 P.M."
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: “could the change be announced early in the day, perhaps right after Dr. Visser's talk?” Chương trình cho biết bài phát biểu của Dr. Visser là “9:00-9:45 A.M. | Keynote”. “Right after” nghĩa là ngay sau khi bài nói kết thúc, tức khoảng 9:45. “At about 9:00 A.M.” là bẫy: đó là lúc bài phát biểu bắt đầu, không phải lúc kết thúc."
+        },
+        {
+          "q": "What is suggested about Ms. Tanabe?",
+          "options": [
+            "She has moderated a panel at the forum",
+            "She has spoken at the forum before",
+            "She works at the same company as Ms. Olsen",
+            "She lives near the convention center"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “When I presented at last year's forum, the wireless network failed for much of the afternoon.” Bà đã thuyết trình tại diễn đàn năm ngoái, tức “has spoken at the forum before”. “She has moderated a panel at the forum” là bẫy về thì: việc tham gia phiên thảo luận là kế hoạch cho năm sau (“I look forward to joining your panel next year”), và người điều phối phiên thảo luận năm nay là bà Park."
+        }
+      ]
+    }
+  ]
+}

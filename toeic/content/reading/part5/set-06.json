@@ -1,0 +1,112 @@
+{
+  "id": "r5-06",
+  "part": 5,
+  "title": "Bộ 6 · Trung bình",
+  "groups": [
+    {"questions": [{
+      "q": "The new packaging design is more ___ to younger consumers than the previous one.",
+      "options": ["appeal", "appealing", "appealingly", "appealed"],
+      "answer": 1,
+      "explain": "Câu nói thiết kế bao bì mới hấp dẫn người tiêu dùng trẻ hơn so với thiết kế trước. Cấu trúc **is more ... than** là so sánh hơn của tính từ, và **be appealing to** nghĩa là hấp dẫn đối với ai. **appealingly** là trạng từ nên không đứng sau **is** để mô tả chủ ngữ; **appealed** là động từ chia quá khứ, không dùng với **more ... than** ở đây.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The museum's west wing is ___ closed for renovations and will reopen in the spring.",
+      "options": ["temporarily", "formerly", "eventually", "rarely"],
+      "answer": 0,
+      "explain": "Câu nói khu phía tây của bảo tàng tạm thời đóng cửa để cải tạo và sẽ mở lại vào mùa xuân. Vế **will reopen in the spring** cho thấy việc đóng cửa chỉ kéo dài một thời gian, nên dùng **temporarily** (tạm thời). **formerly** (trước đây) nói về quá khứ, không đi với **is**; **eventually** (cuối cùng thì) nói về kết quả sau một quá trình dài.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "___ the rising cost of raw materials, Castell Furniture has kept its prices unchanged.",
+      "options": ["Although", "Even", "Nevertheless", "Despite"],
+      "answer": 3,
+      "explain": "Câu nói bất chấp giá nguyên liệu thô tăng, Castell Furniture vẫn giữ nguyên giá bán. Sau chỗ trống chỉ là một cụm danh từ (**the rising cost of raw materials**), không có động từ chia thì, nên cần giới từ **Despite**. **Although** cùng nghĩa nhưng là liên từ, phải theo sau bằng mệnh đề (although the cost is rising); **Nevertheless** là trạng từ đứng đầu một câu riêng.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The keynote speech at this year's conference ___ by Dr. Amara Nwosu, a leading economist.",
+      "options": ["delivers", "has delivered", "will be delivered", "will deliver"],
+      "answer": 2,
+      "explain": "Câu nói bài phát biểu chính tại hội nghị năm nay sẽ do tiến sĩ Amara Nwosu, một nhà kinh tế hàng đầu, trình bày. Bài phát biểu là thứ được trình bày, và **by Dr. Amara Nwosu** chỉ người thực hiện, nên phải dùng bị động: **will be delivered**. Ba phương án còn lại đều là chủ động, cần tân ngữ theo sau và không đi với **by** + người.",
+      "tag": "voice"
+    }]},
+    {"questions": [{
+      "q": "Applicants should describe their previous work experience ___ in the cover letter, using no more than one page.",
+      "options": ["brief", "briefness", "briefing", "briefly"],
+      "answer": 3,
+      "explain": "Câu nói ứng viên nên mô tả ngắn gọn kinh nghiệm làm việc trước đây trong thư xin việc, không quá một trang. Động từ **describe** đã có tân ngữ **their previous work experience**; chỗ trống đứng sau tân ngữ để chỉ cách mô tả nên cần trạng từ **briefly**. **brief** là tính từ; **briefing** là danh từ (buổi phổ biến thông tin), đặt vào thì câu thừa một danh từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Please provide your order number ___ we can locate your purchase record quickly.",
+      "options": ["in order to", "because of", "so that", "as well as"],
+      "answer": 2,
+      "explain": "Câu đề nghị cung cấp mã đơn hàng để chúng tôi có thể tìm hồ sơ mua hàng nhanh chóng. Sau chỗ trống là mệnh đề có **we can**, diễn tả mục đích, nên dùng **so that** + chủ ngữ + can/will. **in order to** cũng chỉ mục đích nhưng phải theo sau bằng động từ nguyên mẫu (in order to locate); **because of** đi với danh từ.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "There is very ___ storage space left in the warehouse, so new shipments will be sent elsewhere.",
+      "options": ["little", "few", "many", "any"],
+      "answer": 0,
+      "explain": "Câu nói nhà kho còn rất ít chỗ chứa nên các lô hàng mới sẽ được chuyển đi nơi khác. **storage space** là danh từ không đếm được (động từ **is** cũng cho thấy điều đó), nên dùng **little** (rất ít, gần như không còn). **few** cùng nghĩa nhưng chỉ đi với danh từ đếm được số nhiều (few boxes); **many** cũng vậy.",
+      "tag": "determiner"
+    }]},
+    {"questions": [{
+      "q": "The landlord agreed to ___ the lease for another two years at the same monthly rent.",
+      "options": ["resume", "renew", "remind", "refer"],
+      "answer": 1,
+      "explain": "Câu nói chủ nhà đồng ý gia hạn hợp đồng thuê thêm hai năm với mức tiền thuê hàng tháng như cũ. **renew a lease / a contract** (gia hạn hợp đồng) là kết hợp chuẩn, khớp với **for another two years**. **resume** là tiếp tục lại một hoạt động đã tạm dừng (resume work), không dùng cho hợp đồng; **remind** cần tân ngữ chỉ người; **refer** cần **to**.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "While Ms. Haddad ___ the presentation slides, her assistant was arranging the conference room.",
+      "options": ["prepares", "was preparing", "has prepared", "will prepare"],
+      "answer": 1,
+      "explain": "Câu nói trong khi cô Haddad đang chuẩn bị các trang trình chiếu thì trợ lý của cô đang sắp xếp phòng họp. Mệnh đề chính dùng quá khứ tiếp diễn (**was arranging**) và **While** nối hai hành động diễn ra song song trong quá khứ, nên vế còn lại cũng dùng quá khứ tiếp diễn: **was preparing**. **prepares** và **has prepared** thuộc thì hiện tại, không hòa hợp với **was arranging**.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "The software update should resolve the problem without any further ___ from users.",
+      "options": ["act", "active", "actively", "action"],
+      "answer": 3,
+      "explain": "Câu nói bản cập nhật phần mềm sẽ khắc phục sự cố mà người dùng không cần thao tác gì thêm. Sau giới từ **without** và cụm **any further** (tính từ) cần một danh từ: **action**. **act** khi là danh từ nghĩa là một hành vi cụ thể hoặc đạo luật và cần mạo từ, không dùng trong **further ...** với nghĩa này; **active** là tính từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Greystone Insurance offers ___ rates to drivers who have had no accidents in five years.",
+      "options": ["competent", "compatible", "competitive", "compulsory"],
+      "answer": 2,
+      "explain": "Câu nói Greystone Insurance đưa ra mức phí cạnh tranh cho những tài xế không gây tai nạn trong năm năm. **competitive rates / prices** nghĩa là mức giá tốt so với đối thủ, là cụm rất phổ biến. **competent** (có năng lực) chỉ dùng cho người; **compatible** (tương thích) đi với **with**; **compulsory** (bắt buộc) không hợp với một ưu đãi.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "The marketing department is responsible ___ organizing the annual trade show in Hamburg.",
+      "options": ["for", "of", "to", "with"],
+      "answer": 0,
+      "explain": "Câu nói phòng tiếp thị chịu trách nhiệm tổ chức hội chợ thương mại thường niên ở Hamburg. Tính từ **responsible** đi với giới từ **for** + danh từ/V-ing: be responsible for organizing. **of** là lỗi hay gặp do dịch từng chữ 'trách nhiệm của'; **responsible to** chỉ dùng trước người mà mình phải báo cáo, không đứng trước công việc.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The restaurant accepts neither credit cards ___ personal checks, so please bring cash.",
+      "options": ["or", "and", "but", "nor"],
+      "answer": 3,
+      "explain": "Câu nói nhà hàng không nhận thẻ tín dụng lẫn séc cá nhân nên hãy mang tiền mặt. **neither** phía trước báo hiệu cặp liên từ **neither ... nor** (không ... cũng không). **or** là bẫy vì nó thuộc cặp **either ... or**; **and** thuộc cặp **both ... and**.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Ms. Lindgren has received several awards for her ___ to medical research.",
+      "options": ["contribute", "contributions", "contributor", "contributory"],
+      "answer": 1,
+      "explain": "Câu nói bà Lindgren đã nhận nhiều giải thưởng cho những đóng góp của bà đối với nghiên cứu y khoa. Sau tính từ sở hữu **her** cần danh từ, và **contributions to** (đóng góp cho) là cụm đúng. **contributor** cũng là danh từ nhưng chỉ người đóng góp; giải thưởng được trao cho việc đã làm chứ không phải 'cho người đóng góp của bà ấy'.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Before signing, please review the contract carefully to ___ that all details are correct.",
+      "options": ["ensure", "assure", "endure", "secure"],
+      "answer": 0,
+      "explain": "Câu nói trước khi ký, hãy xem kỹ hợp đồng để đảm bảo mọi chi tiết đều chính xác. **ensure that** + mệnh đề nghĩa là đảm bảo rằng một điều gì đó đúng hoặc sẽ xảy ra. **assure** phải có tân ngữ chỉ người (assure someone that: cam đoan với ai); **endure** là chịu đựng; **secure** là giành được hoặc bảo vệ, không đi với mệnh đề **that**.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

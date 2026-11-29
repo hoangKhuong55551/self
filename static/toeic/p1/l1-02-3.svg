@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#CFE6F2"/>
+<rect x="0" y="70" width="480" height="130" fill="#DDD3C4"/>
+<g fill="#9CCBE0" stroke="#8793A1" stroke-width="3"><rect x="40" y="95" width="60" height="50"/><rect x="150" y="95" width="60" height="50"/><rect x="260" y="95" width="60" height="50"/><rect x="370" y="95" width="60" height="50"/></g>
+<rect y="196" width="480" height="20" fill="#7DB88A"/>
+<rect y="214" width="480" height="146" fill="#B9BEC4"/>
+<rect y="214" width="480" height="6" fill="#E3E6E9"/>
+<defs><g id="c"><path d="M4 -16Q4 -40 22 -42L38 -66Q42 -72 52 -72H88Q96 -72 102 -64L116 -42Q130 -40 130 -22V-16Z" fill="currentColor"/><path d="M46 -64H66V-44H33Z" fill="#DCEEF6"/><path d="M72 -64H90L104 -44H72Z" fill="#DCEEF6"/><circle cx="32" cy="-14" r="14" fill="#2C3540"/><circle cx="102" cy="-14" r="14" fill="#2C3540"/><circle cx="32" cy="-14" r="5" fill="#B8C0C8"/><circle cx="102" cy="-14" r="5" fill="#B8C0C8"/><rect x="122" y="-36" width="8" height="6" fill="#FFF3B0"/></g></defs>
+<use href="#c" x="18" y="292" style="color:#D65A4F"/>
+<use href="#c" x="174" y="292" style="color:#2E4A6B"/>
+<use href="#c" x="330" y="292" style="color:#EDB54A"/>
+</svg>

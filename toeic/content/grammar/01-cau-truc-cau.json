@@ -1,0 +1,148 @@
+{
+  "id": "g01",
+  "order": 1,
+  "group": "Từ loại & cấu trúc câu",
+  "title": "Cấu trúc câu & thành phần câu",
+  "summary": "Nắm 5 thành phần câu (S, V, O, C, M) và cách tìm động từ chính để biết ngay chỗ trống trong Part 5 cần danh từ, động từ, tính từ hay trạng từ.",
+  "sections": [
+    {
+      "heading": "Năm thành phần của câu",
+      "body": [
+        {"t": "p", "text": "Mọi câu tiếng Anh đều được dựng từ 5 loại thành phần. Hiểu vai trò của từng thành phần là nền tảng của toàn bộ phần ngữ pháp TOEIC, vì gần một nửa số câu Part 5 chỉ hỏi: **vị trí này cần từ loại gì?**"},
+        {"t": "table", "head": ["Thành phần", "Ký hiệu", "Vai trò", "Từ loại đảm nhận"], "rows": [
+          ["Chủ ngữ", "S (Subject)", "Người/vật thực hiện hành động hoặc được nói tới", "Danh từ, đại từ, V-ing, to V, mệnh đề danh từ"],
+          ["Động từ", "V (Verb)", "Hành động hoặc trạng thái của chủ ngữ", "Động từ đã chia (theo thì, theo chủ ngữ)"],
+          ["Tân ngữ", "O (Object)", "Đối tượng chịu tác động của hành động", "Danh từ, đại từ tân ngữ, V-ing, to V"],
+          ["Bổ ngữ", "C (Complement)", "Bổ sung thông tin cho chủ ngữ hoặc tân ngữ", "Tính từ hoặc danh từ"],
+          ["Thành phần bổ nghĩa", "M (Modifier)", "Thêm thông tin về thời gian, nơi chốn, cách thức, lý do... Có thể bỏ đi mà câu vẫn đúng", "Trạng từ, cụm giới từ, mệnh đề phụ, cụm phân từ"]
+        ]},
+        {"t": "example", "en": "The manager (S) approved (V) the budget (O) yesterday (M).", "vi": "Người quản lý đã phê duyệt ngân sách hôm qua.", "note": "S + V + O + M"},
+        {"t": "example", "en": "The new policy (S) is (V) effective (C) from next month (M).", "vi": "Chính sách mới có hiệu lực từ tháng sau.", "note": "effective là bổ ngữ, mô tả chủ ngữ the new policy"},
+        {"t": "tip", "text": "S, V, O, C là **xương sống** của câu — thiếu là câu sai. M là phần **thêm vào** — bỏ đi câu vẫn đứng được. Khi làm bài, hãy gạch bỏ M trước để nhìn thấy xương sống."}
+      ]
+    },
+    {
+      "heading": "Năm mẫu câu cơ bản",
+      "body": [
+        {"t": "p", "text": "Loại động từ quyết định sau nó cần gì. Có 5 mẫu câu, mọi câu dài trong đề thi đều là một trong 5 mẫu này cộng thêm các thành phần bổ nghĩa."},
+        {"t": "table", "head": ["Mẫu câu", "Loại động từ", "Ví dụ"], "rows": [
+          ["S + V", "Nội động từ (không cần tân ngữ): arrive, rise, occur, happen, work, expire", "Prices rose sharply."],
+          ["S + V + C", "Động từ nối: be, become, remain, seem, stay, look, feel, sound, appear, prove", "The staff remained calm."],
+          ["S + V + O", "Ngoại động từ (bắt buộc có tân ngữ): send, review, discuss, attend, approve", "We reviewed the contract."],
+          ["S + V + O + O", "Động từ có hai tân ngữ: give, send, offer, show, award, grant, charge", "The bank offered him a loan."],
+          ["S + V + O + C", "make, keep, find, consider, leave, call, name, appoint", "Customers find the app useful."]
+        ]},
+        {"t": "example", "en": "The shipment arrived on time.", "vi": "Lô hàng đã đến đúng giờ.", "note": "arrive là nội động từ: sau nó không có tân ngữ, chỉ có cụm bổ nghĩa on time"},
+        {"t": "example", "en": "The new software makes the process simple.", "vi": "Phần mềm mới làm cho quy trình trở nên đơn giản.", "note": "S + V + O + C: simple (tính từ) bổ nghĩa cho tân ngữ the process, không dùng simply"},
+        {"t": "warn", "text": "Sau động từ nối (be, become, remain, seem...) là **tính từ**, không phải trạng từ: The room seems **quiet** (không phải quietly). Đây là bẫy rất hay gặp."},
+        {"t": "warn", "text": "Nội động từ không có tân ngữ và **không có dạng bị động**: The accident **occurred** (không phải was occurred). The price **rose** (không phải was risen)."}
+      ]
+    },
+    {
+      "heading": "Cách tìm động từ chính",
+      "body": [
+        {"t": "p", "text": "Mỗi mệnh đề có **đúng một** động từ chính đã chia. Việc đầu tiên khi đọc một câu Part 5 là xác định câu đã có động từ chính hay chưa."},
+        {"t": "formula", "text": "1 mệnh đề = 1 chủ ngữ + 1 động từ chính (đã chia)"},
+        {"t": "list", "items": [
+          "**Động từ chính** phải được chia: có thì (works, worked, will work, has worked), có trợ động từ hoặc động từ khuyết thiếu (can work, is working).",
+          "**to V, V-ing đứng một mình, V-ed/V3 đứng một mình** không phải là động từ chính. Chúng chỉ là danh từ, tính từ hoặc phần bổ nghĩa.",
+          "Bỏ qua các cụm chen giữa chủ ngữ và động từ: cụm giới từ (of the products), mệnh đề quan hệ (who joined last year), cụm phân từ (attached to this e-mail), cụm đồng vị đặt giữa hai dấu phẩy."
+        ]},
+        {"t": "example", "en": "The documents attached to this e-mail contain confidential information.", "vi": "Các tài liệu đính kèm trong thư này chứa thông tin mật.", "note": "attached là phân từ rút gọn (= which are attached); động từ chính là contain"},
+        {"t": "example", "en": "The manager of the two branches visits each store once a month.", "vi": "Người quản lý của hai chi nhánh ghé thăm mỗi cửa hàng một lần mỗi tháng.", "note": "chủ ngữ thật là the manager (số ít) nên động từ là visits; branches chỉ nằm trong cụm giới từ"},
+        {"t": "example", "en": "Hiring more staff will reduce the workload.", "vi": "Việc tuyển thêm nhân viên sẽ giảm khối lượng công việc.", "note": "Hiring more staff là chủ ngữ (V-ing); động từ chính là will reduce"},
+        {"t": "tip", "text": "Nếu câu **chưa có** động từ chính, chỗ trống phải là động từ đã chia — loại ngay to V và V-ing. Nếu câu **đã có** động từ chính và không có liên từ, chỗ trống không thể là một động từ đã chia nữa."}
+      ]
+    },
+    {
+      "heading": "Mệnh đề, liên từ và số lượng động từ",
+      "body": [
+        {"t": "p", "text": "Một câu có thể có nhiều mệnh đề, nhưng cứ thêm một mệnh đề thì phải có thêm một từ nối (liên từ hoặc đại từ quan hệ)."},
+        {"t": "formula", "text": "Số động từ chính = số liên từ / đại từ quan hệ + 1"},
+        {"t": "example", "en": "Because the shipment arrived late, the store postponed its opening.", "vi": "Vì lô hàng đến muộn nên cửa hàng đã hoãn khai trương.", "note": "1 liên từ (because) → 2 động từ chính: arrived, postponed"},
+        {"t": "example", "en": "The engineer who designed the bridge received an award.", "vi": "Kỹ sư thiết kế cây cầu đã nhận một giải thưởng.", "note": "1 đại từ quan hệ (who) → 2 động từ: designed, received"},
+        {"t": "table", "head": ["Loại từ nối", "Theo sau là", "Ví dụ"], "rows": [
+          ["Liên từ (because, although, when, if, while, once, unless)", "Mệnh đề S + V", "Although sales fell, profits rose."],
+          ["Giới từ (because of, despite, during, due to)", "Danh từ / V-ing", "Despite the delay, we finished on time."],
+          ["Trạng từ nối (however, therefore, moreover)", "Đứng giữa hai câu, không nối được hai mệnh đề trong một câu", "Sales fell. However, profits rose."]
+        ]},
+        {"t": "warn", "text": "Hai mệnh đề không thể đứng cạnh nhau chỉ bằng dấu phẩy. Sai: The printer broke, we called a technician. Đúng: The printer broke, **so** we called a technician."}
+      ]
+    },
+    {
+      "heading": "Vì sao chỗ trống cần danh từ, động từ, tính từ hay trạng từ?",
+      "body": [
+        {"t": "p", "text": "Mỗi từ loại có những vị trí cố định trong câu. Nhìn hai bên chỗ trống, bạn sẽ biết thành phần nào đang thiếu và từ loại nào lấp vào được."},
+        {"t": "table", "head": ["Thành phần thiếu", "Từ loại cần", "Dấu hiệu quanh chỗ trống", "Ví dụ"], "rows": [
+          ["Chủ ngữ / tân ngữ", "Danh từ", "Sau a/an/the, sau tính từ sở hữu (my, our, its), sau tính từ, sau giới từ, trước of", "The ___ of the system → installation"],
+          ["Động từ chính", "Động từ đã chia", "Sau chủ ngữ, câu chưa có động từ chia", "The team ___ the plan → approved"],
+          ["Bổ ngữ", "Tính từ (hoặc danh từ)", "Sau be/become/remain/seem; sau make/keep/find + tân ngữ", "The plan is ___ → practical"],
+          ["Bổ nghĩa cho danh từ", "Tính từ", "Giữa mạo từ và danh từ", "a ___ decision → wise"],
+          ["Bổ nghĩa cho động từ, tính từ, trạng từ, cả câu", "Trạng từ", "Câu đã đủ S + V + O; giữa trợ động từ và động từ chính; trước tính từ; đầu câu trước dấu phẩy", "Sales rose ___ → sharply"]
+        ]},
+        {"t": "example", "en": "The technician quickly repaired the printer.", "vi": "Kỹ thuật viên đã nhanh chóng sửa chiếc máy in.", "note": "câu đã đủ S + V + O, từ đứng giữa chủ ngữ và động từ chỉ có thể là trạng từ"},
+        {"t": "example", "en": "Reservation of the conference room is required in advance.", "vi": "Cần phải đặt trước phòng hội nghị.", "note": "trước of và đứng làm chủ ngữ của is → danh từ"},
+        {"t": "tip", "text": "Phép thử nhanh: che chỗ trống đi. Nếu câu vẫn đúng ngữ pháp → chỗ trống là thành phần bổ nghĩa, thường là **trạng từ** (hoặc tính từ nếu đứng ngay trước danh từ). Nếu câu bị thiếu → chỗ trống là S, V, O hoặc C."}
+      ]
+    },
+    {
+      "heading": "Chủ ngữ thật và sự hòa hợp chủ ngữ – động từ",
+      "body": [
+        {"t": "p", "text": "Động từ chia theo **danh từ chính** của chủ ngữ, không theo danh từ đứng gần nó nhất. Đề thi thường chèn một cụm dài vào giữa để đánh lừa."},
+        {"t": "formula", "text": "Danh từ chính + (cụm giới từ / mệnh đề quan hệ / cụm phân từ) + động từ chia theo danh từ chính"},
+        {"t": "example", "en": "The results of the customer survey were surprising.", "vi": "Kết quả của cuộc khảo sát khách hàng thật đáng ngạc nhiên.", "note": "danh từ chính results (số nhiều) → were"},
+        {"t": "example", "en": "The number of applicants has increased this year.", "vi": "Số lượng ứng viên đã tăng trong năm nay.", "note": "danh từ chính the number (số ít) → has"},
+        {"t": "example", "en": "Each of the managers is required to submit a report.", "vi": "Mỗi quản lý đều phải nộp một bản báo cáo.", "note": "each luôn đi với động từ số ít"},
+        {"t": "list", "items": [
+          "Chủ ngữ là V-ing, to V hoặc một mệnh đề → động từ số ít: **Meeting** clients **takes** time.",
+          "A and B → động từ số nhiều: The manager and her assistant **are** away.",
+          "There is / There are chia theo danh từ đứng sau: There **are** two openings."
+        ]}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Phân tích cấu trúc câu là kỹ năng dùng cho gần như mọi câu ngữ pháp ở Part 5 và Part 6. Với câu hỏi mà bốn phương án là bốn dạng của cùng một từ, bạn **không cần dịch cả câu**."},
+        {"t": "list", "items": [
+          "**Bước 1 – Nhìn phương án trước.** Nếu là các dạng của cùng một gốc từ → đây là câu hỏi cấu trúc, chỉ cần phân tích vị trí.",
+          "**Bước 2 – Tìm động từ chính.** Đếm liên từ và đại từ quan hệ để biết câu cần mấy động từ chia.",
+          "**Bước 3 – Gạch bỏ phần bổ nghĩa** (cụm giới từ, mệnh đề quan hệ, trạng từ) để thấy xương sống S + V + O/C.",
+          "**Bước 4 – Xác định thành phần còn thiếu** rồi chọn từ loại tương ứng: thiếu S/O → danh từ; thiếu V → động từ chia; thiếu C → tính từ; câu đã đủ → trạng từ.",
+          "**Bước 5 – Kiểm tra lại** sự hòa hợp số ít/số nhiều và nghĩa của câu."
+        ]},
+        {"t": "tip", "text": "Mục tiêu thời gian: khoảng 15–20 giây cho một câu hỏi từ loại. Thời gian tiết kiệm được ở Part 5 nên dành cho Part 7."},
+        {"t": "warn", "text": "Đừng chọn theo cảm giác 'nghe quen tai'. Các phương án sai luôn là những từ có nghĩa hợp với câu nhưng **sai từ loại** — chỉ phân tích vị trí mới loại được chúng."}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Câu thiếu động từ chính", "wrong": "The manager responsible for all overseas orders.", "right": "The manager is responsible for all overseas orders.", "why": "responsible là tính từ, không phải động từ. Câu phải có một động từ đã chia, ở đây là is."},
+    {"title": "Dùng V-ing hoặc to V làm động từ chính", "wrong": "The marketing team launching a new campaign next week.", "right": "The marketing team will launch a new campaign next week.", "why": "V-ing đứng một mình không phải là động từ đã chia. Muốn dùng V-ing phải có be: is launching."},
+    {"title": "Thừa động từ chính", "wrong": "The documents are left on the desk belong to Ms. Park.", "right": "The documents left on the desk belong to Ms. Park.", "why": "Câu không có liên từ nên chỉ được có một động từ chia là belong. left ở đây là phân từ rút gọn, bổ nghĩa cho documents."},
+    {"title": "Trạng từ sau động từ nối", "wrong": "The new assistant seems very reliably.", "right": "The new assistant seems very reliable.", "why": "Sau động từ nối seem cần tính từ làm bổ ngữ cho chủ ngữ, không dùng trạng từ."},
+    {"title": "Chia động từ theo danh từ đứng gần", "wrong": "The list of new employees are on your desk.", "right": "The list of new employees is on your desk.", "why": "Chủ ngữ chính là the list (số ít); employees chỉ nằm trong cụm giới từ of new employees."},
+    {"title": "Trạng từ làm bổ ngữ cho tân ngữ", "wrong": "Please keep the entrance clearly at all times.", "right": "Please keep the entrance clear at all times.", "why": "Mẫu keep + tân ngữ + tính từ: clear mô tả trạng thái của the entrance, không mô tả cách thực hiện hành động."},
+    {"title": "Hai mệnh đề không có liên từ", "wrong": "The printer broke down, we called a technician.", "right": "The printer broke down, so we called a technician.", "why": "Hai mệnh đề có hai động từ chia phải được nối bằng một liên từ; dấu phẩy không nối được hai mệnh đề."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "The marketing team ___ the new campaign next Monday.", "options": ["launching", "will launch", "to launch", "having launched"], "answer": 1, "explain": "Câu có chủ ngữ The marketing team nhưng chưa có động từ chính, nên cần một động từ đã chia: **will launch** (hợp với next Monday). launching, to launch và having launched đều không phải động từ đã chia nên không thể làm động từ chính."},
+    {"type": "mcq", "q": "The ___ of the new software took three weeks.", "options": ["install", "installed", "installation", "installs"], "answer": 2, "explain": "Chỗ trống đứng sau mạo từ The và trước of, làm chủ ngữ của took → cần danh từ **installation** (việc cài đặt). install và installs là động từ, installed là quá khứ/phân từ, không đứng được ở vị trí chủ ngữ sau The."},
+    {"type": "fill", "q": "The manager's ___ (decide) surprised everyone.", "answers": ["decision"], "explain": "Sau sở hữu cách The manager's cần một danh từ làm chủ ngữ của surprised → **decision** (quyết định). Động từ decide không thể đứng sau sở hữu cách."},
+    {"type": "mcq", "q": "Mr. Lee's presentation was very ___.", "options": ["inform", "information", "informatively", "informative"], "answer": 3, "explain": "Sau động từ nối was và trạng từ very cần tính từ làm bổ ngữ cho chủ ngữ → **informative** (nhiều thông tin bổ ích). Trạng từ informatively dễ gây nhầm nhưng trạng từ không làm bổ ngữ sau be; very cũng không đứng trước danh từ information."},
+    {"type": "order", "words": ["the", "approved", "director", "budget", "the"], "answers": ["The director approved the budget."], "explain": "Mẫu câu S + V + O: The director (chủ ngữ) + approved (động từ) + the budget (tân ngữ). Người phê duyệt là giám đốc, vật được phê duyệt là ngân sách."},
+    {"type": "mcq", "q": "The technician ___ repaired the printer in ten minutes.", "options": ["quickly", "quick", "quickness", "quicken"], "answer": 0, "explain": "Câu đã đủ chủ ngữ (The technician), động từ (repaired) và tân ngữ (the printer). Từ đứng giữa chủ ngữ và động từ để bổ nghĩa cho động từ phải là trạng từ **quickly**. Tính từ quick chỉ bổ nghĩa cho danh từ; quicken là động từ sẽ làm câu thừa động từ."},
+    {"type": "fill", "q": "Sales increased ___ (significant) last quarter.", "answers": ["significantly"], "explain": "increase ở đây là nội động từ, câu đã đủ S + V. Từ bổ nghĩa cho động từ increased phải là trạng từ **significantly** (một cách đáng kể), không dùng tính từ significant."},
+    {"type": "mcq", "q": "The documents ___ on the desk belong to Ms. Park.", "options": ["leave", "left", "are left", "leaves"], "answer": 1, "explain": "Câu đã có động từ chính belong và không có liên từ, nên chỗ trống không thể là động từ đã chia. **left** là quá khứ phân từ rút gọn từ which were left, bổ nghĩa cho The documents. Nếu điền are left, leave hay leaves thì câu có hai động từ chia mà không có từ nối."},
+    {"type": "error", "parts": ["The manager", "who joined us last year", "responsible for", "all overseas orders."], "answer": 2, "fix": "is responsible for", "explain": "who joined us last year chỉ là mệnh đề quan hệ bổ nghĩa cho The manager; mệnh đề chính chưa có động từ. responsible là tính từ nên phải thêm động từ nối: **is responsible for**."},
+    {"type": "mcq", "q": "Customers find the new checkout system very ___.", "options": ["convenience", "conveniently", "convenient", "conveniences"], "answer": 2, "explain": "Mẫu find + tân ngữ + tính từ (S + V + O + C): tính từ **convenient** mô tả tân ngữ the new checkout system. Trạng từ conveniently là bẫy vì đứng cuối câu, nhưng ở đây cần bổ ngữ cho tân ngữ chứ không phải bổ nghĩa cho động từ find; very cũng không đi với danh từ convenience."},
+    {"type": "fill", "q": "The company offers a wide ___ (select) of office furniture.", "answers": ["selection"], "explain": "Sau mạo từ a và tính từ wide, trước of cần danh từ → **selection**. Cụm a wide selection of = nhiều lựa chọn về..."},
+    {"type": "mcq", "q": "___ of the conference room is required two days in advance.", "options": ["Reservation", "Reserve", "Reserved", "Reserves"], "answer": 0, "explain": "Chỗ trống đứng trước of và làm chủ ngữ của is required → cần danh từ **Reservation** (việc đặt trước). Reserve và Reserves nếu hiểu là động từ thì câu sẽ có hai động từ chia và không có chủ ngữ; Reserved là phân từ, không làm chủ ngữ được."},
+    {"type": "order", "words": ["the", "the", "supplier", "sent", "us", "revised", "invoice"], "answers": ["The supplier sent us the revised invoice."], "explain": "Mẫu câu hai tân ngữ S + V + O (người) + O (vật): The supplier + sent + us + the revised invoice. Tính từ revised đứng trước danh từ invoice."},
+    {"type": "mcq", "q": "Because the shipment arrived late, the store ___ its grand opening.", "options": ["postponing", "to postpone", "postponement", "postponed"], "answer": 3, "explain": "Câu có một liên từ Because nên cần hai động từ chia. Mệnh đề phụ đã có arrived; mệnh đề chính the store ___ its grand opening còn thiếu động từ → **postponed**. postponing và to postpone không phải động từ đã chia; postponement là danh từ."},
+    {"type": "error", "parts": ["The number of applicants", "for the sales positions", "have increased", "sharply this year."], "answer": 2, "fix": "has increased", "explain": "Danh từ chính của chủ ngữ là The number (số ít); applicants và positions chỉ nằm trong các cụm giới từ. Vì vậy động từ phải là **has increased**."},
+    {"type": "mcq", "q": "The proposal submitted by the two engineers ___ careful review before approval.", "options": ["require", "requires", "requiring", "to require"], "answer": 1, "explain": "submitted by the two engineers là cụm phân từ bổ nghĩa cho The proposal, không phải động từ chính. Câu cần một động từ chia theo chủ ngữ số ít The proposal → **requires**. require là bẫy vì đứng ngay sau danh từ số nhiều engineers, nhưng engineers không phải là chủ ngữ."},
+    {"type": "fill", "q": "All employees must wear ___ (protect) equipment in the laboratory.", "answers": ["protective"], "explain": "Chỗ trống đứng trước danh từ equipment và sau động từ wear → cần tính từ bổ nghĩa cho danh từ: **protective** equipment (thiết bị bảo hộ)."},
+    {"type": "mcq", "q": "The board considers Mr. Sato's plan ___ enough to win new investors.", "options": ["attract", "attractively", "attraction", "attractive"], "answer": 3, "explain": "Mẫu consider + tân ngữ + tính từ: **attractive** là bổ ngữ cho tân ngữ Mr. Sato's plan, và tính từ đứng trước enough. Trạng từ attractively không làm bổ ngữ cho tân ngữ; động từ attract sẽ làm câu thừa động từ chia; danh từ attraction không đứng trước enough theo cách này."}
+  ]
+}

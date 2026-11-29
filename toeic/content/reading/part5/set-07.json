@@ -1,0 +1,112 @@
+{
+  "id": "r5-07",
+  "part": 5,
+  "title": "Bộ 7 · Trung bình",
+  "groups": [
+    {"questions": [{
+      "q": "___ the conference room is being painted, the weekly meeting will be held in the cafeteria.",
+      "options": ["Due to", "During", "Therefore", "Because"],
+      "answer": 3,
+      "explain": "Câu nói vì phòng họp đang được sơn nên cuộc họp hằng tuần sẽ tổ chức ở căng tin. Sau chỗ trống là mệnh đề đủ chủ ngữ - động từ (**the conference room is being painted**) nêu nguyên nhân, nên cần liên từ **Because**. **Due to** cùng nghĩa nhưng là giới từ, chỉ đi với danh từ (due to the painting work); **Therefore** là trạng từ đứng trước kết quả chứ không nối hai mệnh đề.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "Customer ___ has improved significantly since the company introduced its 24-hour help line.",
+      "options": ["satisfy", "satisfied", "satisfaction", "satisfactory"],
+      "answer": 2,
+      "explain": "Câu nói mức độ hài lòng của khách hàng đã cải thiện rõ rệt từ khi công ty mở đường dây hỗ trợ 24 giờ. Trước động từ **has improved** cần danh từ làm chủ ngữ; **customer satisfaction** (sự hài lòng của khách hàng) là danh từ ghép quen thuộc. **satisfactory** và **satisfied** là tính từ, đặt sau **Customer** thì câu không có danh từ chính hợp với động từ số ít **has**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The firm plans to ___ fifteen additional engineers to work on the bridge project.",
+      "options": ["recruit", "apply", "enroll", "resign"],
+      "answer": 0,
+      "explain": "Câu nói công ty dự định tuyển thêm mười lăm kỹ sư để làm dự án cây cầu. Tân ngữ là người (**engineers**) và mục đích là **to work on the project**, nên dùng **recruit** (tuyển dụng). **apply** là việc của ứng viên và cần **for**; **enroll** là ghi danh vào khóa học; **resign** là từ chức.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "The parking area behind the building is reserved exclusively ___ visitors and delivery vehicles.",
+      "options": ["to", "for", "by", "with"],
+      "answer": 1,
+      "explain": "Câu nói bãi đỗ xe phía sau tòa nhà chỉ dành riêng cho khách và xe giao hàng. **be reserved for** nghĩa là được dành riêng cho ai; trạng từ **exclusively** chen vào giữa nhưng không làm đổi giới từ. **by** sẽ chỉ người đã đặt chỗ (reserved by Mr. Lee), không phải đối tượng được dùng; **to** không đi với **reserved**.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The instructions were written so ___ that even first-time users could set up the device.",
+      "options": ["clearly", "clear", "clarity", "clearer"],
+      "answer": 0,
+      "explain": "Câu nói hướng dẫn được viết rõ ràng đến mức người dùng lần đầu cũng lắp đặt được thiết bị. Cấu trúc **so ... that** cần tính từ hoặc trạng từ; ở đây từ cần điền bổ nghĩa cho động từ **were written** nên phải là trạng từ **clearly**. **clear** là tính từ, không bổ nghĩa cho động từ; **clearer** là so sánh hơn, không dùng sau **so**.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Mr. Varga ___ for Pinnacle Consulting for ten years before he started his own firm.",
+      "options": ["works", "has worked", "is working", "had worked"],
+      "answer": 3,
+      "explain": "Câu nói ông Varga đã làm việc cho Pinnacle Consulting mười năm trước khi mở công ty riêng. Việc mở công ty (**started**) ở quá khứ, và việc làm mười năm diễn ra trước đó, nên dùng quá khứ hoàn thành: **had worked**. **has worked** (hiện tại hoàn thành) ngụ ý ông vẫn đang làm ở đó đến bây giờ, mâu thuẫn với **before he started his own firm**.",
+      "tag": "tense"
+    }]},
+    {"questions": [{
+      "q": "The directors reviewed several proposals and selected the ___ that required the smallest investment.",
+      "options": ["it", "them", "one", "other"],
+      "answer": 2,
+      "explain": "Câu nói ban giám đốc xem xét nhiều đề xuất và chọn đề xuất cần vốn đầu tư ít nhất. Sau **the** cần một đại từ thay cho danh từ đếm được số ít **proposal** đã nhắc đến: **the one that...** (cái mà...). **it** và **them** không đứng sau mạo từ **the**; **the other** nghĩa là cái còn lại trong hai cái, không hợp với **several**.",
+      "tag": "pronoun"
+    }]},
+    {"questions": [{
+      "q": "The discount coupon is ___ only at participating stores and cannot be exchanged for cash.",
+      "options": ["worthy", "valid", "exact", "actual"],
+      "answer": 1,
+      "explain": "Câu nói phiếu giảm giá chỉ có hiệu lực tại các cửa hàng tham gia chương trình và không đổi được thành tiền mặt. Với phiếu, vé, hộ chiếu, hợp đồng, tính từ chỉ 'còn hiệu lực, dùng được' là **valid**. **worthy** (xứng đáng) phải đi với **of**; **exact** (chính xác) và **actual** (thực tế) không nói về hiệu lực sử dụng.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Hartwell Motors has become one of the most ___ employers in the region.",
+      "options": ["attract", "attraction", "attractive", "attractively"],
+      "answer": 2,
+      "explain": "Câu nói Hartwell Motors đã trở thành một trong những nơi làm việc hấp dẫn nhất trong vùng. Chỗ trống nằm giữa **the most** và danh từ **employers**, tức so sánh nhất của tính từ: **the most attractive employers**. **attractively** là trạng từ nên không bổ nghĩa cho danh từ; **attraction** là danh từ, đặt trước **employers** không tạo thành cụm có nghĩa.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Employees who ___ in the mentoring program last year reported higher job satisfaction.",
+      "options": ["participated", "were participated", "participating", "participate"],
+      "answer": 0,
+      "explain": "Câu nói những nhân viên tham gia chương trình cố vấn năm ngoái cho biết họ hài lòng với công việc hơn. Sau **who** cần động từ chia thì; **last year** đòi quá khứ đơn, và **participate** là nội động từ nên không có dạng bị động: **participated**. **were participated** sai vì nội động từ không chia bị động; **participating** không đứng sau **who** làm động từ chính.",
+      "tag": "voice"
+    }]},
+    {"questions": [{
+      "q": "The hotel offers a free shuttle to the airport; ___, guests must reserve a seat in advance.",
+      "options": ["therefore", "however", "otherwise", "moreover"],
+      "answer": 1,
+      "explain": "Câu nói khách sạn có xe đưa đón miễn phí ra sân bay; tuy nhiên, khách phải đặt chỗ trước. Vế sau nêu một điều kiện hạn chế đối với ưu đãi ở vế trước, tức quan hệ tương phản, nên dùng **however**. **therefore** chỉ kết quả (có xe miễn phí không phải là lý do phải đặt trước); **moreover** bổ sung thêm một ưu điểm; **otherwise** nghĩa là nếu không thì.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The manager praised the team for completing the project two weeks ahead of ___.",
+      "options": ["date", "calendar", "period", "schedule"],
+      "answer": 3,
+      "explain": "Câu nói quản lý khen cả nhóm vì hoàn thành dự án sớm hơn kế hoạch hai tuần. **ahead of schedule** (sớm hơn kế hoạch) là cụm cố định, trái nghĩa với **behind schedule**. **date**, **calendar** và **period** đều liên quan đến thời gian nhưng không kết hợp với **ahead of** theo nghĩa này.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "Please submit your travel request at least two weeks prior ___ your departure date.",
+      "options": ["of", "to", "than", "from"],
+      "answer": 1,
+      "explain": "Câu yêu cầu nộp đề nghị đi công tác ít nhất hai tuần trước ngày khởi hành. **prior to** (trước) là cụm giới từ cố định, đồng nghĩa trang trọng của **before**. **than** là bẫy vì người học hay liên tưởng tới so sánh (earlier than), nhưng **prior** không phải dạng so sánh hơn và chỉ đi với **to**.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "The consultant's recommendations were ___ helpful in reducing the company's energy costs.",
+      "options": ["extremely", "extreme", "extremes", "extremity"],
+      "answer": 0,
+      "explain": "Câu nói các khuyến nghị của chuyên gia tư vấn cực kỳ hữu ích trong việc giảm chi phí năng lượng của công ty. Chỗ trống nằm giữa **were** và tính từ **helpful**, nên cần trạng từ chỉ mức độ: **extremely helpful**. **extreme** là tính từ, hai tính từ không bổ nghĩa cho nhau; **extremity** là danh từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Tickets for the charity concert can be ___ online or at the box office starting Monday.",
+      "options": ["afforded", "paid", "purchased", "spent"],
+      "answer": 2,
+      "explain": "Câu nói vé buổi hòa nhạc từ thiện có thể mua trực tuyến hoặc tại quầy vé từ thứ Hai. Chủ ngữ là **Tickets** và có nơi mua (**online or at the box office**), nên dùng **purchased** (được mua). **paid** cần **for** khi nói về món hàng (tickets can be paid for); **spent** đi với tiền hoặc thời gian; **afforded** nói về khả năng chi trả, không đi với nơi bán.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

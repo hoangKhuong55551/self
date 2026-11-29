@@ -1,0 +1,204 @@
+"""Nạp nội dung TOEIC từ các file JSON trong toeic/content (đọc một lần rồi giữ trong bộ nhớ)."""
+import json
+import re
+import unicodedata
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent / 'content'
+
+SECTIONS = {
+    'lc': {'title': 'Từ vựng Listening', 'short': 'LC', 'icon': 'bi-headphones',
+           'intro': 'Từ và cụm từ hay nghe thấy ở Part 1–4.'},
+    'rc': {'title': 'Từ vựng Reading', 'short': 'RC', 'icon': 'bi-book',
+           'intro': 'Từ và cụm từ hay gặp ở Part 5–7.'},
+    'topics': {'title': 'Từ vựng theo chủ đề', 'short': 'Chủ đề', 'icon': 'bi-grid-3x3-gap',
+               'intro': '30 chủ đề công sở – thương mại của bài thi TOEIC.'},
+}
+PARTS = {
+    1: {'area': 'listening', 'title': 'Mô tả hình', 'en': 'Photographs', 'icon': 'bi-image',
+        'intro': 'Nhìn hình, nghe 4 câu mô tả và chọn câu đúng nhất.'},
+    2: {'area': 'listening', 'title': 'Hỏi – đáp', 'en': 'Question–Response', 'icon': 'bi-chat-left-dots',
+        'intro': 'Nghe một câu hỏi và 3 câu đáp, chọn câu đáp phù hợp.'},
+    3: {'area': 'listening', 'title': 'Hội thoại ngắn', 'en': 'Conversations', 'icon': 'bi-people',
+        'intro': 'Nghe hội thoại 2–3 người và trả lời 3 câu hỏi.'},
+    4: {'area': 'listening', 'title': 'Bài nói ngắn', 'en': 'Talks', 'icon': 'bi-megaphone',
+        'intro': 'Nghe một người nói (thông báo, tin nhắn, quảng cáo…) và trả lời 3 câu hỏi.'},
+    5: {'area': 'reading', 'title': 'Hoàn thành câu', 'en': 'Incomplete Sentences', 'icon': 'bi-input-cursor-text',
+        'intro': 'Chọn từ hoặc cụm từ điền vào chỗ trống của câu.'},
+    6: {'area': 'reading', 'title': 'Hoàn thành đoạn văn', 'en': 'Text Completion', 'icon': 'bi-text-paragraph',
+        'intro': 'Điền 4 chỗ trống trong một văn bản, có một câu cần chèn cả câu.'},
+    7: {'area': 'reading', 'title': 'Đọc hiểu văn bản', 'en': 'Reading Comprehension', 'icon': 'bi-file-earmark-text',
+        'intro': 'Đọc 1–3 văn bản và trả lời các câu hỏi.'},
+}
+DOC_LABELS = {
+    'email': 'E-mail', 'letter': 'Thư', 'memo': 'Bản ghi nhớ', 'notice': 'Thông báo', 'article': 'Bài báo',
+    'ad': 'Quảng cáo', 'form': 'Biểu mẫu', 'chat': 'Tin nhắn', 'schedule': 'Lịch trình', 'review': 'Đánh giá',
+    'webpage': 'Trang web', 'invoice': 'Hóa đơn',
+}
+# Số câu mỗi phần của đề thi thật
+TEST_BLUEPRINT = {1: 6, 2: 25, 3: 39, 4: 30, 5: 30, 6: 16, 7: 54}
+
+
+def slugify(text):
+    text = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', text.lower()).strip('-')
+
+
+def _read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def _number(groups, start=1):
+    """Đánh số câu hỏi liên tục (n) trong một bộ/đề. Trả về số tiếp theo."""
+    n = start
+    for g in groups:
+        g['first'] = n
+        for q in g['questions']:
+            q['n'] = n
+            n += 1
+        g['last'] = n - 1
+    return n
+
+
+# ── Ngữ pháp ──────────────────────────────────────────────
+
+@lru_cache(maxsize=None)
+def grammar_lessons():
+    lessons = [_read(p) for p in sorted((ROOT / 'grammar').glob('*.json'))]
+    lessons.sort(key=lambda lesson: lesson['order'])
+    for lesson in lessons:
+        for section in lesson['sections']:      # trang bài học tự đánh số, bỏ số người soạn gõ sẵn
+            section['heading'] = re.sub(r'^\d+[.)]\s*', '', section['heading'])
+    return tuple(lessons)
+
+
+def grammar_lesson(lesson_id):
+    return next((lesson for lesson in grammar_lessons() if lesson['id'] == lesson_id), None)
+
+
+# ── Từ vựng ───────────────────────────────────────────────
+
+@lru_cache(maxsize=None)
+def vocab_topics():
+    topics = []
+    for section in SECTIONS:
+        files = sorted((ROOT / 'vocab' / section).glob('*.json'))
+        for topic in sorted((_read(p) for p in files), key=lambda t: t['order']):
+            topic['section'] = section
+            for word in topic['words']:
+                word['id'] = f"{topic['id']}:{slugify(word['w'])}"[:120]
+                word['topic_id'] = topic['id']
+            topics.append(topic)
+    return tuple(topics)
+
+
+def vocab_topic(topic_id):
+    return next((t for t in vocab_topics() if t['id'] == topic_id), None)
+
+
+def section_topics(section):
+    return [t for t in vocab_topics() if t['section'] == section]
+
+
+@lru_cache(maxsize=None)
+def word_index():
+    return {w['id']: w for t in vocab_topics() for w in t['words']}
+
+
+# ── Bộ luyện Nghe / Đọc ───────────────────────────────────
+
+@lru_cache(maxsize=None)
+def practice_sets():
+    sets = []
+    for area in ('listening', 'reading'):
+        for path in sorted((ROOT / area).glob('part*/*.json')):
+            data = _read(path)
+            data['area'] = area
+            _number(data['groups'])
+            data['count'] = sum(len(g['questions']) for g in data['groups'])
+            sets.append(data)
+    return tuple(sets)
+
+
+def practice_set(set_id):
+    return next((s for s in practice_sets() if s['id'] == set_id), None)
+
+
+def part_sets(part):
+    return [s for s in practice_sets() if s['part'] == part]
+
+
+# ── Chép chính tả ─────────────────────────────────────────
+
+@lru_cache(maxsize=None)
+def dictations():
+    return tuple(sorted((_read(p) for p in sorted((ROOT / 'dictation').glob('*.json'))), key=lambda d: d['level']))
+
+
+def dictation(dictation_id):
+    return next((d for d in dictations() if d['id'] == dictation_id), None)
+
+
+# ── Đề thi thử ────────────────────────────────────────────
+
+@lru_cache(maxsize=None)
+def tests():
+    result = []
+    for folder in sorted(p for p in (ROOT / 'tests').glob('*') if p.is_dir()):
+        parts, n = [], 1
+        for part in range(1, 8):
+            path = folder / f'part{part}.json'
+            if not path.exists():
+                continue
+            groups = _read(path)['groups']
+            for g in groups:
+                g['part'] = part
+            n = _number(groups, n)
+            parts.append({'part': part, 'groups': groups, 'count': sum(len(g['questions']) for g in groups),
+                          **PARTS[part]})
+        if not parts:
+            continue
+        number = int(re.sub(r'\D', '', folder.name) or 0)
+        result.append({
+            'id': folder.name, 'title': f'Đề thi thử số {number}', 'parts': parts, 'count': n - 1,
+            'listening': sum(p['count'] for p in parts if p['area'] == 'listening'),
+            'reading': sum(p['count'] for p in parts if p['area'] == 'reading'),
+            'full': all(next((p['count'] for p in parts if p['part'] == k), 0) == v
+                        for k, v in TEST_BLUEPRINT.items()),
+        })
+    return tuple(result)
+
+
+def test(test_id):
+    return next((t for t in tests() if t['id'] == test_id), None)
+
+
+def test_groups(exam):
+    return [g for p in exam['parts'] for g in p['groups']]
+
+
+# ── Dữ liệu gửi xuống trình duyệt ─────────────────────────
+
+def client_groups(groups, part=None, with_keys=True):
+    """Bản sao các group để nhúng vào trang. Đề thi (with_keys=False) không kèm đáp án."""
+    out = []
+    for g in groups:
+        item = {'part': g.get('part', part), 'first': g['first'], 'title': g.get('title', ''),
+                'image': g.get('image', ''), 'image_alt': g.get('image_alt', ''),
+                'audio': g.get('audio', []),
+                'docs': [{'kind': DOC_LABELS.get(d['kind'], d['kind']), 'title': d.get('title', ''), 'text': d['text']}
+                         for d in g.get('docs', [])],
+                'questions': []}
+        for q in g['questions']:
+            question = {'n': q['n'], 'q': q.get('q', ''), 'options': q['options']}
+            if with_keys:
+                question.update(answer=q['answer'], explain=q.get('explain', ''))
+            item['questions'].append(question)
+        out.append(item)
+    return out
+
+
+def clear_cache():
+    for fn in (grammar_lessons, vocab_topics, word_index, practice_sets, dictations, tests):
+        fn.cache_clear()

@@ -1,0 +1,481 @@
+{
+  "part": 3,
+  "groups": [
+    {
+      "title": "Đổi máy xay sinh tố bị lỗi",
+      "audio": [
+        {"s": "W", "text": "Hi, I bought this blender here last weekend, but the lid doesn't close properly. It leaks every time I use it."},
+        {"s": "M", "text": "I'm sorry about that. Do you have your receipt with you?"},
+        {"s": "W", "text": "Yes, here it is. I'd prefer to exchange it for the same model rather than get my money back."},
+        {"s": "M", "text": "Let me check. Unfortunately, we've sold out of that model. We're getting more in on Friday, though."},
+        {"s": "W", "text": "Oh, I see. I really need one before then. I'm hosting a brunch on Thursday."},
+        {"s": "M", "text": "In that case, our Elm Street branch has several in stock. I can call and ask them to set one aside for you."},
+        {"s": "W", "text": "That would be great. Thank you."}
+      ],
+      "questions": [
+        {
+          "q": "What problem does the woman mention?",
+          "options": ["An appliance will not turn on", "A part does not fit correctly", "A receipt has been lost", "A price was marked incorrectly"],
+          "answer": 1,
+          "explain": "Người phụ nữ nói: “…the lid doesn't close properly. It leaks every time I use it.” Nắp (“lid”) là một bộ phận (“a part”) của máy, “doesn't close properly” = “does not fit correctly”. Bẫy: “An appliance will not turn on” – máy vẫn chạy được, chỉ bị rò nước; “A receipt has been lost” ngược với bài vì cô ấy đưa hóa đơn ra ngay (“Yes, here it is”).",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the man say about the blender model?",
+          "options": ["It has been discontinued", "It is on sale until Friday", "It comes with a one-year warranty", "It is currently unavailable at the store"],
+          "answer": 3,
+          "explain": "“Unfortunately, we've sold out of that model.” “Sold out” = bán hết = “currently unavailable at the store”. Bẫy: “It has been discontinued” (ngừng sản xuất) sai vì cửa hàng sẽ nhập thêm: “We're getting more in on Friday”; “on sale until Friday” mượn từ “Friday” nhưng thứ Sáu là ngày hàng về, không phải ngày hết giảm giá.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the man offer to do?",
+          "options": ["Contact another location", "Give the woman a full refund", "Deliver an item on Thursday", "Repair a damaged lid"],
+          "answer": 0,
+          "explain": "“…our Elm Street branch has several in stock. I can call and ask them to set one aside for you.” Gọi cho chi nhánh Elm Street = “contact another location”; “set aside” = để dành riêng. Bẫy: “Give the woman a full refund” – cô ấy đã nói muốn đổi máy “rather than get my money back”; “Thursday” là ngày cô ấy đãi tiệc, không ai nói đến chuyện giao hàng.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Nhận xe thuê tại quầy",
+      "audio": [
+        {"s": "M", "text": "Good afternoon. I have a reservation for a compact car under the name Felix Brandt."},
+        {"s": "W", "text": "Welcome, Mr. Brandt. Let me see. I'm afraid we have no compact cars left right now, so I've upgraded you to a midsize sedan at no extra charge."},
+        {"s": "M", "text": "Oh, that's nice. Does it come with a navigation system? I'm driving out to a client's factory in Harwick, and I don't know the area."},
+        {"s": "W", "text": "It does. I just need to see your driver's license, and then please sign here."},
+        {"s": "M", "text": "Here you go. And where do I return the car on Sunday?"},
+        {"s": "W", "text": "Bring it back to this lot by six p.m. One more thing: please fill the tank before you return it, or there'll be a refueling fee."}
+      ],
+      "questions": [
+        {
+          "q": "Where most likely are the speakers?",
+          "options": ["At an auto repair shop", "At a parking garage", "At a car rental agency", "At a car dealership"],
+          "answer": 2,
+          "explain": "Người đàn ông có “a reservation for a compact car”, được “upgraded… to a midsize sedan”, và hỏi “where do I return the car on Sunday?” – đặt trước, nâng hạng, trả xe là các bước của việc thuê xe, nên họ đang ở “a car rental agency”. Bẫy: “a car dealership” (đại lý bán xe) không cho trả xe vào Chủ nhật; “a parking garage” bám vào từ “lot”.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why is the man traveling to Harwick?",
+          "options": ["To visit a client's facility", "To attend a trade fair", "To return a vehicle", "To interview for a job"],
+          "answer": 0,
+          "explain": "“I'm driving out to a client's factory in Harwick…” “Factory” (nhà máy) được khái quát thành “facility” (cơ sở). Bẫy: “To return a vehicle” – xe được trả tại chính bãi này (“Bring it back to this lot”), không phải ở Harwick.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman remind the man to do?",
+          "options": ["Pay a fee for the upgrade", "Renew his driver's license", "Park in a different lot", "Put fuel in the car before bringing it back"],
+          "answer": 3,
+          "explain": "“…please fill the tank before you return it, or there'll be a refueling fee.” “Fill the tank” = đổ đầy bình = “put fuel in the car”; “return” = “bring back”. Bẫy: “Pay a fee for the upgrade” – xe được nâng hạng “at no extra charge”; khoản phí duy nhất được nhắc là “refueling fee”, và chỉ bị tính nếu không đổ xăng.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Xem căn hộ cho thuê",
+      "audio": [
+        {"s": "W", "text": "So this is the two-bedroom unit I mentioned on the phone. As you can see, the kitchen was completely remodeled last year."},
+        {"s": "M", "text": "It looks great, and there's plenty of natural light. How far is it to the nearest subway station?"},
+        {"s": "W", "text": "Just a five-minute walk. And there's a supermarket right across the street."},
+        {"s": "M", "text": "That's convenient. The only thing is, the rent is a bit more than I was planning to spend."},
+        {"s": "W", "text": "Well, if you sign a two-year lease instead of one, the owner will take fifty dollars off the monthly rent."},
+        {"s": "M", "text": "Hmm, that's worth considering. Could I see the lease before I decide?"},
+        {"s": "W", "text": "Of course. I'll e-mail you a copy this afternoon."}
+      ],
+      "questions": [
+        {
+          "q": "Who most likely is the woman?",
+          "options": ["An interior designer", "A real estate agent", "A building contractor", "A supermarket manager"],
+          "answer": 1,
+          "explain": "Người phụ nữ dẫn khách xem “the two-bedroom unit”, nói về tiền thuê, hợp đồng (“lease”) và thay mặt chủ nhà (“the owner will take fifty dollars off”) – đó là việc của nhân viên môi giới nhà đất. Bẫy: “A building contractor” bám vào chi tiết “the kitchen was completely remodeled”, nhưng cô ấy chỉ giới thiệu căn bếp chứ không phải người thi công.",
+          "tag": "inference"
+        },
+        {
+          "q": "What is the man concerned about?",
+          "options": ["The distance to public transportation", "The size of the kitchen", "The monthly cost", "The lack of natural light"],
+          "answer": 2,
+          "explain": "“The only thing is, the rent is a bit more than I was planning to spend.” “The only thing is…” báo hiệu điều duy nhất khiến anh ấy băn khoăn: tiền thuê = “the monthly cost”. Bẫy: “The distance to public transportation” – anh có hỏi về ga tàu điện ngầm, nhưng được biết chỉ “a five-minute walk” và khen “That's convenient”; ánh sáng thì anh khen là “plenty”.",
+          "tag": "detail"
+        },
+        {
+          "q": "According to the woman, how can the man pay less?",
+          "options": ["By agreeing to a longer contract", "By paying several months in advance", "By moving in immediately", "By sharing the unit with a roommate"],
+          "answer": 0,
+          "explain": "“…if you sign a two-year lease instead of one, the owner will take fifty dollars off the monthly rent.” “Lease” = “contract”, hai năm thay vì một năm = “a longer contract”; “take… off” = giảm giá. Bẫy: “paying several months in advance” là cách giảm giá thường gặp ngoài đời nhưng bài không hề nhắc tới.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Ngày đầu đi làm của nhân viên mới",
+      "audio": [
+        {"s": "W", "text": "Good morning, Daniel, and welcome to Corvin Logistics. I'm Priya Nair, the office manager."},
+        {"s": "M", "text": "Thanks, Ms. Nair. I'm excited to get started."},
+        {"s": "W", "text": "Your desk is over here, next to the planning team. I'm afraid your security badge isn't ready yet. The card printer broke down yesterday, so for today, just sign in at the front desk. Oh, here's Tomas from technical support."},
+        {"s": "M2", "text": "Hi, Daniel. Your laptop is all set up and waiting on your desk."},
+        {"s": "M", "text": "Great. Will I be able to access the shipping database right away?"},
+        {"s": "M2", "text": "Not until you've completed the online training course. It takes about two hours."},
+        {"s": "W", "text": "You can do that this morning. Then at one o'clock, I'll take you to lunch with the rest of the team."}
+      ],
+      "questions": [
+        {
+          "q": "Why has Daniel not received a security badge?",
+          "options": ["He has not submitted a photograph", "The front desk is closed today", "He is a temporary employee", "Some equipment is out of order"],
+          "answer": 3,
+          "explain": "“I'm afraid your security badge isn't ready yet. The card printer broke down yesterday…” “Card printer” = “some equipment”, “broke down” = “is out of order” (bị hỏng). Bẫy: “The front desk is closed today” dùng lại “front desk”, nhưng quầy lễ tân vẫn mở – Daniel được bảo ra đó ký tên (“just sign in at the front desk”).",
+          "tag": "detail"
+        },
+        {
+          "q": "According to Tomas, what must Daniel do before he can use a database?",
+          "options": ["Install some software", "Complete some training", "Sign a form at the front desk", "Meet the planning team"],
+          "answer": 1,
+          "explain": "Daniel hỏi có vào được “the shipping database” ngay không, Tomas đáp: “Not until you've completed the online training course.” “Not until…” = phải xong việc đó trước; “online training course” = “some training”. Bẫy: “Sign a form at the front desk” lẫn với việc ký tên ở quầy lễ tân vì chưa có thẻ – chuyện đó không liên quan đến cơ sở dữ liệu.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will Daniel most likely do at one o'clock?",
+          "options": ["Have a meal with coworkers", "Attend a safety briefing", "Pick up a laptop", "Begin an online course"],
+          "answer": 0,
+          "explain": "“Then at one o'clock, I'll take you to lunch with the rest of the team.” “Lunch” = “a meal”, “the rest of the team” = “coworkers”. Bẫy: “Begin an online course” – khóa học được làm “this morning”, trước bữa trưa; “Pick up a laptop” – máy đã được cài xong và để sẵn trên bàn.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Hạn nộp bài viết cho tạp chí",
+      "audio": [
+        {"s": "M", "text": "Lena, how's the article on the Hartwell Bridge restoration coming along? This month's issue goes to print next Wednesday."},
+        {"s": "W", "text": "I've written most of it, but I'm still waiting to interview the chief engineer. She's been at a site out of town all week."},
+        {"s": "M", "text": "Hmm. The piece won't be complete without her comments. When is she back?"},
+        {"s": "W", "text": "Monday morning. I could talk to her then and have the final draft to you by Tuesday noon."},
+        {"s": "M", "text": "That only leaves me half a day to edit it."},
+        {"s": "W", "text": "I know. I'll send you the sections that are already finished today, so you can start on those now."},
+        {"s": "M", "text": "All right, that would help. And don't forget we need photographs of the bridge, too."},
+        {"s": "W", "text": "Already taken care of. Marco shot some yesterday."}
+      ],
+      "questions": [
+        {
+          "q": "Where do the speakers most likely work?",
+          "options": ["At an engineering firm", "At a photography studio", "At a magazine publisher", "At a construction company"],
+          "answer": 2,
+          "explain": "Họ nói về “the article”, “This month's issue goes to print next Wednesday”, “the final draft”, “edit it” – bài viết, số báo tháng, đem in, biên tập đều là công việc của một tòa soạn tạp chí. Bẫy: “an engineering firm” và “a construction company” bám vào đề tài của bài báo (trùng tu cầu, “chief engineer”) – đó là người được phỏng vấn, không phải nơi hai người làm việc.",
+          "tag": "inference"
+        },
+        {
+          "q": "Why does the man say, \"That only leaves me half a day to edit it\"?",
+          "options": ["To express concern about a tight schedule", "To explain why he cannot attend an interview", "To suggest shortening an article", "To ask the woman to do the editing herself"],
+          "answer": 0,
+          "explain": "Người phụ nữ hẹn nộp bản cuối “by Tuesday noon”, trong khi báo đem in vào thứ Tư. Câu “That only leaves me half a day…” – chữ “only” cho thấy ông lo thời gian biên tập quá gấp. Cô đáp “I know” và đưa ra giải pháp gửi trước các phần đã xong, chứng tỏ cô hiểu đó là một lời lo ngại. Bẫy: “ask the woman to do the editing herself” – ông vẫn sẽ tự biên tập (“you can start on those now” – “that would help”).",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the woman say she will do today?",
+          "options": ["Interview an engineer", "Take some photographs", "Visit a construction site", "Send part of a document"],
+          "answer": 3,
+          "explain": "“I'll send you the sections that are already finished today…” “The sections that are already finished” = những phần đã viết xong = “part of a document”. Bẫy: “Interview an engineer” – việc này phải đợi đến “Monday morning”; “Take some photographs” – ảnh đã có rồi (“Marco shot some yesterday”).",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Nhà cung cấp bột mì tăng giá",
+      "audio": [
+        {"s": "W", "text": "Hello, Mr. Okafor. It's Dana from Sunrise Bakery. I just received your new price list, and I see the organic flour has gone up by fifteen percent."},
+        {"s": "M", "text": "Yes, I'm sorry about that. Last year's wheat harvest was poor, so our own costs have risen sharply."},
+        {"s": "W", "text": "I understand, but we've been ordering from you for six years."},
+        {"s": "M", "text": "You have, and we value that. Let me see what I can do. If you were willing to increase your order to forty bags a month, I could keep you at the old price."},
+        {"s": "W", "text": "Forty? We use about thirty now. But we are opening a second shop in March."},
+        {"s": "M", "text": "Then this might work out well for both of us. Shall I send over a revised agreement?"},
+        {"s": "W", "text": "Please do. I'll go over it with my business partner tonight."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the woman calling?",
+          "options": ["To report a late delivery", "To discuss a price increase", "To place her first order", "To cancel an agreement"],
+          "answer": 1,
+          "explain": "“I just received your new price list, and I see the organic flour has gone up by fifteen percent.” “Has gone up” = “a price increase”. Bẫy: “To cancel an agreement” – cô không hủy mà cuối cùng còn nhờ gửi “a revised agreement”; “To place her first order” ngược với việc tiệm đã đặt hàng suốt sáu năm.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the woman say, \"we've been ordering from you for six years\"?",
+          "options": ["To correct an error in a record", "To explain why she needs more flour", "To imply that she deserves better terms", "To thank the man for his reliable service"],
+          "answer": 2,
+          "explain": "Câu nói đi sau “I understand, but…” – tức là cô chưa chấp nhận mức giá mới và nhắc mình là khách lâu năm để mong được ưu đãi. Người đàn ông hiểu đúng ý: “we value that. Let me see what I can do”, rồi đề nghị giữ giá cũ. Vậy mục đích là “imply that she deserves better terms”. Bẫy: “thank the man for his reliable service” – ngữ cảnh là mặc cả chứ không phải cảm ơn.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the woman say will happen in March?",
+          "options": ["A harvest will begin", "A contract will expire", "A price list will be updated", "Her business will expand"],
+          "answer": 3,
+          "explain": "“But we are opening a second shop in March.” Mở thêm cửa hàng thứ hai = “her business will expand”. Bẫy: “A price list will be updated” – bảng giá mới đã được gửi rồi (“I just received your new price list”); “A harvest will begin” mượn từ “harvest”, nhưng vụ mùa được nhắc là của năm ngoái.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Chuẩn bị đón đoàn kiểm tra an toàn",
+      "audio": [
+        {"s": "M", "text": "Sofia, the safety inspectors are coming on the twelfth, which is earlier than we expected. Is the production floor ready?"},
+        {"s": "W", "text": "Mostly. We've replaced the worn floor markings and tested all the emergency stop buttons. But two of the fire extinguishers near the packaging line are past their inspection date."},
+        {"s": "M", "text": "That needs to be fixed right away. Can maintenance take care of it?"},
+        {"s": "W", "text": "They're not certified to do that. We have to use an outside service, and the earliest appointment is the tenth."},
+        {"s": "M", "text": "That's cutting it close, but go ahead and book it. What about the training records?"},
+        {"s": "W", "text": "Three night-shift workers still haven't taken the forklift refresher course. I've scheduled them for tomorrow."},
+        {"s": "M", "text": "Good. Send me an updated checklist once that's done."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers preparing for?",
+          "options": ["A product launch", "A fire drill", "A staff training day", "A visit from inspectors"],
+          "answer": 3,
+          "explain": "Câu mở đầu: “…the safety inspectors are coming on the twelfth… Is the production floor ready?” – mọi việc trong bài đều nhằm sẵn sàng cho đợt kiểm tra. Bẫy: “A fire drill” bám vào “fire extinguishers” và “emergency stop buttons”; “A staff training day” bám vào “training records” và khóa học xe nâng – đó chỉ là các hạng mục cần hoàn tất trước khi thanh tra đến.",
+          "tag": "gist"
+        },
+        {
+          "q": "What problem does the woman mention?",
+          "options": ["Some safety equipment is overdue for a check", "Some floor markings have worn away", "The maintenance team is short of staff", "An emergency button failed a test"],
+          "answer": 0,
+          "explain": "“But two of the fire extinguishers near the packaging line are past their inspection date.” Bình chữa cháy = “safety equipment”; “past their inspection date” = quá hạn kiểm định = “overdue for a check”. Bẫy: “Some floor markings have worn away” – vạch sàn mòn đã được thay rồi (“We've replaced the worn floor markings”); nút dừng khẩn cấp đã được thử xong, không có nút nào hỏng; đội bảo trì không thiếu người mà “not certified”.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the man ask the woman to send?",
+          "options": ["A training certificate", "An invoice from a service company", "A revised list", "A night-shift schedule"],
+          "answer": 2,
+          "explain": "“Send me an updated checklist once that's done.” “Updated” = “revised”, “checklist” = “list”. Bẫy: “A night-shift schedule” bám vào “night-shift workers” – họ chỉ được xếp lịch học lại khóa xe nâng; “An invoice from a service company” bám vào “outside service”, nhưng không ai nhắc đến hóa đơn.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Chọn địa điểm ra mắt sản phẩm",
+      "audio": [
+        {"s": "W", "text": "OK, we need to settle on a venue for the smartwatch launch. Irene, you visited both places yesterday, didn't you?"},
+        {"s": "W2", "text": "I did. The Grand Aster Hotel ballroom is elegant, but it's forty minutes from downtown. The Dockside Gallery is central and has a more modern feel, though it only holds a hundred and fifty people."},
+        {"s": "M", "text": "We've already invited a hundred and eighty journalists and retailers."},
+        {"s": "W2", "text": "Right, but not everyone will accept. Last year, about seventy percent of the people we invited showed up."},
+        {"s": "W", "text": "That would put us well under the limit. And the gallery suits the product better. Jun, can you find out whether they can set up a stage for the demonstration?"},
+        {"s": "M", "text": "Sure. I'll call their events coordinator before lunch."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers mainly discussing?",
+          "options": ["How to redesign a product", "Where to hold an event", "Whom to hire as a coordinator", "When to release a smartwatch"],
+          "answer": 1,
+          "explain": "Câu mở đầu nêu chủ đề: “we need to settle on a venue for the smartwatch launch.” “Venue” = địa điểm tổ chức, “launch” = sự kiện ra mắt, nên họ bàn “where to hold an event”. Bẫy: “When to release a smartwatch” – bài không hề bàn ngày ra mắt; “Whom to hire as a coordinator” bám vào “events coordinator”, người của phòng trưng bày mà Jun sẽ gọi.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the man say, \"We've already invited a hundred and eighty journalists and retailers\"?",
+          "options": ["To report that a task has been completed", "To propose sending more invitations", "To explain why a budget was exceeded", "To raise a concern about the size of a space"],
+          "answer": 3,
+          "explain": "Ngay trước đó Irene nói phòng trưng bày “only holds a hundred and fifty people”. Người đàn ông nêu con số 180 khách mời – lớn hơn sức chứa 150 – để cảnh báo chỗ đó có thể không đủ chỗ. Irene hiểu đúng như vậy nên đáp: “Right, but not everyone will accept.” Bẫy: “report that a task has been completed” – nghe riêng câu này thì giống báo cáo công việc, nhưng trong ngữ cảnh nó là lời phản biện về sức chứa.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the first woman ask the man to find out?",
+          "options": ["How many guests have replied so far", "How far the hotel is from downtown", "Whether a platform can be installed", "Whether a coordinator can join them for lunch"],
+          "answer": 2,
+          "explain": "“Jun, can you find out whether they can set up a stage for the demonstration?” “Stage” (sân khấu) = “platform”, “set up” = “install”. Bẫy: “How many guests have replied so far” – họ chỉ ước tính theo tỉ lệ năm ngoái, không ai nhờ đếm số người trả lời; “lunch” chỉ là mốc thời gian Jun sẽ gọi điện (“before lunch”).",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Mở tài khoản doanh nghiệp ở ngân hàng",
+      "audio": [
+        {"s": "M", "text": "Hi, I recently started a small catering company, and I'd like to open a business account."},
+        {"s": "W", "text": "Congratulations. We have two types. The Basic account has no monthly fee, but it's limited to fifty transactions a month. The Premier account costs twelve dollars a month, with unlimited transactions."},
+        {"s": "M", "text": "I pay a lot of suppliers, so I'd probably go over fifty. I'll take the Premier."},
+        {"s": "W", "text": "Good choice. I'll need your business registration certificate and a photo ID."},
+        {"s": "M", "text": "I have my ID, but the certificate is at my office. Can I bring it by later?"},
+        {"s": "W", "text": "You can, or you could upload a scan through our Web site, and I'll finish the application without another visit."},
+        {"s": "M", "text": "That's easier. I'll do that this evening."}
+      ],
+      "questions": [
+        {
+          "q": "What kind of business does the man own?",
+          "options": ["A food service business", "An accounting firm", "A delivery company", "A Web design studio"],
+          "answer": 0,
+          "explain": "“I recently started a small catering company…” “Catering” = dịch vụ nấu và phục vụ tiệc, thuộc ngành “food service”. Bẫy: “An accounting firm” bám vào từ “account” (tài khoản) lặp lại nhiều lần; “A Web design studio” bám vào “Web site” – đó là trang của ngân hàng.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why does the man choose the Premier account?",
+          "options": ["It has no monthly fee", "It offers a higher interest rate", "He expects to exceed a transaction limit", "He wants to avoid visiting the bank"],
+          "answer": 2,
+          "explain": "“I pay a lot of suppliers, so I'd probably go over fifty. I'll take the Premier.” Tài khoản Basic chỉ cho năm mươi giao dịch mỗi tháng; “go over fifty” = “exceed a transaction limit”. Bẫy: “It has no monthly fee” là đặc điểm của tài khoản Basic – Premier tốn “twelve dollars a month”; nghe lẫn hai loại tài khoản là sai ngay.",
+          "tag": "detail"
+        },
+        {
+          "q": "What will the man most likely do this evening?",
+          "options": ["Return to the bank", "Submit a document online", "Call some suppliers", "Renew a business registration"],
+          "answer": 1,
+          "explain": "Nhân viên gợi ý: “you could upload a scan through our Web site”, và anh ấy đáp: “That's easier. I'll do that this evening.” “Upload a scan through our Web site” = “submit a document online”. Bẫy: “Return to the bank” là phương án anh nêu lúc đầu (“Can I bring it by later?”) nhưng đã bỏ khi biết có cách dễ hơn – “without another visit”.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Báo cáo chi phí công tác thiếu hóa đơn",
+      "audio": [
+        {"s": "W", "text": "Hi, Anton. It's Mei from accounting. I'm calling about the expense report you submitted for your trip to Rotterdam."},
+        {"s": "M", "text": "Oh, is something wrong? I thought I'd included everything."},
+        {"s": "W", "text": "Most of it is fine, but there's a taxi fare of ninety euros with no receipt attached. We can't reimburse anything over fifty euros without one."},
+        {"s": "M", "text": "Oh, that was the ride from the airport to the client's warehouse. I paid cash, and the driver didn't have a receipt book."},
+        {"s": "W", "text": "I see. In that case, you can fill out a missing-receipt form and have your department head sign it."},
+        {"s": "M", "text": "Ms. Reyes is at a conference until Thursday."},
+        {"s": "W", "text": "That's all right. The payroll deadline isn't until the twentieth, so there's still time. You'll find the form on the staff intranet, under Finance."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the woman calling?",
+          "options": ["To approve a travel request", "To announce a new reimbursement policy", "To confirm the dates of a trip", "To point out that some paperwork is missing"],
+          "answer": 3,
+          "explain": "“…there's a taxi fare of ninety euros with no receipt attached.” Thiếu hóa đơn kèm theo = “some paperwork is missing”. Bẫy: “To announce a new reimbursement policy” – cô có nhắc quy định (“We can't reimburse anything over fifty euros without one”) nhưng chỉ để giải thích vì sao khoản taxi chưa được duyệt, không phải gọi để công bố chính sách mới.",
+          "tag": "gist"
+        },
+        {
+          "q": "Why does the man say, \"Ms. Reyes is at a conference until Thursday\"?",
+          "options": ["To explain who took the taxi with him", "To indicate that a signature cannot be obtained right away", "To suggest postponing a business trip", "To ask the woman to attend an event"],
+          "answer": 1,
+          "explain": "Ngay trước đó người phụ nữ bảo anh điền mẫu đơn và “have your department head sign it”. Anh đáp rằng cô Reyes – trưởng bộ phận – đi hội nghị đến thứ Năm, tức là chưa thể xin chữ ký ngay và anh lo bị trễ. Người phụ nữ hiểu đúng ý nên trấn an: “That's all right… there's still time.” Bẫy: “explain who took the taxi with him” – cô Reyes không liên quan gì đến chuyến taxi.",
+          "tag": "intention"
+        },
+        {
+          "q": "Where can the man find a form?",
+          "options": ["On an internal Web site", "At the accounting office", "In an e-mail attachment", "At a client's warehouse"],
+          "answer": 0,
+          "explain": "“You'll find the form on the staff intranet, under Finance.” “Intranet” = mạng nội bộ của công ty = “an internal Web site”. Bẫy: “At the accounting office” – người gọi làm ở phòng kế toán nhưng mẫu đơn nằm trên mạng; “In an e-mail attachment” bám vào từ “attached” (hóa đơn không được đính kèm).",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Thợ sửa máy tìm văn phòng trong tòa nhà",
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Marlowe Tower — Directory",
+          "text": "Floor | Tenant\n2 | Pinecrest Dental Clinic\n3 | Halden & Voss Law Office\n4 | Brightline Travel\n5 | Tessaro Design Studio"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Good morning. I'm from Kestrel Office Machines. I'm here to repair a photocopier for Tessaro Design Studio."},
+        {"s": "W", "text": "Oh, yes. Normally you'd go straight up to their floor, but it's being repainted this week. They've moved temporarily into the vacant suite beside the law office."},
+        {"s": "M", "text": "I see. Is the copier there, too?"},
+        {"s": "W", "text": "Yes, they took all their equipment with them. You'll need a visitor pass for the elevator, so could you write your name and company in this logbook?"},
+        {"s": "M", "text": "Sure. There you go. By the way, my van is in the loading zone out front. Is that OK?"},
+        {"s": "W", "text": "Only for thirty minutes, I'm afraid. There's a visitor lot behind the building. It's free if I stamp your ticket."},
+        {"s": "M", "text": "Then I'll move it first. This job will take at least an hour."}
+      ],
+      "questions": [
+        {
+          "q": "What is the purpose of the man's visit?",
+          "options": ["To paint an office", "To deliver some furniture", "To fix a machine", "To consult a lawyer"],
+          "answer": 2,
+          "explain": "“I'm here to repair a photocopier for Tessaro Design Studio.” “Repair” = “fix”, “photocopier” = “a machine”. Bẫy: “To paint an office” bám vào “it's being repainted this week” – việc sơn lại là lý do văn phòng phải dời chỗ, không phải việc của người đàn ông; “To consult a lawyer” bám vào “the law office”.",
+          "tag": "gist"
+        },
+        {
+          "q": "Look at the graphic. Which floor will the man most likely go to?",
+          "options": ["Floor 2", "Floor 3", "Floor 4", "Floor 5"],
+          "answer": 1,
+          "explain": "Lễ tân nói tầng của Tessaro đang được sơn lại và “They've moved temporarily into the vacant suite beside the law office.” Máy photocopy cũng ở đó (“they took all their equipment with them”). Theo bảng chỉ dẫn, văn phòng luật Halden & Voss ở tầng 3, nên người thợ sẽ lên tầng 3. Bẫy: “Floor 5” là tầng ghi tên Tessaro Design Studio trên bảng – ai chỉ dò tên công ty mà không nghe đoạn “moved temporarily” sẽ chọn sai.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the man say he will do first?",
+          "options": ["Move his vehicle", "Sign a logbook", "Call his company", "Pay for parking"],
+          "answer": 0,
+          "explain": "Khi biết chỉ được đỗ ở khu bốc dỡ hàng ba mươi phút, anh nói: “Then I'll move it first. This job will take at least an hour.” “It” là “my van” = “his vehicle”. Bẫy: “Sign a logbook” – anh đã ký xong trước đó (“Sure. There you go.”); “Pay for parking” – bãi đỗ cho khách miễn phí nếu được đóng dấu vé (“It's free if I stamp your ticket”).",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Thắc mắc về hóa đơn chăm sóc sân vườn",
+      "docs": [
+        {
+          "kind": "invoice",
+          "title": "Verdant Grounds — Invoice 5521",
+          "text": "Service | Amount\nLawn mowing (4 visits) | $240\nHedge trimming | $85\nFlower bed planting | $130\nTree removal | $310\nTotal | $765"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Hello, this is Gloria Santos at Hillview Medical Center. I'm looking at the invoice you sent for October, and I think there's a mistake."},
+        {"s": "M", "text": "Oh? Let me bring it up on my screen. What seems to be wrong?"},
+        {"s": "W", "text": "Well, your crew mowed the lawn every week and trimmed the hedges, and they took out that dead tree by the parking lot. But they never put in the new flowers by the entrance. The soil was too wet that day."},
+        {"s": "M", "text": "You're right. That job was postponed, and it shouldn't have been billed. I'll take that charge off and send a corrected invoice this afternoon."},
+        {"s": "W", "text": "Thank you. When will the work be done?"},
+        {"s": "M", "text": "We could come next Tuesday morning, if the weather holds."},
+        {"s": "W", "text": "Tuesday's fine. Just have the crew check in with our security guard when they arrive."}
+      ],
+      "questions": [
+        {
+          "q": "Where does the woman work?",
+          "options": ["At a landscaping company", "At a flower shop", "At a parking facility", "At a health care facility"],
+          "answer": 3,
+          "explain": "Cô ấy tự giới thiệu: “this is Gloria Santos at Hillview Medical Center.” “Medical center” = “health care facility”. Bẫy: “At a landscaping company” là nơi làm việc của người đàn ông – bên gửi hóa đơn cắt cỏ, tỉa hàng rào; “At a parking facility” bám vào “parking lot”, chỉ là vị trí của cái cây chết.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Which amount will be removed from the invoice?",
+          "options": ["$85", "$240", "$130", "$310"],
+          "answer": 2,
+          "explain": "Người phụ nữ xác nhận ba việc đã làm: cắt cỏ, tỉa hàng rào, chặt cây chết. Việc chưa làm: “they never put in the new flowers by the entrance.” Người đàn ông đồng ý: “That job was postponed… I'll take that charge off.” “Put in the new flowers” ứng với dòng “Flower bed planting” trên hóa đơn – $130. Bẫy: “$310” (Tree removal) – cô có nhắc cái cây chết, nhưng để nói rằng nó đã được chặt (“they took out that dead tree”).",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the woman want the crew to do next Tuesday?",
+          "options": ["Park near the entrance", "Report to a staff member on arrival", "Bring a corrected invoice", "Call if the weather is bad"],
+          "answer": 1,
+          "explain": "“Just have the crew check in with our security guard when they arrive.” “Check in with” = báo với; “our security guard” = “a staff member”; “when they arrive” = “on arrival”. Bẫy: “Bring a corrected invoice” – hóa đơn sửa lại sẽ được gửi “this afternoon”, không phải do đội thợ mang đến; “if the weather holds” là điều kiện người đàn ông nêu, cô không dặn gọi điện.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Chọn hình thức giao đèn cho quán cà phê",
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Lumen Lighting — Delivery Options",
+          "text": "Option | Delivery time | Cost\nEconomy | 7–9 business days | Free\nStandard | 4–5 business days | $8\nExpress | 2 business days | $15\nNext-day | 1 business day | $26"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Lumen Lighting, customer service. This is Rafael."},
+        {"s": "W", "text": "Hi. I'm trying to order six floor lamps on your Web site for my new café, but I'm not sure which delivery option to pick. An electrician is coming to install them on Thursday."},
+        {"s": "M", "text": "Let's see. Today is Monday, so Standard delivery wouldn't arrive in time. And I'm afraid Next-day isn't offered for items this large."},
+        {"s": "W", "text": "I see. Then I'll take the quickest one that's left."},
+        {"s": "M", "text": "All right. I can complete the order for you over the phone. Would you like our assembly guide e-mailed to you as well?"},
+        {"s": "W", "text": "Yes, please. Oh, and do you offer any discounts for businesses?"},
+        {"s": "M", "text": "We do, on orders of ten items or more."},
+        {"s": "W", "text": "Hmm. I only need six for now. Maybe when I open my second location."}
+      ],
+      "questions": [
+        {
+          "q": "Why does the woman need the items by Thursday?",
+          "options": ["An installation has been scheduled", "Her café opens that day", "A sale ends that day", "She is leaving on a trip"],
+          "answer": 0,
+          "explain": "“An electrician is coming to install them on Thursday.” Thợ điện đã hẹn đến lắp đèn = “an installation has been scheduled”. Bẫy: “Her café opens that day” – cô chỉ nói đèn dùng cho “my new café”, không nói ngày khai trương; đây là suy diễn không có căn cứ trong bài.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. How much will the woman pay for delivery?",
+          "options": ["No charge", "$8", "$15", "$26"],
+          "answer": 2,
+          "explain": "Nhân viên loại hai lựa chọn: “Standard delivery wouldn't arrive in time” và “Next-day isn't offered for items this large.” Người phụ nữ nói: “Then I'll take the quickest one that's left.” Còn lại Economy (7–9 ngày) và Express (2 ngày); nhanh nhất là Express – theo bảng giá là $15, và đặt hôm thứ Hai thì thứ Tư hàng đến, kịp thứ Năm. Bẫy: “$26” là Next-day, nhanh nhất trên bảng nhưng không áp dụng cho hàng cồng kềnh; “No charge” (Economy) thì còn chậm hơn cả Standard.",
+          "tag": "graphic"
+        },
+        {
+          "q": "Why is the woman unable to get a discount?",
+          "options": ["She does not own a business", "She did not order through the Web site", "The offer has already expired", "Her order is too small"],
+          "answer": 3,
+          "explain": "Giảm giá cho doanh nghiệp chỉ áp dụng “on orders of ten items or more”, còn cô nói: “I only need six for now.” Sáu chiếc ít hơn mức tối thiểu mười chiếc = “her order is too small”. Bẫy: “She does not own a business” – cô là chủ quán cà phê; “She did not order through the Web site” bám vào việc nhân viên hoàn tất đơn qua điện thoại, nhưng đó không phải điều kiện giảm giá.",
+          "tag": "detail"
+        }
+      ]
+    }
+  ]
+}

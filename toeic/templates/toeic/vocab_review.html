@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ôn tập: {{ title }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+{% url 'toeic:vocab' as vocab_url %}
+<div class="tq-stage is-narrow" data-toeic="quiz" data-submit="{% url 'toeic:vocab_review' %}" data-home="{{ vocab_url }}" data-hard="{% url 'toeic:vocab_review' %}?scope=hard">
+    {% include 'toeic/partials/stage_head.html' with back_url=vocab_url back_label='Từ vựng' heading=title %}
+    <div class="card"><div class="card-body" data-role="body">
+        {% if not questions %}
+        <div class="text-center py-4">
+            <p class="text-muted mb-3">
+                {% if scope == 'due' %}Hôm nay không có từ nào đến hạn ôn.
+                {% elif scope == 'hard' %}Mục Dễ quên đang trống.
+                {% elif scope == 'starred' %}Bạn chưa gắn sao từ nào.
+                {% else %}Bạn chưa học từ nào. Hãy mở một chủ đề và học từ mới trước.{% endif %}
+            </p>
+            <a class="btn btn-primary" href="{{ vocab_url }}">Chọn chủ đề để học</a>
+        </div>
+        {% endif %}
+    </div></div>
+</div>
+{{ questions|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.0"></script>{% endblock %}

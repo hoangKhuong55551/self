@@ -1,0 +1,338 @@
+{
+  "id": "g17",
+  "order": 17,
+  "group": "Động từ",
+  "title": "Động từ khuyết thiếu",
+  "summary": "Động từ khuyết thiếu (can, may, must, should, would…) luôn đi với động từ nguyên mẫu không to và diễn tả khả năng, sự cho phép, nghĩa vụ, lời khuyên, suy đoán hoặc lời đề nghị lịch sự.",
+  "sections": [
+    {
+      "heading": "Quy tắc chung",
+      "body": [
+        {"t": "p", "text": "Động từ khuyết thiếu (modal verbs) gồm **can, could, may, might, must, shall, should, will, would** và **ought to**. Chúng không đứng một mình mà bổ sung sắc thái nghĩa cho động từ chính."},
+        {"t": "formula", "text": "Khẳng định:  S + modal + V nguyên mẫu (không to)\nPhủ định:    S + modal + not + V nguyên mẫu\nNghi vấn:    Modal + S + V nguyên mẫu?"},
+        {"t": "list", "items": [
+          "Không thêm **-s** ở ngôi thứ ba số ít: «She **can** speak», không phải «She cans speak».",
+          "Động từ theo sau luôn ở dạng **nguyên mẫu không to**: không có -s, -ed, -ing, không có to (trừ **ought to**, **have to**).",
+          "Không dùng trợ động từ do / does / did để phủ định hay đặt câu hỏi: «**Can** you…?», «should **not**».",
+          "Không dùng hai modal liền nhau: «will can» → **will be able to**; «may must» → **may have to**."
+        ]},
+        {"t": "example", "en": "The manager can approve requests of up to $500.", "vi": "Trưởng phòng có thể phê duyệt các yêu cầu đến 500 đô la.", "note": "can + V nguyên mẫu"},
+        {"t": "example", "en": "Employees should not share their passwords with anyone.", "vi": "Nhân viên không nên chia sẻ mật khẩu với bất kỳ ai.", "note": "phủ định: modal + not + V"},
+        {"t": "example", "en": "New staff will be able to access the system from Monday.", "vi": "Nhân viên mới sẽ có thể truy cập hệ thống từ thứ Hai.", "note": "will + be able to thay cho «will can»"},
+        {"t": "tip", "text": "Trong Part 5, hễ ngay trước chỗ trống là một modal (hoặc modal + not / trạng từ như also, always, only) thì đáp án là **động từ nguyên mẫu**. Đây là câu «cho điểm», làm trong 5 giây."}
+      ]
+    },
+    {
+      "heading": "Nghĩa của từng động từ khuyết thiếu",
+      "body": [
+        {"t": "table", "head": ["Modal", "Nghĩa chính", "Ví dụ"], "rows": [
+          ["can", "khả năng; sự cho phép (thân mật); điều có thể xảy ra", "You can pay by credit card."],
+          ["could", "khả năng trong quá khứ; yêu cầu lịch sự; khả năng không chắc chắn", "Could you send me the file?"],
+          ["may", "xin phép / cho phép (trang trọng); có lẽ (khoảng 50%)", "The flight may be delayed."],
+          ["might", "có lẽ (ít chắc chắn hơn may)", "We might need more time."],
+          ["must", "bắt buộc; suy luận chắc chắn", "All staff must wear a badge."],
+          ["have to", "phải (do quy định, hoàn cảnh bên ngoài)", "I have to work this Saturday."],
+          ["should / ought to", "lời khuyên; điều nên làm; dự đoán hợp lý", "The parcel should arrive tomorrow."],
+          ["will", "tương lai; quyết định tức thời; lời hứa", "I will call you back."],
+          ["would", "yêu cầu, đề nghị lịch sự; giả định; quá khứ của will", "Would you like some coffee?"],
+          ["shall", "đề nghị, gợi ý với I / we (Shall I…? Shall we…?); nghĩa vụ trong hợp đồng", "Shall we begin?"]
+        ]},
+        {"t": "example", "en": "Customers may cancel their order within 24 hours.", "vi": "Khách hàng có thể (được phép) hủy đơn hàng trong vòng 24 giờ.", "note": "may = được phép, văn phong trang trọng"},
+        {"t": "example", "en": "The meeting might be postponed because of the storm.", "vi": "Cuộc họp có thể bị hoãn vì cơn bão.", "note": "might = khả năng không chắc chắn"},
+        {"t": "example", "en": "The new software should reduce processing time.", "vi": "Phần mềm mới hẳn sẽ giúp giảm thời gian xử lý.", "note": "should = dự đoán hợp lý"},
+        {"t": "example", "en": "That must be the new marketing director.", "vi": "Đó chắc hẳn là giám đốc tiếp thị mới.", "note": "must = suy luận chắc chắn"},
+        {"t": "warn", "text": "Phủ định của suy luận «must» (chắc hẳn là) là **cannot / can't** (không thể nào), không phải «must not»: «That **can't** be right — the total is far too low.»"}
+      ]
+    },
+    {
+      "heading": "Nghĩa vụ, cấm đoán và sự không cần thiết",
+      "body": [
+        {"t": "table", "head": ["Dạng", "Nghĩa", "Ví dụ"], "rows": [
+          ["must + V", "bắt buộc (người nói, nội quy yêu cầu)", "You must submit the form by Friday."],
+          ["have to / has to + V", "phải (do hoàn cảnh, quy định)", "She has to renew her passport."],
+          ["must not + V", "**cấm**, không được phép", "You must not use this exit."],
+          ["do not / does not have to + V", "**không cần phải** (làm cũng được, không làm cũng được)", "You don't have to wear a tie."],
+          ["need not + V / don't need to + V", "không cần phải", "You need not reply to this e-mail."],
+          ["had to + V", "đã phải (quá khứ của must và have to)", "We had to cancel the event."],
+          ["will have to + V", "sẽ phải", "You will have to reschedule."]
+        ]},
+        {"t": "example", "en": "Visitors must not enter the laboratory without permission.", "vi": "Khách không được vào phòng thí nghiệm khi chưa được phép.", "note": "must not = cấm"},
+        {"t": "example", "en": "You don't have to attend the session; it is optional.", "vi": "Anh/chị không cần phải dự buổi này; nó không bắt buộc.", "note": "don't have to = không cần"},
+        {"t": "example", "en": "Because the printer broke down, we had to print the brochures elsewhere.", "vi": "Vì máy in hỏng, chúng tôi đã phải in tờ rơi ở nơi khác.", "note": "must không có dạng quá khứ → had to"},
+        {"t": "warn", "text": "**must not** và **don't have to** nghĩa hoàn toàn khác nhau dù «must» và «have to» gần nghĩa. «You must not park here» = cấm đỗ xe; «You don't have to park here» = không bắt buộc đỗ ở đây."},
+        {"t": "tip", "text": "«have to» là động từ thường: chia theo chủ ngữ và thì (has to, had to, will have to), phủ định và nghi vấn dùng do / does / did: «**Do** we have to register?»"}
+      ]
+    },
+    {
+      "heading": "Modal + be + V3 và modal + be + V-ing",
+      "body": [
+        {"t": "formula", "text": "Bị động:     S + modal + be + V3\nTiếp diễn:   S + modal + be + V-ing"},
+        {"t": "p", "text": "Khi chủ ngữ là đối tượng chịu tác động (và sau chỗ trống không có tân ngữ), dùng **modal + be + V3**. Đây là dạng được hỏi nhiều nhất về modal trong Part 5."},
+        {"t": "example", "en": "All invoices must be approved by the department head.", "vi": "Mọi hóa đơn phải được trưởng bộ phận phê duyệt.", "note": "must + be + V3"},
+        {"t": "example", "en": "The form can be downloaded from our website.", "vi": "Mẫu đơn có thể được tải về từ trang web của chúng tôi.", "note": "can + be + V3"},
+        {"t": "example", "en": "Refunds will not be issued without a receipt.", "vi": "Sẽ không hoàn tiền nếu không có hóa đơn.", "note": "will + not + be + V3"},
+        {"t": "example", "en": "The director may be meeting with clients right now.", "vi": "Giám đốc có lẽ đang họp với khách hàng lúc này.", "note": "may + be + V-ing: suy đoán về việc đang diễn ra"},
+        {"t": "warn", "text": "Sau modal không bao giờ là V3 trực tiếp: «should **be** completed», không phải «should completed». Cũng không dùng «is / are» sau modal: «can **be** used», không phải «can is used»."}
+      ]
+    },
+    {
+      "heading": "Modal + have + V3: suy đoán và tiếc nuối về quá khứ",
+      "body": [
+        {"t": "formula", "text": "S + modal + have + V3\nBị động: S + modal + have been + V3"},
+        {"t": "table", "head": ["Cấu trúc", "Nghĩa", "Ví dụ"], "rows": [
+          ["must have + V3", "chắc hẳn đã (suy luận gần như chắc chắn)", "He must have missed the train."],
+          ["may / might / could have + V3", "có lẽ đã (không chắc)", "She may have forgotten the appointment."],
+          ["cannot / can't / couldn't have + V3", "không thể nào đã", "They can't have received our letter yet."],
+          ["should / ought to have + V3", "lẽ ra nên làm (nhưng đã không làm) → tiếc, trách", "We should have ordered more supplies."],
+          ["should not have + V3", "lẽ ra không nên làm (nhưng đã làm)", "I shouldn't have sent that e-mail."],
+          ["could have + V3", "lẽ ra đã có thể (nhưng không làm)", "You could have asked me for help."],
+          ["would have + V3", "lẽ ra đã (trong câu điều kiện loại 3)", "We would have won the contract if we had lowered the price."],
+          ["needn't have + V3", "lẽ ra không cần làm (nhưng đã làm)", "You needn't have printed the report."]
+        ]},
+        {"t": "example", "en": "The office is empty; everyone must have gone to the workshop.", "vi": "Văn phòng trống trơn; chắc hẳn mọi người đã đi dự hội thảo.", "note": "suy luận về quá khứ dựa trên bằng chứng hiện tại"},
+        {"t": "example", "en": "We should have checked the figures before sending the report.", "vi": "Lẽ ra chúng ta nên kiểm tra số liệu trước khi gửi báo cáo.", "note": "tiếc nuối: thực tế đã không kiểm tra"},
+        {"t": "example", "en": "The package might have been sent to the old address.", "vi": "Gói hàng có lẽ đã bị gửi đến địa chỉ cũ.", "note": "bị động: might + have been + V3"},
+        {"t": "warn", "text": "«must have + V3» là **suy đoán** về quá khứ, không phải nghĩa vụ trong quá khứ. Muốn nói «đã phải làm gì» thì dùng **had to**: «I **had to** work late yesterday», không phải «I must have worked late yesterday» (= chắc là tôi đã làm muộn)."},
+        {"t": "tip", "text": "Sau modal, «have» luôn ở dạng nguyên mẫu — không bao giờ là «has» hay «had»: «She must **have** left», không phải «She must has left»."}
+      ]
+    },
+    {
+      "heading": "Các cụm tương đương động từ khuyết thiếu",
+      "body": [
+        {"t": "table", "head": ["Cụm", "Cấu trúc", "Nghĩa"], "rows": [
+          ["had better", "had better (not) + V nguyên mẫu", "tốt hơn nên (lời khuyên mạnh, có ý cảnh báo)"],
+          ["would rather", "would rather (not) + V nguyên mẫu (+ than + V)", "thích làm… hơn"],
+          ["would rather + mệnh đề", "would rather + S + V quá khứ", "muốn người khác làm gì"],
+          ["be able to", "am / is / are / was / will be / have been able to + V", "có thể, có khả năng (thay can ở mọi thì)"],
+          ["be supposed to", "be supposed to + V", "có nhiệm vụ phải; lẽ ra phải; được cho là"],
+          ["be going to", "be going to + V", "sắp, dự định"],
+          ["need to", "need to + V", "cần phải"],
+          ["used to", "used to + V", "trước đây thường (nay không còn)"],
+          ["be to", "am / is / are to + V", "theo kế hoạch, quy định sẽ / phải"]
+        ]},
+        {"t": "example", "en": "You had better back up your files before installing the update.", "vi": "Anh nên sao lưu tệp trước khi cài bản cập nhật.", "note": "had better + V; ’d better là dạng rút gọn"},
+        {"t": "example", "en": "We had better not delay the launch any further.", "vi": "Chúng ta không nên trì hoãn việc ra mắt thêm nữa.", "note": "phủ định: had better not + V"},
+        {"t": "example", "en": "I would rather work overtime today than come in on Saturday.", "vi": "Tôi thà làm thêm giờ hôm nay còn hơn đi làm vào thứ Bảy.", "note": "would rather + V + than + V"},
+        {"t": "example", "en": "I would rather you sent the contract by courier.", "vi": "Tôi muốn anh gửi hợp đồng bằng chuyển phát nhanh hơn.", "note": "would rather + S + V quá khứ (nói về hiện tại/tương lai)"},
+        {"t": "example", "en": "The technician was supposed to arrive at nine, but he hasn't come yet.", "vi": "Kỹ thuật viên lẽ ra phải đến lúc chín giờ, nhưng anh ấy vẫn chưa tới.", "note": "be supposed to: kế hoạch không diễn ra như dự kiến"},
+        {"t": "example", "en": "We have not been able to contact the supplier since Monday.", "vi": "Chúng tôi chưa liên lạc được với nhà cung cấp từ thứ Hai.", "note": "be able to dùng ở hiện tại hoàn thành — can không có dạng này"},
+        {"t": "warn", "text": "«had better» và «would rather» **không có to**: «had better **check**», «would rather **stay**». Còn «be supposed **to**», «be able **to**», «ought **to**», «have **to**» thì bắt buộc có to và phải có be / have chia đúng."}
+      ]
+    },
+    {
+      "heading": "Lời yêu cầu và đề nghị lịch sự trong Part 2",
+      "body": [
+        {"t": "p", "text": "Trong Part 2 (hỏi – đáp), rất nhiều câu mở đầu bằng modal không nhằm hỏi thông tin mà để **nhờ vả, xin phép, mời hoặc gợi ý**. Câu đáp đúng thường là lời đồng ý, từ chối khéo hoặc một phản hồi gián tiếp — hiếm khi là «Yes, I can» đơn thuần."},
+        {"t": "table", "head": ["Câu hỏi", "Chức năng", "Câu đáp thường gặp"], "rows": [
+          ["Could / Can / Would / Will you + V…?", "nhờ ai làm gì", "Sure. / Of course. / I'd be happy to. / Sorry, I'm busy right now."],
+          ["Would you mind + V-ing…?", "nhờ ai làm gì (rất lịch sự)", "Not at all. / Of course not. (= đồng ý giúp)"],
+          ["Would you mind if I + V quá khứ…? / Do you mind if I + V…?", "xin phép", "No, go ahead. / I'd rather you didn't."],
+          ["May / Could / Can I + V…?", "xin phép; đề nghị giúp", "Certainly. / Go ahead. / I'm afraid not."],
+          ["Would you like + N / to V…?", "mời", "Yes, please. / That would be great. / No, thanks."],
+          ["Would you like me to + V…? / Shall I + V…? / Should I + V…?", "đề nghị giúp đỡ", "That would be helpful. / No, thanks, I can manage."],
+          ["Shall we + V…? / Why don't we + V…? / How about + V-ing…?", "gợi ý cùng làm", "Good idea. / Sounds good. / I'd rather not."],
+          ["Should we + V…?", "hỏi ý kiến", "Yes, I think so. / Let's wait until Monday."]
+        ]},
+        {"t": "example", "en": "Would you mind sending me the agenda? — Not at all. I'll do it right away.", "vi": "Anh gửi giúp tôi chương trình họp được không? — Được chứ. Tôi sẽ gửi ngay.", "note": "«Not at all» = không phiền → đồng ý"},
+        {"t": "example", "en": "Could you cover my shift on Friday? — Let me check my schedule first.", "vi": "Anh làm thay ca tôi vào thứ Sáu được không? — Để tôi xem lịch đã.", "note": "phản hồi gián tiếp cũng là đáp án đúng"},
+        {"t": "example", "en": "Would you like me to book the conference room? — That would be great, thanks.", "vi": "Anh có muốn tôi đặt phòng hội nghị không? — Thế thì tốt quá, cảm ơn.", "note": "đề nghị giúp đỡ"},
+        {"t": "warn", "text": "Với «Would you mind…?», trả lời **Yes** nghĩa là «có phiền» (từ chối), **No / Not at all** mới là đồng ý. Sau «mind» là **V-ing**, không phải to V."},
+        {"t": "tip", "text": "Nghe được từ đầu câu là «Could you / Would you / Why don't we / Shall I» thì xác định ngay đây là câu nhờ vả hay gợi ý, rồi loại các phương án trả lời về thời gian, địa điểm hay lặp lại từ trong câu hỏi."}
+      ]
+    },
+    {
+      "heading": "Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "p", "text": "Trong Part 5 và Part 6, modal được kiểm tra theo ba kiểu: (1) chọn **dạng động từ** sau modal, (2) chọn **modal phù hợp nghĩa**, (3) chọn giữa **modal + V** và **modal + have + V3** dựa vào thời gian."},
+        {"t": "list", "items": [
+          "**Kiểu 1 – dạng động từ:** thấy modal trước chỗ trống → cần V nguyên mẫu. Sau đó xét chủ động/bị động: sau chỗ trống có tân ngữ → **V nguyên mẫu**; không có tân ngữ → **be + V3**.",
+          "Loại ngay các phương án có -s, -ed, -ing, to V đứng một mình sau modal.",
+          "**Kiểu 2 – chọn modal:** đọc vế còn lại của câu để tìm manh mối: «it is optional» → don't have to; «will be fined / strictly prohibited» → must not; «we are not sure» → may / might; «I'm certain» → must.",
+          "**Kiểu 3 – modal hoàn thành:** có dấu hiệu quá khứ (yesterday, last week, already, earlier) đi cùng suy đoán hoặc tiếc nuối → modal + have + V3.",
+          "Câu điều kiện loại 3 (If + had V3 / Had + S + V3) → mệnh đề chính dùng **would / could / might + have + V3**.",
+          "Cụm cố định: had better + V, would rather + V, be able **to** V, be supposed **to** V, ought **to** V, would like **to** V."
+        ]},
+        {"t": "tip", "text": "Khi cả bốn phương án đều là modal, đừng dịch từng từ. Hãy tìm quan hệ logic giữa hai vế (bắt buộc – cấm – không cần – có thể) rồi mới chọn."},
+        {"t": "warn", "text": "Trạng từ có thể chen giữa modal và động từ («must **always** wear», «can **easily** be adjusted», «will **also** provide»). Đừng để trạng từ đánh lừa — động từ sau đó vẫn ở dạng nguyên mẫu."}
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "title": "Modal + to V hoặc V-s",
+      "wrong": "Every applicant must to complete the online form.",
+      "right": "Every applicant must complete the online form.",
+      "why": "Sau động từ khuyết thiếu là động từ nguyên mẫu không to, không thêm -s dù chủ ngữ số ít. Chỉ «ought to» và «have to» mới có to."
+    },
+    {
+      "title": "Hai modal đứng liền nhau",
+      "wrong": "After the training, you will can use the new system.",
+      "right": "After the training, you will be able to use the new system.",
+      "why": "Không thể dùng hai modal liên tiếp. Sau will / may / might / should, thay «can» bằng «be able to» và «must» bằng «have to»."
+    },
+    {
+      "title": "Nhầm must not với don't have to",
+      "wrong": "The seminar is optional, so you must not attend.",
+      "right": "The seminar is optional, so you don't have to attend.",
+      "why": "«must not» là cấm; «don't have to» là không bắt buộc. Buổi hội thảo tự chọn thì «không cần phải» tham dự, chứ không bị cấm."
+    },
+    {
+      "title": "Thiếu be trong bị động sau modal",
+      "wrong": "The application should submitted before the deadline.",
+      "right": "The application should be submitted before the deadline.",
+      "why": "Hồ sơ «được nộp» → bị động. Sau modal phải là be + V3; V3 không thể đứng ngay sau modal."
+    },
+    {
+      "title": "Dùng must have + V3 để nói nghĩa vụ trong quá khứ",
+      "wrong": "The elevator was broken, so we must have used the stairs.",
+      "right": "The elevator was broken, so we had to use the stairs.",
+      "why": "«must have + V3» chỉ dùng để suy đoán («chắc hẳn đã»). Nghĩa vụ trong quá khứ («đã phải») dùng «had to»."
+    },
+    {
+      "title": "had better / would rather + to V",
+      "wrong": "You had better to confirm the reservation today.",
+      "right": "You had better confirm the reservation today.",
+      "why": "«had better» và «would rather» đi với động từ nguyên mẫu không to. Phủ định là «had better not + V», «would rather not + V»."
+    },
+    {
+      "title": "Would you mind + to V",
+      "wrong": "Would you mind to wait a few more minutes?",
+      "right": "Would you mind waiting a few more minutes?",
+      "why": "Sau «mind» là V-ing. Ngoài ra, câu đáp đồng ý là «Not at all / Of course not», không phải «Yes»."
+    },
+    {
+      "title": "Thiếu be trong be supposed to / be able to",
+      "wrong": "The shipment supposed to arrive this morning.",
+      "right": "The shipment was supposed to arrive this morning.",
+      "why": "«be supposed to» và «be able to» cần động từ be chia theo chủ ngữ và thì. Thiếu be thì câu không có động từ chính đúng ngữ pháp."
+    },
+    {
+      "title": "should + V thay cho should have + V3 khi nói về quá khứ",
+      "wrong": "We should book the tickets earlier; now they are sold out.",
+      "right": "We should have booked the tickets earlier; now they are sold out.",
+      "why": "Việc đặt vé thuộc về quá khứ và đã không xảy ra → dùng «should have + V3» để diễn tả sự tiếc nuối. «should + V» chỉ nói về hiện tại hoặc tương lai."
+    }
+  ],
+  "exercises": [
+    {
+      "type": "mcq",
+      "q": "All employees must ___ their identification badges at all times.",
+      "options": ["wears", "wearing", "to wear", "wear"],
+      "answer": 3,
+      "explain": "Sau động từ khuyết thiếu «must» là động từ nguyên mẫu không to → **wear**. «to wear» là bẫy cho người nhầm với «have to wear»; «wears» và «wearing» không đứng sau modal."
+    },
+    {
+      "type": "mcq",
+      "q": "Visitors ___ park in the spaces reserved for staff. Violators will be fined.",
+      "options": ["don't have to", "must not", "might not", "would not"],
+      "answer": 1,
+      "explain": "«Violators will be fined» (người vi phạm sẽ bị phạt) cho thấy đây là điều cấm → **must not**. «don't have to» chỉ có nghĩa «không cần phải», không phải cấm; «might not» (có lẽ không) và «would not» không diễn tả quy định."
+    },
+    {
+      "type": "fill",
+      "q": "The manager will ___ (can) meet you after 3 p.m. tomorrow.",
+      "answers": ["be able to"],
+      "explain": "Không dùng hai modal liền nhau («will can»). Sau «will», khả năng được diễn đạt bằng **be able to**."
+    },
+    {
+      "type": "mcq",
+      "q": "___ you please send me the updated price list by Friday?",
+      "options": ["Could", "Should", "Might", "Must"],
+      "answer": 0,
+      "explain": "«Could you please + V…?» là mẫu nhờ vả lịch sự → **Could**. «Should», «Must» (hỏi về nghĩa vụ) và «Might» không đi với «please» để đưa ra lời yêu cầu."
+    },
+    {
+      "type": "mcq",
+      "q": "The invoice should ___ to the accounting department before the end of the month.",
+      "options": ["send", "be sending", "be sent", "have sent"],
+      "answer": 2,
+      "explain": "Hóa đơn «được gửi», sau chỗ trống là giới từ «to» chứ không có tân ngữ → bị động sau modal: **be sent**. «send», «be sending», «have sent» đều là chủ động và cần tân ngữ."
+    },
+    {
+      "type": "error",
+      "parts": ["Ms. Park", "can speaks", "three languages", "fluently."],
+      "answer": 1,
+      "fix": "can speak",
+      "explain": "Sau modal «can» là động từ nguyên mẫu, không thêm -s dù chủ ngữ là ngôi thứ ba số ít: **can speak**."
+    },
+    {
+      "type": "mcq",
+      "q": "You ___ attend the workshop; it is optional for part-time staff.",
+      "options": ["must not", "don't have to", "cannot", "must"],
+      "answer": 1,
+      "explain": "«it is optional» (không bắt buộc) → «không cần phải»: **don't have to**. «must not» là bẫy vì trông giống phủ định của «have to» nhưng lại mang nghĩa cấm; «cannot» (không thể/không được) và «must» (bắt buộc) đều mâu thuẫn với «optional»."
+    },
+    {
+      "type": "fill",
+      "q": "You had better ___ (check) the figures again before submitting the report.",
+      "answers": ["check"],
+      "explain": "«had better + V nguyên mẫu không to» (tốt hơn nên làm gì) → **check**."
+    },
+    {
+      "type": "order",
+      "words": ["mind", "the", "would", "closing", "you", "window"],
+      "answers": ["Would you mind closing the window?"],
+      "explain": "Mẫu nhờ vả lịch sự: Would you mind + V-ing…? → Would you mind closing the window? (Anh/chị đóng giúp cửa sổ được không?)"
+    },
+    {
+      "type": "mcq",
+      "q": "The lights are off and the door is locked; everyone ___ home already.",
+      "options": ["should go", "must go", "can have gone", "must have gone"],
+      "answer": 3,
+      "explain": "Dựa vào bằng chứng hiện tại (đèn tắt, cửa khóa) để suy luận chắc chắn về việc đã xảy ra → **must have gone**. «must go» và «should go» nói về nghĩa vụ ở hiện tại/tương lai, không hợp với «already»; «can have gone» không dùng trong câu khẳng định để suy đoán."
+    },
+    {
+      "type": "mcq",
+      "q": "I ___ the file before the computer crashed; now all my work is lost.",
+      "options": ["should have saved", "must have saved", "should save", "would save"],
+      "answer": 0,
+      "explain": "Việc lẽ ra nên làm trong quá khứ nhưng đã không làm (nên giờ mất hết dữ liệu) → **should have saved**. «must have saved» (chắc hẳn đã lưu) mâu thuẫn với «all my work is lost»; «should save» và «would save» không nói về quá khứ."
+    },
+    {
+      "type": "fill",
+      "q": "I would rather ___ (take) the train than drive to the conference.",
+      "answers": ["take"],
+      "explain": "«would rather + V nguyên mẫu + than + V nguyên mẫu» (thích làm gì hơn làm gì) → **take**."
+    },
+    {
+      "type": "mcq",
+      "q": "The package ___ have been delivered to the wrong address, but we are not sure yet.",
+      "options": ["must", "should", "may", "would"],
+      "answer": 2,
+      "explain": "«we are not sure yet» cho thấy đây là phỏng đoán không chắc chắn về quá khứ → **may** have been delivered (có lẽ đã bị giao). «must» diễn tả sự chắc chắn nên mâu thuẫn với vế sau; «should have been delivered» nghĩa là «lẽ ra nên được giao» nên vô lý với «the wrong address»; «would» cần điều kiện giả định."
+    },
+    {
+      "type": "error",
+      "parts": ["The technician", "is supposed", "arriving", "at nine o'clock tomorrow."],
+      "answer": 2,
+      "fix": "to arrive",
+      "explain": "Cấu trúc «be supposed + to V» (có nhiệm vụ, theo kế hoạch phải làm gì) → is supposed **to arrive**."
+    },
+    {
+      "type": "mcq",
+      "q": "Mr. Lee would rather ___ the meeting until next week.",
+      "options": ["to postpone", "postponing", "postponed", "postpone"],
+      "answer": 3,
+      "explain": "«would rather + V nguyên mẫu không to» → **postpone**. «to postpone» là bẫy vì dễ nhầm với «would like to postpone» hay «would prefer to postpone»; «postponing» và «postponed» không đứng sau «would rather» khi không có chủ ngữ mới."
+    },
+    {
+      "type": "fill",
+      "q": "The report ought ___ (finish – nguyên mẫu bị động) by the end of the day.",
+      "answers": ["to be finished"],
+      "explain": "«ought» luôn đi với «to»; báo cáo «được hoàn thành» nên dùng bị động: ought **to be finished**."
+    },
+    {
+      "type": "order",
+      "words": ["forgotten", "the", "have", "manager", "meeting", "must", "the"],
+      "answers": ["The manager must have forgotten the meeting."],
+      "explain": "Suy luận chắc chắn về quá khứ: must + have + V3 → The manager must have forgotten the meeting (Trưởng phòng chắc hẳn đã quên cuộc họp)."
+    },
+    {
+      "type": "mcq",
+      "q": "Had the supplier informed us earlier, we ___ a different vendor.",
+      "options": ["can find", "will find", "could have found", "must have found"],
+      "answer": 2,
+      "explain": "«Had the supplier informed…» là dạng đảo ngữ của câu điều kiện loại 3 (= If the supplier had informed…), nên mệnh đề chính dùng would / could / might + have + V3 → **could have found**. «must have found» là suy đoán chắc chắn, không dùng cho kết quả giả định; «can find» và «will find» thuộc câu điều kiện loại 1."
+    }
+  ]
+}

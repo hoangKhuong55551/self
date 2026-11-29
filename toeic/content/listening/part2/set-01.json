@@ -1,0 +1,112 @@
+{
+  "id": "l2-01",
+  "part": 2,
+  "title": "Bộ 1 · Cơ bản",
+  "groups": [
+    {"questions": [{
+      "q": "Where is the nearest post office?",
+      "options": ["At nine o'clock tomorrow.", "It's just around the corner.", "Yes, I posted the letter."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Bưu điện gần nhất ở đâu?” – hỏi **Where** nên cần một địa điểm. Đáp đúng: “It's just around the corner.” (Nó ở ngay góc đường thôi.)\n“At nine o'clock tomorrow.” trả lời cho When (thời gian), không phải nơi chốn. “Yes, I posted the letter.” sai vì câu hỏi Wh- không trả lời bằng Yes/No, và “posted” chỉ lặp âm của “post office”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "When does the staff meeting start?",
+      "options": ["At two thirty this afternoon.", "In the conference room.", "Yes, I met the new staff."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Cuộc họp nhân viên bắt đầu khi nào?” – hỏi **When** nên cần thời gian. Đáp đúng: “At two thirty this afternoon.” (Lúc hai giờ rưỡi chiều nay.)\n“In the conference room.” là nơi chốn, trả lời cho Where. “Yes, I met the new staff.” dùng Yes cho câu hỏi Wh- và lặp từ “staff”, “met” nghe gần giống “meeting”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Who is going to pick up the client from the airport?",
+      "options": ["By taxi, I think.", "She picked a nice restaurant.", "Daniel said he would."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Ai sẽ đón khách hàng ở sân bay?” – hỏi **Who** nên cần tên người hoặc chức danh. Đáp đúng: “Daniel said he would.” (Daniel nói anh ấy sẽ đi đón.)\n“By taxi, I think.” trả lời cho How (bằng phương tiện gì). “She picked a nice restaurant.” lặp lại từ “pick” nhưng nghĩa là “chọn”, không liên quan tới việc đón khách.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Have you finished the sales report yet?",
+      "options": ["The sale ends on Friday.", "A reporter called this morning.", "No, I need one more day."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Bạn đã làm xong báo cáo doanh số chưa?” – câu hỏi Yes/No. Đáp đúng: “No, I need one more day.” (Chưa, tôi cần thêm một ngày nữa.)\n“The sale ends on Friday.” lặp từ “sale” nhưng nói về đợt giảm giá. “A reporter called this morning.” dùng “reporter” (phóng viên) nghe giống “report” (báo cáo) – bẫy từ gần âm.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "How much does this printer cost?",
+      "options": ["About two hundred dollars.", "It prints in color.", "For about two weeks."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Cái máy in này giá bao nhiêu?” – **How much … cost** hỏi giá tiền. Đáp đúng: “About two hundred dollars.” (Khoảng hai trăm đô la.)\n“It prints in color.” lặp “print” và nói về tính năng chứ không phải giá. “For about two weeks.” trả lời cho How long (bao lâu), dễ nhầm vì cũng có “about two”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Could you send me a copy of the contract?",
+      "options": ["I'd like a cup of coffee, please.", "Sure, I'll email it right away.", "He signed it last week."],
+      "answer": 1,
+      "explain": "Câu nhờ: “Bạn gửi cho tôi một bản sao hợp đồng được không?” – lời đề nghị **Could you…?** cần câu đồng ý hoặc từ chối. Đáp đúng: “Sure, I'll email it right away.” (Được chứ, tôi sẽ gửi email ngay.)\n“I'd like a cup of coffee, please.” là bẫy âm: “copy” nghe giống “coffee”. “He signed it last week.” liên quan tới chủ đề hợp đồng nhưng không đáp lại lời nhờ.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "The bank closes at five, doesn't it?",
+      "options": ["Yes, but it's open until six on Fridays.", "It's close to the station.", "I'd like to open an account."],
+      "answer": 0,
+      "explain": "Câu hỏi đuôi: “Ngân hàng đóng cửa lúc năm giờ, phải không?” Đáp đúng: “Yes, but it's open until six on Fridays.” (Đúng, nhưng thứ Sáu thì mở đến sáu giờ.) – xác nhận rồi bổ sung thông tin.\n“It's close to the station.” dùng “close” (gần) – cùng chữ viết với “closes” (đóng cửa) nhưng khác nghĩa. “I'd like to open an account.” chỉ liên tưởng tới chủ đề ngân hàng.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "Why was the flight to Chicago delayed?",
+      "options": ["At gate twelve.", "Yes, I'll fly there on Monday.", "Because of the heavy snow."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Tại sao chuyến bay đi Chicago bị hoãn?” – hỏi **Why** nên cần lý do. Đáp đúng: “Because of the heavy snow.” (Vì tuyết rơi dày.)\n“At gate twelve.” trả lời cho Where (ở cổng nào). “Yes, I'll fly there on Monday.” dùng Yes cho câu hỏi Wh- và “fly” chỉ gợi lại “flight”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Would you like tea or coffee?",
+      "options": ["Yes, I would.", "Coffee, please, with a little milk.", "He made a copy for me."],
+      "answer": 1,
+      "explain": "Câu hỏi lựa chọn: “Bạn muốn uống trà hay cà phê?” – phải chọn một trong hai (hoặc cả hai/không cái nào), không trả lời Yes/No. Đáp đúng: “Coffee, please, with a little milk.” (Cho tôi cà phê, thêm chút sữa.)\n“Yes, I would.” sai vì không cho biết chọn cái nào. “He made a copy for me.” là bẫy âm “coffee” – “copy”.",
+      "tag": "choice"
+    }]},
+    {"questions": [{
+      "q": "I can't find my office key.",
+      "options": ["It's a key point in the report.", "Did you check your coat pocket?", "The office is on the second floor."],
+      "answer": 1,
+      "explain": "Câu trần thuật: “Tôi không tìm thấy chìa khóa văn phòng.” – người nghe thường phản ứng bằng một gợi ý. Đáp đúng: “Did you check your coat pocket?” (Bạn đã xem trong túi áo khoác chưa?)\n“It's a key point in the report.” lặp từ “key” nhưng nghĩa là “điểm then chốt”. “The office is on the second floor.” lặp từ “office” mà không liên quan tới việc mất chìa khóa.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "What time does the supermarket open on Sundays?",
+      "options": ["Near the city park.", "Yes, it's open.", "At ten in the morning."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Chủ nhật siêu thị mở cửa lúc mấy giờ?” – **What time** cần giờ cụ thể. Đáp đúng: “At ten in the morning.” (Lúc mười giờ sáng.)\n“Near the city park.” là nơi chốn, trả lời cho Where. “Yes, it's open.” lặp từ “open” nhưng câu hỏi Wh- không trả lời bằng Yes/No.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Is there a pharmacy in this building?",
+      "options": ["Yes, on the ground floor.", "I work at a farm.", "It was built last year."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Trong tòa nhà này có hiệu thuốc không?” – câu hỏi Yes/No. Đáp đúng: “Yes, on the ground floor.” (Có, ở tầng trệt.)\n“I work at a farm.” là bẫy âm: “farm” nghe giống phần đầu của “pharmacy”. “It was built last year.” dùng “built” gợi lại “building” nhưng nói về năm xây dựng.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Why don't we have lunch at the new Italian restaurant?",
+      "options": ["Because I was hungry.", "I had it yesterday at noon.", "That sounds great to me."],
+      "answer": 2,
+      "explain": "Lời rủ: “Hay là mình ăn trưa ở nhà hàng Ý mới mở nhé?” – **Why don't we…?** là lời gợi ý, không phải hỏi lý do. Đáp đúng: “That sounds great to me.” (Nghe hay đấy.)\n“Because I was hungry.” là bẫy kinh điển: nghe “Why” rồi trả lời bằng “Because”. “I had it yesterday at noon.” chỉ liên tưởng tới bữa trưa và sai thì (quá khứ).",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "Didn't you order more paper for the printer?",
+      "options": ["Yes, it should arrive tomorrow.", "In alphabetical order, please.", "I read the newspaper every morning."],
+      "answer": 0,
+      "explain": "Câu hỏi phủ định: “Bạn chưa đặt thêm giấy cho máy in à?” – trả lời như câu hỏi khẳng định: đã đặt thì nói Yes. Đáp đúng: “Yes, it should arrive tomorrow.” (Có rồi, mai chắc sẽ tới.)\n“In alphabetical order, please.” lặp từ “order” với nghĩa “thứ tự”. “I read the newspaper every morning.” có “newspaper” chứa âm “paper” – bẫy từ gần âm.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "The elevator is out of order again.",
+      "options": ["I'd like to order a sandwich.", "Then we'll have to take the stairs.", "On the eleventh floor."],
+      "answer": 1,
+      "explain": "Câu trần thuật: “Thang máy lại hỏng rồi.” (**out of order** = bị hỏng). Đáp đúng: “Then we'll have to take the stairs.” (Vậy thì mình phải đi cầu thang bộ thôi.)\n“I'd like to order a sandwich.” lặp từ “order” với nghĩa “gọi món”. “On the eleventh floor.” có “eleventh” nghe gần giống “elevator” và là câu trả lời cho Where.",
+      "tag": "statement"
+    }]}
+  ]
+}

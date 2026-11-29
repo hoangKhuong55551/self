@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Từ vựng TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">🔤 Từ vựng TOEIC</h2>
+    <p class="text-muted mb-0 small">Học từ mới theo chủ đề rồi ôn tập. Từ nào trả lời sai sẽ tự vào mục Dễ quên.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+{% with o=stats.overall %}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Từ đã học</span>
+        <span class="tq-stat-value">{{ o.learned }}<small>/{{ o.total }}</small></span>
+        <span class="tq-stat-sub">{{ o.mastered }} từ đã thuộc vững</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Tỉ lệ khi ôn tập</span>
+        <span class="tq-stat-value">{% if o.answered %}{{ o.correct_percent }}%<small> đúng</small>{% else %}—{% endif %}</span>
+        {% if o.answered %}
+        <div class="tq-split mt-2"><span class="is-ok" style="width: {{ o.correct_percent|css_pct }}%"></span><span class="is-bad" style="width: {{ o.wrong_percent|css_pct }}%"></span></div>
+        <span class="tq-stat-sub">Đúng {{ o.correct }} lượt ({{ o.correct_percent }}%) · sai {{ o.wrong }} lượt ({{ o.wrong_percent }}%)</span>
+        {% else %}<span class="tq-stat-sub">Chưa ôn lần nào</span>{% endif %}
+    </div></div>
+    <div class="col-6 col-xl-3"><a class="tq-stat is-link" href="{% url 'toeic:vocab_review' %}?scope=due">
+        <span class="tq-stat-label">Đến hạn ôn hôm nay</span>
+        <span class="tq-stat-value">{{ o.due }}<small> từ</small></span>
+        <span class="tq-stat-sub">{% if o.due %}Bấm để ôn ngay{% else %}Không có từ nào đến hạn{% endif %}</span>
+    </a></div>
+    <div class="col-6 col-xl-3"><a class="tq-stat is-link" href="{% url 'toeic:vocab_words' 'hard' %}">
+        <span class="tq-stat-label">Dễ quên</span>
+        <span class="tq-stat-value text-danger">{{ o.hard }}<small> từ</small></span>
+        <span class="tq-stat-sub">Từ bạn từng trả lời sai · <span class="text-decoration-underline">xem danh sách</span></span>
+    </a></div>
+</div>
+{% endwith %}
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-primary btn-sm" href="{% url 'toeic:vocab_review' %}?scope=due"><i class="bi bi-arrow-repeat me-1"></i>Ôn từ đến hạn</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'toeic:vocab_review' %}?scope=hard"><i class="bi bi-exclamation-diamond me-1"></i>Ôn từ dễ quên</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:vocab_review' %}?scope=all"><i class="bi bi-shuffle me-1"></i>Ôn tất cả từ đã học</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:vocab_words' 'starred' %}"><i class="bi bi-star me-1"></i>Từ đã gắn sao</a>
+</div>
+
+{% for s in stats.sections %}
+<div class="card mb-4" id="{{ s.key }}">
+    <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <div>
+            <h5 class="mb-0"><i class="bi {{ s.icon }} me-2 text-primary"></i>{{ s.title }}</h5>
+            <span class="small text-dim">{{ s.intro }} {{ s.topics|length }} chủ đề · {{ s.stat.total }} từ</span>
+        </div>
+        <div class="tq-section-progress">
+            <div class="d-flex justify-content-between small mb-1"><span>Đã học {{ s.stat.learned }}/{{ s.stat.total }}</span><span class="text-dim">{% if s.stat.answered %}đúng {{ s.stat.correct_percent }}% · sai {{ s.stat.wrong_percent }}%{% endif %}</span></div>
+            <div class="tq-progress-bar"><span style="width: {{ s.stat.percent|css_pct }}%"></span></div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            {% for t in s.topics %}
+            <div class="col-md-6 col-xl-4">
+                <a class="tq-topic {% if t.stat.learned >= t.stat.total %}is-done{% endif %}" href="{% url 'toeic:vocab_topic' t.topic.id %}">
+                    <span class="tq-topic-no">{{ t.topic.order }}</span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-semibold text-truncate">{{ t.topic.title_vi }}</span>
+                        <span class="d-block small text-dim text-truncate">{{ t.topic.title }}</span>
+                        <span class="tq-progress-bar is-thin mt-1"><span style="width: {{ t.stat.percent|css_pct }}%"></span></span>
+                    </span>
+                    <span class="text-end small text-nowrap">
+                        <span class="d-block fw-semibold">{{ t.stat.learned }}/{{ t.stat.total }}</span>
+                        {% if t.stat.hard %}<span class="text-danger">{{ t.stat.hard }} dễ quên</span>{% elif t.stat.due %}<span class="text-warning">{{ t.stat.due }} đến hạn</span>{% endif %}
+                    </span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

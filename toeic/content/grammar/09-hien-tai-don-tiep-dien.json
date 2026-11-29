@@ -1,0 +1,181 @@
+{
+  "id": "g09",
+  "order": 9,
+  "group": "Các thì",
+  "title": "Thì hiện tại đơn & hiện tại tiếp diễn",
+  "summary": "Hiện tại đơn nói về thói quen, sự thật và lịch trình cố định; hiện tại tiếp diễn nói về việc đang diễn ra, việc tạm thời và kế hoạch đã sắp xếp — phân biệt hai thì này bằng dấu hiệu thời gian và loại động từ.",
+  "sections": [
+    {
+      "heading": "1. Thì hiện tại đơn (Present Simple): công thức",
+      "body": [
+        {"t": "p", "text": "Hiện tại đơn là thì xuất hiện nhiều nhất trong thư từ, thông báo và quy định của công ty. Điểm dễ mất điểm nhất không phải là cách dùng mà là **chia động từ theo chủ ngữ số ít/số nhiều**."},
+        {"t": "formula", "text": "Khẳng định: S + V (nguyên mẫu) / S (ngôi 3 số ít) + V-s/es"},
+        {"t": "formula", "text": "Phủ định: S + do not (don't) / does not (doesn't) + V nguyên mẫu"},
+        {"t": "formula", "text": "Nghi vấn: Do / Does + S + V nguyên mẫu ...?  |  Wh- + do / does + S + V nguyên mẫu ...?"},
+        {"t": "formula", "text": "Động từ to be: S + am / is / are (+ not) + ...  |  Am / Is / Are + S + ...?"},
+        {"t": "table", "head": ["Quy tắc thêm -s/-es", "Ví dụ"], "rows": [
+          ["Đa số động từ: thêm **-s**", "work → works, open → opens, deliver → delivers"],
+          ["Tận cùng -s, -ss, -sh, -ch, -x, -o: thêm **-es**", "process → processes, finish → finishes, reach → reaches, fix → fixes, go → goes"],
+          ["Phụ âm + y: đổi y thành **-ies**", "apply → applies, supply → supplies, notify → notifies"],
+          ["Nguyên âm + y: chỉ thêm **-s**", "pay → pays, employ → employs"],
+          ["Bất quy tắc", "have → has, be → is, do → does"]
+        ]},
+        {"t": "example", "en": "The store opens at 9 A.M. and closes at 8 P.M.", "vi": "Cửa hàng mở cửa lúc 9 giờ sáng và đóng cửa lúc 8 giờ tối.", "note": "the store = ngôi 3 số ít → opens, closes"},
+        {"t": "example", "en": "Our suppliers do not offer discounts on small orders.", "vi": "Các nhà cung cấp của chúng tôi không giảm giá cho đơn hàng nhỏ.", "note": "phủ định: do not + V nguyên mẫu"},
+        {"t": "example", "en": "Does the hotel provide a shuttle service to the airport?", "vi": "Khách sạn có cung cấp dịch vụ xe đưa đón ra sân bay không?", "note": "đã có does thì động từ chính KHÔNG thêm -s"},
+        {"t": "warn", "text": "Sau **do / does / don't / doesn't** luôn là động từ nguyên mẫu: *Does she work...?* (không phải *Does she works...?*)."}
+      ]
+    },
+    {
+      "heading": "2. Cách dùng thì hiện tại đơn",
+      "body": [
+        {"t": "list", "items": [
+          "**Thói quen, việc lặp lại**: đi kèm trạng từ tần suất (always, usually, often, every week...).",
+          "**Sự thật, tình trạng lâu dài**: nơi làm việc, chức vụ, đặc điểm sản phẩm, chính sách công ty.",
+          "**Lịch trình, thời gian biểu cố định** (tàu xe, chuyến bay, giờ mở cửa, chương trình hội nghị) — kể cả khi nói về tương lai.",
+          "**Hướng dẫn, quy trình, quy định**.",
+          "**Trong mệnh đề thời gian và điều kiện** (when, as soon as, if...) thay cho thì tương lai — xem bài 13."
+        ]},
+        {"t": "example", "en": "Ms. Kim usually checks her e-mail before the morning meeting.", "vi": "Cô Kim thường kiểm tra e-mail trước cuộc họp buổi sáng.", "note": "thói quen — usually"},
+        {"t": "example", "en": "Halden Logistics employs more than 2,000 people worldwide.", "vi": "Halden Logistics tuyển dụng hơn 2.000 người trên toàn thế giới.", "note": "sự thật lâu dài"},
+        {"t": "example", "en": "The flight to Osaka departs at 7:40 tomorrow morning.", "vi": "Chuyến bay đi Osaka khởi hành lúc 7 giờ 40 sáng mai.", "note": "lịch trình cố định → hiện tại đơn dù có tomorrow"},
+        {"t": "example", "en": "All visitors sign in at the front desk.", "vi": "Mọi khách đến đều đăng ký tại quầy lễ tân.", "note": "quy định"},
+        {"t": "tip", "text": "Vị trí trạng từ tần suất: đứng **trước động từ thường** (*She always arrives early*) nhưng **sau to be và trợ động từ** (*She is always early; He does not usually travel*)."}
+      ]
+    },
+    {
+      "heading": "3. Thì hiện tại tiếp diễn (Present Continuous)",
+      "body": [
+        {"t": "formula", "text": "Khẳng định: S + am / is / are + V-ing"},
+        {"t": "formula", "text": "Phủ định: S + am / is / are + not + V-ing"},
+        {"t": "formula", "text": "Nghi vấn: Am / Is / Are + S + V-ing ...?  |  Wh- + am / is / are + S + V-ing ...?"},
+        {"t": "table", "head": ["Quy tắc thêm -ing", "Ví dụ"], "rows": [
+          ["Tận cùng -e câm: bỏ e", "prepare → preparing, write → writing"],
+          ["1 nguyên âm + 1 phụ âm (âm tiết được nhấn): gấp đôi phụ âm", "plan → planning, ship → shipping, refer → referring"],
+          ["Tận cùng -ie: đổi thành -ying", "lie → lying, die → dying"],
+          ["Còn lại: thêm -ing", "deliver → delivering, pay → paying, open → opening"]
+        ]},
+        {"t": "list", "items": [
+          "**Việc đang diễn ra ngay lúc nói**: now, right now, at the moment, at present, Look!, Listen!",
+          "**Việc tạm thời quanh thời điểm hiện tại**: this week, this month, these days, currently, temporarily.",
+          "**Xu hướng đang thay đổi**: is rising, is growing, is becoming.",
+          "**Kế hoạch tương lai đã sắp xếp chắc chắn** (đã đặt vé, đã lên lịch hẹn).",
+          "**always / constantly + tiếp diễn**: phàn nàn về việc lặp lại gây khó chịu."
+        ]},
+        {"t": "example", "en": "The technician is repairing the copier at the moment.", "vi": "Lúc này kỹ thuật viên đang sửa máy photocopy.", "note": "at the moment → đang diễn ra"},
+        {"t": "example", "en": "We are using the fourth-floor meeting room this week while ours is being painted.", "vi": "Tuần này chúng tôi đang dùng phòng họp tầng bốn trong lúc phòng của chúng tôi được sơn lại.", "note": "việc tạm thời — this week"},
+        {"t": "example", "en": "Online sales are growing faster than in-store sales.", "vi": "Doanh số trực tuyến đang tăng nhanh hơn doanh số tại cửa hàng.", "note": "xu hướng"},
+        {"t": "example", "en": "Mr. Reyes is meeting the investors on Thursday.", "vi": "Ông Reyes sẽ gặp các nhà đầu tư vào thứ Năm.", "note": "kế hoạch đã sắp xếp — nghĩa tương lai"},
+        {"t": "example", "en": "This printer is always jamming.", "vi": "Cái máy in này lúc nào cũng kẹt giấy.", "note": "always + tiếp diễn = phàn nàn"}
+      ]
+    },
+    {
+      "heading": "4. Dấu hiệu nhận biết và bảng so sánh",
+      "body": [
+        {"t": "table", "head": ["", "Hiện tại đơn", "Hiện tại tiếp diễn"], "rows": [
+          ["Ý nghĩa", "Thường xuyên, lâu dài, sự thật", "Đang diễn ra, tạm thời, đang thay đổi"],
+          ["Dấu hiệu", "always, usually, often, sometimes, rarely, never, every day/week/month, once a week, on Mondays, each quarter, generally, regularly", "now, right now, at the moment, at present, currently, this week, these days, today, temporarily, Look!, Listen!"],
+          ["Nghĩa tương lai", "Lịch trình cố định: The train leaves at 6.", "Kế hoạch cá nhân đã sắp xếp: I am leaving at 6."],
+          ["Ví dụ", "She works in the Hanoi office.", "She is working in the Hanoi office this month."]
+        ]},
+        {"t": "example", "en": "Mr. Dean normally drives to work, but he is taking the subway this week.", "vi": "Ông Dean bình thường lái xe đi làm, nhưng tuần này ông đang đi tàu điện ngầm.", "note": "normally → đơn; this week → tiếp diễn"},
+        {"t": "tip", "text": "**currently** và **at present** nghĩa là 'hiện nay'. Với động từ hành động, TOEIC thường dùng tiếp diễn (*is currently hiring*); với động từ trạng thái vẫn dùng hiện tại đơn (*currently has, currently owns*)."},
+        {"t": "warn", "text": "Thấy **every + thời gian** hoặc trạng từ tần suất thì chọn hiện tại đơn, kể cả khi phương án tiếp diễn 'nghe' có vẻ sinh động hơn: *We hold a staff meeting every Monday* (không dùng *are holding*)."}
+      ]
+    },
+    {
+      "heading": "5. Động từ trạng thái (stative verbs) — không chia tiếp diễn",
+      "body": [
+        {"t": "p", "text": "Động từ trạng thái mô tả trạng thái, sở hữu, nhận thức, cảm xúc chứ không phải hành động. Chúng **không dùng ở các thì tiếp diễn**, dù câu có *now* hay *at the moment*."},
+        {"t": "table", "head": ["Nhóm", "Động từ thường gặp trong TOEIC"], "rows": [
+          ["Sở hữu, quan hệ", "have (có), own, possess, belong to, contain, include, consist of, involve"],
+          ["Nhận thức, ý kiến", "know, understand, believe, think (cho rằng), remember, forget, recognize, realize, mean, agree, doubt, suppose"],
+          ["Cảm xúc, mong muốn", "want, need, like, love, hate, prefer, wish, appreciate"],
+          ["Giác quan, bề ngoài", "seem, appear (có vẻ), look (trông), sound, taste (có vị), smell (có mùi)"],
+          ["Khác", "cost, owe, weigh (nặng), depend on, deserve, matter, exist, require, lack"]
+        ]},
+        {"t": "example", "en": "We need your signature on this form right now.", "vi": "Chúng tôi cần chữ ký của anh vào mẫu đơn này ngay bây giờ.", "note": "need là stative → không dùng are needing"},
+        {"t": "example", "en": "This parking space belongs to the sales director.", "vi": "Chỗ đỗ xe này thuộc về giám đốc kinh doanh.", "note": "belong to → luôn hiện tại đơn"},
+        {"t": "p", "text": "Một số động từ có **hai nghĩa**: nghĩa trạng thái (không tiếp diễn) và nghĩa hành động (được tiếp diễn)."},
+        {"t": "table", "head": ["Động từ", "Nghĩa trạng thái (đơn)", "Nghĩa hành động (tiếp diễn được)"], "rows": [
+          ["have", "The firm has 200 employees. (có)", "They are having a meeting / lunch. (tiến hành, ăn)"],
+          ["think", "I think the plan is good. (cho rằng)", "I am thinking about the offer. (đang cân nhắc)"],
+          ["see", "I see what you mean. (hiểu, thấy)", "She is seeing a client at 3. (gặp)"],
+          ["taste / smell", "The coffee tastes bitter. (có vị)", "The chef is tasting the sauce. (nếm thử)"],
+          ["look", "The report looks complete. (trông có vẻ)", "He is looking at the report. (đang nhìn)"],
+          ["weigh", "The parcel weighs 2 kg. (nặng)", "The clerk is weighing the parcel. (đang cân)"],
+          ["appear", "The figures appear correct. (có vẻ)", "She is appearing on TV tonight. (xuất hiện)"]
+        ]},
+        {"t": "warn", "text": "Bẫy kinh điển: câu có **now / at the moment** nhưng động từ là stative (*know, need, want, belong, own, seem*). Đừng chọn tiếp diễn chỉ vì thấy *now*."}
+      ]
+    },
+    {
+      "heading": "6. Chiến thuật làm bài TOEIC",
+      "body": [
+        {"t": "list", "items": [
+          "**Bước 1 — Tìm dấu hiệu thời gian**: every/usually/often → hiện tại đơn; now/at the moment/currently/this week → tiếp diễn.",
+          "**Bước 2 — Kiểm tra loại động từ**: nếu là động từ trạng thái thì loại ngay phương án V-ing.",
+          "**Bước 3 — Kiểm tra chủ ngữ**: số ít → V-s / is / does / has; số nhiều → V / are / do / have. Bỏ qua cụm giới từ chen giữa chủ ngữ và động từ.",
+          "**Bước 4 — Kiểm tra hình thức**: sau do/does là nguyên mẫu; tiếp diễn bắt buộc có đủ *be + V-ing*."
+        ]},
+        {"t": "example", "en": "The manager of the two branches visits each store once a month.", "vi": "Người quản lý của hai chi nhánh ghé thăm mỗi cửa hàng một lần mỗi tháng.", "note": "chủ ngữ thật là manager (số ít), không phải branches"},
+        {"t": "tip", "text": "Trong Part 5, bốn phương án thường là bốn dạng của cùng một động từ. Loại trước các phương án sai hình thức (V-ing đứng một mình, to V, sai số ít/nhiều) rồi mới xét thì — thường chỉ còn hai phương án để cân nhắc."},
+        {"t": "tip", "text": "Lịch trình chính thức (tàu, máy bay, hội nghị, giờ mở cửa) → hiện tại đơn. Lịch hẹn cá nhân đã sắp xếp (*I am seeing the dentist tomorrow*) → hiện tại tiếp diễn."},
+        {"t": "warn", "text": "V-ing đứng một mình **không** làm động từ chính: *The staff working overtime this week* là câu thiếu động từ; phải là *The staff are working...*"}
+      ]
+    }
+  ],
+  "traps": [
+    {"title": "Động từ trạng thái chia tiếp diễn", "wrong": "We are needing your signature right now.", "right": "We need your signature right now.", "why": "need là động từ trạng thái nên không chia tiếp diễn, dù câu có right now."},
+    {"title": "Quên -s với chủ ngữ ngôi 3 số ít", "wrong": "The manager review the sales report every Monday.", "right": "The manager reviews the sales report every Monday.", "why": "The manager là số ít nên động từ hiện tại đơn phải thêm -s."},
+    {"title": "Chia động từ sau does", "wrong": "Does the package includes a user manual?", "right": "Does the package include a user manual?", "why": "Đã có trợ động từ does thì động từ chính phải ở dạng nguyên mẫu."},
+    {"title": "Thiếu to be trong thì tiếp diễn", "wrong": "The engineers testing the new software at the moment.", "right": "The engineers are testing the new software at the moment.", "why": "Thì tiếp diễn phải có đủ be + V-ing; V-ing đứng một mình không làm được động từ chính."},
+    {"title": "every + tiếp diễn", "wrong": "We are holding a staff meeting every Monday morning.", "right": "We hold a staff meeting every Monday morning.", "why": "every Monday morning chỉ việc lặp lại đều đặn nên dùng hiện tại đơn."},
+    {"title": "at the moment + hiện tại đơn (động từ hành động)", "wrong": "At the moment, the technician repairs the printer.", "right": "At the moment, the technician is repairing the printer.", "why": "at the moment chỉ việc đang diễn ra và repair là động từ hành động nên phải dùng tiếp diễn."},
+    {"title": "have = có (sở hữu)", "wrong": "The company is having 200 employees.", "right": "The company has 200 employees.", "why": "have nghĩa là 'có' là động từ trạng thái; chỉ dùng tiếp diễn khi have là hành động (having a meeting, having lunch)."},
+    {"title": "think = cho rằng", "wrong": "I am thinking the proposal is excellent.", "right": "I think the proposal is excellent.", "why": "think nêu ý kiến là động từ trạng thái; am thinking about chỉ dùng khi nghĩa là 'đang cân nhắc'."},
+    {"title": "Sai vị trí trạng từ tần suất", "wrong": "Ms. Lee arrives always on time.", "right": "Ms. Lee always arrives on time.", "why": "Trạng từ tần suất đứng trước động từ thường và đứng sau to be."}
+  ],
+  "exercises": [
+    {"type": "mcq", "q": "Ms. Tanaka ___ the sales figures every Friday afternoon.", "options": ["review", "reviews", "is reviewing", "reviewing"], "answer": 1,
+     "explain": "**every Friday afternoon** chỉ việc lặp lại đều đặn → hiện tại đơn; chủ ngữ Ms. Tanaka là số ít nên dùng **reviews**. 'is reviewing' sai vì không hợp với every; 'review' thiếu -s; 'reviewing' đứng một mình không làm động từ chính."},
+    {"type": "mcq", "q": "Please be quiet. The directors ___ a meeting in the conference room right now.", "options": ["are having", "have", "has", "having"], "answer": 0,
+     "explain": "**right now** chỉ việc đang diễn ra; have a meeting là hành động (tiến hành họp) nên chia tiếp diễn được → **are having**. 'have' là hiện tại đơn chỉ thói quen, không hợp với right now; 'has' sai vì chủ ngữ số nhiều."},
+    {"type": "fill", "q": "The accounting department usually ___ (send) invoices at the end of each month.", "answers": ["sends"],
+     "explain": "**usually** và **each month** là dấu hiệu thói quen → hiện tại đơn; the accounting department là số ít nên thêm -s: **sends**."},
+    {"type": "mcq", "q": "Mr. Alvarez is not at his desk; he ___ a client at the moment.", "options": ["meets", "meet", "to meet", "is meeting"], "answer": 3,
+     "explain": "**at the moment** + động từ hành động meet → hiện tại tiếp diễn **is meeting**. 'meets' chỉ thói quen nên không hợp với at the moment; 'meet' sai số; 'to meet' không phải động từ đã chia."},
+    {"type": "fill", "q": "Look! The delivery truck ___ (arrive) at the loading dock.", "answers": ["is arriving"],
+     "explain": "**Look!** báo hiệu việc đang xảy ra trước mắt → hiện tại tiếp diễn: **is arriving** (arrive bỏ e rồi thêm -ing)."},
+    {"type": "mcq", "q": "This software package ___ to Brightwell Technologies.", "options": ["belongs", "is belonging", "belong", "are belonging"], "answer": 0,
+     "explain": "**belong to** là động từ trạng thái (sở hữu) nên không chia tiếp diễn → loại 'is belonging' và 'are belonging'. Chủ ngữ số ít nên chọn **belongs**, không phải 'belong'."},
+    {"type": "error", "parts": ["The marketing team", "is wanting", "to launch the campaign", "before the holiday season."], "answer": 1, "fix": "wants",
+     "explain": "**want** là động từ trạng thái (mong muốn) nên không dùng tiếp diễn; phải sửa thành **wants**."},
+    {"type": "mcq", "q": "How often ___ the technician inspect the elevators?", "options": ["is", "do", "does", "are"], "answer": 2,
+     "explain": "**How often** hỏi về tần suất → hiện tại đơn; động từ chính inspect ở dạng nguyên mẫu nên cần trợ động từ, và the technician là số ít → **does**. 'is/are' phải đi với V-ing; 'do' dùng cho chủ ngữ số nhiều."},
+    {"type": "order", "words": ["slides", "is", "tomorrow's", "mr", "the", "preparing", "meeting", "park", "for"], "answers": ["Mr. Park is preparing the slides for tomorrow's meeting."],
+     "explain": "Cấu trúc hiện tại tiếp diễn: S (Mr. Park) + is + V-ing (preparing) + tân ngữ (the slides) + cụm giới từ (for tomorrow's meeting)."},
+    {"type": "mcq", "q": "The express train to Riverton ___ at 6:45 every morning, so please arrive early.", "options": ["depart", "departing", "departs", "is departing"], "answer": 2,
+     "explain": "Lịch tàu cố định + **every morning** → hiện tại đơn; the express train là số ít → **departs**. 'is departing' không đi với every morning; 'depart' thiếu -s."},
+    {"type": "mcq", "q": "The new marketing director ___ that the advertising budget is too small.", "options": ["is believing", "believes", "believe", "are believing"], "answer": 1,
+     "explain": "**believe** là động từ trạng thái (nhận thức, ý kiến) → không chia tiếp diễn, loại 'is believing' và 'are believing'. Chủ ngữ số ít nên dùng **believes**."},
+    {"type": "fill", "q": "We ___ (not/accept) credit card payments at this branch; cash only, please.", "answers": ["do not accept", "don't accept"],
+     "explain": "Đây là chính sách cố định của chi nhánh → hiện tại đơn. Phủ định với chủ ngữ we: **do not accept** (don't accept)."},
+    {"type": "mcq", "q": "Ms. Ito ___ to Singapore next Tuesday; her flight is already booked.", "options": ["fly", "flown", "has flown", "is flying"], "answer": 3,
+     "explain": "**next Tuesday** + vé đã đặt (already booked) = kế hoạch tương lai đã sắp xếp → hiện tại tiếp diễn **is flying**. 'has flown' là việc đã xảy ra, mâu thuẫn với next Tuesday; 'fly' sai chủ ngữ số ít; 'flown' thiếu trợ động từ."},
+    {"type": "mcq", "q": "That photocopier ___ always breaking down; we really should replace it.", "options": ["does", "has", "is", "be"], "answer": 2,
+     "explain": "Sau chỗ trống là **always breaking** (V-ing) nên cần to be: **is always breaking down** — cấu trúc always + tiếp diễn để phàn nàn. 'does' và 'has' không đi với V-ing; 'be' chưa chia."},
+    {"type": "error", "parts": ["Every morning,", "the receptionist", "is checking the voicemail", "before the office opens."], "answer": 2, "fix": "checks the voicemail",
+     "explain": "**Every morning** chỉ thói quen hằng ngày → hiện tại đơn **checks**, không dùng tiếp diễn is checking."},
+    {"type": "mcq", "q": "The soup ___ delicious, but the chef is tasting it once more to check the seasoning.", "options": ["is tasting", "taste", "tasting", "tastes"], "answer": 3,
+     "explain": "Ở chỗ trống, taste nghĩa là 'có vị' (trạng thái, theo sau là tính từ delicious) → hiện tại đơn **tastes**. 'is tasting' chỉ đúng khi nghĩa là 'nếm thử' như ở vế sau (the chef is tasting it); 'taste' thiếu -s."},
+    {"type": "fill", "q": "Ms. Rivera ___ (have) lunch with a supplier right now, so she cannot take your call.", "answers": ["is having"],
+     "explain": "**right now** + have lunch (ăn trưa — nghĩa hành động, không phải 'có') → hiện tại tiếp diễn: **is having**."},
+    {"type": "order", "words": ["saturdays", "does", "work", "ms", "usually", "on", "lee"], "answers": ["Does Ms. Lee usually work on Saturdays?"],
+     "explain": "Câu hỏi hiện tại đơn: Does + S (Ms. Lee) + trạng từ tần suất (usually) + V nguyên mẫu (work) + on Saturdays."},
+    {"type": "mcq", "q": "While the main office is being renovated, we ___ on the fourth floor this month.", "options": ["are working", "works", "worked", "has worked"], "answer": 0,
+     "explain": "**this month** cùng bối cảnh đang sửa văn phòng cho thấy đây là việc tạm thời → hiện tại tiếp diễn **are working**. 'works' và 'has worked' sai với chủ ngữ we; 'worked' là quá khứ, không hợp với 'is being renovated'."},
+    {"type": "fill", "q": "The manager ___ (think) about moving the warehouse to a larger site these days.", "answers": ["is thinking"],
+     "explain": "**think about** = đang cân nhắc (nghĩa hành động) và **these days** chỉ giai đoạn hiện tại → hiện tại tiếp diễn: **is thinking**. Chỉ khi think nghĩa là 'cho rằng' mới không dùng tiếp diễn."}
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "l2-03",
+  "part": 2,
+  "title": "Bộ 3 · Trung bình",
+  "groups": [
+    {"questions": [{
+      "q": "When will the new software be installed?",
+      "options": ["The technician is coming on Thursday.", "On all the computers in accounting.", "It's much easier to use."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Khi nào phần mềm mới sẽ được cài đặt?” Đáp đúng: “The technician is coming on Thursday.” (Kỹ thuật viên sẽ đến vào thứ Năm.) – trả lời gián tiếp: thứ Năm sẽ cài.\n“On all the computers in accounting.” trả lời cho Where (cài ở đâu). “It's much easier to use.” chỉ nhận xét về phần mềm, không nói thời gian.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Has the shipment from the supplier arrived yet?",
+      "options": ["By ship, I believe.", "They supply office furniture.", "I'll check with the warehouse."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Lô hàng từ nhà cung cấp đã tới chưa?” Đáp đúng: “I'll check with the warehouse.” (Để tôi hỏi bên kho.) – người nói chưa biết nên đi kiểm tra; kiểu đáp gián tiếp rất hay gặp.\n“By ship, I believe.” là bẫy âm “shipment” – “ship” và trả lời cho How. “They supply office furniture.” dùng “supply” gợi lại “supplier”.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Who approved the budget for the advertising campaign?",
+      "options": ["About fifty thousand dollars.", "The finance director signed off on it.", "Yes, it was approved."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Ai đã duyệt ngân sách cho chiến dịch quảng cáo?” Đáp đúng: “The finance director signed off on it.” (Giám đốc tài chính đã ký duyệt.) – **sign off on** = phê duyệt, diễn đạt lại “approved”.\n“About fifty thousand dollars.” trả lời cho How much. “Yes, it was approved.” lặp “approved” nhưng dùng Yes cho câu hỏi Who.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "You're attending the trade fair next week, aren't you?",
+      "options": ["The fare was quite expensive.", "Only on the first day.", "It was held in Berlin."],
+      "answer": 1,
+      "explain": "Câu hỏi đuôi: “Tuần sau bạn sẽ dự hội chợ thương mại, phải không?” Đáp đúng: “Only on the first day.” (Tôi chỉ dự ngày đầu tiên thôi.) – ngầm xác nhận là có đi.\n“The fare was quite expensive.” là bẫy đồng âm “fair” (hội chợ) – “fare” (tiền vé). “It was held in Berlin.” sai thì: hội chợ là tuần sau mà lại nói quá khứ.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "Where can I find the expense claim forms?",
+      "options": ["They're on the company intranet.", "By the end of the month.", "It was more expensive than I expected."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Tôi có thể tìm mẫu đơn hoàn ứng chi phí ở đâu?” Đáp đúng: “They're on the company intranet.” (Chúng có trên mạng nội bộ của công ty.) – “nơi chốn” có thể là một trang web.\n“By the end of the month.” là hạn chót, trả lời cho When. “It was more expensive than I expected.” là bẫy âm “expense” – “expensive”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Would you mind covering my shift on Saturday?",
+      "options": ["The cover is on the shelf.", "Yes, I've shifted the boxes.", "Sorry, I have a family event that day."],
+      "answer": 2,
+      "explain": "Câu nhờ: “Bạn làm thay ca thứ Bảy giúp tôi được không?” (**cover a shift** = làm thay ca). Đáp đúng: “Sorry, I have a family event that day.” (Xin lỗi, hôm đó tôi có việc gia đình.) – từ chối kèm lý do.\n“The cover is on the shelf.” lặp “cover” với nghĩa cái nắp/bìa. “Yes, I've shifted the boxes.” lặp “shift” với nghĩa dịch chuyển.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "Why is the marketing team working late tonight?",
+      "options": ["Until about nine o'clock.", "The product launch is tomorrow.", "Yes, they work very hard."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Tại sao tối nay nhóm tiếp thị làm việc muộn?” Đáp đúng: “The product launch is tomorrow.” (Ngày mai ra mắt sản phẩm.) – nêu lý do mà không cần “Because”.\n“Until about nine o'clock.” trả lời cho Until when/How late. “Yes, they work very hard.” dùng Yes cho câu hỏi Wh- và chỉ lặp từ “work”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "The projector in room four isn't working.",
+      "options": ["I'll let the maintenance staff know.", "The project is going well.", "Four people work in that room."],
+      "answer": 0,
+      "explain": "Câu trần thuật: “Máy chiếu ở phòng số bốn không hoạt động.” Đáp đúng: “I'll let the maintenance staff know.” (Tôi sẽ báo cho nhân viên bảo trì.)\n“The project is going well.” là bẫy âm “projector” – “project”. “Four people work in that room.” lặp “four”, “room”, “work” nhưng nói về số người làm việc.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "Do you want to drive to the seminar or take the train?",
+      "options": ["The training was very useful.", "He drove me home last night.", "Let's drive, it's more convenient."],
+      "answer": 2,
+      "explain": "Câu hỏi lựa chọn: “Bạn muốn lái xe đến hội thảo hay đi tàu?” Đáp đúng: “Let's drive, it's more convenient.” (Mình lái xe đi, tiện hơn.)\n“The training was very useful.” là bẫy âm “train” – “training”. “He drove me home last night.” dùng “drove” (quá khứ của “drive”) nhưng nói về người khác và chuyện đã qua.",
+      "tag": "choice"
+    }]},
+    {"questions": [{
+      "q": "How did the interview with the candidate go?",
+      "options": ["Better than I expected, actually.", "She went by bus.", "At the head office."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Buổi phỏng vấn ứng viên diễn ra thế nào?” – **How did … go?** hỏi kết quả, diễn biến. Đáp đúng: “Better than I expected, actually.” (Thật ra là tốt hơn tôi nghĩ.)\n“She went by bus.” hiểu nhầm “go” là đi lại và trả lời về phương tiện. “At the head office.” là nơi chốn, trả lời cho Where.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Will the conference room be available at three?",
+      "options": ["It's a three day conference.", "Let me look at the booking calendar.", "There's room for twenty people."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Phòng họp có trống lúc ba giờ không?” Đáp đúng: “Let me look at the booking calendar.” (Để tôi xem lịch đặt phòng.) – đáp gián tiếp: cần kiểm tra đã.\n“It's a three day conference.” lặp “three” và “conference”. “There's room for twenty people.” dùng “room” với nghĩa “chỗ trống”, nói về sức chứa chứ không phải giờ trống.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "What's the deadline for submitting the proposal?",
+      "options": ["To the client in Singapore.", "I proposed a new design.", "We have until the end of the week."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Hạn chót nộp bản đề xuất là khi nào?” – hỏi **What's the deadline** thực chất là hỏi thời gian. Đáp đúng: “We have until the end of the week.” (Chúng ta có thời gian đến cuối tuần.)\n“To the client in Singapore.” trả lời cho To whom (nộp cho ai). “I proposed a new design.” dùng “proposed” gần âm với “proposal”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Hasn't the invoice been paid yet?",
+      "options": ["He has a loud voice.", "I get paid on Fridays.", "Accounting sent the payment yesterday."],
+      "answer": 2,
+      "explain": "Câu hỏi phủ định: “Hóa đơn vẫn chưa được thanh toán à?” Đáp đúng: “Accounting sent the payment yesterday.” (Phòng kế toán đã chuyển tiền hôm qua.) – ngầm trả lời là đã thanh toán.\n“He has a loud voice.” là bẫy âm “invoice” – “voice”. “I get paid on Fridays.” lặp “paid” nhưng nói về ngày nhận lương.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "How about postponing the meeting until Monday?",
+      "options": ["I posted it this morning.", "That's fine, I'll notify everyone.", "It lasted about an hour."],
+      "answer": 1,
+      "explain": "Lời gợi ý: “Hay là hoãn cuộc họp đến thứ Hai nhé?” – **How about + V-ing** là đề xuất. Đáp đúng: “That's fine, I'll notify everyone.” (Được thôi, tôi sẽ báo cho mọi người.)\n“I posted it this morning.” là bẫy âm “postponing” – “posted”. “It lasted about an hour.” nói về độ dài một cuộc họp đã diễn ra, không đáp lại đề xuất.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "I heard that the Boston branch is hiring more staff.",
+      "options": ["Yes, sales there have doubled this year.", "It's higher than last quarter.", "We had brunch together on Sunday."],
+      "answer": 0,
+      "explain": "Câu trần thuật: “Tôi nghe nói chi nhánh Boston đang tuyển thêm nhân viên.” Đáp đúng: “Yes, sales there have doubled this year.” (Đúng vậy, doanh số ở đó năm nay tăng gấp đôi.) – xác nhận và giải thích lý do.\n“It's higher than last quarter.” là bẫy âm “hiring” – “higher”. “We had brunch together on Sunday.” là bẫy âm “branch” – “brunch”.",
+      "tag": "statement"
+    }]}
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "r5-02",
+  "part": 5,
+  "title": "Bộ 2 · Cơ bản",
+  "groups": [
+    {"questions": [{
+      "q": "To ___ a table at Marino's Restaurant, please call us at least one day in advance.",
+      "options": ["preserve", "reserve", "deserve", "observe"],
+      "answer": 1,
+      "explain": "Câu nói muốn đặt bàn ở nhà hàng Marino thì hãy gọi trước ít nhất một ngày. Cụm cố định là **reserve a table** (đặt bàn trước), khớp với **in advance**. Bốn từ có cùng đuôi -serve nên dễ nhầm: **preserve** là bảo quản, giữ gìn; **deserve** là xứng đáng; **observe** là quan sát, tuân thủ.",
+      "tag": "collocation"
+    }]},
+    {"questions": [{
+      "q": "The marketing team worked ___ with the designers to finish the brochure on time.",
+      "options": ["close", "closing", "closeness", "closely"],
+      "answer": 3,
+      "explain": "Câu nói nhóm tiếp thị đã phối hợp chặt chẽ với các nhà thiết kế để hoàn thành tờ quảng cáo đúng hạn. Chỗ trống đứng sau động từ **worked** và bổ nghĩa cho nó nên cần trạng từ: **work closely with** (làm việc chặt chẽ với) là cụm rất hay gặp. **close** là tính từ (gần, thân thiết), còn **closeness** là danh từ nên không bổ nghĩa cho động từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Ms. Bergström usually ___ the weekly sales figures every Monday morning before the team meeting.",
+      "options": ["reviews", "review", "reviewing", "is reviewed"],
+      "answer": 0,
+      "explain": "Câu nói cô Bergström thường xem lại số liệu bán hàng hằng tuần vào mỗi sáng thứ Hai. **usually** và **every Monday morning** chỉ thói quen nên dùng hiện tại đơn; chủ ngữ số ít **Ms. Bergström** cần động từ thêm -s: **reviews**. **review** thiếu -s, **reviewing** không thể đứng một mình làm động từ chính, còn **is reviewed** là bị động trong khi sau chỗ trống có tân ngữ **the weekly sales figures**.",
+      "tag": "agreement"
+    }]},
+    {"questions": [{
+      "q": "The annual employee picnic will take place ___ July 14 at Greenfield Park.",
+      "options": ["in", "at", "on", "for"],
+      "answer": 2,
+      "explain": "Câu nói buổi dã ngoại thường niên của nhân viên sẽ diễn ra vào ngày 14 tháng Bảy tại công viên Greenfield. Khi có ngày cụ thể (tháng + ngày) phải dùng **on**: on July 14. Bẫy là **in**: chỉ dùng **in** khi chỉ có tháng (in July), còn hễ có số ngày đi kèm thì đổi thành **on**. **at** dùng cho giờ.",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "We thank you for your ___ while the elevators in the lobby are being repaired.",
+      "options": ["patience", "patient", "patiently", "impatient"],
+      "answer": 0,
+      "explain": "Câu cảm ơn mọi người đã kiên nhẫn trong lúc thang máy ở sảnh đang được sửa. Sau tính từ sở hữu **your** phải là danh từ: **patience** (sự kiên nhẫn). **patient** khi là tính từ nghĩa là kiên nhẫn, khi là danh từ lại nghĩa là bệnh nhân nên **your patient** thành 'bệnh nhân của bạn', sai nghĩa; **patiently** là trạng từ.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The printer on the third floor is old, ___ it still produces very clear copies.",
+      "options": ["so", "or", "but", "because"],
+      "answer": 2,
+      "explain": "Câu nói máy in ở tầng ba đã cũ nhưng vẫn cho ra bản in rất rõ. Hai vế trái ngược nhau (cũ - vẫn in đẹp) và có **still** (vẫn) là dấu hiệu của sự tương phản, nên dùng **but**. **so** chỉ kết quả: 'máy cũ nên in rõ' là vô lý; **because** chỉ nguyên nhân cũng không hợp nghĩa.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "___ employee must complete the online safety course by the end of this month.",
+      "options": ["All", "Many", "Few", "Every"],
+      "answer": 3,
+      "explain": "Câu nói mỗi nhân viên đều phải hoàn thành khóa học an toàn trực tuyến trước cuối tháng này. Danh từ ngay sau chỗ trống là **employee** ở số ít, và chỉ **Every** đi với danh từ đếm được số ít. **All**, **Many** và **Few** đều đòi danh từ số nhiều (all employees, many employees), nên dù **All** hợp nghĩa vẫn sai ngữ pháp ở đây.",
+      "tag": "determiner"
+    }]},
+    {"questions": [{
+      "q": "The store manager will ___ the opening hours during the holiday season to serve more shoppers.",
+      "options": ["attend", "extend", "intend", "pretend"],
+      "answer": 1,
+      "explain": "Câu nói quản lý cửa hàng sẽ kéo dài giờ mở cửa trong mùa lễ để phục vụ thêm khách. **extend the hours** (kéo dài thời gian) là cụm quen thuộc, hợp với mục đích **to serve more shoppers**. **attend** là tham dự (cuộc họp, sự kiện); **intend** là dự định và phải theo sau bằng **to** + động từ; **pretend** là giả vờ.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "Fenwick Electronics offers a wide ___ of laptops and tablets at reasonable prices.",
+      "options": ["select", "selective", "selection", "selectively"],
+      "answer": 2,
+      "explain": "Câu nói Fenwick Electronics có rất nhiều loại máy tính xách tay và máy tính bảng với giá hợp lý. Chỗ trống đứng sau mạo từ + tính từ (**a wide**) và trước **of** nên cần danh từ: **a wide selection of** (nhiều lựa chọn về). **selective** là tính từ (kén chọn), **select** là động từ; cả hai không đứng được ở vị trí danh từ này.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "The new employee handbook ___ to all staff members by e-mail tomorrow.",
+      "options": ["will be sent", "will send", "sent", "is sending"],
+      "answer": 0,
+      "explain": "Câu nói sổ tay nhân viên mới sẽ được gửi cho toàn bộ nhân viên qua e-mail vào ngày mai. Cuốn sổ tay là vật được gửi và sau chỗ trống không có tân ngữ, nên dùng bị động; **tomorrow** cho biết thì tương lai: **will be sent**. **will send** đúng thì nhưng là chủ động (sổ tay không tự gửi được); **sent** là quá khứ, trái với **tomorrow**.",
+      "tag": "voice"
+    }]},
+    {"questions": [{
+      "q": "The pharmacy is located ___ the bank and the post office on Carver Avenue.",
+      "options": ["among", "across", "along", "between"],
+      "answer": 3,
+      "explain": "Câu nói hiệu thuốc nằm giữa ngân hàng và bưu điện trên đại lộ Carver. Cấu trúc **between A and B** dùng cho vị trí ở giữa hai đối tượng. **among** cũng dịch là 'giữa' nhưng dùng cho từ ba đối tượng trở lên và không đi với **and**; **across** cần **from** (across from the bank: đối diện ngân hàng).",
+      "tag": "preposition"
+    }]},
+    {"questions": [{
+      "q": "Please keep your ___ as proof of purchase in case you need to exchange the item.",
+      "options": ["recipe", "receipt", "reception", "receiver"],
+      "answer": 1,
+      "explain": "Câu dặn hãy giữ hóa đơn để làm bằng chứng mua hàng phòng khi cần đổi hàng. Manh mối là **proof of purchase** (bằng chứng mua hàng): đó chính là **receipt** (biên lai, hóa đơn). **recipe** là công thức nấu ăn, rất hay bị nhầm vì viết gần giống; **reception** là quầy lễ tân hoặc tiệc chiêu đãi; **receiver** là người nhận, ống nghe.",
+      "tag": "vocabulary"
+    }]},
+    {"questions": [{
+      "q": "___ you have any questions about your bill, please contact our customer service team.",
+      "options": ["Unless", "During", "Whether", "If"],
+      "answer": 3,
+      "explain": "Câu nói nếu có thắc mắc về hóa đơn, xin liên hệ bộ phận chăm sóc khách hàng. Vế đầu nêu điều kiện cho lời đề nghị ở vế sau nên dùng **If**. **Unless** nghĩa là 'trừ khi, nếu không', thành ra 'nếu không có thắc mắc thì hãy liên hệ' là ngược nghĩa; **During** là giới từ, không đứng trước mệnh đề có chủ ngữ và động từ.",
+      "tag": "conjunction"
+    }]},
+    {"questions": [{
+      "q": "The new accounting software is ___ to the one we used before, so training will be short.",
+      "options": ["similar", "similarity", "similarly", "similarities"],
+      "answer": 0,
+      "explain": "Câu nói phần mềm kế toán mới tương tự phần mềm trước đây nên việc đào tạo sẽ ngắn. Sau động từ **is** cần tính từ mô tả chủ ngữ, và **be similar to** (tương tự với) là cấu trúc cố định. **similarly** là trạng từ nên không đứng sau **be** để mô tả chủ ngữ; **similarity** là danh từ, nếu dùng thì phải có mạo từ và giới từ khác.",
+      "tag": "word-form"
+    }]},
+    {"questions": [{
+      "q": "Guests can ___ the hotel's fitness center and swimming pool free of charge.",
+      "options": ["apply", "spend", "use", "pay"],
+      "answer": 2,
+      "explain": "Câu nói khách có thể sử dụng phòng tập và hồ bơi của khách sạn miễn phí. Với cơ sở vật chất như phòng tập, hồ bơi, động từ phù hợp là **use** (sử dụng). **pay** mâu thuẫn với **free of charge** (miễn phí) và phải có **for** mới đi với thứ được trả tiền; **apply** cần **for** hoặc **to**; **spend** đi với tiền hoặc thời gian.",
+      "tag": "vocabulary"
+    }]}
+  ]
+}

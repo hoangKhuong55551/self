@@ -1,0 +1,127 @@
+{
+  "id": "r6-05",
+  "part": 6,
+  "title": "Bộ 5 · Nâng cao",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "Subject: Order 7741 – revised delivery date",
+          "text": "To: Priya Raman <praman@northgatefoods.example>\nFrom: Tobias Engel <tengel@kesslerpackaging.example>\nSubject: Order 7741 – revised delivery date\n\nDear Ms. Raman,\n\nI am writing regarding your order of 20,000 printed cartons, which was originally due to arrive on March 14. A fault in one of our printing presses halted production for two days last week. The press has since been repaired; [1], we are unable to recover the lost time completely.\n\nWe now expect to ship the cartons on March 18. [2] Should this date cause difficulties for your own production schedule, we could send half of the order by express courier at our [3].\n\nPlease accept my apologies. We value your business and [4] every effort to prevent similar delays in the future.\n\nSincerely,\nTobias Engel"
+        }
+      ],
+      "questions": [
+        {
+          "options": ["therefore", "moreover", "similarly", "however"],
+          "answer": 3,
+          "explain": "Vế trước là tin tốt: 'The press has since been repaired' (máy đã được sửa). Vế sau là tin xấu: 'we are unable to recover the lost time completely' (không thể bù hết thời gian đã mất). Hai ý trái ngược nên dùng 'however'. 'therefore' là bẫy: máy đã sửa xong thì theo logic nguyên nhân – kết quả phải là kịp tiến độ, chứ không phải 'unable to recover'.",
+          "tag": "transition"
+        },
+        {
+          "options": [
+            "This is four days later than we had promised.",
+            "This means the order will arrive ahead of schedule.",
+            "The cartons were delivered to your warehouse yesterday.",
+            "We have therefore cancelled the remaining cartons."
+          ],
+          "answer": 0,
+          "explain": "Đoạn đầu nói hàng 'was originally due to arrive on March 14', câu trước chỗ trống đưa ra ngày mới 'March 18' — chênh đúng bốn ngày, nên 'This is four days later than we had promised' khớp hoàn toàn. Câu sau 'Should this date cause difficulties ...' cũng tiếp nối ý chậm trễ. Câu 'ahead of schedule' (sớm hơn kế hoạch) ngược với nội dung; câu 'were delivered ... yesterday' mâu thuẫn với 'We now expect to ship'.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["disposal", "convenience", "expense", "request"],
+          "answer": 2,
+          "explain": "'at our expense' = chi phí do chúng tôi chịu. Người viết đang xin lỗi vì giao trễ và đề nghị gửi nửa đơn hàng bằng 'express courier' (chuyển phát nhanh, vốn đắt hơn), nên hợp lý nhất là công ty chịu phí. 'at our convenience' (khi nào tiện cho chúng tôi) là cụm có thật nhưng trái hẳn với giọng xin lỗi và với mục đích giúp khách kịp 'production schedule'.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": ["made", "will make", "have made", "were making"],
+          "answer": 1,
+          "explain": "Cụm 'to prevent similar delays in the future' cho thấy đây là lời cam kết cho thời gian tới, nên dùng tương lai: 'will make every effort'. 'have made' là bẫy vì nghe như lời giải thích 'chúng tôi đã cố gắng hết sức', nhưng nỗ lực đã hoàn tất không thể nhằm ngăn những sự chậm trễ 'in the future', và nó cũng yếu về logic khi sự cố vừa mới xảy ra.",
+          "tag": "tense"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Subject: Revised flexible-work policy",
+          "text": "MEMO\n\nTo: All Department Heads\nFrom: Ingrid Solberg, Human Resources\nDate: September 2\nSubject: Revised flexible-work policy\n\nFollowing the six-month trial that ended in August, the executive committee has approved a permanent flexible-work policy. Under the new policy, employees may work remotely up to two days per week, [1] that their manager agrees to the arrangement in writing.\n\nThe trial results were encouraging. Productivity [2] stable, and staff turnover fell by nearly a third. [3] To address this concern, every team must now designate at least one day each week on which all members are present in the office.\n\nManagers are asked to discuss the policy with their teams before September 20. A detailed guide [4] to this memo for your reference."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["unless", "provided", "whereas", "despite"],
+          "answer": 1,
+          "explain": "'provided that' = 'với điều kiện là'. Nhân viên được làm từ xa hai ngày mỗi tuần với điều kiện quản lý đồng ý bằng văn bản ('their manager agrees to the arrangement in writing'). 'unless' cũng diễn tả điều kiện nhưng không đi với 'that', và nghĩa 'trừ khi quản lý đồng ý' sẽ ngược hẳn. 'despite' phải theo sau bởi danh từ, không phải mệnh đề 'that'.",
+          "tag": "transition"
+        },
+        {
+          "options": ["remains", "will remain", "remained", "remaining"],
+          "answer": 2,
+          "explain": "Câu này mô tả kết quả của đợt thử nghiệm đã kết thúc: 'the six-month trial that ended in August', 'The trial results were encouraging'. Động từ song song trong cùng câu cũng ở quá khứ: 'staff turnover fell'. Vì vậy dùng quá khứ đơn 'remained'. 'remains' dễ nhầm vì chính sách mới đang có hiệu lực, nhưng số liệu ở đây là của giai đoạn thử nghiệm đã qua.",
+          "tag": "tense"
+        },
+        {
+          "options": [
+            "As a result, the trial will be repeated next year.",
+            "In fact, no employees chose to work remotely during the trial.",
+            "Moreover, customers praised the faster response times.",
+            "However, some managers reported that coordinating meetings had become more difficult."
+          ],
+          "answer": 3,
+          "explain": "Câu sau bắt đầu bằng 'To address this concern' (để giải quyết mối lo ngại này), nên câu cần điền phải nêu một vấn đề; và giải pháp là quy định một ngày cả nhóm 'are present in the office' — tức vấn đề liên quan đến việc gặp nhau. Chỉ có 'some managers reported that coordinating meetings had become more difficult' đáp ứng cả hai. Câu 'customers praised ...' là lời khen, không phải 'concern'; câu 'the trial will be repeated' mâu thuẫn với việc chính sách đã được duyệt chính thức.",
+          "tag": "sentence-insert"
+        },
+        {
+          "options": ["is attached", "attaches", "will attach", "attaching"],
+          "answer": 0,
+          "explain": "'A detailed guide' là vật được đính kèm nên cần thể bị động: 'A detailed guide is attached to this memo'. 'attaches' và 'will attach' là chủ động và cần tân ngữ (đính kèm cái gì), trong khi sau chỗ trống chỉ có 'to this memo'; hơn nữa tài liệu đi kèm ngay với thông báo này nên không dùng tương lai. 'attaching' thiếu trợ động từ 'is'.",
+          "tag": "word-form"
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Halvorsen Textiles Sets Recycled-Fiber Target",
+          "text": "Halvorsen Textiles Sets Recycled-Fiber Target\n\nDUNMORE — Halvorsen Textiles announced on Tuesday that half of its fabrics will be made from recycled fibers by the end of next year. The company currently uses recycled material in only 12 percent of its products, so the target is an [1] one.\n\nChief executive Mirela Costa acknowledged that recycled fibers cost more than conventional ones. [2], she believes the investment will pay off. \"Retailers are asking for sustainable fabrics, and suppliers who cannot provide [3] will lose contracts,\" she said.\n\nTo reach its goal, Halvorsen will spend $8 million on new machinery at its Dunmore plant. [4] The company says no jobs will be lost as a result of the change."
+        }
+      ],
+      "questions": [
+        {
+          "options": ["easy", "outdated", "ambitious", "identical"],
+          "answer": 2,
+          "explain": "Mục tiêu là 'half of its fabrics' (50%) vào cuối năm sau, trong khi hiện tại 'only 12 percent' — khoảng cách rất lớn, nên đây là một mục tiêu đầy tham vọng: 'an ambitious one'. Từ 'so' cho thấy nhận xét này rút ra từ con số 12%. 'easy' trái với từ 'only'; 'outdated' (lỗi thời) không hợp với một mục tiêu vừa công bố 'on Tuesday'.",
+          "tag": "vocabulary"
+        },
+        {
+          "options": ["Consequently", "For instance", "In other words", "Nevertheless"],
+          "answer": 3,
+          "explain": "Câu trước thừa nhận điểm bất lợi: 'recycled fibers cost more than conventional ones'. Câu sau lại thể hiện sự lạc quan: 'she believes the investment will pay off' (khoản đầu tư sẽ sinh lời). Hai ý đối lập nên dùng 'Nevertheless' (tuy vậy) — động từ 'acknowledged' (thừa nhận) cũng thường báo trước một ý nhượng bộ. 'Consequently' sẽ thành 'vì đắt hơn nên sẽ có lời' — phi logic.",
+          "tag": "transition"
+        },
+        {
+          "options": ["them", "it", "him", "theirs"],
+          "answer": 0,
+          "explain": "Đại từ thay cho 'sustainable fabrics' (số nhiều) ở vế trước: nhà bán lẻ yêu cầu vải bền vững, nhà cung cấp nào không cung cấp được chúng ('provide them') sẽ mất hợp đồng. 'it' là số ít nên không khớp với 'fabrics'; 'theirs' (cái của họ) không có danh từ sở hữu nào để chỉ tới.",
+          "tag": "pronoun"
+        },
+        {
+          "options": [
+            "Sales of recycled fabrics have therefore been discontinued.",
+            "The equipment is scheduled to be installed over the summer.",
+            "As a result, the plant will be closed permanently.",
+            "For this reason, the company has abandoned its target."
+          ],
+          "answer": 1,
+          "explain": "Câu trước nói công ty 'will spend $8 million on new machinery at its Dunmore plant'. Câu tiếp theo hợp lý là thông tin thêm về số máy móc đó: 'The equipment is scheduled to be installed over the summer' — 'The equipment' chỉ lại 'new machinery'. Câu 'the plant will be closed permanently' mâu thuẫn với việc đầu tư vào nhà máy và với 'no jobs will be lost'; câu 'has abandoned its target' trái với 'To reach its goal'.",
+          "tag": "sentence-insert"
+        }
+      ]
+    }
+  ]
+}

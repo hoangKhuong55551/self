@@ -1,0 +1,112 @@
+{
+  "id": "l2-05",
+  "part": 2,
+  "title": "Bộ 5 · Nâng cao",
+  "groups": [
+    {"questions": [{
+      "q": "When is the quarterly report supposed to be submitted?",
+      "options": ["To the regional manager.", "A quarter of the staff.", "Didn't you see the email from Linda?"],
+      "answer": 2,
+      "explain": "Câu hỏi: “Báo cáo quý phải nộp khi nào?” Đáp đúng: “Didn't you see the email from Linda?” (Bạn chưa xem email của Linda à?) – trả lời bằng một câu hỏi ngược, ngụ ý thông tin đã có trong email. Đây là kiểu đáp gián tiếp điển hình ở mức điểm cao.\n“To the regional manager.” trả lời cho To whom (nộp cho ai). “A quarter of the staff.” lặp âm “quarterly” – “quarter” (một phần tư).",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Who's going to lead the negotiations with the supplier?",
+      "options": ["That hasn't been decided yet.", "I read it in the newspaper.", "They supplied the wrong parts."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Ai sẽ dẫn dắt cuộc đàm phán với nhà cung cấp?” Đáp đúng: “That hasn't been decided yet.” (Việc đó chưa được quyết định.) – không nêu tên người nhưng vẫn là câu trả lời hợp lý.\n“I read it in the newspaper.” là bẫy âm “lead” – “read”. “They supplied the wrong parts.” dùng “supplied” gợi lại “supplier” nhưng nói chuyện khác.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Is the new assistant starting on Monday?",
+      "options": ["She assisted me with the files.", "That's what the schedule says.", "The Monday meeting was canceled."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Trợ lý mới sẽ bắt đầu làm vào thứ Hai phải không?” Đáp đúng: “That's what the schedule says.” (Theo lịch thì đúng vậy.) – xác nhận gián tiếp, không dùng “Yes”.\n“She assisted me with the files.” dùng “assisted” gợi lại “assistant” và sai thì (người mới chưa bắt đầu). “The Monday meeting was canceled.” lặp “Monday” nhưng nói về cuộc họp.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Where did you put the samples from the factory?",
+      "options": ["Aren't they in the cabinet behind you?", "A simple design, I think.", "Early yesterday afternoon."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Bạn để mấy mẫu hàng từ nhà máy ở đâu rồi?” Đáp đúng: “Aren't they in the cabinet behind you?” (Chẳng phải chúng ở trong tủ sau lưng bạn sao?) – câu hỏi ngược nhưng vẫn cho biết vị trí.\n“A simple design, I think.” là bẫy âm “samples” – “simple”. “Early yesterday afternoon.” là thời gian, trả lời cho When.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "We should have received the payment by now, shouldn't we?",
+      "options": ["The receipt is in the drawer.", "I paid by credit card.", "The bank said transfers take three days."],
+      "answer": 2,
+      "explain": "Câu hỏi đuôi: “Lẽ ra đến giờ chúng ta phải nhận được tiền thanh toán rồi chứ nhỉ?” Đáp đúng: “The bank said transfers take three days.” (Ngân hàng nói chuyển khoản mất ba ngày.) – giải thích vì sao chưa nhận được.\n“The receipt is in the drawer.” là bẫy âm “received” – “receipt”. “I paid by credit card.” dùng “paid” gợi lại “payment” nhưng nói về việc mình trả tiền, không phải nhận tiền.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "How are we going to reduce our shipping costs?",
+      "options": ["It costs twelve dollars to ship.", "I'm meeting a new carrier tomorrow.", "By the end of the quarter."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Chúng ta sẽ giảm chi phí vận chuyển bằng cách nào?” Đáp đúng: “I'm meeting a new carrier tomorrow.” (Ngày mai tôi sẽ gặp một hãng vận chuyển mới.) – ngụ ý giải pháp là đổi hãng vận chuyển.\n“It costs twelve dollars to ship.” lặp “costs” và “ship” nhưng chỉ nêu mức giá. “By the end of the quarter.” trả lời cho When; chú ý “by” ở đây chỉ thời hạn chứ không phải cách thức.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "I thought the workshop was scheduled for the tenth.",
+      "options": ["I often shop after work.", "It was moved up a week.", "Ten people attended."],
+      "answer": 1,
+      "explain": "Câu trần thuật: “Tôi tưởng hội thảo được xếp lịch vào ngày mùng mười.” Đáp đúng: “It was moved up a week.” (Nó được dời lên sớm hơn một tuần.) – **move up** = dời lên sớm hơn, đính chính thông tin.\n“I often shop after work.” tách “workshop” thành “shop” và “work”. “Ten people attended.” là bẫy âm “tenth” – “ten” và sai thì.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "Could you give the visitors a tour of the plant?",
+      "options": ["The plants need more water.", "They visited last spring.", "I have a conference call in five minutes."],
+      "answer": 2,
+      "explain": "Câu nhờ: “Bạn dẫn khách đi tham quan nhà máy được không?” (**plant** ở đây = nhà máy). Đáp đúng: “I have a conference call in five minutes.” (Năm phút nữa tôi có cuộc họp qua điện thoại.) – từ chối gián tiếp bằng cách nêu lý do bận.\n“The plants need more water.” dùng “plants” với nghĩa cây cối. “They visited last spring.” dùng “visited” gợi lại “visitors” và nói chuyện quá khứ.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "Why hasn't the order been shipped yet?",
+      "options": ["One of the items is out of stock.", "In order of priority.", "By express delivery."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Tại sao đơn hàng vẫn chưa được gửi đi?” Đáp đúng: “One of the items is out of stock.” (Một trong các mặt hàng đang hết hàng.) – **out of stock** = hết hàng.\n“In order of priority.” lặp “order” với nghĩa thứ tự. “By express delivery.” trả lời cho How (gửi bằng cách nào), chỉ cùng chủ đề giao hàng.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Should I email the figures or bring a printed copy?",
+      "options": ["Yes, that would be great.", "The figures were higher last year.", "Whichever is easier for you."],
+      "answer": 2,
+      "explain": "Câu hỏi lựa chọn: “Tôi nên gửi số liệu qua email hay mang bản in tới?” Đáp đúng: “Whichever is easier for you.” (Cách nào tiện cho bạn hơn thì làm.) – để người hỏi tự chọn.\n“Yes, that would be great.” sai vì không cho biết chọn phương án nào. “The figures were higher last year.” lặp “figures” nhưng bình luận về số liệu.",
+      "tag": "choice"
+    }]},
+    {"questions": [{
+      "q": "Do you know if the merger has been finalized?",
+      "options": ["It's an emergency exit.", "There's an announcement scheduled for noon.", "Yes, I know him well."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Bạn có biết vụ sáp nhập đã được chốt chưa không?” (**merger** = sáp nhập). Đáp đúng: “There's an announcement scheduled for noon.” (Có một thông báo được lên lịch vào buổi trưa.) – ngụ ý đến trưa sẽ rõ.\n“It's an emergency exit.” là bẫy âm “merger” – “emergency”. “Yes, I know him well.” lặp “know” nhưng “him” không chỉ ai trong câu hỏi.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "What did the inspector say about the kitchen?",
+      "options": ["His report isn't due until Friday.", "I expect so.", "In the top cupboard."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Thanh tra viên đã nói gì về khu bếp?” Đáp đúng: “His report isn't due until Friday.” (Đến thứ Sáu mới có báo cáo của ông ấy.) – ngụ ý hiện chưa biết kết quả.\n“I expect so.” là bẫy âm “inspector” – “expect” và là câu đáp cho câu hỏi Yes/No. “In the top cupboard.” chỉ liên tưởng tới nhà bếp và trả lời cho Where.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Wasn't the air conditioner repaired last month?",
+      "options": ["Apparently it has broken down again.", "A pair of new ones.", "The weather conditions are good."],
+      "answer": 0,
+      "explain": "Câu hỏi phủ định: “Chẳng phải máy điều hòa đã được sửa tháng trước rồi sao?” Đáp đúng: “Apparently it has broken down again.” (Hình như nó lại hỏng nữa rồi.) – **break down** = hỏng hóc.\n“A pair of new ones.” là bẫy âm “repaired” – “pair”. “The weather conditions are good.” là bẫy âm “conditioner” – “conditions”.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "Why don't we hire a temporary worker for the busy season?",
+      "options": ["Because the temperature was too high.", "I'm busy until four o'clock.", "We'd have to get approval from headquarters."],
+      "answer": 2,
+      "explain": "Lời gợi ý: “Hay là chúng ta thuê một nhân viên thời vụ cho mùa cao điểm?” Đáp đúng: “We'd have to get approval from headquarters.” (Chúng ta sẽ phải xin trụ sở chính phê duyệt.) – không đồng ý ngay mà nêu điều kiện.\n“Because the temperature was too high.” mắc hai bẫy: trả lời “Because” cho lời gợi ý “Why don't we” và “temperature” gần âm “temporary”. “I'm busy until four o'clock.” chỉ lặp từ “busy”.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "The caterer says they can't deliver before noon.",
+      "options": ["I delivered the speech yesterday.", "Then let's push the lunch back an hour.", "Yes, the food was delicious."],
+      "answer": 1,
+      "explain": "Câu trần thuật: “Bên cung cấp đồ ăn nói họ không thể giao trước buổi trưa.” Đáp đúng: “Then let's push the lunch back an hour.” (Vậy mình lùi bữa trưa lại một tiếng đi.) – **push back** = lùi lịch.\n“I delivered the speech yesterday.” dùng “deliver” với nghĩa đọc bài phát biểu. “Yes, the food was delicious.” liên tưởng tới đồ ăn nhưng sai thì: đồ ăn còn chưa được giao.",
+      "tag": "statement"
+    }]}
+  ]
+}
