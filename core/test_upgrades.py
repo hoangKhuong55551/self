@@ -216,7 +216,7 @@ class CalendarTests(BaseCase):
         goal = Goal.objects.create(user=self.user, title='Ra mắt app', deadline=self.today)
         Task.objects.create(goal=goal, title='Viết test', due_date=self.today)
         Subscription.objects.create(user=self.user, name='Netflix', amount=Decimal('260000'), wallet=self.wallet,
-                                    start_date=self.today, next_billing_date=self.today + timedelta(days=1),
+                                    start_date=self.today, next_billing_date=self.today,   # cùng tháng kể cả ngày cuối tháng
                                     billing_cycle='weekly')
         Debt.objects.create(user=self.user, person='Nam', amount=Decimal('500000'), due_date=self.today)
         r = self.client.get(reverse('core:calendar'), {'m': f'{self.today:%Y-%m}'})
