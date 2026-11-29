@@ -29,7 +29,12 @@ Mọi nội dung là bản soạn mới theo định dạng đề TOEIC Listenin
  ]}
 ```
 
-`pos`: n, v, adj, adv, prep, conj, phr (cụm từ), idiom. Mỗi chủ đề 20 mục, không trùng `w` trong cùng một mục lớn.
+`pos`: n, v, adj, adv, prep, conj, phr (cụm từ), idiom. Mục `lc` và `rc`: mỗi chủ đề 20 mục, không trùng `w`
+trong cùng một mục lớn.
+
+Mục `topics` gồm 50 chủ đề × 12 từ (mã `ess-01` … `ess-50`). Danh sách từ và tên chủ đề đi theo 50 bài của
+cuốn *600 Essential Words for the TOEIC* (Barron's); nghĩa tiếng Việt, phiên âm và câu ví dụ là bản soạn mới,
+không chép định nghĩa hay câu ví dụ của sách. Một từ có thể xuất hiện ở hai chủ đề (ví dụ `productive`, `express`).
 
 ## Ngữ pháp — `grammar/NN-slug.json`
 

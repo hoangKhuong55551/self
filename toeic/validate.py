@@ -58,8 +58,9 @@ def check_vocab(path, data):
         if not text_ok(data.get(key)):
             err(path, f'thiếu {key}')
     words = data.get('words') or []
-    if len(words) != 20:
-        err(path, f'cần 20 từ, đang có {len(words)}')
+    need = 12 if section == 'topics' else 20
+    if len(words) != need:
+        err(path, f'cần {need} từ, đang có {len(words)}')
     for i, w in enumerate(words):
         for key in ('w', 'ipa', 'vi', 'ex', 'ex_vi'):
             if not text_ok(w.get(key)):
@@ -216,7 +217,7 @@ def main(only=''):
         elif top == 'dictation':
             check_dictation(path, data)
     for (section, word), count in seen.items():
-        if count > 1:
+        if count > 1 and section != 'topics':   # mục chủ đề theo sách: một từ có thể thuộc hai bài
             errors.append(f'vocab/{section}: từ "{word}" lặp {count} lần')
     for key in sorted(stats):
         print(f'{key}: {stats[key]}')

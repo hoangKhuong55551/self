@@ -113,10 +113,11 @@ def toeic_card(user, today):
             or PracticeAttempt.objects.filter(user=user).exists()):
         return None
     lesson = services.next_lesson(user)
+    vocab = services.vocab_stats(user, today)['overall']     # chỉ tính các từ còn trong bộ nội dung
     return {
-        'due': words.filter(due__lte=today).count(),
-        'hard': words.filter(hard=True).count(),
-        'learned': words.count(),
+        'due': vocab['due'],
+        'hard': vocab['hard'],
+        'learned': vocab['learned'],
         'lesson': lesson,
         'done_today': PracticeAttempt.objects.filter(user=user, created_at__date=today).count(),
     }
