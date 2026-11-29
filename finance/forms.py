@@ -441,44 +441,93 @@ class WorkoutLogForm(forms.ModelForm):
         return minutes
 
 
-class BodyProfileForm(forms.ModelForm):
-    class Meta:
-        model = BodyProfile
-        fields = ['height_cm', 'sex', 'birth_year', 'activity', 'target_weight']
-        labels = {'height_cm': 'Chiều cao (cm)', 'sex': 'Giới tính (dùng cho công thức)', 'birth_year': 'Năm sinh',
-                  'activity': 'Mức vận động', 'target_weight': 'Cân nặng mục tiêu (kg, tuỳ chọn)'}
-        widgets = {
-            'height_cm': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 100, 'max': 250, 'placeholder': 'VD: 168'}),
-            'sex': forms.Select(attrs={'class': 'form-select'}),
-            'birth_year': forms.NumberInput(attrs={'class': 'form-control', 'min': 1920, 'placeholder': 'VD: 2005'}),
-            'activity': forms.Select(attrs={'class': 'form-select'}),
-            'target_weight': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 25, 'max': 300}),
-        }
+class BodyEntryForm(forms.Form):
+    """
+    Một form duy nhất cho mục "Đo chỉ số": ngày đo, cân nặng, chiều cao, vòng eo, giới tính, ngày sinh.
+    Cân nặng / vòng eo lưu theo từng lần đo (BodyMeasurement); chiều cao, giới tính, ngày sinh và phần
+    tuỳ chọn lưu vào BodyProfile, lần sau được điền sẵn. `instance`: lần đo đang sửa (None = ghi mới).
+    """
+    date = forms.DateField(label='Ngày đo', widget=date_input())
+    weight_kg = forms.DecimalField(
+        label='Cân nặng (kg)', max_digits=4, decimal_places=1, min_value=Decimal('25'), max_value=Decimal('300'),
+        widget=forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'placeholder': 'VD: 58.5'}))
+    height_cm = forms.DecimalField(
+        label='Chiều cao (cm)', max_digits=4, decimal_places=1, min_value=Decimal('100'), max_value=Decimal('250'),
+        widget=forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'placeholder': 'VD: 168'}))
+    waist_cm = forms.DecimalField(
+        label='Vòng eo (cm)', required=False, help_text='Đo ngang rốn', max_digits=4, decimal_places=1,
+        min_value=Decimal('40'), max_value=Decimal('200'),
+        widget=forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'placeholder': 'Tuỳ chọn'}))
+    sex = forms.ChoiceField(label='Giới tính', choices=BodyProfile.Sex.choices,
+                            widget=forms.Select(attrs={'class': 'form-select'}))
+    birth_date = forms.DateField(label='Ngày sinh', widget=date_input())
+    activity = forms.ChoiceField(label='Mức vận động', choices=BodyProfile.Activity.choices, required=False,
+                                 widget=forms.Select(attrs={'class': 'form-select'}))
+    target_weight = forms.DecimalField(
+        label='Cân nặng mục tiêu (kg)', required=False, max_digits=4, decimal_places=1,
+        min_value=Decimal('25'), max_value=Decimal('300'),
+        widget=forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'placeholder': 'Tuỳ chọn'}))
+    note = forms.CharField(label='Ghi chú', required=False, max_length=200,
+                           widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: cân buổi sáng'}))
 
-    def clean_birth_year(self):
-        year = self.cleaned_data['birth_year']
-        if year > timezone.localdate().year:
-            raise forms.ValidationError('Năm sinh không thể ở tương lai.')
-        return year
+    OPTIONAL = ('activity', 'target_weight', 'note')
 
+    def __init__(self, data=None, files=None, *, instance=None, user=None, **kwargs):
+        self.instance = instance
+        self.user = user or instance.user
+        self.profile = BodyProfile.objects.filter(user=self.user).first()
+        initial = {'date': timezone.localdate(), 'activity': BodyProfile.Activity.LIGHT}
+        if self.profile:
+            initial.update(height_cm=self.profile.height_cm, sex=self.profile.sex,
+                           birth_date=self.profile.birth_date, activity=self.profile.activity,
+                           target_weight=self.profile.target_weight)
+        if instance:
+            initial.update(date=instance.date, weight_kg=instance.weight_kg, waist_cm=instance.waist_cm,
+                           note=instance.note)
+        initial.update(kwargs.pop('initial', None) or {})
+        super().__init__(data, files, initial=initial, **kwargs)
 
-class BodyMeasurementForm(forms.ModelForm):
-    class Meta:
-        model = BodyMeasurement
-        fields = ['date', 'weight_kg', 'waist_cm', 'note']
-        labels = {'date': 'Ngày', 'weight_kg': 'Cân nặng (kg)', 'waist_cm': 'Vòng eo (cm, tuỳ chọn)', 'note': 'Ghi chú'}
-        widgets = {
-            'date': date_input(),
-            'weight_kg': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 25, 'max': 300, 'placeholder': 'VD: 58.5'}),
-            'waist_cm': forms.NumberInput(attrs={'class': 'form-control', 'step': '0.1', 'min': 40, 'max': 200, 'placeholder': 'Đo ngang rốn'}),
-            'note': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: cân buổi sáng'}),
-        }
+    @property
+    def main_fields(self):
+        return [self[name] for name in self.fields if name not in self.OPTIONAL]
+
+    @property
+    def optional_fields(self):
+        return [self[name] for name in self.OPTIONAL]
 
     def clean_date(self):
         day = self.cleaned_data['date']
         if day > timezone.localdate():
             raise forms.ValidationError('Ngày đo không được ở tương lai.')
+        clash = BodyMeasurement.objects.filter(user=self.user, date=day)
+        if self.instance and clash.exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError(f'Ngày {day:%d/%m/%Y} đã có một lần đo khác. Sửa lần đó hoặc chọn ngày khác.')
         return day
+
+    def clean_birth_date(self):
+        born = self.cleaned_data['birth_date']
+        today = timezone.localdate()
+        if born > today:
+            raise forms.ValidationError('Ngày sinh không thể ở tương lai.')
+        if born.year < 1900:
+            raise forms.ValidationError('Kiểm tra lại năm sinh.')
+        return born
+
+    def save(self):
+        data = self.cleaned_data
+        BodyProfile.objects.update_or_create(user=self.user, defaults={
+            'height_cm': data['height_cm'], 'sex': data['sex'], 'birth_date': data['birth_date'],
+            'activity': data['activity'] or BodyProfile.Activity.LIGHT, 'target_weight': data['target_weight'],
+        })
+        fields = {'weight_kg': data['weight_kg'], 'waist_cm': data['waist_cm'], 'note': data['note']}
+        if self.instance:
+            for name, value in {**fields, 'date': data['date']}.items():
+                setattr(self.instance, name, value)
+            self.instance.save()
+            return self.instance
+        # Ghi mới: mỗi ngày một bản ghi, đo lại trong ngày thì ghi đè
+        row, _ = BodyMeasurement.objects.update_or_create(user=self.user, date=data['date'], defaults=fields)
+        return row
 
 
 class DebtForm(forms.ModelForm):

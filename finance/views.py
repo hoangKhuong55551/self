@@ -17,13 +17,13 @@ from core.notifications import invalidate_notifications
 
 from .models import (
     Wallet, Transaction, Budget, Subscription, WishlistItem, Asset, Category, Transfer, SavingGoal, WorkoutLog,
-    Debt, DebtPayment, BodyProfile, BodyMeasurement,
+    Debt, DebtPayment, BodyMeasurement,
 )
 from .forms import (
     WalletForm, WalletEditForm, TransactionForm, BudgetForm, SubscriptionForm, WishlistItemForm,
     CategoryForm, TransferForm, SavingGoalForm, SavingGoalAdjustForm, TransactionFilterForm,
     TransactionImportForm, AssetForm, WorkoutLogForm, DebtForm, DebtPaymentForm, SplitBillForm,
-    BodyProfileForm, BodyMeasurementForm,
+    BodyEntryForm,
 )
 from .categorize import learn as learn_category
 from .services import (
@@ -881,49 +881,47 @@ WEIGH_IN_XP = 5
 
 @login_required
 def body_metrics(request):
-    """Nhật ký cân nặng + máy tính chỉ số cơ thể (BMI, BMR, TDEE, mỡ, vòng eo) kèm đánh giá và cảnh báo."""
+    """Một mục "Đo chỉ số": ghi cân nặng, chiều cao, vòng eo, giới tính, ngày sinh -> tính chỉ số, đánh giá, lời khuyên."""
     import json
 
     from .body import build_report
 
     today = timezone.localdate()
-    profile = BodyProfile.objects.filter(user=request.user).first()
-    profile_form = BodyProfileForm(instance=profile, prefix='profile')
-    measure_form = BodyMeasurementForm(initial={'date': today}, prefix='measure')
+    form = BodyEntryForm(request.POST or None, user=request.user)
+    if request.method == 'POST' and form.is_valid():
+        row = form.save()
+        earned = hasattr(request.user, 'profile') and request.user.profile.award_xp_once(
+            f'weighin:{row.date.isoformat()}', WEIGH_IN_XP, 'Đo chỉ số cơ thể')
+        messages.success(request, f"Đã lưu lần đo ngày {row.date:%d/%m}, các chỉ số đã được tính lại." + (f" +{WEIGH_IN_XP} XP" if earned else ''))
+        return redirect('finance:body')
 
-    if request.method == 'POST' and request.POST.get('form') == 'profile':
-        profile_form = BodyProfileForm(request.POST, instance=profile, prefix='profile')
-        if profile_form.is_valid():
-            saved = profile_form.save(commit=False)
-            saved.user = request.user
-            saved.save()
-            messages.success(request, "Đã lưu thông tin cơ thể, các chỉ số đã được tính lại.")
-            return redirect('finance:body')
-    elif request.method == 'POST':
-        measure_form = BodyMeasurementForm(request.POST, prefix='measure')
-        if measure_form.is_valid():
-            data = measure_form.cleaned_data
-            # Mỗi ngày một bản ghi: cân lại trong ngày thì ghi đè
-            BodyMeasurement.objects.update_or_create(
-                user=request.user, date=data['date'],
-                defaults={'weight_kg': data['weight_kg'], 'waist_cm': data['waist_cm'], 'note': data['note']},
-            )
-            earned = hasattr(request.user, 'profile') and request.user.profile.award_xp_once(
-                f'weighin:{data["date"].isoformat()}', WEIGH_IN_XP, 'Ghi cân nặng')
-            messages.success(request, f"Đã ghi {data['weight_kg']} kg ngày {data['date']:%d/%m}." + (f" +{WEIGH_IN_XP} XP" if earned else ''))
-            return redirect('finance:body')
-
+    profile = form.profile
     measurements = list(BodyMeasurement.objects.filter(user=request.user)[:180])
-    report = build_report(profile, measurements, today) if profile else None
+    report = build_report(profile, measurements, today) if profile and profile.birth_date else None
     chart = [{'x': m.date.isoformat(), 'y': float(m.weight_kg)} for m in reversed(measurements)]
     return render(request, 'finance/body.html', {
-        'profile': profile, 'profile_form': profile_form, 'measure_form': measure_form,
+        'profile': profile, 'form': form,
         'measurements': measurements[:30], 'latest': measurements[0] if measurements else None,
         'report': report,
         'chart_json': json.dumps(chart),
         'target_json': json.dumps(float(profile.target_weight) if profile and profile.target_weight else None),
         'range_json': json.dumps(list(report.healthy_range) if report else None),
     })
+
+
+@login_required
+def body_measurement_edit(request, pk):
+    row = get_object_or_404(BodyMeasurement, pk=pk, user=request.user)
+    result = edit_page(
+        request, row, BodyEntryForm, nav='finance/partials/health_nav.html',
+        title=f'Sửa lần đo ngày {row.date:%d/%m/%Y}', back_url=reverse('finance:body'),
+        delete_url=reverse('finance:body_measurement_delete', args=[pk]),
+        delete_warning='Chiều cao, giới tính và ngày sinh là thông tin chung, vẫn được giữ khi xoá lần đo này.',
+    )
+    if is_response(result):
+        return result
+    messages.success(request, f"Đã cập nhật lần đo ngày {result.date:%d/%m/%Y}.")
+    return redirect('finance:body')
 
 
 @login_required
