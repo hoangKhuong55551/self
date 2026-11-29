@@ -2581,13 +2581,33 @@ a.tq-stat.is-link:hover { border-color: var(--glass-border-hover, rgba(var(--acc
 .tq-progress-name { font-weight: 600; font-size: 0.9rem; }
 .tq-progress-num { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tq-section-progress { min-width: min(100%, 17rem); }
-.tq-level { display: block; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--border-subtle); border-left: 4px solid #3b82f6; border-radius: 14px; background: var(--bg-surface-elevated); color: inherit; text-decoration: none; transition: background 0.15s, transform 0.15s; }
-.tq-level:hover { background: var(--bg-surface-hover); color: inherit; transform: translateY(-2px); }
-.tq-level.is-success { border-left-color: #10b981; }
-.tq-level.is-danger { border-left-color: #ef4444; }
-.tq-level.is-target { box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45); }
-.tq-level-step { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
-.tq-level-band { display: block; font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--text-strong); font-variant-numeric: tabular-nums; }
+.tq-level {
+  --lv: #3b82f6; --lv-soft: rgba(59, 130, 246, 0.12);
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  padding: 1.15rem 1.2rem 1rem; border-radius: var(--radius-lg, 16px);
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: inherit; text-decoration: none;
+  transition: transform 0.2s var(--ease, ease), border-color 0.2s, box-shadow 0.2s;
+}
+.tq-level.is-success { --lv: #10b981; --lv-soft: rgba(16, 185, 129, 0.12); }
+.tq-level.is-danger { --lv: #ef4444; --lv-soft: rgba(239, 68, 68, 0.12); }
+.tq-level::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--lv); }
+.tq-level::after { content: ''; position: absolute; right: -2.5rem; top: -2.5rem; width: 8rem; height: 8rem; border-radius: 50%; background: var(--lv-soft); pointer-events: none; }
+.tq-level:hover, .tq-level:focus-visible { color: inherit; text-decoration: none; transform: translateY(-3px); border-color: var(--lv); box-shadow: 0 14px 30px -18px var(--lv); }
+.tq-level.is-target { border-color: var(--lv); }
+.tq-level-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 1.6rem; }
+.tq-level-step { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+.tq-level-step b { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--lv); color: #fff; font-size: 0.8rem; }
+.tq-level-flag { position: relative; z-index: 1; padding: 0.15rem 0.55rem; border-radius: 99px; background: var(--lv-soft); color: var(--lv); font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+.tq-level-band { display: block; margin-top: 0.6rem; font-size: 2rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--lv); font-variant-numeric: tabular-nums; }
+.tq-level-name { display: block; margin-top: 0.15rem; font-weight: 700; color: var(--text-strong); }
+.tq-level-meta { display: block; margin-bottom: 0.9rem; font-size: 0.8rem; color: var(--text-muted); }
+.tq-level .tq-progress-bar { margin-top: auto; }
+.tq-level .tq-progress-bar > span { background: var(--lv); }
+.tq-level-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted); }
+.tq-level-go { font-weight: 700; color: var(--lv); }
+.tq-level-go i { display: inline-block; transition: transform 0.2s; }
+.tq-level:hover .tq-level-go i { transform: translateX(3px); }
 .tq-pick-details > summary { cursor: pointer; }
 .tq-level-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border: 1px solid var(--border-subtle); border-left: 4px solid #3b82f6; border-radius: 14px; background: var(--bg-surface-elevated); }
 .tq-level-head.is-success { border-left-color: #10b981; }

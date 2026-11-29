@@ -3,17 +3,17 @@
     {% for s in levels %}
     <div class="col-md-4">
         <a class="tq-level is-{{ s.tone }} {% if s.key == target_level %}is-target{% endif %}" href="{% url 'toeic:vocab_level' s.key %}">
-            <span class="d-flex justify-content-between align-items-start gap-2">
-                <span class="tq-level-step">Chặng {{ s.level }}</span>
-                {% if s.key == target_level %}<span class="badge text-bg-warning">Hợp mục tiêu của bạn</span>{% endif %}
+            <span class="tq-level-top">
+                <span class="tq-level-step"><b>{{ s.level }}</b>Chặng {{ s.level }}</span>
+                {% if s.key == target_level %}<span class="tq-level-flag"><i class="bi bi-bullseye me-1"></i>Hợp mục tiêu của bạn</span>{% endif %}
             </span>
             <span class="tq-level-band">{{ s.band }}</span>
-            <span class="fw-semibold d-block">{{ s.name }}</span>
-            <span class="small text-dim d-block mb-2">{{ s.topics|length }} bộ từ · {{ s.stat.total }} từ</span>
+            <span class="tq-level-name">{{ s.name }}</span>
+            <span class="tq-level-meta">{{ s.topics|length }} bộ từ · {{ s.stat.total }} từ</span>
             <span class="tq-progress-bar"><span style="width: {{ s.stat.percent|css_pct }}%"></span></span>
-            <span class="d-flex justify-content-between small mt-1">
-                <span>Đã học {{ s.stat.learned }}/{{ s.stat.total }}</span>
-                <span class="text-dim">{% if s.stat.due %}{{ s.stat.due }} đến hạn{% else %}{{ s.stat.percent }}%{% endif %}</span>
+            <span class="tq-level-foot">
+                <span>Đã học {{ s.stat.learned }}/{{ s.stat.total }} · {{ s.stat.percent }}%{% if s.stat.due %} · {{ s.stat.due }} đến hạn{% endif %}</span>
+                <span class="tq-level-go">{% if s.stat.learned %}Học tiếp{% else %}Bắt đầu{% endif %} <i class="bi bi-arrow-right"></i></span>
             </span>
         </a>
     </div>
