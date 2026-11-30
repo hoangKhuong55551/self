@@ -6,11 +6,11 @@
 {% block content %}
 {% include 'toeic/partials/nav.html' with area='listening' %}
 {% url 'toeic:listening' as back %}
-<div class="tq-stage is-narrow" data-toeic="dictation" data-submit="{% url 'toeic:dictation' lesson.id %}">
+<div class="tq-stage is-narrow" data-toeic="dictation" data-submit="{% url 'toeic:dictation' lesson.id %}" data-audio="{% static 'toeic/audio/' %}">
     {% include 'toeic/partials/stage_head.html' with back_url=back back_label='Luyện nghe' heading=lesson.title %}
     <div class="card"><div class="card-body" data-role="body"></div></div>
 </div>
-{{ lesson.items|json_script:'toeicData' }}
+{{ items|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.3"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.4"></script>{% endblock %}

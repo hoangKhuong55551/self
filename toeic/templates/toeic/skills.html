@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Luyện chuyên sâu TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">🧩 Luyện chuyên sâu</h2>
+    <p class="text-muted mb-0 small">Ba dạng bài quyết định điểm ở mức 800+: cụm từ đi kèm, họ từ và nhận ra cách diễn đạt lại. Mỗi bài có bảng tra cứu rồi tới bài tập.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+{% for k in kinds %}
+<div class="card mb-4" id="{{ k.key }}">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi {{ k.icon }} me-2 text-primary"></i>{{ k.vi }} <span class="small text-dim fw-normal">{{ k.title }}</span></h5>
+        <span class="small text-dim">{{ k.intro }}</span>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            {% for item in k.items %}
+            <div class="col-md-6">
+                <a class="tq-set {% if item.best %}is-done{% endif %}" href="{% url 'toeic:skill' item.skill.id %}">
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fw-semibold text-truncate">{{ item.skill.title }}</span>
+                        <span class="d-block small text-dim">{{ item.skill.notes|length }} mục tra cứu · {{ item.skill.exercises|length }} câu{% if item.best %} · đã làm {{ item.best.times }} lần{% endif %}</span>
+                    </span>
+                    {% if item.best %}
+                    <span class="tq-attempt-score {% if item.best.percent >= 80 %}is-good{% elif item.best.percent >= 50 %}is-mid{% else %}is-low{% endif %}">{{ item.best.percent }}%</span>
+                    {% else %}
+                    <i class="bi bi-play-circle fs-4 text-primary"></i>
+                    {% endif %}
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% empty %}
+<div class="card"><div class="card-body text-center text-muted py-5">Chưa có bài luyện chuyên sâu nào.</div></div>
+{% endfor %}
+{% endblock %}

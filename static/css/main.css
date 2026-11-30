@@ -2749,6 +2749,11 @@ button.tq-option:not(:disabled):hover { border-color: rgba(var(--accent-rgb), 0.
 .tq-script { margin-bottom: 1rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--bg-inset); font-size: 0.9rem; }
 .tq-script summary { cursor: pointer; font-weight: 600; }
 .tq-script p { margin: 0.4rem 0 0; }
+.tq-script p { display: flex; align-items: baseline; gap: 0.35rem; flex-wrap: wrap; }
+.tq-script .tq-word-say { width: 1.6rem; height: 1.6rem; font-size: 0.8rem; align-self: center; }
+.tq-script-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.3rem; }
+.tq-todo.is-done { opacity: 0.6; }
+.tq-todo.is-done .fw-semibold { text-decoration: line-through; }
 .tq-question { padding: 0.9rem 0; border-top: 1px solid var(--border-subtle); }
 .tq-question:first-child { border-top: 0; padding-top: 0; }
 .tq-qhead { display: flex; gap: 0.6rem; align-items: baseline; margin-bottom: 0.6rem; font-weight: 600; color: var(--text-strong); line-height: 1.6; }

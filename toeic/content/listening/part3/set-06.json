@@ -1,0 +1,191 @@
+{
+  "id": "l3-06",
+  "part": 3,
+  "title": "Bộ 6 · Suy luận & hàm ý",
+  "groups": [
+    {
+      "title": "Tờ rơi in sai màu",
+      "audio": [
+        {"s": "W", "text": "Hi, this is Renata Okafor from Lindqvist Dental. I'm calling about the brochures we picked up this morning. The logo's come out purple instead of blue."},
+        {"s": "M", "text": "I'm sorry about that, Ms. Okafor. Hmm. The file you sent us was set up for screen display, not for print, so the colors shifted."},
+        {"s": "W", "text": "I see. Well, our open house is on Saturday, and we can't hand these out as they are."},
+        {"s": "M", "text": "We could reprint them by Thursday. Normally there'd be a charge, but since we didn't send you a proof to check, I'll waive it."},
+        {"s": "W", "text": "That's very fair. Should I send a new file?"},
+        {"s": "M", "text": "No need. Our designer can convert the one we have. I'll e-mail you a sample this afternoon, so please look it over before we print."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the woman calling?",
+          "options": ["To order additional brochures", "To reschedule an open house", "To report a flaw in some printed materials", "To request a new logo design"],
+          "answer": 2,
+          "explain": "“I'm calling about the brochures we picked up this morning. The logo's come out purple instead of blue.” Tờ rơi in ra sai màu = “a flaw in some printed materials”. Bẫy: “to order additional brochures” lặp từ “brochures” nhưng cô không đặt thêm; “to request a new logo design” lặp “logo” – logo không đổi, chỉ bị in lệch màu.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the man imply about his company?",
+          "options": ["It was partly responsible for the problem", "It always charges for reprinting", "It cannot print files set up for screen display", "It is too busy to finish before Saturday"],
+          "answer": 0,
+          "explain": "“Normally there'd be a charge, but since we didn't send you a proof to check, I'll waive it.” Anh miễn phí in lại vì cửa hàng đã không gửi bản in thử (“proof”) cho khách duyệt – tức ngầm nhận một phần lỗi thuộc về phía mình. Bẫy: “it always charges for reprinting” bám vào “there'd be a charge”, nhưng “normally… but” cho thấy lần này là ngoại lệ; “before Saturday” sai vì anh hứa in xong “by Thursday”.",
+          "tag": "inference"
+        },
+        {
+          "q": "What will the man do this afternoon?",
+          "options": ["Deliver the brochures to the open house", "Send a new file to the designer", "Refund the charge for the first order", "Provide a preview for the woman to approve"],
+          "answer": 3,
+          "explain": "“I'll e-mail you a sample this afternoon, so please look it over before we print.” Gửi bản mẫu để cô xem trước khi in = “provide a preview for the woman to approve”. Bẫy: “send a new file to the designer” – khi cô hỏi có cần gửi file mới không, anh đáp “No need”, nhà thiết kế sẽ chuyển đổi file đang có; không có khoản hoàn tiền nào, anh chỉ không tính phí in lại.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Chọn ứng viên giám sát kho",
+      "audio": [
+        {"s": "M", "text": "So, we've interviewed all three candidates for the warehouse supervisor position. Ingrid, what's your impression?"},
+        {"s": "W", "text": "Mr. Baptiste has the most experience by far, fifteen years in logistics. But he's asking for more than we budgeted."},
+        {"s": "W2", "text": "I liked Ms. Sorensen. She's only been a team leader for two years, but she already knows our inventory software."},
+        {"s": "M", "text": "That would save us weeks of training."},
+        {"s": "W", "text": "True, but can she manage forty people? Her current team has six."},
+        {"s": "W2", "text": "She handled the question about staff conflicts better than anyone. And we're short on time. The night shift's been without a supervisor since August."},
+        {"s": "M", "text": "All right. Let's invite her back to meet the plant manager. Yuki, could you set that up for this week?"},
+        {"s": "W2", "text": "Sure. I'll call her as soon as we're done here."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers mainly discussing?",
+          "options": ["Training staff to use inventory software", "Choosing someone to fill a vacancy", "Reducing a department's budget", "Reorganizing the night shift"],
+          "answer": 1,
+          "explain": "“…we've interviewed all three candidates for the warehouse supervisor position.” Cả đoạn so sánh các ứng viên để chọn người cho vị trí đang trống = “choosing someone to fill a vacancy”. Bẫy: “training staff to use inventory software” ghép “training” và “inventory software” – hai chi tiết có thật nhưng chỉ là một ưu điểm của cô Sorensen (đã biết phần mềm nên đỡ phải đào tạo).",
+          "tag": "gist"
+        },
+        {
+          "q": "What does Ingrid mean when she says, \"Her current team has six\"?",
+          "options": ["She thinks a team needs more members", "She believes six candidates should be interviewed", "She wants to correct a figure the man gave", "She doubts a candidate is ready for a bigger role"],
+          "answer": 3,
+          "explain": "Ngay trước đó cô hỏi: “True, but can she manage forty people?” Con số sáu người được đưa ra để đối chiếu với bốn mươi người – cô nghi ngờ ứng viên chưa đủ sức quản lý một đội lớn hơn nhiều. Bẫy: “a team needs more members” hiểu câu theo nghĩa đen; không ai đề nghị tăng người cho đội hiện tại của cô Sorensen.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does Yuki imply about the hiring decision?",
+          "options": ["It should not be put off any longer", "It should be left entirely to the plant manager", "It depends on a budget set in August", "It requires interviewing all three candidates again"],
+          "answer": 0,
+          "explain": "“And we're short on time. The night shift's been without a supervisor since August.” Ca đêm thiếu người giám sát đã lâu, nên cô ngụ ý cần chốt người sớm thay vì cân nhắc thêm = “should not be put off any longer”. Bẫy: “a budget set in August” ghép hai từ nghe được (“budgeted”, “August”) từ hai câu khác nhau; quản đốc nhà máy chỉ gặp ứng viên ở vòng sau chứ không tự quyết một mình.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Đặt phòng họp tiếp khách",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Conference Rooms — 4th Floor",
+          "text": "Room | Seats | Equipment\nAspen | 6 | Whiteboard\nBirch | 10 | Video screen\nCedar | 14 | Video screen, speakerphone\nDogwood | 20 | Projector"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Leila, the clients from Kessler Foods are coming on Wednesday, and I haven't booked a room yet. Is anything still open on the fourth floor?"},
+        {"s": "W", "text": "Let me look. How many people are we expecting?"},
+        {"s": "M", "text": "Eight from their side, plus the four of us. And their head office in Zurich wants to join by video."},
+        {"s": "W", "text": "Then you'll need a screen. Hmm, the biggest room with one is taken until eleven for a training session."},
+        {"s": "M", "text": "Our meeting doesn't start until one thirty, so that's fine."},
+        {"s": "W", "text": "Great, I'll reserve it. Oh, and do you want lunch brought in?"},
+        {"s": "M", "text": "They're eating before they come. Just coffee and water, please."},
+        {"s": "W", "text": "Okay. I'll let the cafeteria know now."}
+      ],
+      "questions": [
+        {
+          "q": "What has the man not done yet?",
+          "options": ["Arranged a space for a meeting", "Confirmed how many clients are coming", "Scheduled a training session", "Ordered lunch from the cafeteria"],
+          "answer": 0,
+          "explain": "“…the clients from Kessler Foods are coming on Wednesday, and I haven't booked a room yet.” Chưa đặt phòng = chưa “arranged a space for a meeting”. Bẫy: “confirmed how many clients are coming” – anh biết rõ con số (“eight from their side”); “ordered lunch” – khách ăn trước khi đến nên không cần đặt bữa trưa.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Which room will the woman reserve?",
+          "options": ["Aspen", "Birch", "Cedar", "Dogwood"],
+          "answer": 2,
+          "explain": "Có mười hai người dự (“eight from their side, plus the four of us”) và cần màn hình vì trụ sở ở Zurich họp qua video. Người phụ nữ nói tới “the biggest room with one” – phòng lớn nhất có màn hình. Theo bảng, hai phòng có “video screen” là Birch (10 chỗ) và Cedar (14 chỗ), nên đó là Cedar. Bẫy: “Dogwood” là phòng lớn nhất nhưng chỉ có máy chiếu; “Birch” có màn hình nhưng không đủ chỗ cho mười hai người.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will the woman most likely do next?",
+          "options": ["Order lunch for twelve people", "Arrange for some drinks", "Call the head office in Zurich", "Move a training session"],
+          "answer": 1,
+          "explain": "Người đàn ông chỉ cần “just coffee and water”, và cô đáp “I'll let the cafeteria know now” – báo căng tin chuẩn bị cà phê và nước = “arrange for some drinks”. Bẫy: “order lunch for twelve people” – cô có hỏi về bữa trưa nhưng anh từ chối vì “they're eating before they come”; buổi đào tạo kết thúc lúc mười một giờ nên không cần dời.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Đánh giá chiến dịch quảng cáo radio",
+      "audio": [
+        {"s": "W", "text": "Tomas, have you seen the latest numbers for the radio campaign? We've spent sixty percent of the budget, and store visits have barely moved."},
+        {"s": "M", "text": "I have. To be fair, the ads have only been running for three weeks."},
+        {"s": "W", "text": "Three weeks is long enough to see something. Meanwhile, the social media posts Camille put together cost almost nothing, and they brought in two hundred sign-ups."},
+        {"s": "M", "text": "So you want to pull the radio ads?"},
+        {"s": "W", "text": "Not entirely. Our contract with the station runs through the end of the month, and there's a penalty for ending it early. But I wouldn't renew it."},
+        {"s": "M", "text": "Makes sense. I'll ask Camille how much she'd need to expand what she's doing."},
+        {"s": "W", "text": "Good. Let's have her present it at Friday's meeting."}
+      ],
+      "questions": [
+        {
+          "q": "What does the woman say about the radio campaign?",
+          "options": ["It has gone over budget", "It has been running for three months", "It attracted two hundred sign-ups", "It has produced disappointing results"],
+          "answer": 3,
+          "explain": "“We've spent sixty percent of the budget, and store visits have barely moved.” Tiêu nhiều tiền mà lượng khách đến cửa hàng gần như không tăng = “disappointing results”. Bẫy: “it has gone over budget” – mới dùng sáu mươi phần trăm ngân sách, chưa vượt; “two hundred sign-ups” là thành quả của các bài đăng mạng xã hội do Camille làm, không phải của quảng cáo radio.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman mean when she says, \"Three weeks is long enough to see something\"?",
+          "options": ["She wants the campaign extended by three weeks", "She does not accept the man's explanation", "She has noticed a recent improvement", "She thinks the man has taken too long to respond"],
+          "answer": 1,
+          "explain": "Người đàn ông vừa bào chữa cho chiến dịch: “To be fair, the ads have only been running for three weeks.” Cô lặp lại “three weeks” để bác lại: ngần ấy thời gian lẽ ra đã phải thấy chút kết quả – tức cô không chấp nhận lý do của anh. Bẫy: “has noticed a recent improvement” hiểu “see something” theo nghĩa đen, trái với “store visits have barely moved”.",
+          "tag": "intention"
+        },
+        {
+          "q": "What is suggested about Camille?",
+          "options": ["She negotiated the contract with the radio station", "She will lead Friday's meeting in place of Tomas", "She may be given more money for her work", "She recently joined the company"],
+          "answer": 2,
+          "explain": "“I'll ask Camille how much she'd need to expand what she's doing.” Hỏi cô ấy cần bao nhiêu để mở rộng việc đang làm, trong khi hợp đồng radio sẽ không được gia hạn – ngụ ý ngân sách có thể được chuyển sang cho mảng của Camille. Bẫy: “lead Friday's meeting” – cô chỉ được mời trình bày kế hoạch (“have her present it”) tại cuộc họp, không chủ trì thay ai.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Thang máy chở hàng bị hỏng",
+      "audio": [
+        {"s": "M", "text": "Good morning, Ms. Varga. It's Dmitri from building maintenance. I'm afraid the freight elevator's out of service again."},
+        {"s": "W", "text": "You're kidding. We've got sixty desks arriving from the supplier at two o'clock."},
+        {"s": "M", "text": "I know, that's why I'm calling. The technician's on his way, but he says the part he needs won't come in until tomorrow."},
+        {"s": "W", "text": "Could the delivery crew use the passenger elevators instead?"},
+        {"s": "M", "text": "The desks would fit, but building rules don't allow freight in those during business hours."},
+        {"s": "W", "text": "Well, the crew isn't going to carry sixty desks up five flights of stairs."},
+        {"s": "M", "text": "No. What about after six? I could stay late and let them in."},
+        {"s": "W", "text": "I'd appreciate that. Let me check with the supplier whether they can change the time."}
+      ],
+      "questions": [
+        {
+          "q": "What problem does the man report?",
+          "options": ["A delivery arrived earlier than planned", "Some equipment is not working", "A technician cannot come today", "Some desks are too large for an elevator"],
+          "answer": 1,
+          "explain": "“I'm afraid the freight elevator's out of service again.” “Out of service” = ngừng hoạt động; thang máy chở hàng = “some equipment”. Bẫy: “a technician cannot come today” – thợ đang trên đường tới (“on his way”), thứ đến ngày mai mới có là linh kiện; “too large for an elevator” ngược với “The desks would fit”.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman imply when she says, \"the crew isn't going to carry sixty desks up five flights of stairs\"?",
+          "options": ["The crew has refused to do the job", "The stairs are closed during business hours", "Another solution has to be found", "The order of desks should be reduced"],
+          "answer": 2,
+          "explain": "Thang chở hàng hỏng, thang khách thì không được chở hàng trong giờ làm việc. Cô nêu phương án còn lại – khiêng sáu mươi cái bàn lên năm tầng cầu thang – như một điều hiển nhiên không thể làm, tức là phải nghĩ ra cách khác. Người đàn ông hiểu vậy nên đề xuất ngay: “What about after six?” Bẫy: “the crew has refused” – đội giao hàng chưa hề được hỏi; “during business hours” là quy định áp dụng cho thang khách, không phải cầu thang.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will the woman probably do next?",
+          "options": ["Stay late to let the crew in", "Call the elevator technician", "Read the building rules", "Ask a vendor about rescheduling"],
+          "answer": 3,
+          "explain": "“Let me check with the supplier whether they can change the time.” Hỏi nhà cung cấp xem có đổi giờ giao được không = “ask a vendor about rescheduling” (“supplier” = “vendor”). Bẫy: “stay late to let the crew in” – người ở lại muộn để mở cửa là người đàn ông (“I could stay late and let them in”), không phải cô.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

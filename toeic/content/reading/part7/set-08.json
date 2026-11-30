@@ -1,0 +1,339 @@
+{
+  "id": "r7-08",
+  "part": 7,
+  "title": "Bộ 8 · Nhân sự & đào tạo",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Letter",
+          "text": "Tessaly Pharmaceuticals\n9 October\n\nDear Mr. Nakagawa,\n\nFollowing your interviews on 24 and 30 September, I am delighted to offer you the position of Regulatory Affairs Specialist at our Glenmoor site, reporting to Dr. Anneke Visser.\n\nYour starting salary will be $74,000 per year, to be reviewed after your first twelve months. As discussed, the first six months constitute a probationary period, during which either party may end the employment with two weeks' written notice; thereafter the notice period is two months. You will be entitled to 22 days of paid leave annually, in addition to public holidays, though leave may not ordinarily be taken during probation.\n\nBecause the role involves submissions to overseas authorities, we will enroll you in an external course on international filing standards, the cost of which the company will bear in full provided that you remain with us for at least one year after completing it.\n\nThis offer is conditional on satisfactory references and on verification of your degree certificate. Please sign and return the enclosed copy by 20 October. We would like you to start on Monday, 3 November, but can be flexible should your current employer require a longer handover.\n\nYours sincerely,\nColette Marchetti\nHead of Human Resources"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is suggested about the course on international filing standards?",
+          "options": [
+            "It will be taught by Dr. Visser",
+            "It must be finished before 3 November",
+            "Its cost could fall to Mr. Nakagawa if he resigns too soon",
+            "It will be held at the Glenmoor site"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Câu chứng minh: công ty chịu toàn bộ chi phí “provided that you remain with us for at least one year after completing it”. “Provided that” (với điều kiện) hàm ý nếu ông nghỉ việc trước một năm thì điều kiện không được đáp ứng và ông có thể phải tự chịu chi phí. “It will be held at the Glenmoor site” sai vì đây là “an external course” (khóa học bên ngoài)."
+        },
+        {
+          "q": "The word \"bear\" in paragraph 3 is closest in meaning to",
+          "options": [
+            "carry",
+            "pay",
+            "tolerate",
+            "produce"
+          ],
+          "answer": 1,
+          "tag": "vocabulary",
+          "explain": "Trong cụm “the cost of which the company will bear in full”, “bear the cost” nghĩa là chịu, chi trả chi phí, nên gần nghĩa nhất là “pay”. “Carry” và “tolerate” đều là nghĩa có thật của “bear” (mang vác, chịu đựng) nhưng không đi với “cost” trong ngữ cảnh này."
+        },
+        {
+          "q": "What is NOT indicated in the letter?",
+          "options": [
+            "Mr. Nakagawa was interviewed more than once",
+            "The salary will be reconsidered after a year",
+            "The starting date is open to negotiation",
+            "Paid leave may be taken freely from the first month"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Thư viết: “leave may not ordinarily be taken during probation”, mà thời gian thử việc là sáu tháng đầu, nên không thể nghỉ phép thoải mái ngay từ tháng đầu. Ba ý còn lại đều có: “interviews on 24 and 30 September” (hai buổi), “to be reviewed after your first twelve months”, và “can be flexible should your current employer require a longer handover”."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Text-message chain",
+          "text": "Salma Idrissi (2:15 P.M.): Hugo, the panel for Thursday's interviews has a gap. Dr. Petrov has been called to the Lisbon office and won't be back until next week.\nHugo Brennan (2:17 P.M.): That leaves only two of you, and policy says three interviewers for supervisory posts. Could Yusuf step in?\nSalma Idrissi (2:18 P.M.): He helped shortlist the candidates, so he knows the files. But he's on leave on Thursday.\nHugo Brennan (2:20 P.M.): Then we either move the interviews to Friday or find someone else. Two of the four candidates are travelling in from out of town, though.\nSalma Idrissi (2:21 P.M.): Exactly. I'd rather not ask them to rebook.\nHugo Brennan (2:23 P.M.): What about Ingrid from Finance? She'd need briefing, but she's done this before.\nSalma Idrissi (2:24 P.M.): That could work. Can you send her the candidate files today? I'll walk her through the scoring sheet tomorrow morning.\nHugo Brennan (2:25 P.M.): Will do, as soon as she confirms she's free."
+        }
+      ],
+      "questions": [
+        {
+          "q": "At 2:21 P.M., what does Ms. Idrissi most likely mean when she writes, \"Exactly\"?",
+          "options": [
+            "A change of date would inconvenience some of the applicants",
+            "Yusuf ought to cancel his day off",
+            "Four candidates is the right number to interview",
+            "Friday would suit the panel better than Thursday"
+          ],
+          "answer": 0,
+          "tag": "intention",
+          "explain": "“Exactly” đáp lại ý ông Brennan vừa nêu: “Two of the four candidates are travelling in from out of town, though”, và bà nói thêm “I'd rather not ask them to rebook”. Bà đồng tình rằng dời sang thứ Sáu sẽ gây phiền cho các ứng viên ở xa. “Friday would suit the panel better than Thursday” trái hẳn với ý bà vì bà không muốn đổi ngày."
+        },
+        {
+          "q": "What is suggested about Ingrid?",
+          "options": [
+            "She took part in shortlisting the candidates",
+            "She normally works in the Lisbon office",
+            "She will be on leave on Thursday",
+            "She has interviewing experience but has not yet seen the applications"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Ông Brennan viết: “She'd need briefing, but she's done this before”, và bà Idrissi nhờ “send her the candidate files today”. Vậy Ingrid từng ngồi hội đồng phỏng vấn nhưng chưa đọc hồ sơ lần này. “She took part in shortlisting the candidates” và “She will be on leave on Thursday” đều là thông tin về Yusuf, không phải Ingrid."
+        },
+        {
+          "q": "What is Mr. Brennan waiting for before he sends the candidate files?",
+          "options": [
+            "Approval from Dr. Petrov",
+            "Word that a colleague is available",
+            "A completed scoring sheet",
+            "The candidates' travel details"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu cuối: “Will do, as soon as she confirms she's free.” Ông sẽ gửi hồ sơ ngay khi Ingrid xác nhận rảnh, tức ông đang chờ tin một đồng nghiệp có tham gia được không. “A completed scoring sheet” là bẫy: bảng chấm điểm là thứ bà Idrissi sẽ hướng dẫn vào sáng mai, không phải điều kiện để gửi hồ sơ."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Job advertisement",
+          "text": "**Operations Coordinator, Brightwater Events (Port Ansel)**\n\nBrightwater Events plans and delivers conferences and trade exhibitions for clients across the region. We are seeking an Operations Coordinator to join our eight-person team.\n\n**Responsibilities:** negotiating with venues and suppliers; preparing budgets and tracking spending; supervising temporary on-site staff; travelling to events (about six trips per year, some at weekends).\n\n**Requirements:** at least three years' experience in event planning or hospitality; a valid driving licence; confident use of spreadsheet software. A second language and a qualification in project management are desirable but not essential.\n\nWe offer a salary of $52,000–$58,000 depending on experience, hybrid working (two days a week from home after the first three months), and a yearly training allowance.\n\nSend a CV and covering e-mail to Rafael Quintero at careers@brightwater.example by 14 May. Interviews will be held in the week of 26 May. Applicants selected for interview will be asked to prepare a sample event budget."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Rafael Quintero <careers@brightwater.example>\nFrom: Odalys Ferreira\nDate: 9 May\nSubject: Operations Coordinator post\n\nDear Mr. Quintero,\n\nI am writing to apply for the Operations Coordinator post advertised on your website.\n\nFor the past four years I have worked at the Hotel Solano in Port Ansel, first on the reception desk and, since last January, as banqueting supervisor, in which role I schedule and oversee a pool of some twenty casual staff for weddings and corporate dinners. I prepare cost estimates for each function, and I recently renegotiated our linen contract, cutting the annual bill by 12 percent. I grew up speaking Portuguese at home and use it regularly with guests.\n\nI do not yet hold a formal project management certificate but would welcome the chance to obtain one, perhaps through the allowance mentioned in your advertisement.\n\nI should mention that I will be abroad for a family occasion from 27 to 29 May; I hope a meeting at the start or end of that week might be possible. My CV is attached.\n\nYours sincerely,\nOdalys Ferreira"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is indicated about the advertised position?",
+          "options": [
+            "It allows home working from the first day",
+            "It involves managing a team of eight",
+            "It sometimes requires work on Saturdays or Sundays",
+            "It is open only to holders of a project management qualification"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “travelling to events (about six trips per year, some at weekends)” — một số chuyến rơi vào cuối tuần. “It allows home working from the first day” sai vì chế độ làm ở nhà chỉ áp dụng “after the first three months”; còn “eight-person team” là quy mô cả nhóm mà người này gia nhập, không phải số người họ quản lý."
+        },
+        {
+          "q": "Which of the qualities described as desirable does Ms. Ferreira possess?",
+          "options": [
+            "The ability to speak another language",
+            "A certificate in project management",
+            "A driving licence",
+            "Experience of working abroad"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Quảng cáo nêu hai điểm cộng: “A second language and a qualification in project management are desirable”. Trong e-mail, cô viết “I grew up speaking Portuguese at home” nhưng “I do not yet hold a formal project management certificate”. Vậy cô chỉ có ngoại ngữ. “A driving licence” là yêu cầu bắt buộc chứ không thuộc nhóm “desirable”, và e-mail cũng không nhắc tới."
+        },
+        {
+          "q": "What is suggested about Ms. Ferreira's trip abroad?",
+          "options": [
+            "It is being paid for by the Hotel Solano",
+            "It overlaps with the period set aside for interviews",
+            "It will prevent her from applying by the deadline",
+            "It is to attend a trade exhibition"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Quảng cáo: “Interviews will be held in the week of 26 May.” E-mail: cô sẽ ở nước ngoài “from 27 to 29 May” và mong được gặp “at the start or end of that week”. Chuyến đi trùng với một phần tuần phỏng vấn. “It will prevent her from applying by the deadline” sai vì cô nộp đơn ngày 9 tháng 5, trước hạn 14 tháng 5."
+        },
+        {
+          "q": "What does Ms. Ferreira imply she would like Brightwater Events to help fund?",
+          "options": [
+            "Her travel to and from interviews",
+            "Language lessons in Portuguese",
+            "A new linen contract",
+            "Study leading to a professional qualification"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Cô viết rằng cô chưa có chứng chỉ quản lý dự án nhưng “would welcome the chance to obtain one, perhaps through the allowance mentioned in your advertisement” — tức dùng khoản “yearly training allowance” để học lấy chứng chỉ. “Language lessons in Portuguese” vô lý vì đó là tiếng cô nói từ nhỏ."
+        },
+        {
+          "q": "What will Ms. Ferreira be asked to do if she is selected for an interview?",
+          "options": [
+            "Draw up a financial plan for an event",
+            "Supply the names of two referees",
+            "Demonstrate her skill with spreadsheet formulas",
+            "Negotiate with a venue"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu cuối của quảng cáo: “Applicants selected for interview will be asked to prepare a sample event budget.” “A sample event budget” được diễn đạt lại là “a financial plan for an event”. “Negotiate with a venue” là một nhiệm vụ của vị trí này sau khi được nhận, không phải việc phải làm cho buổi phỏng vấn."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Training schedule",
+          "text": "Corvina Logistics: New Supervisor Development Programme (Autumn)\n\nSession | Date | Time | Topic | Facilitator | Room\n1 | Tue 9 Sept | 9:00–12:00 | Giving Constructive Feedback | Marguerite Oyelaran | Training Room B\n2 | Tue 16 Sept | 9:00–12:00 | Scheduling and Workload Planning | Dmitri Sokolov | Training Room B\n3 | Tue 23 Sept | 13:00–16:00 | Workplace Safety Responsibilities | Halima Barakzai | Warehouse 2 briefing area\n4 | Tue 30 Sept | 9:00–12:00 | Handling Difficult Conversations | Marguerite Oyelaran | Training Room B\n\nParticipants must attend all four sessions to receive a certificate. Anyone who misses a session may make it up by attending the same session in the winter programme. Session 3 includes a walk-through of the loading bays; safety footwear is required."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Supervisor Programme participants\nFrom: Leopold Ashworth, Learning and Development\nDate: 18 September\nSubject: Changes to remaining sessions\n\nDear all,\n\nTwo things to note. First, Ms. Barakzai has been asked to attend a regulatory inspection on the 23rd, so her session will swap places with the one scheduled for the following week. Times and rooms stay attached to the session, not the date: on the 23rd please come to Training Room B at 9:00, and on the 30th go to Warehouse 2 at 13:00.\n\nSecond, several of you asked on Tuesday for Mr. Sokolov's planning template. It is now on the shared drive under \"Supervisor Programme.\"\n\nA reminder that feedback forms are due within a week of the final session. Those of you who have told me you will be away on the 30th: please speak to me about the winter dates, which will be released in November.\n\nLeopold"
+        },
+        {
+          "kind": "form",
+          "title": "Feedback form",
+          "text": "Programme Feedback Form\n\nName: Cordelia Mbeki | Department: Returns Processing | Date: 3 October\nSessions attended: 1, 2, 3, 4\n\nMost useful session: \"Handling Difficult Conversations.\" The role-play exercises were uncomfortable at first but turned out to be the most practical part of the whole programme. I used one of the techniques with a team member two days later.\n\nLeast useful session: The scheduling session assumed that everyone uses the transport planning system. In Returns we don't, so much of it did not apply to me. The template was helpful, though.\n\nOther comments: The safety session ran forty minutes over, and since it was the last one, many of us had shifts to cover afterwards. Please keep to time. I'd also suggest mixing departments more in group work; I was with the same three colleagues every week."
+        }
+      ],
+      "questions": [
+        {
+          "q": "On what date was the session on handling difficult conversations most likely held?",
+          "options": [
+            "9 September",
+            "16 September",
+            "23 September",
+            "30 September"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Lịch gốc xếp “Handling Difficult Conversations” vào ngày 30 tháng 9, nhưng e-mail báo buổi của bà Barakzai (ngày 23) “will swap places with the one scheduled for the following week”, và “on the 23rd please come to Training Room B at 9:00”. Vậy buổi này được dời lên 23 tháng 9. “30 September” là bẫy cho người chỉ đọc lịch gốc."
+        },
+        {
+          "q": "Who led the session that Ms. Mbeki found least useful?",
+          "options": [
+            "Marguerite Oyelaran",
+            "Dmitri Sokolov",
+            "Halima Barakzai",
+            "Leopold Ashworth"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Phiếu góp ý: “Least useful session: The scheduling session...”. Lịch cho thấy “Scheduling and Workload Planning” do Dmitri Sokolov phụ trách. Halima Barakzai dạy buổi an toàn — buổi mà cô Mbeki chỉ phàn nàn về việc kéo dài quá giờ chứ không gọi là kém hữu ích nhất."
+        },
+        {
+          "q": "What is suggested about Ms. Mbeki?",
+          "options": [
+            "She qualifies for a programme certificate",
+            "She will repeat a session in the winter",
+            "She uses the transport planning system every day",
+            "She handed in her feedback after the deadline"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Phiếu ghi “Sessions attended: 1, 2, 3, 4”, và lịch nêu điều kiện: “Participants must attend all four sessions to receive a certificate.” Cô dự đủ nên đủ điều kiện nhận chứng chỉ. “She handed in her feedback after the deadline” sai: phiếu đề ngày 3 tháng 10, trong vòng một tuần sau buổi cuối ngày 30 tháng 9."
+        },
+        {
+          "q": "What is implied about some of the participants in Mr. Ashworth's e-mail?",
+          "options": [
+            "They objected to the change of room",
+            "They have been asked to attend an inspection",
+            "They have already been given certificates",
+            "They will be unable to complete the programme this autumn"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Ông viết: “Those of you who have told me you will be away on the 30th: please speak to me about the winter dates.” Những người vắng ngày 30 sẽ lỡ một buổi, và vì phải dự đủ bốn buổi nên họ phải học bù trong chương trình mùa đông. Người đi dự “inspection” là bà Barakzai, không phải học viên."
+        },
+        {
+          "q": "What does Ms. Mbeki recommend?",
+          "options": [
+            "Dropping the role-play exercises",
+            "Holding every session in the warehouse",
+            "Varying the make-up of the working groups",
+            "Lengthening the safety session"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “I'd also suggest mixing departments more in group work; I was with the same three colleagues every week.” Cô đề nghị thay đổi thành phần các nhóm. “Dropping the role-play exercises” sai vì cô khen đó là “the most practical part”; “Lengthening the safety session” trái với lời nhắc “Please keep to time”."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "To: All staff, Halvorsen Engineering\nFrom: Beatriz Nwosu, Talent Acquisition\nSubject: Referral bonus scheme: changes from 1 April\n\nFrom 1 April the referral bonus will depend on the level of the post filled:\n\nTechnician and administrative posts: $500\nEngineer posts: $1,500\nSenior engineer and management posts: $3,000\n\nAs before, the bonus is paid in two equal instalments: the first when the new employee starts work, the second once he or she has completed six months of service. If the new employee leaves before then, the second instalment is forfeited.\n\nTo qualify, you must submit a referral form before the candidate applies; referrals made after an application has been received cannot be accepted. Members of the HR department, and managers referring candidates to their own teams, are not eligible. Former employees who return to the company do not count as referrals.\n\nOur most pressing need is for structural engineers at the Dunleith office, where five posts remain open."
+        },
+        {
+          "kind": "form",
+          "title": "Referral form",
+          "text": "Halvorsen Engineering: Referral Form\n\nReferring employee: Anselm Krüger | Position: Site Technician | Office: Dunleith\nCandidate: Yolanda Petrescu\nPost: Structural Engineer (Dunleith), ref. SE-114\n\nHow do you know the candidate? We studied together at Varnholt Technical College and worked on the same team at Ridley Construction for two years.\n\nHas the candidate previously worked for Halvorsen? No\nDate submitted: 8 April\n\nHR use only: Application received 11 April. Referral valid. (B.N.)"
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Anselm Krüger\nFrom: Beatriz Nwosu\nDate: 2 June\nSubject: Your referral\n\nDear Anselm,\n\nI'm pleased to tell you that Yolanda Petrescu has accepted our offer and will join the Dunleith structures team on 16 June. The first part of your bonus will be added to your June salary. Thank you; it's exactly the kind of referral we hoped the new scheme would bring.\n\nIncidentally, Yolanda mentioned that a former colleague of hers at Ridley, a senior geotechnical engineer, may be open to a move. We do have a senior vacancy in that discipline. If you know him too and think he'd be a good fit, send in a form, but please do so before encouraging him to apply through the website.\n\nOne more thing: your manager tells me you're finishing your engineering degree this summer. Do have a look at the internal vacancies page in August.\n\nBest,\nBeatriz"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How much will most likely be added to Mr. Krüger's June salary?",
+          "options": [
+            "$250",
+            "$500",
+            "$750",
+            "$1,500"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Phiếu giới thiệu ghi vị trí “Structural Engineer”, thuộc nhóm “Engineer posts: $1,500” trong bản ghi nhớ. Tiền thưởng “is paid in two equal instalments”, và e-mail nói “The first part of your bonus will be added to your June salary” — một nửa của 1.500 là 750 đô. “$1,500” là toàn bộ khoản thưởng; “$250” là bẫy dựa trên chức danh Site Technician của chính ông Krüger."
+        },
+        {
+          "q": "When will Mr. Krüger most likely receive the rest of his bonus, provided that Ms. Petrescu stays with the company?",
+          "options": [
+            "In July",
+            "In September",
+            "In December",
+            "The following April"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: cô Petrescu bắt đầu làm ngày “16 June”. Bản ghi nhớ: đợt hai được trả “once he or she has completed six months of service”. Sáu tháng sau ngày 16 tháng 6 là giữa tháng 12. “The following April” là bẫy gợi từ ngày 1 tháng 4, thời điểm quy định mới có hiệu lực."
+        },
+        {
+          "q": "Why most likely does Ms. Nwosu ask Mr. Krüger to send in a form before encouraging the geotechnical engineer to apply?",
+          "options": [
+            "The senior vacancy is about to be withdrawn",
+            "A referral submitted after an application would not be accepted",
+            "Ms. Petrescu intends to refer the same person",
+            "The website is temporarily out of service"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Bản ghi nhớ quy định: “you must submit a referral form before the candidate applies; referrals made after an application has been received cannot be accepted.” Lời dặn trong e-mail (“please do so before encouraging him to apply through the website”) là để ông Krüger không mất quyền nhận thưởng. Bài không nói vị trí sắp bị rút hay cô Petrescu định tự giới thiệu."
+        },
+        {
+          "q": "What does Ms. Nwosu imply about Mr. Krüger?",
+          "options": [
+            "He may soon be qualified for a different kind of post",
+            "He used to work at Ridley Construction with her",
+            "He will be transferred away from Dunleith",
+            "He manages the structures team"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Bà viết: “you're finishing your engineering degree this summer. Do have a look at the internal vacancies page in August.” Ông hiện là “Site Technician”; khi có bằng kỹ sư, ông có thể ứng tuyển vị trí khác trong công ty. “He manages the structures team” sai: nếu là quản lý giới thiệu người vào chính nhóm mình thì ông đã không được thưởng."
+        },
+        {
+          "q": "What is NOT stated in the memo about the referral bonus?",
+          "options": [
+            "It is paid in two parts",
+            "Its amount depends on the post that is filled",
+            "It cannot be claimed by human resources staff",
+            "It is withheld entirely if the recruit leaves within six months"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Bản ghi nhớ chỉ nói: “If the new employee leaves before then, the second instalment is forfeited” — chỉ mất đợt hai, còn đợt một đã trả khi nhân viên mới bắt đầu làm; vì vậy “withheld entirely” là không đúng. Ba ý còn lại đều có: “two equal instalments”, “depend on the level of the post filled”, và “Members of the HR department... are not eligible”."
+        }
+      ]
+    }
+  ]
+}

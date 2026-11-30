@@ -1,0 +1,339 @@
+{
+  "id": "r7-10",
+  "part": 7,
+  "title": "Bộ 10 · Bán lẻ & chăm sóc khách hàng",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Phoebe Antwi (10:31 A.M.): Dariusz, the promotional flyers that went out this morning list the Altair blender at $59. The shelf tag and the till both say $69.\nDariusz Wolak (10:33 A.M.): Head office confirmed $69 last week. The printer must have used the old draft.\nPhoebe Antwi (10:34 A.M.): Two customers have already brought the flyer to the counter. What do I tell them?\nDariusz Wolak (10:36 A.M.): We honour the printed price. It's our mistake, not theirs. I'll ask head office to send a correction notice for the door, but until it's up, anyone holding a flyer pays $59.\nKenji Morales (10:37 A.M.): Heads up: we only have eleven of those in the back. At that price they'll be gone by lunchtime.\nDariusz Wolak (10:39 A.M.): Then limit it to one per customer, and offer a rain check when we run out. The next shipment is due on Thursday.\nPhoebe Antwi (10:40 A.M.): Got it. I'll brief the cashiers now.\nKenji Morales (10:41 A.M.): I'll bring what we have out to the floor."
+        }
+      ],
+      "questions": [
+        {
+          "q": "At 10:36 A.M., what does Mr. Wolak most likely mean when he writes, \"It's our mistake, not theirs\"?",
+          "options": [
+            "The cashiers keyed in the wrong price",
+            "Customers have misread the flyer",
+            "Shoppers should not lose out because of the company's error",
+            "Head office owes the printer an apology"
+          ],
+          "answer": 2,
+          "tag": "intention",
+          "explain": "Câu này đi ngay sau “We honour the printed price” và trước “anyone holding a flyer pays $59”: vì lỗi in sai giá thuộc về phía cửa hàng nên khách không phải chịu thiệt. “The cashiers keyed in the wrong price” sai vì máy tính tiền hiện đúng giá $69 mà trụ sở đã xác nhận; lỗi nằm ở tờ rơi (“The printer must have used the old draft”)."
+        },
+        {
+          "q": "What will customers most likely be offered once the blenders have sold out?",
+          "options": [
+            "A promise of the flyer price on a later purchase",
+            "A different model at the same price",
+            "Free home delivery on Thursday",
+            "A refund of the ten-dollar difference"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Ông Wolak dặn: “offer a rain check when we run out. The next shipment is due on Thursday.” “Rain check” là phiếu cam kết cho khách mua món hàng đã hết với giá khuyến mãi khi có hàng trở lại. Bài không nhắc tới mẫu máy khác hay giao hàng tận nhà; thứ Năm chỉ là ngày lô hàng mới về."
+        },
+        {
+          "q": "What does Mr. Morales point out?",
+          "options": [
+            "A shipment has been delayed",
+            "The till is displaying the wrong price",
+            "The blenders are shelved in the wrong aisle",
+            "Supplies of an item are limited"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Ông Morales viết: “we only have eleven of those in the back. At that price they'll be gone by lunchtime” — hàng trong kho còn rất ít. “A shipment has been delayed” sai vì lô hàng kế tiếp vẫn “due on Thursday”, không ai nói bị trễ."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "To: Store managers\nFrom: Lucinda Farrow, Director of Retail Operations, Greaves & Thorne Home Stores\nSubject: Self-checkout trial: findings and next steps\n\nThe six-month trial of self-checkout units at our Aldbury, Kingsmere and Fenton stores has now ended. Average queuing time at peak hours fell from just over seven minutes to under four, and in customer surveys 71 percent of those who used the units said they would do so again. Contrary to what some of us feared, no checkout staff were made redundant; hours freed at the tills were redirected to the shop floor, and all three stores recorded a rise in sales of items that require advice, such as paint and flooring.\n\nThe picture is not uniformly positive. Unrecorded stock losses rose slightly at two stores, and older shoppers at Fenton in particular told us they found the screens confusing.\n\nAccordingly, we will extend the units to a further eight stores from September, with two modifications: at least one staffed till will remain open at all times, and one employee will be stationed at the self-checkout area throughout opening hours.\n\nManagers of the eight stores will be contacted individually this week. I would ask those managers to visit one of the trial stores before installation begins; Aldbury's manager, Mr. Eze, has kindly offered to host."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is suggested about some of the company's managers before the trial?",
+          "options": [
+            "They had visited the Aldbury store",
+            "They were worried that employees would lose their jobs",
+            "They expected sales of paint to fall",
+            "They had asked for more staffed tills"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “Contrary to what some of us feared, no checkout staff were made redundant.” “Some of us” (bà Farrow viết cho các quản lý) từng lo máy tự thanh toán sẽ khiến nhân viên thu ngân mất việc. Việc đến thăm cửa hàng Aldbury là điều bà đề nghị cho tương lai, không phải chuyện đã xảy ra."
+        },
+        {
+          "q": "The word \"stationed\" in paragraph 3 is closest in meaning to",
+          "options": [
+            "positioned",
+            "stopped",
+            "equipped",
+            "rotated"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “one employee will be stationed at the self-checkout area throughout opening hours”, “be stationed” nghĩa là được bố trí túc trực ở một vị trí, gần nghĩa nhất với “positioned”. “Stopped” là bẫy gợi từ nghĩa “đứng yên” của “stationary”; “rotated” (luân phiên) không được nhắc tới."
+        },
+        {
+          "q": "What is NOT reported as a result of the trial?",
+          "options": [
+            "Shorter waits at busy times",
+            "Higher sales of certain goods",
+            "A slight increase in missing stock at some stores",
+            "A reduction in the number of checkout employees"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Bản ghi nhớ khẳng định “no checkout staff were made redundant”, nên không hề có chuyện giảm số nhân viên thu ngân. Ba kết quả còn lại đều được nêu: thời gian xếp hàng giảm “from just over seven minutes to under four”, “a rise in sales of items that require advice”, và “Unrecorded stock losses rose slightly at two stores”."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "**Pellam & Rowe Booksellers: Readers' Circle**\n\nTier | Annual spend | Points per $1 | Other benefits\nLeaf | under $200 | 1 | Birthday voucher ($5)\nBranch | $200–$499 | 1.5 | Birthday voucher ($10); free standard delivery\nCanopy | $500 or more | 2 | Birthday voucher ($20); free express delivery; invitations to author evenings\n\nEvery 200 points can be exchanged for a $10 voucher. Points expire 18 months after they are earned.\n\nTiers are reviewed each 1 January on the basis of spending in the preceding calendar year.\n\nPurchases of gift cards and second-hand books do not earn points but do count towards annual spend. Vouchers cannot be used for gift cards or event tickets."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Rosalind Achebe\nFrom: Readers' Circle, Pellam & Rowe Booksellers\nDate: 4 January\nSubject: Your membership this year\n\nDear Mrs. Achebe,\n\nThank you for being a member of the Readers' Circle for the past six years. Last year you spent $462 with us, and your membership for the coming year has therefore been renewed at the same tier as before. You were just $38 short of the next level, which is something to bear in mind!\n\nYour balance stands at 610 points, of which 150 will expire on 31 March.\n\nWe notice that you often buy from the second-hand shelves at our Carrow Street branch. You may like to know that we will be hosting the novelist Ewan Castellanos there on 20 February. Although the evening is reserved for our top-tier members, a limited number of tickets ($12) will go on general sale from 1 February.\n\nYour birthday voucher will be sent in the first week of your birthday month, as usual.\n\nWith best wishes,\nThe Readers' Circle team"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the value of the birthday voucher Mrs. Achebe will most likely receive this year?",
+          "options": [
+            "$5",
+            "$10",
+            "$12",
+            "$20"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: năm ngoái bà chi “$462” và được gia hạn “at the same tier as before”. Theo bảng, mức chi $200–$499 thuộc hạng Branch, có “Birthday voucher ($10)”. “$20” là của hạng Canopy mà bà còn thiếu 38 đô mới đạt; “$12” là giá vé buổi gặp gỡ tác giả, không phải phiếu quà."
+        },
+        {
+          "q": "What is suggested about the event on 20 February?",
+          "options": [
+            "Mrs. Achebe will be invited to it automatically",
+            "Mrs. Achebe could pay for it with a voucher",
+            "It will be held at a branch Mrs. Achebe has never visited",
+            "Mrs. Achebe can attend only if she buys a ticket"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail: buổi tối này “is reserved for our top-tier members”, nhưng một số vé “($12) will go on general sale”. Bảng cho thấy chỉ hạng Canopy mới có “invitations to author evenings”, còn bà ở hạng Branch nên muốn dự thì phải mua vé. Dùng phiếu quà để trả cũng không được: “Vouchers cannot be used for gift cards or event tickets.”"
+        },
+        {
+          "q": "What is the greatest total value of vouchers Mrs. Achebe could obtain with her current points?",
+          "options": [
+            "$10",
+            "$20",
+            "$30",
+            "$60"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “Your balance stands at 610 points”. Trang web: “Every 200 points can be exchanged for a $10 voucher.” 610 điểm đủ cho ba lần đổi (600 điểm), tức 30 đô, còn dư 10 điểm. “$60” là bẫy cho người tính nhầm mỗi 100 điểm đổi được 10 đô."
+        },
+        {
+          "q": "What is implied about Mrs. Achebe's second-hand purchases?",
+          "options": [
+            "They earned her no points",
+            "They were left out of her annual spending total",
+            "They were sent to her by express delivery",
+            "They were paid for with gift cards"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "E-mail cho biết bà “often buy from the second-hand shelves”, và trang web quy định: “Purchases of gift cards and second-hand books do not earn points but do count towards annual spend.” Vậy các lần mua sách cũ không mang lại điểm nhưng vẫn được tính vào tổng chi tiêu — nên “left out of her annual spending total” là sai."
+        },
+        {
+          "q": "What is the main purpose of the e-mail?",
+          "options": [
+            "To announce changes to the rules of a rewards programme",
+            "To inform a member of her account status for the year ahead",
+            "To promote a newly opened branch",
+            "To apologise for an error in a points balance"
+          ],
+          "answer": 1,
+          "tag": "main-idea",
+          "explain": "Tiêu đề “Your membership this year” và nội dung chính: hạng thành viên được gia hạn (“renewed at the same tier as before”), số điểm hiện có và số điểm sắp hết hạn. Đó là thông báo tình trạng tài khoản cho năm tới. Quy định của chương trình không thay đổi, và chi nhánh Carrow Street là nơi bà vẫn thường mua chứ không phải chi nhánh mới mở."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertisement",
+          "text": "**Havelock Home Electrics: End-of-Season Clearance, 12–25 August**\n\n• 15% off all air conditioners and fans\n• 20% off refrigerators with an energy rating of A or better\n• Trade in any working washing machine and take $75 off a new one\n\nFree delivery on orders of $400 or more (otherwise $35). Delivery to upper floors in buildings without a lift: $20 extra.\n\nInstallation by our technicians: $60 per appliance. Removal of an old appliance: $25 (free with a trade-in).\n\nExtended warranty: add three years' cover to any appliance for 8% of its sale price.\n\nClearance prices apply to in-stock items only and cannot be combined with staff or membership discounts."
+        },
+        {
+          "kind": "invoice",
+          "title": "Invoice",
+          "text": "Havelock Home Electrics: Order H-70233\n\nDate: 19 August\nCustomer: Bartholomew Nkemelu, Flat 3C, 28 Wren Court (third floor, no lift)\n\nNorvik FR-420 refrigerator (rating A+): list $900, clearance –20%: $720.00\nCastell WM-8 washing machine: list $540, trade-in –$75: $465.00\nExtended warranty (refrigerator): $57.60\nDelivery: $0.00\nUpper-floor surcharge: $20.00\nInstallation (washing machine): $60.00\nRemoval of old appliance: $0.00\n\nTotal: $1,322.60\n\nScheduled delivery: Saturday, 23 August, 8 A.M.–12 P.M."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: care@havelockelectrics.example\nFrom: Bartholomew Nkemelu\nDate: 23 August\nSubject: Order H-70233\n\nHello,\n\nYour crew arrived at 11:40 this morning with both appliances, and I have no complaints about the delivery itself.\n\nHowever, the technician connected the washing machine and then told me he could not take the old one because removal \"wasn't on his sheet.\" It is now standing in my hallway. It was the whole basis of the discount I was given, so I assume you do want it.\n\nSecond, when I registered the refrigerator online, the warranty page showed only the standard two-year cover. I paid for more than that.\n\nLastly, the invoice shows a $20 charge that I don't recall being told about in the shop. Could you explain what it is for?\n\nI am at home on weekday evenings after six.\n\nBartholomew Nkemelu"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why was Mr. Nkemelu not charged for the removal of his old appliance?",
+          "options": [
+            "He traded in a washing machine",
+            "His order came to more than $400",
+            "He purchased an extended warranty",
+            "He paid for installation"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Quảng cáo: “Removal of an old appliance: $25 (free with a trade-in).” Hóa đơn có dòng “trade-in –$75” cho máy giặt và “Removal of old appliance: $0.00”. Vì ông đổi máy giặt cũ nên được miễn phí thu hồi. “His order came to more than $400” là lý do miễn phí giao hàng, không phải phí thu hồi máy cũ."
+        },
+        {
+          "q": "What is the $20 charge that Mr. Nkemelu asks about?",
+          "options": [
+            "A fee for delivery on a Saturday",
+            "The cost of connecting the refrigerator",
+            "A fee for carrying goods upstairs in a building with no lift",
+            "The cost of registering a warranty online"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Hóa đơn ghi “Upper-floor surcharge: $20.00” và địa chỉ “third floor, no lift”. Quảng cáo giải thích: “Delivery to upper floors in buildings without a lift: $20 extra.” Phí lắp đặt là 60 đô và chỉ tính cho máy giặt; quảng cáo không có khoản phụ thu nào cho ngày thứ Bảy."
+        },
+        {
+          "q": "For how many years in total should Mr. Nkemelu's refrigerator be covered?",
+          "options": [
+            "Two",
+            "Three",
+            "Five",
+            "Eight"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail nhắc “the standard two-year cover”; hóa đơn có dòng “Extended warranty (refrigerator)”, và quảng cáo nói gói này “add three years' cover”. Hai năm tiêu chuẩn cộng ba năm mở rộng là năm năm. “Three” chỉ là phần cộng thêm; “Eight” là bẫy lấy từ con số 8% dùng để tính giá gói bảo hành."
+        },
+        {
+          "q": "What does Mr. Nkemelu imply about his old washing machine?",
+          "options": [
+            "It has stopped working",
+            "Havelock was supposed to have taken it away",
+            "He has decided to keep it",
+            "The technician damaged it"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Ông viết: “It was the whole basis of the discount I was given, so I assume you do want it” — chiếc máy cũ chính là điều kiện của khoản giảm 75 đô, nên lẽ ra Havelock phải mang đi. “It has stopped working” mâu thuẫn với điều kiện đổi máy trong quảng cáo: “any working washing machine”."
+        },
+        {
+          "q": "What is indicated about the delivery on 23 August?",
+          "options": [
+            "It arrived later than scheduled",
+            "It included only one of the two appliances",
+            "It was handled by an outside courier",
+            "It was made within the promised time slot"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "E-mail: “Your crew arrived at 11:40 this morning with both appliances”; hóa đơn hẹn giao “8 A.M.–12 P.M.” — 11 giờ 40 vẫn nằm trong khung giờ đã hẹn, và ông cũng nói “I have no complaints about the delivery itself”. “With both appliances” loại phương án chỉ giao một thiết bị."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "**Tidewell Outdoor: Changes to Our Returns Policy from 1 March**\n\nFor ten years we have accepted returns with no time limit. Unfortunately, a small number of customers have treated this as a free rental service, and the cost falls on everyone. From 1 March:\n\n• Unused items with tags attached: refund to the original payment method within 60 days of purchase; after 60 days and up to one year, store credit only.\n• Used items: accepted within one year only if faulty. We will repair, replace, or refund at our discretion.\n• Footwear that has been worn outdoors cannot be returned for reasons of fit. Try our in-store incline ramp, or wear new footwear indoors at home for up to 30 days.\n• Online orders may be returned at any store or by post. Return postage is free for members of the Tidewell Trail Club and $7 otherwise.\n\nPurchases made before 1 March remain covered by the old policy until 31 August."
+        },
+        {
+          "kind": "form",
+          "title": "Returns request form",
+          "text": "Tidewell Outdoor: Returns Request\n\nName: Ximena Valdés | Trail Club member: No\nOrder: online, no. TW-58120 | Purchase date: 14 March | Request date: 2 June\n\nItem 1: Ridgeline two-person tent. Condition: unused, tags attached. Reason: I received a similar one as a gift.\nItem 2: Cairn hiking boots, size 39. Condition: worn on two day hikes. Reason: They rub at the heel; I think I need half a size up.\nItem 3: Stormcap rain jacket. Condition: worn several times. Reason: The seam under the left arm has split and lets water in.\n\nPreferred return method: by post"
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Ximena Valdés\nFrom: Casimir Oduya, Tidewell Outdoor Returns Team\nDate: 4 June\nSubject: Your returns request (order TW-58120)\n\nDear Ms. Valdés,\n\nThank you for your request. Under our current policy I can help with two of the three items.\n\nPlease post the tent and the jacket together using the attached label; the postage will be deducted from the amount due to you. The tent will be dealt with as our policy provides for returns made at this stage. As for the jacket, a split seam within three months is certainly not normal wear. Our workshop will inspect it, and if it cannot be made fully waterproof again, we will send you a new one.\n\nI am sorry that we cannot accept the boots. If you like, bring them to our Harbour Street store, where our fitter can try a heel insert. There is no charge for this, and many customers find it resolves the problem.\n\nKind regards,\nCasimir Oduya"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How will Ms. Valdés most likely be compensated for the tent?",
+          "options": [
+            "With a refund to her payment card",
+            "With store credit",
+            "With a replacement tent",
+            "With a repair carried out in the workshop"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Phiếu yêu cầu: lều “unused, tags attached”, mua ngày 14 tháng 3 và yêu cầu trả ngày 2 tháng 6, tức đã quá 60 ngày. Thông báo: hàng chưa dùng còn nhãn “after 60 days and up to one year, store credit only”. “With a refund to her payment card” chỉ áp dụng trong 60 ngày đầu; sửa chữa và đổi mới là hướng xử lý cho chiếc áo khoác bị lỗi."
+        },
+        {
+          "q": "Why most likely are the boots not accepted?",
+          "options": [
+            "They were used outside and are being returned because of their fit",
+            "They were bought more than 60 days ago",
+            "They were purchased before 1 March",
+            "They were ordered by someone who is not a Trail Club member"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Phiếu yêu cầu: đôi giày “worn on two day hikes” và lý do là “They rub at the heel; I think I need half a size up” — tức vấn đề kích cỡ. Thông báo: “Footwear that has been worn outdoors cannot be returned for reasons of fit.” Việc không phải thành viên Trail Club chỉ ảnh hưởng đến phí bưu điện, không ảnh hưởng đến quyền trả hàng."
+        },
+        {
+          "q": "What is implied about Tidewell Outdoor's previous returns policy?",
+          "options": [
+            "It applied only to Trail Club members",
+            "It did not cover footwear",
+            "It was taken advantage of by some shoppers",
+            "It was introduced only a year ago"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Thông báo viết: “a small number of customers have treated this as a free rental service, and the cost falls on everyone” — một số khách mua về dùng rồi trả lại như thuê miễn phí, tức đã lợi dụng chính sách cũ. “It was introduced only a year ago” sai vì chính sách đã áp dụng “For ten years”."
+        },
+        {
+          "q": "In the notice, the word \"discretion\" is closest in meaning to",
+          "options": [
+            "expense",
+            "caution",
+            "convenience",
+            "judgment"
+          ],
+          "answer": 3,
+          "tag": "vocabulary",
+          "explain": "“At our discretion” nghĩa là tùy theo sự cân nhắc, quyết định của cửa hàng, nên “discretion” gần nghĩa nhất với “judgment”. “Caution” là bẫy vì “discretion” còn có nghĩa thận trọng, kín đáo, nhưng không hợp ngữ cảnh; “at our expense” (do chúng tôi chịu chi phí) là một cụm khác hẳn nghĩa."
+        },
+        {
+          "q": "What does Mr. Oduya offer to do about the boots?",
+          "options": [
+            "Exchange them for a larger size",
+            "Refund half of their price",
+            "Have them adjusted in a store free of charge",
+            "Send a prepaid label for their return"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “bring them to our Harbour Street store, where our fitter can try a heel insert. There is no charge for this.” Ông đề nghị chỉnh giày miễn phí tại cửa hàng bằng miếng lót gót. “Exchange them for a larger size” là điều cô Valdés mong muốn nhưng ông đã từ chối: “we cannot accept the boots”."
+        }
+      ]
+    }
+  ]
+}

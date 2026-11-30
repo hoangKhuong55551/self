@@ -8,6 +8,7 @@ register = template.Library()
 
 BOLD = re.compile(r'\*\*(.+?)\*\*')
 CODE = re.compile(r'`([^`]+)`')
+ITALIC = re.compile(r'(?<![*\w])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![*\w])')
 BLANK = re.compile(r'_{3,}')
 SLOT = re.compile(r'\[(\d)\]')
 
@@ -17,6 +18,7 @@ def rich(text):
     """Văn bản nội dung → HTML an toàn: **đậm**, `mã`, chỗ trống ___ và xuống dòng."""
     html = escape(text or '')
     html = BOLD.sub(r'<strong>\1</strong>', html)
+    html = ITALIC.sub(r'<em>\1</em>', html)
     html = CODE.sub(r'<code>\1</code>', html)
     html = BLANK.sub('<span class="tq-blank"></span>', html)
     return mark_safe(html.replace('\n', '<br>'))
@@ -44,3 +46,13 @@ def mmss(seconds):
     if seconds >= 3600:
         return f'{seconds // 3600}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}'
     return f'{seconds // 60}:{seconds % 60:02d}'
+
+
+@register.filter
+def signed(value):
+    """Số có dấu: +15, −10, 0."""
+    try:
+        value = int(value)
+    except (TypeError, ValueError):
+        return ''
+    return f'+{value}' if value > 0 else f'−{abs(value)}' if value < 0 else '0'

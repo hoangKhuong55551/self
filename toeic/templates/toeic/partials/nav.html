@@ -6,7 +6,9 @@
         <a href="{% url 'toeic:vocab' %}" class="shelf-tab {% if 'vocab' in current or current == 'word_star' %}active{% endif %}"><i class="bi bi-translate me-1"></i>Từ vựng</a>
         <a href="{% url 'toeic:listening' %}" class="shelf-tab {% if current == 'listening' or current == 'dictation' or area == 'listening' %}active{% endif %}"><i class="bi bi-headphones me-1"></i>Nghe</a>
         <a href="{% url 'toeic:reading' %}" class="shelf-tab {% if current == 'reading' or area == 'reading' %}active{% endif %}"><i class="bi bi-book me-1"></i>Đọc</a>
+        <a href="{% url 'toeic:skills' %}" class="shelf-tab {% if 'skill' in current %}active{% endif %}"><i class="bi bi-puzzle me-1"></i>Chuyên sâu</a>
         <a href="{% url 'toeic:tests' %}" class="shelf-tab {% if current == 'tests' or current == 'test_take' %}active{% endif %}"><i class="bi bi-clipboard-check me-1"></i>Luyện đề</a>
+        <a href="{% url 'toeic:insights' %}" class="shelf-tab {% if current == 'insights' or current == 'notebook' or current == 'drill' %}active{% endif %}"><i class="bi bi-crosshair me-1"></i>Điểm yếu</a>
         <a href="{% url 'toeic:history' %}" class="shelf-tab {% if current == 'history' %}active{% endif %}"><i class="bi bi-clock-history me-1"></i>Lịch sử</a>
     </div>
 </nav>

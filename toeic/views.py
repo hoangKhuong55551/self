@@ -1,4 +1,5 @@
 import json
+import random
 from datetime import date
 
 from django.contrib import messages
@@ -10,8 +11,8 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from . import content, services
-from .models import LessonProgress, PracticeAttempt, ToeicProfile, WordProgress
+from . import audio, content, services
+from .models import LessonProgress, OfficialScore, PracticeAttempt, ToeicProfile, WordProgress
 
 
 def _payload(request):
@@ -48,6 +49,7 @@ def home(request):
     if request.method == 'POST':
         try:
             target = int(request.POST.get('target_score') or 0)
+            daily = int(request.POST.get('daily_new_words') or profile.daily_new_words)
             raw_date = request.POST.get('exam_date') or ''
             exam_date = date.fromisoformat(raw_date) if raw_date else None
         except ValueError:
@@ -58,34 +60,18 @@ def home(request):
             return redirect('toeic:home')
         profile.target_score = target // 5 * 5
         profile.exam_date = exam_date
+        profile.daily_new_words = min(max(daily, 5), 60)
         profile.save()
         messages.success(request, 'Đã lưu mục tiêu TOEIC.')
         return redirect('toeic:home')
 
     today = timezone.localdate()
     summary = services.home_summary(request.user, today)
-    lesson = services.next_lesson(request.user)
-    todo = []
-    if summary['vocab']['due']:
-        todo.append({'icon': 'bi-arrow-repeat', 'tone': 'warning', 'title': f'Ôn {summary["vocab"]["due"]} từ đến hạn',
-                     'sub': 'Ôn đúng ngày thì nhớ lâu hơn nhiều so với học dồn.',
-                     'url': reverse('toeic:vocab_review') + '?scope=due'})
-    if summary['vocab']['hard']:
-        todo.append({'icon': 'bi-exclamation-diamond', 'tone': 'danger', 'title': f'{summary["vocab"]["hard"]} từ dễ quên',
-                     'sub': 'Những từ bạn từng trả lời sai.', 'url': reverse('toeic:vocab_review') + '?scope=hard'})
-    if lesson:
-        todo.append({'icon': 'bi-journal-text', 'tone': 'primary', 'title': f'Ngữ pháp: {lesson["title"]}',
-                     'sub': lesson['summary'], 'url': reverse('toeic:grammar_lesson', args=[lesson['id']])})
-    for area in ('listening', 'reading'):
-        pending = next((s for p in summary['areas'][area]['parts'] for s in p['sets'] if not s['best']), None)
-        if pending:
-            todo.append({'icon': 'bi-headphones' if area == 'listening' else 'bi-book', 'tone': 'info',
-                         'title': f'Part {pending["set"]["part"]} · {pending["set"]["title"]}',
-                         'sub': f'{pending["set"]["count"]} câu chưa làm.',
-                         'url': reverse('toeic:practice', args=[pending['set']['id']])})
-    days_left = (profile.exam_date - today).days if profile.exam_date else None
+    plan = services.daily_plan(request.user, profile, today)
+    days_left = plan['days_left']
     return render(request, 'toeic/home.html', {
-        'profile': profile, 'summary': summary, 'todo': todo, 'days_left': days_left,
+        'profile': profile, 'summary': summary, 'plan': plan, 'todo': plan['tasks'], 'days_left': days_left,
+        'offsets': services.calibration(request.user),
         'levels': summary['levels'], 'target_level': _target_level(profile.target_score),
         'gap': profile.target_score - summary['best_test'].score if summary['best_test'] else None,
         'recent': PracticeAttempt.objects.filter(user=request.user)[:8],
@@ -100,7 +86,7 @@ def history(request):
         attempts = attempts.filter(kind__in=['part1', 'part2', 'part3', 'part4', 'dictation'])
     elif kind == 'reading':
         attempts = attempts.filter(kind__in=['part5', 'part6', 'part7'])
-    elif kind in ('test', 'vocab', 'grammar'):
+    elif kind in ('test', 'vocab', 'grammar', 'drill', 'skill'):
         attempts = attempts.filter(kind=kind)
     page = Paginator(attempts, 30).get_page(request.GET.get('page'))
     return render(request, 'toeic/history.html', {'page': page, 'kind': kind})
@@ -371,7 +357,7 @@ def practice(request, set_id):
     if request.method == 'POST':
         data = _payload(request)
         answers = data.get('answers') if isinstance(data.get('answers'), dict) else {}
-        attempt = services.save_set_attempt(request.user, practice_set, answers, _seconds(data))
+        attempt = services.save_set_attempt(request.user, practice_set, answers, _seconds(data), data.get('times'))
         return JsonResponse({'ok': True, 'url': reverse('toeic:attempt', args=[attempt.pk])})
     siblings = content.part_sets(practice_set['part'])
     index = siblings.index(practice_set)
@@ -390,7 +376,7 @@ def dictation(request, dictation_id):
         typed = data.get('typed') if isinstance(data.get('typed'), list) else []
         attempt = services.save_dictation_attempt(request.user, lesson, typed, _seconds(data))
         return JsonResponse({'ok': True, 'url': reverse('toeic:attempt', args=[attempt.pk])})
-    return render(request, 'toeic/dictation.html', {'lesson': lesson})
+    return render(request, 'toeic/dictation.html', {'lesson': lesson, 'items': content.dictation_items(lesson)})
 
 
 # ── Luyện đề ──────────────────────────────────────────────
@@ -400,7 +386,19 @@ def test_list(request):
     best = services.best_by_ref(request.user, ['test'])
     exams = [{'exam': e, 'best': best.get(e['id'])} for e in content.tests()]
     attempts = PracticeAttempt.objects.filter(user=request.user, kind='test')[:10]
-    return render(request, 'toeic/tests.html', {'exams': exams, 'attempts': attempts})
+    bank = {n: sum(s['count'] for s in content.part_sets(n)) for n in content.PARTS}
+    return render(request, 'toeic/tests.html', {
+        'exams': exams, 'attempts': attempts, 'bank': sum(bank.values()),
+        'offsets': services.calibration(request.user),
+    })
+
+
+@login_required
+def test_mix(request):
+    """Tạo một đề ghép ngẫu nhiên mới từ ngân hàng bộ luyện rồi chuyển tới trang làm bài."""
+    prefix = 'mixr' if request.GET.get('section') == 'reading' else 'mix'
+    url = reverse('toeic:test_take', args=[f'{prefix}-{random.randint(1000, 999999)}'])
+    return redirect(url + ('?mode=free' if request.GET.get('mode') == 'free' else ''))
 
 
 @login_required
@@ -410,7 +408,7 @@ def test_take(request, test_id):
         data = _payload(request)
         answers = data.get('answers') if isinstance(data.get('answers'), dict) else {}
         mode = 'free' if data.get('mode') == 'free' else 'exam'
-        attempt = services.save_test_attempt(request.user, exam, answers, _seconds(data), mode)
+        attempt = services.save_test_attempt(request.user, exam, answers, _seconds(data), mode, data.get('times'))
         return JsonResponse({'ok': True, 'url': reverse('toeic:attempt', args=[attempt.pk])})
     mode = 'free' if request.GET.get('mode') == 'free' else 'exam'
     return render(request, 'toeic/test_take.html', {
@@ -421,8 +419,9 @@ def test_take(request, test_id):
 
 # ── Xem lại một lần làm bài ───────────────────────────────
 
-def _review_groups(groups, answers, default_part=None):
+def _review_groups(groups, answers, default_part=None, times=None):
     review = []
+    times = times or {}
     for g in groups:
         part = g.get('part', default_part)
         questions = []
@@ -430,13 +429,17 @@ def _review_groups(groups, answers, default_part=None):
             chosen = answers.get(str(q['n']))
             questions.append({
                 'n': q['n'], 'q': q.get('q', ''), 'explain': q.get('explain', ''),
+                'tag': services.tag_label(services.tag_key(q['tag'])) if q.get('tag') else '',
+                'seconds': times.get(str(q['n'])),
+                'slow': bool(times.get(str(q['n'])) and part in services.PACE and times[str(q['n'])] > services.PACE[part] * 1.5),
                 'skipped': chosen is None, 'ok': chosen == q['answer'],
                 'options': [{'text': text, 'letter': 'ABCD'[i], 'correct': i == q['answer'], 'chosen': i == chosen}
                             for i, text in enumerate(q['options'])],
             })
         review.append({
             'part': part, 'title': g.get('title', ''), 'image': g.get('image', ''), 'image_alt': g.get('image_alt', ''),
-            'audio': g.get('audio', []), 'questions': questions,
+            'audio': g.get('audio', []), 'questions': questions, 'ref': g.get('ref', ''),
+            'lines': audio.client_lines(g) if part and part <= 4 and g.get('ref') else [],
             'docs': [{'kind': content.DOC_LABELS.get(d['kind'], d['kind']), 'title': d.get('title', ''), 'text': d['text']}
                      for d in g.get('docs', [])],
             'wrong': sum(1 for q in questions if not q['ok']),
@@ -449,11 +452,18 @@ def attempt(request, pk):
     item = get_object_or_404(PracticeAttempt, pk=pk, user=request.user)
     context = {'attempt': item, 'only_wrong': request.GET.get('show') == 'wrong'}
     answers = item.detail.get('answers') or {}
+    times = item.detail.get('times') or {}
     if item.kind == 'test':
         exam = content.test(item.ref)
         if exam:
+            groups = content.test_groups(exam)
+            if content.MIXED_TEST.match(item.ref) and item.detail.get('refs'):
+                groups = content.collection(item.detail['refs'], groups[0]['first'] if groups else 1)   # đề ghép: đúng các câu đã làm
             context['exam'] = exam
-            context['review'] = _review_groups(content.test_groups(exam), answers)
+            context['review'] = _review_groups(groups, answers, times=times)
+            context['pace'] = services.pace_report(groups, times, answers)
+            context['section'] = item.detail.get('section', 'full')
+            context['calibrated'] = services.calibrated(item.detail.get('areas'), services.calibration(request.user))
             context['parts'] = [{**content.PARTS[p['part']], 'part': p['part'],
                                  **item.detail.get('parts', {}).get(str(p['part']), {'correct': 0, 'total': p['count']})}
                                 for p in exam['parts']]
@@ -466,11 +476,18 @@ def attempt(request, pk):
         practice_set = content.practice_set(item.ref)
         if practice_set:
             context['set'] = practice_set
-            context['review'] = _review_groups(practice_set['groups'], answers, practice_set['part'])
+            context['review'] = _review_groups(practice_set['groups'], answers, practice_set['part'], times)
+            context['pace'] = services.pace_report(practice_set['groups'], times, answers)
             context['retry_url'] = reverse('toeic:practice', args=[practice_set['id']])
             siblings = content.part_sets(practice_set['part'])
             index = siblings.index(practice_set)
             context['next'] = siblings[index + 1] if index + 1 < len(siblings) else None
+    elif item.kind == 'drill':
+        groups = content.collection(item.detail.get('refs') or [])
+        context['review'] = _review_groups(groups, answers, times=times)
+        context['pace'] = services.pace_report(groups, times, answers)
+        context['retry_url'] = reverse('toeic:insights')
+        context['retry_label'] = 'Về trang phân tích'
     elif item.kind == 'dictation':
         lesson = content.dictation(item.ref)
         if lesson:
@@ -479,7 +496,8 @@ def attempt(request, pk):
             for i, sentence in enumerate(lesson['items']):
                 value = typed[i] if i < len(typed) else ''
                 hit, size = services.grade_dictation(sentence['text'], value)
-                rows.append({'text': sentence['text'], 'vi': sentence['vi'], 'typed': value, 'hit': hit, 'size': size,
+                rows.append({'text': sentence['text'], 'vi': sentence.get('vi', ''), 'typed': value, 'hit': hit, 'size': size,
+                             'src': content.dictation_items(lesson)[i].get('src', ''),
                              'ok': hit == size and len(services.normalize(value).split()) == size})
             context['dictation'] = lesson
             context['rows'] = rows
@@ -488,3 +506,115 @@ def attempt(request, pk):
         for group in context['review']:
             group['hidden'] = group['wrong'] == 0
     return render(request, 'toeic/attempt.html', context)
+
+
+# ── Phân tích điểm yếu, sổ câu sai, luyện theo dạng câu ───
+
+@login_required
+def insights(request):
+    if request.method == 'POST':
+        if request.POST.get('delete'):
+            OfficialScore.objects.filter(user=request.user, pk=request.POST['delete']).delete()
+            return redirect(reverse('toeic:insights') + '#calibration')
+        try:
+            listening, reading = int(request.POST.get('listening') or 0), int(request.POST.get('reading') or 0)
+            taken = date.fromisoformat(request.POST.get('date') or '')
+        except ValueError:
+            messages.error(request, 'Điểm hoặc ngày làm đề không hợp lệ.')
+            return redirect(reverse('toeic:insights') + '#calibration')
+        if not (5 <= listening <= 495 and 5 <= reading <= 495) or taken > timezone.localdate():
+            messages.error(request, 'Mỗi phần phải từ 5 đến 495 điểm và ngày làm không ở tương lai.')
+            return redirect(reverse('toeic:insights') + '#calibration')
+        OfficialScore.objects.create(user=request.user, date=taken, listening=listening // 5 * 5, reading=reading // 5 * 5,
+                                     note=(request.POST.get('note') or '')[:120])
+        messages.success(request, 'Đã lưu điểm đề chính thức.')
+        return redirect(reverse('toeic:insights') + '#calibration')
+    data = services.insights(request.user)
+    return render(request, 'toeic/insights.html', {
+        'data': data, 'pace': services.PACE, 'official': OfficialScore.objects.filter(user=request.user)[:10],
+        'offsets': services.calibration(request.user), 'today': timezone.localdate(),
+        'projected_minutes': round(data['projected'] / 60) if data['projected'] else None,
+    })
+
+
+@login_required
+def notebook(request):
+    rows = services.notebook_rows(request.user)
+    part = request.GET.get('part', '')
+    if part.isdigit():
+        rows = [r for r in rows if r['part'] == int(part)]
+    return render(request, 'toeic/notebook.html', {
+        'rows': rows, 'part': part, 'due': sum(1 for r in rows if r['is_due']), 'parts': list(content.PARTS),
+    })
+
+
+@login_required
+def drill(request):
+    """Một lượt luyện ghép động: điểm yếu, một dạng câu, hoặc câu trong sổ câu sai."""
+    if request.method == 'POST':
+        data = _payload(request)
+        refs = [str(r) for r in data.get('refs') or [] if str(r) in content.group_index()][:60]
+        answers = data.get('answers') if isinstance(data.get('answers'), dict) else {}
+        if not refs:
+            return JsonResponse({'ok': False, 'error': 'Thiếu danh sách câu hỏi.'}, status=400)
+        attempt = services.save_drill_attempt(request.user, refs, answers, _seconds(data), data.get('times'),
+                                              str(data.get('title') or ''))
+        return JsonResponse({'ok': True, 'url': reverse('toeic:attempt', args=[attempt.pk])})
+    mode = request.GET.get('mode', 'weak')
+    if mode not in ('weak', 'tag', 'due', 'notebook'):
+        mode = 'weak'
+    part = int(request.GET['part']) if request.GET.get('part', '').isdigit() else None
+    refs, title = services.build_drill(request.user, mode, part, request.GET.get('tag', ''))
+    if not refs:
+        messages.info(request, {
+            'weak': 'Chưa đủ dữ liệu để tìm điểm yếu: hãy làm vài bộ luyện theo Part trước.',
+            'tag': 'Không tìm thấy câu hỏi thuộc dạng này trong các bộ luyện.',
+        }.get(mode, 'Không có câu sai nào cần làm lại lúc này.'))
+        return redirect('toeic:insights')
+    groups = content.collection(refs)
+    return render(request, 'toeic/player.html', {
+        'drill': True, 'title': title, 'refs': refs, 'groups': content.client_groups(groups),
+        'wide': any(g['part'] >= 6 for g in groups),
+        'count': sum(len(g['questions']) for g in groups),
+    })
+
+
+# ── Luyện chuyên sâu: collocation, họ từ, paraphrase ──────
+
+@login_required
+def skill_list(request):
+    best = services.best_by_ref(request.user, ['skill'])
+    kinds = [{'key': key, **meta, 'items': [{'skill': s, 'best': best.get(s['id'])} for s in content.skills() if s['kind'] == key]}
+             for key, meta in content.SKILL_KINDS.items()]
+    return render(request, 'toeic/skills.html', {'kinds': [k for k in kinds if k['items']]})
+
+
+@login_required
+def skill(request, skill_id):
+    item = _or_404(content.skill(skill_id))
+    return render(request, 'toeic/skill.html', {
+        'skill': item, 'kind': content.SKILL_KINDS[item['kind']],
+        'best': services.best_by_ref(request.user, ['skill']).get(item['id']),
+    })
+
+
+@login_required
+def skill_practice(request, skill_id):
+    item = _or_404(content.skill(skill_id))
+    siblings = [s for s in content.skills() if s['kind'] == item['kind']]
+    index = siblings.index(item)
+    following = siblings[index + 1] if index + 1 < len(siblings) else None
+    if request.method == 'POST':
+        data = _payload(request)
+        answers = data.get('answers')
+        if not isinstance(answers, list):
+            return JsonResponse({'ok': False, 'error': 'Thiếu câu trả lời.'}, status=400)
+        results = services.save_skill_result(request.user, item, answers, _seconds(data))
+        return JsonResponse({'ok': True, 'results': results, 'correct': sum(results), 'total': len(results)})
+    return render(request, 'toeic/grammar_practice.html', {
+        'lesson': {'title': item['title'], 'exercises': item['exercises']},
+        'submit_url': reverse('toeic:skill_practice', args=[item['id']]), 'mix': True, 'back_label': 'Xem lại bảng tra cứu',
+        'back_url': reverse('toeic:skill', args=[item['id']]),
+        'next_url': reverse('toeic:skill', args=[following['id']]) if following else reverse('toeic:skills'),
+        'next_label': 'Bài tiếp theo' if following else 'Về danh sách',
+    })

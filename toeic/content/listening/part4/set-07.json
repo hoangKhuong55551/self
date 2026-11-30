@@ -1,0 +1,174 @@
+{
+  "id": "l4-07",
+  "part": 4,
+  "title": "Bộ 7 · Suy luận & hàm ý",
+  "groups": [
+    {
+      "title": "Bản tin giao thông buổi sáng",
+      "audio": [
+        {"s": "W", "text": "Good morning, this is Marisol Vance with your Channel Nine traffic update. If you normally cross the Kingsway Bridge on your way to work, you'll want to leave early today."},
+        {"s": "W", "text": "Crews began resurfacing the two eastbound lanes overnight, and the work wasn't finished by the morning rush as planned. One lane has reopened, but traffic is backed up as far as Orchard Avenue. The city says both lanes should be clear by noon."},
+        {"s": "W", "text": "In the meantime, drivers heading downtown could try the Fulton Street tunnel, though I'd expect plenty of others to have the same idea. The ferry, on the other hand, is running on time and has added two extra crossings this morning."},
+        {"s": "W", "text": "I'll be back with another update in fifteen minutes."}
+      ],
+      "questions": [
+        {
+          "q": "What is causing the traffic problem?",
+          "options": ["Road repairs that are behind schedule", "An accident on a bridge", "The closing of a tunnel", "A canceled ferry crossing"],
+          "answer": 0,
+          "explain": "“Crews began resurfacing the two eastbound lanes overnight, and the work wasn't finished by the morning rush as planned.” Việc rải lại mặt đường không xong đúng kế hoạch = “road repairs that are behind schedule”. Bẫy: “an accident on a bridge” lặp từ “bridge” nhưng không có tai nạn nào; đường hầm vẫn mở, phà còn tăng thêm chuyến.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply when she says, \"I'd expect plenty of others to have the same idea\"?",
+          "options": ["Many drivers approve of the city's decision", "Listeners should share rides to work", "An alternative route may also be congested", "The tunnel was recently widened"],
+          "answer": 2,
+          "explain": "Bà gợi ý đi đường hầm Fulton Street, rồi thêm “though” để cảnh báo: nhiều tài xế khác cũng sẽ nghĩ ra cách đó, nên đường vòng này có thể cũng đông xe. Vì thế bà chuyển sang nói về phà bằng “on the other hand”. Bẫy: “share rides” và “approve of the city's decision” hiểu “the same idea” thành ý kiến chung của mọi người, trong khi nó chỉ việc chọn đi đường hầm.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the speaker suggest about the ferry?",
+          "options": ["It has been delayed by fifteen minutes", "It is likely the most dependable option this morning", "It will not run until noon", "It costs more than usual today"],
+          "answer": 1,
+          "explain": "“The ferry, on the other hand, is running on time and has added two extra crossings this morning.” Cầu thì tắc, đường hầm chắc cũng đông, còn phà chạy đúng giờ và có thêm chuyến – ngụ ý phà là lựa chọn đáng tin cậy nhất sáng nay. Bẫy: “delayed by fifteen minutes” lấy con số “fifteen minutes” – đó là lúc có bản tin tiếp theo; “noon” là lúc cả hai làn trên cầu thông xe.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Tin nhắn thoại: mời nhận việc",
+      "audio": [
+        {"s": "M", "text": "Hi, Ms. Ferreira. This is Declan Royce from the human resources department at Tolland Engineering. Thank you for coming in last Thursday. Everyone on the panel was impressed, particularly with the bridge project you described."},
+        {"s": "M", "text": "I'm pleased to say we'd like to offer you the position of senior structural engineer. I've e-mailed the contract, along with details of the salary and benefits."},
+        {"s": "M", "text": "Now, I know you mentioned you'd need to give your current employer four weeks' notice. Our Lisbon project begins on the third of next month, and we were hoping to have you on the team from the start. I realize that may not be possible."},
+        {"s": "M", "text": "Could you call me back today or tomorrow so we can talk it through?"}
+      ],
+      "questions": [
+        {
+          "q": "What is the main purpose of the message?",
+          "options": ["To schedule a panel interview", "To request details about a bridge project", "To give notice of a resignation", "To tell a candidate she has been selected"],
+          "answer": 3,
+          "explain": "“I'm pleased to say we'd like to offer you the position of senior structural engineer.” Mời nhận vị trí = báo cho ứng viên biết cô đã được chọn. Bẫy: “to schedule a panel interview” – buổi phỏng vấn trước hội đồng đã diễn ra thứ Năm tuần trước; “give notice” là việc cô Ferreira phải làm với công ty hiện tại, không phải mục đích cuộc gọi.",
+          "tag": "gist"
+        },
+        {
+          "q": "What has the speaker sent to the listener?",
+          "options": ["A schedule for the Lisbon project", "An employment agreement and pay information", "A list of the panel members", "A form for giving notice"],
+          "answer": 1,
+          "explain": "“I've e-mailed the contract, along with details of the salary and benefits.” Hợp đồng = “an employment agreement”; lương và phúc lợi = “pay information”. Bẫy: “a schedule for the Lisbon project” – dự án Lisbon chỉ được nhắc để nói về ngày bắt đầu làm việc, không có lịch nào được gửi kèm.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply about the listener's start date?",
+          "options": ["He would like it to be earlier than she planned", "It has been postponed until next month", "It cannot be discussed until the contract is signed", "It depends on the salary she accepts"],
+          "answer": 0,
+          "explain": "Cô cần báo trước bốn tuần cho công ty hiện tại, nhưng “Our Lisbon project begins on the third of next month, and we were hoping to have you on the team from the start.” Anh mong cô bắt đầu sớm hơn mức bốn tuần cho phép, dù hiểu “that may not be possible”, và muốn gọi lại để bàn. Bẫy: “postponed until next month” bám vào “next month” – đó là ngày dự án khởi động, không có gì bị hoãn.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Trích cuộc họp: kiểm tra an toàn kho",
+      "audio": [
+        {"s": "W", "text": "Before we finish, I need to bring up the warehouse safety audit. The inspectors were here on Tuesday, and overall they were satisfied."},
+        {"s": "W", "text": "However, they noted that boxes had been stacked in front of the emergency exit on the loading dock. That's the second time this year. I've been told it only happens when a big shipment comes in and there's nowhere else to put things. I understand that. But an exit you can't reach isn't an exit."},
+        {"s": "W", "text": "So, starting Monday, the area will be marked with yellow floor tape, and shift leaders will check it at the start and end of every shift."},
+        {"s": "W", "text": "I've printed the new checklist. Viktor, would you hand those out, please? Take a moment to read it, and then I'll answer your questions."}
+      ],
+      "questions": [
+        {
+          "q": "What did the inspectors find?",
+          "options": ["Damaged boxes in a shipment", "A broken door on the loading dock", "A blocked escape route", "Floor tape that had worn away"],
+          "answer": 2,
+          "explain": "“…boxes had been stacked in front of the emergency exit on the loading dock.” Thùng hàng chất chắn cửa thoát hiểm = “a blocked escape route”. Bẫy: “damaged boxes in a shipment” lặp “boxes” và “shipment”, nhưng thùng không hỏng, chỉ đặt sai chỗ; băng dán sàn là biện pháp sắp áp dụng chứ chưa hề có.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker mean when she says, \"an exit you can't reach isn't an exit\"?",
+          "options": ["The warehouse needs an additional exit", "The exit sign is difficult to see", "The inspectors made an unfair comment", "The reason given does not excuse the problem"],
+          "answer": 3,
+          "explain": "Bà vừa nhắc lại lời giải thích của nhân viên (hàng về nhiều, không còn chỗ để) và nói “I understand that.” Từ “But” đảo chiều: lối thoát hiểm mà không tới được thì vô dụng – tức lý do đó không biện minh được cho việc chắn lối. Ngay sau đó bà đưa ra quy định mới. Bẫy: “needs an additional exit” hiểu theo nghĩa đen là thiếu cửa; bà không hề chê nhận xét của thanh tra.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will the listeners most likely do next?",
+          "options": ["Look over a printed list", "Move some boxes", "Put tape on the floor", "Meet with the inspectors"],
+          "answer": 0,
+          "explain": "“I've printed the new checklist. Viktor, would you hand those out, please? Take a moment to read it…” Mọi người sẽ đọc bản danh mục kiểm tra vừa được phát = “look over a printed list”. Bẫy: “put tape on the floor” – việc đánh dấu bằng băng dán bắt đầu từ thứ Hai, không phải ngay bây giờ; thanh tra đã đến từ thứ Ba.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Thông báo tại bảo tàng hàng hải",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Bellhaven Maritime Museum — Today's Guided Tours",
+          "text": "Time | Tour | Meeting point\n10:30 | Age of Sail | Main hall\n12:00 | Lighthouse climb | East entrance\n1:30 | Shipbuilders' workshop | Courtyard\n3:00 | Submarine deck | Pier gate"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Good morning, and welcome to the Bellhaven Maritime Museum. A few notes before you begin your visit."},
+        {"s": "M", "text": "First, because of strong winds on the waterfront, we've had to cancel today's tour that leaves from the east entrance. If you bought a ticket for it, you can exchange it at the front desk for any other tour today, and you'll also receive a voucher for the café."},
+        {"s": "M", "text": "Second, our newest exhibition, on the history of deep-sea diving, opened last week on the upper level. It's been very popular, so I'd suggest going up there before the school groups arrive at eleven."},
+        {"s": "M", "text": "Finally, the museum closes at five, but the gift shop stays open half an hour longer. Enjoy your visit."}
+      ],
+      "questions": [
+        {
+          "q": "Look at the graphic. Which tour has been canceled?",
+          "options": ["Age of Sail", "Lighthouse climb", "Shipbuilders' workshop", "Submarine deck"],
+          "answer": 1,
+          "explain": "Người nói không nêu tên tour, chỉ nói hủy “today's tour that leaves from the east entrance”. Trên lịch, tour có điểm tập trung “East entrance” là Lighthouse climb lúc 12:00. Bẫy: “Submarine deck” gợi liên tưởng tới bờ nước và triển lãm lặn biển, nhưng tour này tập trung ở “Pier gate” và vẫn diễn ra.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will holders of tickets for the canceled tour receive?",
+          "options": ["A full refund", "A free pass to the new exhibition", "A discount at the gift shop", "A coupon for the museum's eating area"],
+          "answer": 3,
+          "explain": "“…you can exchange it at the front desk for any other tour today, and you'll also receive a voucher for the café.” “Voucher for the café” = “a coupon for the museum's eating area”. Bẫy: “a full refund” – vé được đổi sang tour khác chứ không hoàn tiền; “a discount at the gift shop” – cửa hàng lưu niệm chỉ được nhắc ở phần giờ đóng cửa.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply about the upper level?",
+          "options": ["It is closed to school groups", "It does not open until eleven", "It will be more crowded later in the morning", "It requires a separate ticket"],
+          "answer": 2,
+          "explain": "“It's been very popular, so I'd suggest going up there before the school groups arrive at eleven.” Lời khuyên lên xem trước mười một giờ ngụ ý khi các đoàn học sinh tới, tầng trên sẽ đông hơn nhiều. Bẫy: “does not open until eleven” hiểu sai mốc “eleven” – đó là giờ các đoàn học sinh đến, còn triển lãm đã mở; học sinh chính là những người sẽ lên đó nên không thể là “closed to school groups”.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Phát biểu tại lễ trao giải nhân viên",
+      "audio": [
+        {"s": "W", "text": "Good evening, everyone, and thank you for joining us for the annual Pellham Hotels staff awards."},
+        {"s": "W", "text": "Our first award tonight is for outstanding guest service, and this year's winner works at the front desk of our Harbor Point property. Last February, when a snowstorm left more than two hundred guests stranded, she stayed at her post for nineteen hours straight, found beds for every one of them, and even arranged a birthday cake for a six-year-old."},
+        {"s": "W", "text": "Her manager nominated her, but so did eleven guests. That doesn't happen often."},
+        {"s": "W", "text": "In a moment I'll ask her to come up and say a few words, and after that, dinner will be served. So please put your hands together for Ms. Adaeze Okonkwo."}
+      ],
+      "questions": [
+        {
+          "q": "Where does the award winner work?",
+          "options": ["In a hotel restaurant", "At a hotel's reception area", "At a company's head office", "In a bakery"],
+          "answer": 1,
+          "explain": "“…this year's winner works at the front desk of our Harbor Point property.” “Front desk” = quầy lễ tân = “a hotel's reception area”. Bẫy: “in a bakery” bám vào chi tiết “birthday cake” – cô chỉ lo giúp một chiếc bánh sinh nhật cho khách nhí; “in a hotel restaurant” bám vào “dinner will be served”, tức bữa tối của buổi lễ.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why does the speaker say, \"That doesn't happen often\"?",
+          "options": ["To stress how unusual the praise from customers was", "To explain that snowstorms are rare in the area", "To apologize for a delay in the ceremony", "To point out that managers seldom nominate staff"],
+          "answer": 0,
+          "explain": "Câu ngay trước: “Her manager nominated her, but so did eleven guests.” “That” chỉ việc có tới mười một vị khách tự đề cử một nhân viên – điều hiếm thấy, nên càng cho thấy cô xứng đáng. Bẫy: “snowstorms are rare” gắn “that” vào trận bão tuyết ở đoạn trước; “managers seldom nominate staff” sai trọng tâm – quản lý đề cử là chuyện thường, khách đề cử mới là điều đặc biệt.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will most likely happen next?",
+          "options": ["A meal will be served", "A manager will present a second award", "Guests will be shown to their rooms", "An employee will give a short speech"],
+          "answer": 3,
+          "explain": "“In a moment I'll ask her to come up and say a few words, and after that, dinner will be served.” Việc xảy ra trước tiên là người thắng giải lên phát biểu ngắn = “an employee will give a short speech”. Bẫy: “a meal will be served” có trong bài nhưng đứng sau “after that” – bữa tối chỉ bắt đầu sau bài phát biểu.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

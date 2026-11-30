@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load toeic_extras %}
+
+{% block title %}{{ skill.title }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+<div class="tq-reader">
+    <a href="{% url 'toeic:skills' %}#{{ skill.kind }}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Luyện chuyên sâu</a>
+    <div class="mt-2 mb-3">
+        <div class="small text-dim">{{ kind.vi }} · {{ kind.title }}</div>
+        <h2 class="fw-bold mb-1">{{ skill.title }}</h2>
+        <p class="text-muted mb-0">{{ skill.summary }}</p>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+        <a class="btn btn-primary" href="{% url 'toeic:skill_practice' skill.id %}"><i class="bi bi-pencil-square me-1"></i>Làm {{ skill.exercises|length }} câu luyện tập</a>
+        {% if best %}<span class="badge text-bg-success">Tốt nhất {{ best.percent }}% · {{ best.times }} lần làm</span>{% endif %}
+    </div>
+
+    <div class="card"><div class="card-body">
+        <div class="small fw-semibold mb-2">Bảng tra cứu · {{ skill.notes|length }} mục</div>
+        <div class="table-responsive"><table class="table table-sm tq-table mb-0">
+            <thead><tr><th>Tiếng Anh</th><th>Nghĩa</th><th>Ghi chú</th></tr></thead>
+            <tbody>
+                {% for n in skill.notes %}
+                <tr><td class="fw-semibold">{{ n.en|rich }}</td><td>{{ n.vi|rich }}</td><td class="small text-dim">{{ n.note|default:''|rich }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table></div>
+    </div></div>
+</div>
+{% endblock %}

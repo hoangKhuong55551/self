@@ -165,6 +165,33 @@ def check_mix(path, data):
     stats['mix'] += len(exercises)
 
 
+SKILL_KINDS = {'collocation', 'wordfamily', 'paraphrase'}
+
+
+def check_skill(path, data):
+    for key in ('id', 'title', 'summary'):
+        if not text_ok(data.get(key)):
+            err(path, f'thiếu {key}')
+    if data.get('kind') not in SKILL_KINDS:
+        err(path, f'kind phải thuộc {sorted(SKILL_KINDS)}')
+    if data.get('level') not in (1, 2, 3):
+        err(path, 'level phải là 1, 2 hoặc 3')
+    if not isinstance(data.get('order'), int):
+        err(path, 'thiếu order')
+    notes = data.get('notes') or []
+    if len(notes) < 8:
+        err(path, f'cần ít nhất 8 ghi chú, đang có {len(notes)}')
+    for i, note in enumerate(notes):
+        if not text_ok(note.get('en')) or not text_ok(note.get('vi')):
+            err(path, f'ghi chú {i + 1}: thiếu en/vi')
+    exercises = data.get('exercises') or []
+    if len(exercises) < 12:
+        err(path, f'cần ít nhất 12 bài tập, đang có {len(exercises)}')
+    for i, ex in enumerate(exercises):
+        check_exercise(path, i, ex)
+    stats[f'skill:{data.get("kind")}'] += len(exercises)
+
+
 def check_set(path, data):
     part = data.get('part')
     if part not in OPTION_COUNT:
@@ -240,6 +267,8 @@ def main(only=''):
             check_set(path, data)
         elif top == 'dictation':
             check_dictation(path, data)
+        elif top == 'skills':
+            check_skill(path, data)
     for (section, word), count in seen.items():
         if count > 1 and section != 'topics' and section not in LEVEL_SECTIONS:   # mục theo sách/mức điểm: một từ có thể thuộc hai bài
             errors.append(f'vocab/{section}: từ "{word}" lặp {count} lần')

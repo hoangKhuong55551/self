@@ -1,0 +1,194 @@
+{
+  "id": "l3-07",
+  "part": 3,
+  "title": "Bộ 7 · Suy luận & hàm ý",
+  "groups": [
+    {
+      "title": "Chuyến bay công tác bị dời giờ",
+      "audio": [
+        {"s": "M", "text": "Hi, Carmen. It's Lukas. I just got an alert that my flight to Denver tomorrow's been moved from seven A.M. to noon."},
+        {"s": "W", "text": "Oh, that's annoying. What time's your presentation?"},
+        {"s": "M", "text": "Two o'clock, at the client's office downtown. It's a two-hour flight, so I'd land right about when I'm supposed to start."},
+        {"s": "W", "text": "Let me see what else is available. There's a flight tonight at eight fifteen, but you'd need a hotel room."},
+        {"s": "M", "text": "I'd rather do that than risk it. This account's worth too much."},
+        {"s": "W", "text": "Okay. The hotel next to the client's building is full, I'm afraid. There's one near the airport with a free shuttle."},
+        {"s": "M", "text": "That'll do. Thanks for sorting this out so quickly."},
+        {"s": "W", "text": "No problem. I'll send you the new itinerary within the hour."}
+      ],
+      "questions": [
+        {
+          "q": "What has the man just learned?",
+          "options": ["His presentation was moved to noon", "His departure has been pushed back", "His flight has been canceled", "His client has changed offices"],
+          "answer": 1,
+          "explain": "“…my flight to Denver tomorrow's been moved from seven A.M. to noon.” Chuyến bay bị dời từ bảy giờ sáng sang trưa = “his departure has been pushed back” (**push back** = lùi lại). Bẫy: “his presentation was moved to noon” – thứ bị dời sang “noon” là chuyến bay, còn bài thuyết trình vẫn lúc hai giờ; chuyến bay bị đổi giờ chứ không bị hủy.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the man mean when he says, \"This account's worth too much\"?",
+          "options": ["He thinks the hotel room costs too much", "He wants to charge the client a higher fee", "He doubts the company can afford the trip", "He considers arriving on time a priority"],
+          "answer": 3,
+          "explain": "“Account” ở đây là khách hàng lớn. Người phụ nữ vừa nêu điểm bất tiện của chuyến bay tối nay: phải thuê phòng khách sạn. Anh đáp “I'd rather do that than risk it” rồi giải thích: khách hàng này quá quan trọng, không thể liều đến muộn. Bẫy: “the hotel room costs too much” bám vào “worth too much” và “hotel”, nhưng anh đang chấp nhận tốn thêm tiền phòng chứ không chê đắt.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the woman say she will do?",
+          "options": ["Send an updated travel plan", "Reserve a room next to the client's building", "Call the airline about a refund", "Arrange a shuttle to the presentation"],
+          "answer": 0,
+          "explain": "“I'll send you the new itinerary within the hour.” “Itinerary” = lịch trình chuyến đi, nên “the new itinerary” = “an updated travel plan”. Bẫy: “reserve a room next to the client's building” – khách sạn cạnh tòa nhà của khách đã kín phòng (“is full”), nên anh sẽ ở khách sạn gần sân bay; xe đưa đón là của khách sạn đó, không ai nhắc việc hoàn tiền.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Phản hồi về hộp trà mới",
+      "audio": [
+        {"s": "W", "text": "Thanks for coming, both of you. I wanted to go over the customer feedback on the new tea packaging. Felix, you've read the survey?"},
+        {"s": "M", "text": "I have. People love the look of the tins. But a lot of them said the lids are hard to open."},
+        {"s": "M2", "text": "We've had the same comments at the shop. One customer brought hers back and asked for the old box."},
+        {"s": "W", "text": "Hmm. How many complaints are we talking about, Felix?"},
+        {"s": "M", "text": "Roughly one in five responses mentioned it."},
+        {"s": "W", "text": "That's too many to ignore. Anton, could the manufacturer adjust the lid?"},
+        {"s": "M2", "text": "Probably, but they'd want to charge us for a new mold. I can get a figure from them."},
+        {"s": "W", "text": "Please do. In the meantime, let's hold the second order. I don't want ten thousand more tins we can't use."}
+      ],
+      "questions": [
+        {
+          "q": "What is the conversation mainly about?",
+          "options": ["The results of an employee survey", "A new flavor of tea", "Reactions to a redesigned container", "A delay at a manufacturer"],
+          "answer": 2,
+          "explain": "“I wanted to go over the customer feedback on the new tea packaging.” Ý kiến khách hàng = “reactions”, bao bì mới (hộp thiếc thay cho hộp cũ) = “a redesigned container”. Bẫy: “the results of an employee survey” lặp từ “survey”, nhưng đây là khảo sát khách hàng; thứ mới là bao bì, không phải hương vị trà.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the woman mean when she says, \"That's too many to ignore\"?",
+          "options": ["A problem needs to be dealt with", "Too many surveys were sent out", "The shop has too many tins in stock", "Some responses should be left out of a report"],
+          "answer": 0,
+          "explain": "Felix vừa cho biết “Roughly one in five responses mentioned it” – cứ năm người thì một người chê nắp khó mở. “Too many to ignore” = nhiều đến mức không thể bỏ qua, tức là phải xử lý; ngay sau đó cô hỏi nhà sản xuất có chỉnh được nắp không. Bẫy: “some responses should be left out” hiểu ngược từ “ignore” – cô nói KHÔNG thể phớt lờ các phản hồi này.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will Anton most likely do?",
+          "options": ["Cancel the second order", "Request a cost estimate", "Return some tins to the shop", "Send out another survey"],
+          "answer": 1,
+          "explain": "“…they'd want to charge us for a new mold. I can get a figure from them.” – “Please do.” “Get a figure” = hỏi con số chi phí = “request a cost estimate”. Bẫy: “cancel the second order” – người phụ nữ chỉ tạm giữ đơn hàng thứ hai (“let's hold the second order”), chưa hủy, và đó là quyết định của cô chứ không phải việc giao cho Anton; người mang hộp trả lại cửa hàng là một khách hàng.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Đổi tầng khám bệnh",
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Harlow Medical Building — Directory",
+          "text": "Floor | Office\n1 | Reception, Pharmacy\n2 | Brennan Eye Care\n3 | Laboratory Services\n4 | Dr. Imani Osei, Family Medicine"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Excuse me. I have a ten thirty appointment with Dr. Osei, but the elevator panel says the fourth floor's closed."},
+        {"s": "W", "text": "Yes, sorry about that. They're replacing the carpet up there this week, so Dr. Osei's seeing patients in the eye clinic's spare rooms."},
+        {"s": "M", "text": "Oh. Nobody told me."},
+        {"s": "W", "text": "We sent text messages yesterday, but some didn't go through. I apologize."},
+        {"s": "M", "text": "That's all right. Do I need to check in again when I get there?"},
+        {"s": "W", "text": "No, I can do that for you here. May I have your name?"},
+        {"s": "M", "text": "Henrik Dahl. Oh, and I was told to bring in the results of my blood test, but I've left them in the car."},
+        {"s": "W", "text": "Don't worry. The lab's in this building, so the doctor can pull them up on her computer."}
+      ],
+      "questions": [
+        {
+          "q": "According to the woman, why is the fourth floor closed?",
+          "options": ["The elevator is being repaired", "The doctor is away this week", "An eye clinic is moving in", "A floor covering is being changed"],
+          "answer": 3,
+          "explain": "“They're replacing the carpet up there this week…” Thay thảm = “a floor covering is being changed”. Bẫy: “the elevator is being repaired” – thang máy vẫn chạy, bảng điều khiển của nó chỉ báo tầng bốn đóng cửa; “the doctor is away” sai vì bác sĩ Osei vẫn khám, chỉ là ở chỗ khác.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Which floor should the man go to?",
+          "options": ["The first floor", "The second floor", "The third floor", "The fourth floor"],
+          "answer": 1,
+          "explain": "Bác sĩ Osei đang khám “in the eye clinic's spare rooms”. Trên bảng chỉ dẫn, phòng khám mắt là Brennan Eye Care ở tầng 2, nên ông phải lên “the second floor”. Bẫy: “the fourth floor” là nơi tên bác sĩ Osei được ghi trên bảng nhưng tầng này đang đóng; “the third floor” là phòng xét nghiệm – ông không cần ghé vì bác sĩ xem được kết quả trên máy tính.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the woman imply about the man's test results?",
+          "options": ["They were sent to him by text message", "They must be picked up from the laboratory", "He does not need to go back for them", "He should have them repeated this week"],
+          "answer": 2,
+          "explain": "Ông để quên kết quả xét nghiệm máu trong xe. Cô đáp: “Don't worry. The lab's in this building, so the doctor can pull them up on her computer.” Bác sĩ tra được kết quả trên máy, nên ông không cần quay lại xe lấy bản giấy. Bẫy: “sent to him by text message” mượn chi tiết tin nhắn – tin nhắn hôm qua là để báo đổi chỗ khám; “picked up from the laboratory” lặp ý “lab” nhưng không ai phải đi lấy gì cả.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Ứng tuyển sang nhóm sản phẩm",
+      "audio": [
+        {"s": "M", "text": "Soraya, I wanted to ask you about the opening on the product team."},
+        {"s": "W", "text": "Sure. Are you thinking of applying?"},
+        {"s": "M", "text": "I am. I've been in customer support for four years, and I think I know better than most what users struggle with."},
+        {"s": "W", "text": "I don't doubt it. You should know, though, that the role involves a lot of data analysis. Have you worked with reporting tools much?"},
+        {"s": "M", "text": "Honestly, not a lot. But I've signed up for an evening course that starts next week."},
+        {"s": "W", "text": "That'll help. The posting closes on the twentieth, and the hiring manager's seen plenty of applicants already."},
+        {"s": "M", "text": "So I shouldn't wait for the course to finish."},
+        {"s": "W", "text": "I wouldn't. Mention it in your cover letter, and send me a draft if you'd like a second opinion."}
+      ],
+      "questions": [
+        {
+          "q": "What does the man want to do?",
+          "options": ["Move into a different role at his company", "Hire another customer support agent", "Enroll in a four-year program", "Post a job opening"],
+          "answer": 0,
+          "explain": "“I wanted to ask you about the opening on the product team.” – “Are you thinking of applying?” – “I am.” Anh đang làm ở bộ phận hỗ trợ khách hàng và muốn ứng tuyển sang nhóm sản phẩm = “move into a different role at his company”. Bẫy: “a four-year program” lấy con số “four years” – đó là thâm niên của anh; “post a job opening” lặp “opening”, nhưng anh là người ứng tuyển chứ không đăng tin.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman suggest about the position?",
+          "options": ["It will not be filled until the course ends", "It requires four years of data analysis experience", "Many people are competing for it", "It has already been offered to someone"],
+          "answer": 2,
+          "explain": "“…the hiring manager's seen plenty of applicants already.” Đã có rất nhiều hồ sơ, tức là vị trí này có nhiều người cạnh tranh = “many people are competing for it”. Bẫy: “already been offered to someone” bám vào từ “already”, nhưng tin tuyển vẫn mở đến ngày hai mươi; “four years of data analysis experience” ghép sai hai chi tiết (bốn năm làm hỗ trợ khách hàng, công việc cần phân tích dữ liệu).",
+          "tag": "inference"
+        },
+        {
+          "q": "What does the woman mean when she says, \"I wouldn't\"?",
+          "options": ["She would not recommend the product team", "The man should not take the evening course", "She does not have time to read a draft", "The man should apply without delay"],
+          "answer": 3,
+          "explain": "Câu ngay trước của người đàn ông: “So I shouldn't wait for the course to finish.” “I wouldn't” = “I wouldn't wait (if I were you)” – cô khuyên anh nộp hồ sơ ngay, vì hạn chót là ngày hai mươi và đã có nhiều ứng viên. Bẫy: “should not take the evening course” hiểu sai “wouldn't” áp vào khóa học – thực ra cô khen “That'll help” và bảo anh nhắc tới khóa học trong thư xin việc.",
+          "tag": "intention"
+        }
+      ]
+    },
+    {
+      "title": "Thiếu nấm trong đơn giao hàng",
+      "audio": [
+        {"s": "W", "text": "Bao, it's Helena at the Riverside Grill. Yesterday's delivery was missing the two cases of mushrooms we ordered."},
+        {"s": "M", "text": "I'm sorry, Helena. The heavy rain damaged a lot of this week's harvest, so we've had to limit what each restaurant gets."},
+        {"s": "W", "text": "I understand, but mushroom risotto's our best-selling dish. I had to take it off the menu last night."},
+        {"s": "M", "text": "I could send over one case this afternoon. It's all I can spare until Monday."},
+        {"s": "W", "text": "I'll take it. Could I get dried ones as well, to get through the weekend?"},
+        {"s": "M", "text": "Those we have plenty of. I'll add a few bags and won't bill you for them."},
+        {"s": "W", "text": "Thanks, Bao. By the way, next time, a quick call before the truck leaves would save me a lot of trouble."},
+        {"s": "M", "text": "You're right. That's on us."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the woman calling?",
+          "options": ["A dish received a complaint", "A delivery truck arrived late", "A bill contained an error", "An order was incomplete"],
+          "answer": 3,
+          "explain": "“Yesterday's delivery was missing the two cases of mushrooms we ordered.” Hàng giao thiếu hai thùng nấm = “an order was incomplete”. Bẫy: “a delivery truck arrived late” lặp ý “delivery” và “truck”, nhưng xe đến đúng giờ, chỉ thiếu hàng; “a bill contained an error” bám vào từ “bill” – cuối bài anh chỉ nói sẽ không tính tiền mấy túi nấm khô.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the man, what caused the shortage?",
+          "options": ["Bad weather affected a crop", "A truck broke down", "Too many restaurants placed orders", "A menu was changed"],
+          "answer": 0,
+          "explain": "“The heavy rain damaged a lot of this week's harvest…” Mưa lớn làm hỏng vụ thu hoạch = “bad weather affected a crop”. Bẫy: “too many restaurants placed orders” bám vào từ “restaurant” – anh phải chia hạn mức cho từng nhà hàng vì thiếu nấm, không phải vì đơn đặt tăng; “a menu was changed” là hậu quả ở phía nhà hàng, không phải nguyên nhân.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman imply about the supplier?",
+          "options": ["It should use a larger truck", "It charges too much for dried goods", "It should have warned her in advance", "It usually phones before every delivery"],
+          "answer": 2,
+          "explain": "“…next time, a quick call before the truck leaves would save me a lot of trouble.” Cô nói “lần sau” hãy gọi trước khi xe xuất phát – ngụ ý lần này lẽ ra bên cung cấp phải báo trước cho cô. Anh thừa nhận: “You're right. That's on us.” Bẫy: “usually phones before every delivery” lặp ý “call”, nhưng nếu họ vẫn thường gọi thì cô đã không phải nhắc; nấm khô còn được tặng nên không có chuyện tính giá cao.",
+          "tag": "inference"
+        }
+      ]
+    }
+  ]
+}
