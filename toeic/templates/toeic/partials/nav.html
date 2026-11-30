@@ -2,6 +2,7 @@
 <nav class="finance-subnav mb-4" aria-label="Luyện thi TOEIC">
     <div class="shelf-tabs">
         <a href="{% url 'toeic:home' %}" class="shelf-tab {% if current == 'home' %}active{% endif %}"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
+        <a href="{% url 'toeic:roadmap' %}" class="shelf-tab {% if current == 'roadmap' %}active{% endif %}"><i class="bi bi-signpost-2 me-1"></i>Lộ trình</a>
         <a href="{% url 'toeic:grammar' %}" class="shelf-tab {% if 'grammar' in current %}active{% endif %}"><i class="bi bi-journal-text me-1"></i>Ngữ pháp</a>
         <a href="{% url 'toeic:vocab' %}" class="shelf-tab {% if 'vocab' in current or current == 'word_star' %}active{% endif %}"><i class="bi bi-translate me-1"></i>Từ vựng</a>
         <a href="{% url 'toeic:listening' %}" class="shelf-tab {% if current == 'listening' or current == 'dictation' or area == 'listening' %}active{% endif %}"><i class="bi bi-headphones me-1"></i>Nghe</a>
