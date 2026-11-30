@@ -1,9 +1,9 @@
 {% load toeic_extras %}
-<{% if a.kind == 'vocab' or a.kind == 'grammar' %}div{% else %}a href="{% url 'toeic:attempt' a.pk %}"{% endif %} class="tq-attempt">
+<{% if a.kind == 'vocab' or a.kind == 'grammar' or a.kind == 'skill' %}div{% else %}a href="{% url 'toeic:attempt' a.pk %}"{% endif %} class="tq-attempt">
     <span class="tq-attempt-score {% if a.percent >= 80 %}is-good{% elif a.percent >= 50 %}is-mid{% else %}is-low{% endif %}">{% if a.kind == 'test' %}{{ a.score }}{% else %}{{ a.percent }}%{% endif %}</span>
     <span class="flex-grow-1 min-w-0">
         <span class="d-block fw-semibold text-truncate">{{ a.title|default:a.get_kind_display }}</span>
         <span class="d-block small text-dim">{{ a.correct }}/{{ a.total }} {% if a.kind == 'dictation' %}từ{% else %}câu{% endif %} đúng{% if a.seconds %} · {{ a.seconds|mmss }}{% endif %} · {{ a.created_at|date:'d/m H:i' }}</span>
     </span>
-    {% if a.kind != 'vocab' and a.kind != 'grammar' %}<i class="bi bi-chevron-right text-dim"></i>{% endif %}
-</{% if a.kind == 'vocab' or a.kind == 'grammar' %}div{% else %}a{% endif %}>
+    {% if a.kind != 'vocab' and a.kind != 'grammar' and a.kind != 'skill' %}<i class="bi bi-chevron-right text-dim"></i>{% endif %}
+</{% if a.kind == 'vocab' or a.kind == 'grammar' or a.kind == 'skill' %}div{% else %}a{% endif %}>

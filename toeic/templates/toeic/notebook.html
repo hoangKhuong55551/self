@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load toeic_extras %}
+
+{% block title %}Sổ câu sai TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">📕 Sổ câu sai</h2>
+    <p class="text-muted mb-0 small">Câu nào trả lời sai sẽ vào sổ và được hẹn làm lại sau 1, 3, 7 rồi 14 ngày. Làm đúng 2 lần liên tiếp thì câu ra khỏi sổ.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-primary btn-sm" href="{% url 'toeic:drill' %}?mode=due"><i class="bi bi-arrow-repeat me-1"></i>Làm lại câu đến hạn ({{ due }})</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:drill' %}?mode=notebook"><i class="bi bi-shuffle me-1"></i>Làm lại bất kỳ câu nào trong sổ</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:insights' %}"><i class="bi bi-bar-chart me-1"></i>Phân tích điểm yếu</a>
+</div>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-sm {% if not part %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'toeic:notebook' %}">Tất cả</a>
+    {% for n in parts %}<a class="btn btn-sm {% if part == n|stringformat:'s' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?part={{ n }}">Part {{ n }}</a>{% endfor %}
+</div>
+
+<div class="card"><div class="card-body">
+    {% for r in rows %}
+    <div class="tq-dict-row">
+        <div class="d-flex align-items-start gap-2">
+            <span class="tq-qn is-bad">P{{ r.part }}</span>
+            <div class="flex-grow-1 min-w-0">
+                <div class="fw-semibold">{{ r.text|rich|default:'(câu nghe, không có chữ)' }}</div>
+                <div class="small text-success">Đáp án: {{ r.answer }}</div>
+                {% if r.given and r.given != r.answer %}<div class="small text-danger">Lần gần nhất bạn chọn: {{ r.given }}</div>{% endif %}
+                <div class="small text-dim">{{ r.source }}{% if r.label %} · {{ r.label }}{% endif %} · sai {{ r.progress.wrong }} lần, đúng {{ r.progress.correct }} lần</div>
+            </div>
+            <span class="badge {% if r.is_due %}text-bg-danger{% else %}text-bg-secondary{% endif %} text-nowrap">{% if r.is_due %}Đến hạn{% else %}{{ r.progress.due|date:'d/m' }}{% endif %}</span>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted small mb-0 text-center py-4">Sổ đang trống. Câu trả lời sai ở bộ luyện và đề thi sẽ tự vào đây.</p>
+    {% endfor %}
+</div></div>
+{% endblock %}

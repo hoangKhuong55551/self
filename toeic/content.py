@@ -1,9 +1,12 @@
 """Nạp nội dung TOEIC từ các file JSON trong toeic/content (đọc một lần rồi giữ trong bộ nhớ)."""
 import json
+import random
 import re
 import unicodedata
 from functools import lru_cache
 from pathlib import Path
+
+from . import audio
 
 ROOT = Path(__file__).resolve().parent / 'content'
 
@@ -57,6 +60,16 @@ def slugify(text):
 
 def _read(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def _label(groups, source_id, part, source):
+    """Gắn mã cố định cho từng group (`ref`) và từng câu hỏi (`qid`), không phụ thuộc số thứ tự hiển thị."""
+    for i, g in enumerate(groups):
+        g['part'] = part
+        g['ref'] = f'{source_id}-g{i + 1}'
+        g['source'] = source
+        for k, q in enumerate(g['questions']):
+            q['qid'] = f"{g['ref']}-q{k + 1}"
 
 
 def _number(groups, start=1):
@@ -223,6 +236,7 @@ def practice_sets():
         for path in sorted((ROOT / area).glob('part*/*.json')):
             data = _read(path)
             data['area'] = area
+            _label(data['groups'], data['id'], data['part'], f"Part {data['part']} · {data['title']}")
             _number(data['groups'])
             data['count'] = sum(len(g['questions']) for g in data['groups'])
             sets.append(data)
@@ -244,8 +258,34 @@ def dictations():
     return tuple(sorted((_read(p) for p in sorted((ROOT / 'dictation').glob('*.json'))), key=lambda d: d['level']))
 
 
+DICTATION_FROM_GROUP = 'x-'
+
+
 def dictation(dictation_id):
+    if dictation_id.startswith(DICTATION_FROM_GROUP):
+        return group_dictation(dictation_id[len(DICTATION_FROM_GROUP):])
     return next((d for d in dictations() if d['id'] == dictation_id), None)
+
+
+def group_dictation(ref):
+    """Bài chép chính tả dựng từ lời thoại của một group phần nghe (để luyện lại bài vừa nghe sai)."""
+    group = group_index().get(ref)
+    if group is None or group['part'] > 4:
+        return None
+    items = [{'text': c['text'], 'vi': '', 's': c['s'], 'src': c['src']} for c in audio.group_lines(group)
+             if len(c['text'].split()) >= 3]
+    if not items:
+        return None
+    return {'id': DICTATION_FROM_GROUP + ref, 'level': 0, 'group': ref,
+            'title': f"{group['source']} · câu {group['first']}", 'items': items}
+
+
+def dictation_items(lesson):
+    """Các câu của một bài chép chính tả kèm file âm thanh (nếu đã sinh)."""
+    if lesson.get('group'):
+        return lesson['items']
+    return [{**item, **{k: v for k, v in audio.dictation_clip(item['text'], i).items() if k in ('s', 'src')}}
+            for i, item in enumerate(lesson['items'])]
 
 
 # ── Đề thi thử ────────────────────────────────────────────
@@ -260,26 +300,137 @@ def tests():
             if not path.exists():
                 continue
             groups = _read(path)['groups']
-            for g in groups:
-                g['part'] = part
+            number = int(re.sub(r'\D', '', folder.name) or 0)
+            _label(groups, f'{folder.name}-p{part}', part, f'Đề thi thử số {number}')
             n = _number(groups, n)
             parts.append({'part': part, 'groups': groups, 'count': sum(len(g['questions']) for g in groups),
                           **PARTS[part]})
         if not parts:
             continue
         number = int(re.sub(r'\D', '', folder.name) or 0)
-        result.append({
-            'id': folder.name, 'title': f'Đề thi thử số {number}', 'parts': parts, 'count': n - 1,
-            'listening': sum(p['count'] for p in parts if p['area'] == 'listening'),
-            'reading': sum(p['count'] for p in parts if p['area'] == 'reading'),
-            'full': all(next((p['count'] for p in parts if p['part'] == k), 0) == v
-                        for k, v in TEST_BLUEPRINT.items()),
-        })
+        result.append(_exam(folder.name, f'Đề thi thử số {number}', parts))
     return tuple(result)
 
 
+def _exam(exam_id, title, parts, section='full'):
+    blueprint = {k: v for k, v in TEST_BLUEPRINT.items() if section == 'full' or PARTS[k]['area'] == section}
+    return {
+        'id': exam_id, 'title': title, 'parts': parts, 'section': section,
+        'count': sum(p['count'] for p in parts),
+        'listening': sum(p['count'] for p in parts if p['area'] == 'listening'),
+        'reading': sum(p['count'] for p in parts if p['area'] == 'reading'),
+        'full': all(next((p['count'] for p in parts if p['part'] == k), 0) == v for k, v in blueprint.items()),
+    }
+
+
+MIXED_TEST = re.compile(r'^mix(r?)-(\d{1,9})$')
+
+
 def test(test_id):
+    if MIXED_TEST.match(test_id or ''):
+        return mixed_test(test_id)
     return next((t for t in tests() if t['id'] == test_id), None)
+
+
+# ── Mã group, bộ câu hỏi ghép động ────────────────────────
+
+@lru_cache(maxsize=None)
+def group_index():
+    """ref → group, cho mọi bộ luyện và đề thi."""
+    index = {g['ref']: g for s in practice_sets() for g in s['groups']}
+    index.update({g['ref']: g for t in tests() for p in t['parts'] for g in p['groups']})
+    return index
+
+
+@lru_cache(maxsize=None)
+def question_index():
+    """qid → (group, câu hỏi)."""
+    return {q['qid']: (g, q) for g in group_index().values() for q in g['questions']}
+
+
+def collection(refs, start=1):
+    """Bản sao các group theo danh sách ref, đánh số lại liên tục. Bỏ qua ref không còn tồn tại."""
+    index = group_index()
+    groups = [{**index[r], 'questions': [dict(q) for q in index[r]['questions']]} for r in refs if r in index]
+    _number(groups, start)
+    return groups
+
+
+def _pick_sum(groups, target, rng):
+    """Chọn ngẫu nhiên các group có tổng số câu đúng bằng target (None nếu không ghép được)."""
+    groups = list(groups)
+    rng.shuffle(groups)
+    reach = {0: []}
+    for g in groups:
+        size = len(g['questions'])
+        for total, chosen in list(reach.items()):
+            if total + size <= target and total + size not in reach:
+                reach[total + size] = chosen + [g]
+        if target in reach:
+            return reach[target]
+    return None
+
+
+def _pick_part(part, need, rng):
+    pool = [g for s in part_sets(part) for g in s['groups']]
+    if part != 7:
+        have = sum(len(g['questions']) for g in pool)
+        return _pick_sum(pool, need, rng) or _pick_sum(pool, min(need, have), rng) or []
+    # Part 7 đề thật: 29 câu bài đơn, rồi 2 bài đôi và 3 bài ba (mỗi bài 5 câu)
+    multi = {n: [g for g in pool if len(g.get('docs', [])) == n and len(g['questions']) == 5] for n in (2, 3)}
+    doubles, triples = rng.sample(multi[2], min(2, len(multi[2]))), rng.sample(multi[3], min(3, len(multi[3])))
+    rest = need - 5 * (len(doubles) + len(triples))
+    singles = _pick_sum([g for g in pool if len(g.get('docs', [])) == 1], rest, rng)
+    if singles is None:
+        taken = {g['ref'] for g in doubles + triples}
+        singles = _pick_sum([g for g in pool if g['ref'] not in taken], rest, rng) or []
+    return sorted(singles, key=lambda g: len(g['questions'])) + doubles + triples
+
+
+@lru_cache(maxsize=64)
+def mixed_test(test_id):
+    """Đề ghép từ ngân hàng bộ luyện theo đúng cấu trúc đề thật. Cùng mã thì luôn ra cùng một đề.
+    `mix-<số>`: đủ 200 câu; `mixr-<số>`: chỉ phần Reading 100 câu."""
+    match = MIXED_TEST.match(test_id)
+    if not match:
+        return None
+    reading_only, seed = bool(match.group(1)), int(match.group(2))
+    rng = random.Random(seed)
+    parts, n = [], 1
+    for part, need in TEST_BLUEPRINT.items():
+        chosen = _pick_part(part, need, rng)          # luôn rút đủ 7 phần để cùng số luôn ra cùng một đề
+        if reading_only and PARTS[part]['area'] != 'reading':
+            continue
+        groups = collection([g['ref'] for g in chosen], n)
+        if not groups:
+            continue
+        n = groups[-1]['last'] + 1
+        parts.append({'part': part, 'groups': groups, 'count': sum(len(g['questions']) for g in groups), **PARTS[part]})
+    title = f'Reading 75 phút #{seed}' if reading_only else f'Đề ghép ngẫu nhiên #{seed}'
+    return _exam(test_id, title, parts, 'reading' if reading_only else 'full')
+
+
+# ── Luyện chuyên sâu: collocation, họ từ, paraphrase ──────
+
+SKILL_KINDS = {
+    'collocation': {'title': 'Collocation', 'vi': 'Cụm từ đi kèm', 'icon': 'bi-link-45deg',
+                    'intro': 'Từ nào đi với từ nào: comply with, meet a deadline, highly recommended…'},
+    'wordfamily': {'title': 'Word family', 'vi': 'Họ từ & từ loại', 'icon': 'bi-diagram-3',
+                   'intro': 'Chọn đúng từ loại trong cùng một họ từ, dạng câu chiếm nhiều nhất ở Part 5–6.'},
+    'paraphrase': {'title': 'Paraphrase', 'vi': 'Nhận ra cách diễn đạt lại', 'icon': 'bi-arrow-left-right',
+                   'intro': 'Đáp án đúng ở Part 3, 4, 7 hiếm khi lặp lại nguyên văn: luyện nhận ra câu nói khác đi.'},
+}
+
+
+@lru_cache(maxsize=None)
+def skills():
+    items = [_read(p) for p in sorted((ROOT / 'skills').glob('*.json'))]
+    return tuple(sorted((s for s in items if s.get('kind') in SKILL_KINDS),
+                        key=lambda s: (list(SKILL_KINDS).index(s['kind']), s.get('order', 0))))
+
+
+def skill(skill_id):
+    return next((s for s in skills() if s['id'] == skill_id), None)
 
 
 def test_groups(exam):
@@ -293,20 +444,22 @@ def client_groups(groups, part=None, with_keys=True):
     out = []
     for g in groups:
         item = {'part': g.get('part', part), 'first': g['first'], 'title': g.get('title', ''),
-                'image': g.get('image', ''), 'image_alt': g.get('image_alt', ''),
+                'ref': g.get('ref', ''), 'image': g.get('image', ''), 'image_alt': g.get('image_alt', ''),
                 'audio': g.get('audio', []),
+                'lines': audio.client_lines(g) if g.get('part', part) <= 4 else [],
                 'docs': [{'kind': DOC_LABELS.get(d['kind'], d['kind']), 'title': d.get('title', ''), 'text': d['text']}
                          for d in g.get('docs', [])],
                 'questions': []}
         for q in g['questions']:
             question = {'n': q['n'], 'q': q.get('q', ''), 'options': q['options']}
             if with_keys:
-                question.update(answer=q['answer'], explain=q.get('explain', ''))
+                question.update(answer=q['answer'], explain=q.get('explain', ''), tag=q.get('tag', ''))
             item['questions'].append(question)
         out.append(item)
     return out
 
 
 def clear_cache():
-    for fn in (grammar_lessons, grammar_mix_bank, _exercise_index, vocab_topics, _topic_index, word_index, practice_sets, dictations, tests):
+    for fn in (grammar_lessons, grammar_mix_bank, _exercise_index, vocab_topics, _topic_index, word_index, practice_sets,
+               dictations, tests, group_index, question_index, mixed_test, skills, audio.available):
         fn.cache_clear()

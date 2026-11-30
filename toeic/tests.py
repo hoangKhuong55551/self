@@ -9,8 +9,8 @@ from django.utils import timezone
 
 from core.models import XPEvent
 
-from . import content, services, validate
-from .models import LessonProgress, PracticeAttempt, ToeicProfile, WordProgress
+from . import audio, content, services, validate
+from .models import LessonProgress, OfficialScore, PracticeAttempt, QuestionProgress, ToeicProfile, WordProgress
 
 User = get_user_model()
 
@@ -124,7 +124,8 @@ class GrammarTests(Base):
     def test_levels_and_mixed_practice(self):
         groups = self.client.get(reverse('toeic:grammar')).context['overview']['groups']
         self.assertEqual([(g['key'], g['total']) for g in groups], [('lv1', 9), ('lv2', 11), ('lv3', 4)])
-        self.assertEqual(groups[2]['advanced'], 60)
+        self.assertEqual(groups[2]['advanced'], sum(len(b['exercises']) for b in content.grammar_mix_bank() if b['level'] == 3))
+        self.assertGreaterEqual(groups[2]['advanced'], 180)
         for level in content.LEVELS:
             refs, exercises = services.build_mix(level)
             self.assertEqual((len(refs), len(set(refs)), len(exercises)), (20, 20, 20))
@@ -390,3 +391,260 @@ class HomeAndPrivacyTests(Base):
         restore(self.user, data, mode='merge')                # gộp lần nữa không nhân đôi
         self.assertEqual(WordProgress.objects.filter(user=self.user).count(), 1)
         self.assertEqual(LessonProgress.objects.filter(user=self.user).count(), 1)
+
+
+class QuestionTrackingTests(Base):
+    """Sổ câu sai, thống kê theo dạng câu, luyện điểm yếu và nhịp làm bài."""
+
+    def setUp(self):
+        super().setUp()
+        self.practice = content.part_sets(7)[0]
+        self.questions = [q for g in self.practice['groups'] for q in g['questions']]
+        self.url = reverse('toeic:practice', args=[self.practice['id']])
+
+    def answers(self, wrong=()):
+        return {str(q['n']): (q['answer'] + 1) % 4 if q['n'] in wrong else q['answer'] for q in self.questions}
+
+    def test_every_question_has_a_stable_unique_id(self):
+        index = content.question_index()
+        total = sum(s['count'] for s in content.practice_sets()) + sum(t['count'] for t in content.tests())
+        self.assertEqual(len(index), total)
+        for qid in index:
+            self.assertRegex(qid, r'^[a-z0-9-]+$')
+            self.assertLessEqual(len(qid), 60)
+
+    def test_wrong_answers_enter_the_notebook_and_leave_after_two_correct(self):
+        first, second = self.questions[0], self.questions[1]
+        times = {str(q['n']): 90 for q in self.questions}
+        self.post_json(self.url, {'answers': self.answers(wrong=[first['n']]), 'times': times})
+        row = QuestionProgress.objects.get(user=self.user, qid=first['qid'])
+        self.assertEqual((row.wrong, row.correct, row.noted, row.box, row.due), (1, 0, True, 1, self.today + timedelta(days=1)))
+        self.assertEqual((row.seconds, row.timed, row.part, row.tag), (90, 1, 7, first.get('tag', '')))
+        self.assertFalse(QuestionProgress.objects.get(user=self.user, qid=second['qid']).noted)
+        self.assertContains(self.client.get(reverse('toeic:notebook')), first['options'][first['answer']])
+
+        self.post_json(self.url, {'answers': self.answers()})
+        row.refresh_from_db()
+        self.assertEqual((row.noted, row.streak, row.box), (True, 1, 2))
+        self.post_json(self.url, {'answers': self.answers()})
+        row.refresh_from_db()
+        self.assertEqual((row.noted, row.due, row.correct), (False, None, 2))
+
+    def test_skipped_questions_are_not_recorded(self):
+        answers = self.answers()
+        del answers[str(self.questions[0]['n'])]
+        self.post_json(self.url, {'answers': answers})
+        self.assertEqual(QuestionProgress.objects.filter(user=self.user).count(), len(self.questions) - 1)
+
+    def test_insights_rank_weak_tags_and_drill_targets_them(self):
+        weak_tag = services.tag_key(self.questions[0]['tag'])
+        wrong = [q['n'] for q in self.questions if services.tag_key(q.get('tag', '')) == weak_tag]
+        self.post_json(self.url, {'answers': self.answers(wrong=wrong)})
+        data = services.insights(self.user)
+        self.assertEqual(data['answered'], len(self.questions))
+        self.assertEqual((data['weak'][0]['part'], data['weak'][0]['tag'], data['weak'][0]['percent']), (7, weak_tag, 0))
+        page = self.client.get(reverse('toeic:insights'))
+        self.assertContains(page, services.tag_label(weak_tag))
+
+        drill = self.client.get(reverse('toeic:drill') + '?mode=weak')
+        refs = drill.context['refs']
+        self.assertTrue(refs)
+        for ref in refs:
+            group = content.group_index()[ref]
+            self.assertTrue(any((group['part'], services.tag_key(q.get('tag', ''))) == (7, weak_tag) for q in group['questions']))
+        groups = content.collection(refs)
+        self.assertEqual([q['n'] for g in groups for q in g['questions']], list(range(1, drill.context['count'] + 1)))
+        answers = {str(q['n']): q['answer'] for g in groups for q in g['questions']}
+        r = self.post_json(reverse('toeic:drill'), {'refs': refs, 'answers': answers, 'title': 'Luyện điểm yếu', 'seconds': 60})
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='drill')
+        self.assertEqual((attempt.correct, attempt.total, attempt.detail['refs']), (drill.context['count'], drill.context['count'], refs))
+        self.assertContains(self.client.get(r.json()['url']), 'Chính xác')
+        self.assertEqual(self.post_json(reverse('toeic:drill'), {'refs': ['khong-co'], 'answers': {}}).status_code, 400)
+
+    def test_due_drill_and_empty_states(self):
+        self.assertRedirects(self.client.get(reverse('toeic:drill') + '?mode=due'), reverse('toeic:insights'))
+        self.post_json(self.url, {'answers': self.answers(wrong=[self.questions[0]['n']])})
+        self.assertRedirects(self.client.get(reverse('toeic:drill') + '?mode=due'), reverse('toeic:insights'))   # hẹn ngày mai
+        refs, _ = services.build_drill(self.user, 'due', today=self.today + timedelta(days=1))
+        self.assertEqual(refs, [self.practice['groups'][0]['ref']])
+        self.assertEqual(self.client.get(reverse('toeic:drill') + '?mode=notebook').context['refs'], refs)
+
+    def test_pace_report_flags_slow_parts(self):
+        times = {str(q['n']): 120 for q in self.questions}
+        r = self.post_json(self.url, {'answers': self.answers(wrong=[self.questions[0]['n']]), 'times': times, 'seconds': 999})
+        page = self.client.get(r.json()['url'])
+        pace = page.context['pace']
+        self.assertEqual((pace['rows'][0]['part'], pace['rows'][0]['average'], pace['rows'][0]['slow'], pace['over']), (7, 120, True, True))
+        self.assertEqual(pace['slowest'][0]['over'], 120 - services.PACE[7])
+        self.assertContains(page, 'Nhịp làm bài phần đọc')
+        self.assertEqual(services.clean_times(self.practice['groups'], {'1': 'x', '2': -5, '3': 99999, '999': 10}), {})
+        self.assertIsNone(services.pace_report(self.practice['groups'], {}))
+
+
+class MixedTestTests(Base):
+    def test_mixed_test_follows_blueprint_and_is_repeatable(self):
+        exam = content.test('mix-4242')
+        self.assertEqual({p['part']: p['count'] for p in exam['parts']}, content.TEST_BLUEPRINT)
+        self.assertTrue(exam['full'])
+        numbers = [q['n'] for g in content.test_groups(exam) for q in g['questions']]
+        self.assertEqual(numbers, list(range(1, 201)))
+        refs = [g['ref'] for g in content.test_groups(exam)]
+        self.assertEqual(len(refs), len(set(refs)))
+        content.mixed_test.cache_clear()
+        self.assertEqual([g['ref'] for g in content.test_groups(content.test('mix-4242'))], refs)
+        self.assertNotEqual([g['ref'] for g in content.test_groups(content.test('mix-4243'))], refs)
+        fixed = {g['ref'] for t in content.tests() for g in content.test_groups(t)}
+        self.assertFalse(fixed & set(refs))                    # đề cố định không bị lấy vào đề ghép
+        self.assertIsNone(content.test('mix-abc'))
+
+    def test_new_mixed_test_redirects_and_scores(self):
+        r = self.client.get(reverse('toeic:test_mix'))
+        self.assertRegex(r.url, r'/tests/mix-\d+/$')
+        test_id = r.url.rstrip('/').split('/')[-1]
+        exam = content.test(test_id)
+        page = self.client.get(r.url)
+        self.assertNotIn('"answer"', json.dumps(page.context['groups']))
+        answers = {str(q['n']): q['answer'] for g in content.test_groups(exam) for q in g['questions']}
+        done = self.post_json(r.url, {'answers': answers, 'seconds': 7000})
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='test')
+        self.assertEqual((attempt.score, attempt.ref, len(attempt.detail['refs'])), (990, test_id, len(content.test_groups(exam))))
+        self.assertEqual(self.client.get(done.json()['url']).status_code, 200)
+        self.assertEqual(QuestionProgress.objects.filter(user=self.user).count(), 200)
+
+    def test_reading_only_test(self):
+        r = self.client.get(reverse('toeic:test_mix') + '?section=reading')
+        test_id = r.url.rstrip('/').split('/')[-1]
+        exam = content.test(test_id)
+        self.assertEqual((exam['count'], exam['listening'], exam['reading'], exam['section']), (100, 0, 100, 'reading'))
+        self.assertEqual(content.test_groups(exam)[0]['first'], 1)
+        answers = {str(q['n']): q['answer'] for g in content.test_groups(exam) for q in g['questions']}
+        done = self.post_json(r.url, {'answers': answers, 'times': {str(n): 30 for n in range(1, 101)}})
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='test')
+        self.assertEqual((attempt.score, attempt.detail['section']), (495, 'reading'))
+        page = self.client.get(done.json()['url'])
+        self.assertContains(page, 'chỉ phần Reading')
+        self.assertFalse(page.context['pace']['over'])
+        self.assertIsNone(services.home_summary(self.user)['best_test'])      # điểm 495 không tính là điểm đề đủ
+
+
+class CalibrationTests(Base):
+    def test_official_score_shifts_the_estimate(self):
+        exam = content.tests()[0]
+        answers = {str(q['n']): q['answer'] for g in content.test_groups(exam) for q in g['questions']}
+        for n in range(1, 21):                                   # sai 20 câu nghe
+            answers[str(n)] = (answers[str(n)] + 1) % 3
+        self.post_json(reverse('toeic:test_take', args=[exam['id']]), {'answers': answers, 'seconds': 7000})
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='test')
+        self.assertIsNone(services.calibration(self.user))
+        mock = attempt.detail['areas']
+        url = reverse('toeic:insights')
+        self.client.post(url, {'date': self.today.isoformat(), 'listening': mock['listening']['score'] - 40,
+                               'reading': mock['reading']['score'] - 25, 'note': 'ETS'})
+        self.assertEqual(services.calibration(self.user), {'listening': -40, 'reading': -25, 'pairs': 1})
+        page = self.client.get(reverse('toeic:attempt', args=[attempt.pk]))
+        self.assertEqual(page.context['calibrated']['total'], attempt.score - 65)
+        self.client.post(url, {'date': self.today.isoformat(), 'listening': 900, 'reading': 100})     # ngoài thang điểm
+        self.assertEqual(OfficialScore.objects.filter(user=self.user).count(), 1)
+        self.client.post(url, {'delete': OfficialScore.objects.get(user=self.user).pk})
+        self.assertIsNone(services.calibration(self.user))
+
+
+class AudioTests(Base):
+    def test_sentences_voices_and_clip_names(self):
+        self.assertEqual(audio.split_sentences("Hi Mr. Lee. It's 3 p.m. now, right? Yes! Call Dr. Wu at No. 5. Thanks."),
+                         ['Hi Mr. Lee.', "It's 3 p.m. now, right?", 'Yes!', 'Call Dr. Wu at No. 5.', 'Thanks.'])
+        self.assertEqual(audio.cast('l3-01-g1'), audio.cast('l3-01-g1'))
+        voices = audio.cast('l3-01-g1')
+        self.assertNotEqual(voices['M'], voices['M2'])
+        self.assertNotEqual(voices['W'], voices['W2'])
+        self.assertNotEqual(audio.clip_name('en-US-GuyNeural', 'Hello.'), audio.clip_name('en-GB-RyanNeural', 'Hello.'))
+        accents = {audio.accent_of(c['voice']) for g in content.group_index().values() if g['part'] <= 4 for c in audio.group_lines(g)}
+        self.assertEqual(accents, {'Mỹ', 'Anh', 'Úc', 'Canada'})
+
+    def test_every_listening_group_has_lines_and_a_dictation(self):
+        for ref, group in content.group_index().items():
+            if group['part'] > 4:
+                continue
+            lines = audio.client_lines(group)
+            self.assertTrue(lines, ref)
+            self.assertNotIn('voice', lines[0])
+            if group['part'] >= 3:
+                self.assertEqual(' '.join(l['text'] for l in lines), ' '.join(' '.join(a['text'].split()) for a in group['audio']))
+        group = content.part_sets(3)[0]['groups'][0]
+        lesson = content.dictation('x-' + group['ref'])
+        self.assertTrue(lesson['items'])
+        page = self.client.get(reverse('toeic:dictation', args=[lesson['id']]))
+        self.assertEqual(page.status_code, 200)
+        typed = [item['text'] for item in lesson['items']]
+        r = self.post_json(reverse('toeic:dictation', args=[lesson['id']]), {'typed': typed})
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='dictation')
+        self.assertEqual((attempt.percent, attempt.ref), (100, lesson['id']))
+        self.assertEqual(self.client.get(r.json()['url']).status_code, 200)
+        self.assertEqual(self.client.get(reverse('toeic:dictation', args=['x-r5-01-g1'])).status_code, 404)
+
+
+class SkillTests(Base):
+    def test_skill_pages_and_grading(self):
+        skills = content.skills()
+        if not skills:
+            self.skipTest('Chưa có bài luyện chuyên sâu')
+        self.assertEqual({s['kind'] for s in skills}, set(content.SKILL_KINDS))
+        self.assertEqual(len({s['id'] for s in skills}), len(skills))
+        item = skills[0]
+        self.assertContains(self.client.get(reverse('toeic:skills')), item['title'])
+        self.assertContains(self.client.get(reverse('toeic:skill', args=[item['id']])), item['notes'][0]['vi'])
+        self.assertEqual(self.client.get(reverse('toeic:skill_practice', args=[item['id']])).status_code, 200)
+        for s in skills:
+            for ex in s['exercises']:
+                key = ex['answer'] if ex['type'] in ('mcq', 'error') else ex['answers'][0]
+                self.assertTrue(services.grade_exercise(ex, key), s['id'])
+        answers = [ex['answer'] if ex['type'] in ('mcq', 'error') else ex['answers'][0] for ex in item['exercises']]
+        data = self.post_json(reverse('toeic:skill_practice', args=[item['id']]), {'answers': answers, 'seconds': 200}).json()
+        self.assertEqual(data['correct'], len(item['exercises']))
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='skill')
+        self.assertEqual((attempt.ref, attempt.percent), (item['id'], 100))
+        self.assertEqual(self.client.get(reverse('toeic:skill', args=['khong-co'])).status_code, 404)
+
+
+class PlanTests(Base):
+    def plan(self, days=None, target=850):
+        profile, _ = ToeicProfile.objects.get_or_create(user=self.user)
+        profile.target_score = target
+        profile.exam_date = self.today + timedelta(days=days) if days is not None else None
+        profile.save()
+        return services.daily_plan(self.user, profile, self.today)
+
+    def test_phase_follows_days_left(self):
+        self.assertEqual([self.plan(d)['phase']['key'] for d in (None, 120, 30, 10, 1)], ['open', 'base', 'push', 'sprint', 'rest'])
+        self.assertEqual(services.study_phase(-3)['key'], 'past')
+
+    def test_new_word_quota_is_spread_over_remaining_days(self):
+        remaining = sum(len(t['words']) for t in content.section_topics('lv3'))
+        plan = self.plan(120)
+        self.assertEqual(plan['new_quota'], -(-remaining // 118))
+        self.assertEqual(self.plan(None)['new_quota'], 20)
+        self.assertEqual(self.plan(5)['new_quota'], 60)           # không giao quá 60 từ/ngày
+        keys = [t['key'] for t in plan['tasks']]
+        self.assertIn('new', keys)
+        self.assertIn('test', keys)                                # chưa có điểm mốc nào
+        self.assertIn('grammar', keys)
+        self.assertEqual([t['key'] for t in self.plan(1)['tasks']], [])   # trước ngày thi: nghỉ
+
+    def test_backlog_pauses_new_words_and_wrong_answer_only_drops_two_boxes(self):
+        ids = list(content.word_index())[:services.DUE_BACKLOG]
+        services.mark_learned(self.user, ids)
+        WordProgress.objects.filter(user=self.user).update(due=self.today, learned_at=timezone.now() - timedelta(days=3))
+        plan = self.plan(60)
+        new = next(t for t in plan['tasks'] if t['key'] == 'new')
+        self.assertIn('Tạm ngừng', new['title'])
+        WordProgress.objects.filter(user=self.user, word_id=ids[0]).update(box=5)
+        self.assertEqual(services.record_answer(self.user, ids[0], False).box, 3)
+        self.assertEqual(services.record_answer(self.user, ids[0], False).box, 1)
+
+    def test_home_shows_plan_and_saves_daily_words(self):
+        self.client.post(reverse('toeic:home'), {'target_score': 850, 'daily_new_words': 35,
+                                                 'exam_date': (self.today + timedelta(days=30)).isoformat()})
+        self.assertEqual(ToeicProfile.objects.get(user=self.user).daily_new_words, 35)
+        page = self.client.get(reverse('toeic:home'))
+        self.assertContains(page, 'Kế hoạch hôm nay')
+        self.assertContains(page, 'Tăng tốc')

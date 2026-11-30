@@ -50,6 +50,8 @@ USER_OWNED_MODELS = [
     ('toeic.LessonProgress', 'user'),
     ('toeic.WordProgress', 'user'),
     ('toeic.PracticeAttempt', 'user'),
+    ('toeic.QuestionProgress', 'user'),
+    ('toeic.OfficialScore', 'user'),
 ]
 
 

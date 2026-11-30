@@ -9,6 +9,7 @@ class ToeicProfile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='toeic_profile')
     target_score = models.PositiveSmallIntegerField('Điểm mục tiêu', default=650)
     exam_date = models.DateField('Ngày thi', null=True, blank=True)
+    daily_new_words = models.PositiveSmallIntegerField('Số từ mới mỗi ngày', default=20)
 
     class Meta:
         verbose_name = 'Mục tiêu TOEIC'
@@ -82,6 +83,7 @@ class PracticeAttempt(models.Model):
         ('part5', 'Part 5 · Hoàn thành câu'), ('part6', 'Part 6 · Hoàn thành đoạn văn'),
         ('part7', 'Part 7 · Đọc hiểu'), ('dictation', 'Chép chính tả'),
         ('vocab', 'Ôn từ vựng'), ('grammar', 'Bài tập ngữ pháp'), ('test', 'Đề thi thử'),
+        ('drill', 'Luyện điểm yếu / câu sai'), ('skill', 'Luyện chuyên sâu'),
     ]
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='toeic_attempts')
     kind = models.CharField(max_length=12, choices=KINDS)
@@ -110,3 +112,51 @@ class PracticeAttempt(models.Model):
     @property
     def wrong(self):
         return self.total - self.correct
+
+
+class QuestionProgress(models.Model):
+    """Một câu hỏi Nghe/Đọc đã từng trả lời: số lần đúng/sai, thời gian, và lịch ôn lại nếu nằm trong sổ câu sai."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='toeic_questions')
+    qid = models.CharField(max_length=60)
+    part = models.PositiveSmallIntegerField(db_index=True)
+    tag = models.CharField(max_length=30, blank=True)
+    correct = models.PositiveIntegerField(default=0)
+    wrong = models.PositiveIntegerField(default=0)
+    streak = models.PositiveSmallIntegerField(default=0)
+    noted = models.BooleanField('Trong sổ câu sai', default=False)
+    box = models.PositiveSmallIntegerField(default=1)
+    due = models.DateField(null=True, blank=True)
+    seconds = models.PositiveIntegerField('Tổng thời gian', default=0)
+    timed = models.PositiveIntegerField('Số lần có đo giờ', default=0)
+    last_answer = models.PositiveSmallIntegerField(null=True, blank=True)
+    last_seen = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'qid'], name='toeic_question_once')]
+        indexes = [models.Index(fields=['user', 'noted', 'due'])]
+        verbose_name = 'Tiến độ câu hỏi'
+        verbose_name_plural = 'Tiến độ câu hỏi'
+
+    def __str__(self):
+        return f'{self.user} · {self.qid}'
+
+
+class OfficialScore(models.Model):
+    """Điểm một đề chính thức (ETS) làm ngoài ứng dụng, dùng để hiệu chỉnh điểm ước tính của đề tự soạn."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='toeic_official_scores')
+    date = models.DateField('Ngày làm', default=timezone.localdate)
+    listening = models.PositiveSmallIntegerField('Listening')
+    reading = models.PositiveSmallIntegerField('Reading')
+    note = models.CharField('Ghi chú', max_length=120, blank=True)
+
+    class Meta:
+        ordering = ['-date', '-id']
+        verbose_name = 'Điểm đề chính thức'
+        verbose_name_plural = 'Điểm đề chính thức'
+
+    def __str__(self):
+        return f'{self.user} · {self.date} · {self.total}'
+
+    @property
+    def total(self):
+        return self.listening + self.reading

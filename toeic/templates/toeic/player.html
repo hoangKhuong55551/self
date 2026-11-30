@@ -1,17 +1,30 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Part {{ set.part }} · {{ set.title }} | TOEIC{% endblock %}
+{% block title %}{% if drill %}{{ title }}{% else %}Part {{ set.part }} · {{ set.title }}{% endif %} | TOEIC{% endblock %}
 
 {% block content %}
+{% if drill %}
+{% include 'toeic/partials/nav.html' %}
+{% url 'toeic:insights' as back %}
+<div class="tq-stage {% if wide %}is-wide{% endif %}" data-toeic="player" data-submit="{% url 'toeic:drill' %}" data-title="{{ title }}"
+     data-images="{% static 'toeic/p1/' %}" data-audio="{% static 'toeic/audio/' %}" data-dictation="{% url 'toeic:dictation' 'x-REF' %}">
+    {% include 'toeic/partials/stage_head.html' with back_url=back back_label='Phân tích điểm yếu' heading=title %}
+    <p class="small text-dim mb-3">{{ count }} câu lấy từ các bộ luyện. Kết quả từng câu được ghi vào sổ câu sai và thống kê theo dạng câu.</p>
+    <div class="card"><div class="card-body" data-role="body"></div></div>
+</div>
+{{ refs|json_script:'toeicRefs' }}
+{% else %}
 {% include 'toeic/partials/nav.html' with area=part.area %}
 {% if part.area == 'listening' %}{% url 'toeic:listening' as back %}{% else %}{% url 'toeic:reading' as back %}{% endif %}
-<div class="tq-stage {% if set.part >= 6 %}is-wide{% endif %}" data-toeic="player" data-submit="{% url 'toeic:practice' set.id %}" data-images="{% static 'toeic/p1/' %}">
+<div class="tq-stage {% if set.part >= 6 %}is-wide{% endif %}" data-toeic="player" data-submit="{% url 'toeic:practice' set.id %}"
+     data-images="{% static 'toeic/p1/' %}" data-audio="{% static 'toeic/audio/' %}" data-dictation="{% url 'toeic:dictation' 'x-REF' %}">
     {% include 'toeic/partials/stage_head.html' with back_url=back back_label=part.title heading=set.title %}
     <p class="small text-dim mb-3">Part {{ set.part }} · {{ part.title }} — {{ part.intro }}</p>
     <div class="card"><div class="card-body tq-part{{ set.part }}" data-role="body"></div></div>
 </div>
+{% endif %}
 {{ groups|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.3"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.4"></script>{% endblock %}

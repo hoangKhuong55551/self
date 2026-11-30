@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load core_tags %}
+{% load core_tags toeic_extras %}
 
 {% block title %}Luyện thi TOEIC | Life OS{% endblock %}
 
@@ -28,6 +28,11 @@
                 <label class="form-label" for="examDate">Ngày thi (nếu đã đăng ký)</label>
                 <input type="date" class="form-control" id="examDate" name="exam_date" value="{{ profile.exam_date|date:'Y-m-d' }}">
             </div>
+            <div class="col-sm-4 col-lg-3">
+                <label class="form-label" for="dailyWords">Từ mới mỗi ngày (5–60)</label>
+                <input type="number" class="form-control" id="dailyWords" name="daily_new_words" min="5" max="60" value="{{ profile.daily_new_words }}" required>
+                <div class="form-text">Dùng khi chưa đặt ngày thi. Có ngày thi thì số từ tự chia theo số ngày còn lại.</div>
+            </div>
             <div class="col-sm-4 col-lg-2"><button class="btn btn-primary w-100">Lưu</button></div>
         </form>
     </div></div>
@@ -53,7 +58,7 @@
             <span class="tq-stat-sub">
                 {% if gap is None %}Chưa làm đề nào
                 {% elif gap > 0 %}Còn thiếu {{ gap }} điểm so với mục tiêu
-                {% else %}Đã đạt mục tiêu ở đề thi thử{% endif %}
+                {% else %}Đã đạt mục tiêu ở đề thi thử{% endif %}{% if offsets and summary.best_test %} · hiệu chỉnh {{ offsets.listening|add:offsets.reading|signed }}{% endif %}
             </span>
         </div>
     </div>
@@ -82,19 +87,24 @@
 <div class="row g-4">
     <div class="col-xl-7">
         <div class="card mb-4">
-            <div class="card-header"><h5 class="mb-0"><i class="bi bi-lightning-charge me-2 text-warning"></i>Hôm nay nên học gì</h5></div>
+            <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1">
+                <h5 class="mb-0"><i class="bi bi-lightning-charge me-2 text-warning"></i>Kế hoạch hôm nay</h5>
+                <span class="small text-dim">Giai đoạn <strong>{{ plan.phase.name }}</strong>{% if todo %} · xong {{ plan.done }}/{{ todo|length }}{% if plan.minutes %} · còn khoảng {{ plan.minutes }} phút{% endif %}{% endif %}</span>
+            </div>
             <div class="card-body">
+                <p class="small text-dim mb-3">{{ plan.phase.note }}</p>
                 {% for item in todo %}
-                <a href="{{ item.url }}" class="tq-todo">
-                    <span class="tq-todo-icon text-{{ item.tone }}"><i class="bi {{ item.icon }}"></i></span>
+                <a href="{{ item.url }}" class="tq-todo {% if item.done %}is-done{% endif %}">
+                    <span class="tq-todo-icon text-{% if item.done %}success{% else %}{{ item.tone }}{% endif %}"><i class="bi {% if item.done %}bi-check2-circle{% else %}{{ item.icon }}{% endif %}"></i></span>
                     <span class="flex-grow-1 min-w-0">
                         <span class="d-block fw-semibold text-truncate">{{ item.title }}</span>
                         <span class="d-block small text-dim text-truncate">{{ item.sub }}</span>
                     </span>
+                    {% if item.minutes and not item.done %}<span class="small text-dim text-nowrap">{{ item.minutes }} phút</span>{% endif %}
                     <i class="bi bi-chevron-right text-dim"></i>
                 </a>
                 {% empty %}
-                <p class="text-muted small mb-0">Bạn đã làm hết các bộ luyện tập. Hãy thử một đề thi đủ 200 câu.</p>
+                <p class="text-muted small mb-0">Hôm nay không còn việc nào. Nếu còn sức, hãy thử một đề ghép ngẫu nhiên ở mục Luyện đề.</p>
                 {% endfor %}
             </div>
         </div>

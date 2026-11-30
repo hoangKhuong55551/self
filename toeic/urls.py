@@ -30,7 +30,16 @@ urlpatterns = [
     path('practice/<slug:set_id>/', views.practice, name='practice'),
     path('dictation/<slug:dictation_id>/', views.dictation, name='dictation'),
 
+    path('insights/', views.insights, name='insights'),
+    path('notebook/', views.notebook, name='notebook'),
+    path('drill/', views.drill, name='drill'),
+
+    path('skills/', views.skill_list, name='skills'),
+    path('skills/<slug:skill_id>/', views.skill, name='skill'),
+    path('skills/<slug:skill_id>/practice/', views.skill_practice, name='skill_practice'),
+
     path('tests/', views.test_list, name='tests'),
+    path('tests/new/', views.test_mix, name='test_mix'),
     path('tests/<slug:test_id>/', views.test_take, name='test_take'),
 
     path('attempt/<int:pk>/', views.attempt, name='attempt'),

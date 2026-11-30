@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load core_tags toeic_extras %}
+
+{% block title %}Phân tích điểm yếu TOEIC | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">🎯 Phân tích điểm yếu</h2>
+    <p class="text-muted mb-0 small">Tỉ lệ đúng theo từng Part và từng dạng câu, gộp mọi lần làm bộ luyện và đề thi. Câu bỏ trống không được tính.</p>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Lượt trả lời đã ghi</span>
+        <span class="tq-stat-value">{{ data.answered }}</span>
+        <span class="tq-stat-sub">{% if data.answered %}Trên {{ data.parts|length }} Part{% else %}Làm một bộ luyện để bắt đầu có số liệu{% endif %}</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><a class="tq-stat is-link" href="{% url 'toeic:notebook' %}">
+        <span class="tq-stat-label">Sổ câu sai</span>
+        <span class="tq-stat-value text-danger">{{ data.notebook }}<small> câu</small></span>
+        <span class="tq-stat-sub">{% if data.notebook_due %}{{ data.notebook_due }} câu đến hạn làm lại{% else %}Không có câu nào đến hạn{% endif %} · <span class="text-decoration-underline">xem sổ</span></span>
+    </a></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Reading 100 câu với nhịp hiện tại</span>
+        <span class="tq-stat-value {% if data.projected_over %}text-danger{% endif %}">{% if projected_minutes %}{{ projected_minutes }}<small> phút</small>{% else %}—{% endif %}</span>
+        <span class="tq-stat-sub">{% if not projected_minutes %}Chưa có lần làm nào đo giờ từng câu{% elif data.projected_over %}Vượt giới hạn 75 phút{% else %}Trong giới hạn 75 phút{% endif %}</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Hiệu chỉnh theo đề chính thức</span>
+        <span class="tq-stat-value">{% if offsets %}{{ offsets.listening|add:offsets.reading|signed }}{% else %}—{% endif %}</span>
+        <span class="tq-stat-sub">{% if offsets %}Nghe {{ offsets.listening|signed }} · Đọc {{ offsets.reading|signed }} ({{ offsets.pairs }} cặp đề){% else %}<a href="#calibration">Nhập điểm một đề ETS</a> để hiệu chỉnh{% endif %}</span>
+    </div></div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-primary btn-sm" href="{% url 'toeic:drill' %}?mode=weak"><i class="bi bi-crosshair me-1"></i>Luyện điểm yếu (khoảng 20 câu)</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'toeic:drill' %}?mode=due"><i class="bi bi-arrow-repeat me-1"></i>Làm lại câu sai đến hạn ({{ data.notebook_due }})</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'toeic:notebook' %}"><i class="bi bi-journal-x me-1"></i>Sổ câu sai</a>
+</div>
+
+{% if data.weak %}
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-exclamation-diamond me-2 text-danger"></i>Dạng câu đang mất điểm nhiều nhất</h5></div>
+    <div class="card-body">
+        {% for t in data.weak %}
+        <a class="tq-progress-row" href="{% url 'toeic:drill' %}?mode=tag&amp;part={{ t.part }}&amp;tag={{ t.tag }}">
+            <span class="tq-progress-name">Part {{ t.part }} · {{ t.label }}</span>
+            <span class="tq-progress-bar"><span class="{% if t.percent < 50 %}is-low{% else %}is-mid{% endif %}" style="width: {{ t.percent|css_pct }}%"></span></span>
+            <span class="tq-progress-num">{{ t.right }}/{{ t.answered }} · {{ t.percent }}%</span>
+        </a>
+        {% endfor %}
+        <p class="small text-dim mt-2 mb-0">Chỉ xét dạng câu đã trả lời từ 4 lượt trở lên và đúng dưới 80%. Bấm vào một dòng để luyện riêng dạng đó.</p>
+    </div>
+</div>
+{% endif %}
+
+{% for p in data.parts %}
+<div class="card mb-3" id="part{{ p.part }}">
+    <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <h5 class="mb-0">Part {{ p.part }} · {{ p.title }}</h5>
+        <span class="small text-nowrap">
+            đúng <strong>{{ p.percent }}%</strong> ({{ p.right }}/{{ p.answered }})
+            {% if p.pace and p.pace_target %} · <span class="{% if p.slow %}text-danger fw-semibold{% endif %}">{{ p.pace }} giây/câu</span> <span class="text-dim">(cần ≤ {{ p.pace_target }})</span>{% endif %}
+            {% if p.noted %} · {{ p.noted }} câu trong sổ{% endif %}
+        </span>
+    </div>
+    <div class="card-body">
+        {% for t in p.tags %}
+        <a class="tq-progress-row" href="{% url 'toeic:drill' %}?mode=tag&amp;part={{ p.part }}&amp;tag={{ t.tag }}" title="Luyện riêng dạng câu này">
+            <span class="tq-progress-name">{{ t.label }}</span>
+            <span class="tq-progress-bar"><span class="{% if t.percent < 50 %}is-low{% elif t.percent < 80 %}is-mid{% endif %}" style="width: {{ t.percent|css_pct }}%"></span></span>
+            <span class="tq-progress-num">{{ t.right }}/{{ t.answered }} · {{ t.percent }}%</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% empty %}
+<div class="card mb-4"><div class="card-body text-center text-muted py-5">
+    Chưa có dữ liệu. Làm một bộ luyện <a href="{% url 'toeic:listening' %}">Nghe</a> hoặc <a href="{% url 'toeic:reading' %}">Đọc</a>, hay một <a href="{% url 'toeic:tests' %}">đề thi thử</a>, rồi quay lại đây.
+</div></div>
+{% endfor %}
+
+<div class="card mt-4" id="calibration">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Hiệu chỉnh điểm theo đề chính thức</h5></div>
+    <div class="card-body">
+        <p class="small text-muted">Đề trong ứng dụng là đề tự soạn, điểm quy đổi chỉ là ước tính. Hãy làm một đề ETS chính thức (sách ETS hoặc thi thật) rồi nhập điểm vào đây.
+            Ứng dụng so điểm đó với đề thi thử đủ 200 câu, chế độ thi thật, làm gần ngày đó nhất (trong vòng 45 ngày) và cộng độ lệch vào các điểm ước tính.</p>
+        <form method="post" class="row g-2 align-items-end mb-3">
+            {% csrf_token %}
+            <div class="col-6 col-md-2"><label class="form-label small" for="offDate">Ngày làm</label><input type="date" class="form-control form-control-sm" id="offDate" name="date" value="{{ today|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}" required></div>
+            <div class="col-6 col-md-2"><label class="form-label small" for="offL">Listening</label><input type="number" class="form-control form-control-sm" id="offL" name="listening" min="5" max="495" step="5" required></div>
+            <div class="col-6 col-md-2"><label class="form-label small" for="offR">Reading</label><input type="number" class="form-control form-control-sm" id="offR" name="reading" min="5" max="495" step="5" required></div>
+            <div class="col-6 col-md-4"><label class="form-label small" for="offNote">Ghi chú</label><input type="text" class="form-control form-control-sm" id="offNote" name="note" maxlength="120" placeholder="vd. ETS 2024 Test 3"></div>
+            <div class="col-12 col-md-2"><button class="btn btn-primary btn-sm w-100">Lưu điểm</button></div>
+        </form>
+        {% for o in official %}
+        <form method="post" class="tq-attempt">
+            {% csrf_token %}<input type="hidden" name="delete" value="{{ o.pk }}">
+            <span class="tq-attempt-score is-good">{{ o.total }}</span>
+            <span class="flex-grow-1 min-w-0">
+                <span class="d-block fw-semibold text-truncate">{{ o.note|default:'Đề chính thức' }}</span>
+                <span class="d-block small text-dim">Nghe {{ o.listening }} · Đọc {{ o.reading }} · {{ o.date|date:'d/m/Y' }}</span>
+            </span>
+            <button class="btn btn-sm btn-outline-secondary" title="Xoá" aria-label="Xoá điểm này"><i class="bi bi-trash"></i></button>
+        </form>
+        {% empty %}
+        <p class="small text-dim mb-0">Chưa nhập điểm đề chính thức nào.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
