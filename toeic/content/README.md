@@ -87,6 +87,23 @@ một từ có thể xuất hiện ở nhiều bộ.
 Ngân hàng câu không gắn với bài lý thuyết nào, cùng định dạng `exercises` như trên. Chế độ **Luyện trộn** của mỗi
 chặng lấy ngẫu nhiên 20 câu: tối đa 14 câu từ ngân hàng của chặng đó, phần còn lại từ bài tập của các bài cùng chặng.
 
+## Luyện chuyên sâu — `skills/<kind>-NN.json`
+
+Ba dạng bài cho mức điểm cao: `collocation` (cụm từ đi kèm), `wordfamily` (họ từ / từ loại), `paraphrase`
+(nhận ra cách diễn đạt lại giữa bài nghe/đọc và đáp án).
+
+```json
+{"id": "col-01", "kind": "collocation", "level": 3, "order": 1,
+ "title": "Động từ + giới từ trong văn bản công sở", "summary": "Một câu tóm tắt.",
+ "notes": [{"en": "comply with regulations", "vi": "tuân thủ quy định", "note": "tuỳ chọn: ghi chú cách dùng"}],
+ "exercises": [ ... ]}
+```
+
+- `notes`: bảng tra cứu hiện trước khi làm bài (ít nhất 8 dòng). Với `wordfamily`, `en` liệt kê cả họ từ,
+  ví dụ `compete (v) · competition (n) · competitive (adj) · competitively (adv)`. Với `paraphrase`, `en` có dạng
+  `call off the meeting → cancel the meeting`.
+- `exercises`: cùng định dạng bài tập ngữ pháp (`mcq`, `fill`, `error`, `order`), ít nhất 12 câu.
+
 ## Bộ câu hỏi — luyện Nghe, Đọc và đề thi
 
 `reading/partN/set-NN.json`, `listening/partN/set-NN.json`, `tests/test-NN/partN.json`:
@@ -116,3 +133,21 @@ Câu hỏi: `{"q": "...", "options": [...], "answer": 0, "explain": "...", "tag"
 ```json
 {"id": "d1", "level": 1, "title": "Câu ngắn", "items": [{"text": "The meeting starts at nine.", "vi": "Cuộc họp bắt đầu lúc chín giờ."}]}
 ```
+
+## Âm thanh phần nghe — `static/toeic/audio/*.mp3`
+
+Lời thoại Part 1–4 và các câu chép chính tả được đọc sẵn bằng giọng neural với bốn accent của đề thật (Mỹ, Anh, Úc,
+Canada). Mỗi câu là một file, tên file là mã băm của (giọng, câu); giọng của từng nhóm câu hỏi được chọn cố định theo
+mã nhóm (xem `toeic/audio.py`). Sau khi thêm hoặc sửa nội dung nghe:
+
+    pip install edge-tts
+    python manage.py toeic_audio --prune
+
+Lệnh chỉ sinh các câu còn thiếu và cần kết nối mạng (câu tiếng Anh được gửi tới dịch vụ đọc văn bản của Microsoft
+Edge). Câu nào chưa có file thì trình duyệt tự đọc bằng giọng máy. Khởi động lại server sau khi sinh file.
+
+## Mã câu hỏi
+
+Mỗi group có mã `ref` (`r7-03-g2`, `test-01-p3-g5`) và mỗi câu có mã `qid` (`r7-03-g2-q1`), suy ra từ id của bộ và vị trí
+trong file. Tiến độ từng câu, sổ câu sai và các lượt luyện ghép động lưu theo mã này, nên **đừng chèn group hay câu
+hỏi vào giữa một file đã phát hành** — hãy thêm vào cuối hoặc tạo bộ mới.

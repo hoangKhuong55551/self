@@ -1,0 +1,339 @@
+{
+  "id": "r7-09",
+  "part": 7,
+  "title": "Bộ 9 · Công tác & hội nghị",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Speakers, Northern Packaging Forum\nFrom: Ottilie Brandvold, Programme Office\nDate: 21 February\nSubject: Arrangements for 14–15 March\n\nDear speakers,\n\nWith the Forum three weeks away, here are the practical details. [1]\n\nPresentations should run no longer than 25 minutes, leaving ten minutes for questions. Please upload your slides to the speaker portal by 7 March so that our technicians can check them on the hall's equipment. [2] Speakers who wish to show video should tell us in advance, as audio is not connected in the two smaller rooms by default.\n\nWe have reserved rooms at the Hotel Vasterling, which adjoins the congress centre, for the nights of 13 and 14 March. One night is covered by the Forum for every speaker; a second is covered only for those travelling more than 300 kilometres. [3] To claim travel costs, keep your receipts and submit them through the portal within 30 days of the event. Rail fares are reimbursed in full, air fares up to economy level, and car mileage at the standard rate.\n\nFinally, the speakers' dinner will take place on the evening of the 13th. [4] Places are limited by the size of the venue, so please reply by 28 February if you plan to come.\n\nKind regards,\nOttilie Brandvold"
+        }
+      ],
+      "questions": [
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Files received after that date will have to be loaded by presenters themselves during the coffee breaks.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 1,
+          "tag": "sentence-placement",
+          "explain": "“That date” phải chỉ một hạn chót vừa nêu, và “Files” ứng với “slides”: câu ngay trước [2] là “Please upload your slides to the speaker portal by 7 March”. Câu chèn nêu hậu quả của việc nộp trễ nên đặt ở [2] là hợp lý. Ở [4] cũng có ngày (the 13th) nhưng đó là ngày ăn tối, không liên quan đến “files”."
+        },
+        {
+          "q": "What is suggested about speakers who live less than 300 kilometres from the venue?",
+          "options": [
+            "They are not offered rooms at the Hotel Vasterling",
+            "They cannot claim the cost of rail tickets",
+            "They are expected to present in the smaller rooms",
+            "They would have to pay for a second night themselves"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “One night is covered by the Forum for every speaker; a second is covered only for those travelling more than 300 kilometres.” Suy ra diễn giả ở gần hơn 300 km nếu ở hai đêm thì phải tự trả đêm thứ hai. “They are not offered rooms at the Hotel Vasterling” sai vì mọi diễn giả đều được đài thọ một đêm."
+        },
+        {
+          "q": "What are speakers NOT asked to do?",
+          "options": [
+            "Keep proof of their travel expenses",
+            "Give notice of any video material",
+            "Arrange their own accommodation",
+            "Say whether they will attend a meal"
+          ],
+          "answer": 2,
+          "tag": "not-true",
+          "explain": "Ban tổ chức đã lo chỗ ở: “We have reserved rooms at the Hotel Vasterling”, nên diễn giả không phải tự đặt phòng. Ba việc còn lại đều được yêu cầu: “keep your receipts”, “Speakers who wish to show video should tell us in advance”, và “please reply by 28 February if you plan to come” (bữa tối của diễn giả)."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "**Skerry Air to Serve Tarn Island**\n\nPORT LENNOX (2 May)—Skerry Air will begin flying between Port Lennox and Tarn Island on 1 July, restoring an air link that was lost when Coastline Airways withdrew from the route four years ago. Since then, islanders have depended on a ferry crossing of nearly five hours, which is frequently suspended in winter weather.\n\nThe airline will operate a 48-seat turboprop twice daily in summer and once daily from October to March. One-way fares will start at $79, but residents of Tarn Island who register with the airline will pay a flat $55 under an arrangement subsidised by the regional council.\n\nSkerry Air's commercial director, Fenella Drummond, acknowledged that the previous operator had struggled to fill seats outside the tourist season. \"We are not counting on holidaymakers alone,\" she said. \"The island's fish processors need to move fresh produce quickly, and each flight will set aside space for a tonne of cargo. That is what makes the winter schedule viable.\"\n\nThe island's tourism board welcomed the announcement but urged the airline to consider a later evening departure from Port Lennox, noting that the planned 4:15 P.M. flight leaves too early for travellers connecting from the capital."
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the article mainly about?",
+          "options": [
+            "A revised ferry timetable",
+            "The merger of two regional airlines",
+            "The resumption of an air service",
+            "A rise in the number of visitors to an island"
+          ],
+          "answer": 2,
+          "tag": "main-idea",
+          "explain": "Câu mở đầu nêu ý chính: Skerry Air sẽ bay giữa Port Lennox và Tarn Island, “restoring an air link that was lost” — khôi phục một đường bay đã mất, tức “the resumption of an air service”. Coastline Airways chỉ là hãng đã rút lui trước đây, không sáp nhập với Skerry Air; phà chỉ được nhắc làm bối cảnh."
+        },
+        {
+          "q": "The word \"viable\" in paragraph 3 is closest in meaning to",
+          "options": [
+            "workable",
+            "flexible",
+            "visible",
+            "temporary"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “That is what makes the winter schedule viable”, “viable” nghĩa là khả thi, có thể duy trì được (nhờ có hàng hóa bù cho lượng khách ít), gần nghĩa nhất với “workable”. “Visible” chỉ giống về mặt chữ; “flexible” (linh hoạt) không phải điều bà Drummond muốn nói."
+        },
+        {
+          "q": "What does Ms. Drummond suggest about Coastline Airways?",
+          "options": [
+            "It transported fish for local processors",
+            "It depended largely on seasonal passengers",
+            "It offered islanders a reduced fare",
+            "It flew only during the winter months"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Bà thừa nhận hãng trước “had struggled to fill seats outside the tourist season”, rồi nói “We are not counting on holidaymakers alone” — hàm ý Coastline Airways chủ yếu trông vào khách du lịch theo mùa. Chở hàng cho các cơ sở chế biến cá là kế hoạch của Skerry Air; giá vé ưu đãi cho cư dân cũng là của Skerry Air."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Travel itinerary",
+          "text": "Itinerary prepared by Kestrel Corporate Travel for Dr. Emeka Olatunji (Verdane Agritech)\n\nMon 8 June: Flight KA 402, Halden 07:10 → Marseby 09:25. Car hire: Marseby Airport, compact class, pick-up 10:00 (Routewise Rentals).\nMon 8 – Wed 10 June: Hotel Ostberg, Marseby (2 nights; breakfast included).\nTue 9 June: 09:30 site visit, Lindqvist Seed Cooperative (45 km north of Marseby).\nWed 10 June: Return car by 12:00 at Marseby Central Station. Train IC 77, Marseby 12:40 → Corwen 15:05 (first class; seat reserved).\nWed 10 – Fri 12 June: Corwen Grand (2 nights). AgriFuture Expo, Corwen Exhibition Halls, 11–12 June.\nFri 12 June: Flight KA 519, Corwen 18:30 → Halden 20:15.\n\nNotes: Train tickets are non-refundable but may be exchanged for a later service on the same day for a $15 fee. A car returned to a location other than the pick-up point incurs a one-way charge of $40 (included in your quote)."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Josefina Lund, Kestrel Corporate Travel\nFrom: Emeka Olatunji\nDate: 3 June\nSubject: Changes to itinerary\n\nDear Josefina,\n\nThanks for the itinerary. A few adjustments, please.\n\nThe cooperative has asked to push our meeting back to the morning of Wednesday the 10th, as their director is away on Tuesday. I had hoped to keep the same train, but realistically I won't be back in Marseby before 2 P.M., so please move me to a mid-afternoon departure. I'll use the free Tuesday to meet a supplier in town, so there is no change to the hotel.\n\nAlso, my colleague Ms. Hartmann will now join me, for the Expo only. She will make her own way to Corwen on the 10th; could you book her into the same hotel as me for those nights and onto my return flight?\n\nFinally, the car: two of the cooperative's agronomists will be riding with me from Marseby on Wednesday, and with our equipment a compact will be tight. Please upgrade to a mid-size.\n\nBest,\nEmeka"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What will most likely happen to Dr. Olatunji's train ticket?",
+          "options": [
+            "It will be exchanged for a small charge",
+            "It will be refunded in full",
+            "It will be used as originally booked",
+            "It will be passed on to Ms. Hartmann"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "E-mail: ông không kịp chuyến 12:40 nên nhờ “move me to a mid-afternoon departure” trong cùng ngày thứ Tư. Ghi chú trong lịch trình: vé tàu “non-refundable but may be exchanged for a later service on the same day for a $15 fee”. Vậy vé sẽ được đổi và mất 15 đô. “It will be refunded in full” trái với “non-refundable”."
+        },
+        {
+          "q": "On what date will Ms. Hartmann most likely travel to Halden?",
+          "options": [
+            "9 June",
+            "10 June",
+            "11 June",
+            "12 June"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail nhờ đặt cho cô Hartmann “onto my return flight”. Lịch trình cho thấy chuyến về của ông Olatunji là “Fri 12 June: Flight KA 519, Corwen 18:30 → Halden 20:15”. “10 June” là ngày cô đến Corwen, không phải ngày về Halden."
+        },
+        {
+          "q": "What else will most likely have to be changed, although Dr. Olatunji does not mention it?",
+          "options": [
+            "The dates of his stay at the Hotel Ostberg",
+            "The flight from Halden to Marseby",
+            "The time by which the hire car is to be returned",
+            "The dates of the AgriFuture Expo"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Lịch gốc yêu cầu “Return car by 12:00” ngày thứ Tư, nhưng nay ông dùng xe đi hợp tác xã sáng thứ Tư và “won't be back in Marseby before 2 P.M.”, nên giờ trả xe buộc phải lùi lại. Khách sạn Ostberg thì ông nói rõ “there is no change to the hotel”; ngày diễn ra hội chợ không do ông quyết định."
+        },
+        {
+          "q": "Why has the site visit been rescheduled?",
+          "options": [
+            "Dr. Olatunji has to meet a supplier",
+            "A senior person at the cooperative is unavailable on the original day",
+            "The hire car could not be collected in time",
+            "Ms. Hartmann wishes to take part"
+          ],
+          "answer": 1,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “The cooperative has asked to push our meeting back... as their director is away on Tuesday.” Giám đốc hợp tác xã vắng mặt vào thứ Ba. Gặp nhà cung cấp chỉ là việc ông tranh thủ làm vào ngày thứ Ba trống lịch — đó là kết quả chứ không phải nguyên nhân. Cô Hartmann chỉ tham gia “for the Expo only”."
+        },
+        {
+          "q": "What is indicated about the hire car in the itinerary?",
+          "options": [
+            "It is to be dropped off at a different place from where it is collected",
+            "It comes with a driver",
+            "It was booked as a mid-size vehicle",
+            "It will be used to travel to Corwen"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Lịch trình: nhận xe ở “Marseby Airport” nhưng trả “at Marseby Central Station”, kèm ghi chú về “a one-way charge of $40” cho xe trả khác nơi nhận. “It was booked as a mid-size vehicle” sai vì xe ban đầu là “compact class”; còn chặng đến Corwen đi bằng tàu IC 77."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "**The Calloway Hotel, Riverton: Meeting Packages**\n\n**Half-Day** (up to 4 hours): $38 per person. Room hire, projector, one refreshment break.\n**Full-Day** (up to 9 hours): $62 per person. Room hire, projector, two refreshment breaks, buffet lunch.\n**Full-Day Plus:** $78 per person. As Full-Day, with a three-course seated lunch in the Terrace Restaurant and reserved parking.\n\n**Rooms:** Birch (up to 12 people), Linden (up to 30), Sycamore (up to 80).\nMinimum numbers: 8 for Birch, 15 for Linden, 40 for Sycamore. Groups below the minimum are charged at the minimum.\n\nGroups booking overnight rooms for ten or more delegates receive 10% off the package price.\n\nFinal numbers must be confirmed five working days in advance; reductions after that point cannot be credited."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: events@callowayhotel.example\nFrom: Thandiwe Mokoena, Aldous Reinsurance\nDate: 2 September\nSubject: Meeting on 18 September\n\nHello,\n\nWe would like to hold our regional sales review at the Calloway on Thursday, 18 September. I expect 26 people, and we will run from 8:30 A.M. to 5:00 P.M.\n\nA buffet is fine; our people prefer not to linger over lunch. We do, however, need parking for three directors who will be driving from head office. Can that be added separately?\n\nFourteen delegates will arrive the evening before and will need single rooms for one night.\n\nPlease send me a quotation.\n\nThandiwe Mokoena\nSales Operations Manager"
+        },
+        {
+          "kind": "invoice",
+          "title": "Invoice",
+          "text": "The Calloway Hotel: Invoice 2291\n\nClient: Aldous Reinsurance\nEvent date: 18 September\n\nFull-Day package, 26 delegates × $62: $1,612.00\nGroup discount (10%): –$161.20\nParking, 3 spaces × $12: $36.00\nAccommodation, 14 single rooms × 1 night × $135: $1,890.00\n\nTotal: $3,376.80\n\nNote: Final numbers confirmed 10 September: 26. Attended on the day: 23."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which room was most likely assigned to the Aldous Reinsurance meeting?",
+          "options": [
+            "Birch",
+            "Linden",
+            "Sycamore",
+            "The Terrace Restaurant"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: “I expect 26 people”. Trang web: Birch chỉ chứa “up to 12”, Linden “up to 30” với tối thiểu 15, còn Sycamore có mức tối thiểu 40 người. Nhóm 26 người vừa với Linden. “Sycamore” là bẫy vì đủ chỗ nhưng sẽ bị tính theo mức tối thiểu 40, trong khi hóa đơn chỉ tính 26 người."
+        },
+        {
+          "q": "Why did Aldous Reinsurance receive a discount?",
+          "options": [
+            "It confirmed its numbers ahead of the deadline",
+            "It held the meeting on a weekday",
+            "It chose a buffet instead of a seated lunch",
+            "It reserved overnight rooms for at least ten people"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Trang web: “Groups booking overnight rooms for ten or more delegates receive 10% off the package price.” E-mail và hóa đơn cho thấy công ty đặt “14 single rooms”, nên được giảm 10%. Chọn buffet chỉ khiến gói rẻ hơn (Full-Day thay vì Full-Day Plus) chứ không phải lý do của dòng “Group discount”."
+        },
+        {
+          "q": "What is suggested about the three delegates who did not attend?",
+          "options": [
+            "Their absence became known too late to reduce the bill",
+            "They were the directors travelling from head office",
+            "They stayed at the hotel the night before",
+            "They were credited on a later invoice"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Hóa đơn ghi “Final numbers confirmed 10 September: 26. Attended on the day: 23” nhưng vẫn tính đủ 26 người. Trang web giải thích: sau hạn xác nhận, “reductions after that point cannot be credited”. Vậy việc vắng mặt xảy ra sau khi đã chốt số lượng. Không có căn cứ nào cho thấy ba người vắng chính là ba giám đốc: hóa đơn vẫn tính ba chỗ đỗ xe nhưng không nói ai vắng."
+        },
+        {
+          "q": "Why does Ms. Mokoena consider a buffet acceptable?",
+          "options": [
+            "The Terrace Restaurant is fully booked",
+            "Her budget does not allow a seated meal",
+            "Her colleagues do not want to spend long over lunch",
+            "Some delegates will leave before noon"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “A buffet is fine; our people prefer not to linger over lunch.” “Linger” nghĩa là nán lại lâu, nên ý cô là đồng nghiệp muốn ăn trưa nhanh. Cô không hề nhắc tới ngân sách hay việc nhà hàng kín chỗ."
+        },
+        {
+          "q": "What is NOT included in the Full-Day package?",
+          "options": [
+            "Use of a projector",
+            "Two refreshment breaks",
+            "A buffet lunch",
+            "Reserved parking"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Gói Full-Day gồm “Room hire, projector, two refreshment breaks, buffet lunch”. “Reserved parking” chỉ có ở gói Full-Day Plus, và chính vì vậy Aldous Reinsurance phải trả riêng “Parking, 3 spaces × $12” trên hóa đơn."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertisement",
+          "text": "**Fjordline Small-Group Tours: \"Coast & Highlands\" (6 days)**\n\nAutumn departures: 6 September, 20 September, 4 October, 18 October\n\nPrice: $1,640 per person sharing a twin room; single supplement $280. Maximum 14 travellers.\n\nIncluded: five nights in family-run inns, all breakfasts and three dinners, coach transport, guided walks, and entry to Dunmarrow Castle.\nNot included: lunches; the optional boat excursion on Day 4 ($65, weather permitting).\n\nBook 60 days or more before departure and save $120 per person. Travellers who have toured with us before receive a further 5% loyalty reduction.\n\nGuaranteed departures: unlike many operators, we run every tour regardless of numbers."
+        },
+        {
+          "kind": "review",
+          "title": "Customer review",
+          "text": "\"Coast & Highlands\": four stars out of five\nReviewed by Ignatius Fairweather | Travelled in October\n\nThis was my third Fjordline trip, and I booked in June, as soon as the dates appeared. There were only six of us, which made it feel like travelling with friends. Our guide, Sorcha, knew every path and seemed to be related to half the innkeepers. The inns were simple but spotless, and the dinners, particularly at the harbour inn on the second night, were outstanding.\n\nTwo disappointments. The boat excursion was cancelled owing to high winds, which nobody can help, but we were not told until we were standing on the quay, having skipped the morning's walk to be there. And the coach's heating failed on the last day, making for a chilly three-hour drive back.\n\nI was travelling alone and paid the supplement willingly, but at one inn my \"single\" was plainly a storeroom with a bed in it. I would go again, but I would like these things looked at."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Ignatius Fairweather\nFrom: Mairead Lindahl, Customer Care, Fjordline Tours\nDate: 3 November\nSubject: Your review of the 18 October departure\n\nDear Mr. Fairweather,\n\nThank you for your candid review. I have spoken to Sorcha, who confirms that the harbour master's notice came later than usual that morning. Nonetheless, we should have kept the walk available, and from next season the guide will run it whenever the boat is in doubt. As the excursion did not take place, the $65 has been returned to your card.\n\nThe coach has since been repaired.\n\nAs for your room at the Ferryman's Rest, I agree that it is not what the supplement is meant to buy. We have refunded half of the single supplement and have told the inn that the room in question is not to be given to our guests again.\n\nI hope we will see you on a fourth tour. Mention this e-mail when booking, and I will make sure you have a room with a view.\n\nYours sincerely,\nMairead Lindahl"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Which price reductions did Mr. Fairweather most likely qualify for when he booked?",
+          "options": [
+            "Neither of the advertised reductions",
+            "The early-booking saving only",
+            "The loyalty reduction only",
+            "Both the early-booking saving and the loyalty reduction"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Bài đánh giá: “This was my third Fjordline trip, and I booked in June”, cho chuyến khởi hành ngày 18 tháng 10. Quảng cáo: đặt “60 days or more before departure” được giảm 120 đô, và “Travellers who have toured with us before receive a further 5% loyalty reduction”. Tháng 6 cách tháng 10 hơn 60 ngày và ông là khách cũ, nên đủ điều kiện cho cả hai."
+        },
+        {
+          "q": "How much was Mr. Fairweather refunded in connection with his room?",
+          "options": [
+            "$65",
+            "$120",
+            "$140",
+            "$280"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “We have refunded half of the single supplement”. Quảng cáo: “single supplement $280”. Một nửa của 280 là 140 đô. “$65” là khoản hoàn cho chuyến đi thuyền bị hủy, không liên quan đến phòng; “$280” là toàn bộ phụ phí chứ không phải một nửa."
+        },
+        {
+          "q": "What is implied about the Ferryman's Rest?",
+          "options": [
+            "Fjordline will continue to send guests there",
+            "It served the dinner Mr. Fairweather praised most",
+            "It has been dropped from the tour",
+            "It has agreed to refurbish all of its rooms"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Bà Lindahl viết rằng đã báo nhà trọ “the room in question is not to be given to our guests again” — chỉ riêng căn phòng đó không được dùng nữa, nghĩa là khách của Fjordline vẫn tiếp tục ở nhà trọ này. Bữa tối được khen là ở “the harbour inn on the second night”, và bài không nói đó là Ferryman's Rest."
+        },
+        {
+          "q": "In the review, the word \"plainly\" in paragraph 3 is closest in meaning to",
+          "options": [
+            "modestly",
+            "obviously",
+            "honestly",
+            "cheaply"
+          ],
+          "answer": 1,
+          "tag": "vocabulary",
+          "explain": "Trong câu “my \"single\" was plainly a storeroom with a bed in it”, “plainly” nghĩa là rõ ràng, hiển nhiên, gần nghĩa nhất với “obviously”. “Modestly” là bẫy vì “plain” còn có nghĩa giản dị, đơn sơ, nhưng ở đây trạng từ bổ nghĩa cho cả nhận định chứ không tả cách bài trí."
+        },
+        {
+          "q": "According to the e-mail, what will Fjordline do differently next season?",
+          "options": [
+            "Hire a different coach company",
+            "Include the boat excursion in the tour price",
+            "Offer a walk whenever the boat trip is uncertain",
+            "Stop charging a single supplement"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “from next season the guide will run it whenever the boat is in doubt” — “it” chỉ “the walk” ở vế trước. Tức là buổi đi bộ vẫn được tổ chức mỗi khi chuyến thuyền chưa chắc chắn. Về xe khách, bà chỉ nói “The coach has since been repaired”, không nói đổi công ty."
+        }
+      ]
+    }
+  ]
+}

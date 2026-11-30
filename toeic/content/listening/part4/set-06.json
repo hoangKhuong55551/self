@@ -1,0 +1,175 @@
+{
+  "id": "l4-06",
+  "part": 4,
+  "title": "Bộ 6 · Suy luận & hàm ý",
+  "groups": [
+    {
+      "title": "Tin nhắn thoại: tủ quầy cà phê bị chậm",
+      "audio": [
+        {"s": "W", "text": "Hello, Mr. Navarro. This is Petra Lindholm from Ashby Home Interiors, calling about the cabinets for your café."},
+        {"s": "W", "text": "I've just spoken with our workshop, and I'm afraid the oak panels we ordered arrived with water damage. We've sent them back, but the replacements won't reach us until the twenty-third. I know you were hoping to reopen on the twentieth."},
+        {"s": "W", "text": "One possibility would be to install the counters and shelving next week as planned, so you could at least serve customers, and fit the cabinet doors afterward. It wouldn't look finished, but it would be usable."},
+        {"s": "W", "text": "I'll be in the workshop until five today. Please call me back on my mobile so we can decide how to proceed."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the speaker calling?",
+          "options": ["To confirm a reopening date", "To explain a setback in a project", "To request payment for some panels", "To invite the listener to a workshop"],
+          "answer": 1,
+          "explain": "Bà gọi về bộ tủ cho quán cà phê và báo tin xấu: ván gỗ sồi bị hỏng, hàng thay thế “won't reach us until the twenty-third” – tức công việc bị chậm = “a setback in a project”. Bẫy: “to confirm a reopening date” – ngày hai mươi là ngày chủ quán mong mở lại, và cuộc gọi cho biết ngày đó đang bị đe dọa chứ không xác nhận; “workshop” ở đây là xưởng mộc, không phải buổi hội thảo.",
+          "tag": "gist"
+        },
+        {
+          "q": "According to the speaker, what was wrong with some materials?",
+          "options": ["They were the wrong type of wood", "They were sent to the café by mistake", "They were out of stock", "They were delivered in poor condition"],
+          "answer": 3,
+          "explain": "“…the oak panels we ordered arrived with water damage.” Ván đến nơi đã bị hư do nước = “delivered in poor condition”. Bẫy: “the wrong type of wood” bám vào “oak” – gỗ đúng loại, chỉ bị hỏng; “sent to the café by mistake” lặp từ “café” và “sent”, nhưng thứ được gửi đi là ván hỏng trả lại nhà cung cấp (“We've sent them back”).",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker mean when she says, \"It wouldn't look finished, but it would be usable\"?",
+          "options": ["She is admitting a weakness in her own suggestion", "She is criticizing the quality of the workshop's work", "She recommends leaving off the cabinet doors permanently", "She thinks the café should stay closed for now"],
+          "answer": 0,
+          "explain": "Bà vừa đề xuất lắp quầy và kệ trước, cánh tủ lắp sau. Câu này thừa nhận điểm yếu của phương án đó (trông chưa hoàn thiện) nhưng nêu lợi ích bù lại (quán vẫn dùng được, “you could at least serve customers”). Bẫy: “the café should stay closed” ngược hẳn mục đích đề xuất; “leaving off the cabinet doors permanently” sai vì cánh tủ sẽ được lắp “afterward”.",
+          "tag": "intention"
+        }
+      ]
+    },
+    {
+      "title": "Thông báo ở ga: tàu nhanh bị trễ",
+      "audio": [
+        {"s": "M", "text": "Attention, passengers waiting for the nine forty express service to Glenmore. Because of a signal fault near Ashford Junction, this train is currently running approximately thirty-five minutes behind schedule."},
+        {"s": "M", "text": "Passengers traveling only as far as Milbury may wish to take the local service leaving from platform six in four minutes. Please note that the local train stops at every station and does not have a dining car."},
+        {"s": "M", "text": "If you hold a reserved-seat ticket for the express, it will remain valid on the delayed train, but seat numbers cannot be guaranteed on the local service."},
+        {"s": "M", "text": "Station staff in yellow vests are on the platform to assist you. We apologize for the inconvenience and thank you for your patience."}
+      ],
+      "questions": [
+        {
+          "q": "What has caused the delay?",
+          "options": ["A shortage of station staff", "Severe weather near a junction", "A technical problem on the line", "An overcrowded platform"],
+          "answer": 2,
+          "explain": "“Because of a signal fault near Ashford Junction…” “Signal fault” = lỗi tín hiệu đường sắt = “a technical problem on the line”. Bẫy: “severe weather near a junction” lặp từ “junction” nhưng không hề nhắc thời tiết; nhân viên nhà ga vẫn có mặt đầy đủ trên sân ga để hỗ trợ.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply about passengers going to Milbury?",
+          "options": ["They could get there sooner by switching trains", "They must buy a new ticket", "They will keep their reserved seats on the local train", "They should wait in the dining car"],
+          "answer": 0,
+          "explain": "Tàu nhanh trễ khoảng ba mươi lăm phút, còn tàu thường “leaving from platform six in four minutes”. Việc gợi ý riêng cho khách chỉ đi tới Milbury cho thấy với họ, đổi sang tàu thường sẽ tới nơi sớm hơn là ngồi chờ. Bẫy: “keep their reserved seats on the local train” ngược với “seat numbers cannot be guaranteed on the local service”; tàu thường không có toa ăn.",
+          "tag": "inference"
+        },
+        {
+          "q": "According to the speaker, how can listeners recognize station staff?",
+          "options": ["By their name badges", "By the signs they are holding", "By their position at platform six", "By the color of their clothing"],
+          "answer": 3,
+          "explain": "“Station staff in yellow vests are on the platform to assist you.” Áo ghi lê màu vàng = nhận ra qua “the color of their clothing”. Bẫy: “their position at platform six” – sân ga số sáu là nơi tàu thường khởi hành; nhân viên chỉ được nói là có mặt “on the platform”.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Trích cuộc họp: điểm hài lòng của khách hàng",
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Customer Satisfaction — Third Quarter",
+          "text": "Branch | Rating (out of 5)\nHarbor Road | 4.6\nMidtown | 4.1\nEastfield | 3.4\nUniversity | 4.4"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Let's move on to the customer satisfaction scores for the third quarter. As you can see, three of our four branches scored above four out of five, which is encouraging."},
+        {"s": "W", "text": "I'd especially like to congratulate the team at our highest-rated branch. Their manager introduced a callback system in July, and the results speak for themselves."},
+        {"s": "W", "text": "The branch with the lowest rating is a different story. Most of the complaints there were about waiting times at lunch, and frankly, that's not the staff's fault. That location has had two unfilled positions since spring. So I've approved the budget to hire for both."},
+        {"s": "W", "text": "I'm going to pass around the job descriptions now. Please take a look and tell me if anything's missing."}
+      ],
+      "questions": [
+        {
+          "q": "Look at the graphic. Which branch introduced a callback system?",
+          "options": ["Harbor Road", "Midtown", "Eastfield", "University"],
+          "answer": 0,
+          "explain": "Người nói khen “the team at our highest-rated branch” và cho biết “Their manager introduced a callback system in July”. Theo bảng, chi nhánh điểm cao nhất là Harbor Road (4.6). Bẫy: “Eastfield” là chi nhánh điểm thấp nhất, được nhắc ngay sau đó với chuyện thiếu người; “University” (4.4) chỉ đứng thứ hai.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What does the speaker mean when she says, \"that's not the staff's fault\"?",
+          "options": ["The complaints about one branch were inaccurate", "The employees should apologize to customers", "A low score has a cause beyond the employees' control", "The lunch menu needs to be changed"],
+          "answer": 2,
+          "explain": "Câu tiếp theo giải thích ngay: “That location has had two unfilled positions since spring.” Khách phải chờ lâu vào giờ trưa vì chi nhánh thiếu hai người, không phải vì nhân viên làm kém – nguyên nhân nằm ngoài tầm của họ, nên bà duyệt ngân sách tuyển thêm. Bẫy: “the complaints… were inaccurate” – bà không phủ nhận lời phàn nàn, chỉ nói ai không đáng bị trách; “lunch menu” mượn từ “lunch”.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will the speaker do next?",
+          "options": ["Interview two candidates", "Distribute some documents", "Visit the lowest-rated branch", "Announce the fourth-quarter scores"],
+          "answer": 1,
+          "explain": "“I'm going to pass around the job descriptions now.” “Pass around” = phát cho mọi người chuyền tay; bản mô tả công việc = “some documents”. Bẫy: “interview two candidates” bám vào hai vị trí còn trống, nhưng mới duyệt ngân sách, chưa có ứng viên nào để phỏng vấn.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Quảng cáo ứng dụng kế toán",
+      "audio": [
+        {"s": "M", "text": "Is your small business still keeping track of invoices by hand? Then it's time to try Ledgerline, the accounting app designed for people who aren't accountants."},
+        {"s": "M", "text": "Ledgerline connects to your bank account, sorts your expenses automatically, and reminds your customers when a payment is overdue, so you don't have to make those awkward phone calls."},
+        {"s": "M", "text": "Unlike other programs, there's nothing to install and no long-term contract. You pay month by month and can stop whenever you like. More than thirty thousand shop owners, freelancers, and tradespeople already use it."},
+        {"s": "M", "text": "Not sure it's right for you? Visit ledgerline dot com before the end of March and use it free for sixty days. You won't even be asked for a credit card."}
+      ],
+      "questions": [
+        {
+          "q": "Who is the advertisement intended for?",
+          "options": ["Professional accountants", "Bank employees", "Software developers", "People who run their own companies"],
+          "answer": 3,
+          "explain": "“Is your small business still keeping track of invoices by hand?” và “shop owners, freelancers, and tradespeople” – đối tượng là người tự kinh doanh nhỏ = “people who run their own companies”. Bẫy: “professional accountants” lặp từ “accountants”, nhưng quảng cáo nói rõ ứng dụng dành cho “people who aren't accountants”.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply about other accounting programs?",
+          "options": ["They cannot connect to bank accounts", "They may tie users to a lengthy agreement", "They are free for sixty days", "They are used by thirty thousand people"],
+          "answer": 1,
+          "explain": "“Unlike other programs, there's nothing to install and no long-term contract.” “Unlike” đặt Ledgerline đối lập với các phần mềm khác: Ledgerline không ràng buộc hợp đồng dài hạn, vậy ngầm hiểu các phần mềm kia thường có = “may tie users to a lengthy agreement”. Bẫy: “free for sixty days” và “thirty thousand people” đều là thông tin về chính Ledgerline, không phải về sản phẩm khác.",
+          "tag": "inference"
+        },
+        {
+          "q": "What are listeners encouraged to do before the end of March?",
+          "options": ["Enter their credit card details", "Sign a monthly contract", "Begin a trial period at no cost", "Install an updated version"],
+          "answer": 2,
+          "explain": "“Visit ledgerline dot com before the end of March and use it free for sixty days.” Dùng miễn phí sáu mươi ngày = “begin a trial period at no cost”. Bẫy: “enter their credit card details” – quảng cáo nói ngược lại: “You won't even be asked for a credit card”; “install” cũng sai vì “there's nothing to install”.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Hướng dẫn tham quan xưởng sô-cô-la",
+      "audio": [
+        {"s": "W", "text": "Welcome to the Dunmore Chocolate Works. I'm Farah, and I'll be showing you around this morning. Before we go in, a couple of things."},
+        {"s": "W", "text": "You'll each need to put on one of these hair nets and a white coat. I know, they're not very flattering, but food-safety inspectors don't make exceptions, and neither do we."},
+        {"s": "W", "text": "Photography is fine in the roasting hall but not in the molding room, where some of our equipment is still awaiting a patent."},
+        {"s": "W", "text": "The tour lasts about fifty minutes and finishes in the tasting room, which, in my experience, is the part nobody complains about. If you have any nut allergies, please tell me now rather than later."},
+        {"s": "W", "text": "All right, coats are on the rack to your left. Let's get dressed."}
+      ],
+      "questions": [
+        {
+          "q": "What does the speaker mean when she says, \"food-safety inspectors don't make exceptions, and neither do we\"?",
+          "options": ["An inspection is taking place today", "Some visitors will not be allowed inside", "The clothing requirement applies to every visitor", "Visitors may not eat anything during the tour"],
+          "answer": 2,
+          "explain": "Bà vừa yêu cầu mỗi người đội lưới trùm tóc và mặc áo khoác trắng, rồi thừa nhận chúng không đẹp (“not very flattering”). Câu này chặn trước mọi lời xin miễn: thanh tra an toàn thực phẩm không châm chước cho ai, nhà máy cũng vậy – ai cũng phải mặc. Bẫy: “an inspection is taking place today” bám vào từ “inspectors”, nhưng họ chỉ được nhắc tới như lý do của quy định; khách còn được nếm thử ở cuối chuyến tham quan.",
+          "tag": "intention"
+        },
+        {
+          "q": "What is implied about the molding room?",
+          "options": ["It is closed for an inspection", "It is where the tour ends", "It is the oldest part of the factory", "It contains machinery the company wants to keep confidential"],
+          "answer": 3,
+          "explain": "Không được chụp ảnh trong phòng đổ khuôn, “where some of our equipment is still awaiting a patent” – thiết bị chưa được cấp bằng sáng chế nên công ty không muốn hình ảnh lọt ra ngoài = máy móc cần giữ kín. Bẫy: “where the tour ends” – nơi kết thúc là “the tasting room”; phòng đổ khuôn vẫn mở cho khách vào xem, chỉ cấm chụp ảnh.",
+          "tag": "inference"
+        },
+        {
+          "q": "What will the listeners most likely do next?",
+          "options": ["Taste some samples", "Put on protective clothing", "Take photographs of the roasting hall", "Fill out an allergy form"],
+          "answer": 1,
+          "explain": "“All right, coats are on the rack to your left. Let's get dressed.” Khách sẽ mặc áo khoác và đội lưới trùm tóc = “put on protective clothing”. Bẫy: “taste some samples” – phòng nếm thử là điểm cuối, sau khoảng năm mươi phút; “fill out an allergy form” – bà chỉ bảo ai dị ứng các loại hạt thì nói trực tiếp với bà, không có mẫu đơn nào.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

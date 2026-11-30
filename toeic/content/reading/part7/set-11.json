@@ -1,0 +1,339 @@
+{
+  "id": "r7-11",
+  "part": 7,
+  "title": "Bộ 11 · Sản xuất & chuỗi cung ứng",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Greta Albrecht, Purchasing, Dunmore Bicycle Works\nFrom: Evander Tsoukalas, Account Manager, Halcyon Alloys\nDate: 5 May\nSubject: Order HA-3318 (aluminium tubing)\n\nDear Ms. Albrecht,\n\nI am writing about your order for 4,000 metres of 7005-grade tubing, due to leave our plant on 12 May. [1] A fault in our extrusion press last week halted production for four days, and although the press is running again, we are still working through a backlog.\n\nAs matters stand, we can ship 2,500 metres on the original date and the balance on 26 May. [2] Alternatively, if it is more useful to you to receive the whole order at once, we can dispatch everything together on 22 May. Please let me know by Thursday which you prefer.\n\nI recognise that this disrupts your own schedule. [3] By way of apology, we will pay the freight for whichever option you choose and will apply a 4 percent reduction to the invoice.\n\nWe have since arranged for a second press at our Varna plant to be kept on standby, so I am confident that this will not recur. [4]\n\nSincerely,\nEvander Tsoukalas"
+        }
+      ],
+      "questions": [
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"I regret to say that we will be unable to meet that date in full.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 0,
+          "tag": "sentence-placement",
+          "explain": "“That date” phải chỉ một ngày vừa được nêu: “due to leave our plant on 12 May”. Câu chèn báo tin xấu, và câu ngay sau [1] giải thích nguyên nhân (“A fault in our extrusion press...”). Cụm “in full” cũng báo trước phương án giao một phần ở đoạn kế tiếp. Ở [2], “that date” sẽ chỉ ngày 26 tháng 5 — ngày giao bù, không phải ngày bị lỡ."
+        },
+        {
+          "q": "What is suggested about the option of two separate shipments?",
+          "options": [
+            "It would cost Dunmore Bicycle Works more in freight",
+            "It would earn a larger price reduction",
+            "It would complete the order later than a single shipment would",
+            "It would require the use of the Varna plant"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Giao hai đợt thì phần còn lại đến ngày “26 May” mới gửi, còn giao một lần thì “dispatch everything together on 22 May”. So sánh hai ngày cho thấy phương án chia đôi hoàn tất đơn hàng muộn hơn bốn ngày, dù một phần hàng đến sớm. Phí vận chuyển và mức giảm 4% đều như nhau “for whichever option you choose”."
+        },
+        {
+          "q": "The word \"recur\" in paragraph 4 is closest in meaning to",
+          "options": [
+            "be noticed",
+            "get worse",
+            "be put right",
+            "happen again"
+          ],
+          "answer": 3,
+          "tag": "vocabulary",
+          "explain": "Trong câu “I am confident that this will not recur”, “recur” nghĩa là tái diễn, xảy ra lần nữa; việc có máy ép dự phòng ở Varna là để sự cố không lặp lại. “Be put right” (được khắc phục) là bẫy vì nghe hợp chủ đề sửa máy, nhưng đặt vào câu sẽ thành “sẽ không được khắc phục”, trái hẳn ý người viết."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Benedikt Larsen (6:48 A.M.): Line 2's labeller is jamming again, every fortieth bottle or so. I've slowed the line to 80 percent to cope.\nMarisol Echeverría (6:50 A.M.): We have the Castellan order of 60,000 units due out by Friday. At 80 percent we won't make it without overtime.\nAroha Tane (6:52 A.M.): It's the glue applicator. I can swap it in about ninety minutes, but the line has to be fully stopped.\nMarisol Echeverría (6:53 A.M.): So it's ninety minutes now or limping along all week?\nBenedikt Larsen (6:54 A.M.): I'd take the stop. We lose less in the end, and the night shift won't inherit the problem.\nMarisol Echeverría (6:56 A.M.): Agreed. Aroha, is the part in stock?\nAroha Tane (6:57 A.M.): One left on the shelf. I'll order another today so we have a spare.\nMarisol Echeverría (6:58 A.M.): Good. Benedikt, move your crew to Line 4 packing while Line 2 is down. They're two people short there.\nBenedikt Larsen (6:59 A.M.): Will do. Stopping at 7:15."
+        }
+      ],
+      "questions": [
+        {
+          "q": "At 6:54 A.M., what does Mr. Larsen most likely mean when he writes, \"I'd take the stop\"?",
+          "options": [
+            "He would like to end his shift early",
+            "He favours shutting the line down now for the repair",
+            "He would rather keep running at reduced speed",
+            "He wants the Castellan order to be postponed"
+          ],
+          "answer": 1,
+          "tag": "intention",
+          "explain": "Bà Echeverría vừa nêu hai lựa chọn: “ninety minutes now or limping along all week?” — dừng 90 phút để thay bộ phận hay chạy ì ạch cả tuần. Ông Larsen chọn dừng máy, và giải thích “We lose less in the end”. “He would rather keep running at reduced speed” chính là lựa chọn ông bác bỏ."
+        },
+        {
+          "q": "What will Mr. Larsen's crew most likely do after 7:15?",
+          "options": [
+            "Help a team that is understaffed",
+            "Assist Ms. Tane with the replacement",
+            "Wait for the night shift to arrive",
+            "Apply labels to bottles by hand"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Bà Echeverría yêu cầu: “move your crew to Line 4 packing while Line 2 is down. They're two people short there”, và ông Larsen đáp “Will do. Stopping at 7:15.” Vậy sau khi dừng máy, tổ của ông sang hỗ trợ dây chuyền 4 đang thiếu người. Việc thay bộ phận do bà Tane tự làm (“I can swap it”), không ai nói cần tổ sản xuất phụ giúp."
+        },
+        {
+          "q": "What does Ms. Tane say she will do today?",
+          "options": [
+            "Inspect the equipment on Line 4",
+            "Arrange overtime for her team",
+            "Order a part to keep in reserve",
+            "Slow Line 2 down further"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “One left on the shelf. I'll order another today so we have a spare.” Bà sẽ đặt thêm một bộ phận để dự phòng sau khi dùng cái cuối cùng trong kho. Làm thêm giờ là điều bà Echeverría lo ngại nếu máy cứ chạy 80%, không phải việc bà Tane sắp xếp."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "**Verrano Ceramics to Build Second Kiln Hall**\n\nTALLOW CREEK—Tile maker Verrano Ceramics will invest $18 million in a second kiln hall at its Tallow Creek works, the company said on Monday. The expansion, which will raise annual output from 6 million to 9.5 million square metres, is expected to be complete in the spring of next year and to create about 70 jobs. The new kilns will run on a blend of natural gas and hydrogen, which the firm says will cut fuel emissions per tile by roughly a third.\n\nChief operating officer Lavinia Brooke said demand from commercial builders had outstripped the plant's capacity for two years running, obliging the firm to turn away several large contracts. \"We would rather build than keep saying no,\" she said.\n\nVerrano also confirmed that it would discontinue its Heritage range of hand-glazed tiles at the end of this year, citing the difficulty of recruiting skilled glazers. The decision has disappointed restoration specialists, for whom the range has long been a staple.\n\nRecruitment for the new hall will begin in January, with priority given to applicants living in Tallow Creek and neighbouring districts. Kiln operators will receive twelve weeks of paid training."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Samuel Idowu, Sales Manager, Verrano Ceramics\nFrom: Cormac Abernethy, Abernethy & Daughters Restoration\nDate: 14 September\nSubject: Heritage range\n\nDear Mr. Idowu,\n\nI read in Monday's Courier of your plans for Tallow Creek and offer my congratulations. I write, however, about the other announcement.\n\nMy firm has specified Heritage tiles for the restoration of the Corn Exchange in Marlby, a project that will run until the summer after next. We will need some 1,400 square metres in the Moss and Slate Blue glazes, about half of it not until the final phase. Would Verrano consider producing our full requirement before the range is withdrawn? We would be willing to pay for the whole quantity on delivery and to store it ourselves. Failing that, could you tell me whether the glaze formulas might be licensed to another maker?\n\nOn a separate matter, my niece, who lives in Tallow Creek and has just completed a college course in industrial ceramics, is keen to apply for one of the operator posts. Is there an address to which she should write?\n\nYours sincerely,\nCormac Abernethy"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the article, why is Verrano Ceramics expanding its works?",
+          "options": [
+            "It wishes to begin selling to commercial builders",
+            "It needs room for its hand-glazing workshop",
+            "It is required to reduce its emissions",
+            "It has been unable to accept all the orders offered to it"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Bà Brooke cho biết nhu cầu “had outstripped the plant's capacity for two years running, obliging the firm to turn away several large contracts” — nhà máy không đủ công suất nên phải từ chối hợp đồng. “It wishes to begin selling to commercial builders” sai vì đó là nhóm khách hàng hiện có; giảm khí thải là lợi ích của lò mới chứ không phải lý do mở rộng."
+        },
+        {
+          "q": "By when would Verrano have to make the tiles Mr. Abernethy is asking for?",
+          "options": [
+            "By the end of the current year",
+            "By the spring of next year",
+            "By the summer after next",
+            "By the following January"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "E-mail đề nghị Verrano sản xuất toàn bộ số gạch “before the range is withdrawn”. Bài báo cho biết dòng Heritage sẽ ngừng “at the end of this year”. Vậy gạch phải được làm xong trước cuối năm nay. “By the summer after next” là thời điểm dự án Corn Exchange kết thúc, không phải hạn sản xuất."
+        },
+        {
+          "q": "What is suggested about Mr. Abernethy's niece?",
+          "options": [
+            "She is an experienced hand-glazer",
+            "She belongs to a group that will be given preference in hiring",
+            "She would not need any training",
+            "She has already sent in an application"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: cháu gái ông “lives in Tallow Creek”. Bài báo: việc tuyển dụng sẽ “priority given to applicants living in Tallow Creek and neighbouring districts”. Vậy cô thuộc nhóm được ưu tiên. “She has already sent in an application” sai vì ông còn hỏi địa chỉ để cô gửi đơn và việc tuyển dụng đến tháng Một mới bắt đầu; bài cũng nói người vận hành lò sẽ được đào tạo mười hai tuần."
+        },
+        {
+          "q": "What is implied about the Corn Exchange project?",
+          "options": [
+            "It has been cancelled because of Verrano's decision",
+            "It requires tiles in more than two glazes",
+            "It will still be under way after the Heritage range has ended",
+            "It is being carried out in Tallow Creek"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Dự án “will run until the summer after next”, trong khi dòng Heritage ngừng sản xuất “at the end of this year”; khoảng một nửa số gạch lại “not until the final phase” mới cần. Vì dự án còn kéo dài sau khi dòng gạch bị ngừng nên ông mới xin sản xuất trước và tự lưu kho. Dự án ở Marlby, không phải Tallow Creek, và chỉ cần hai màu men Moss và Slate Blue."
+        },
+        {
+          "q": "What is NOT mentioned as an expected result of the new kiln hall?",
+          "options": [
+            "Greater annual output",
+            "Additional jobs",
+            "Lower emissions for each tile produced",
+            "Lower prices for customers"
+          ],
+          "answer": 3,
+          "tag": "not-true",
+          "explain": "Bài báo nêu sản lượng tăng “from 6 million to 9.5 million square metres”, “create about 70 jobs”, và “cut fuel emissions per tile by roughly a third”. Không có chỗ nào nói giá gạch sẽ giảm cho khách hàng, nên “Lower prices for customers” là ý không được nhắc tới."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Sailing schedule",
+          "text": "Borealis Freight Lines: Sailing Schedule, Port of Halvik to Port Senna (October)\n\nVessel | Cargo cut-off (Halvik) | Departs | Arrives Port Senna | Service\nMV Auk | 2 Oct | 4 Oct | 18 Oct | Direct\nMV Petrel | 9 Oct | 11 Oct | 29 Oct | Via Kordova (transshipment)\nMV Gannet | 16 Oct | 18 Oct | 1 Nov | Direct\nMV Tern | 23 Oct | 25 Oct | 12 Nov | Via Kordova (transshipment)\n\nRefrigerated containers are carried on direct services only. Cargo delivered after the cut-off will be rolled to the next available sailing. Allow three working days for customs clearance at Port Senna."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Tomasz Baranek, Production Manager\nFrom: Liesel Okonjo, Export Coordinator, Fenwright Pumps\nDate: 30 September\nSubject: Meridia order: shipping\n\nTomasz,\n\nMeridia Water Authority has confirmed its order for 40 submersible pumps. The contract requires the goods to be cleared and available for collection at Port Senna no later than 6 November; beyond that, a penalty of 1.5 percent per week applies.\n\nI have pencilled us in on the Petrel. Can you confirm that all 40 will be crated and at Halvik by the cut-off? If production needs more time, tell me by Friday. There is one later sailing that would still get us in before the deadline, but it leaves no margin for error.\n\nAlso, Meridia's engineer wants the pumps' test certificates e-mailed ahead of shipment.\n\nLiesel"
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Liesel Okonjo\nFrom: Tomasz Baranek\nDate: 2 October\nSubject: RE: Meridia order: shipping\n\nLiesel,\n\nThirty-two pumps are finished and tested. The last eight are waiting on impellers from our supplier, promised for the 10th. Allow three days for assembly and testing, so they would be crated on the 13th and could be trucked to Halvik the next day.\n\nSplitting the shipment seems wasteful, so I suggest we send all forty on the later sailing you mentioned. I will have Quality send the certificates for the first 32 today and the rest once the remaining pumps have been tested.\n\nOne caution: the supplier has been late twice this year. If the impellers slip by even a week, we would miss that vessel too.\n\nTomasz"
+        }
+      ],
+      "questions": [
+        {
+          "q": "On which vessel does Mr. Baranek propose to ship the pumps?",
+          "options": [
+            "MV Auk",
+            "MV Petrel",
+            "MV Gannet",
+            "MV Tern"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Ông đề nghị gửi cả 40 máy “on the later sailing you mentioned”, tức chuyến mà cô Okonjo mô tả là “one later sailing that would still get us in before the deadline” (hạn 6 tháng 11). Theo lịch, sau Petrel chỉ có MV Gannet đến ngày 1 tháng 11 là kịp; MV Tern đến ngày 12 tháng 11, đã quá hạn. Hàng đóng thùng ngày 13, chở đến cảng ngày 14 cũng kịp hạn nhận hàng 16 tháng 10 của Gannet."
+        },
+        {
+          "q": "What would most likely happen if the impellers arrived a week late?",
+          "options": [
+            "The pumps would be sent on MV Petrel instead",
+            "Fenwright Pumps would become liable for a late-delivery penalty",
+            "The pumps would have to travel in refrigerated containers",
+            "Meridia would no longer require test certificates"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Ông Baranek cảnh báo: nếu cánh bơm trễ một tuần, “we would miss that vessel too”. Chuyến kế tiếp là MV Tern, đến Port Senna ngày 12 tháng 11, sau hạn hợp đồng 6 tháng 11; e-mail của cô Okonjo nói quá hạn thì “a penalty of 1.5 percent per week applies”. MV Petrel khởi hành sớm hơn nên càng không thể là phương án thay thế."
+        },
+        {
+          "q": "What does Mr. Baranek imply about the impeller supplier?",
+          "options": [
+            "It cannot be relied on to deliver when promised",
+            "It has raised its prices twice this year",
+            "It carries out the testing of the pumps",
+            "It is based near Port Senna"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “One caution: the supplier has been late twice this year.” Ông nhắc điều này để cảnh báo rằng ngày hẹn mùng 10 chưa chắc được giữ đúng. “Twice this year” nói về số lần giao trễ, không phải số lần tăng giá; việc thử nghiệm máy bơm do chính Fenwright làm."
+        },
+        {
+          "q": "What does Meridia's engineer request?",
+          "options": [
+            "A reduction in the penalty rate",
+            "A visit to the Fenwright factory",
+            "Delivery on a direct sailing",
+            "Documents to be sent before the goods are dispatched"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Meridia's engineer wants the pumps' test certificates e-mailed ahead of shipment.” “Test certificates” được diễn đạt lại là “documents”, và “ahead of shipment” là “before the goods are dispatched”. Kỹ sư không đưa ra yêu cầu nào về loại chuyến tàu hay mức phạt."
+        },
+        {
+          "q": "Why could the complete order not be shipped on MV Petrel?",
+          "options": [
+            "The vessel does not call at Port Senna",
+            "Some pumps would not reach the port by the cargo cut-off",
+            "The vessel would arrive after the contractual deadline",
+            "The vessel accepts refrigerated cargo only"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Lịch tàu: hạn nhận hàng của MV Petrel là “9 Oct”. E-mail của ông Baranek: tám máy cuối đến ngày 13 mới đóng thùng và ngày 14 mới chở tới Halvik, tức trễ hạn nhận hàng. “The vessel would arrive after the contractual deadline” sai vì Petrel đến ngày 29 tháng 10, còn sớm hơn hạn 6 tháng 11."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "memo",
+          "title": "Memo",
+          "text": "Ardent Packaging\n\nTo: All shift supervisors\nFrom: Roswitha Kimathi, Quality Manager\nSubject: Revised hold-and-release procedure (effective 1 July)\n\nFollowing two customer complaints in the spring, the procedure for nonconforming product is tightened as follows.\n\n1. Any operator who finds a defect rate above 2 percent in an hourly sample must stop the machine and notify the shift supervisor immediately.\n2. The supervisor places all product made since the last acceptable sample on hold (red tag) and completes Form Q-7 before the end of the shift.\n3. Held product may be released only by a quality engineer, not by a supervisor, after re-inspection. Product on hold for more than five working days is to be scrapped unless the Quality Manager grants an extension in writing.\n4. Where the cause is traced to incoming material, Purchasing must be copied on the form so that a claim can be raised with the supplier.\n\nSupervisors on all three shifts will be trained on the new form during the last week of June."
+        },
+        {
+          "kind": "form",
+          "title": "Form Q-7",
+          "text": "Form Q-7: Product Hold Report\n\nDate: 14 July | Shift: Night | Machine: Folder-gluer 3\nSupervisor: Jerome Castillo\nProduct: Carton style K-22 (customer: Lumen Soaps)\n\nDefect: Glue flap not adhering; 11 of 200 sampled (5.5%)\nDetected: 02:00 sample, by operator P. Venter\nLast acceptable sample: 01:00\nQuantity held: approx. 9,400 cartons (2 pallets), red-tagged, bay H4\n\nSuspected cause: Adhesive batch AD-0719 (delivered 11 July) appears thinner than usual. Switched to the previous batch at 02:25; the 03:00 sample was within limits.\n\nCopied to: Quality Engineering"
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Jerome Castillo\nCc: Ngozi Halloran, Quality Engineering\nFrom: Roswitha Kimathi\nDate: 15 July\nSubject: Hold report, folder-gluer 3\n\nJerome,\n\nThank you for the prompt report and for getting the machine back within limits so quickly. That is exactly what the new procedure is for.\n\nOne omission: given what you identified as the likely cause, the form should have gone to one more department. I have forwarded it myself this time.\n\nNgozi will re-inspect the two pallets on Thursday. Lumen's next delivery is not due until the 28th, so there is no pressure to release early; note, however, that if her checks are not finished by the 21st, I will need to sign an extension.\n\nMeanwhile, please make sure that none of batch AD-0719 is loaded on any machine until the lab reports.\n\nRoswitha"
+        }
+      ],
+      "questions": [
+        {
+          "q": "To which department should Mr. Castillo also have sent the form?",
+          "options": [
+            "Shipping",
+            "Maintenance",
+            "Purchasing",
+            "Sales"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "E-mail: “given what you identified as the likely cause, the form should have gone to one more department”. Trên phiếu, nguyên nhân nghi ngờ là lô keo “AD-0719 (delivered 11 July)”, tức nguyên liệu đầu vào. Bản ghi nhớ quy định: “Where the cause is traced to incoming material, Purchasing must be copied on the form”. Phiếu chỉ ghi “Copied to: Quality Engineering” nên còn thiếu Purchasing."
+        },
+        {
+          "q": "Why was Mr. Venter required to stop the machine?",
+          "options": [
+            "The proportion of faulty cartons in a sample was above the permitted level",
+            "The supply of adhesive had run out",
+            "A customer had complained about the product",
+            "The night shift was coming to an end"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Phiếu ghi tỷ lệ lỗi “11 of 200 sampled (5.5%)” ở mẫu lúc 02:00. Bản ghi nhớ: người vận hành thấy “a defect rate above 2 percent in an hourly sample must stop the machine”. 5,5% vượt ngưỡng 2% nên phải dừng máy. Keo không hết mà chỉ loãng bất thường; khiếu nại của khách hàng là chuyện hồi mùa xuân, lý do sửa quy trình."
+        },
+        {
+          "q": "What will most likely happen to the held cartons if they remain on hold after 21 July and Ms. Kimathi does not sign an extension?",
+          "options": [
+            "They will be sold to Lumen Soaps at a discount",
+            "They will be returned to the adhesive supplier",
+            "They will be released by Mr. Castillo",
+            "They will be disposed of"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail: nếu việc kiểm tra chưa xong trước ngày 21, “I will need to sign an extension”. Bản ghi nhớ nêu hậu quả khi không có gia hạn: “Product on hold for more than five working days is to be scrapped”. “Scrapped” nghĩa là bị hủy bỏ. “They will be released by Mr. Castillo” sai vì hàng chỉ được giải phóng “by a quality engineer, not by a supervisor”."
+        },
+        {
+          "q": "What is suggested about Lumen Soaps?",
+          "options": [
+            "It made one of the complaints received in the spring",
+            "Its next delivery is not expected to be affected by the problem",
+            "It supplies adhesive to Ardent Packaging",
+            "It has asked for its cartons earlier than planned"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Bà Kimathi viết: “Lumen's next delivery is not due until the 28th, so there is no pressure to release early” — còn đủ thời gian nên sự cố không gây áp lực cho đợt giao hàng sắp tới. Bài không nói ai là người khiếu nại hồi mùa xuân, và Lumen Soaps là khách mua thùng carton chứ không phải nhà cung cấp keo."
+        },
+        {
+          "q": "In the e-mail, the word \"prompt\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "detailed",
+            "written",
+            "swift",
+            "accurate"
+          ],
+          "answer": 2,
+          "tag": "vocabulary",
+          "explain": "“The prompt report” là bản báo cáo được gửi nhanh chóng, kịp thời (phiếu được lập ngay trong ca đêm 14 tháng 7), nên “prompt” gần nghĩa nhất với “swift”; vế sau “so quickly” cũng củng cố ý này. “Detailed” và “accurate” đều là lời khen hợp lý cho một báo cáo nhưng không phải nghĩa của “prompt”."
+        }
+      ]
+    }
+  ]
+}

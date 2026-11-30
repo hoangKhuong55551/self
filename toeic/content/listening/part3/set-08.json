@@ -1,0 +1,202 @@
+{
+  "id": "l3-08",
+  "part": 3,
+  "title": "Bộ 8 · Suy luận & hàm ý",
+  "groups": [
+    {
+      "title": "Thuê xe cho chuyến dã ngoại công ty",
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Summit Coach Rentals — Daily Rates",
+          "text": "Vehicle | Seats | Rate per day\nMinivan | 7 | $95\nShuttle van | 14 | $160\nMinibus | 25 | $240\nCoach | 48 | $410"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Summit Coach Rentals, this is Odette."},
+        {"s": "M", "text": "Hi, I'm organizing a staff retreat for my company, and I need transportation to Lake Arden on the ninth of May."},
+        {"s": "W", "text": "Certainly. How many passengers?"},
+        {"s": "M", "text": "Fifteen signed up, but two have dropped out since. Oh, and we'll have some folding tables and a sound system."},
+        {"s": "W", "text": "In that case, I wouldn't put you in a vehicle that only just fits your group. The equipment would end up on people's laps. I'd go one size up."},
+        {"s": "M", "text": "Good point. Let's do that. Does the price include a driver?"},
+        {"s": "W", "text": "It does, for up to ten hours. Fuel's extra."},
+        {"s": "M", "text": "Fine. Can I pay the deposit by company card?"},
+        {"s": "W", "text": "Of course. I'll e-mail you a booking form now."}
+      ],
+      "questions": [
+        {
+          "q": "What is the man planning?",
+          "options": ["An outing for employees", "A sales conference", "A product launch by a lake", "A training course for drivers"],
+          "answer": 0,
+          "explain": "“I'm organizing a staff retreat for my company…” “Staff retreat” là chuyến đi nghỉ kết hợp sinh hoạt tập thể của nhân viên = “an outing for employees”. Bẫy: “a product launch by a lake” bám vào địa danh Lake Arden; “a training course for drivers” lặp từ “driver” – tài xế chỉ là dịch vụ đi kèm xe thuê.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. How much will the man most likely pay per day?",
+          "options": ["$95", "$160", "$240", "$410"],
+          "answer": 2,
+          "explain": "Mười lăm người đăng ký, hai người rút lui, còn mười ba hành khách. Xe vừa khít với nhóm là Shuttle van (14 chỗ), nhưng vì có bàn gấp và dàn âm thanh, người phụ nữ khuyên “I'd go one size up” và anh đồng ý (“Let's do that”). Lớn hơn một cỡ là Minibus, giá $240 một ngày. Bẫy: “$160” là giá chiếc xe 14 chỗ – đúng số người nhưng chính là chiếc cô khuyên không nên chọn.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will the woman most likely do next?",
+          "options": ["Charge a company card", "Send a reservation document", "Check a driver's schedule", "Calculate the cost of fuel"],
+          "answer": 1,
+          "explain": "“I'll e-mail you a booking form now.” “Booking form” = mẫu đặt xe = “a reservation document”. Bẫy: “charge a company card” – anh mới chỉ hỏi có được trả tiền cọc bằng thẻ công ty không, chưa đưa thông tin thẻ; “calculate the cost of fuel” lặp từ “fuel”, nhưng cô chỉ nói nhiên liệu tính riêng.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Chạy hạn in số tạp chí mùa xuân",
+      "audio": [
+        {"s": "M", "text": "Okay, the spring issue goes to the printer on Friday. Where are we with the cover story?"},
+        {"s": "W", "text": "The text's finished, but we're still waiting on the photos from the vineyard. The photographer says Thursday."},
+        {"s": "M", "text": "Thursday? That leaves us one day for layout."},
+        {"s": "W2", "text": "I could start the layout now with placeholder images and swap in the real ones when they arrive."},
+        {"s": "M", "text": "Would that work, Beatriz? Last time we tried that, the captions ended up under the wrong pictures."},
+        {"s": "W2", "text": "That was before we had the new proofing checklist. Two of us sign off on every page now."},
+        {"s": "W", "text": "And I can stay late on Thursday to be the second pair of eyes."},
+        {"s": "M", "text": "All right, let's do it that way. But I want to see the final pages before anything's sent."}
+      ],
+      "questions": [
+        {
+          "q": "What are the speakers mainly discussing?",
+          "options": ["Hiring a new photographer", "Choosing a cover story", "Planning a visit to a vineyard", "Getting a publication ready on time"],
+          "answer": 3,
+          "explain": "“…the spring issue goes to the printer on Friday. Where are we with the cover story?” Cả đoạn bàn cách hoàn thành số báo kịp ngày giao nhà in dù ảnh về muộn = “getting a publication ready on time”. Bẫy: “choosing a cover story” lặp cụm “cover story”, nhưng bài đã được chọn và viết xong (“The text's finished”); vườn nho chỉ là nơi chụp ảnh.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the man imply when he says, \"That leaves us one day for layout\"?",
+          "options": ["He thinks the layout can be simplified", "He is worried the schedule is too tight", "He wants to give the team a day off", "He plans to postpone the printing"],
+          "answer": 1,
+          "explain": "Ảnh đến thứ Năm mới có, trong khi thứ Sáu phải gửi nhà in. Anh lặp lại “Thursday?” với giọng ngạc nhiên rồi tính: chỉ còn một ngày để dàn trang – ý là thời gian quá gấp. Vì thế Beatriz mới đề xuất dàn trang trước bằng ảnh tạm. Bẫy: “plans to postpone the printing” – không ai nhắc việc dời ngày in; “a day off” chỉ mượn từ “one day”.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does Beatriz suggest about the earlier mistake?",
+          "options": ["A procedure introduced since then should prevent it", "It was the photographer's fault", "It delayed the previous issue by a day", "It only affected the cover story"],
+          "answer": 0,
+          "explain": "Người đàn ông nhắc lần trước chú thích bị đặt nhầm dưới ảnh khác. Beatriz đáp: “That was before we had the new proofing checklist. Two of us sign off on every page now.” Tức là lỗi đó xảy ra khi chưa có quy trình kiểm tra mới; giờ đã có hai người duyệt từng trang nên khó lặp lại. Bẫy: “the photographer's fault” – nhiếp ảnh gia chỉ liên quan tới việc ảnh về muộn lần này, không liên quan lỗi chú thích.",
+          "tag": "inference"
+        }
+      ]
+    },
+    {
+      "title": "Mạng văn phòng chập chờn",
+      "audio": [
+        {"s": "W", "text": "Brightwave Communications, how can I help?"},
+        {"s": "M", "text": "Hi. My office's Internet has been dropping out every afternoon this week. I run an accounting firm, and we can't afford this during tax season."},
+        {"s": "W", "text": "I'm sorry to hear that. I'm looking at your connection now. Hmm. Your router's nearly eight years old. That model wasn't built for the speeds on your current plan."},
+        {"s": "M", "text": "Nobody mentioned that when we upgraded the plan in January."},
+        {"s": "W", "text": "They should have. I can send a technician with a replacement on Thursday morning."},
+        {"s": "M", "text": "Thursday? It's only Monday."},
+        {"s": "W", "text": "I understand. Let me see. There's been a cancellation tomorrow between one and three."},
+        {"s": "M", "text": "That's better. Is there a fee for the new router?"},
+        {"s": "W", "text": "Not for business customers on a two-year contract, which you are."}
+      ],
+      "questions": [
+        {
+          "q": "What problem does the man describe?",
+          "options": ["An incorrect charge on a bill", "A late tax filing", "An unreliable network connection", "A router that was never delivered"],
+          "answer": 2,
+          "explain": "“My office's Internet has been dropping out every afternoon this week.” “Drop out” = mất kết nối; mạng lúc có lúc không = “an unreliable network connection”. Bẫy: “a late tax filing” bám vào “tax season” – anh chỉ nói mùa thuế là lúc công ty không thể để mất mạng; “a router that was never delivered” lặp “router”, nhưng vấn đề là bộ định tuyến đang dùng đã quá cũ.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman imply about the plan upgrade in January?",
+          "options": ["It cost more than it should have", "It was requested by a technician", "It will end after two years", "The man should have been advised to change his equipment then"],
+          "answer": 3,
+          "explain": "Người đàn ông phàn nàn: “Nobody mentioned that when we upgraded the plan in January.” Cô đáp “They should have” (= They should have mentioned it) – thừa nhận rằng lúc nâng cấp gói cước, nhân viên lẽ ra phải báo anh biết bộ định tuyến cũ không đáp ứng được tốc độ mới. Bẫy: “it will end after two years” mượn chi tiết “two-year contract” ở cuối bài, vốn chỉ để giải thích vì sao anh được miễn phí thiết bị.",
+          "tag": "inference"
+        },
+        {
+          "q": "What does the man mean when he says, \"It's only Monday\"?",
+          "options": ["He is unhappy about having to wait", "He has plenty of time this week", "He thinks the technician came on the wrong day", "He wants to confirm today's date"],
+          "answer": 0,
+          "explain": "Cô hẹn cử kỹ thuật viên vào sáng thứ Năm. Anh lặp lại “Thursday?” rồi nói hôm nay mới thứ Hai – ý là phải chờ thêm ba ngày mất mạng giữa mùa thuế là quá lâu. Cô hiểu ý nên tìm ngay một lịch trống ngày mai. Bẫy: “he has plenty of time this week” hiểu “only Monday” theo nghĩa còn nhiều thời gian – ngược hẳn với thái độ sốt ruột của anh.",
+          "tag": "intention"
+        }
+      ]
+    },
+    {
+      "title": "Đăng ký hội thảo kỹ năng",
+      "docs": [
+        {
+          "kind": "schedule",
+          "title": "Staff Development Week — Room 2B",
+          "text": "Day | Workshop | Trainer\nMonday | Time management | R. Castellano\nTuesday | Writing clear reports | P. Nwosu\nWednesday | Presenting with confidence | J. Lindgren\nThursday | Handling difficult calls | A. Marchetti"
+        }
+      ],
+      "audio": [
+        {"s": "M", "text": "Hi, Giselle. Have you signed up for any of next week's workshops?"},
+        {"s": "W", "text": "Not yet. My manager wants me to take the one on report writing, but I'll be at the Bristol branch on that day."},
+        {"s": "M", "text": "That's a shame. I heard the trainer's excellent."},
+        {"s": "W", "text": "I know. I'm thinking of going to the session the day after instead. I have to present our sales results to the board next month, and I get nervous speaking in front of groups."},
+        {"s": "M", "text": "I'm signed up for that one too. Just so you know, it's limited to twelve people, and it was nearly full when I registered."},
+        {"s": "W", "text": "Oh! I'd better do it right now, then. Is the form on the intranet?"},
+        {"s": "M", "text": "Yes, under Human Resources. It only takes a minute."}
+      ],
+      "questions": [
+        {
+          "q": "Why is the woman unable to attend one of the workshops?",
+          "options": ["Her manager did not approve it", "She will be working at another location", "The session is already full", "She has a board meeting that day"],
+          "answer": 1,
+          "explain": "“…but I'll be at the Bristol branch on that day.” Hôm đó cô làm việc ở chi nhánh Bristol = “working at another location”. Bẫy: “her manager did not approve it” ngược với bài – chính quản lý muốn cô học buổi đó; “a board meeting that day” lấy chi tiết “the board”, nhưng buổi báo cáo trước hội đồng quản trị là vào tháng sau.",
+          "tag": "detail"
+        },
+        {
+          "q": "Look at the graphic. Whose workshop will the woman most likely attend?",
+          "options": ["R. Castellano's", "P. Nwosu's", "J. Lindgren's", "A. Marchetti's"],
+          "answer": 2,
+          "explain": "Buổi cô không dự được là buổi về viết báo cáo – theo lịch là thứ Ba. Cô định đi “the session the day after instead”, tức thứ Tư: “Presenting with confidence” do J. Lindgren dạy, khớp với lý do cô nêu (hay hồi hộp khi nói trước đám đông). Bẫy: “P. Nwosu's” là buổi viết báo cáo mà quản lý muốn cô học nhưng cô vắng mặt hôm đó.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What will the woman most likely do next?",
+          "options": ["Speak with her manager", "Call Human Resources", "Prepare some sales results", "Complete an online registration"],
+          "answer": 3,
+          "explain": "Nghe tin lớp chỉ nhận mười hai người và gần kín chỗ, cô nói: “I'd better do it right now, then. Is the form on the intranet?” – cô sẽ điền mẫu đăng ký trên mạng nội bộ ngay = “complete an online registration”. Bẫy: “call Human Resources” – “Human Resources” chỉ là tên mục chứa mẫu đăng ký trên mạng nội bộ, cô không cần gọi điện cho ai.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Cân nhắc chuyển địa điểm cửa hàng",
+      "audio": [
+        {"s": "W", "text": "Marcus, the landlord just sent over the renewal terms for the Elm Street shop. He's raising the rent by eighteen percent."},
+        {"s": "M", "text": "Eighteen? Sales at that location have been flat for two years."},
+        {"s": "W", "text": "I know. And the unit across from the train station is available. It's smaller, but it's cheaper, and thousands of commuters walk past every day."},
+        {"s": "M", "text": "We'd lose our regulars, though. Some of them have been coming to Elm Street for a decade."},
+        {"s": "W", "text": "It's a six-minute walk, Marcus."},
+        {"s": "M", "text": "Fair enough. Have you actually seen the place?"},
+        {"s": "W", "text": "Only the photos online. The agent's showing it tomorrow at nine."},
+        {"s": "M", "text": "Then I'll come with you. I'd like to measure the kitchen space before we get our hopes up."}
+      ],
+      "questions": [
+        {
+          "q": "What has the landlord proposed?",
+          "options": ["A shorter rental period", "An increase in what the speakers pay", "Repairs to the Elm Street shop", "A move to a larger unit"],
+          "answer": 1,
+          "explain": "“He's raising the rent by eighteen percent.” Tăng tiền thuê = “an increase in what the speakers pay”. Bẫy: “a move to a larger unit” – việc chuyển chỗ là ý của người phụ nữ chứ không phải của chủ nhà, và mặt bằng mới còn nhỏ hơn (“It's smaller”).",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the woman imply when she says, \"It's a six-minute walk, Marcus\"?",
+          "options": ["The station is too far for commuters", "She walks to the shop every day", "Loyal customers are unlikely to be lost", "The man should visit the unit on foot"],
+          "answer": 2,
+          "explain": "Người đàn ông lo: “We'd lose our regulars, though.” Cô đáp rằng chỗ mới chỉ cách sáu phút đi bộ – ngụ ý khách quen vẫn sẽ tìm đến, nỗi lo của anh là thừa. Anh chịu lý lẽ đó: “Fair enough.” Bẫy: “the station is too far for commuters” hiểu ngược – sáu phút được nêu ra để nói là gần; “visit the unit on foot” hiểu câu theo nghĩa đen.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the man suggest about the unit near the station?",
+          "options": ["It may not be big enough for their needs", "It is more expensive than Elm Street", "It has already been rented to someone else", "It needs a new kitchen installed"],
+          "answer": 0,
+          "explain": "“I'd like to measure the kitchen space before we get our hopes up.” Anh muốn đo khu bếp trước khi mừng vội – kết hợp với chi tiết “It's smaller”, ý anh là mặt bằng mới có thể không đủ rộng. Bẫy: “more expensive than Elm Street” ngược với “it's cheaper”; “needs a new kitchen installed” lặp từ “kitchen”, nhưng anh chỉ băn khoăn về diện tích.",
+          "tag": "inference"
+        }
+      ]
+    }
+  ]
+}

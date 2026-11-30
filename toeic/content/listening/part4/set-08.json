@@ -1,0 +1,172 @@
+{
+  "id": "l4-08",
+  "part": 4,
+  "title": "Bộ 8 · Suy luận & hàm ý",
+  "groups": [
+    {
+      "title": "Thông báo khuyến mãi trong trung tâm thương mại",
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Calloway's Department Store — Floor Guide",
+          "text": "Floor | Departments\nBasement | Food hall, Kitchenware\nGround | Cosmetics, Accessories\nFirst | Women's clothing, Shoes\nSecond | Men's clothing, Sporting goods\nThird | Furniture, Customer service"
+        }
+      ],
+      "audio": [
+        {"s": "W", "text": "Attention, Calloway's shoppers. Our end-of-season clearance is now under way, with up to forty percent off winter coats and boots throughout the store."},
+        {"s": "W", "text": "And for the next hour only, take an additional ten percent off everything in sporting goods. Simply show your Calloway's loyalty card at the register. Not a member yet? Signing up takes two minutes at the customer service counter. While you're on that floor, don't miss our new range of handmade oak dining tables, which arrived just this week."},
+        {"s": "W", "text": "Please also be aware that the escalators on the north side are being serviced today, so we ask that you use the elevators beside the main entrance. Thank you for shopping at Calloway's."}
+      ],
+      "questions": [
+        {
+          "q": "Look at the graphic. On which floor is the one-hour offer available?",
+          "options": ["The ground floor", "The first floor", "The second floor", "The third floor"],
+          "answer": 2,
+          "explain": "“And for the next hour only, take an additional ten percent off everything in sporting goods.” Theo bảng chỉ dẫn, “Sporting goods” nằm ở tầng Second. Bẫy: “the third floor” là nơi có quầy dịch vụ khách hàng (chỗ đăng ký thẻ) và bàn ăn gỗ sồi – được nhắc ngay sau đó nhưng không phải nơi giảm giá trong một giờ; “the first floor” có giày, dễ nhầm với ưu đãi áo khoác và bốt áp dụng toàn cửa hàng.",
+          "tag": "graphic"
+        },
+        {
+          "q": "What must shoppers do to receive the additional discount?",
+          "options": ["Present proof of membership", "Spend more than forty dollars", "Buy a winter coat", "Fill in a form at the register"],
+          "answer": 0,
+          "explain": "“Simply show your Calloway's loyalty card at the register.” Xuất trình thẻ khách hàng thân thiết = “present proof of membership”. Bẫy: “spend more than forty dollars” lấy con số “forty” – đó là mức giảm tới bốn mươi phần trăm cho áo khoác và bốt; “fill in a form at the register” lặp “register”, nhưng việc đăng ký thành viên làm ở quầy dịch vụ khách hàng.",
+          "tag": "detail"
+        },
+        {
+          "q": "Why are shoppers asked to use the elevators?",
+          "options": ["The main entrance is closed", "The store is unusually crowded", "The north side is being redecorated", "Some equipment is undergoing maintenance"],
+          "answer": 3,
+          "explain": "“…the escalators on the north side are being serviced today, so we ask that you use the elevators…” “Being serviced” = đang được bảo trì; thang cuốn = “some equipment”. Bẫy: “the north side is being redecorated” lặp “north side” nhưng đổi bảo trì thang cuốn thành trang trí lại cả khu; “the main entrance is closed” sai vì thang máy nằm ngay cạnh lối vào chính đang mở.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Tin nhắn thoại: thất lạc catalog ở hội chợ",
+      "audio": [
+        {"s": "M", "text": "Hi, Naomi, it's Rafael. I'm at the convention center setting up our booth, and we've got a bit of a situation."},
+        {"s": "M", "text": "The banner stands arrived fine, but the two boxes of product catalogs aren't here. The courier's tracking page says they were delivered yesterday and signed for by someone named Pruitt. Nobody at the loading dock knows that name. I've asked the organizers to check the other exhibitors' deliveries, but that could take a while, and the doors open at nine tomorrow."},
+        {"s": "M", "text": "So here's what I'm thinking. The print shop on Garrison Street does same-day orders. If you could send them the catalog file before noon, I'd pick up two hundred copies this evening. It's not cheap, I know. Call me when you get this."}
+      ],
+      "questions": [
+        {
+          "q": "What problem does the speaker mention?",
+          "options": ["Some banner stands were damaged", "Some printed materials cannot be located", "A courier refused to make a delivery", "A booth was given to another exhibitor"],
+          "answer": 1,
+          "explain": "“…the two boxes of product catalogs aren't here.” Hai thùng catalog không thấy đâu = “some printed materials cannot be located”. Bẫy: “some banner stands were damaged” – giá treo băng rôn “arrived fine”; “a courier refused to make a delivery” ngược với trang theo dõi đơn hàng, vốn ghi hàng đã được giao hôm qua.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply about the boxes?",
+          "options": ["They were never sent by the courier", "They were signed for by Naomi", "They will arrive at nine tomorrow", "They may have ended up with a different company"],
+          "answer": 3,
+          "explain": "Hàng được ghi là đã giao và do một người tên Pruitt ký nhận, nhưng không ai ở khu nhận hàng biết tên đó; anh nhờ ban tổ chức “check the other exhibitors' deliveries”. Vậy anh nghi hai thùng đã bị chuyển nhầm sang gian của đơn vị khác. Bẫy: “they will arrive at nine tomorrow” – chín giờ sáng mai là giờ hội chợ mở cửa; “never sent by the courier” trái với thông tin đã giao hôm qua.",
+          "tag": "inference"
+        },
+        {
+          "q": "Why does the speaker say, \"It's not cheap, I know\"?",
+          "options": ["To complain about the courier's fees", "To ask the print shop for a lower price", "To acknowledge a drawback of his suggestion", "To explain why he ordered only two hundred copies"],
+          "answer": 2,
+          "explain": "Anh vừa đề xuất in gấp hai trăm bản tại tiệm in làm trong ngày. Câu này đón trước sự e ngại của người nghe: anh biết in gấp thì tốn kém, nhưng vẫn cho là cần vì hội chợ khai mạc sáng mai. Bẫy: “to complain about the courier's fees” gắn chữ “cheap” vào hãng chuyển phát, trong khi câu nói đứng ngay sau kế hoạch in lại; anh cũng chưa đặt in gì, mới chỉ đề nghị.",
+          "tag": "intention"
+        }
+      ]
+    },
+    {
+      "title": "Trích cuộc họp: giảm lãng phí thực phẩm",
+      "audio": [
+        {"s": "W", "text": "I'll keep this short because the lunch rush starts soon."},
+        {"s": "W", "text": "As you've probably noticed, we've been throwing away far too much food at the end of each night, especially bread and salad greens. Last month it added up to nearly nine hundred dollars. So, two changes."},
+        {"s": "W", "text": "First, from now on we'll bake bread twice a day in smaller batches instead of once in the morning. Yes, that means more work for the afternoon crew, and I've adjusted the schedule to add a second baker from two to four."},
+        {"s": "W", "text": "Second, whatever's left at closing will go to the Greene Street shelter rather than the bin. Their van will come by at ten fifteen each night. Idris has volunteered to coordinate the pickups, so see him with any questions."}
+      ],
+      "questions": [
+        {
+          "q": "What is the talk mainly about?",
+          "options": ["Cutting down on discarded food", "Hiring a new head baker", "Changing a lunch menu", "Raising money for a shelter"],
+          "answer": 0,
+          "explain": "“…we've been throwing away far too much food at the end of each night… So, two changes.” Hai thay đổi (nướng bánh thành hai mẻ nhỏ, tặng đồ thừa) đều nhằm giảm lượng thức ăn bị vứt bỏ = “cutting down on discarded food”. Bẫy: “raising money for a shelter” – nhà tạm trú nhận thức ăn thừa chứ không ai quyên tiền; “lunch” chỉ xuất hiện trong “lunch rush”.",
+          "tag": "gist"
+        },
+        {
+          "q": "What does the speaker mean when she says, \"that means more work for the afternoon crew\"?",
+          "options": ["She wants the morning crew to stay later", "She is anticipating an objection from some employees", "She plans to reduce the afternoon staff", "She thinks the afternoon crew has been too slow"],
+          "answer": 1,
+          "explain": "Câu mở đầu bằng “Yes” – bà tự nói ra điều nhân viên ca chiều chắc đang nghĩ (nướng thêm một mẻ là thêm việc), rồi lập tức đưa cách giải quyết: “I've adjusted the schedule to add a second baker from two to four.” Tức là bà lường trước sự phản đối. Bẫy: “reduce the afternoon staff” ngược với bài – bà bổ sung người; ca sáng không hề được yêu cầu ở lại.",
+          "tag": "intention"
+        },
+        {
+          "q": "What does the speaker say will happen to leftover items?",
+          "options": ["They will be sold at a discount", "They will be used the following morning", "They will be donated to a local organization", "They will be picked up at two o'clock"],
+          "answer": 2,
+          "explain": "“…whatever's left at closing will go to the Greene Street shelter rather than the bin.” Đồ thừa được chuyển cho nhà tạm trú = “donated to a local organization”. Bẫy: “picked up at two o'clock” lẫn hai mốc giờ – hai giờ là lúc thợ nướng thứ hai vào ca, còn xe của nhà tạm trú đến lúc “ten fifteen each night”.",
+          "tag": "detail"
+        }
+      ]
+    },
+    {
+      "title": "Chương trình phát thanh về văn phòng mở",
+      "audio": [
+        {"s": "M", "text": "You're listening to Money Matters on Radio Seven Hundred. I'm Colm Brannigan."},
+        {"s": "M", "text": "My guest today is Dr. Liesel Hartmann, whose new book, The Quiet Office, argues that open-plan workplaces cost companies far more than they save. Dr. Hartmann spent three years measuring how often employees at twelve firms were interrupted, and her findings may surprise you. On average, workers in open offices lost eighty-six minutes of focused time every day."},
+        {"s": "M", "text": "Now, I should admit that our own studio went open-plan last year, so I'll be asking her some questions on behalf of my colleagues."},
+        {"s": "M", "text": "Later in the program, we'll take your calls, so start thinking about what you'd like to ask. But first, here's Jocelyn with the business headlines."}
+      ],
+      "questions": [
+        {
+          "q": "Who is Dr. Hartmann?",
+          "options": ["The owner of twelve firms", "A radio station manager", "An office furniture designer", "An author who studied work environments"],
+          "answer": 3,
+          "explain": "“…Dr. Liesel Hartmann, whose new book, The Quiet Office, argues that open-plan workplaces cost companies far more than they save.” Bà viết sách và bỏ ba năm đo mức độ bị ngắt quãng của nhân viên = “an author who studied work environments”. Bẫy: “the owner of twelve firms” – mười hai công ty là nơi bà khảo sát, không phải tài sản của bà.",
+          "tag": "detail"
+        },
+        {
+          "q": "What does the speaker imply about his colleagues?",
+          "options": ["They have probably experienced the issue the book describes", "They helped with Dr. Hartmann's research", "They will answer calls from listeners", "They asked for the studio to be redesigned last year"],
+          "answer": 0,
+          "explain": "“Now, I should admit that our own studio went open-plan last year, so I'll be asking her some questions on behalf of my colleagues.” Phòng thu của anh cũng đã chuyển sang không gian mở, và anh hỏi “thay mặt đồng nghiệp” – ngụ ý chính họ cũng đang chịu cảnh bị ngắt quãng mà cuốn sách mô tả. Bẫy: “asked for the studio to be redesigned last year” lặp “last year”, nhưng bài không nói ai đề xuất thay đổi; người gọi điện vào là thính giả.",
+          "tag": "inference"
+        },
+        {
+          "q": "What will listeners hear next?",
+          "options": ["An interview with an author", "A news summary", "Calls from the audience", "An advertisement for a book"],
+          "answer": 1,
+          "explain": "“But first, here's Jocelyn with the business headlines.” “Headlines” = các tin chính = “a news summary”. Bẫy: “an interview with an author” và “calls from the audience” đều có trong chương trình nhưng đến sau – “But first” cho biết bản tin đi trước, còn cuộc gọi của thính giả là “later in the program”.",
+          "tag": "next-action"
+        }
+      ]
+    },
+    {
+      "title": "Hướng dẫn viên báo đổi lịch tham quan",
+      "audio": [
+        {"s": "W", "text": "That brings us to the end of the old town. Our next stop is the Castellan Glassworks, about ten minutes on foot."},
+        {"s": "W", "text": "Now, the printed itinerary says we'd watch the glassblowers at work this afternoon. Unfortunately, the furnace is shut down on Mondays, which I only found out this morning. The good news is that the owner has agreed to open the showroom just for us and give a short talk on how the pieces are made. And he's offering our group fifteen percent off anything you buy."},
+        {"s": "W", "text": "If that's not what you signed up for, I completely understand. Just see me at the hotel this evening, and we'll sort something out."},
+        {"s": "W", "text": "Before we set off, there are restrooms inside the café behind me. We'll leave in five minutes."}
+      ],
+      "questions": [
+        {
+          "q": "What does the speaker suggest about the change to the itinerary?",
+          "options": ["It was requested by the hotel", "It will make the tour ten minutes longer", "She was unable to tell the group about it earlier", "She arranged it to save money"],
+          "answer": 2,
+          "explain": "“Unfortunately, the furnace is shut down on Mondays, which I only found out this morning.” “Only found out this morning” – sáng nay cô mới biết, nên ngụ ý cô không thể báo cho đoàn sớm hơn. Bẫy: “ten minutes longer” lấy con số “ten minutes” – đó là quãng đi bộ tới xưởng thủy tinh; khách sạn chỉ là nơi gặp cô tối nay nếu ai chưa hài lòng.",
+          "tag": "inference"
+        },
+        {
+          "q": "What does the speaker imply when she says, \"we'll sort something out\"?",
+          "options": ["She is willing to make up for a participant's disappointment", "She will reorganize the hotel rooms", "She needs help arranging transportation", "She will divide the group in two"],
+          "answer": 0,
+          "explain": "Câu trước đó: “If that's not what you signed up for, I completely understand.” Với ai thất vọng vì không được xem thổi thủy tinh như lịch in, cô hứa sẽ “sort something out” – tìm cách giải quyết, bù đắp cho họ. Bẫy: “reorganize the hotel rooms” bám vào “at the hotel” và nghĩa đen “sắp xếp” của “sort”, trong khi khách sạn chỉ là nơi hẹn nói chuyện.",
+          "tag": "intention"
+        },
+        {
+          "q": "What will the group most likely do in five minutes?",
+          "options": ["Board a bus to the hotel", "Watch a glassblowing demonstration", "Have lunch at a café", "Walk to the next location"],
+          "answer": 3,
+          "explain": "“Our next stop is the Castellan Glassworks, about ten minutes on foot.” và “We'll leave in five minutes.” – năm phút nữa cả đoàn đi bộ tới điểm tiếp theo. Bẫy: “watch a glassblowing demonstration” là hoạt động trong lịch in nhưng đã bị hủy vì lò nghỉ thứ Hai; “have lunch at a café” – quán cà phê chỉ được nhắc vì có nhà vệ sinh.",
+          "tag": "next-action"
+        }
+      ]
+    }
+  ]
+}

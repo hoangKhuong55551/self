@@ -1,0 +1,112 @@
+{
+  "id": "l2-07",
+  "part": 2,
+  "title": "Bộ 7 · Đáp gián tiếp",
+  "groups": [
+    {"questions": [{
+      "q": "Why is the lobby so crowded this morning?",
+      "options": ["It's a hobby of mine.", "A cloudy day.", "Didn't you hear about the job fair?"],
+      "answer": 2,
+      "explain": "Câu hỏi: “Sao sáng nay sảnh đông thế?” Đáp đúng: “Didn't you hear about the job fair?” (Bạn chưa nghe về ngày hội việc làm à?) – câu hỏi ngược nhưng chứa luôn lý do, không cần “Because”.\n“It's a hobby of mine.” là bẫy âm “lobby” – “hobby”. “A cloudy day.” là bẫy âm “crowded” – “cloudy”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Is Mr. Tanaka going to sign the lease today?",
+      "options": ["His lawyer's still reviewing it.", "At least ten.", "The sign is on the door."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Hôm nay ông Tanaka có ký hợp đồng thuê không?” Đáp đúng: “His lawyer's still reviewing it.” (Luật sư của ông ấy vẫn đang xem xét nó.) – ngụ ý hôm nay chưa ký được.\n“At least ten.” là bẫy âm “lease” – “least”. “The sign is on the door.” dùng “sign” với nghĩa tấm biển.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "What time does the last train leave?",
+      "options": ["A training session.", "The timetable changed this week, so check the app.", "On the left side."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Chuyến tàu cuối khởi hành lúc mấy giờ?” Đáp đúng: “The timetable changed this week, so check the app.” (Tuần này lịch tàu đã đổi, bạn xem trên ứng dụng nhé.) – không nêu giờ mà chỉ nơi có thông tin chính xác.\n“A training session.” là bẫy âm “train” – “training”. “On the left side.” là bẫy âm “leave” – “left” và trả lời cho Where.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "This printer was serviced last week, wasn't it?",
+      "options": ["The service was excellent.", "That was the one upstairs.", "For about a week."],
+      "answer": 1,
+      "explain": "Câu hỏi đuôi: “Máy in này vừa được bảo trì tuần trước, phải không?” Đáp đúng: “That was the one upstairs.” (Đó là cái máy ở tầng trên.) – đính chính gián tiếp: máy này thì chưa.\n“The service was excellent.” dùng “service” với nghĩa dịch vụ, gợi lại “serviced”. “For about a week.” lặp “week” nhưng trả lời cho How long.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "Would you mind proofreading my proposal?",
+      "options": ["Sasha's much better at that than I am.", "No, the roof is fine.", "He proposed last month."],
+      "answer": 0,
+      "explain": "Câu nhờ: “Bạn đọc soát giúp bản đề xuất của tôi được không?” Đáp đúng: “Sasha's much better at that than I am.” (Sasha giỏi việc đó hơn tôi nhiều.) – khéo léo từ chối bằng cách giới thiệu người khác.\n“No, the roof is fine.” là bẫy âm “proofreading” – “roof”. “He proposed last month.” dùng “proposed” (cầu hôn) gợi lại “proposal”.",
+      "tag": "request"
+    }]},
+    {"questions": [{
+      "q": "Should we order the standard model or the deluxe one?",
+      "options": ["In alphabetical order.", "She's a fashion model.", "What's the price difference?"],
+      "answer": 2,
+      "explain": "Câu hỏi lựa chọn: “Mình nên đặt mẫu tiêu chuẩn hay mẫu cao cấp?” Đáp đúng: “What's the price difference?” (Hai mẫu chênh nhau bao nhiêu tiền?) – chưa chọn, hỏi lại thông tin cần để quyết định.\n“In alphabetical order.” dùng “order” với nghĩa thứ tự. “She's a fashion model.” dùng “model” với nghĩa người mẫu.",
+      "tag": "choice"
+    }]},
+    {"questions": [{
+      "q": "The elevator's making a strange noise again.",
+      "options": ["Maintenance is coming at three.", "On the eleventh floor.", "He's a stranger here."],
+      "answer": 0,
+      "explain": "Câu trần thuật: “Thang máy lại phát ra tiếng lạ nữa rồi.” Đáp đúng: “Maintenance is coming at three.” (Ba giờ bộ phận bảo trì sẽ tới.) – cho biết vấn đề đã được báo và sắp được xử lý.\n“On the eleventh floor.” là bẫy âm “elevator” – “eleventh” và chỉ liên tưởng tới tòa nhà. “He's a stranger here.” là bẫy âm “strange” – “stranger”.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "How about holding the retreat at the lake this year?",
+      "options": ["I'm holding the line.", "A lot of people complained about the drive last time.", "He's running late."],
+      "answer": 1,
+      "explain": "Lời gợi ý: “Năm nay tổ chức chuyến dã ngoại ở hồ thì sao?” Đáp đúng: “A lot of people complained about the drive last time.” (Lần trước nhiều người than phiền về quãng đường lái xe.) – không tán thành, nêu lý do thay cho câu “No”.\n“I'm holding the line.” lặp “holding” với nghĩa giữ máy điện thoại. “He's running late.” là bẫy âm “lake” – “late”.",
+      "tag": "suggestion"
+    }]},
+    {"questions": [{
+      "q": "Do you want me to call a taxi for you?",
+      "options": ["The tax is included.", "I called him yesterday.", "My colleague's giving me a ride."],
+      "answer": 2,
+      "explain": "Lời đề nghị giúp: “Bạn có muốn tôi gọi taxi giúp không?” Đáp đúng: “My colleague's giving me a ride.” (Đồng nghiệp sẽ cho tôi đi nhờ xe.) – ngụ ý không cần, cảm ơn.\n“The tax is included.” là bẫy âm “taxi” – “tax”. “I called him yesterday.” lặp “call” nhưng sai thì và “him” không chỉ ai.",
+      "tag": "offer"
+    }]},
+    {"questions": [{
+      "q": "Who approved the overtime request?",
+      "options": ["It improved a lot.", "It's still on the director's desk.", "Over the weekend."],
+      "answer": 1,
+      "explain": "Câu hỏi: “Ai đã duyệt đơn xin làm thêm giờ?” Đáp đúng: “It's still on the director's desk.” (Nó vẫn nằm trên bàn giám đốc.) – ngụ ý chưa ai duyệt cả, bác luôn giả định của câu hỏi.\n“It improved a lot.” là bẫy âm “approved” – “improved”. “Over the weekend.” là bẫy âm “overtime” – “over” và trả lời cho When.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Have the new business cards come in?",
+      "options": ["The printer said Thursday.", "No, she's too busy.", "Come in and have a seat."],
+      "answer": 0,
+      "explain": "Câu hỏi: “Danh thiếp mới đã về chưa?” Đáp đúng: “The printer said Thursday.” (Bên in nói là thứ Năm.) – ngụ ý chưa về, kèm thời điểm dự kiến.\n“No, she's too busy.” là bẫy âm “business” – “busy”, và “she” không chỉ ai. “Come in and have a seat.” lặp “come in” với nghĩa mời vào.",
+      "tag": "yes-no"
+    }]},
+    {"questions": [{
+      "q": "Where can I get a copy of the floor plan?",
+      "options": ["A cup of coffee, please.", "We plan to move in May.", "Lorenzo e-mailed it to everyone last night."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Tôi lấy bản sao sơ đồ mặt bằng ở đâu được?” Đáp đúng: “Lorenzo e-mailed it to everyone last night.” (Tối qua Lorenzo đã gửi email cho mọi người rồi.) – ngụ ý bạn đã có sẵn trong hộp thư.\n“A cup of coffee, please.” là bẫy âm “copy” – “coffee”. “We plan to move in May.” dùng “plan” làm động từ, gợi lại “floor plan”.",
+      "tag": "wh"
+    }]},
+    {"questions": [{
+      "q": "Aren't you presenting at the sales meeting?",
+      "options": ["It's a lovely present.", "They gave my slot to the finance team.", "The sale ends on Sunday."],
+      "answer": 1,
+      "explain": "Câu hỏi phủ định: “Chẳng phải bạn sẽ thuyết trình ở cuộc họp kinh doanh sao?” Đáp đúng: “They gave my slot to the finance team.” (Họ đã chuyển suất của tôi cho nhóm tài chính.) – ngụ ý không còn thuyết trình nữa (**slot** = khung giờ được xếp).\n“It's a lovely present.” dùng “present” với nghĩa món quà. “The sale ends on Sunday.” dùng “sale” (đợt giảm giá) gợi lại “sales”.",
+      "tag": "negative-tag"
+    }]},
+    {"questions": [{
+      "q": "We're running low on toner.",
+      "options": ["A delivery is due this afternoon.", "A lower tone, please.", "I ran there yesterday."],
+      "answer": 0,
+      "explain": "Câu trần thuật: “Chúng ta sắp hết mực in rồi.” (**run low on** = sắp cạn). Đáp đúng: “A delivery is due this afternoon.” (Chiều nay sẽ có hàng giao tới.) – trấn an rằng việc đó đã được lo.\n“A lower tone, please.” mắc hai bẫy âm: “low” – “lower” và “toner” – “tone”. “I ran there yesterday.” lặp “running” – “ran” với nghĩa chạy bộ.",
+      "tag": "statement"
+    }]},
+    {"questions": [{
+      "q": "How often does the shuttle run to the airport?",
+      "options": ["I often run in the morning.", "It's a short flight.", "There's a timetable by the door."],
+      "answer": 2,
+      "explain": "Câu hỏi: “Xe đưa đón ra sân bay bao lâu có một chuyến?” Đáp đúng: “There's a timetable by the door.” (Có bảng giờ xe cạnh cửa.) – không nêu tần suất mà chỉ chỗ xem thông tin.\n“I often run in the morning.” lặp “often” và “run” nhưng nói về chạy bộ. “It's a short flight.” chỉ liên tưởng tới sân bay.",
+      "tag": "wh"
+    }]}
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "id": "r7-12",
+  "part": 7,
+  "title": "Bộ 12 · Tài chính, truyền thông & cộng đồng",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "letter",
+          "title": "Letter",
+          "text": "Carrowmore Savings Bank\n18 August\n\nDear Mr. Villanueva,\n\nWe are writing to let you know of changes to your Business Everyday account that take effect on 1 October.\n\nAt present, the account carries a monthly maintenance fee of $12, which is waived if the average daily balance stays above $5,000. From 1 October the fee will rise to $15 and the threshold to $7,500. However, the fee will also be waived, regardless of balance, for customers who receive statements electronically and make at least ten card payments in the month.\n\nCash deposits at the counter, currently free, will be charged at $2 each after the first five in any month. Deposits at our machines will remain free and unlimited.\n\nOn a brighter note, the daily limit for online transfers will rise from $10,000 to $25,000, and transfers to accounts at other banks, which now take up to two working days, will be completed within the hour.\n\nYou need take no action if you wish to keep the account on the new terms. Should you prefer to close it or switch to another of our accounts, you may do so without charge until 30 November. Our business advisers can review your options by telephone or at any branch.\n\nYours sincerely,\nHenrietta Osei\nHead of Business Banking"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What will NOT change on 1 October?",
+          "options": [
+            "The monthly maintenance fee",
+            "The cost of depositing cash at a machine",
+            "The time taken by transfers to other banks",
+            "The amount that can be transferred online in a day"
+          ],
+          "answer": 1,
+          "tag": "not-true",
+          "explain": "Thư viết: “Deposits at our machines will remain free and unlimited” — “remain” cho thấy việc nộp tiền qua máy không thay đổi. Ba mục còn lại đều thay đổi: phí duy trì “will rise to $15”, chuyển khoản liên ngân hàng sẽ “completed within the hour” thay vì hai ngày làm việc, và hạn mức trực tuyến tăng “from $10,000 to $25,000”."
+        },
+        {
+          "q": "What is suggested about customers whose balance falls below $7,500?",
+          "options": [
+            "They will be moved to a different type of account",
+            "They will pay $2 for every deposit",
+            "They must close their account by 30 November",
+            "They can still avoid the monthly fee by meeting other conditions"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Câu chứng minh: “the fee will also be waived, regardless of balance, for customers who receive statements electronically and make at least ten card payments in the month.” “Regardless of balance” nghĩa là dù số dư thấp, khách vẫn được miễn phí nếu nhận sao kê điện tử và có đủ mười lần thanh toán thẻ. Ngày 30 tháng 11 chỉ là hạn để đổi hoặc đóng tài khoản miễn phí nếu khách muốn, không phải điều bắt buộc."
+        },
+        {
+          "q": "What must Mr. Villanueva do if he wishes to keep his account?",
+          "options": [
+            "Visit a branch before 1 October",
+            "Reply to the letter by 30 November",
+            "Nothing at all",
+            "Telephone a business adviser"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “You need take no action if you wish to keep the account on the new terms.” Nếu giữ tài khoản, ông không cần làm gì. Gọi điện cho chuyên viên hay đến chi nhánh chỉ là lựa chọn dành cho người muốn xem xét phương án khác (“can review your options”)."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "**Weekly Paper Turns to Readers for Its Future**\n\nGRANTLEY—The Grantley Observer, which has reported on the town since 1894, will become a reader-owned cooperative in January, its publisher announced last week. [1]\n\nUnder the plan, the Hollis family, owners for three generations, will transfer the title to a cooperative in which any resident may buy a share for $50. Shareholders will elect a board, which in turn will appoint the editor. No individual may hold more than one vote, however many shares he or she buys. [2]\n\nPublisher Winifred Hollis said that advertising income had halved in a decade and that two offers from national chains had been rejected. \"Both would have closed our office and run the paper from a regional hub ninety miles away,\" she said. \"A paper that isn't written here isn't ours.\" [3]\n\nThe cooperative needs to raise $240,000 by December to cover the first two years' operating costs. Around $95,000 has been pledged so far, including $20,000 from the Grantley Traders' Association. [4] If the target is missed, pledges will be returned in full and the family will, Ms. Hollis said, \"have to think again.\"\n\nThe paper's five staff members will keep their posts, and the print edition will continue to appear on Thursdays."
+        }
+      ],
+      "questions": [
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"The arrangement is intended to prevent any single investor from steering coverage.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 1,
+          "tag": "sentence-placement",
+          "explain": "“The arrangement” phải chỉ một quy định vừa nêu có tác dụng hạn chế ảnh hưởng của từng nhà đầu tư: “No individual may hold more than one vote, however many shares he or she buys.” Câu chèn giải thích mục đích của quy định đó nên thuộc vị trí [2]. Ở [4], câu đứng trước nói về số tiền đã được cam kết, không có “arrangement” nào liên quan đến việc chi phối nội dung."
+        },
+        {
+          "q": "The word \"pledged\" in paragraph 4 is closest in meaning to",
+          "options": [
+            "promised",
+            "spent",
+            "borrowed",
+            "refused"
+          ],
+          "answer": 0,
+          "tag": "vocabulary",
+          "explain": "Trong câu “Around $95,000 has been pledged so far”, “pledge” nghĩa là cam kết sẽ góp tiền, gần nghĩa nhất với “promised”. Câu sau xác nhận tiền mới chỉ được hứa chứ chưa chi: “pledges will be returned in full” nếu không đạt mục tiêu. Vì thế “spent” và “borrowed” đều không hợp."
+        },
+        {
+          "q": "What is suggested about the cooperative's fundraising?",
+          "options": [
+            "It is being financed mainly by the Traders' Association",
+            "It will go on for two years",
+            "It has so far secured less than half of its goal",
+            "It has been extended beyond December"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Mục tiêu là “$240,000 by December”, trong khi “Around $95,000 has been pledged so far” — chưa tới một nửa (một nửa là 120.000 đô). Hiệp hội thương nhân chỉ góp “$20,000” trong tổng số đó nên không phải nguồn chính; “two years” là thời gian chi phí hoạt động được trang trải, không phải thời gian gây quỹ."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "**Eastmere District Council: Shopfront Improvement Grants (Round 3)**\n\nThe Council invites applications from independent businesses on Eastmere's four designated high streets: Quay Street, Abbot's Row, Tannery Lane, and Market Parade.\n\nGrants cover 50 percent of the cost of eligible work, up to a maximum grant of $6,000. Eligible work: repair or replacement of signage, windows, doors and awnings; exterior repainting; exterior lighting. Interior work and security shutters are not eligible.\n\nConditions:\n• The applicant must have traded at the premises for at least 12 months.\n• Two written quotations from different contractors must accompany the application.\n• Work must not begin before the grant is approved and must be finished within six months of approval.\n• Grants are paid on completion, on presentation of receipts.\n\nApplications close on 31 March. Decisions will be announced by 30 April."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: grants@eastmere-council.example\nFrom: Anneliese Durand, Durand's Bakery\nDate: 12 March\nSubject: Round 3 application\n\nDear Sir or Madam,\n\nI intend to apply under Round 3 and would be grateful for guidance before I submit.\n\nI took over the bakery at 17 Tannery Lane in June of last year. The work I have in mind is a new hand-painted sign, replacement of the front door, and repainting of the façade, for which my preferred contractor has quoted $9,800. I am still waiting for a second quotation.\n\nA further item, new display shelving inside the window, would add $1,500. I assume this falls outside the scheme but would like to be sure.\n\nFinally, my contractor has a gap in his diary in the first week of April and has offered a 5 percent discount if he can start then. Would starting at that point cause any difficulty?\n\nYours faithfully,\nAnneliese Durand"
+        }
+      ],
+      "questions": [
+        {
+          "q": "What is the largest grant Ms. Durand could receive for the work quoted at $9,800?",
+          "options": [
+            "$4,900",
+            "$5,650",
+            "$6,000",
+            "$9,800"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Thông báo: “Grants cover 50 percent of the cost of eligible work, up to a maximum grant of $6,000.” Biển hiệu, cửa và sơn mặt tiền đều thuộc hạng mục hợp lệ; 50% của 9.800 là 4.900 đô, thấp hơn mức trần. “$6,000” là mức tối đa nhưng chỉ đạt được khi chi phí từ 12.000 đô trở lên; “$5,650” là bẫy cho người cộng cả 1.500 đô kệ trưng bày vốn không hợp lệ."
+        },
+        {
+          "q": "What difficulty would most likely arise if the contractor started in the first week of April?",
+          "options": [
+            "The work could not be finished within six months",
+            "The application period would already have closed",
+            "The work would begin before a decision on the grant",
+            "The contractor would not have supplied a written quotation"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Thông báo: “Work must not begin before the grant is approved” và “Decisions will be announced by 30 April.” Đầu tháng Tư nhiều khả năng chưa có quyết định, nên khởi công lúc đó là vi phạm điều kiện. Hạn nộp hồ sơ (31 tháng 3) liên quan đến việc nộp đơn chứ không phải thời điểm thi công, và thợ đã có báo giá 9.800 đô."
+        },
+        {
+          "q": "Which condition of the grant is Ms. Durand most likely unable to satisfy at present?",
+          "options": [
+            "Being located on one of the designated streets",
+            "Operating as an independent business",
+            "Proposing work on the outside of the premises",
+            "Having traded at the address for long enough"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Cô viết: “I took over the bakery at 17 Tannery Lane in June of last year”, tức đến hạn nộp 31 tháng 3 cô mới kinh doanh ở đó khoảng mười tháng. Thông báo yêu cầu “traded at the premises for at least 12 months”. Tannery Lane nằm trong bốn con phố được chỉ định, và biển hiệu, cửa, sơn mặt tiền đều là hạng mục bên ngoài hợp lệ."
+        },
+        {
+          "q": "What is indicated about the display shelving?",
+          "options": [
+            "It has already been installed",
+            "It would not qualify for funding",
+            "It is included in the $9,800 quotation",
+            "It would be covered at a lower rate"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail mô tả đó là “new display shelving inside the window”; thông báo ghi rõ “Interior work and security shutters are not eligible.” Kệ nằm bên trong nên không được tài trợ, đúng như cô phỏng đoán (“I assume this falls outside the scheme”). Khoản này “would add $1,500”, tức tính riêng ngoài báo giá 9.800 đô."
+        },
+        {
+          "q": "What has Ms. Durand not yet obtained?",
+          "options": [
+            "A price from another contractor",
+            "A design for the new sign",
+            "Permission from her landlord",
+            "An application form"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “I am still waiting for a second quotation.” “A second quotation” được diễn đạt lại là “a price from another contractor” — thứ mà thông báo cũng yêu cầu (“Two written quotations from different contractors”). E-mail không nhắc gì tới chủ nhà hay mẫu đơn."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertising rate card",
+          "text": "**Harbour & Hill Magazine: Advertising Rates (per issue)**\n\nSize | 1 issue | 3 issues | 6 issues\nQuarter page | $420 | $380 | $340\nHalf page | $760 | $690 | $620\nFull page | $1,350 | $1,220 | $1,090\nBack cover (full page) | $1,900 | $1,750 | $1,600\n\nMulti-issue rates apply when issues are booked together in advance.\n\nHarbour & Hill is published on the first Friday of every second month (February, April, June, August, October, December). Booking deadline: six weeks before publication. Artwork deadline: four weeks before publication.\n\nOur studio can design your advertisement for $150; one round of revisions is included.\n\nCancellations after the booking deadline are charged in full. Registered charities receive 25% off all rates except the back cover."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Folasade Oyelowo <ads@harbourhill.example>\nFrom: Isidore Banerjee, Saltmarsh Kayak Tours\nDate: 10 March\nSubject: Advertising this year\n\nDear Ms. Oyelowo,\n\nWe would like to advertise in Harbour & Hill over the summer and autumn, specifically in the June, August and October issues, with a half page each time. Our season opens in May, so I would have liked the April issue as well, but I gather we are too late for that.\n\nWe have no designer of our own, so please have your studio prepare the advertisements; I will send photographs and text this week. One design is for the summer issues, and a different one, promoting our autumn wildlife trips, is for October.\n\nOne question: is the back cover free for any of those issues? If so, we might upgrade just the August one.\n\nBest regards,\nIsidore Banerjee"
+        },
+        {
+          "kind": "invoice",
+          "title": "Invoice",
+          "text": "Harbour & Hill Magazine: Invoice 0612\n\nTo: Saltmarsh Kayak Tours\nDate: 24 March\n\nHalf page, June issue (3-issue rate): $690\nBack cover, August issue (3-issue rate): $1,750\nHalf page, October issue (3-issue rate): $690\nStudio design, 2 advertisements × $150: $300\nAdditional revision round (summer design): $40\n\nTotal: $3,470\n\nPayment is due 30 days before each publication date, or in full now for a 3% settlement discount."
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why most likely was Saltmarsh Kayak Tours unable to advertise in the April issue?",
+          "options": [
+            "No issue is published in April",
+            "The back cover had already been sold",
+            "Its season had not yet opened",
+            "The deadline for reserving space had passed"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail viết ngày “10 March” và ông Banerjee nói “we are too late for that”. Bảng giá: tạp chí ra “the first Friday” của tháng Tư và “Booking deadline: six weeks before publication”. Ngày 10 tháng 3 chỉ còn nhiều nhất bốn tuần trước số tháng Tư nên đã quá hạn đặt chỗ. “No issue is published in April” sai vì tháng Tư có trong danh sách các tháng phát hành."
+        },
+        {
+          "q": "Why was Saltmarsh charged $690 rather than $760 for each half page?",
+          "options": [
+            "It reserved several issues at the same time",
+            "It is a registered charity",
+            "It settled the invoice in full",
+            "It supplied its own artwork"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Hóa đơn ghi “3-issue rate”, và bảng giá cho nửa trang là $760 một số nhưng $690 khi đặt ba số; điều kiện là “when issues are booked together in advance”. Trong e-mail ông đặt cùng lúc ba số tháng 6, 8 và 10. Thanh toán một lần chỉ đem lại “3% settlement discount”, một khoản khác hẳn; công ty cũng không tự cung cấp thiết kế mà nhờ studio làm."
+        },
+        {
+          "q": "What does the invoice suggest about Mr. Banerjee's question?",
+          "options": [
+            "The back cover was not free for any of the three issues",
+            "Ms. Oyelowo proposed the October issue instead",
+            "The back cover was available for the issue he had in mind",
+            "The upgrade was provided at no extra cost"
+          ],
+          "answer": 2,
+          "tag": "cross-reference",
+          "explain": "Trong e-mail ông hỏi bìa sau còn trống không và nói “we might upgrade just the August one”. Hóa đơn có dòng “Back cover, August issue (3-issue rate): $1,750” — tức bìa sau số tháng 8 còn trống và ông đã nâng cấp. Việc nâng cấp không miễn phí: $1,750 cao hơn nhiều so với $690 của nửa trang."
+        },
+        {
+          "q": "What is implied about the summer design?",
+          "options": [
+            "It was supplied by Saltmarsh's own designer",
+            "Saltmarsh asked for it to be revised more than once",
+            "It will also be used in the October issue",
+            "It was finished after the artwork deadline"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Bảng giá: phí thiết kế $150 đã gồm “one round of revisions”. Hóa đơn lại tính thêm “Additional revision round (summer design): $40”, nghĩa là mẫu mùa hè được sửa nhiều hơn một lượt. “It will also be used in the October issue” sai vì e-mail nói số tháng 10 dùng “a different one”."
+        },
+        {
+          "q": "According to the rate card, what happens if an advertiser cancels after the booking deadline?",
+          "options": [
+            "The space is carried over to the next issue",
+            "A $150 fee is charged",
+            "A quarter of the price is refunded",
+            "The full price must still be paid"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Cancellations after the booking deadline are charged in full.” “Charged in full” nghĩa là vẫn phải trả toàn bộ giá. “$150” là phí thiết kế của studio, còn 25% là mức giảm cho tổ chức từ thiện — cả hai đều không liên quan đến việc hủy."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "**Riverbend Community Trust: Volunteers Wanted for the Autumn Repair Café**\n\nOn the last Saturday of each month from September to November, the Trust will run a Repair Café at Riverbend Hall, where residents can bring broken household items to be mended free of charge. We need:\n\n• **Fixers** with skills in electrical repair, sewing, woodwork, or bicycle maintenance. Electrical fixers must hold a current portable-appliance testing certificate; the Trust will pay for the one-day course for anyone who commits to all three sessions.\n• **Hosts** to welcome visitors, log items, and serve refreshments. No experience is needed.\n\nAll volunteers must attend a briefing on Wednesday, 17 September, at 6:30 P.M. Sessions run from 10 A.M. to 2 P.M.; volunteers are asked to arrive 45 minutes before opening to set up. Lunch is provided.\n\nTo sign up, e-mail Gideon Markham at volunteers@riverbendtrust.example."
+        },
+        {
+          "kind": "schedule",
+          "title": "Volunteer rota",
+          "text": "Repair Café: Volunteer Rota (as of 22 September)\n\nStation | 27 Sept | 25 Oct | 29 Nov\nElectrical | Henrik Voss, Lata Raman | Henrik Voss | Henrik Voss, Lata Raman\nSewing | Pilar Montoya | Pilar Montoya, Agnes Whitlock | Agnes Whitlock\nWoodwork | Teodor Bálint | Teodor Bálint | (vacant)\nBicycles | Callum Reyes | (vacant) | Callum Reyes\nHosts | Agnes Whitlock, Sunita Okeke | Sunita Okeke, Joel Haddad | Sunita Okeke, Joel Haddad\n\nNote: A station with no fixer will not open on that date."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Repair Café volunteers\nFrom: Gideon Markham\nDate: 22 September\nSubject: Rota and a few notes\n\nDear volunteers,\n\nThanks to everyone who came last Wednesday. The rota is attached.\n\nHenrik has now completed his certificate course, paid for by the Trust; Lata already held hers.\n\nWe still have gaps. If you know anyone handy with bicycles who is free in October, or a woodworker for November, please send them my way. Callum cannot make October because of a cycling event, but he has offered to leave a set of tools at the hall should we find a stand-in.\n\nAgnes, thank you for agreeing to switch from hosting to sewing after the first session. Pilar is moving away in November, and we would otherwise have had no one.\n\nFinally, the Riverbend Gazette will send a photographer on the 27th at around 11. If you would rather not be pictured, tell me beforehand.\n\nGideon"
+        }
+      ],
+      "questions": [
+        {
+          "q": "By what time are volunteers asked to be at Riverbend Hall on 27 September?",
+          "options": [
+            "8:45 A.M.",
+            "9:00 A.M.",
+            "9:15 A.M.",
+            "9:45 A.M."
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Thông báo: “Sessions run from 10 A.M. to 2 P.M.; volunteers are asked to arrive 45 minutes before opening to set up.” Bốn mươi lăm phút trước 10 giờ là 9 giờ 15. “9:45 A.M.” là bẫy cho người trừ nhầm thành mười lăm phút."
+        },
+        {
+          "q": "What is suggested about Henrik Voss?",
+          "options": [
+            "He undertook to help at all three sessions",
+            "He held a certificate before he volunteered",
+            "He will move to the sewing station in October",
+            "He was unable to attend the briefing"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "E-mail: “Henrik has now completed his certificate course, paid for by the Trust”. Thông báo: quỹ chỉ trả tiền khóa học “for anyone who commits to all three sessions”. Vậy anh đã cam kết tham gia cả ba buổi, và bảng phân công cũng ghi tên anh ở cả ba ngày. Người có chứng chỉ từ trước là Lata (“Lata already held hers”)."
+        },
+        {
+          "q": "Which kind of repair will most likely be unavailable on 25 October unless another volunteer is found?",
+          "options": [
+            "Electrical",
+            "Sewing",
+            "Woodwork",
+            "Bicycles"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Bảng phân công ghi “(vacant)” ở trạm Bicycles ngày 25 tháng 10, kèm chú thích “A station with no fixer will not open on that date”; e-mail xác nhận “Callum cannot make October” và đang tìm người “handy with bicycles who is free in October”. “Woodwork” cũng có ô trống nhưng là vào ngày 29 tháng 11, không phải tháng 10."
+        },
+        {
+          "q": "What is implied about Agnes Whitlock?",
+          "options": [
+            "She holds a testing certificate",
+            "She will serve in more than one role over the season",
+            "She is moving away in November",
+            "She cannot attend the September session"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "E-mail cảm ơn Agnes vì đã “agreeing to switch from hosting to sewing after the first session”, và bảng phân công cho thấy bà làm “Hosts” ngày 27 tháng 9 rồi “Sewing” vào tháng 10 và tháng 11 — tức đảm nhận hai vai trò khác nhau. Người chuyển đi vào tháng 11 là Pilar, không phải Agnes."
+        },
+        {
+          "q": "What are volunteers asked to do in connection with the photographer's visit?",
+          "options": [
+            "Arrive at the hall by 11 A.M.",
+            "Bring an item to be repaired",
+            "Let Mr. Markham know in advance if they object to being photographed",
+            "Send their own pictures to the Riverbend Gazette"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “If you would rather not be pictured, tell me beforehand.” “Tell me beforehand” được diễn đạt lại là “let Mr. Markham know in advance”. “11” là giờ nhiếp ảnh gia đến, không phải giờ tình nguyện viên phải có mặt — họ đã phải tới từ trước giờ mở cửa."
+        }
+      ]
+    }
+  ]
+}

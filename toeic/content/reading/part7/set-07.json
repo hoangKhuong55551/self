@@ -1,0 +1,339 @@
+{
+  "id": "r7-07",
+  "part": 7,
+  "title": "Bộ 7 · Văn phòng & cơ sở vật chất",
+  "groups": [
+    {
+      "docs": [
+        {
+          "kind": "chat",
+          "title": "Online chat discussion",
+          "text": "Renata Okafor (9:02 A.M.): Morning, all. The landlord's agent has confirmed that the lift in the east wing will be out of service from Monday through Wednesday next week. That's the one we rely on for deliveries.\nTobias Lindqvist (9:04 A.M.): Not ideal. The new plotter for the design studio is due on Tuesday, and it weighs over 200 kilos. There's no way it goes up four flights of stairs.\nRenata Okafor (9:05 A.M.): Could the supplier hold it for a few days?\nTobias Lindqvist (9:08 A.M.): I just rang them. They can reschedule to Thursday at no cost, but only if we tell them by noon today. After that the lorry is allocated and we'd be billed for redelivery.\nMei-Ling Soto (9:10 A.M.): Thursday is the day the studio is being repainted. The contractors will have the corridor sealed off until 3 P.M.\nTobias Lindqvist (9:11 A.M.): Then it'll have to be late afternoon. I'll ask whether they offer a 3-to-5 slot.\nMei-Ling Soto (9:12 A.M.): If they don't, Friday morning is clear on my side.\nRenata Okafor (9:14 A.M.): Either works for me. Tobias, just make sure it's settled before lunch.\nTobias Lindqvist (9:15 A.M.): On it."
+        }
+      ],
+      "questions": [
+        {
+          "q": "At 9:14 A.M., what does Ms. Okafor most likely mean when she writes, \"Either works for me\"?",
+          "options": [
+            "She is able to supervise both the painters and the delivery",
+            "She would accept delivery on Thursday afternoon or on Friday morning",
+            "She does not mind which of the building's lifts is used",
+            "She is prepared to pay for redelivery if necessary"
+          ],
+          "answer": 1,
+          "tag": "intention",
+          "explain": "Ngay trước đó có hai phương án được nêu: ông Lindqvist định hỏi “a 3-to-5 slot” vào thứ Năm, còn bà Soto nói “If they don't, Friday morning is clear on my side”. “Either” chỉ hai mốc giao hàng này, tức bà Okafor chấp nhận cả hai. “She is prepared to pay for redelivery if necessary” sai vì bà còn dặn phải chốt “before lunch” chính là để khỏi mất khoản phí đó."
+        },
+        {
+          "q": "Why most likely does Ms. Okafor want the matter settled before lunch?",
+          "options": [
+            "The painters are scheduled to arrive at noon",
+            "The lift will be shut down this afternoon",
+            "The supplier's office closes early today",
+            "A change made later would cost the company money"
+          ],
+          "answer": 3,
+          "tag": "inference",
+          "explain": "Ông Lindqvist cho biết nhà cung cấp đổi lịch miễn phí “only if we tell them by noon today. After that... we'd be billed for redelivery”. Vậy chốt trước bữa trưa là để tránh bị tính phí giao lại. “The lift will be shut down this afternoon” là bẫy: thang máy ngừng từ thứ Hai đến thứ Tư tuần sau, không phải chiều nay."
+        },
+        {
+          "q": "What is the problem with a delivery on Thursday morning?",
+          "options": [
+            "The way to the studio will be closed off",
+            "The east-wing lift will still be under repair",
+            "The supplier's lorry will be in use elsewhere",
+            "Ms. Soto will be away from the office"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Bà Soto viết: “The contractors will have the corridor sealed off until 3 P.M.” — hành lang bị chặn đến 3 giờ chiều nên buổi sáng không thể đưa máy vào xưởng thiết kế. “The east-wing lift will still be under repair” sai vì thang máy chỉ ngừng “from Monday through Wednesday”, đến thứ Năm đã hoạt động lại."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "article",
+          "title": "Article",
+          "text": "**Old Mill Finds New Purpose**\n\nHARLOW BRIDGE—When the Pemberton textile mill closed in 2009, few in Harlow Bridge expected its red-brick weaving sheds to see much use again. [1] Next month, however, the largest of them will reopen as Loomworks, a shared workspace with desks for some 220 people.\n\nThe project is the work of Calder & Wynn Developments, which bought the site three years ago. Rather than divide the shed into conventional offices, the firm has kept the floor largely open, preserving the cast-iron columns and the saw-tooth roof whose north-facing glass once gave weavers an even light. [2] \"Tenants today want character, and you cannot manufacture a hundred and thirty years of history,\" said director Ingrid Calder.\n\nMemberships start at £95 a month for a seat at a shared table, while private studios for teams of up to eight are priced from £1,100. [3] According to Ms. Calder, two-thirds of the studios were taken before construction finished, mostly by software and design firms relocating from the city centre, where rents have risen sharply.\n\nNot everyone is persuaded. Shopkeepers on nearby Mill Lane have voiced concern that the development provides only forty parking spaces. [4] The developer counters that the site is a six-minute walk from the railway station and that a store for 150 bicycles is included."
+        }
+      ],
+      "questions": [
+        {
+          "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Several proposals to redevelop them, including one for a retail park, came to nothing.\"",
+          "options": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]"
+          ],
+          "answer": 0,
+          "tag": "sentence-placement",
+          "explain": "Đại từ “them” phải chỉ một danh từ số nhiều vừa nhắc: “its red-brick weaving sheds”. Câu chèn nói các đề xuất cải tạo đều thất bại, nối tiếp ý “few... expected... to see much use again”, và từ “however” ở câu sau tạo thế đối lập: thất bại trước đây, nay mở cửa lại. Ở [4], “them” sẽ chỉ “parking spaces”, không hợp nghĩa."
+        },
+        {
+          "q": "The word \"counters\" in paragraph 4 is closest in meaning to",
+          "options": [
+            "calculates",
+            "admits",
+            "replies",
+            "sells"
+          ],
+          "answer": 2,
+          "tag": "vocabulary",
+          "explain": "Trong câu “The developer counters that the site is a six-minute walk from the railway station”, “counter” là động từ nghĩa là đáp lại một lời chỉ trích bằng lập luận ngược lại, gần nghĩa nhất với “replies”. “Calculates” là bẫy gợi từ “count” (đếm); “admits” (thừa nhận) trái nghĩa vì chủ đầu tư đang phản bác chứ không nhận sai."
+        },
+        {
+          "q": "What is suggested about Loomworks?",
+          "options": [
+            "It takes up the whole of the former mill site",
+            "It has far fewer parking spaces than desks",
+            "It has been divided into enclosed offices",
+            "It is let entirely to software companies"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Bài cho hai con số: “desks for some 220 people” và “only forty parking spaces”; ghép lại thì chỗ đỗ xe ít hơn hẳn số bàn làm việc, đó cũng là lý do các chủ cửa hàng lo ngại. “It takes up the whole of the former mill site” sai vì chỉ “the largest of them” (một nhà xưởng) được mở lại; “enclosed offices” trái với “kept the floor largely open”."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "ad",
+          "title": "Advertisement",
+          "text": "**Marlowe Quay Business Centre: Suites Now Available**\n\nSuite | Floor | Size | Monthly rent | Notes\n2A | 2nd | 85 m² | $2,900 | Street-facing; furnished\n3C | 3rd | 120 m² | $3,800 | River view; unfurnished\n4B | 4th | 120 m² | $4,100 | River view; furnished; private terrace\n5A | 5th | 210 m² | $6,700 | Whole floor; unfurnished\n\nAll suites include high-speed internet, 24-hour access, and use of the ground-floor conference room for up to 10 hours per month (additional hours are billed at $40 each).\n\nMinimum lease: 12 months. Tenants who sign for 24 months or longer pay no rent for the first month.\n\nOn-site parking is limited and is allocated only to suites of 120 m² or larger (one space per suite, $150 per month).\n\nViewings by appointment: leasing@marlowequay.example"
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Katalin Varga <leasing@marlowequay.example>\nFrom: Desmond Achterberg, Fennimore Translation Services\nDate: 12 June\nSubject: Suite at Marlowe Quay\n\nDear Ms. Varga,\n\nThank you for showing us round on Tuesday. Having talked it over with my partners, I can confirm that we would like to proceed with the third-floor suite. We already own desks and shelving from our present office, so paying extra for a furnished unit makes little sense, much as we liked the terrace upstairs. We are prepared to commit for two years.\n\nBefore we sign, could you clarify one point? We hold client workshops roughly twice a week, each lasting about two hours, and I would like to know what that would cost us in the conference room.\n\nIn addition, our current lease on Dunmore Street runs until 31 August, so we would prefer the agreement to begin on 1 September rather than 1 August as you proposed. Lastly, please set aside a parking space for us.\n\nRegards,\nDesmond Achterberg"
+        }
+      ],
+      "questions": [
+        {
+          "q": "How much monthly rent will Fennimore Translation Services most likely pay for its suite?",
+          "options": [
+            "$2,900",
+            "$3,800",
+            "$4,100",
+            "$6,700"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "E-mail: “we would like to proceed with the third-floor suite”. Bảng quảng cáo cho thấy tầng ba là Suite 3C, giá “$3,800”. “$4,100” là bẫy: đó là Suite 4B có sân thượng mà ông Achterberg thích nhưng đã loại vì không muốn “paying extra for a furnished unit”."
+        },
+        {
+          "q": "What benefit is Fennimore Translation Services eligible for?",
+          "options": [
+            "A parking space at no charge",
+            "Unlimited use of the conference room",
+            "Furniture supplied by the landlord",
+            "One month in which no rent is due"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail: “We are prepared to commit for two years.” Quảng cáo: “Tenants who sign for 24 months or longer pay no rent for the first month.” Hai năm bằng 24 tháng nên công ty được miễn tiền thuê tháng đầu. “A parking space at no charge” sai: suite 120 m² được phân chỗ đỗ nhưng vẫn mất “$150 per month”."
+        },
+        {
+          "q": "What is suggested about Fennimore's client workshops?",
+          "options": [
+            "They would exceed the conference room time covered by the rent",
+            "They are currently held at Marlowe Quay",
+            "They take place once a month",
+            "They would have to be held on the suite's terrace"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "E-mail: hội thảo diễn ra “roughly twice a week, each lasting about two hours”, tức khoảng mười sáu giờ mỗi tháng. Quảng cáo chỉ bao gồm “up to 10 hours per month”, phần vượt tính “$40 each”. Vì vậy công ty sẽ dùng quá số giờ đã gồm trong tiền thuê. Sân thượng thuộc Suite 4B, không phải suite họ chọn."
+        },
+        {
+          "q": "What is implied about Mr. Achterberg?",
+          "options": [
+            "He intends to buy new office furniture",
+            "He is planning to hire more translators",
+            "He has seen more than one suite in person",
+            "He has rented from Ms. Varga before"
+          ],
+          "answer": 2,
+          "tag": "inference",
+          "explain": "Ông cảm ơn bà Varga vì đã “showing us round on Tuesday”, chọn suite tầng ba nhưng lại viết “much as we liked the terrace upstairs” — sân thượng chỉ có ở Suite 4B tầng bốn. Như vậy ông đã xem tận mắt ít nhất hai suite. “He intends to buy new office furniture” trái với “We already own desks and shelving”."
+        },
+        {
+          "q": "What does Mr. Achterberg ask Ms. Varga to change?",
+          "options": [
+            "The length of the agreement",
+            "The size of the suite",
+            "The day of a viewing",
+            "The date on which the lease starts"
+          ],
+          "answer": 3,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “we would prefer the agreement to begin on 1 September rather than 1 August as you proposed.” Ông muốn dời ngày bắt đầu hợp đồng vì hợp đồng cũ kéo dài đến 31 tháng 8. “The length of the agreement” là bẫy: ông tự nêu thời hạn hai năm chứ không xin thay đổi điều gì đã được đề xuất."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "notice",
+          "title": "Notice",
+          "text": "**Notice to Tenants: Hollis Tower Upgrade**\n\nCorbett Property Management will carry out upgrade work at Hollis Tower between 6 and 31 October. Work will proceed floor by floor according to the attached schedule.\n\nOn the days assigned to your floor, the ventilation system will be shut off between 7 A.M. and 6 P.M., and ceiling panels will be removed in the corridors. Tenants are advised to arrange for staff to work remotely on those days where possible. Those who cannot may book desks free of charge in the temporary work lounge on the mezzanine, which seats 30; requests must reach the management office at least three business days ahead. Server rooms have independent cooling units and will not be affected.\n\nThe main entrance on Aldgate Road will be closed for the whole period; please use the side door on Ferris Lane. We regret that the lobby café will be shut until the work is finished.\n\nAny tenant whose floor is out of use for more than three working days will receive a rent credit for each additional day."
+        },
+        {
+          "kind": "schedule",
+          "title": "Work schedule",
+          "text": "Hollis Tower Upgrade: Work Schedule (revised 2 October)\n\nDates | Area | Tenant(s)\n6–8 Oct | Floors 1–2 | Brandt Insurance\n9–10 Oct | Floor 3 | Ostrava Travel; Pike & Lowe Architects\n13–17 Oct | Floor 4 | Quillon Analytics\n20–21 Oct | Floor 5 | Teague Legal\n22–24 Oct | Floor 6 | Meridian Staffing\n27–31 Oct | Lobby and main entrance (final stage) | All\n\nNote: Floor 4 requires replacement of the main air-handling unit, hence the longer period. Dates may change; updates will be e-mailed to office managers."
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: Corbett Property Management\nFrom: Priyanka Deshmukh, Office Manager, Quillon Analytics\nDate: 3 October\nSubject: Upgrade work on our floor\n\nDear Mr. Corbett,\n\nI have seen the revised schedule and have a few points to raise.\n\nOur floor is listed for an entire working week. Twelve of our analysts handle confidential client data on machines that may not be taken off the premises, so home working is not an option for them. I would therefore like to reserve twelve places in the mezzanine lounge for all five days.\n\nIn addition, we are hosting a client delegation on Thursday the 16th. Could you let me know where visitors should report on arrival, given the building work?\n\nFinally, I assume the terms in your notice regarding extended closures apply to us. Please confirm how the adjustment will appear on our November invoice.\n\nKind regards,\nPriyanka Deshmukh"
+        }
+      ],
+      "questions": [
+        {
+          "q": "According to the notice, what are tenants encouraged to do?",
+          "options": [
+            "Move their servers to the mezzanine",
+            "Remove ceiling panels before work begins",
+            "Let employees work off-site on certain days",
+            "Pay a fee to reserve temporary desks"
+          ],
+          "answer": 2,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “Tenants are advised to arrange for staff to work remotely on those days where possible.” “Work remotely” được diễn đạt lại là “work off-site”. “Pay a fee to reserve temporary desks” sai vì bàn ở khu làm việc tạm được đặt “free of charge”."
+        },
+        {
+          "q": "For how many days will Quillon Analytics most likely receive a rent credit?",
+          "options": [
+            "One",
+            "Two",
+            "Three",
+            "Five"
+          ],
+          "answer": 1,
+          "tag": "cross-reference",
+          "explain": "Lịch thi công: tầng 4 của Quillon Analytics làm từ “13–17 Oct”, tức năm ngày làm việc. Thông báo: tầng nào ngừng sử dụng “more than three working days” thì được giảm tiền thuê “for each additional day”. Năm trừ ba còn hai ngày. “Five” là bẫy cho người quên rằng ba ngày đầu không được tính."
+        },
+        {
+          "q": "Which entrance will Quillon Analytics' visitors most likely use on 16 October?",
+          "options": [
+            "A walkway from the mezzanine",
+            "The loading dock at the rear",
+            "The main doors on Aldgate Road",
+            "The side door on Ferris Lane"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "E-mail cho biết đoàn khách đến vào “Thursday the 16th”. Thông báo: “The main entrance on Aldgate Road will be closed for the whole period; please use the side door on Ferris Lane” — “the whole period” là từ 6 đến 31 tháng 10, bao gồm ngày 16. “The main doors on Aldgate Road” là bẫy vì lịch chỉ ghi sảnh thi công ngày 27–31, nhưng cửa chính đóng suốt đợt."
+        },
+        {
+          "q": "What is suggested about the work schedule?",
+          "options": [
+            "It has been altered since it was first drawn up",
+            "It was prepared by the tenants themselves",
+            "It allots the same number of days to every floor",
+            "It will not be changed again"
+          ],
+          "answer": 0,
+          "tag": "inference",
+          "explain": "Tiêu đề lịch ghi “revised 2 October” và bà Deshmukh cũng nói “I have seen the revised schedule” — “revised” cho thấy đã có một bản trước đó bị sửa. “It will not be changed again” trái với ghi chú “Dates may change”; số ngày mỗi tầng cũng khác nhau (hai, ba hoặc năm ngày)."
+        },
+        {
+          "q": "What is NOT mentioned in the notice as a consequence of the work?",
+          "options": [
+            "The ventilation being turned off during the day",
+            "A café being closed",
+            "Server rooms being left without cooling",
+            "An entrance being unavailable"
+          ],
+          "answer": 2,
+          "tag": "not-true",
+          "explain": "Thông báo nói ngược lại: “Server rooms have independent cooling units and will not be affected”, nên phòng máy chủ không bị mất làm mát. Ba ý còn lại đều có: “the ventilation system will be shut off between 7 A.M. and 6 P.M.”, “the lobby café will be shut”, và “The main entrance on Aldgate Road will be closed”."
+        }
+      ]
+    },
+    {
+      "docs": [
+        {
+          "kind": "webpage",
+          "title": "Web page",
+          "text": "**Stanhope Workspace Supply: Ordering Information**\n\n**Delivery.** Orders over $1,500 are delivered free within the Greater Wexford area; a flat charge of $95 applies to smaller orders, and $180 to all orders outside the area. Standard delivery takes 7 to 10 business days.\n\n**Assembly.** Our technicians will assemble furniture on site for $25 per item. Assembly is complimentary for Trade Account holders.\n\n**Returns.** Unassembled items in their original packaging may be returned within 30 days for a full refund. Assembled items may be exchanged only. Custom-upholstered items can be neither returned nor exchanged unless defective.\n\n**Trade Accounts.** Businesses that spend $10,000 or more with us in a calendar year qualify for a Trade Account, which brings a 5% discount on every subsequent order."
+        },
+        {
+          "kind": "invoice",
+          "title": "Invoice",
+          "text": "Stanhope Workspace Supply: Invoice No. 48817\n\nBill to: Larkmoor Veterinary Group, 14 Sedge Road, Wexford\nOrder date: 17 February | Delivery: Standard\n\nItem | Qty | Unit price | Total\nArden height-adjustable desk | 6 | $420 | $2,520\nVesper task chair (standard grey) | 6 | $185 | $1,110\nVesper task chair (custom fabric: teal) | 2 | $230 | $460\nKepler filing cabinet | 3 | $140 | $420\n\nSubtotal: $4,510.00\nTrade Account discount (5%): –$225.50\nDelivery: $0.00\nAssembly (17 items): $0.00\nTotal due: $4,284.50\n\nPayment terms: 30 days"
+        },
+        {
+          "kind": "email",
+          "title": "E-mail",
+          "text": "To: service@stanhopeworkspace.example\nFrom: Gwendolyn Astley, Practice Manager, Larkmoor Veterinary Group\nDate: 11 March\nSubject: Invoice 48817\n\nHello,\n\nOur order arrived on 3 March, and your technicians did a tidy job of putting everything together. A few issues have emerged since, however.\n\nOne of the height-adjustable desks will not stay at standing height; it sinks slowly as soon as any weight is placed on it. I assume the mechanism is faulty and would like the desk replaced.\n\nAlso, now that our reception area has been repainted, the two teal chairs clash with the walls. Would it be possible to swap them for the standard grey? I realise they were made to order, but they are in perfect condition.\n\nFinally, we ordered three filing cabinets when four are needed. Could you send one more at the same price? There is no hurry on that item.\n\nBest regards,\nGwendolyn Astley"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Why most likely was Larkmoor Veterinary Group not charged for delivery?",
+          "options": [
+            "It collected the furniture from the warehouse",
+            "It agreed to wait longer than usual",
+            "It had the items assembled by Stanhope",
+            "It is located in Wexford and its order exceeded a set amount"
+          ],
+          "answer": 3,
+          "tag": "cross-reference",
+          "explain": "Trang web: “Orders over $1,500 are delivered free within the Greater Wexford area”. Hóa đơn: địa chỉ “14 Sedge Road, Wexford” và tổng phụ “$4,510.00”, vượt xa mức 1.500 đô. “It had the items assembled by Stanhope” là bẫy: lắp ráp miễn phí là quyền lợi riêng của Trade Account, không liên quan đến phí giao hàng."
+        },
+        {
+          "q": "How will Stanhope most likely respond to Ms. Astley's request about the teal chairs?",
+          "options": [
+            "By explaining that they cannot be exchanged",
+            "By refunding their full price",
+            "By replacing them with grey chairs at no cost",
+            "By sending a technician to reupholster them"
+          ],
+          "answer": 0,
+          "tag": "cross-reference",
+          "explain": "Hóa đơn ghi hai ghế này là “custom fabric: teal”, và bà Astley thừa nhận “they were made to order, but they are in perfect condition”. Trang web: “Custom-upholstered items can be neither returned nor exchanged unless defective.” Ghế không lỗi nên không được đổi. “By replacing them with grey chairs at no cost” chỉ áp dụng cho hàng lắp ráp thông thường, không phải hàng bọc theo yêu cầu."
+        },
+        {
+          "q": "What is implied about Larkmoor Veterinary Group?",
+          "options": [
+            "It recently moved to a new address",
+            "It was not a first-time customer of Stanhope",
+            "It paid for its order in advance",
+            "It asked for express delivery"
+          ],
+          "answer": 1,
+          "tag": "inference",
+          "explain": "Hóa đơn có dòng “Trade Account discount (5%)”. Theo trang web, chỉ doanh nghiệp đã chi “$10,000 or more” mới có Trade Account, và mức giảm áp dụng cho “every subsequent order” — tức Larkmoor đã mua hàng của Stanhope từ trước. “It paid for its order in advance” sai vì hóa đơn ghi “Payment terms: 30 days”."
+        },
+        {
+          "q": "In the e-mail, the word \"emerged\" in paragraph 1 is closest in meaning to",
+          "options": [
+            "been settled",
+            "been put off",
+            "become apparent",
+            "grown worse"
+          ],
+          "answer": 2,
+          "tag": "vocabulary",
+          "explain": "Trong câu “A few issues have emerged since”, “emerge” nghĩa là lộ ra, xuất hiện, gần nghĩa nhất với “become apparent”. “Been settled” (được giải quyết) trái nghĩa vì bà đang viết thư để nhờ xử lý; “grown worse” sai vì các vấn đề mới xuất hiện chứ bài không nói chúng trầm trọng hơn."
+        },
+        {
+          "q": "What problem does Ms. Astley report with one of the desks?",
+          "options": [
+            "It does not hold its raised position",
+            "It was delivered with a damaged surface",
+            "It does not match the colour of the room",
+            "It was missing from the shipment"
+          ],
+          "answer": 0,
+          "tag": "detail",
+          "explain": "Câu chứng minh: “One of the height-adjustable desks will not stay at standing height; it sinks slowly as soon as any weight is placed on it.” “Will not stay at standing height” được diễn đạt lại là “does not hold its raised position”. “It does not match the colour of the room” là vấn đề của hai chiếc ghế màu teal, không phải của bàn."
+        }
+      ]
+    }
+  ]
+}
