@@ -1,0 +1,8 @@
+<a href="{{ e.url }}" class="tq-todo {% if e.done %}is-done{% endif %}">
+    <span class="tq-todo-icon text-{% if e.done %}success{% else %}dim{% endif %}"><i class="bi {% if e.done %}bi-check2-circle{% else %}bi-circle{% endif %}"></i></span>
+    <span class="flex-grow-1 min-w-0">
+        <span class="d-block fw-semibold text-truncate">{{ e.title }}</span>
+        <span class="d-block small text-dim text-truncate">{{ e.sub }}</span>
+    </span>
+    {% if not e.done %}<span class="small text-dim text-nowrap">{{ e.minutes }} phút</span>{% endif %}
+</a>

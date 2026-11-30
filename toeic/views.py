@@ -62,8 +62,9 @@ def home(request):
         profile.exam_date = exam_date
         profile.daily_new_words = min(max(daily, 5), 60)
         profile.save()
-        messages.success(request, 'Đã lưu mục tiêu TOEIC.')
-        return redirect('toeic:home')
+        messages.success(request, 'Đã lưu mục tiêu. Đây là lộ trình học tới ngày thi của bạn.' if exam_date
+                         else 'Đã lưu mục tiêu. Đặt thêm ngày thi để lộ trình chia đúng theo số ngày còn lại.')
+        return redirect('toeic:roadmap')
 
     today = timezone.localdate()
     summary = services.home_summary(request.user, today)
@@ -506,6 +507,20 @@ def attempt(request, pk):
         for group in context['review']:
             group['hidden'] = group['wrong'] == 0
     return render(request, 'toeic/attempt.html', context)
+
+
+# ── Lộ trình tới ngày thi ─────────────────────────────────
+
+@login_required
+def roadmap_view(request):
+    from . import roadmap
+    profile, _ = ToeicProfile.objects.get_or_create(user=request.user)
+    plan = roadmap.build(request.user, profile)
+    show_all = request.GET.get('all') == '1'
+    return render(request, 'toeic/roadmap.html', {
+        'profile': profile, 'plan': plan, 'show_all': show_all,
+        'weeks': plan['weeks'] if show_all else plan['weeks'][:4], 'hidden': max(0, len(plan['weeks']) - 4),
+    })
 
 
 # ── Phân tích điểm yếu, sổ câu sai, luyện theo dạng câu ───

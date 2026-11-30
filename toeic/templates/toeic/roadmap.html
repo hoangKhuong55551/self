@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load core_tags toeic_extras %}
+
+{% block title %}Lộ trình TOEIC tới ngày thi | Life OS{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-3 gap-3">
+    <div>
+        <h2 class="fw-bold mb-1">🧭 Lộ trình tới ngày thi</h2>
+        <p class="text-muted mb-0 small">Từ vựng, ngữ pháp, nghe, đọc và đề thi được xếp sẵn vào từng tuần. Lộ trình tự tính lại theo những gì bạn đã làm, nên lỡ vài ngày thì phần còn lại tự dồn sang các tuần sau.</p>
+    </div>
+    <a class="btn btn-outline-secondary btn-sm px-3 text-nowrap" href="{% url 'toeic:home' %}#goalForm"><i class="bi bi-bullseye me-1"></i>Đổi mục tiêu</a>
+</div>
+{% include 'toeic/partials/nav.html' %}
+
+{% if plan.assumed %}
+<div class="tq-note is-warn mb-4"><i class="bi bi-calendar-x-fill"></i><div>
+    {% if plan.expired %}Ngày thi đã qua.{% else %}Bạn chưa đặt ngày thi.{% endif %} Bên dưới là <strong>lộ trình mẫu 12 tuần</strong> cho mục tiêu {{ profile.target_score }} điểm.
+    <a href="{% url 'toeic:home' %}">Đặt ngày thi ở trang Tổng quan</a> để lộ trình chia đúng theo số ngày còn lại và có thêm hai tuần nước rút.
+</div></div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Mục tiêu</span>
+        <span class="tq-stat-value">{{ profile.target_score }}</span>
+        <span class="tq-stat-sub">{% if plan.days_left is not None %}Còn {{ plan.days_left }} ngày · {{ plan.weeks|length }} tuần{% else %}Lộ trình mẫu {{ plan.weeks|length }} tuần{% endif %}</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Điểm hiện tại</span>
+        <span class="tq-stat-value">{% if plan.outlook.baseline is not None %}{{ plan.outlook.baseline }}{% else %}—{% endif %}</span>
+        <span class="tq-stat-sub">{% if plan.outlook.baseline is None %}Chưa có đề mốc: làm đề đầu tiên của tuần 1{% elif plan.outlook.gap %}Còn thiếu {{ plan.outlook.gap }} điểm{% else %}Đã đạt mục tiêu ở đề thi thử{% endif %}</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Thời lượng theo lộ trình</span>
+        <span class="tq-stat-value">{{ plan.outlook.planned_per_day }}<small> phút/ngày</small></span>
+        <span class="tq-stat-sub">Trung bình tới ngày thi, tính cả đề đủ giờ</span>
+    </div></div>
+    <div class="col-6 col-xl-3"><div class="tq-stat">
+        <span class="tq-stat-label">Từ mới</span>
+        <span class="tq-stat-value">{{ plan.vocab.per_day }}<small> từ/ngày</small></span>
+        <span class="tq-stat-sub">Còn {{ plan.vocab.remaining }} từ · chặng {{ plan.vocab.levels|join:' rồi ' }}</span>
+    </div></div>
+</div>
+
+{% if plan.outlook.hours %}
+<div class="tq-note {% if plan.outlook.tight %}is-warn{% else %}is-tip{% endif %} mb-4"><i class="bi {% if plan.outlook.tight %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %}"></i><div>
+    Để tăng {{ plan.outlook.gap }} điểm thường cần khoảng <strong>{{ plan.outlook.hours }} giờ</strong> học nghiêm túc (ước lượng chung: mỗi 100 điểm khoảng 150–200 giờ), tức khoảng <strong>{{ plan.outlook.per_day }} phút mỗi ngày</strong> từ giờ tới ngày thi.
+    {% if plan.outlook.tight %}Con số này quá cao so với thời gian còn lại: nên lùi ngày thi hoặc hạ mục tiêu của lần thi này.
+    {% elif plan.outlook.per_day > plan.outlook.planned_per_day %}Lộ trình bên dưới mới phủ khoảng {{ plan.outlook.planned_per_day }} phút/ngày; phần còn thiếu nên dành cho đề ETS chính thức và luyện lại câu sai.
+    {% else %}Lộ trình bên dưới đủ phủ khối lượng đó.{% endif %}
+</div></div>
+{% endif %}
+{% if plan.vocab.unreachable %}
+<div class="tq-note is-warn mb-4"><i class="bi bi-exclamation-triangle-fill"></i><div>
+    Với tối đa 60 từ mới mỗi ngày, sẽ còn khoảng <strong>{{ plan.vocab.unreachable }} từ</strong> không kịp học trước hai tuần nước rút. Lộ trình ưu tiên học theo thứ tự các bộ từ; phần cuối danh sách sẽ bị bỏ lại.
+</div></div>
+{% endif %}
+{% if plan.unscheduled %}
+<div class="tq-note is-warn mb-4"><i class="bi bi-exclamation-triangle-fill"></i><div>
+    Thời gian còn lại ngắn nên <strong>{{ plan.unscheduled }} bài</strong> không xếp kịp vào lộ trình (mỗi tuần tối đa 7 bộ nghe, 7 bộ đọc, 5 bài ngữ pháp). Lộ trình giữ các bài nền tảng trước, bài khó nhất bị bỏ lại.
+</div></div>
+{% endif %}
+
+<div class="card mb-4">
+    <div class="card-header"><h5 class="mb-0"><i class="bi bi-map me-2 text-primary"></i>Các chặng</h5></div>
+    <div class="card-body">
+        {% for s in plan.stages %}
+        <div class="tq-progress-row">
+            <span class="tq-progress-name"><span class="badge text-bg-{{ s.tone }} me-2">{{ s.weeks }} tuần</span>{{ s.name }}</span>
+            <span class="flex-grow-1 small text-dim">{{ s.goal }}</span>
+            <span class="tq-progress-num">{{ s.start|date:'d/m' }} – {{ s.end|date:'d/m' }}</span>
+        </div>
+        {% endfor %}
+        <p class="small text-dim mt-3 mb-0">Mỗi ngày đều có ba việc cố định: ôn từ đến hạn và học từ mới, một bài nghe, một bài đọc. Việc cụ thể của hôm nay nằm ở khung "Kế hoạch hôm nay" trên <a href="{% url 'toeic:home' %}">trang Tổng quan</a>.</p>
+    </div>
+</div>
+
+{% for w in weeks %}
+{% ifchanged w.stage %}
+<div class="tq-level-head is-{{ w.stage_meta.tone }} mt-4 mb-3">
+    <div class="flex-grow-1 min-w-0">
+        <h5 class="fw-bold mb-1">{{ w.stage_meta.name }}</h5>
+        <div class="small text-dim mb-2">{{ w.stage_meta.goal }}</div>
+        <ul class="small mb-0 ps-3">{% for tip in w.stage_meta.advice %}<li>{{ tip }}</li>{% endfor %}</ul>
+    </div>
+</div>
+{% endifchanged %}
+<div class="card mb-3 {% if w.is_current %}border-primary{% endif %}" id="week{{ w.number }}">
+    <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-1">
+        <h5 class="mb-0">Tuần {{ w.number }} <span class="small text-dim fw-normal">{{ w.start|date:'d/m' }} – {{ w.end|date:'d/m' }}</span>{% if w.is_current %} <span class="badge text-bg-primary ms-1">Tuần này</span>{% endif %}</h5>
+        <span class="small text-dim text-nowrap">{% if w.count %}{% if w.is_current %}xong {{ w.done }}/{{ w.count }} việc · {% else %}{{ w.count }} việc · {% endif %}{% endif %}khoảng {{ w.minutes_per_day }} phút/ngày</span>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-lg-6">
+                <div class="tq-kind"><i class="bi bi-translate me-1"></i>Từ vựng</div>
+                {% if w.vocab.count %}
+                <div class="small mb-1"><strong>{{ w.vocab.per_day }} từ mới mỗi ngày</strong> · {% if w.is_current %}tuần này đã học {{ w.vocab.done }}/{{ w.vocab.target }} từ{% else %}{{ w.vocab.count }} từ trong tuần{% endif %}</div>
+                {% if w.is_current and w.vocab.target %}<div class="tq-progress-bar mb-2"><span style="width: {% widthratio w.vocab.done w.vocab.target 100 %}%"></span></div>{% endif %}
+                <div class="small text-dim">{% for t in w.vocab.topics %}<a href="{% url 'toeic:vocab_topic' t.id %}">{{ t.title_vi }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}{% if w.vocab.more %} · và {{ w.vocab.more }} bộ nữa{% endif %}</div>
+                {% else %}
+                <div class="small text-dim">Không học từ mới. Mỗi ngày <a href="{% url 'toeic:vocab_review' %}?scope=due">ôn từ đến hạn</a> và <a href="{% url 'toeic:vocab_review' %}?scope=hard">từ dễ quên</a>.</div>
+                {% endif %}
+
+                {% if w.items.grammar %}
+                <div class="tq-kind mt-3"><i class="bi bi-journal-text me-1"></i>Ngữ pháp</div>
+                {% for e in w.items.grammar %}{% include 'toeic/partials/roadmap_item.html' %}{% endfor %}
+                {% endif %}
+                {% if w.items.skill %}
+                <div class="tq-kind mt-3"><i class="bi bi-puzzle me-1"></i>Chuyên sâu</div>
+                {% for e in w.items.skill %}{% include 'toeic/partials/roadmap_item.html' %}{% endfor %}
+                {% endif %}
+                {% if w.items.test %}
+                <div class="tq-kind mt-3"><i class="bi bi-stopwatch me-1"></i>Đề thi</div>
+                {% for e in w.items.test %}{% include 'toeic/partials/roadmap_item.html' %}{% endfor %}
+                {% endif %}
+            </div>
+            <div class="col-lg-6">
+                <div class="tq-kind"><i class="bi bi-headphones me-1"></i>Nghe</div>
+                {% for e in w.items.listening %}{% include 'toeic/partials/roadmap_item.html' %}{% endfor %}
+                {% if w.fallback.listening %}<div class="small text-dim">{% if w.stage == 'sprint' %}Phần nghe nằm trong hai đề của tuần. Nghe sai đoạn nào thì nói đuổi lại đoạn đó ở trang kết quả.{% else %}Tuần này không có bộ nghe mới: <a href="{% url 'toeic:insights' %}">luyện lại dạng câu nghe đang yếu</a>.{% endif %}</div>{% endif %}
+
+                <div class="tq-kind mt-3"><i class="bi bi-book me-1"></i>Đọc</div>
+                {% for e in w.items.reading %}{% include 'toeic/partials/roadmap_item.html' %}{% endfor %}
+                {% if w.fallback.reading %}<div class="small text-dim">{% if w.stage == 'sprint' %}Phần đọc nằm trong hai đề của tuần. Mỗi ngày <a href="{% url 'toeic:drill' %}?mode=due">làm lại câu sai đến hạn</a>.{% else %}Tuần này không có bộ đọc mới: <a href="{% url 'toeic:insights' %}">luyện lại dạng câu đọc đang yếu</a>.{% endif %}</div>{% endif %}
+                {% if w.stage == 'final' %}<div class="small text-dim">Chỉ <a href="{% url 'toeic:notebook' %}">xem lại sổ câu sai</a>, không làm bài mới.</div>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% if hidden and not show_all %}
+<div class="text-center my-4"><a class="btn btn-outline-primary" href="?all=1#week5"><i class="bi bi-chevron-down me-1"></i>Xem {{ hidden }} tuần còn lại</a></div>
+{% elif show_all and hidden %}
+<div class="text-center my-4"><a class="btn btn-outline-secondary" href="{% url 'toeic:roadmap' %}">Chỉ xem 4 tuần tới</a></div>
+{% endif %}
+{% endblock %}

@@ -351,7 +351,7 @@ class PracticeTests(Base):
 class HomeAndPrivacyTests(Base):
     def test_goal_form_and_summary(self):
         r = self.client.post(reverse('toeic:home'), {'target_score': '752', 'exam_date': str(self.today + timedelta(days=30))})
-        self.assertRedirects(r, reverse('toeic:home'))
+        self.assertRedirects(r, reverse('toeic:roadmap'))
         profile = ToeicProfile.objects.get(user=self.user)
         self.assertEqual((profile.target_score, profile.exam_date), (750, self.today + timedelta(days=30)))
         self.client.post(reverse('toeic:home'), {'target_score': '5000'})
@@ -619,15 +619,14 @@ class PlanTests(Base):
         self.assertEqual(services.study_phase(-3)['key'], 'past')
 
     def test_new_word_quota_is_spread_over_remaining_days(self):
-        remaining = sum(len(t['words']) for t in content.section_topics('lv3'))
+        remaining = sum(len(t['words']) for level in ('lv2', 'lv3') for t in content.section_topics(level))
         plan = self.plan(120)
-        self.assertEqual(plan['new_quota'], -(-remaining // 118))
+        self.assertTrue(remaining / 120 <= plan['new_quota'] <= remaining / 90)   # học xong trước 2–3 tuần cuối
         self.assertEqual(self.plan(None)['new_quota'], 20)
-        self.assertEqual(self.plan(5)['new_quota'], 60)           # không giao quá 60 từ/ngày
+        self.assertEqual(self.plan(30)['new_quota'], 60)          # không giao quá 60 từ/ngày
         keys = [t['key'] for t in plan['tasks']]
-        self.assertIn('new', keys)
-        self.assertIn('test', keys)                                # chưa có điểm mốc nào
-        self.assertIn('grammar', keys)
+        for key in ('new', 'listen', 'read', 'grammar', 'test'):  # ngày nào cũng có từ, nghe, đọc; tuần đầu có đề mốc
+            self.assertIn(key, keys)
         self.assertEqual([t['key'] for t in self.plan(1)['tasks']], [])   # trước ngày thi: nghỉ
 
     def test_backlog_pauses_new_words_and_wrong_answer_only_drops_two_boxes(self):
@@ -647,4 +646,98 @@ class PlanTests(Base):
         self.assertEqual(ToeicProfile.objects.get(user=self.user).daily_new_words, 35)
         page = self.client.get(reverse('toeic:home'))
         self.assertContains(page, 'Kế hoạch hôm nay')
-        self.assertContains(page, 'Tăng tốc')
+        self.assertContains(page, 'Chặng ')
+        self.assertContains(page, reverse('toeic:roadmap'))
+
+
+class RoadmapTests(Base):
+    def build(self, days=None, target=750):
+        from . import roadmap
+        profile, _ = ToeicProfile.objects.get_or_create(user=self.user)
+        profile.target_score, profile.exam_date = target, (self.today + timedelta(days=days) if days is not None else None)
+        profile.save()
+        return roadmap.build(self.user, profile, self.today)
+
+    def test_stages_run_in_order_until_the_exam(self):
+        plan = self.build(182)
+        stages = [w['stage'] for w in plan['weeks']]
+        order = ['foundation', 'skills', 'tests', 'sprint', 'final']
+        self.assertEqual(sorted(stages, key=order.index), stages)
+        self.assertEqual((stages[-1], stages.count('sprint'), stages.count('final')), ('final', 2, 1))
+        self.assertEqual(set(stages), set(order))
+        self.assertLessEqual(plan['weeks'][0]['start'], self.today)
+        self.assertEqual(plan['weeks'][-1]['end'], self.today + timedelta(days=182))
+        self.assertEqual([w['number'] for w in plan['weeks']], list(range(1, len(plan['weeks']) + 1)))
+
+    def test_every_item_is_scheduled_once_and_in_a_sensible_stage(self):
+        plan = self.build(182)
+        self.assertEqual(plan['unscheduled'], 0)
+        keys = [e['key'] for w in plan['weeks'] for track in ('grammar', 'listening', 'reading', 'skill') for e in w['items'][track]]
+        expected = len(content.grammar_lessons()) + len(content.practice_sets()) + len(content.dictations()) + len(content.skills())
+        self.assertEqual((len(keys), len(set(keys))), (expected, expected))
+        where = {e['key']: w['stage'] for w in plan['weeks'] for group in w['items'].values() for e in group}
+        self.assertEqual((where['l1-01'], where['r5-01'], where['g01']), ('foundation', 'foundation', 'foundation'))
+        self.assertEqual((where['l3-01'], where['r7-01'], where['col-01']), ('skills', 'skills', 'skills'))
+        self.assertEqual((where['r7-12'], where['l3-08'], where['par-01']), ('tests', 'tests', 'tests'))
+        for week in plan['weeks']:
+            if week['stage'] in ('sprint', 'final'):                    # hai tuần cuối không có kiến thức mới
+                self.assertEqual([week['vocab']['count']] + [len(week['items'][t]) for t in ('grammar', 'listening', 'reading', 'skill')], [0] * 5)
+        self.assertEqual(sum(w['vocab']['count'] for w in plan['weeks']) + plan['vocab']['unreachable'], plan['vocab']['remaining'])
+
+    def test_tests_get_denser_towards_the_exam(self):
+        plan = self.build(182)
+        per_stage = {}
+        for week in plan['weeks']:
+            per_stage.setdefault(week['stage'], []).append(len([t for t in week['items']['test'] if t['key'] != 'mixr']))
+        self.assertEqual(plan['weeks'][0]['items']['test'][0]['key'], 'test-01')          # đề mốc ngay tuần đầu
+        self.assertEqual(sum(per_stage['foundation']), 1)
+        self.assertTrue(all(n == 1 for n in per_stage['tests']))
+        self.assertTrue(all(n == 2 for n in per_stage['sprint']))
+        self.assertLess(sum(per_stage['skills']) / len(per_stage['skills']), 1)
+        self.assertTrue(all(any(t['key'] == 'mixr' for t in w['items']['test']) for w in plan['weeks'] if w['stage'] == 'tests'))
+
+    def test_vocabulary_levels_follow_the_target(self):
+        from . import roadmap
+        self.assertEqual([roadmap.vocab_levels(t) for t in (250, 550, 750, 950)], [['lv1'], ['lv1', 'lv2'], ['lv2', 'lv3'], ['lv2', 'lv3']])
+        plan = self.build(182)
+        self.assertEqual(plan['vocab']['next_topic']['section'], 'lv2')
+        self.assertEqual(plan['vocab']['unreachable'], 0)
+        self.assertGreater(self.build(21)['vocab']['unreachable'], 0)                     # 3 tuần không đủ cho 3.700 từ
+
+    def test_short_and_open_horizons(self):
+        plan = self.build(None)
+        self.assertTrue(plan['assumed'])
+        self.assertEqual((len(plan['weeks']), plan['weeks'][-1]['stage']), (12, 'tests'))
+        self.assertEqual([w['stage'] for w in self.build(3)['weeks']][-1], 'final')
+        short = self.build(20)
+        self.assertGreater(short['unscheduled'], 0)                                        # không xếp kịp thì nói rõ
+        for week in short['weeks']:
+            self.assertLessEqual(len(week['items']['listening']), 7)
+
+    def test_progress_this_week_and_replanning(self):
+        plan = self.build(182)
+        first = plan['weeks'][0]['items']['listening'][0]
+        planned = len(plan['weeks'][0]['items']['listening'])
+        practice = content.practice_set(first['key'])
+        services.save_set_attempt(self.user, practice, {})
+        again = self.build(182)
+        entries = again['weeks'][0]['items']['listening']
+        self.assertEqual([(e['key'], e['done']) for e in entries if e['done']], [(first['key'], True)])
+        self.assertLessEqual(abs(len(entries) - planned), 1)
+        exam = content.tests()[0]
+        services.save_test_attempt(self.user, exam, {})
+        tests = self.build(182)['weeks'][0]['items']['test']
+        self.assertEqual([(t['key'], t['done']) for t in tests], [(exam['id'], True)])
+
+    def test_roadmap_page_and_redirect_after_saving_goal(self):
+        r = self.client.post(reverse('toeic:home'), {'target_score': 750, 'exam_date': (self.today + timedelta(days=182)).isoformat()})
+        self.assertRedirects(r, reverse('toeic:roadmap'))
+        page = self.client.get(reverse('toeic:roadmap'))
+        for text in ('Chặng 1 · Nền tảng', 'Tuần 1', 'Đề mốc', 'từ mới mỗi ngày'):
+            self.assertContains(page, text)
+        self.assertEqual(len(page.context['weeks']), 4)
+        full = self.client.get(reverse('toeic:roadmap') + '?all=1')
+        self.assertEqual(len(full.context['weeks']), len(full.context['plan']['weeks']))
+        self.assertContains(full, 'Tuần thi')
+        ToeicProfile.objects.filter(user=self.user).update(exam_date=None)
+        self.assertContains(self.client.get(reverse('toeic:roadmap')), 'lộ trình mẫu 12 tuần')

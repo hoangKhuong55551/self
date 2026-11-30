@@ -7,6 +7,7 @@ app_name = 'toeic'
 urlpatterns = [
     path('', views.home, name='home'),
     path('history/', views.history, name='history'),
+    path('roadmap/', views.roadmap_view, name='roadmap'),
 
     path('grammar/', views.grammar_list, name='grammar'),
     path('grammar/mix/<slug:level>/', views.grammar_mix, name='grammar_mix'),

@@ -667,10 +667,6 @@ def calibrated(areas, offsets):
 
 # ── Kế hoạch hằng ngày theo ngày thi ──────────────────────
 
-# Thứ trong tuần → Part trọng tâm của ngày
-WEEK_FOCUS = {0: (5, 6), 1: (3,), 2: (7,), 3: (4,), 4: (2, 1), 5: (7,), 6: (5,)}
-
-
 def study_phase(days_left):
     if days_left is None:
         return {'key': 'open', 'name': 'Chưa đặt ngày thi', 'note': 'Đặt ngày thi để kế hoạch tự chia theo số ngày còn lại.'}
@@ -686,12 +682,16 @@ def study_phase(days_left):
 
 
 def daily_plan(user, profile, today=None):
-    """Việc cần làm hôm nay, suy ra từ điểm mục tiêu, số ngày còn lại và dữ liệu làm bài."""
+    """Việc cần làm hôm nay: lấy từ tuần hiện tại của lộ trình, cộng với từ đến hạn và câu sai đến hạn."""
+    from . import roadmap
+
     today = today or timezone.localdate()
     days_left = (profile.exam_date - today).days if profile.exam_date else None
     phase = study_phase(days_left)
-    done_today = PracticeAttempt.objects.filter(user=user, created_at__date=today)
-    kinds = set(done_today.values_list('kind', flat=True))
+    plan = roadmap.build(user, profile, today)
+    week = plan['current']
+    kinds = set(PracticeAttempt.objects.filter(user=user, created_at__date=today).values_list('kind', flat=True))
+    resting = phase['key'] == 'rest'
     tasks = []
 
     def add(key, icon, tone, title, sub, url, done=False, minutes=0):
@@ -700,79 +700,71 @@ def daily_plan(user, profile, today=None):
 
     words = WordProgress.objects.filter(user=user)
     due = words.filter(due__lte=today).count()
-    reviewed = 'vocab' in kinds
-    if due or reviewed:
+    if due or 'vocab' in kinds:
         add('due', 'bi-arrow-repeat', 'warning', f'Ôn {due} từ đến hạn' if due else 'Đã ôn hết từ đến hạn',
             'Ôn đúng ngày thì nhớ lâu hơn nhiều so với học dồn.', reverse('toeic:vocab_review') + '?scope=due',
             done=not due, minutes=min(20, math.ceil(due / 4)))
 
-    level = 'lv1' if profile.target_score <= 300 else 'lv2' if profile.target_score <= 600 else 'lv3'
-    learned = set(words.values_list('word_id', flat=True))
-    topics = content.section_topics(level)
-    remaining = sum(1 for t in topics for w in t['words'] if w['id'] not in learned)
-    quota = profile.daily_new_words
-    if days_left and days_left > 2 and remaining:
-        quota = max(5, min(60, math.ceil(remaining / max(1, days_left - 2))))
-    new_today = words.filter(learned_at__date=today).count()
-    if phase['key'] != 'rest' and remaining:
-        topic = next((t for t in topics if any(w['id'] not in learned for w in t['words'])), None)
+    vocab = plan['vocab']
+    quota, topic, new_today = vocab['per_day'], vocab['next_topic'], vocab['learned_today']
+    if not resting and topic and quota and (week['vocab']['count'] or plan['assumed'] or new_today):
         if due >= DUE_BACKLOG and new_today == 0:
             add('new', 'bi-pause-circle', 'secondary', 'Tạm ngừng học từ mới',
                 f'Đang dồn {due} từ đến hạn. Ôn bớt xuống dưới {DUE_BACKLOG} từ rồi mới học thêm.',
                 reverse('toeic:vocab_review') + '?scope=due', done=False)
-        elif topic:
+        else:
             add('new', 'bi-plus-circle', 'success', f'Học {quota} từ mới · {topic["title_vi"]}',
-                f'Hôm nay đã học {new_today}/{quota} từ. Còn {remaining} từ của chặng {content.SECTIONS[level]["band"]}.',
+                f'Hôm nay đã học {new_today}/{quota} từ. Còn {vocab["remaining"]} từ của chặng {" và ".join(vocab["levels"])}.',
                 reverse('toeic:vocab_learn', args=[topic['id']]), done=new_today >= quota, minutes=math.ceil(quota / 2))
+
+    if not resting:
+        heard = bool(kinds & {'part1', 'part2', 'part3', 'part4', 'dictation'})
+        read = bool(kinds & {'part5', 'part6', 'part7'})
+        for track, key, label, icon, done in (('listening', 'listen', 'Nghe', 'bi-headphones', heard),
+                                              ('reading', 'read', 'Đọc', 'bi-book', read)):
+            entry, in_week = roadmap.next_item(plan, track)
+            parts = [n for n, meta in content.PARTS.items() if meta['area'] == track]
+            best = best_by_ref(user, [f'part{n}' for n in parts])
+            redo = min((a for a in best.values() if a.percent < 90 and content.practice_set(a.ref)), key=lambda a: a.percent, default=None)
+            if entry and in_week:
+                add(key, icon, 'info', f'{label} hôm nay: {entry["title"]}', entry['sub'], entry['url'], done=done, minutes=entry['minutes'])
+            elif redo:                                # hết bài mới của tuần: làm lại bộ điểm thấp nhất thay vì học vượt
+                add(key, icon, 'info', f'{label} hôm nay: làm lại {redo.title}',
+                    f'Lần tốt nhất mới đúng {redo.percent}%. Bài mới của tuần này đã xong.',
+                    reverse('toeic:practice', args=[redo.ref]), done=done, minutes=20)
+            elif entry:
+                add(key, icon, 'info', f'{label} hôm nay: {entry["title"]}',
+                    entry['sub'] + ' · đã xong phần của tuần này, làm trước bài tuần sau', entry['url'], done=done, minutes=entry['minutes'])
+            else:
+                add(key, icon, 'info', f'{label} hôm nay: luyện lại dạng câu yếu nhất',
+                    'Đã làm hết bộ luyện: chọn dạng câu đang đúng thấp nhất ở trang Điểm yếu.',
+                    reverse('toeic:insights'), done=done or 'drill' in kinds, minutes=20)
 
     notebook_due = QuestionProgress.objects.filter(user=user, noted=True, due__lte=today).count()
     if notebook_due:
         add('notebook', 'bi-journal-x', 'danger', f'Làm lại {notebook_due} câu sai đến hạn',
             'Làm đúng 2 lần liên tiếp thì câu ra khỏi sổ câu sai.', reverse('toeic:drill') + '?mode=due', minutes=min(25, notebook_due * 2))
 
-    last_test = PracticeAttempt.objects.filter(user=user, kind='test').first()
-    since_test = (today - timezone.localtime(last_test.created_at).date()).days if last_test else None
-    test_every = {'sprint': 3, 'push': 7, 'base': 21, 'open': 21}.get(phase['key'])
-    if test_every and (since_test is None or since_test >= test_every):
-        add('test', 'bi-stopwatch', 'primary', 'Làm một đề đủ 200 câu, tính giờ',
-            'Chưa làm đề nào: cần một điểm mốc.' if since_test is None else f'Lần thi thử gần nhất cách đây {since_test} ngày.',
-            reverse('toeic:tests'), done='test' in kinds, minutes=120)
+    if not resting:
+        for track, key, icon, kind in (('grammar', 'grammar', 'bi-journal-text', 'grammar'), ('skill', 'skill', 'bi-puzzle', 'skill')):
+            entry, in_week = roadmap.next_item(plan, track)
+            if entry and in_week:
+                add(key, icon, 'primary', entry['title'], f'{entry["sub"]} · thuộc phần việc của tuần này',
+                    entry['url'], done=kind in kinds, minutes=entry['minutes'])
+        exam, in_week = roadmap.next_item(plan, 'test')
+        if exam and in_week:
+            add('test', 'bi-stopwatch', 'primary', f'Đề của tuần: {exam["title"]}',
+                f'{exam["sub"]}. Chọn một ngày rảnh trọn 2 giờ trong tuần này.', exam['url'], done=False, minutes=0)
+        weak = insights(user, today)['weak']
+        if weak:
+            top = weak[0]
+            add('weak', 'bi-crosshair', 'danger', f'Luyện điểm yếu: Part {top["part"]} · {top["label"].lower()}',
+                f'Đang đúng {top["percent"]}% trong {top["answered"]} lượt trả lời.', reverse('toeic:drill') + '?mode=weak',
+                done='drill' in kinds and not notebook_due, minutes=20)
 
-    if phase['key'] != 'rest':
-        focus = WEEK_FOCUS[today.weekday()]
-        best = best_by_ref(user, [f'part{n}' for n in focus])
-        pending = next((s for n in focus for s in content.part_sets(n) if s['id'] not in best), None)
-        focus_done = any(f'part{n}' in kinds for n in focus)
-        names = ' & '.join(f'Part {n}' for n in focus)
-        if pending:
-            add('focus', 'bi-headphones' if pending['area'] == 'listening' else 'bi-book', 'info',
-                f'Trọng tâm hôm nay: Part {pending["part"]} · {pending["title"]}', f'{pending["count"]} câu chưa làm.',
-                reverse('toeic:practice', args=[pending['id']]), done=focus_done, minutes=20)
-        else:
-            add('focus', 'bi-bullseye', 'info', f'Trọng tâm hôm nay: {names}',
-                'Đã làm hết bộ luyện của phần này: luyện lại dạng câu yếu nhất của phần.',
-                reverse('toeic:insights') + f'#part{focus[0]}', done=focus_done or 'drill' in kinds, minutes=20)
-
-    weak = insights(user, today)['weak']
-    if weak and phase['key'] != 'rest':
-        top = weak[0]
-        add('weak', 'bi-crosshair', 'danger', f'Luyện điểm yếu: Part {top["part"]} · {top["label"].lower()}',
-            f'Đang đúng {top["percent"]}% trong {top["answered"]} lượt trả lời.', reverse('toeic:drill') + '?mode=weak',
-            done='drill' in kinds and not notebook_due, minutes=20)
-
-    lesson = next_lesson(user)
-    if lesson and phase['key'] in ('base', 'open', 'push'):
-        add('grammar', 'bi-journal-text', 'primary', f'Ngữ pháp: {lesson["title"]}', lesson['summary'],
-            reverse('toeic:grammar_lesson', args=[lesson['id']]), done='grammar' in kinds, minutes=25)
-    elif phase['key'] in ('push', 'sprint') and content.skills():
-        done_skills = set(PracticeAttempt.objects.filter(user=user, kind='skill').values_list('ref', flat=True))
-        skill = next((s for s in content.skills() if s['id'] not in done_skills), None)
-        if skill:
-            add('skill', 'bi-link-45deg', 'primary', f'Chuyên sâu: {skill["title"]}', skill['summary'],
-                reverse('toeic:skill', args=[skill['id']]), done='skill' in kinds, minutes=15)
-
-    return {'phase': phase, 'days_left': days_left, 'tasks': tasks, 'done': sum(1 for t in tasks if t['done']),
-            'minutes': sum(t['minutes'] for t in tasks if not t['done']), 'new_quota': quota}
+    return {'phase': phase, 'stage': week['stage_meta'], 'week': week, 'days_left': days_left, 'tasks': tasks,
+            'done': sum(1 for t in tasks if t['done']), 'minutes': sum(t['minutes'] for t in tasks if not t['done']),
+            'new_quota': quota, 'assumed': plan['assumed'], 'weeks': len(plan['weeks'])}
 
 
 def best_by_ref(user, kinds):
