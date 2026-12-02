@@ -2,18 +2,16 @@
  * Life OS — hiệu ứng tương tác (LifeFX)
  *
  *  1. Số KPI đếm chạy khi mở trang (một lần, khi thẻ hiện ra trong màn hình)
- *  2. Thẻ KPI nghiêng 3D + vệt sáng chạy theo con trỏ
  *  3. "+N XP" bay lên khi XP tăng; hiệu ứng lên cấp kèm pháo giấy
  *  4. Pháo giấy dùng chung: LifeFX.confetti(x, y)
  *  5. Khối nội dung hiện ra lần lượt (trong màn hình) hoặc khi cuộn tới
  *  6. Thanh tiến độ chạy từ 0 bằng lò xo
- *  7. Gợn sóng tại điểm bấm  8. Nút chính hút theo con trỏ  9. Biểu đồ mọc lần lượt
+ *  7. Gợn sóng tại điểm bấm  9. Biểu đồ mọc lần lượt
  *
  * Tôn trọng prefers-reduced-motion: tắt chuyển động, vẫn hiển thị kết quả cuối.
  */
 window.LifeFX = (function () {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
   const still = () => reduceMotion.matches;
 
   // ───────────────────────── 1. Count-up ─────────────────────────
@@ -73,35 +71,6 @@ window.LifeFX = (function () {
       });
     }, { threshold: 0.4 });
     els.forEach(el => io.observe(el));
-  }
-
-  // ───────────────────── 2. Tilt + spotlight ─────────────────────
-  const MAX_TILT = 7; // độ
-
-  function initTilt() {
-    if (still() || !canHover.matches) return;
-    document.querySelectorAll('.kpi-card').forEach(card => {
-      let frame = null;
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;   // 0..1
-        const py = (e.clientY - r.top) / r.height;
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          card.style.setProperty('--rx', ((0.5 - py) * MAX_TILT).toFixed(2) + 'deg');
-          card.style.setProperty('--ry', ((px - 0.5) * MAX_TILT).toFixed(2) + 'deg');
-          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        });
-      });
-      card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
-      card.addEventListener('pointerleave', () => {
-        cancelAnimationFrame(frame);
-        card.classList.remove('is-tilting');
-        card.style.removeProperty('--rx');
-        card.style.removeProperty('--ry');
-      });
-    });
   }
 
   // ───────────────────────── 3. Confetti ─────────────────────────
@@ -336,29 +305,6 @@ window.LifeFX = (function () {
     }, { passive: true });
   }
 
-  // ───────────── 8. Nút chính hút theo con trỏ ─────────────
-  const MAGNET = 0.28, MAGNET_MAX = 7; // tỉ lệ bám, độ lệch tối đa (px)
-
-  function initMagnet() {
-    if (still() || !canHover.matches) return;
-    document.querySelectorAll('.btn-primary, .btn-kanban').forEach(btn => {
-      if (btn.dataset.fxMagnet) return; // đã gắn (initPage chạy lại sau khi đổi trang)
-      btn.dataset.fxMagnet = '1';
-      btn.addEventListener('pointermove', e => {
-        const r = btn.getBoundingClientRect();
-        const clamp = v => Math.max(-MAGNET_MAX, Math.min(MAGNET_MAX, v));
-        btn.style.setProperty('--mag-x', clamp((e.clientX - r.left - r.width / 2) * MAGNET) + 'px');
-        btn.style.setProperty('--mag-y', clamp((e.clientY - r.top - r.height / 2) * MAGNET) + 'px');
-        btn.classList.add('is-magnet');
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.classList.remove('is-magnet');
-        btn.style.removeProperty('--mag-x');
-        btn.style.removeProperty('--mag-y');
-      });
-    });
-  }
-
   // ───────────── 9. Biểu đồ: cột/điểm mọc lên lần lượt ─────────────
   // Đặt mặc định ngay (không chờ DOMContentLoaded) vì các trang tạo chart ở block extra_js.
   if (window.Chart && !still()) {
@@ -383,9 +329,7 @@ window.LifeFX = (function () {
   function initPage() {
     initEntrance();
     initCountUp();
-    initTilt();
     initProgressBars();
-    initMagnet();
   }
 
   document.addEventListener('DOMContentLoaded', () => whenShown(() => {

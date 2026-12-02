@@ -8,28 +8,28 @@
 <div class="row g-3 mb-4">
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Buổi tập tháng này</span>
+            <span class="text-muted small fw-medium">Buổi tập tháng này</span>
             <div class="kpi-value">{{ month_sessions }}</div>
             <div class="small text-muted">{{ month_minutes|minutes_hm }} vận động</div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Chuỗi ngày</span>
+            <span class="text-muted small fw-medium">Chuỗi ngày</span>
             <div class="kpi-value">🔥 {{ streak }}</div>
             <div class="small text-muted">ngày liên tiếp có vận động</div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Quãng đường</span>
+            <span class="text-muted small fw-medium">Quãng đường</span>
             <div class="kpi-value">{{ month_km|floatformat:1 }} <small class="fs-6 text-muted">km</small></div>
             <div class="small text-muted">trong tháng</div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Năng lượng</span>
+            <span class="text-muted small fw-medium">Năng lượng</span>
             <div class="kpi-value">{{ month_kcal|currency_vn }} <small class="fs-6 text-muted">kcal</small></div>
             <div class="small text-muted">trong tháng</div>
         </div>

@@ -3,12 +3,12 @@
 {% block title %}Lịch thi & deadline | Life OS{% endblock %}
 
 {% block content %}
+{% include 'academic/partials/nav.html' %}
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
     <div>
-        <h2 class="fw-bold mb-1">📝 Lịch thi &amp; deadline</h2>
+        <h2 class="fw-bold mb-1">Lịch thi &amp; deadline</h2>
         <p class="text-muted mb-0 small">Nhập ngày thi hoặc hạn nộp bài: app tự tạo các task chuẩn bị trước 7, 3 và 1 ngày, gắn sẵn vào môn học.</p>
     </div>
-    <a href="{% url 'academic:dashboard' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Học tập</a>
 </div>
 
 <div class="row g-3">

@@ -6,7 +6,7 @@
 <!-- Header -->
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
     <div>
-        <h2 class="fw-bold mb-1">📚 Thư viện của tôi</h2>
+        <h2 class="fw-bold mb-1">Thư viện của tôi</h2>
         <p class="text-muted mb-0 small">Sách, phim và game: theo dõi tiến độ, chấm điểm và đặt mục tiêu cho năm {{ year }}</p>
     </div>
     <button class="btn btn-primary btn-sm px-3" data-bs-toggle="collapse" data-bs-target="#quickAdd" aria-expanded="false">
@@ -68,7 +68,7 @@
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
             <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Tổng trên kệ</span>
+                <span class="text-muted small fw-medium">Tổng trên kệ</span>
                 <div class="kpi-icon-wrap" style="color: #a78bfa;"><i class="bi bi-collection"></i></div>
             </div>
             <div class="kpi-value">{{ total_count }} <small class="fs-6 text-muted">mục</small></div>
@@ -77,7 +77,7 @@
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
             <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Đang theo dõi</span>
+                <span class="text-muted small fw-medium">Đang theo dõi</span>
                 <div class="kpi-icon-wrap" style="color: #38bdf8;"><i class="bi bi-play-circle"></i></div>
             </div>
             <div class="kpi-value">{{ status_counts.in_progress|default:0 }}</div>
@@ -86,7 +86,7 @@
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
             <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Xong năm {{ year }}</span>
+                <span class="text-muted small fw-medium">Xong năm {{ year }}</span>
                 <div class="kpi-icon-wrap" style="color: #34d399;"><i class="bi bi-trophy"></i></div>
             </div>
             <div class="kpi-value">{{ done_year_count }}</div>
@@ -95,7 +95,7 @@
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
             <div class="d-flex justify-content-between align-items-center">
-                <span class="text-muted text-uppercase small fw-semibold">Muốn thử</span>
+                <span class="text-muted small fw-medium">Muốn thử</span>
                 <div class="kpi-icon-wrap" style="color: #fbbf24;"><i class="bi bi-bookmark-star"></i></div>
             </div>
             <div class="kpi-value">{{ status_counts.want|default:0 }}</div>
