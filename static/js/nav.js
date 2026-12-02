@@ -1,5 +1,5 @@
 /**
- * Life OS — chuyển trang nhanh từ menu (sidebar, thanh dưới)
+ * Life OS — chuyển trang nhanh từ menu (sidebar, thanh dưới, thanh tab của từng phân hệ)
  *
  * Tải lại cả trang mất ~0.2-0.4s: trang cũ đứng yên rồi trang mới thay vào đột ngột.
  * Ở đây: rê chuột / chạm vào mục menu là tải sẵn HTML; bấm thì chỉ thay phần nội dung
@@ -13,7 +13,9 @@
 
   // Trang có trạng thái chạy liên tục (setInterval, kéo thả, biến toàn cục) → luôn tải đủ
   const FULL_RELOAD = [/^\/productivity\/pomodoro/, /^\/productivity\/kanban/];
-  const NAV_LINKS = '.app-sidebar a[href], .bottom-nav a[href]';
+  const NAV_LINKS = '.app-sidebar a[href], .bottom-nav a[href], .finance-subnav a[href]';
+  const SUBNAV = '.content-container .finance-subnav';
+  const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CACHE_MS = 15000;
 
   const cache = new Map(); // url -> { at, promise }
@@ -77,23 +79,59 @@
     pending.forEach(fn => { try { fn.call(document, evt); } catch (e) { console.error(e); } });
   }
 
+  // Ô nền của mục đang chọn (.nav-pill) trong sidebar / thanh dưới
+  const pillRects = () => ['.app-sidebar', '.bottom-nav'].map(sel => {
+    const pill = document.querySelector(sel + ' .active > .nav-pill');
+    return pill && pill.offsetParent ? pill.getBoundingClientRect() : null;
+  });
+
   function syncActive(doc) {
     // Sidebar/thanh dưới giữ nguyên, chỉ chép class "active" từ trang mới sang
+    const before = pillRects();
     ['.app-sidebar a[href]', '.bottom-nav a[href]'].forEach(sel => {
       const fresh = doc.querySelectorAll(sel);
       document.querySelectorAll(sel).forEach((a, i) => {
         if (fresh[i] && fresh[i].getAttribute('href') === a.getAttribute('href')) a.className = fresh[i].className;
       });
     });
+    glidePills(before);
+  }
+
+  // Ô nền trượt từ mục cũ sang mục mới (FLIP: chỉ transform, không chụp ảnh trang như View Transitions)
+  function glidePills(before) {
+    if (still()) return;
+    ['.app-sidebar', '.bottom-nav'].forEach((sel, i) => {
+      const from = before[i];
+      const pill = document.querySelector(sel + ' .active > .nav-pill');
+      if (!from || !pill || !pill.animate || !pill.offsetParent) return;
+      const to = pill.getBoundingClientRect();
+      const dx = from.left - to.left, dy = from.top - to.top;
+      if (!dx && !dy || !to.width || !to.height) return;
+      pill.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transform: 'none' }],
+        { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    });
+  }
+
+  // Thanh tab của phân hệ cuộn ngang trên màn hình hẹp: giữ vị trí cuộn khi đổi tab,
+  // rồi đưa tab đang chọn vào tầm nhìn nếu nó bị khuất.
+  function settleSubnav(prevLeft) {
+    const nav = document.querySelector(SUBNAV);
+    const tab = nav && nav.querySelector('.active');
+    if (!nav || !tab || nav.scrollWidth <= nav.clientWidth) return;
+    if (prevLeft != null) nav.scrollLeft = prevLeft;
+    const n = nav.getBoundingClientRect(), t = tab.getBoundingClientRect();
+    if (t.left >= n.left + 12 && t.right <= n.right - 12) return;
+    const left = nav.scrollLeft + (t.left - n.left) - (n.width - t.width) / 2;
+    nav.scrollTo({ left, behavior: prevLeft == null || still() ? 'auto' : 'smooth' });
   }
 
   function initContent() {
     if (window.bootstrap) {
       document.querySelectorAll('.content-container [data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
-      document.querySelectorAll('#flashMessages .alert.alert-dismissible').forEach(alert => {
-        setTimeout(() => bootstrap.Alert.getOrCreateInstance(alert)?.close(), 4000);
-      });
     }
+    window.flushFlashMessages?.();
     window.LifeFX?.initPage?.();
   }
 
@@ -121,7 +159,10 @@
 
     if (push) history.pushState({ lifeosNav: true }, '', url);
     document.title = doc.title;
+    const subnavLeft = document.querySelector(SUBNAV)?.scrollLeft;
+    const sameModule = !!main.querySelector('.finance-subnav') && subnavLeft != null;
     curMain.replaceWith(document.adoptNode(main));
+    settleSubnav(sameModule ? subnavLeft : null);
     document.getElementById('flashMessages')?.replaceWith(document.adoptNode(doc.getElementById('flashMessages')));
     const scripts = document.adoptNode(doc.getElementById('pageScripts'));
     document.getElementById('pageScripts').replaceWith(scripts);
@@ -155,6 +196,8 @@
     if (a.href === location.href) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     go(a.href);
   });
+
+  document.addEventListener('DOMContentLoaded', () => settleSubnav(null));
 
   // Back / Forward
   history.replaceState({ lifeosNav: true, ...(history.state || {}) }, '');

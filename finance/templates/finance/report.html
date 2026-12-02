@@ -24,27 +24,27 @@
 <div class="row g-3 mb-4">
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Thu nhập {{ year }}</span>
+            <span class="text-muted small fw-medium">Thu nhập {{ year }}</span>
             <div class="kpi-value text-success" data-no-count>{{ overview.income|currency_vn }} <small class="fs-6 text-muted">đ</small></div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Chi tiêu {{ year }}</span>
+            <span class="text-muted small fw-medium">Chi tiêu {{ year }}</span>
             <div class="kpi-value text-danger" data-no-count>{{ overview.expense|currency_vn }} <small class="fs-6 text-muted">đ</small></div>
             <div class="small text-muted">TB {{ overview.avg_expense|currency_vn }} đ/tháng có giao dịch</div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Tích luỹ</span>
+            <span class="text-muted small fw-medium">Tích luỹ</span>
             <div class="kpi-value {% if overview.net < 0 %}text-danger{% endif %}" data-no-count>{{ overview.net|currency_signed_vn }} <small class="fs-6 text-muted">đ</small></div>
             <div class="small text-muted">{% if overview.rate is not None %}Giữ lại {{ overview.rate }}% thu nhập{% else %}Chưa có thu nhập{% endif %}</div>
         </div>
     </div>
     <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <span class="text-muted text-uppercase small fw-semibold">Tháng tốt / tệ nhất</span>
+            <span class="text-muted small fw-medium">Tháng tốt / tệ nhất</span>
             {% if overview.best %}
             <div class="small mt-2"><span class="text-success fw-bold">{{ overview.best.label }}</span> · {{ overview.best.net|currency_signed_vn }} đ</div>
             <div class="small"><span class="text-danger fw-bold">{{ overview.worst.label }}</span> · {{ overview.worst.net|currency_signed_vn }} đ</div>

@@ -60,7 +60,7 @@
             {% for m in report.metrics %}
             <div class="col-sm-6 col-xl-4">
                 <div class="kpi-card h-100">
-                    <span class="text-muted text-uppercase small fw-semibold">{{ m.label }}</span>
+                    <span class="text-muted small fw-medium">{{ m.label }}</span>
                     <div class="kpi-value">{{ m.value }} <small class="fs-6 text-muted">{{ m.unit }}</small></div>
                     {% if m.verdict %}<span class="badge bg-{{ m.tone }}-subtle text-{{ m.tone }} mb-1">{{ m.verdict }}</span>{% endif %}
                     <div class="small text-muted">{{ m.hint }}</div>

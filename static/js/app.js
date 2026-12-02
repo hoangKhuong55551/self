@@ -140,25 +140,17 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ─────────────────────────────────────────────
-  // 4. Auto-dismiss alerts after 4 seconds
+  // 4. Auto-dismiss alerts after 4 seconds; server messages become toasts
   // ─────────────────────────────────────────────
   const alerts = document.querySelectorAll('.alert.alert-dismissible');
   alerts.forEach(function (alert) {
+    if (alert.closest('#flashMessages')) return; // thông báo của server: hiện dạng toast (flushFlashMessages)
     setTimeout(function () {
       const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
       if (bsAlert) bsAlert.close();
     }, 4000);
   });
-
-  // ─────────────────────────────────────────────
-  // 5. Active link pulse animation on click
-  // ─────────────────────────────────────────────
-  document.querySelectorAll('.sidebar-link').forEach(function (link) {
-    link.addEventListener('click', function () {
-      this.style.transform = 'scale(0.97)';
-      setTimeout(() => { this.style.transform = ''; }, 150);
-    });
-  });
+  flushFlashMessages();
 
   // ─────────────────────────────────────────────
   // 6. Tooltip initialization (Bootstrap)
@@ -287,7 +279,7 @@ if (window.Chart) {
 // ─────────────────────────────────────────────
 // 8. Global Toast Notification Helper
 // ─────────────────────────────────────────────
-function showToast(message, type = 'success') {
+function showToast(message, type = 'success', duration = 4000) {
   let container = document.getElementById('toastContainer');
   if (!container) {
     container = document.createElement('div');
@@ -314,14 +306,38 @@ function showToast(message, type = 'success') {
   `;
   toast.querySelector('span').textContent = message;
 
+  let timer;
   const dismiss = () => {
+    clearTimeout(timer);
     toast.classList.add('hide');
-    setTimeout(() => toast.remove(), 250);
+    setTimeout(() => toast.remove(), 300);
   };
+  // Đang đọc (rê chuột / focus) thì chưa tự đóng
+  const arm = () => { timer = setTimeout(dismiss, duration); };
+  toast.addEventListener('pointerenter', () => clearTimeout(timer));
+  toast.addEventListener('pointerleave', arm);
   toast.querySelector('.btn-close').addEventListener('click', dismiss);
   container.appendChild(toast);
-  setTimeout(dismiss, 4000);
+  arm();
 }
+
+// Thông báo Django (messages) nằm sẵn trong #flashMessages: chuyển thành toast nổi,
+// lần lượt cách nhau một nhịp, để trang không bị đẩy xuống rồi giật lên khi thông báo tự đóng.
+// Không có JS thì chúng vẫn hiện tại chỗ như cũ.
+function flushFlashMessages() {
+  const box = document.getElementById('flashMessages');
+  if (!box) return;
+  const items = [...box.querySelectorAll('.alert')];
+  items.forEach((el, i) => {
+    const type = (el.className.match(/alert-(success|danger|error|warning|info)/) || [])[1] || 'info';
+    const copy = el.cloneNode(true);
+    copy.querySelector('.btn-close')?.remove();
+    const text = copy.textContent.trim();
+    setTimeout(() => showToast(text, type === 'error' ? 'danger' : type, 5000 + items.length * 600), i * 140);
+  });
+  box.replaceChildren();
+}
+window.flushFlashMessages = flushFlashMessages;
 
 // ─────────────────────────────────────────────
 // 9. Command Palette (Ctrl+K): pages + live search across modules
