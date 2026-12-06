@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Life OS Design System -->
-    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=7.6">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=7.7">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -234,11 +234,17 @@
                     </a>
                     <!-- Notifications -->
                     <div class="dropdown">
-                        <button class="icon-btn notif-btn{% if notification_count %} has-alerts{% endif %}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="Nhắc hạn ({{ notification_count }})" title="Nhắc hạn">
-                            <i class="bi bi-bell{% if notification_count %}-fill{% endif %}"></i>
-                            {% if notification_count %}<span class="notif-dot">{{ notification_count }}</span>{% endif %}
+                        {% with bell=notification_count|add:social.alerts %}
+                        <button class="icon-btn notif-btn{% if bell %} has-alerts{% endif %}" id="bellBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="Thông báo và nhắc hạn" title="Thông báo và nhắc hạn">
+                            <i class="bi bi-bell{% if bell %}-fill{% endif %}"></i>
+                            <span class="notif-dot" data-social-count="alerts" data-base="{{ notification_count|default:0 }}"{% if not bell %} hidden{% endif %}>{{ bell }}</span>
                         </button>
+                        {% endwith %}
                         <div class="dropdown-menu dropdown-menu-end notif-menu">
+                            <div class="notif-header">Thông báo</div>
+                            <div id="alertList" data-url="{% url 'social:alerts' %}">
+                                <div class="notif-empty">Đang tải...</div>
+                            </div>
                             <div class="notif-header">Nhắc hạn{% if notification_count %} · {{ notification_count }}{% endif %}</div>
                             {% for n in notifications %}
                             <a href="{{ n.url }}" class="notif-item">
@@ -422,7 +428,7 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="{% static 'js/app.js' %}?v=4.5"></script>
+    <script src="{% static 'js/app.js' %}?v=4.6"></script>
     <script src="{% static 'js/fx.js' %}?v=1.6"></script>
     <script src="{% static 'js/nav.js' %}?v=1.2"></script>
     <!-- Script riêng của từng trang: nav.js thay và chạy lại khối này khi đổi trang -->

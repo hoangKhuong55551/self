@@ -8,7 +8,7 @@ from django.db.models import Count, OuterRef, Q, Subquery
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import Block, Conversation, ConversationMember, Friendship, Message
+from .models import Block, Conversation, ConversationMember, Follow, Friendship, Message, ProfileLike
 
 User = get_user_model()
 
@@ -98,12 +98,16 @@ def blocked_people(user):
 
 def block(user, target):
     """Chặn: huỷ kết bạn / lời mời giữa hai người, đóng cuộc gọi đang mở. Người bị chặn không được báo."""
+    from . import alerts
     from .models import Call
 
     if user.pk == target.pk:
         raise SocialError('Bạn không thể chặn chính mình.')
     with transaction.atomic():
         Block.objects.get_or_create(blocker=user, blocked=target)
+        ProfileLike.objects.filter(Q(user=user, target=target) | Q(user=target, target=user)).delete()
+        Follow.objects.filter(Q(user=user, target=target) | Q(user=target, target=user)).delete()
+        alerts.forget_between(user, target)
         Friendship.objects.filter(Q(requester=user, addressee=target) | Q(requester=target, addressee=user)).delete()
         Call.objects.filter(Q(caller=user, callee=target) | Q(caller=target, callee=user),
                             status__in=[Call.Status.RINGING, Call.Status.ACTIVE]) \
@@ -112,6 +116,49 @@ def block(user, target):
 
 def unblock(user, target):
     Block.objects.filter(blocker=user, blocked=target).delete()
+
+
+# ─── Thích và theo dõi trang cá nhân ───
+
+def _set_link(model, kind, user, target, on, mine, error):
+    from . import alerts
+
+    if user.pk == target.pk:
+        raise SocialError(mine)
+    if on:
+        if is_blocked(user, target):
+            raise SocialError(error)
+        _, created = model.objects.get_or_create(user=user, target=target)
+        if created:
+            alerts.send(target, user, kind)
+    else:
+        model.objects.filter(user=user, target=target).delete()
+        alerts.retract(target, user, kind)
+
+
+def set_profile_like(user, target, on):
+    from .models import Notification
+
+    _set_link(ProfileLike, Notification.Kind.PROFILE_LIKE, user, target, on,
+              'Bạn không thể tự thích trang cá nhân của mình.', 'Bạn không thích được trang cá nhân này.')
+
+
+def set_follow(user, target, on):
+    from .models import Notification
+
+    _set_link(Follow, Notification.Kind.FOLLOW, user, target, on,
+              'Bạn không thể tự theo dõi mình.', 'Bạn không theo dõi được người này.')
+
+
+def profile_counts(person, viewer):
+    """Số lượt thích / người theo dõi trang cá nhân của `person` và việc `viewer` đã thích, đã theo dõi chưa."""
+    active = Q(user__is_active=True)
+    return {
+        'likes': ProfileLike.objects.filter(active, target=person).count(),
+        'followers': Follow.objects.filter(active, target=person).count(),
+        'liked': ProfileLike.objects.filter(user=viewer, target=person).exists(),
+        'following': Follow.objects.filter(user=viewer, target=person).exists(),
+    }
 
 
 def friend_ids(user):
@@ -742,7 +789,10 @@ def counts(user):
     """Số trên huy hiệu ở menu: lời mời đang chờ và tin nhắn chưa đọc."""
     unread = (Message.objects.filter(Q(conversation__user_low=user) | Q(conversation__user_high=user),
                                      read_at__isnull=True).exclude(sender=user).count())
-    return {'requests': incoming_requests(user).count(), 'unread': unread + sum(group_unread(user).values())}
+    from . import alerts
+
+    return {'requests': incoming_requests(user).count(), 'unread': unread + sum(group_unread(user).values()),
+            'alerts': alerts.unread_count(user)}
 
 
 def age_of(birth_date, today=None):
