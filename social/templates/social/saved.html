@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bài viết đã lưu | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+<div class="row"><div class="col-xl-8">
+    <div class="alert alert-info d-flex align-items-center gap-2 py-2 small" role="note">
+        <i class="bi bi-bookmark-fill"></i>
+        <span>Mục này cũng hiện trên hồ sơ của bạn cho: <strong>{{ saved_level }}</strong>. <a href="{% url 'social:edit_profile' %}#privacy">Đổi</a></span>
+    </div>
+    {% include "social/partials/post_list.html" with empty_title="Chưa lưu bài nào" empty_text="Bấm Lưu dưới một bài viết để đọc lại sau." %}
+</div></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/social.js' %}?v=1.0"></script>
+{% endblock %}

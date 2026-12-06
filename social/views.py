@@ -9,7 +9,8 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
-from . import services
+from . import calls, posts, privacy, services
+from .models import Post
 from .services import SocialError
 
 User = get_user_model()
@@ -41,6 +42,7 @@ def hub(request):
         'outgoing': services.outgoing_requests(request.user),
         'friends': services.friends_of(request.user),
         'discoverable': services.is_discoverable(request.user),
+        'suggestions': services.suggestions(request.user),
     })
 
 
@@ -81,19 +83,217 @@ def profile(request, username):
 
     person = _person(request, username)
     rel = services.relation(request.user, person)
+    person_profile = getattr(person, 'profile', None)
+    info = privacy.visible_info(person, rel)
+    can_saved = privacy.can_see(person_profile, 'saved', rel)
+    tab = request.GET.get('tab', 'posts')
+    if tab not in ('posts', 'about', 'saved') or (tab == 'saved' and not can_saved):
+        tab = 'posts'
     context = {
-        'person': person, 'person_profile': getattr(person, 'profile', None), 'relation': rel,
-        'is_open': rel in (services.SELF, services.FRIENDS),
+        'person': person, 'person_profile': person_profile, 'relation': rel, 'tab': tab,
+        'info': info, 'can_saved': can_saved,
+        'age': services.age_of(info['birth_date']) if info.get('birth_date') else None,
+        'is_open': privacy.can_see(person_profile, 'activity', rel),
         'friend_count': services.friends_of(person).count(),
     }
-    if context['is_open']:
+    if tab == 'about' and context['is_open']:
         context.update({
             'stats': headline_stats(person),
             'activity': activity_grid(person, timezone.localdate()),
             'recent_badges': recent_badges(person, limit=6),
             'tree': build_tree(person),
         })
+    if tab in ('posts', 'saved'):
+        load = posts.posts_of if tab == 'posts' else posts.saved_of
+        context['posts'], context['more'] = load(person, request.user, _before(request))
+        context['visibilities'] = Post.Visibility.choices
+        context['reactions'] = posts.REACTIONS
     return render(request, 'social/profile.html', context)
+
+
+def _before(request):
+    try:
+        return max(int(request.GET.get('before', '')), 1)
+    except ValueError:
+        return None
+
+
+def _wants_fragment(request):
+    return request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+
+
+def _post_card(request, post, with_comments=False, status=200):
+    """Một thẻ bài viết đã cập nhật: JS thay thẻ cũ bằng thẻ này sau mỗi thao tác."""
+    post = posts.decorate([posts.base_queryset().get(pk=post.pk)], request.user, with_comments=with_comments)[0]
+    back = request.POST.get('next', '')
+    if not url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}):
+        back = reverse('social:feed')
+    return render(request, 'social/partials/post.html', {
+        'post': post, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS, 'back': back,
+    }, status=status)
+
+
+@login_required
+def feed(request):
+    """Bảng tin: bài của mình, của bạn bè và bài công khai. POST: đăng bài mới."""
+    if request.method == 'POST':
+        try:
+            posts.create_post(request.user, request.POST.get('body', ''), request.POST.get('visibility', ''),
+                              upload=request.FILES.get('image'))
+            messages.success(request, 'Đã đăng bài.')
+        except SocialError as error:
+            messages.error(request, str(error))
+        return redirect('social:feed')
+    rows, more = posts.feed(request.user, _before(request))
+    return render(request, 'social/feed.html', {
+        'posts': rows, 'more': more, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
+        'suggestions': services.suggestions(request.user, limit=4),
+        'max_length': posts.MAX_POST_LENGTH,
+    })
+
+
+@login_required
+def saved(request):
+    rows, more = posts.saved_of(request.user, request.user, _before(request))
+    return render(request, 'social/saved.html', {
+        'posts': rows, 'more': more, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
+        'saved_level': dict(privacy.LEVELS)[privacy.level(request.user.profile, 'saved')],
+    })
+
+
+@login_required
+def post_detail(request, post_id):
+    post = posts.get_visible(request.user, post_id)
+    if post is None:
+        raise Http404
+    post = posts.decorate([post], request.user, with_comments=True)[0]
+    return render(request, 'social/post_detail.html', {
+        'post': post, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
+    })
+
+
+@login_required
+@require_POST
+def post_action(request, post_id, action):
+    """react | comment | save | share | delete | comments (mở phần bình luận). Trả về thẻ bài viết mới."""
+    post = posts.get_visible(request.user, post_id)
+    if post is None:
+        raise Http404
+    fragment = _wants_fragment(request)
+    open_comments = action in ('comment', 'comments') or request.POST.get('open') == '1'
+    fallback = reverse('social:post', args=[post.pk])
+    try:
+        if action == 'react':
+            posts.react(request.user, post, request.POST.get('kind', ''))
+        elif action == 'comment':
+            posts.add_comment(request.user, post, request.POST.get('body', ''))
+        elif action == 'save':
+            now_saved = posts.toggle_save(request.user, post)
+            if not fragment:
+                messages.success(request, 'Đã lưu bài viết.' if now_saved else 'Đã bỏ lưu bài viết.')
+        elif action == 'share':
+            posts.share_post(request.user, post, request.POST.get('body', ''), request.POST.get('visibility', ''))
+            messages.success(request, 'Đã chia sẻ lên trang của bạn.')
+            return _back(request, reverse('social:feed'))
+        elif action == 'delete':
+            posts.delete_post(request.user, post)
+            messages.info(request, 'Đã xoá bài viết.')
+            target = request.POST.get('next', '')
+            # Đang đứng ở chính trang của bài vừa xoá thì về bảng tin
+            return redirect('social:feed') if fallback in target else _back(request, reverse('social:feed'))
+        elif action != 'comments':
+            raise Http404
+    except SocialError as error:
+        if fragment:
+            return JsonResponse({'error': str(error)}, status=400)
+        messages.error(request, str(error))
+    if fragment:
+        return _post_card(request, post, with_comments=open_comments)
+    return _back(request, fallback)
+
+
+@login_required
+@require_POST
+def comment_delete(request, comment_id):
+    from .models import Comment
+
+    comment = get_object_or_404(Comment.objects.select_related('post'), pk=comment_id)
+    post = posts.get_visible(request.user, comment.post_id)
+    if post is None:
+        raise Http404
+    try:
+        posts.delete_comment(request.user, comment)
+    except SocialError:
+        raise Http404
+    if _wants_fragment(request):
+        return _post_card(request, post, with_comments=True)
+    return _back(request, reverse('social:post', args=[post.pk]))
+
+
+@login_required
+@require_GET
+def post_image(request, post_id):
+    """Ảnh của bài viết: chỉ trả cho người được xem bài."""
+    post = posts.get_visible(request.user, post_id)
+    if post is None or not post.image or not post.image.storage.exists(post.image.name):
+        raise Http404
+    response = FileResponse(post.image.open('rb'), content_type='image/jpeg')
+    response['Cache-Control'] = 'private, max-age=86400'
+    response['X-Content-Type-Options'] = 'nosniff'
+    return response
+
+
+@login_required
+def edit_profile(request):
+    from core.models import UserProfile
+
+    from .forms import SocialProfileForm
+
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    form = SocialProfileForm(request.POST or None, instance=profile)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Đã lưu hồ sơ.')
+        return redirect(reverse('social:profile', args=[request.user.username]) + '?tab=about')
+    return render(request, 'social/edit_profile.html', {'form': form, 'level_icons': privacy.LEVEL_ICONS})
+
+
+# ─── Gọi thoại ───
+
+@login_required
+@require_POST
+def call_start(request, username):
+    person, _, _ = _thread(request, username)
+    try:
+        call = calls.start(request.user, person, request.POST.get('offer', ''))
+    except SocialError as error:
+        return JsonResponse({'ok': False, 'error': str(error)}, status=400)
+    return JsonResponse({'ok': True, 'call': calls.serialize(call, request.user)})
+
+
+@login_required
+@require_GET
+def call_state(request, call_id):
+    call = calls.get(request.user, call_id)
+    if call is None:
+        raise Http404
+    return JsonResponse({'call': calls.serialize(call, request.user)})
+
+
+@login_required
+@require_POST
+def call_action(request, call_id, action):
+    call = calls.get(request.user, call_id)
+    if call is None or action not in ('answer', 'end'):
+        raise Http404
+    try:
+        if action == 'answer':
+            call = calls.answer(request.user, call, request.POST.get('answer', ''))
+        else:
+            call = calls.end(request.user, call)
+    except SocialError as error:
+        return JsonResponse({'ok': False, 'error': str(error), 'call': calls.serialize(call, request.user)}, status=400)
+    return JsonResponse({'ok': True, 'call': calls.serialize(call, request.user)})
 
 
 @login_required
@@ -136,6 +336,9 @@ def thread(request, username):
             'messages_url': reverse('social:thread_messages', args=[person.username]),
             'can_send': can_send, 'max_length': services.MAX_MESSAGE_LENGTH,
             'max_image_bytes': services.MAX_IMAGE_BYTES, 'max_file_bytes': services.MAX_FILE_BYTES,
+            'call_start_url': reverse('social:call_start', args=[person.username]),
+            'call_url': reverse('social:call_state', args=[0]).replace('/0/', '/__id__/'),
+            'partner_name': services.display_name(person),
         },
     })
 
@@ -164,7 +367,7 @@ def thread_messages(request, username):
     """?after=<id>: tin mới hơn (trang chat hỏi định kỳ). ?before=<id>: một trang tin cũ hơn."""
     person, conversation, can_send = _thread(request, username)
     if not conversation:
-        return JsonResponse({'messages': [], 'seen': 0, 'has_older': False, 'can_send': can_send})
+        return JsonResponse({'messages': [], 'seen': 0, 'has_older': False, 'can_send': can_send, 'call': None})
 
     def number(name):
         try:
@@ -184,8 +387,17 @@ def thread_messages(request, username):
     return JsonResponse({
         'messages': [services.serialize(m, request.user) for m in rows],
         'seen': services.last_seen_id(conversation, request.user),
-        'has_older': has_older, 'can_send': can_send,
+        'has_older': has_older, 'can_send': can_send, 'call': _ringing(request.user, person),
     })
+
+
+def _ringing(user, person=None):
+    """Cuộc gọi đang đổ chuông tới `user` (chỉ từ `person` nếu có), dạng JSON hoặc None."""
+    call = calls.incoming(user)
+    if call is None or (person is not None and call.caller_id != person.pk):
+        return None
+    return {**calls.serialize(call, user), 'from': services.display_name(call.caller),
+            'url': reverse('social:thread', args=[call.caller.username])}
 
 
 @login_required
@@ -213,4 +425,4 @@ def attachment(request, message_id):
 @login_required
 @require_GET
 def counts(request):
-    return JsonResponse(services.counts(request.user))
+    return JsonResponse({**services.counts(request.user), 'call': _ringing(request.user)})

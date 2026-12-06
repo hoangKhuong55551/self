@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Sửa hồ sơ | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger py-2 small">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row g-3">
+        <div class="col-xl-7">
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-person-lines-fill me-2 text-primary"></i>Giới thiệu</span>
+                    <span class="small text-muted">Chọn ai xem được ở từng mục</span>
+                </div>
+                <div class="card-body">
+                    {% for field, vis in form.rows %}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-end gap-2 mb-1">
+                            <label class="form-label small fw-semibold mb-0" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            <span class="privacy-pick"><i class="bi bi-eye" aria-hidden="true"></i>{{ vis }}<label class="visually-hidden" for="{{ vis.id_for_label }}">{{ vis.label }}</label></span>
+                        </div>
+                        {{ field }}
+                        {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <p class="small text-muted mb-0">Tên, ảnh đại diện và dòng giới thiệu ngắn sửa ở <a href="{% url 'core:settings' %}">Cài đặt</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-5">
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><i class="bi bi-link-45deg me-2 text-info"></i>Portfolio và mạng xã hội</span>
+                    <span class="privacy-pick"><i class="bi bi-eye" aria-hidden="true"></i>{{ form.vis_links }}<label class="visually-hidden" for="{{ form.vis_links.id_for_label }}">{{ form.vis_links.label }}</label></span>
+                </div>
+                <div class="card-body">
+                    <div class="input-group input-group-sm mb-2">
+                        <label class="input-group-text" for="{{ form.portfolio_url.id_for_label }}" title="Portfolio"><i class="bi bi-briefcase-fill"></i><span class="visually-hidden">Portfolio</span></label>
+                        {{ form.portfolio_url }}
+                    </div>
+                    {% for error in form.portfolio_url.errors %}<div class="text-danger small mb-2">{{ error }}</div>{% endfor %}
+                    {% for field, icon in form.link_fields %}
+                    <div class="input-group input-group-sm mb-2">
+                        <label class="input-group-text" for="{{ field.id_for_label }}" title="{{ field.label }}"><i class="bi {{ icon }}"></i><span class="visually-hidden">{{ field.label }}</span></label>
+                        {{ field }}
+                    </div>
+                    {% for error in field.errors %}<div class="text-danger small mb-2">{{ error }}</div>{% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card mb-3" id="privacy">
+                <div class="card-header"><i class="bi bi-shield-lock-fill me-2 text-success"></i>Quyền riêng tư khác</div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <label class="small" for="{{ form.vis_activity.id_for_label }}">Hoạt động, cây kỹ năng, huy hiệu</label>
+                        <span class="privacy-pick">{{ form.vis_activity }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <label class="small" for="{{ form.vis_saved.id_for_label }}">Bài viết đã lưu</label>
+                        <span class="privacy-pick">{{ form.vis_saved }}</span>
+                    </div>
+                    <p class="small text-muted mt-3 mb-0">"Công khai" nghĩa là mọi người đã đăng nhập Life OS. Quyền của từng bài viết chọn lúc đăng. Tiền bạc, ghi chú, task và lịch không bao giờ hiện cho người khác.</p>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end">
+                <a href="{% url 'social:profile' user.username %}?tab=about" class="btn btn-outline-secondary">Huỷ</a>
+                <button class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Lưu hồ sơ</button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}

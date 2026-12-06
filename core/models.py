@@ -18,6 +18,16 @@ class UserProfile(models.Model):
     # Cho người khác tìm thấy trong mục Bạn bè và gửi lời mời kết bạn (bạn bè hiện có không bị ảnh hưởng)
     is_discoverable = models.BooleanField(default=True, db_default=True)
 
+    # --- Hồ sơ mở rộng (mục Cộng đồng). Ai xem được từng mục: xem `privacy` và social/privacy.py ---
+    about = models.TextField(max_length=1000, blank=True, default='', db_default='')
+    location = models.CharField(max_length=80, blank=True, default='', db_default='')
+    school = models.CharField(max_length=120, blank=True, default='', db_default='')
+    interests = models.CharField(max_length=300, blank=True, default='', db_default='')  # cách nhau bằng dấu phẩy
+    birth_date = models.DateField(null=True, blank=True)
+    portfolio_url = models.URLField(max_length=300, blank=True, default='', db_default='')
+    links = models.JSONField(default=dict, blank=True, null=True)    # {'github': 'https://...'}
+    privacy = models.JSONField(default=dict, blank=True, null=True)  # {'location': 'friends'}; thiếu thì dùng mặc định
+
     # --- Cài đặt nhắc việc (thông báo đẩy) ---
     notify_digest = models.BooleanField(default=True, db_default=True)
     digest_hour = models.PositiveSmallIntegerField(null=True, blank=True)  # bỏ trống: giờ mặc định của hệ thống

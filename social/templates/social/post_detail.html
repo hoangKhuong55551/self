@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bài viết của {{ post.author.get_full_name|default:post.author.username }} | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+<div class="row"><div class="col-xl-8">
+    <div class="post-list" data-post-list data-keep-comments>
+        {% include "social/partials/post.html" %}
+    </div>
+</div></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/social.js' %}?v=1.0"></script>
+{% endblock %}

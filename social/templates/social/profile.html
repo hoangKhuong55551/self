@@ -1,17 +1,10 @@
 {% extends 'base.html' %}
-{% load core_tags %}
+{% load core_tags static %}
 
 {% block title %}{{ person.get_full_name|default:person.username }} | Life OS{% endblock %}
 
 {% block content %}
 {% include "social/partials/nav.html" %}
-
-{% if relation == 'self' %}
-<div class="alert alert-info d-flex align-items-center gap-2 py-2 small" role="note">
-    <i class="bi bi-eye-fill"></i>
-    <span>Đây là hồ sơ bạn bè nhìn thấy. Tiền bạc, ghi chú, task và lịch của bạn không bao giờ hiện ở đây. <a href="{% url 'core:settings' %}">Sửa hồ sơ</a></span>
-</div>
-{% endif %}
 
 <section class="profile-hero mb-3">
     <span class="profile-avatar">
@@ -26,11 +19,56 @@
             {% if is_open %}
             <span class="topbar-chip" title="Chuỗi thói quen dài nhất"><i class="bi bi-fire text-warning"></i><span><strong class="text-white">{{ person_profile.longest_streak|default:0 }}</strong> ngày</span></span>
             {% endif %}
+            {% if info.location %}<span class="topbar-chip"><i class="bi bi-geo-alt-fill text-danger"></i><span>{{ info.location }}</span></span>{% endif %}
             <span class="topbar-chip d-none d-sm-inline-flex"><i class="bi bi-calendar3"></i><span>Tham gia {{ person.date_joined|date:"m/Y" }}</span></span>
+            {% for link in info.links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer nofollow ugc" class="icon-btn" title="{{ link.label }}" aria-label="{{ link.label }}"><i class="bi {{ link.icon }}"></i></a>{% endfor %}
         </div>
     </div>
+    {% if relation == 'self' %}
+    <a href="{% url 'social:edit_profile' %}" class="btn btn-sm btn-outline-secondary flex-shrink-0"><i class="bi bi-pencil-square me-1"></i>Sửa hồ sơ</a>
+    {% else %}
     {% include "social/partials/friend_buttons.html" with back=request.path show_remove=True %}
+    {% endif %}
 </section>
+
+<nav class="profile-tabs mb-3" aria-label="Hồ sơ của {{ person.username }}">
+    <a href="?tab=posts" class="shelf-tab {% if tab == 'posts' %}active{% endif %}"><i class="bi bi-newspaper me-1"></i>Bài viết</a>
+    <a href="?tab=about" class="shelf-tab {% if tab == 'about' %}active{% endif %}"><i class="bi bi-person-lines-fill me-1"></i>Giới thiệu</a>
+    {% if can_saved %}<a href="?tab=saved" class="shelf-tab {% if tab == 'saved' %}active{% endif %}"><i class="bi bi-bookmark-fill me-1"></i>Đã lưu</a>{% endif %}
+</nav>
+
+{% if tab == 'about' %}
+{% if relation == 'self' %}
+<div class="alert alert-info d-flex align-items-center gap-2 py-2 small" role="note">
+    <i class="bi bi-eye-fill"></i>
+    <span>Bạn đang thấy mọi mục của mình. Người khác chỉ thấy những mục bạn cho phép; tiền bạc, ghi chú, task và lịch không bao giờ hiện ở đây. <a href="{% url 'social:edit_profile' %}">Sửa hồ sơ và quyền riêng tư</a></span>
+</div>
+{% endif %}
+<div class="card mb-3">
+    <div class="card-header"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Giới thiệu</div>
+    <div class="card-body">
+        {% if info %}
+        {% if info.about %}<p class="profile-about">{{ info.about|urlize }}</p>{% endif %}
+        <ul class="profile-facts">
+            {% if info.location %}<li><i class="bi bi-geo-alt-fill"></i><span>Sống tại <a href="{% url 'social:hub' %}?q={{ info.location|urlencode }}">{{ info.location }}</a></span></li>{% endif %}
+            {% if info.school %}<li><i class="bi bi-mortarboard-fill"></i><span>Học tại <a href="{% url 'social:hub' %}?q={{ info.school|urlencode }}">{{ info.school }}</a></span></li>{% endif %}
+            {% if info.birth_date %}<li><i class="bi bi-cake2-fill"></i><span>Sinh ngày {{ info.birth_date|date:"d/m/Y" }} ({{ age }} tuổi)</span></li>{% endif %}
+        </ul>
+        {% if info.interests %}
+        <div class="d-flex flex-wrap gap-2 mb-3" aria-label="Sở thích">
+            {% for interest in info.interests %}<a href="{% url 'social:hub' %}?q={{ interest|urlencode }}" class="interest-chip"><i class="bi bi-heart-fill"></i>{{ interest }}</a>{% endfor %}
+        </div>
+        {% endif %}
+        {% if info.links %}
+        <div class="d-flex flex-wrap gap-2">
+            {% for link in info.links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer nofollow ugc" class="social-link" title="{{ link.label }}: {{ link.url }}"><i class="bi {{ link.icon }}"></i><span>{{ link.label }}</span></a>{% endfor %}
+        </div>
+        {% endif %}
+        {% else %}
+        <p class="text-muted small mb-0">{% if relation == 'self' %}Bạn chưa điền gì. <a href="{% url 'social:edit_profile' %}">Thêm tiểu sử, nơi sống, trường, sở thích và liên kết</a>.{% else %}Người này chưa chia sẻ thông tin giới thiệu với bạn.{% endif %}</p>
+        {% endif %}
+    </div>
+</div>
 
 {% if is_open %}
 <div class="row g-3 mb-3">
@@ -127,8 +165,22 @@
 {% else %}
 <div class="card">
     <div class="card-body">
-        {% include "partials/empty_state.html" with icon="bi-lock-fill" title="Chỉ bạn bè mới xem được hoạt động" text="Kết bạn để xem lưới hoạt động, cây kỹ năng và huy hiệu của người này, và để nhắn tin cho nhau." %}
+        {% include "partials/empty_state.html" with icon="bi-lock-fill" title="Hoạt động đang được giữ riêng" text="Người này chưa chia sẻ lưới hoạt động, cây kỹ năng và huy hiệu với bạn." %}
     </div>
 </div>
 {% endif %}
+{% else %}
+{% if tab == 'saved' and relation != 'self' %}<p class="small text-muted"><i class="bi bi-bookmark-fill me-1"></i>Các bài {{ person.get_full_name|default:person.username }} đã lưu mà bạn được phép xem.</p>{% endif %}
+<div class="row"><div class="col-xl-8">
+    {% if tab == 'saved' %}
+    {% include "social/partials/post_list.html" with empty_title="Chưa có bài đã lưu nào" empty_text="Không có bài đã lưu nào bạn xem được." %}
+    {% else %}
+    {% include "social/partials/post_list.html" with empty_title="Chưa có bài viết nào" empty_text="Chưa có bài viết nào bạn xem được ở đây." %}
+    {% endif %}
+</div></div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/social.js' %}?v=1.0"></script>
 {% endblock %}

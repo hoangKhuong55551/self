@@ -1,0 +1,13 @@
+{% comment %}Danh sách bài viết + nút tải thêm. Variables: posts, more, empty_title, empty_text{% endcomment %}
+<div class="post-list" data-post-list>
+    {% for post in posts %}
+    {% include "social/partials/post.html" %}
+    {% empty %}
+    <div class="card"><div class="card-body">
+        {% include "partials/empty_state.html" with icon="bi-newspaper" title=empty_title text=empty_text %}
+    </div></div>
+    {% endfor %}
+    {% if more %}
+    <div class="text-center mb-3"><a href="?{% if tab %}tab={{ tab }}&amp;{% endif %}before={{ more }}" class="btn btn-outline-secondary btn-sm px-4">Xem các bài cũ hơn</a></div>
+    {% endif %}
+</div>
