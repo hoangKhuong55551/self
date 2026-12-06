@@ -1224,6 +1224,9 @@ kbd {
 #alertList { max-height: 22rem; overflow-y: auto; border-bottom: 1px solid var(--border-subtle); margin-bottom: 0.3rem; }
 .profile-fans { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.6rem; font-size: 0.85rem; color: var(--text-muted); }
 .profile-fans form { display: inline; }
+/* Nút trên hồ sơ: cả cụm được xuống dòng trên màn hình hẹp; nhóm nút kết bạn bên trong hoà chung một hàng */
+.profile-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; max-width: 100%; }
+.profile-actions > div { display: contents !important; }
 .comment-quote { padding: 0.6rem 0.75rem; margin-bottom: 0.5rem; border-left: 3px solid var(--accent-primary); border-radius: 0.5rem; background: var(--bg-surface-elevated); }
 
 /* ─── Empty states ─── */
