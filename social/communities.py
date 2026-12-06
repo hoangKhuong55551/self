@@ -63,6 +63,11 @@ def mine(user):
     return rows
 
 
+def joined(user):
+    """Cộng đồng `user` là thành viên chính thức (đăng bài vào được), theo tên."""
+    return Community.objects.filter(memberships__user=user, memberships__status=ACTIVE).order_by('name', 'id')
+
+
 def discover(user, query=''):
     """Cộng đồng `user` chưa tham gia, đông thành viên trước. Cộng đồng riêng tư vẫn hiện tên và giới thiệu."""
     joined = CommunityMember.objects.filter(user=user).values('community_id')

@@ -11,7 +11,7 @@ from . import communities, posts, services
 from .models import (Block, Call, Comment, CommentReaction, Community, CommunityMember, Conversation,
                      ConversationMember, Friendship, Message, Post)
 from .services import SocialError
-from .stickers import STICKERS
+from .stickers import IMAGE_STICKERS, STICKERS
 
 User = get_user_model()
 SDP = 'v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\n'
@@ -352,6 +352,26 @@ class GroupChatTests(Base):
         self.assertEqual(services.conversations_of(self.binh)[0].preview, f'{STICKERS[3]} Sticker')
         self.assertContains(self.client.get(reverse('social:thread', args=['binh'])), 'data-emoji-stickers')
 
+    def test_image_stickers(self):
+        """Nhãn dán hình: gửi bằng mã, máy chủ trả URL ảnh tĩnh; mã lạ bị từ chối."""
+        from django.contrib.staticfiles import finders
+
+        self.make()
+        group = self.group()
+        sent = self.send(group, sticker='ck:07').json()['message']
+        self.assertEqual(sent['sticker'], 'ck:07')
+        self.assertTrue(sent['sticker_url'].endswith('stickers/chiikawa/07.webp'))
+        self.assertEqual(self.send(group, sticker=STICKERS[0]).json()['message']['sticker_url'], '')
+        for bad in ('ck:17', 'ck:7', 'xx:01', '../01'):
+            self.assertEqual(self.send(group, sticker=bad).status_code, 400)
+        self.send(group, sticker='ck:16')
+        self.assertEqual(services.conversations_of(self.binh)[0].preview, 'Nguyễn: Nhãn dán')   # nhóm: kèm tên người gửi
+        # Mọi nhãn dán trong danh sách đều có file ảnh thật, và trang chat nhận đủ cả bộ
+        for path in IMAGE_STICKERS.values():
+            self.assertTrue(finders.find(path), path)
+        page = self.client.get(reverse('social:group', args=[group.pk]))
+        self.assertEqual(len(page.context['chat']['sticker_packs'][0]['items']), 16)
+
 
 class VoiceMessageTests(Base):
     def send(self, content=WEBM, name='voice.webm', **extra):
@@ -537,6 +557,27 @@ class CommunityTests(Base):
         services.block(self.an, self.binh)
         self.assertNotContains(self.client.get(reverse('social:community', args=[self.open.pk])), 'bài của người bị chặn')
 
+    def test_post_into_a_community_from_the_feed(self):
+        """Ô soạn bài ở bảng tin: thành viên chọn được cộng đồng để đăng; người ngoài và id lạ bị từ chối."""
+        feed = reverse('social:feed')
+        self.assertNotContains(self.client.get(feed), 'composerTarget')   # chưa tham gia cộng đồng nào
+        communities.join(self.an, self.open)
+        communities.join(self.an, self.closed)                            # mới xin vào, chưa được duyệt
+        page = self.client.get(feed)
+        self.assertContains(page, 'composerTarget')
+        self.assertEqual([c.name for c in page.context['my_communities']], ['Tự học lập trình'])
+
+        self.client.post(feed, {'body': 'gửi cả cộng đồng', 'visibility': 'me', 'community': self.open.pk})
+        made = Post.objects.get(body='gửi cả cộng đồng')
+        self.assertEqual((made.community, made.visibility), (self.open, 'public'))
+        self.assertIn('gửi cả cộng đồng', [p.body for p in posts.community_posts(self.open, self.binh)[0]])
+
+        self.client.post(feed, {'body': 'bài cá nhân', 'visibility': 'me', 'community': ''})
+        self.assertEqual(Post.objects.get(body='bài cá nhân').community, None)
+        for target in (self.closed.pk, 99999, 'abc'):
+            self.client.post(feed, {'body': 'không được đăng', 'community': target})
+        self.assertFalse(Post.objects.filter(body='không được đăng').exists())
+
     def test_membership_rows(self):
         self.assertEqual(CommunityMember.objects.filter(community=self.open).count(), 1)
         self.assertEqual(communities.join(self.an, self.open), 'member')
@@ -544,6 +585,58 @@ class CommunityTests(Base):
         self.assertEqual(CommunityMember.objects.filter(community=self.open).count(), 2)
         self.assertEqual([c.my_state for c in communities.mine(self.an)], ['member'])
         self.assertEqual([c.name for c in communities.discover(self.an)], ['Nhóm kín'])
+
+
+class CoverTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.media = tempfile.mkdtemp(prefix='lifeos-social-cover-')
+        override = override_settings(MEDIA_ROOT=self.media)
+        override.enable()
+        self.addCleanup(shutil.rmtree, self.media, ignore_errors=True)
+        self.addCleanup(override.disable)
+
+    def picture(self, size=(900, 900)):
+        from io import BytesIO
+
+        from PIL import Image
+
+        out = BytesIO()
+        Image.new('RGB', size, (200, 80, 80)).save(out, 'PNG')
+        return SimpleUploadedFile('bia.png', out.getvalue(), content_type='image/png')
+
+    def test_change_and_remove_the_cover_on_the_profile_page(self):
+        from PIL import Image
+
+        mine = reverse('social:profile', args=['an'])
+        page = self.client.get(mine)
+        self.assertContains(page, 'Thêm ảnh bìa')
+        self.assertNotContains(self.client.get(reverse('social:profile', args=['binh'])), 'coverForm')
+
+        self.assertRedirects(self.client.post(reverse('social:cover'), {'cover': self.picture()}), mine)
+        profile = self.an.profile
+        profile.refresh_from_db()
+        with profile.cover.open('rb') as handle:
+            image = Image.open(handle)
+            self.assertEqual((image.size, image.format), ((1500, 500), 'JPEG'))
+        first = profile.cover.name
+        self.assertContains(self.client.get(mine), 'Đổi ảnh bìa')
+        self.assertContains(self.as_user(self.binh).get(mine), profile.cover.url)   # bạn bè thấy ảnh bìa
+
+        # Đổi ảnh khác: file cũ bị xoá. File không phải ảnh: giữ nguyên ảnh đang có.
+        self.as_user(self.an).post(reverse('social:cover'), {'cover': self.picture((300, 200))})
+        profile.refresh_from_db()
+        self.assertFalse(profile.cover.storage.exists(first) and first != profile.cover.name)
+        kept = profile.cover.name
+        self.client.post(reverse('social:cover'), {'cover': SimpleUploadedFile('x.png', b'khong phai anh')})
+        profile.refresh_from_db()
+        self.assertEqual(profile.cover.name, kept)
+
+        self.client.post(reverse('social:cover'), {'remove': '1'})
+        profile.refresh_from_db()
+        self.assertFalse(profile.cover)
+        self.assertFalse(profile.cover.storage.exists(kept))
+        self.assertEqual(self.client.get(reverse('social:cover')).status_code, 405)
 
 
 class PagesTests(Base):

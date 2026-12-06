@@ -1,8 +1,9 @@
 /**
  * Life OS — bảng chọn emoji (và sticker trong trang chat).
  * Nút nào có thuộc tính data-emoji thì bấm vào sẽ mở bảng. Giá trị của data-emoji là selector của ô
- * nhập; để trống thì lấy ô nhập trong cùng form. Thêm data-emoji-stickers để có thêm thẻ Sticker:
- * chọn một sticker sẽ phát sự kiện "life:sticker" (detail = sticker) từ chính nút đó.
+ * nhập; để trống thì lấy ô nhập trong cùng form. Thêm data-emoji-stickers để có thêm các thẻ nhãn dán
+ * (bộ nhãn dán hình trong LIFE_STICKER_PACKS, rồi sticker emoji trong LIFE_STICKERS): chọn một cái sẽ
+ * phát sự kiện "life:sticker" (detail = mã nhãn dán hoặc emoji) từ chính nút đó.
  * Dữ liệu emoji nằm ở emoji-data.js. File này chỉ gắn sự kiện một lần dù nav.js chạy lại nhiều lần.
  */
 (function () {
@@ -42,10 +43,19 @@
     if (matchMedia('(hover: hover)').matches) el.focus({ preventScroll: true });
   }
 
+  function picture(url) {
+    const img = document.createElement('img');
+    img.src = url; img.alt = ''; img.loading = 'lazy'; img.draggable = false;
+    return img;
+  }
+
   function tabs() {
     const list = [];
-    if (opener?.hasAttribute('data-emoji-stickers') && (window.LIFE_STICKERS || []).length) {
-      list.push({ name: 'Sticker', icon: '🎁', items: window.LIFE_STICKERS, sticker: true });
+    if (opener?.hasAttribute('data-emoji-stickers')) {
+      (window.LIFE_STICKER_PACKS || []).forEach(pack => {
+        if (pack.items.length) list.push({ name: 'Nhãn dán ' + pack.name, image: pack.items[0].url, items: pack.items, sticker: true });
+      });
+      if ((window.LIFE_STICKERS || []).length) list.push({ name: 'Sticker', icon: '🎁', items: window.LIFE_STICKERS, sticker: true });
     }
     const used = recent();
     if (used.length) list.push({ name: 'Dùng gần đây', icon: '🕘', items: used });
@@ -62,7 +72,7 @@
     all.forEach((group, index) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = group.icon;
+      if (group.image) b.append(picture(group.image)); else b.textContent = group.icon;
       b.title = group.name;
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-label', group.name);
@@ -73,14 +83,16 @@
     });
     const title = document.createElement('div');
     title.className = 'emoji-title';
-    title.textContent = current.sticker ? 'Sticker: bấm để gửi ngay' : current.name;
+    title.textContent = current.sticker ? current.name + ': bấm để gửi ngay' : current.name;
     const grid = document.createElement('div');
-    grid.className = 'emoji-grid' + (current.sticker ? ' is-stickers' : '');
-    current.items.forEach(item => {
+    grid.className = 'emoji-grid' + (current.sticker ? ' is-stickers' : '') + (current.image ? ' is-images' : '');
+    current.items.forEach((item, index) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = item;
-      b.addEventListener('click', () => pick(item, !!current.sticker));
+      // Nhãn dán hình là { id, url }; emoji và sticker emoji là một chuỗi
+      if (item.url) { b.append(picture(item.url)); b.setAttribute('aria-label', `${current.name} ${index + 1}`); }
+      else b.textContent = item;
+      b.addEventListener('click', () => pick(item.id || item, !!current.sticker));
       grid.append(b);
     });
     panel.replaceChildren(bar, title, grid);
@@ -120,7 +132,7 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Chọn emoji');
     document.body.append(panel);
-    tab = button.hasAttribute('data-emoji-stickers') ? Math.min(1, tabs().length - 1) : 0;
+    tab = Math.max(0, tabs().findIndex(group => !group.sticker));
     render();
     place();
     button.setAttribute('aria-expanded', 'true');

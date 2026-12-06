@@ -6,7 +6,26 @@
 {% block content %}
 {% include "social/partials/nav.html" %}
 
-<section class="profile-hero mb-3">
+<section class="profile-shell mb-3">
+<div class="profile-cover{% if person_profile.cover %} has-image{% endif %}">
+    {% if person_profile.cover %}<img src="{{ person_profile.cover.url }}" alt="Ảnh bìa của {{ person.get_full_name|default:person.username }}">{% endif %}
+    {% if relation == 'self' %}
+    <div class="profile-cover-tools">
+        <form method="post" action="{% url 'social:cover' %}" enctype="multipart/form-data" id="coverForm">
+            {% csrf_token %}
+            <label class="btn btn-sm cover-btn mb-0" for="coverFile" title="Ảnh được cắt theo khung ngang 3:1. Tối đa 8 MB."><i class="bi bi-camera-fill me-1"></i>{% if person_profile.cover %}Đổi ảnh bìa{% else %}Thêm ảnh bìa{% endif %}</label>
+            <input type="file" name="cover" id="coverFile" accept="image/*" class="visually-hidden" onchange="if (this.files.length) { this.form.classList.add('is-busy'); this.form.submit(); }">
+        </form>
+        {% if person_profile.cover %}
+        <form method="post" action="{% url 'social:cover' %}" onsubmit="return confirm('Gỡ ảnh bìa hiện tại?');">
+            {% csrf_token %}<input type="hidden" name="remove" value="1">
+            <button class="btn btn-sm cover-btn" title="Gỡ ảnh bìa" aria-label="Gỡ ảnh bìa"><i class="bi bi-trash3"></i></button>
+        </form>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+<div class="profile-hero">
     <span class="profile-avatar">
         {% if person_profile.avatar %}<img src="{{ person_profile.avatar.url }}" alt="">{% else %}<span>{{ person.username|slice:":1"|upper }}</span>{% endif %}
     </span>
@@ -50,6 +69,7 @@
     {% else %}
     {% include "social/partials/friend_buttons.html" with back=request.path show_remove=True %}
     {% endif %}
+</div>
 </section>
 
 {% if relation == 'blocked' %}

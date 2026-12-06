@@ -8,6 +8,7 @@ from django.db.models import Count, OuterRef, Q, Subquery
 from django.urls import reverse
 from django.utils import timezone
 
+from . import stickers
 from .models import Block, Conversation, ConversationMember, Follow, Friendship, Message, ProfileLike
 
 User = get_user_model()
@@ -528,7 +529,8 @@ def prepare_voice(upload):
 def preview_text(body, kind, name, sticker='', shared=None):
     """Một dòng tóm tắt tin nhắn cho hộp thư và thông báo đẩy."""
     if sticker:
-        return f'{sticker} Sticker'
+        # Nhãn dán hình lưu bằng mã ('ck:07'), không phải thứ để hiện ra
+        return 'Nhãn dán' if ':' in sticker else f'{sticker} Sticker'
     if body:
         return body
     if kind == Message.Kind.IMAGE:
@@ -659,7 +661,8 @@ def serialize(message, viewer, group=False, visible=None):
     out = {
         'id': message.pk, 'mine': message.sender_id == viewer.pk and not message.is_system, 'body': message.body,
         'attachment': attachment, 'time': local.strftime('%H:%M'), 'day': local.strftime('%d/%m/%Y'),
-        'sticker': message.sticker, 'system': message.is_system, 'post': None, 'sender': '',
+        'sticker': message.sticker, 'sticker_url': stickers.image_url(message.sticker),
+        'system': message.is_system, 'post': None, 'sender': '',
     }
     if group and not out['mine'] and not message.is_system:
         out['sender'] = display_name(message.sender)

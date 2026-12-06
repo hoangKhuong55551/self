@@ -12,6 +12,7 @@
 
   const data = JSON.parse(dataEl.textContent);
   window.LIFE_STICKERS = data.stickers || [];
+  window.LIFE_STICKER_PACKS = data.sticker_packs || [];
   const form = document.getElementById('chatForm');
   const input = document.getElementById('chatInput');
   const sendBtn = document.getElementById('chatSend');
@@ -134,9 +135,18 @@
     if (m.sticker) {
       const sticker = document.createElement('div');
       sticker.className = 'chat-sticker';
-      sticker.textContent = m.sticker;
-      sticker.setAttribute('role', 'img');
-      sticker.setAttribute('aria-label', 'Sticker ' + m.sticker);
+      if (m.sticker_url) {
+        // Nhãn dán hình: ảnh tĩnh của máy chủ (URL do máy chủ dựng từ mã nhãn dán)
+        sticker.classList.add('is-image');
+        const img = document.createElement('img');
+        img.src = m.sticker_url; img.alt = 'Nhãn dán'; img.draggable = false;
+        img.addEventListener('load', () => { if (nearBottom(img.height + 160)) toBottom(); });
+        sticker.append(img);
+      } else {
+        sticker.textContent = m.sticker;
+        sticker.setAttribute('role', 'img');
+        sticker.setAttribute('aria-label', 'Sticker ' + m.sticker);
+      }
       stack.append(sticker);
       row.append(stack, time);
       return row;

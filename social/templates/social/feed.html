@@ -22,8 +22,16 @@
                         <input type="file" name="image" id="composerImage" accept="image/*" class="visually-hidden">
                         <button type="button" class="btn btn-sm btn-outline-secondary" data-emoji="#composerBody"><i class="bi bi-emoji-smile me-1"></i>Emoji</button>
                     </span>
-                    <div class="d-flex gap-2 align-items-center">
-                        <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được bài viết">
+                    <div class="d-flex gap-2 align-items-center flex-wrap justify-content-end composer-send">
+                        {% if my_communities %}
+                        <select name="community" id="composerTarget" class="form-select form-select-sm w-auto" aria-label="Đăng bài lên đâu">
+                            <option value="">Trang cá nhân</option>
+                            <optgroup label="Đăng vào cộng đồng">
+                                {% for c in my_communities %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}
+                            </optgroup>
+                        </select>
+                        {% endif %}
+                        <select name="visibility" id="composerVisibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được bài viết">
                             {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
                         </select>
                         <button class="btn btn-sm btn-primary px-3"><i class="bi bi-send-fill me-1"></i>Đăng</button>

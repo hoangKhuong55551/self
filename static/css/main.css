@@ -2383,6 +2383,26 @@ details.card:not([open]) > summary { border-bottom: 0; }
   box-shadow: var(--glass-highlight);
 }
 .profile-hero h2 { font-size: 1.35rem; }
+/* Trang cá nhân có ảnh bìa: ảnh bìa nằm trên, phần thông tin dính liền bên dưới, ảnh đại diện đè lên mép ảnh bìa */
+.profile-shell { border-radius: 1.1rem; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-highlight); }
+.profile-shell .profile-hero { align-items: flex-start; background: none; border: 0; box-shadow: none; border-radius: 0; }
+.profile-cover {
+  position: relative; aspect-ratio: 3 / 1; max-height: 320px; width: 100%; overflow: hidden;
+  border-radius: 1.05rem 1.05rem 0 0; background: var(--gradient-brand);
+}
+.profile-cover:not(.has-image) { aspect-ratio: 5 / 1; min-height: 96px; opacity: 0.85; }
+.profile-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profile-cover-tools { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; gap: 0.4rem; }
+.cover-btn { color: #fff; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(6px); cursor: pointer; }
+.cover-btn:hover, .cover-btn:focus-visible { color: #fff; background: rgba(0, 0, 0, 0.75); }
+#coverFile:focus-visible + *, #coverForm:has(:focus-visible) .cover-btn { outline: 2px solid #fff; outline-offset: 2px; }
+#coverForm.is-busy .cover-btn { opacity: 0.6; pointer-events: none; }
+.profile-shell .profile-avatar { width: 112px; height: 112px; font-size: 2.6rem; margin-top: -3.6rem; position: relative; }
+@media (max-width: 575.98px) {
+  .profile-cover, .profile-cover:not(.has-image) { aspect-ratio: 5 / 2; }
+  .profile-shell .profile-avatar { width: 88px; height: 88px; font-size: 2.1rem; margin-top: -3rem; }
+  .profile-cover-tools { right: 0.5rem; bottom: 0.5rem; }
+}
 .profile-avatar {
   width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
@@ -2925,6 +2945,8 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 
 .composer textarea { resize: vertical; border-radius: 1rem; }
 .composer-preview { display: flex; align-items: center; margin-top: 0.5rem; color: var(--text-muted); }
+.composer-send .form-select { max-width: 11rem; text-overflow: ellipsis; }
+.composer-send .form-select[hidden] { display: none; }
 .composer-preview[hidden], .post-fwd[hidden], .call-panel[hidden] { display: none; }
 
 .post-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
@@ -2936,9 +2958,12 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 .post-summary { display: flex; justify-content: space-between; gap: 1rem; min-height: 1.4rem; font-size: 0.8rem; color: var(--text-muted); }
 .post-emojis { letter-spacing: -0.15em; margin-right: 0.2rem; }
 .post-actions { display: flex; gap: 0.25rem; margin-top: 0.5rem; padding-top: 0.4rem; border-top: 1px solid var(--border-subtle); }
-.post-actions > * { flex: 1 1 0; min-width: 0; display: flex; }
+/* Mỗi nút rộng theo chữ của nó (nhãn cảm xúc như "Thương thương" dài hơn "Lưu"); thiếu chỗ thì chữ bị cắt gọn, không tràn sang nút bên */
+.post-actions > *, .post-actions > .post-btn { flex: 1 1 auto; min-width: 0; display: flex; }
+.post-btn > i, .post-btn > span[aria-hidden] { flex: none; }
+.post-btn-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .post-btn {
-  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   padding: 0.45rem 0.4rem; border: 0; border-radius: 0.7rem; background: transparent;
   color: var(--text-muted); font-size: 0.84rem; font-weight: 600; white-space: nowrap;
   transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
@@ -3012,7 +3037,14 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 .comment-form input { border-radius: 99px; }
 .comment-form .btn { flex: none; border-radius: 50%; width: 2.1rem; height: 2.1rem; padding: 0; }
 @media (max-width: 575.98px) {
-  .post-btn { font-size: 0.76rem; gap: 0.25rem; }
+  .post-actions { gap: 0; }
+  .post-btn { font-size: 0.76rem; gap: 0.25rem; padding-inline: 0.2rem; }
+}
+/* Điện thoại hẹp: "Chia sẻ" và "Lưu" chỉ còn biểu tượng (chữ vẫn còn cho trình đọc màn hình) để nhường chỗ cho nhãn cảm xúc */
+@media (max-width: 400px) {
+  .post-btn { position: relative; }
+  .post-btn-label.is-optional { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .post-btn:has(.is-optional) > i { font-size: 1rem; }
 }
 
 .call-panel {
@@ -3049,6 +3081,10 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 .emoji-grid.is-stickers { grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); gap: 0.2rem; }
 .emoji-grid.is-stickers button { height: 3.4rem; font-size: 2.2rem; transition: transform 0.12s var(--ease); }
 .emoji-grid.is-stickers button:hover { transform: scale(1.12); }
+.emoji-tabs button img { width: 1.7rem; height: 1.7rem; object-fit: contain; }
+.emoji-grid.is-images { grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); }
+.emoji-grid.is-images button { height: auto; aspect-ratio: 1; padding: 0.15rem; }
+.emoji-grid.is-images img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 /* ─── Chat: nhóm, sticker, tin nhắn thoại, bài viết được chia sẻ ─── */
 .group-badge, .community-badge { color: #fff; background: var(--gradient-primary, var(--accent-primary)); }
@@ -3066,6 +3102,8 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
   animation: stickerPop 0.35s var(--ease);
 }
 @keyframes stickerPop { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: none; opacity: 1; } }
+.chat-sticker.is-image { padding: 0; line-height: 0; }
+.chat-sticker.is-image img { display: block; width: min(9rem, 42vw); aspect-ratio: 1; object-fit: contain; -webkit-user-drag: none; user-select: none; }
 @media (prefers-reduced-motion: reduce) { .chat-sticker { animation: none; } }
 .chat-voice { display: flex; align-items: center; gap: 0.6rem; min-width: min(13rem, 55vw); }
 .chat-voice-play {

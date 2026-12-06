@@ -194,4 +194,14 @@
     image.addEventListener('change', show);
     preview.querySelector('button').addEventListener('click', () => { image.value = ''; show(); });
   }
+
+  // Ô soạn bài ở bảng tin: đăng vào cộng đồng thì ai xem được do cộng đồng quyết định, nên ẩn ô chọn chế độ
+  const target = document.getElementById('composerTarget');
+  const visibility = document.getElementById('composerVisibility');
+  if (target && visibility && !target.dataset.bound) {
+    target.dataset.bound = '1';
+    const sync = () => { visibility.hidden = visibility.disabled = !!target.value; };
+    target.addEventListener('change', sync);
+    sync();
+  }
 })();
