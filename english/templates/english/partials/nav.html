@@ -1,0 +1,13 @@
+{% with current=request.resolver_match.url_name %}
+<nav class="finance-subnav mb-4" aria-label="Học tiếng Anh">
+    <div class="shelf-tabs">
+        <a href="{% url 'english:home' %}" class="shelf-tab {% if current == 'home' %}active{% endif %}"><i class="bi bi-translate me-1"></i>Học tiếng Anh</a>
+        <a href="{% url 'english:esp' %}" class="shelf-tab {% if current == 'esp' %}active{% endif %}"><i class="bi bi-briefcase me-1"></i>Chuyên ngành</a>
+        {% if course %}
+        <a href="{% url 'english:course' course.id %}" class="shelf-tab {% if current != 'review' %}active{% endif %}"><i class="bi {{ course.icon }} me-1"></i>{{ course.short }} · Các bài</a>
+        <a href="{% url 'english:review' course.id %}?scope=due" class="shelf-tab {% if current == 'review' %}active{% endif %}"><i class="bi bi-arrow-repeat me-1"></i>Ôn thuật ngữ</a>
+        {% endif %}
+        <a href="{% url 'toeic:home' %}" class="shelf-tab"><i class="bi bi-award me-1"></i>TOEIC</a>
+    </div>
+</nav>
+{% endwith %}

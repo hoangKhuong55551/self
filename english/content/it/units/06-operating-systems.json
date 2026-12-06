@@ -1,0 +1,79 @@
+{
+  "id": "it-06",
+  "order": 6,
+  "kind": "unit",
+  "title": "Operating Systems",
+  "title_vi": "Hệ điều hành",
+  "summary": "Hệ điều hành là lớp phần mềm đứng giữa chương trình ứng dụng và phần cứng. Bài này học các thuật ngữ về hệ điều hành và cách dùng dạng -ing như một danh từ và sau giới từ.",
+  "words": [
+    {"w": "operating system", "pos": "n", "ipa": "/ˈɒpəreɪtɪŋ ˌsɪstəm/", "vi": "hệ điều hành", "ex": "Do you know which operating system your new phone uses?", "ex_vi": "Bạn có biết điện thoại mới của bạn dùng hệ điều hành nào không?"},
+    {"w": "kernel", "pos": "n", "ipa": "/ˈkɜːnl/", "vi": "nhân hệ điều hành", "ex": "The kernel controls how programs share the processor.", "ex_vi": "Nhân hệ điều hành điều khiển cách các chương trình dùng chung bộ xử lý."},
+    {"w": "boot", "pos": "v", "ipa": "/buːt/", "vi": "khởi động (hệ thống)", "ex": "The server takes about three minutes to boot after a power cut.", "ex_vi": "Máy chủ mất khoảng ba phút để khởi động sau khi mất điện."},
+    {"w": "device driver", "pos": "n", "ipa": "/dɪˈvaɪs ˌdraɪvə/", "vi": "trình điều khiển thiết bị", "ex": "The scanner will not work until you install its device driver.", "ex_vi": "Máy quét sẽ không hoạt động cho đến khi bạn cài trình điều khiển thiết bị của nó."},
+    {"w": "multitasking", "pos": "n", "ipa": "/ˌmʌltiˈtɑːskɪŋ/", "vi": "đa nhiệm", "ex": "Multitasking lets you listen to music while you write an email.", "ex_vi": "Đa nhiệm cho phép bạn vừa nghe nhạc vừa viết email."},
+    {"w": "multi-user", "pos": "adj", "ipa": "/ˌmʌlti ˈjuːzə/", "vi": "đa người dùng", "ex": "A multi-user system lets forty students log in at once.", "ex_vi": "Một hệ thống đa người dùng cho phép bốn mươi sinh viên đăng nhập cùng lúc."},
+    {"w": "resource", "pos": "n", "ipa": "/rɪˈzɔːs/", "vi": "tài nguyên (hệ thống)", "ex": "Memory is the resource that this game uses most.", "ex_vi": "Bộ nhớ là tài nguyên mà trò chơi này dùng nhiều nhất."},
+    {"w": "allocate", "pos": "v", "ipa": "/ˈæləkeɪt/", "vi": "cấp phát", "ex": "The system allocates more memory to the program when it needs it.", "ex_vi": "Hệ thống cấp phát thêm bộ nhớ cho chương trình khi nó cần."},
+    {"w": "execute", "pos": "v", "ipa": "/ˈeksɪkjuːt/", "vi": "thực thi", "ex": "The computer executes the instructions one after another.", "ex_vi": "Máy tính thực thi các lệnh lần lượt từng lệnh một."},
+    {"w": "load", "pos": "v", "ipa": "/ləʊd/", "vi": "nạp (vào bộ nhớ)", "ex": "Large programs take longer to load from an old disk.", "ex_vi": "Chương trình lớn mất nhiều thời gian hơn để nạp từ một ổ đĩa cũ."},
+    {"w": "utility", "pos": "n", "ipa": "/juːˈtɪləti/", "vi": "tiện ích, chương trình tiện ích", "ex": "This utility finds large files that you no longer need.", "ex_vi": "Tiện ích này tìm các tệp lớn mà bạn không còn cần nữa."},
+    {"w": "file system", "pos": "n", "ipa": "/ˈfaɪl ˌsɪstəm/", "vi": "hệ thống tệp", "ex": "The file system keeps track of where each document is stored.", "ex_vi": "Hệ thống tệp theo dõi nơi lưu của từng tài liệu."},
+    {"w": "scheduler", "pos": "n", "ipa": "/ˈʃedjuːlə/", "vi": "bộ lập lịch", "ex": "The scheduler decides which program gets the processor next.", "ex_vi": "Bộ lập lịch quyết định chương trình nào được dùng bộ xử lý tiếp theo."},
+    {"w": "command line", "pos": "n", "ipa": "/kəˈmɑːnd laɪn/", "vi": "dòng lệnh", "ex": "Administrators often work from the command line because it is quick.", "ex_vi": "Quản trị viên thường làm việc từ dòng lệnh vì nó nhanh."},
+    {"w": "shell", "pos": "n", "ipa": "/ʃel/", "vi": "trình thông dịch lệnh (shell)", "ex": "Type the name of the program in the shell and press Enter.", "ex_vi": "Hãy gõ tên chương trình vào shell rồi nhấn Enter."},
+    {"w": "virtual memory", "pos": "n", "ipa": "/ˌvɜːtʃuəl ˈmeməri/", "vi": "bộ nhớ ảo", "ex": "When RAM is full, the system starts using virtual memory on the disk.", "ex_vi": "Khi RAM đầy, hệ thống bắt đầu dùng bộ nhớ ảo trên ổ đĩa."},
+    {"w": "open source", "pos": "adj", "ipa": "/ˌəʊpən ˈsɔːs/", "vi": "mã nguồn mở", "ex": "Linux is an open source system that anyone can study and change.", "ex_vi": "Linux là một hệ thống mã nguồn mở mà ai cũng có thể nghiên cứu và sửa đổi."},
+    {"w": "compatible", "pos": "adj", "ipa": "/kəmˈpætəbl/", "vi": "tương thích", "ex": "Check that the printer is compatible with your version of Windows.", "ex_vi": "Hãy kiểm tra xem máy in có tương thích với phiên bản Windows của bạn không."}
+  ],
+  "focus": {
+    "title": "Dạng -ing làm danh từ và đứng sau giới từ",
+    "summary": "Dạng -ing của động từ có thể làm chủ ngữ, tân ngữ, bổ ngữ như một danh từ, và là dạng bắt buộc sau mọi giới từ, kể cả to khi to là giới từ.",
+    "sections": [
+      {"heading": "V-ing dùng như danh từ", "body": [
+        {"t": "p", "text": "Thêm **-ing** vào động từ để biến một hành động thành \"một việc\". Cụm V-ing khi đó giữ vai trò của danh từ trong câu."},
+        {"t": "table", "head": ["Vai trò", "Ví dụ", "Nghĩa"], "rows": [
+          ["Chủ ngữ", "**Managing** memory is a job for the kernel.", "Việc quản lý bộ nhớ là nhiệm vụ của nhân."],
+          ["Tân ngữ", "The system starts **loading** the drivers.", "Hệ thống bắt đầu nạp các trình điều khiển."],
+          ["Bổ ngữ sau be", "Its main task is **sharing** resources.", "Nhiệm vụ chính của nó là chia sẻ tài nguyên."]
+        ]},
+        {"t": "tip", "text": "Chủ ngữ là một cụm V-ing thì động từ chia **số ít**: *Installing updates **takes** time.*"},
+        {"t": "list", "items": ["Động từ hay đi với V-ing: **start, finish, stop, avoid, involve, keep, mean** (= có nghĩa là).", "Quy tắc chính tả: manage → manag**ing**, run → ru**nn**ing, copy → copy**ing**."]}
+      ]},
+      {"heading": "V-ing sau giới từ", "body": [
+        {"t": "formula", "text": "giới từ (by, without, before, after, for, of, in, on) + V-ing"},
+        {"t": "example", "en": "You can close a program **by pressing** Alt+F4.", "vi": "Bạn có thể đóng một chương trình bằng cách nhấn Alt+F4.", "note": "by + V-ing: nói cách làm"},
+        {"t": "example", "en": "Never switch off **without saving** your work.", "vi": "Đừng bao giờ tắt máy mà không lưu công việc."},
+        {"t": "example", "en": "The kernel is responsible **for allocating** memory.", "vi": "Nhân chịu trách nhiệm cấp phát bộ nhớ."},
+        {"t": "example", "en": "**Before installing** the system, back up your files.", "vi": "Trước khi cài hệ thống, hãy sao lưu các tệp của bạn."}
+      ]},
+      {"heading": "Khi to là giới từ", "body": [
+        {"t": "p", "text": "Thông thường *to* đi với động từ nguyên mẫu (*want **to install***). Nhưng trong một số cụm, **to là giới từ** nên theo sau phải là V-ing."},
+        {"t": "list", "items": ["**look forward to** + V-ing: We look forward to **testing** the new version.", "**be used to** + V-ing (quen với): She is used to **working** from the command line.", "**in addition to** + V-ing: In addition to **managing** files, the system controls devices.", "**be committed to / an alternative to** + V-ing."]},
+        {"t": "warn", "text": "Không viết *for to check* hay *for check*. Nói mục đích của một vật: **for + V-ing** (*a utility for checking disks*) hoặc **to + V** (*a utility to check disks*)."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "___ memory is one of the main tasks of an operating system.", "options": ["Manage", "Manages", "Managing", "Managed"], "answer": 2, "explain": "Chỗ trống là chủ ngữ của *is* nên cần dạng danh từ của động từ: **Managing**. Động từ nguyên mẫu hay dạng chia không làm chủ ngữ được."},
+      {"type": "mcq", "q": "You can open the terminal by ___ Ctrl+Alt+T.", "options": ["pressing", "press", "to press", "pressed"], "answer": 0, "explain": "Sau giới từ **by** (bằng cách) luôn là V-ing: by **pressing**."},
+      {"type": "mcq", "q": "The developers are looking forward to ___ the new kernel.", "options": ["test", "tested", "be testing", "testing"], "answer": 3, "explain": "Trong **look forward to**, *to* là giới từ nên theo sau là V-ing: to **testing**, không phải *to test*."},
+      {"type": "mcq", "q": "The firmware checks the hardware before ___ the operating system.", "options": ["load", "loading", "loads", "to load"], "answer": 1, "explain": "**before** ở đây là giới từ, không có chủ ngữ theo sau, nên dùng V-ing: before **loading**."},
+      {"type": "fill", "q": "The scheduler is responsible for ___ (allocate) processor time to each program.", "answers": ["allocating"], "explain": "**responsible for** + V-ing; allocate bỏ *e* rồi thêm -ing → allocating."},
+      {"type": "fill", "q": "You should not switch off the computer without ___ (shut) down the system first.", "answers": ["shutting"], "explain": "Sau **without** là V-ing; *shut* gấp đôi phụ âm cuối → shutting."},
+      {"type": "fill", "q": "___ (install) a device driver usually takes only a few minutes.", "answers": ["Installing"], "explain": "Cụm V-ing làm chủ ngữ của *takes*: **Installing** a device driver."},
+      {"type": "error", "parts": ["A utility is a program", "for to check", "disks,", "files or memory."], "answer": 1, "fix": "for checking", "explain": "Sau giới từ **for** phải là V-ing: for **checking**. Không ghép *for* với *to + V*."},
+      {"type": "error", "parts": ["After", "the user logs in,", "the shell starts", "to waiting for commands."], "answer": 3, "fix": "waiting for commands.", "explain": "Sau **start** dùng V-ing (*starts waiting*) hoặc to + V (*starts to wait*); *to waiting* trộn cả hai nên sai."},
+      {"type": "order", "words": ["booting", "the", "computer", "loads", "the", "kernel", "into", "memory"], "answers": ["Booting the computer loads the kernel into memory."], "explain": "Cụm V-ing *Booting the computer* làm chủ ngữ, động từ *loads* chia số ít, theo sau là tân ngữ và cụm *into memory*."}
+    ]
+  },
+  "reading": {
+    "title": "What happens after you press the power button",
+    "text": "You press the power button and, a few seconds later, a login screen appears. It looks simple, but a great deal has happened in those seconds, and almost all of it is the work of the operating system.\n\nFirst, a small program stored on a chip on the motherboard tests the hardware and looks for a disk to boot from. It then loads the kernel, the central part of the operating system, into memory. The kernel stays there until the computer is switched off. Its first job is to find out what hardware is present and to load a device driver for each part, such as the screen, the keyboard and the network card.\n\nOnce the system is running, the kernel's main task is sharing. A modern laptop may be running a hundred processes at once, although it has only a few processor cores. The kernel gives each process a very short turn, thousands of times a second, so that they all seem to run together. This is called multitasking. The kernel also allocates memory. If programs ask for more than the machine has, it moves data that has not been used recently to the disk. This technique, known as virtual memory, prevents programs from crashing, but it makes the computer slower.\n\nPrograms never touch the hardware directly. When a word processor saves a document, it simply asks the operating system to write a file. The file system decides where the data goes on the disk and remembers which directory it belongs to.\n\nFinally, the operating system gives people a way of giving orders. Most users click on icons, but administrators often prefer a shell, where they type commands on a command line. It is less friendly, yet it is faster for repeating the same task on fifty machines.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to choose an operating system for a laptop.", "Why computers take a long time to start.", "How to type commands in a shell.", "The main jobs an operating system does from start-up onwards."], "answer": 3, "tag": "gist", "explain": "Bài đi lần lượt qua các việc của hệ điều hành: khởi động và nạp nhân, chia sẻ bộ xử lý và bộ nhớ, quản lý tệp, và nhận lệnh từ người dùng."},
+      {"type": "mcq", "q": "What is the kernel's first job after it is loaded?", "options": ["To show the login screen.", "To detect the hardware and load a driver for each part.", "To move unused data to the disk.", "To test the chip on the motherboard."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: Its first job is to find out what hardware is present and to load a device driver for each part."},
+      {"type": "mcq", "q": "How does the kernel make many processes seem to run together?", "options": ["By giving each one a very short turn many times a second.", "By adding more processor cores.", "By stopping the processes that are not important.", "By saving them all in one directory."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: The kernel gives each process a very short turn, thousands of times a second, so that they all seem to run together."},
+      {"type": "mcq", "q": "What is the disadvantage of virtual memory?", "options": ["It makes programs crash.", "It deletes data that has not been used recently.", "It makes the computer run more slowly.", "It only works on laptops."], "answer": 2, "tag": "detail", "explain": "Đoạn 3: bộ nhớ ảo giúp chương trình không bị sập (prevents programs from crashing), nhưng it makes the computer slower. Dữ liệu chỉ được chuyển sang đĩa chứ không bị xoá."},
+      {"type": "mcq", "q": "Why might an administrator prefer a shell to icons?", "options": ["It is easier for beginners to learn.", "Typed commands are quicker to repeat on many computers.", "Icons do not work on servers.", "A shell needs no operating system."], "answer": 1, "tag": "inference", "explain": "Câu cuối: shell kém thân thiện hơn nhưng faster for repeating the same task on fifty machines, tức lợi thế là lặp lại cùng một việc trên nhiều máy."}
+    ]
+  }
+}

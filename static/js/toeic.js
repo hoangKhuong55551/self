@@ -506,7 +506,7 @@
           <p class="text-muted mb-3">${d.completed ? 'Bài học đã được đánh dấu hoàn thành.' : ''} ${d.best != null ? `Kết quả tốt nhất: ${d.best}/${d.total}.` : ''} Thời gian: ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} · trung bình ${Math.round(seconds / d.total)} giây/câu.</p>
           ${wrong.length ? `<p class="small mb-2">Câu cần xem lại: ${wrong.map(k => `<button type="button" class="btn btn-sm btn-outline-danger me-1 mb-1" data-review="${k}">${k + 1}</button>`).join('')}</p>` : '<p class="small text-success">Không sai câu nào. Rất tốt!</p>'}
           <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-            ${root.dataset.lesson ? `<a class="btn btn-outline-secondary" href="${esc(root.dataset.lesson)}">Xem lại lý thuyết</a>` : `<a class="btn btn-outline-secondary" href="${esc(root.dataset.list)}">Về danh sách bài</a>`}
+            ${root.dataset.lesson ? `<a class="btn btn-outline-secondary" href="${esc(root.dataset.lesson)}">Xem lại lý thuyết</a>` : `<a class="btn btn-outline-secondary" href="${esc(root.dataset.list)}">${esc(root.dataset.listLabel || 'Về danh sách bài')}</a>`}
             <button type="button" class="btn btn-outline-secondary" data-act="redo">Làm lại</button>
             ${root.dataset.next ? `<a class="btn btn-primary" href="${esc(root.dataset.next)}">${esc(root.dataset.nextLabel || 'Bài tiếp theo')} <i class="bi bi-arrow-right ms-1"></i></a>` : `<a class="btn btn-primary" href="${esc(root.dataset.list)}">Về danh sách bài</a>`}
           </div></div>`;
@@ -568,7 +568,7 @@
           <h4 class="fw-bold mb-1">Đã học ${cards.length} từ</h4>
           <p class="text-muted mb-3">${d.added ? `${d.added} từ mới được thêm vào lịch ôn. ` : ''}Ôn ngay bây giờ để nhớ lâu hơn.</p>
           <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a class="btn btn-outline-secondary" href="${esc(root.dataset.topic)}">Về chủ đề</a>
+            <a class="btn btn-outline-secondary" href="${esc(root.dataset.topic)}">${esc(root.dataset.topicLabel || 'Về chủ đề')}</a>
             <a class="btn btn-primary" href="${esc(root.dataset.review)}">Ôn tập ngay <i class="bi bi-arrow-right ms-1"></i></a></div></div>`;
       }).catch(() => { toast('Không lưu được, thử lại nhé.', 'danger'); render(); });
     }
@@ -748,8 +748,8 @@
           <p class="text-muted small mb-3">Một từ được tính đúng khi bạn làm đúng cả 3 dạng bài của từ đó. Đúng ${pct}% · sai ${100 - pct}% trong ${d.total} từ.</p>
           ${wrongWords.length ? `<div class="text-start mb-3"><div class="small fw-semibold mb-1">Đã đưa vào mục Dễ quên:</div>${wrongWords.map(w => `<div class="tq-wrong-word"><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)}</div>`).join('')}</div>` : '<p class="small text-success">Không sai từ nào.</p>'}
           <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a class="btn btn-outline-secondary" href="${esc(root.dataset.home)}">Về trang từ vựng</a>
-            <a class="btn btn-outline-secondary" href="${esc(root.dataset.setup)}">Chọn phần khác</a>
+            <a class="btn btn-outline-secondary" href="${esc(root.dataset.home)}">${esc(root.dataset.homeLabel || 'Về trang từ vựng')}</a>
+            ${root.dataset.setup ? `<a class="btn btn-outline-secondary" href="${esc(root.dataset.setup)}">Chọn phần khác</a>` : ''}
             ${wrongWords.length ? `<a class="btn btn-outline-danger" href="${esc(root.dataset.hard)}">Ôn từ dễ quên</a>` : ''}
             <a class="btn btn-primary" href="${esc(location.href)}">Ôn lượt nữa</a></div></div>`;
       }).catch(() => toast('Không lưu được kết quả, thử lại nhé.', 'danger'));

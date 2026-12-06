@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ôn tập: {{ title }} | {{ course.title_vi }}{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+{% url 'english:review' course.id as review_url %}
+<div class="tq-stage is-narrow" data-toeic="quiz" data-submit="{{ review_url }}" data-home="{{ back_url }}" data-home-label="Về {{ back_label }}" data-hard="{{ review_url }}?scope=hard">
+    {% include 'toeic/partials/stage_head.html' with heading=title %}
+    <div class="card"><div class="card-body" data-role="body">
+        {% if not questions %}
+        <div class="text-center py-4">
+            <p class="text-muted mb-3">
+                {% if need_unit %}Bạn chưa chọn bài nào để ôn.
+                {% elif scope == 'due' %}Hôm nay không có thuật ngữ nào đến hạn ôn.
+                {% elif scope == 'hard' %}Mục Dễ quên đang trống.
+                {% elif scope == 'starred' %}Bạn chưa gắn sao từ nào.
+                {% else %}Chưa có từ nào đã học. Hãy mở một bài và học thẻ từ trước.{% endif %}
+            </p>
+            {% if scope != 'all' %}<a class="btn btn-outline-secondary me-2" href="{{ review_url }}?scope=all">Ôn tất cả từ đã học</a>{% endif %}
+            <a class="btn btn-primary" href="{% url 'english:course' course.id %}">Chọn bài để học</a>
+        </div>
+        {% endif %}
+    </div></div>
+</div>
+{{ questions|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.5"></script>{% endblock %}

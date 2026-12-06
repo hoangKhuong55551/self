@@ -1,0 +1,83 @@
+{
+  "id": "it-07",
+  "order": 7,
+  "kind": "unit",
+  "title": "Graphical User Interfaces",
+  "title_vi": "Giao diện đồ hoạ người dùng",
+  "summary": "Cửa sổ, biểu tượng, trình đơn và con trỏ giúp người dùng ra lệnh cho máy mà không cần gõ lệnh. Bài này học tên các thành phần của giao diện đồ hoạ và mẫu câu với allow, enable, permit, help, let để nói một tính năng cho phép ta làm gì.",
+  "words": [
+    {"w": "GUI", "pos": "n", "ipa": "/ˈɡuːi/", "vi": "giao diện đồ hoạ người dùng", "ex": "Most people find a GUI easier to learn than typed commands.", "ex_vi": "Phần lớn mọi người thấy giao diện đồ hoạ dễ học hơn các lệnh gõ tay."},
+    {"w": "icon", "pos": "n", "ipa": "/ˈaɪkɒn/", "vi": "biểu tượng", "ex": "Click on the printer icon to print the page.", "ex_vi": "Hãy bấm vào biểu tượng máy in để in trang này."},
+    {"w": "window", "pos": "n", "ipa": "/ˈwɪndəʊ/", "vi": "cửa sổ", "ex": "Each document opens in a separate window on the screen.", "ex_vi": "Mỗi tài liệu mở trong một cửa sổ riêng trên màn hình."},
+    {"w": "menu", "pos": "n", "ipa": "/ˈmenjuː/", "vi": "trình đơn, menu", "ex": "You will find the Save command in the File menu.", "ex_vi": "Bạn sẽ thấy lệnh Save trong trình đơn File."},
+    {"w": "pointer", "pos": "n", "ipa": "/ˈpɔɪntə/", "vi": "con trỏ chuột", "ex": "Move the pointer over the picture to see its name.", "ex_vi": "Di con trỏ chuột lên bức ảnh để xem tên của nó."},
+    {"w": "desktop", "pos": "n", "ipa": "/ˈdesktɒp/", "vi": "màn hình nền", "ex": "He keeps too many files on his desktop and can never find anything.", "ex_vi": "Anh ấy để quá nhiều tệp trên màn hình nền nên chẳng bao giờ tìm được gì."},
+    {"w": "taskbar", "pos": "n", "ipa": "/ˈtɑːskbɑː/", "vi": "thanh tác vụ", "ex": "The taskbar at the bottom shows every program that is running.", "ex_vi": "Thanh tác vụ ở phía dưới hiển thị mọi chương trình đang chạy."},
+    {"w": "dialog box", "pos": "n", "ipa": "/ˈdaɪəlɒɡ bɒks/", "vi": "hộp thoại", "ex": "A dialog box appeared and asked me to confirm the deletion.", "ex_vi": "Một hộp thoại hiện ra và yêu cầu tôi xác nhận việc xoá."},
+    {"w": "drop-down menu", "pos": "n", "ipa": "/ˌdrɒp daʊn ˈmenjuː/", "vi": "trình đơn thả xuống", "ex": "Choose your country from the drop-down menu on the form.", "ex_vi": "Hãy chọn quốc gia của bạn từ trình đơn thả xuống trên biểu mẫu."},
+    {"w": "toolbar", "pos": "n", "ipa": "/ˈtuːlbɑː/", "vi": "thanh công cụ", "ex": "The buttons on the toolbar give quick access to common commands.", "ex_vi": "Các nút trên thanh công cụ giúp truy cập nhanh những lệnh thường dùng."},
+    {"w": "scroll bar", "pos": "n", "ipa": "/ˈskrəʊl bɑː/", "vi": "thanh cuộn", "ex": "Use the scroll bar on the right to reach the end of the page.", "ex_vi": "Hãy dùng thanh cuộn bên phải để tới cuối trang."},
+    {"w": "radio button", "pos": "n", "ipa": "/ˈreɪdiəʊ ˌbʌtn/", "vi": "nút chọn một (nút radio)", "ex": "Select one radio button to choose how you want to pay.", "ex_vi": "Hãy chọn một nút radio để chọn cách bạn muốn thanh toán."},
+    {"w": "double-click", "pos": "v", "ipa": "/ˌdʌbl ˈklɪk/", "vi": "bấm đúp, nhấp đúp", "ex": "To open the file, double-click its name in the list.", "ex_vi": "Để mở tệp, hãy bấm đúp vào tên của nó trong danh sách."},
+    {"w": "drag", "pos": "v", "ipa": "/dræɡ/", "vi": "kéo (bằng chuột)", "ex": "You can drag the photo from the desktop into the email.", "ex_vi": "Bạn có thể kéo bức ảnh từ màn hình nền vào email."},
+    {"w": "checkbox", "pos": "n", "ipa": "/ˈtʃekbɒks/", "vi": "ô đánh dấu", "ex": "Tick the checkbox if you agree to the terms.", "ex_vi": "Hãy tích vào ô đánh dấu nếu bạn đồng ý với các điều khoản."},
+    {"w": "tab", "pos": "n", "ipa": "/tæb/", "vi": "thẻ (tab)", "ex": "She opened the timetable in a new tab of the browser.", "ex_vi": "Cô ấy mở thời khoá biểu trong một thẻ mới của trình duyệt."},
+    {"w": "shortcut", "pos": "n", "ipa": "/ˈʃɔːtkʌt/", "vi": "phím tắt; lối tắt", "ex": "The keyboard shortcut for copying the selected text is Ctrl+C.", "ex_vi": "Phím tắt để sao chép phần văn bản đang chọn là Ctrl+C."},
+    {"w": "text box", "pos": "n", "ipa": "/ˈtekst bɒks/", "vi": "ô nhập văn bản", "ex": "Type your name in the text box and click OK.", "ex_vi": "Hãy gõ tên của bạn vào ô nhập văn bản rồi bấm OK."}
+  ],
+  "focus": {
+    "title": "Động từ + tân ngữ + (to) động từ nguyên mẫu",
+    "summary": "Để nói một tính năng cho phép hay giúp người dùng làm gì, tiếng Anh dùng allow, enable, permit với to + V, còn let đi với V không to, và help dùng được cả hai cách.",
+    "sections": [
+      {"heading": "allow, enable, permit + tân ngữ + to V", "body": [
+        {"t": "formula", "text": "S + allow / enable / permit + O + to + V"},
+        {"t": "p", "text": "Ba động từ này đều có nghĩa *cho phép, giúp có thể*. **enable** nhấn mạnh việc tạo ra khả năng; **permit** trang trọng hơn **allow**."},
+        {"t": "example", "en": "The taskbar **allows you to switch** between programs.", "vi": "Thanh tác vụ cho phép bạn chuyển qua lại giữa các chương trình."},
+        {"t": "example", "en": "A scroll bar **enables the user to see** the rest of the page.", "vi": "Thanh cuộn giúp người dùng xem được phần còn lại của trang."},
+        {"t": "example", "en": "The settings **permit administrators to block** some websites.", "vi": "Phần cài đặt cho phép quản trị viên chặn một số trang web."}
+      ]},
+      {"heading": "let và help", "body": [
+        {"t": "formula", "text": "S + let + O + V (không có to)"},
+        {"t": "formula", "text": "S + help + O + V  /  to + V"},
+        {"t": "example", "en": "The Recycle Bin **lets you recover** deleted files.", "vi": "Thùng rác cho phép bạn khôi phục các tệp đã xoá.", "note": "let: thân mật, rất phổ biến khi nói"},
+        {"t": "example", "en": "Icons **help beginners (to) find** programs quickly.", "vi": "Biểu tượng giúp người mới tìm chương trình nhanh chóng.", "note": "help: có to hay không đều đúng"},
+        {"t": "table", "head": ["Động từ", "Mẫu", "Ví dụ"], "rows": [
+          ["allow", "+ O + **to V**", "It allows you **to save** the file."],
+          ["enable", "+ O + **to V**", "It enables you **to save** the file."],
+          ["permit", "+ O + **to V**", "It permits you **to save** the file."],
+          ["let", "+ O + **V**", "It lets you **save** the file."],
+          ["help", "+ O + **V / to V**", "It helps you **(to) save** the file."]
+        ]}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Sai: *It lets you **to** open the file.* Đúng: It lets you **open** the file. Sai: *It allows you **open** the file.* Đúng: It allows you **to open** the file."},
+        {"t": "p", "text": "Các động từ này cần **tân ngữ** (ai được phép) đứng ngay sau. Nếu không muốn nêu người, dùng bị động hoặc V-ing:"},
+        {"t": "list", "items": ["Bị động: Users **are allowed to change** the wallpaper.", "allow / permit + V-ing: The program **allows printing** in colour.", "Không viết: *The program allows to print in colour.*"]},
+        {"t": "tip", "text": "Sau các động từ này là **đại từ tân ngữ**: *lets **me / him / her / us / them***, không dùng *I, he, she, we, they*."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The taskbar allows you ___ between open programs.", "options": ["to switch", "switch", "switching", "switched"], "answer": 0, "explain": "**allow + tân ngữ + to V** → allows you **to switch**. Bỏ *to* là mẫu của *let*, không phải của *allow*."},
+      {"type": "mcq", "q": "A GUI lets users ___ files by dragging them to a folder.", "options": ["to move", "moving", "move", "moved"], "answer": 2, "explain": "**let + tân ngữ + V không to** → lets users **move**. *to move* là lỗi thường gặp nhất với let."},
+      {"type": "mcq", "q": "Icons help beginners ___ programs without typing commands.", "options": ["starting", "start", "started", "for starting"], "answer": 1, "explain": "**help + tân ngữ + V** (hoặc to V): help beginners **start**. Sau help + tân ngữ không dùng V-ing hay *for + V-ing*."},
+      {"type": "mcq", "q": "This dialog box ___ you to choose a printer.", "options": ["lets", "makes", "has", "enables"], "answer": 3, "explain": "Sau chỗ trống là **you to choose** (có *to*), nên cần động từ đi với to V: **enables**. *lets, makes, has* đều đi với V không to."},
+      {"type": "fill", "q": "The search box enables users ___ (find) a file quickly.", "answers": ["to find"], "explain": "**enable + O + to V** → to find."},
+      {"type": "fill", "q": "Keyboard shortcuts let you ___ (work) faster.", "answers": ["work"], "explain": "**let + O + V không to** → work."},
+      {"type": "fill", "q": "A scroll bar permits the user ___ (see) the rest of the document.", "answers": ["to see"], "explain": "**permit + O + to V** → to see."},
+      {"type": "error", "parts": ["The Recycle Bin lets", "you to recover", "files that", "you deleted by mistake."], "answer": 1, "fix": "you recover", "explain": "Sau **let + tân ngữ** là động từ nguyên mẫu không *to*: lets you **recover**."},
+      {"type": "error", "parts": ["Touchscreens", "allow users", "zoom in", "with two fingers."], "answer": 2, "fix": "to zoom in", "explain": "**allow + O + to V**: allow users **to zoom in**."},
+      {"type": "order", "words": ["tabs", "allow", "you", "to", "open", "several", "pages"], "answers": ["Tabs allow you to open several pages."], "explain": "Chủ ngữ *Tabs* + **allow** + tân ngữ *you* + **to open** + *several pages*."}
+    ]
+  },
+  "reading": {
+    "title": "Why we point and click",
+    "text": "Before the 1980s, most people who used a computer had to type commands. To copy a file you needed to remember the exact command, the exact file name and the exact order of the words. One wrong letter, and the computer answered with an error message.\n\nThe graphical user interface, or GUI, changed this. Instead of remembering commands, users could see their choices on the screen. Documents appeared as small pictures called icons, and each program ran in its own window. People moved a pointer with a mouse, opened a menu and chose from a list. Deleting a file meant dragging it to a picture of a bin. Because the screen looked a little like the top of an office desk, it was called the desktop.\n\nThe idea worked for two reasons. First, recognising is easier than remembering: we may forget the name of a command, but we know it when we see it in a menu. Second, good interfaces are consistent. Once you have learned that a dialog box asks for more information, or that the toolbar holds the most common commands, you can guess how a new program works without reading a manual.\n\nA GUI is not always the best tool, however. It needs more memory and processing power than a command line, and it can be slow for experts. That is why professional programs offer a keyboard shortcut for almost every command, and why system administrators still type.\n\nToday the same ideas have moved to phones and tablets. There is no mouse and often no visible menu; we tap, swipe and pinch with our fingers instead. The pictures have changed, but the principle has not: show people what is possible, and let them choose.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to design icons for a mobile app.", "Why graphical interfaces replaced typed commands for most users, and how the idea continues.", "Why the mouse is no longer sold.", "How system administrators learn commands."], "answer": 1, "tag": "gist", "explain": "Bài kể từ thời gõ lệnh, đến lý do giao diện đồ hoạ thành công, hạn chế của nó và việc ý tưởng ấy tiếp tục trên điện thoại, máy tính bảng."},
+      {"type": "mcq", "q": "Why was the screen called the desktop?", "options": ["It was first used on desktop computers only.", "It was invented by an office company.", "It showed a photograph of a desk.", "It looked rather like the top of an office desk."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: Because the screen looked a little like the top of an office desk, it was called the desktop."},
+      {"type": "mcq", "q": "According to the text, why can people guess how a new program works?", "options": ["Because every program comes with a manual.", "Because new programs have fewer commands.", "Because good interfaces are consistent.", "Because experts explain it to them."], "answer": 2, "tag": "detail", "explain": "Đoạn 3: good interfaces are consistent; khi đã biết hộp thoại, thanh công cụ dùng để làm gì thì đoán được chương trình mới mà không cần đọc sách hướng dẫn."},
+      {"type": "mcq", "q": "Which disadvantage of a GUI is mentioned?", "options": ["It uses more memory and processing power than a command line.", "It cannot delete files.", "It only works with a mouse.", "It shows too many error messages."], "answer": 0, "tag": "detail", "explain": "Đoạn 4: It needs more memory and processing power than a command line, and it can be slow for experts."},
+      {"type": "mcq", "q": "In paragraph 3, \"consistent\" is closest in meaning to", "options": ["colourful and modern", "difficult to change", "cheap to produce", "working in the same way everywhere"], "answer": 3, "tag": "vocabulary", "explain": "*consistent* là nhất quán: các thành phần hoạt động theo cùng một cách ở mọi chương trình, nhờ vậy người dùng mới đoán được cách dùng chương trình mới."}
+    ]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "it-20",
+  "order": 20,
+  "kind": "interview",
+  "title": "Interview: The ex-hacker",
+  "title_vi": "Phỏng vấn: Cựu hacker",
+  "summary": "Một người từng là hacker nay làm tư vấn bảo mật kể về cách các vụ tấn công bị phát hiện và ngăn chặn. Bài này học từ vựng về an ninh mạng dưới góc nhìn phòng thủ, các cụm động từ (break into, log on, find out, shut down…) và cách gom từ theo nhóm nghĩa.",
+  "words": [
+    {"w": "hacker", "pos": "n", "ipa": "/ˈhækə/", "vi": "tin tặc, hacker", "ex": "A hacker tried to guess the administrator's password last night.", "ex_vi": "Đêm qua một hacker đã cố đoán mật khẩu của quản trị viên."},
+    {"w": "hack", "pos": "v", "ipa": "/hæk/", "vi": "xâm nhập trái phép (vào hệ thống)", "ex": "It is a crime to hack into a computer system without permission.", "ex_vi": "Xâm nhập vào một hệ thống máy tính khi chưa được phép là phạm tội."},
+    {"w": "white hat", "pos": "n", "ipa": "/ˌwaɪt ˈhæt/", "vi": "hacker mũ trắng (thử tấn công để giúp phòng thủ)", "ex": "The bank hired a white hat to test its online services.", "ex_vi": "Ngân hàng thuê một hacker mũ trắng để kiểm tra các dịch vụ trực tuyến của mình."},
+    {"w": "password manager", "pos": "n", "ipa": "/ˈpɑːswɜːd ˌmænɪdʒə/", "vi": "trình quản lý mật khẩu", "ex": "A password manager creates and stores a different password for every account.", "ex_vi": "Trình quản lý mật khẩu tạo và lưu một mật khẩu khác nhau cho mỗi tài khoản."},
+    {"w": "identity theft", "pos": "n", "ipa": "/aɪˈdentəti θeft/", "vi": "đánh cắp danh tính", "ex": "Shred old bank letters to protect yourself from identity theft.", "ex_vi": "Hãy huỷ thư ngân hàng cũ để tự bảo vệ khỏi nạn đánh cắp danh tính."},
+    {"w": "black hat", "pos": "n", "ipa": "/ˌblæk ˈhæt/", "vi": "hacker mũ đen (xâm nhập với mục đích xấu)", "ex": "A black hat breaks the law, so companies report such attacks to the police.", "ex_vi": "Hacker mũ đen vi phạm pháp luật nên các công ty báo những vụ tấn công như vậy cho cảnh sát."},
+    {"w": "fraud", "pos": "n", "ipa": "/frɔːd/", "vi": "gian lận, lừa đảo (tài chính)", "ex": "The bank blocks a card as soon as it suspects fraud.", "ex_vi": "Ngân hàng khoá thẻ ngay khi nghi ngờ có gian lận."},
+    {"w": "Trojan horse", "pos": "n", "ipa": "/ˌtrəʊdʒən ˈhɔːs/", "vi": "mã độc Trojan (nguỵ trang thành phần mềm vô hại)", "ex": "A Trojan horse looks like a useful program but hides harmful code.", "ex_vi": "Mã độc Trojan trông như một chương trình hữu ích nhưng giấu mã gây hại bên trong."},
+    {"w": "keylogger", "pos": "n", "ipa": "/ˈkiːlɒɡə/", "vi": "phần mềm ghi lại thao tác bàn phím", "ex": "The antivirus scan found a keylogger that was recording everything she typed.", "ex_vi": "Lần quét diệt virus đã phát hiện một keylogger đang ghi lại mọi thứ cô ấy gõ."},
+    {"w": "vulnerability", "pos": "n", "ipa": "/ˌvʌlnərəˈbɪləti/", "vi": "lỗ hổng bảo mật", "ex": "The team reported the vulnerability to the software company immediately.", "ex_vi": "Nhóm đã báo ngay lỗ hổng bảo mật cho công ty phần mềm."},
+    {"w": "security audit", "pos": "n", "ipa": "/sɪˈkjʊərəti ˌɔːdɪt/", "vi": "kiểm tra, đánh giá bảo mật", "ex": "The yearly security audit found three accounts that nobody used any more.", "ex_vi": "Đợt đánh giá bảo mật hằng năm phát hiện ba tài khoản không còn ai dùng."},
+    {"w": "breach", "pos": "n", "ipa": "/briːtʃ/", "vi": "vụ xâm phạm, rò rỉ (dữ liệu)", "ex": "After the data breach, every customer had to choose new login details.", "ex_vi": "Sau vụ rò rỉ dữ liệu, mọi khách hàng phải đặt lại thông tin đăng nhập."},
+    {"w": "penetration test", "pos": "n", "ipa": "/ˌpenɪˈtreɪʃn test/", "vi": "kiểm thử xâm nhập", "ex": "A penetration test showed that the old web server was badly configured.", "ex_vi": "Một đợt kiểm thử xâm nhập cho thấy máy chủ web cũ được cấu hình rất kém."},
+    {"w": "social engineering", "pos": "n", "ipa": "/ˌsəʊʃl ˌendʒɪˈnɪərɪŋ/", "vi": "tấn công phi kỹ thuật (lừa con người để lấy thông tin)", "ex": "Social engineering tricks people instead of attacking the technology itself.", "ex_vi": "Tấn công phi kỹ thuật đánh lừa con người thay vì tấn công chính công nghệ."},
+    {"w": "two-factor authentication", "pos": "n", "ipa": "/ˌtuː ˌfæktər ɔːˌθentɪˈkeɪʃn/", "vi": "xác thực hai yếu tố", "ex": "With two-factor authentication, a stolen code alone is not enough to log in.", "ex_vi": "Với xác thực hai yếu tố, chỉ một mã bị đánh cắp thì chưa đủ để đăng nhập."},
+    {"w": "bug bounty", "pos": "n", "ipa": "/ˈbʌɡ ˌbaʊnti/", "vi": "chương trình thưởng cho người báo lỗ hổng", "ex": "Through its bug bounty, the company pays researchers who report weaknesses responsibly.", "ex_vi": "Qua chương trình bug bounty, công ty trả thưởng cho các nhà nghiên cứu báo cáo điểm yếu một cách có trách nhiệm."},
+    {"w": "unauthorised", "pos": "adj", "ipa": "/ʌnˈɔːθəraɪzd/", "vi": "trái phép, không được cấp quyền", "ex": "The system records every unauthorised attempt to open the file.", "ex_vi": "Hệ thống ghi lại mọi lần cố mở tệp trái phép."},
+    {"w": "intruder", "pos": "n", "ipa": "/ɪnˈtruːdə/", "vi": "kẻ xâm nhập", "ex": "The alarm warned the administrator that an intruder was on the network.", "ex_vi": "Hệ thống cảnh báo đã báo cho quản trị viên biết có kẻ xâm nhập trong mạng."}
+  ],
+  "focus": {
+    "title": "Cụm động từ (phrasal verbs) và nhóm từ theo nghĩa",
+    "summary": "Khi nói về bảo mật, người bản ngữ dùng rất nhiều cụm động từ như break into, log on, find out, shut down; hiểu nghĩa và vị trí tân ngữ của chúng giúp bạn nghe và đọc tin tức an ninh mạng dễ hơn.",
+    "sections": [
+      {"heading": "Cụm động từ là gì?", "body": [
+        {"t": "formula", "text": "động từ + tiểu từ (up, down, into, out, on, away, over…)"},
+        {"t": "p", "text": "Có cụm đoán được nghĩa từ hai từ ghép lại, nhưng nhiều cụm mang **nghĩa riêng** phải học thuộc. Cùng một cụm có thể có cả hai kiểu nghĩa."},
+        {"t": "example", "en": "The engineer **went down** to the server room.", "vi": "Kỹ sư đi xuống phòng máy chủ.", "note": "nghĩa đen: đi xuống"},
+        {"t": "example", "en": "The network **went down** for an hour.", "vi": "Mạng bị sập trong một giờ.", "note": "nghĩa riêng: ngừng hoạt động"},
+        {"t": "tip", "text": "Cụm động từ phổ biến trong lời nói; văn bản trang trọng thường dùng một động từ đơn tương đương: **find out** = discover, **set up** = establish, **work out** = determine."}
+      ]},
+      {"heading": "Các cụm hay gặp khi nói về bảo mật", "body": [
+        {"t": "table", "head": ["Cụm động từ", "Nghĩa", "Từ trang trọng hơn"], "rows": [
+          ["break into / hack into", "đột nhập, xâm nhập trái phép", "penetrate"],
+          ["log on (to)", "đăng nhập", "access"],
+          ["find out", "tìm ra, phát hiện", "discover"],
+          ["shut down", "tắt, ngừng hoạt động", "close"],
+          ["track down", "lần ra dấu vết", "trace"],
+          ["keep ahead (of)", "luôn đi trước", "stay in front of"],
+          ["hand over", "giao nộp, đưa cho", "give"],
+          ["throw away", "vứt đi", "discard"]
+        ]},
+        {"t": "p", "text": "Với cụm **tách được** (shut down, track down, hand over, throw away, find out), tân ngữ là danh từ có thể đứng ở giữa hoặc sau; tân ngữ là **đại từ** thì bắt buộc đứng giữa."},
+        {"t": "example", "en": "They **shut** the server **down**. / They **shut down** the server. / They **shut** it **down**.", "vi": "Họ tắt máy chủ. / Họ tắt nó."},
+        {"t": "warn", "text": "Các cụm có giới từ **into, to, of** không tách: *break into it*, *hack into the system*, *log on to the network*, *keep ahead of them*. Sai: *break the system into*, *shut down it*."}
+      ]},
+      {"heading": "Word study: gom từ theo nhóm nghĩa", "body": [
+        {"t": "p", "text": "Thuật ngữ dễ nhớ hơn nhiều khi được xếp thành **nhóm cùng trường nghĩa** thay vì học rời rạc. Gặp từ mới, hãy tự hỏi: nó thuộc nhóm nào, khác gì các từ cùng nhóm?"},
+        {"t": "table", "head": ["Nhóm", "Từ trong nhóm"], "rows": [
+          ["Phần mềm độc hại", "virus, worm, Trojan horse, keylogger"],
+          ["Hành vi lừa đảo", "fraud, scam, phishing, social engineering, identity theft"],
+          ["Con người", "hacker, intruder, white hat, black hat"],
+          ["Biện pháp phòng thủ", "patch, password manager, security audit, two-factor authentication"]
+        ]},
+        {"t": "tip", "text": "Dạng bài hay gặp là tìm **từ lạc nhóm** (odd one out): xác định điểm chung của ba từ còn lại rồi loại từ không có điểm chung đó."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The administrators ___ the web server for an hour to install a security patch.", "options": ["shut down", "shut into", "broke into", "logged on"], "answer": 0, "explain": "**shut down** = cho ngừng hoạt động. *shut into* không tồn tại; *broke into* là đột nhập; *logged on* cần thêm to và nghĩa là đăng nhập."},
+      {"type": "mcq", "q": "By reading the log files, the security team quickly ___ which account the intruder had used.", "options": ["threw away", "handed over", "found out", "kept ahead"], "answer": 2, "explain": "**found out** = tìm ra, phát hiện (discover). *threw away* là vứt đi, *handed over* là giao nộp, *kept ahead* cần of và nghĩa là đi trước."},
+      {"type": "mcq", "q": "Which word does NOT belong to the group of malicious software?", "options": ["worm", "Trojan horse", "virus", "patch"], "answer": 3, "explain": "worm, Trojan horse và virus đều là phần mềm độc hại; **patch** là bản vá, thuộc nhóm biện pháp phòng thủ."},
+      {"type": "mcq", "q": "Phishing, scams and fraud all belong to the group of ___.", "options": ["security tools", "kinds of deception", "types of hardware", "job titles"], "answer": 1, "explain": "Cả ba đều là hành vi **lừa dối** người khác để lấy tiền hoặc thông tin (kinds of deception), không phải công cụ, phần cứng hay chức danh."},
+      {"type": "fill", "q": "Don't write your password on a note and then throw it ___ in the office bin.", "answers": ["away", "out"], "explain": "**throw away** (hoặc throw out) = vứt đi; đại từ *it* đứng giữa động từ và tiểu từ: throw it away."},
+      {"type": "fill", "q": "You must enter a code from your phone before you can log ___ to the company network.", "answers": ["on", "in"], "explain": "**log on to** (hoặc log in to) = đăng nhập vào một hệ thống."},
+      {"type": "fill", "q": "Defenders update their systems every week to keep ___ of new threats.", "answers": ["ahead"], "explain": "**keep ahead of** = luôn đi trước một bước so với ai/cái gì."},
+      {"type": "error", "parts": ["Someone tried to", "hack on", "the payroll system,", "but the firewall blocked the attempt."], "answer": 1, "fix": "hack into", "explain": "Xâm nhập *vào* một hệ thống dùng giới từ into: **hack into** the payroll system."},
+      {"type": "error", "parts": ["The server was infected,", "so the engineer", "shut down it", "immediately."], "answer": 2, "fix": "shut it down", "explain": "Với cụm động từ tách được, tân ngữ là đại từ phải đứng giữa: **shut it down**."},
+      {"type": "order", "words": ["tracked", "the", "intruder", "police", "down", "the"], "answers": ["The police tracked down the intruder.", "The police tracked the intruder down."], "explain": "**track down** là cụm tách được: tân ngữ danh từ *the intruder* đứng sau down hoặc đứng giữa đều đúng."}
+    ]
+  },
+  "reading": {
+    "title": "From breaking in to keeping others out",
+    "text": "Daniel Voss was sixteen when he hacked into his school's network. He did not steal anything. He only wanted to find out whether he could do it. Two days later the head teacher called him in: the server had recorded every step he had taken. 'That was my first lesson,' he says. 'Systems keep logs, and an intruder always leaves traces.'\n\nToday Daniel works as a white hat for Northgate Security. Companies pay his team to carry out a penetration test, which is a planned attack with written permission. The team looks for each vulnerability before a criminal does, and then writes a report explaining how to fix it.\n\nAccording to Daniel, films give the wrong picture of his job. Very few attacks depend on brilliant code. 'Most breaches start with a person, not a machine,' he explains. A phishing email asks an employee to confirm a password, or a caller pretends to be from the help desk. This kind of social engineering works because people want to be helpful.\n\nHis advice to companies is simple. Install every security patch as soon as it appears, because attackers study the same updates to see what was repaired. Turn on two-factor authentication so that a stolen password is useless on its own. Above all, train staff to stop and check before they click a link or hand over any details.\n\nDoes he miss his old hobby? Daniel laughs. He points out that young people who are curious about security now have legal choices, such as competitions and programmes in which companies reward anyone who reports a weakness. 'Breaking in was never the clever part,' he says. 'Keeping other people out is much harder, and much more interesting.'",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why schools should not teach programming.", "How films describe computer crime.", "A former teenage hacker who now helps companies defend their systems.", "The history of a famous security company."], "answer": 2, "tag": "gist", "explain": "Bài kể Daniel từng xâm nhập mạng của trường, nay làm white hat cho Northgate Security và đưa lời khuyên phòng thủ cho các công ty."},
+      {"type": "mcq", "q": "How did the school discover what Daniel had done?", "options": ["The server had recorded his actions.", "A friend told the head teacher.", "He had stolen some files.", "He confessed two days later."], "answer": 0, "tag": "detail", "explain": "Đoạn 1: the server had recorded every step he had taken; bài cũng nói rõ cậu không lấy cắp gì."},
+      {"type": "mcq", "q": "According to the text, what is a penetration test?", "options": ["A program that removes worms from a network.", "An exam for new security staff.", "A report about stolen passwords.", "A planned attack carried out with written permission."], "answer": 3, "tag": "detail", "explain": "Đoạn 2 định nghĩa: a penetration test, which is a planned attack with written permission."},
+      {"type": "mcq", "q": "In paragraph 1, the word 'traces' is closest in meaning to ___.", "options": ["passwords that are easy to guess", "signs that show what someone has done", "messages sent to the head teacher", "programs that protect a server"], "answer": 1, "tag": "vocabulary", "explain": "Máy chủ ghi lại từng bước của Daniel, nên *traces* là dấu vết cho thấy ai đó đã làm gì (signs that show what someone has done)."},
+      {"type": "mcq", "q": "Why does Daniel say patches should be installed quickly?", "options": ["Because old patches slow the computer down.", "Because patches are free for only a short time.", "Because attackers examine updates to learn what weakness was fixed.", "Because employees forget their passwords after an update."], "answer": 2, "tag": "detail", "explain": "Đoạn 4: attackers study the same updates to see what was repaired, nên máy chưa vá sẽ thành mục tiêu."}
+    ]
+  }
+}

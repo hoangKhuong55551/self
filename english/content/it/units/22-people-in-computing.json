@@ -1,0 +1,82 @@
+{
+  "id": "it-22",
+  "order": 22,
+  "kind": "unit",
+  "title": "People in Computing",
+  "title_vi": "Những người làm nghề máy tính",
+  "summary": "Ngành CNTT có nhiều vị trí rất khác nhau, từ hỗ trợ kỹ thuật, lập trình đến quản lý. Bài này học tên các nghề, từ nói về bằng cấp và kinh nghiệm, và cách diễn đạt yêu cầu công việc với need to, have to, must, be essential/critical.",
+  "words": [
+    {"w": "network administrator", "pos": "n", "ipa": "/ˈnetwɜːk ədˌmɪnɪstreɪtə/", "vi": "quản trị viên mạng", "ex": "The network administrator gives new employees their accounts and access rights.", "ex_vi": "Quản trị viên mạng cấp tài khoản và quyền truy cập cho nhân viên mới."},
+    {"w": "help desk", "pos": "n", "ipa": "/ˈhelp desk/", "vi": "bộ phận hỗ trợ người dùng", "ex": "Call the help desk if you cannot connect to the printer.", "ex_vi": "Hãy gọi bộ phận hỗ trợ nếu bạn không kết nối được với máy in."},
+    {"w": "software tester", "pos": "n", "ipa": "/ˈsɒftweə ˌtestə/", "vi": "kiểm thử viên phần mềm", "ex": "A software tester tries to find bugs before the customers do.", "ex_vi": "Kiểm thử viên phần mềm cố tìm ra lỗi trước khi khách hàng gặp phải."},
+    {"w": "applications programmer", "pos": "n", "ipa": "/ˌæplɪˈkeɪʃnz ˌprəʊɡræmə/", "vi": "lập trình viên ứng dụng", "ex": "An applications programmer writes software such as payroll or booking systems.", "ex_vi": "Lập trình viên ứng dụng viết các phần mềm như hệ thống tính lương hay đặt chỗ."},
+    {"w": "systems programmer", "pos": "n", "ipa": "/ˈsɪstəmz ˌprəʊɡræmə/", "vi": "lập trình viên hệ thống", "ex": "A systems programmer works on operating systems and device drivers.", "ex_vi": "Lập trình viên hệ thống làm việc với hệ điều hành và trình điều khiển thiết bị."},
+    {"w": "security specialist", "pos": "n", "ipa": "/sɪˈkjʊərəti ˌspeʃəlɪst/", "vi": "chuyên viên bảo mật", "ex": "The security specialist tests the network for weak points every month.", "ex_vi": "Chuyên viên bảo mật kiểm tra các điểm yếu của mạng hằng tháng."},
+    {"w": "IT manager", "pos": "n", "ipa": "/ˌaɪ ˈtiː ˌmænɪdʒə/", "vi": "trưởng phòng CNTT", "ex": "The IT manager decides how the department spends its budget.", "ex_vi": "Trưởng phòng CNTT quyết định phòng chi tiêu ngân sách như thế nào."},
+    {"w": "hardware engineer", "pos": "n", "ipa": "/ˈhɑːdweər ˌendʒɪˈnɪə/", "vi": "kỹ sư phần cứng", "ex": "A hardware engineer designed the cooling system for the new tablet.", "ex_vi": "Một kỹ sư phần cứng đã thiết kế hệ thống tản nhiệt cho chiếc máy tính bảng mới."},
+    {"w": "database administrator", "pos": "n", "ipa": "/ˈdeɪtəbeɪs ədˌmɪnɪstreɪtə/", "vi": "quản trị viên cơ sở dữ liệu", "ex": "The database administrator makes a backup of the customer records every night.", "ex_vi": "Quản trị viên cơ sở dữ liệu sao lưu hồ sơ khách hàng mỗi đêm."},
+    {"w": "project manager", "pos": "n", "ipa": "/ˈprɒdʒekt ˌmænɪdʒə/", "vi": "quản lý dự án", "ex": "The project manager makes sure the team finishes on time.", "ex_vi": "Quản lý dự án bảo đảm cả nhóm hoàn thành đúng hạn."},
+    {"w": "consultant", "pos": "n", "ipa": "/kənˈsʌltənt/", "vi": "chuyên gia tư vấn", "ex": "The firm hired a consultant to advise on moving its data to the cloud.", "ex_vi": "Công ty thuê một chuyên gia tư vấn về việc chuyển dữ liệu lên đám mây."},
+    {"w": "contractor", "pos": "n", "ipa": "/kənˈtræktə/", "vi": "người làm theo hợp đồng ngắn hạn", "ex": "A contractor joined the team for three months to finish the database.", "ex_vi": "Một người làm hợp đồng tham gia nhóm trong ba tháng để hoàn thành cơ sở dữ liệu."},
+    {"w": "freelance", "pos": "adj", "ipa": "/ˈfriːlɑːns/", "vi": "(làm việc) tự do", "ex": "She left her job to become a freelance web developer.", "ex_vi": "Cô ấy nghỉ việc để trở thành lập trình viên web tự do."},
+    {"w": "qualification", "pos": "n", "ipa": "/ˌkwɒlɪfɪˈkeɪʃn/", "vi": "bằng cấp, trình độ chuyên môn", "ex": "A degree is a useful qualification, but employers also want experience.", "ex_vi": "Bằng đại học là một bằng cấp hữu ích, nhưng nhà tuyển dụng còn muốn kinh nghiệm."},
+    {"w": "certification", "pos": "n", "ipa": "/ˌsɜːtɪfɪˈkeɪʃn/", "vi": "chứng chỉ nghề", "ex": "He passed the exam and gained a certification in network administration.", "ex_vi": "Anh ấy thi đỗ và lấy được chứng chỉ quản trị mạng."},
+    {"w": "track record", "pos": "n", "ipa": "/ˈtræk ˌrekɔːd/", "vi": "thành tích đã được chứng minh", "ex": "Employers look for a programmer with a good track record.", "ex_vi": "Nhà tuyển dụng tìm lập trình viên có thành tích tốt đã được chứng minh."},
+    {"w": "expertise", "pos": "n", "ipa": "/ˌekspɜːˈtiːz/", "vi": "chuyên môn sâu", "ex": "Her expertise in databases makes her very valuable to the company.", "ex_vi": "Chuyên môn sâu về cơ sở dữ liệu khiến cô ấy rất có giá trị với công ty."},
+    {"w": "analytical", "pos": "adj", "ipa": "/ˌænəˈlɪtɪkl/", "vi": "có óc phân tích", "ex": "Good programmers have an analytical mind and a lot of patience.", "ex_vi": "Lập trình viên giỏi có óc phân tích và rất kiên nhẫn."}
+  ],
+  "focus": {
+    "title": "Diễn đạt yêu cầu: need to, have to, must, be essential/critical",
+    "summary": "Tin tuyển dụng và mô tả công việc dùng need to, have to, must và be essential/critical để nói điều bắt buộc, don't need to / don't have to để nói điều không bắt buộc, còn mustn't là điều cấm.",
+    "sections": [
+      {"heading": "Điều bắt buộc phải có", "body": [
+        {"t": "table", "head": ["Cấu trúc", "Ví dụ"], "rows": [
+          ["need to + V", "You **need to** understand how networks work."],
+          ["have to + V", "IT managers **have to** plan the budget."],
+          ["must + V", "You **must** be able to work in a team."],
+          ["must have + V3", "Applicants **must have worked** in support for two years."],
+          ["N + be + essential / critical", "Experience with Linux **is essential**."]
+        ]},
+        {"t": "p", "text": "**must have + V3** nói về kinh nghiệm phải có sẵn trước khi nhận việc. **essential** và **critical** là tính từ, đứng sau *be*; cũng có thể viết *It is essential to + V*."},
+        {"t": "example", "en": "For this post, good communication skills **are critical**.", "vi": "Với vị trí này, kỹ năng giao tiếp tốt là tối quan trọng."},
+        {"t": "warn", "text": "Sau **must** là động từ nguyên mẫu không *to*. Sai: *You must to know SQL.* Đúng: You **must know** SQL. Ngôi thứ ba: She **needs to** / **has to** know SQL."}
+      ]},
+      {"heading": "Điều không bắt buộc", "body": [
+        {"t": "formula", "text": "don't / doesn't need to + V   =   needn't + V   =   don't / doesn't have to + V"},
+        {"t": "example", "en": "You **don't need to** have a degree in computing.", "vi": "Bạn không cần phải có bằng đại học ngành máy tính."},
+        {"t": "example", "en": "A webmaster **doesn't have to** be an expert programmer.", "vi": "Quản trị viên website không nhất thiết phải là lập trình viên giỏi."},
+        {"t": "warn", "text": "**needn't** là động từ khuyết thiếu nên không có *to* theo sau. Sai: *You needn't to apply online.* Đúng: You **needn't apply** online."}
+      ]},
+      {"heading": "mustn't khác hẳn don't have to", "body": [
+        {"t": "table", "head": ["", "Nghĩa", "Ví dụ"], "rows": [
+          ["mustn't", "cấm, không được làm", "You **mustn't** share customers' data."],
+          ["don't have to", "không bắt buộc, làm hay không tuỳ", "You **don't have to** wear a suit."]
+        ]},
+        {"t": "tip", "text": "Dịch thử sang tiếng Việt: *không được* → mustn't; *không cần* → don't have to / don't need to / needn't."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "A help-desk technician ___ be patient with users who are upset.", "options": ["must", "must to", "needs", "has"], "answer": 0, "explain": "Sau chỗ trống là động từ nguyên mẫu *be* nên chỉ **must** đúng; *must to* sai, còn *needs* và *has* thiếu to."},
+      {"type": "mcq", "q": "You ___ have a degree for this job; practical experience is enough.", "options": ["mustn't", "don't need to", "needn't to", "haven't to"], "answer": 1, "explain": "Kinh nghiệm là đủ, tức bằng cấp không bắt buộc: **don't need to**. *mustn't* là cấm; *needn't to* và *haven't to* sai cấu trúc."},
+      {"type": "mcq", "q": "You ___ install unlicensed software on company computers. It is against the rules.", "options": ["don't have to", "needn't", "mustn't", "don't need to"], "answer": 2, "explain": "*against the rules* cho biết đây là điều cấm nên dùng **mustn't**; ba lựa chọn còn lại chỉ có nghĩa là không cần."},
+      {"type": "mcq", "q": "Experience with cloud platforms ___ for the post of systems engineer.", "options": ["must", "has to", "needs to", "is essential"], "answer": 3, "explain": "Sau chỗ trống không có động từ nguyên mẫu nên *must, has to, needs to* đều thiếu; cấu trúc đúng là N + **is essential** + for…"},
+      {"type": "fill", "q": "A project manager ___ (have to) deal with tight deadlines every week.", "answers": ["has to"], "explain": "Chủ ngữ số ít *a project manager* → **has to** + V."},
+      {"type": "fill", "q": "Applicants must ___ (work) in technical support for at least two years.", "answers": ["have worked"], "explain": "Kinh nghiệm phải có sẵn trước khi ứng tuyển: must + **have + V3** → must have worked."},
+      {"type": "fill", "q": "You ___ (not / need) know every programming language to be a good webmaster.", "answers": ["don't need to", "do not need to", "needn't", "need not"], "explain": "Điều không bắt buộc: **don't need to know** hoặc **needn't know** (needn't không có to)."},
+      {"type": "error", "parts": ["Good communication skills", "are", "critically", "for anyone who leads a team."], "answer": 2, "fix": "critical", "explain": "Sau *be* cần tính từ chứ không phải trạng từ: are **critical**."},
+      {"type": "error", "parts": ["You needn't", "to be", "an expert in everything,", "but you must keep learning."], "answer": 1, "fix": "be", "explain": "**needn't** là động từ khuyết thiếu, theo sau là nguyên mẫu không to: You needn't **be** an expert."},
+      {"type": "order", "words": ["have", "you", "programmer", "to", "a", "be", "do", "not"], "answers": ["You do not have to be a programmer."], "explain": "Phủ định của have to dùng trợ động từ do: You **do not have to** be a programmer (không bắt buộc)."}
+    ]
+  },
+  "reading": {
+    "title": "Three jobs in one IT department",
+    "text": "Harlow Logistics moves parcels across the country, and its IT department keeps the business running. Three members of staff describe what their jobs really involve.\n\nMarta works on the help desk. When a driver's handheld scanner stops working or a manager cannot log in, she is the first person they call. 'You need to troubleshoot quickly, but you also have to listen,' she says. 'People are often stressed when they phone.' Marta has no degree. She began in technical support after a one-year college course and has since gained a certification in networking.\n\nAnil is an applications programmer. He writes and improves the software that plans delivery routes. For his job, a logical, analytical mind is essential, and so is patience, because a single change may take days of testing. Anil studied computer science, but he believes his track record mattered more than his qualifications: at the interview he showed a route-planning app he had built in his free time.\n\nSofia, the IT manager, started as a programmer too. Now she spends most of her day in meetings. She has to control the budget, choose suppliers and decide when to bring in a contractor for a short project. Technical expertise still helps, she says, but the skills she uses most are explaining and persuading.\n\nAll three give the same advice to newcomers. Technology changes so fast that nobody can know everything, so the willingness to keep learning is critical. And, as Marta points out, every job in computing is finally about people: the ones who use the systems, and the ones you build them with.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main idea of the text?", "options": ["Programmers earn more than help-desk staff.", "A degree is the only way into an IT career.", "Logistics companies need large IT departments.", "IT jobs demand different skills, but all of them require people to keep learning."], "answer": 3, "tag": "gist", "explain": "Ba người làm ba việc với yêu cầu khác nhau, và đoạn cuối nêu lời khuyên chung: the willingness to keep learning is critical."},
+      {"type": "mcq", "q": "How did Marta get into her job?", "options": ["She studied computer science at university.", "She took a one-year college course and started in technical support.", "She was a driver who learned to repair scanners.", "She worked as a contractor on a short project."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: Marta has no degree. She began in technical support after a one-year college course."},
+      {"type": "mcq", "q": "What does Anil think helped him most at his interview?", "options": ["An app he had made himself.", "His computer science degree.", "His networking certification.", "His patience during testing."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: anh tin track record quan trọng hơn bằng cấp, vì tại buổi phỏng vấn anh đưa ra ứng dụng lập lộ trình tự viết lúc rảnh."},
+      {"type": "mcq", "q": "What does Sofia's work mainly consist of now?", "options": ["Writing route-planning software.", "Answering calls from drivers.", "Managing money, suppliers and staffing decisions.", "Testing changes made by programmers."], "answer": 2, "tag": "detail", "explain": "Đoạn 4: She has to control the budget, choose suppliers and decide when to bring in a contractor; phần lớn thời gian là họp."},
+      {"type": "mcq", "q": "In paragraph 3, 'track record' is closest in meaning to ___.", "options": ["a list of exam results", "the speed at which someone works", "past achievements that prove someone's ability", "a file that stores delivery routes"], "answer": 2, "tag": "vocabulary", "explain": "Anil đối chiếu track record với qualifications và minh hoạ bằng ứng dụng đã làm được: đó là thành tích trong quá khứ chứng minh năng lực."}
+    ]
+  }
+}

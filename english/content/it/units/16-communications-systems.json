@@ -1,0 +1,82 @@
+{
+  "id": "it-16",
+  "order": 16,
+  "kind": "unit",
+  "title": "Communications Systems",
+  "title_vi": "Hệ thống truyền thông",
+  "summary": "Điện thoại di động, cuộc gọi qua Internet, hội nghị truyền hình và mạng không dây đã thay đổi cách con người liên lạc. Bài này học các thuật ngữ viễn thông thông dụng và cách nêu dự đoán với mức độ chắc chắn khác nhau: will certainly, probably, is likely to, may, might, unlikely.",
+  "words": [
+    {"w": "VoIP", "pos": "n", "ipa": "/vɔɪp/", "vi": "thoại qua Internet (VoIP)", "ex": "The company uses VoIP to make cheap international calls.", "ex_vi": "Công ty dùng VoIP để gọi quốc tế với giá rẻ."},
+    {"w": "broadband", "pos": "n", "ipa": "/ˈbrɔːdbænd/", "vi": "băng thông rộng", "ex": "Fast broadband has finally reached the villages in the mountains.", "ex_vi": "Băng thông rộng tốc độ cao cuối cùng đã về đến các ngôi làng trên núi."},
+    {"w": "bandwidth", "pos": "n", "ipa": "/ˈbændwɪdθ/", "vi": "băng thông", "ex": "Video calls need more bandwidth than voice calls.", "ex_vi": "Cuộc gọi video cần nhiều băng thông hơn cuộc gọi thoại."},
+    {"w": "wireless", "pos": "adj", "ipa": "/ˈwaɪələs/", "vi": "không dây", "ex": "The office replaced its cables with a wireless network.", "ex_vi": "Văn phòng đã thay hệ thống cáp bằng một mạng không dây."},
+    {"w": "Bluetooth", "pos": "n", "ipa": "/ˈbluːtuːθ/", "vi": "Bluetooth (kết nối không dây tầm ngắn)", "ex": "My headphones connect to the laptop by Bluetooth.", "ex_vi": "Tai nghe của tôi kết nối với máy tính xách tay qua Bluetooth."},
+    {"w": "tethering", "pos": "n", "ipa": "/ˈteðərɪŋ/", "vi": "chia sẻ kết nối mạng từ điện thoại (tethering)", "ex": "Tethering lets a laptop go online through the phone's mobile connection.", "ex_vi": "Tethering cho phép máy tính xách tay vào mạng qua kết nối di động của điện thoại."},
+    {"w": "handset", "pos": "n", "ipa": "/ˈhændset/", "vi": "máy điện thoại (cầm tay)", "ex": "The new handset has a larger screen and a better camera.", "ex_vi": "Chiếc điện thoại mới có màn hình lớn hơn và camera tốt hơn."},
+    {"w": "SIM card", "pos": "n", "ipa": "/ˈsɪm kɑːd/", "vi": "thẻ SIM", "ex": "Buy a local SIM card when you arrive at the airport.", "ex_vi": "Hãy mua một thẻ SIM nội địa khi bạn đến sân bay."},
+    {"w": "text message", "pos": "n", "ipa": "/ˈtekst ˌmesɪdʒ/", "vi": "tin nhắn văn bản", "ex": "The bank sends a text message every time I pay by card.", "ex_vi": "Ngân hàng gửi một tin nhắn văn bản mỗi lần tôi thanh toán bằng thẻ."},
+    {"w": "landline", "pos": "n", "ipa": "/ˈlændlaɪn/", "vi": "điện thoại cố định", "ex": "Many families have cancelled their landline and use only mobiles.", "ex_vi": "Nhiều gia đình đã cắt điện thoại cố định và chỉ dùng di động."},
+    {"w": "voicemail", "pos": "n", "ipa": "/ˈvɔɪsmeɪl/", "vi": "hộp thư thoại", "ex": "Nobody answered, so I left a short voicemail.", "ex_vi": "Không ai nghe máy nên tôi để lại một lời nhắn ngắn trong hộp thư thoại."},
+    {"w": "videoconferencing", "pos": "n", "ipa": "/ˈvɪdiəʊˌkɒnfərənsɪŋ/", "vi": "hội nghị truyền hình", "ex": "Videoconferencing lets the two offices hold meetings without travelling.", "ex_vi": "Hội nghị truyền hình giúp hai văn phòng họp với nhau mà không phải đi lại."},
+    {"w": "signal", "pos": "n", "ipa": "/ˈsɪɡnəl/", "vi": "tín hiệu", "ex": "The signal is very weak inside the lift.", "ex_vi": "Tín hiệu rất yếu khi ở trong thang máy."},
+    {"w": "coverage", "pos": "n", "ipa": "/ˈkʌvərɪdʒ/", "vi": "vùng phủ sóng", "ex": "Mobile coverage is poor on the northern side of the island.", "ex_vi": "Vùng phủ sóng di động ở phía bắc hòn đảo rất kém."},
+    {"w": "roaming", "pos": "n", "ipa": "/ˈrəʊmɪŋ/", "vi": "chuyển vùng quốc tế", "ex": "Turn off roaming abroad to avoid a large phone bill.", "ex_vi": "Hãy tắt chuyển vùng khi ở nước ngoài để tránh hoá đơn điện thoại lớn."},
+    {"w": "satellite", "pos": "n", "ipa": "/ˈsætəlaɪt/", "vi": "vệ tinh", "ex": "Ships at sea connect to the internet through a satellite.", "ex_vi": "Tàu trên biển kết nối Internet thông qua một vệ tinh."},
+    {"w": "GPS", "pos": "n", "ipa": "/ˌdʒiː piː ˈes/", "vi": "hệ thống định vị toàn cầu", "ex": "The delivery app uses GPS to show where the driver is.", "ex_vi": "Ứng dụng giao hàng dùng GPS để hiển thị vị trí của tài xế."},
+    {"w": "base station", "pos": "n", "ipa": "/ˈbeɪs ˌsteɪʃn/", "vi": "trạm gốc, trạm thu phát sóng", "ex": "Each base station serves the mobile phones in one small area.", "ex_vi": "Mỗi trạm gốc phục vụ các điện thoại di động trong một khu vực nhỏ."}
+  ],
+  "focus": {
+    "title": "Dự đoán và mức độ chắc chắn",
+    "summary": "Khi dự đoán về công nghệ, người nói dùng động từ khuyết thiếu, trạng từ hoặc tính từ để cho biết mình chắc đến đâu: từ will certainly (chắc chắn) đến might, possibly (chỉ là có thể).",
+    "sections": [
+      {"heading": "Thang độ chắc chắn", "body": [
+        {"t": "table", "head": ["Mức độ", "Động từ", "Trạng từ", "Tính từ"], "rows": [
+          ["Chắc chắn", "will / will not (won't)", "certainly, definitely", "certain"],
+          ["Khả năng cao", "–", "probably", "likely, probable"],
+          ["Có thể", "may, might, could", "possibly, perhaps", "possible"],
+          ["Khó xảy ra", "–", "probably not", "unlikely"]
+        ]},
+        {"t": "example", "en": "5G **will** replace 4G in most cities.", "vi": "5G sẽ thay thế 4G ở hầu hết các thành phố.", "note": "người nói chắc chắn"},
+        {"t": "example", "en": "Satellite internet **might** become cheaper than fibre.", "vi": "Internet vệ tinh có thể sẽ rẻ hơn cáp quang.", "note": "chỉ là một khả năng"},
+        {"t": "tip", "text": "**may, might, could** gần nghĩa nhau khi dự đoán; *might* và *could* thường nghe kém chắc hơn *may* một chút. Sau cả ba đều là động từ nguyên mẫu không to."}
+      ]},
+      {"heading": "Vị trí của trạng từ", "body": [
+        {"t": "formula", "text": "will + certainly / probably / possibly + V   |   certainly / probably + won't + V"},
+        {"t": "p", "text": "Trong câu khẳng định, trạng từ đứng **sau will**, trước động từ chính. Trong câu phủ định, trạng từ đứng **trước won't**."},
+        {"t": "example", "en": "Handsets **will probably** get thinner.", "vi": "Điện thoại có lẽ sẽ mỏng hơn."},
+        {"t": "example", "en": "Desk phones **probably won't** disappear completely.", "vi": "Điện thoại bàn có lẽ sẽ không biến mất hoàn toàn."},
+        {"t": "warn", "text": "Sai: *It will use probably VoIP.* / *It won't probably work.* Đúng: It **will probably use** VoIP. / It **probably won't** work."}
+      ]},
+      {"heading": "Cấu trúc với tính từ", "body": [
+        {"t": "formula", "text": "It is + certain / likely / unlikely / probable / possible + (that) + S + will + V"},
+        {"t": "formula", "text": "S + is / are + certain / likely / unlikely + to + V"},
+        {"t": "example", "en": "**It is likely that** most calls **will** be made over the internet.", "vi": "Nhiều khả năng phần lớn cuộc gọi sẽ được thực hiện qua Internet."},
+        {"t": "example", "en": "Roaming charges **are unlikely to** rise again.", "vi": "Cước chuyển vùng khó có khả năng tăng trở lại."},
+        {"t": "warn", "text": "Cấu trúc *S + be + … + to V* chỉ dùng với **certain, likely, unlikely**. Không nói *Prices are probable to fall* hay *It is possible to fall* với nghĩa dự đoán; hãy nói **It is probable / possible that prices will fall**."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Fibre broadband ___ replace the old copper lines here; the engineers have already started work in every street.", "options": ["will certainly", "might", "is unlikely to", "possibly"], "answer": 0, "explain": "Công việc đã bắt đầu ở mọi con phố nên người nói rất chắc: **will certainly**. *might* quá yếu, *is unlikely to* ngược nghĩa, còn *possibly* một mình không thể đứng trước động từ thay cho will."},
+      {"type": "mcq", "q": "Printed phone books are ___ to come back; almost nobody uses them now.", "options": ["likely", "probable", "unlikely", "possibly"], "answer": 2, "explain": "Vế sau cho thấy việc này khó xảy ra nên dùng **unlikely to**. *likely* ngược nghĩa; *probable* và *possibly* không dùng trong cấu trúc *be … to V*."},
+      {"type": "mcq", "q": "The new network ___ be ready before June; there are still too many problems.", "options": ["won't probably", "probably won't", "probably not will", "will not probable"], "answer": 1, "explain": "Trong câu phủ định, trạng từ đứng **trước won't**: probably won't be. Ba phương án còn lại sai trật tự hoặc dùng tính từ *probable* thay cho trạng từ."},
+      {"type": "mcq", "q": "In which sentence is the speaker LEAST certain?", "options": ["Video calls will replace voice calls.", "Video calls will certainly replace voice calls.", "It is likely that video calls will replace voice calls.", "Video calls might replace voice calls."], "answer": 3, "explain": "**might** chỉ một khả năng, kém chắc hơn *It is likely that*, và kém xa *will* / *will certainly*."},
+      {"type": "fill", "q": "Handsets are likely ___ (become) even lighter in the next few years.", "answers": ["to become"], "explain": "Cấu trúc **be likely + to V**: are likely to become."},
+      {"type": "fill", "q": "Satellite internet will ___ (probable) get cheaper as more companies enter the market.", "answers": ["probably"], "explain": "Đứng giữa *will* và động từ phải là **trạng từ**: will probably get."},
+      {"type": "fill", "q": "It is ___ (possibly) that roaming charges will disappear completely.", "answers": ["possible"], "explain": "Sau *It is* cần **tính từ**: It is possible that…"},
+      {"type": "error", "parts": ["Most people", "will use probably", "VoIP for", "international calls."], "answer": 1, "fix": "will probably use", "explain": "Trạng từ đứng giữa will và động từ chính: will probably use."},
+      {"type": "error", "parts": ["It is likely", "to", "wireless charging", "will become standard."], "answer": 1, "fix": "that", "explain": "Sau *It is likely* là mệnh đề **that + S + will + V**. Chỉ dùng *to V* khi chủ ngữ thật (không phải *It* giả) đứng đầu câu: Wireless charging is likely to become standard."},
+      {"type": "order", "words": ["are", "text", "messages", "to", "unlikely", "disappear"], "answers": ["Text messages are unlikely to disappear."], "explain": "S + **are unlikely to** + V: Text messages are unlikely to disappear."}
+    ]
+  },
+  "reading": {
+    "title": "Calls without a phone line",
+    "text": "Ten years ago, the offices of Lindqvist Travel had a desk phone on every table and a thick cable running to each one. Today the desk phones have gone. Staff make calls through an app on their laptops or mobiles, using VoIP, a technology that transmits voices over the internet as data.\n\nThe change saved money at once. Calls between the company's three branches are free, and an international call costs a fraction of the old price. It also made the staff more flexible. An agent working from home answers the same number as a colleague in the office, and customers cannot tell the difference. If nobody is free, the system records a voicemail and emails it to the team.\n\nThere are weaknesses, however. VoIP needs a fast, stable broadband connection. When bandwidth is low, voices break up or arrive late, and during a power cut the service stops completely unless the router has a battery. For this reason the company keeps two mobile handsets with ordinary SIM cards for emergencies.\n\nVideoconferencing has changed the business even more. Agents now show customers hotel rooms and maps on a shared screen instead of posting brochures. Meetings with partners abroad, which once meant two days of travel, take forty minutes.\n\nWhat comes next? The manager, Elsa Lindqvist, believes that better 5G coverage will certainly improve call quality outside the big cities, and that most customers will probably prefer instant messaging to phone calls within a few years. She is less sure about satellite links for remote areas: they might become cheap enough for a small firm, but she is not planning for it yet.",
+    "questions": [
+      {"type": "mcq", "q": "Which sentence best summarises the text?", "options": ["A travel company explains why it has stopped using the internet for calls.", "Mobile phones are more reliable than any other way of communicating.", "A company describes the benefits and limits of internet-based communication and what it expects next.", "Videoconferencing is too expensive for small firms."], "answer": 2, "tag": "gist", "explain": "Bài lần lượt nêu lợi ích của VoIP (đoạn 2), điểm yếu (đoạn 3), hội nghị truyền hình (đoạn 4) và các dự đoán của người quản lý (đoạn 5)."},
+      {"type": "mcq", "q": "What happens when no agent is free to answer a call?", "options": ["The system records a voicemail and sends it to the team by email.", "The call is passed to a branch in another country.", "The customer receives a text message.", "The call is answered by one of the emergency handsets."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: If nobody is free, the system records a voicemail and emails it to the team."},
+      {"type": "mcq", "q": "Why does the company keep two mobile handsets with ordinary SIM cards?", "options": ["Because customers prefer to call mobile numbers.", "Because international calls are cheaper on mobiles.", "Because agents who work from home need them.", "Because the VoIP service can fail when the connection or the power goes down."], "answer": 3, "tag": "detail", "explain": "Đoạn 3 nêu VoIP phụ thuộc đường truyền và ngừng hẳn khi mất điện, rồi viết: *For this reason the company keeps two mobile handsets … for emergencies.*"},
+      {"type": "mcq", "q": "How has videoconferencing affected meetings with partners abroad?", "options": ["They now happen only twice a year.", "They no longer require two days of travel.", "They have been replaced by printed brochures.", "They take longer than before."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: Meetings with partners abroad, which once meant two days of travel, take forty minutes."},
+      {"type": "mcq", "q": "Which development is Elsa Lindqvist least certain about?", "options": ["Better call quality outside big cities.", "Customers choosing instant messaging over phone calls.", "Affordable satellite links for small firms.", "The end of desk phones in her offices."], "answer": 2, "tag": "inference", "explain": "Bà dùng *will certainly* cho chất lượng cuộc gọi, *will probably* cho nhắn tin tức thời, còn với vệ tinh thì *She is less sure … they might become cheap enough*: đây là dự đoán kém chắc nhất."}
+    ]
+  }
+}

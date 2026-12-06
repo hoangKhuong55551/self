@@ -1,0 +1,82 @@
+{
+  "id": "it-15",
+  "order": 15,
+  "kind": "interview",
+  "title": "Interview: Webpage Creator",
+  "title_vi": "Phỏng vấn: Người tự làm trang web",
+  "summary": "Một người không chuyên kể lại cách tự dựng, đưa lên mạng và quảng bá trang web của mình. Bài này học các từ về tên miền, hosting, công cụ tìm kiếm, luyện cách dùng would và cách định nghĩa thuật ngữ, ghép từ thành cụm.",
+  "words": [
+    {"w": "web page", "pos": "n", "ipa": "/ˈweb peɪdʒ/", "vi": "trang web (một trang đơn)", "ex": "Each web page on her site describes a different walking route.", "ex_vi": "Mỗi trang web trên site của cô ấy mô tả một tuyến đi bộ khác nhau."},
+    {"w": "website builder", "pos": "n", "ipa": "/ˈwebsaɪt ˌbɪldə/", "vi": "công cụ tạo website", "ex": "With a website builder, you can make pages without writing any code.", "ex_vi": "Với công cụ tạo website, bạn có thể làm các trang mà không cần viết dòng mã nào."},
+    {"w": "hosting", "pos": "n", "ipa": "/ˈhəʊstɪŋ/", "vi": "dịch vụ lưu trữ web, hosting", "ex": "Cheap hosting is enough for a small personal site.", "ex_vi": "Hosting giá rẻ là đủ cho một trang cá nhân nhỏ."},
+    {"w": "register", "pos": "v", "ipa": "/ˈredʒɪstə/", "vi": "đăng ký", "ex": "You should register the address before someone else takes it.", "ex_vi": "Bạn nên đăng ký địa chỉ đó trước khi người khác lấy mất."},
+    {"w": "publish", "pos": "v", "ipa": "/ˈpʌblɪʃ/", "vi": "xuất bản, đưa lên mạng", "ex": "She published the new pages late on Sunday night.", "ex_vi": "Cô ấy đã đưa các trang mới lên mạng vào khuya Chủ nhật."},
+    {"w": "analytics", "pos": "n", "ipa": "/ˌænəˈlɪtɪks/", "vi": "phân tích số liệu truy cập", "ex": "The analytics show which pages people read and how long they stay.", "ex_vi": "Số liệu phân tích cho thấy mọi người đọc trang nào và ở lại bao lâu."},
+    {"w": "page title", "pos": "n", "ipa": "/ˈpeɪdʒ ˌtaɪtl/", "vi": "tiêu đề trang", "ex": "The page title appears on the browser tab and in search results.", "ex_vi": "Tiêu đề trang hiện trên thẻ của trình duyệt và trong kết quả tìm kiếm."},
+    {"w": "preview", "pos": "v", "ipa": "/ˈpriːvjuː/", "vi": "xem trước", "ex": "Always preview a page in the browser before you upload it.", "ex_vi": "Luôn xem trước trang trong trình duyệt trước khi bạn tải nó lên."},
+    {"w": "thumbnail", "pos": "n", "ipa": "/ˈθʌmneɪl/", "vi": "ảnh thu nhỏ", "ex": "Click a thumbnail to see the full-size photograph.", "ex_vi": "Hãy nhấp vào một ảnh thu nhỏ để xem tấm ảnh kích thước đầy đủ."},
+    {"w": "SEO", "pos": "n", "ipa": "/ˌes iː ˈəʊ/", "vi": "tối ưu hoá công cụ tìm kiếm", "ex": "Good SEO helps a small site appear near the top of the results.", "ex_vi": "SEO tốt giúp một trang nhỏ xuất hiện gần đầu danh sách kết quả."},
+    {"w": "submit", "pos": "v", "ipa": "/səbˈmɪt/", "vi": "gửi, đăng ký (trang web, biểu mẫu)", "ex": "He submitted his site to two directories of travel blogs.", "ex_vi": "Anh ấy đã gửi trang web của mình tới hai danh bạ blog du lịch."},
+    {"w": "keyword", "pos": "n", "ipa": "/ˈkiːwɜːd/", "vi": "từ khoá", "ex": "Put the main keyword in the title of each page.", "ex_vi": "Hãy đặt từ khoá chính vào tiêu đề của mỗi trang."},
+    {"w": "meta tag", "pos": "n", "ipa": "/ˈmetə tæɡ/", "vi": "thẻ meta", "ex": "A meta tag gives search engines a short description of the page.", "ex_vi": "Thẻ meta cung cấp cho công cụ tìm kiếm một mô tả ngắn về trang."},
+    {"w": "traffic", "pos": "n", "ipa": "/ˈtræfɪk/", "vi": "lưu lượng truy cập", "ex": "Traffic to the blog doubled after the article was shared.", "ex_vi": "Lưu lượng truy cập blog tăng gấp đôi sau khi bài viết được chia sẻ."},
+    {"w": "hit counter", "pos": "n", "ipa": "/ˈhɪt ˌkaʊntə/", "vi": "bộ đếm lượt truy cập", "ex": "The hit counter shows that 900 people visited yesterday.", "ex_vi": "Bộ đếm lượt truy cập cho thấy hôm qua có 900 người ghé thăm."},
+    {"w": "feedback", "pos": "n", "ipa": "/ˈfiːdbæk/", "vi": "phản hồi, góp ý", "ex": "Readers send feedback through a form at the bottom.", "ex_vi": "Độc giả gửi phản hồi qua một biểu mẫu ở cuối trang."},
+    {"w": "webmaster", "pos": "n", "ipa": "/ˈwebmɑːstə/", "vi": "người quản trị website", "ex": "Please report any errors on this page to the webmaster.", "ex_vi": "Vui lòng báo mọi lỗi trên trang này cho người quản trị website."},
+    {"w": "backlink", "pos": "n", "ipa": "/ˈbæklɪŋk/", "vi": "liên kết trỏ về (backlink)", "ex": "A backlink from a popular blog brought hundreds of new readers.", "ex_vi": "Một backlink từ một blog nổi tiếng đã mang về hàng trăm độc giả mới."}
+  ],
+  "focus": {
+    "title": "Cách dùng would; định nghĩa và cụm từ đi kèm",
+    "summary": "would dùng để nói về điều giả định (điều kiện có khi không nói ra) và để nói lịch sự; phần Word study luyện cách định nghĩa một thuật ngữ và các cụm động từ + danh từ quen thuộc khi làm web.",
+    "sections": [
+      {"heading": "would trong câu điều kiện giả định", "body": [
+        {"t": "formula", "text": "If + S + V2 (quá khứ đơn), S + would ('d) + V"},
+        {"t": "p", "text": "Dùng khi nói về một tình huống **không có thật ở hiện tại** hoặc **khó xảy ra**. Mệnh đề *if* dùng quá khứ đơn, mệnh đề chính dùng **would + V**."},
+        {"t": "example", "en": "If I **had** more time, I **would redesign** the whole site.", "vi": "Nếu có nhiều thời gian hơn, tôi sẽ thiết kế lại cả trang web.", "note": "thực tế là không có thời gian"},
+        {"t": "example", "en": "If you **used** smaller images, the page **would load** faster.", "vi": "Nếu bạn dùng ảnh nhỏ hơn, trang sẽ tải nhanh hơn."},
+        {"t": "warn", "text": "Không đặt would trong mệnh đề if. Sai: *If I would have time, I would update it.* Đúng: If I **had** time, I **would update** it."}
+      ]},
+      {"heading": "Điều kiện ngầm hiểu và would lịch sự", "body": [
+        {"t": "p", "text": "Rất thường gặp: người nói **không nói ra mệnh đề if** nhưng vẫn dùng would vì trong đầu có một điều kiện (*nếu được chọn, nếu có thời gian, nếu tôi là bạn*). Vì thế would nghe **kém chắc chắn, nhẹ nhàng hơn** will hay be going to."},
+        {"t": "example", "en": "I**'d like** to add a photo gallery.", "vi": "Tôi muốn thêm một thư viện ảnh.", "note": "ngầm hiểu: nếu có điều kiện; chưa phải kế hoạch chắc chắn"},
+        {"t": "example", "en": "I **would** look at other sites for ideas.", "vi": "Tôi thì sẽ xem các trang khác để lấy ý tưởng.", "note": "ngầm hiểu: nếu tôi là bạn"},
+        {"t": "table", "head": ["Câu", "Ý nghĩa"], "rows": [
+          ["I**'m going to** add new links.", "kế hoạch đã quyết định"],
+          ["I**'ll** add new links tonight.", "quyết định ngay lúc nói, lời hứa"],
+          ["I**'d like to** add new links.", "mong muốn, chưa chắc làm được"]
+        ]},
+        {"t": "tip", "text": "would cũng làm lời đề nghị lịch sự hơn: **Would you** check my page? **Would you mind** + V-ing…? **Would you like** + to V…?"}
+      ]},
+      {"heading": "Word study: định nghĩa và cụm từ đi kèm", "body": [
+        {"t": "formula", "text": "A/An + thuật ngữ + is + a/an + loại + who / which / that + đặc điểm"},
+        {"t": "p", "text": "Dùng **who** cho người, **which / that** cho vật. Có thể rút gọn bằng **for + V-ing** khi nói công dụng."},
+        {"t": "example", "en": "A webmaster is **a person who** looks after a website.", "vi": "Webmaster là người chăm sóc, quản trị một website."},
+        {"t": "example", "en": "A hit counter is **a small program which** records the number of visits.", "vi": "Bộ đếm lượt truy cập là một chương trình nhỏ ghi lại số lượt ghé thăm."},
+        {"t": "list", "items": ["**register** a domain name", "**build / design** a website", "**upload** files to a server", "**publish / update** a page", "**submit** a site to a search engine", "**attract** visitors · **get** feedback"]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "If I had more time, I ___ redesign the whole site.", "options": ["will", "would", "am going to", "did"], "answer": 1, "explain": "Mệnh đề if dùng quá khứ đơn (*had*) để nói điều không có thật, nên mệnh đề chính phải dùng **would + V**; *will* và *am going to* nói về việc có thật."},
+      {"type": "mcq", "q": "I ___ to add a photo gallery, but I don't know how to do it yet.", "options": ["'d like", "'ll like", "like would", "would liking"], "answer": 0, "explain": "Nói mong muốn chưa chắc thực hiện được: **I'd like to + V**. *'ll like* là dự đoán sẽ thích, hai phương án còn lại sai trật tự và sai dạng động từ."},
+      {"type": "mcq", "q": "You need to ___ a domain name before you can publish the site under your own address.", "options": ["subscribe", "sign", "record", "register"], "answer": 3, "explain": "Cụm cố định là **register a domain name** (đăng ký tên miền). *subscribe* đi với *to* một dịch vụ, *sign* là ký tên, *record* là ghi lại."},
+      {"type": "mcq", "q": "A webmaster is a person ___ looks after a website.", "options": ["which", "whose", "who", "where"], "answer": 2, "explain": "Định nghĩa về **người** dùng đại từ quan hệ **who** làm chủ ngữ cho *looks after*. *which* dùng cho vật, *whose* chỉ sở hữu, *where* chỉ nơi chốn."},
+      {"type": "fill", "q": "If you used smaller images, the page ___ (load) faster.", "answers": ["would load", "'d load"], "explain": "Câu điều kiện giả định: If + quá khứ đơn (*used*), mệnh đề chính **would + V**: would load."},
+      {"type": "fill", "q": "___ you mind checking my home page for broken links?", "answers": ["Would"], "explain": "Lời nhờ lịch sự: **Would you mind + V-ing…?**"},
+      {"type": "fill", "q": "A template is a ready-made page design ___ you can fill with your own content. (relative pronoun)", "answers": ["which", "that"], "explain": "Định nghĩa một **vật** (page design) dùng **which** hoặc **that**; không dùng *who*."},
+      {"type": "error", "parts": ["If I would have", "a faster connection,", "I would upload", "more videos."], "answer": 0, "fix": "If I had", "explain": "Không dùng would trong mệnh đề if; phải là quá khứ đơn: If I **had** a faster connection."},
+      {"type": "error", "parts": ["I'd like", "build in", "some new links", "next month."], "answer": 1, "fix": "to build in", "explain": "**would like + to V**: I'd like to build in some new links."},
+      {"type": "order", "words": ["what", "would", "you", "change", "on", "your", "site"], "answers": ["What would you change on your site?"], "explain": "Câu hỏi với would: từ để hỏi + **would** + chủ ngữ + V: What would you change on your site?"}
+    ]
+  },
+  "reading": {
+    "title": "A nurse, a hiking site and four thousand visitors",
+    "text": "Marta Kowal is a hospital nurse, not a programmer, yet about four thousand people a month visit the website she built about hiking trails near her town. We asked her how she did it. \"I started because I couldn't find good information in one place,\" she says. \"I didn't know any code, so I chose a free template and changed the colours and the text. The first version had five web pages. It was ugly, but it worked.\"\n\nHer first real cost was a domain name, which she registered for about twelve dollars a year, plus a cheap hosting plan. \"A short address is easier to remember than a long URL from a free service. If I started again, I would buy the name on day one.\"\n\nGetting visitors was harder than building the site. Marta submitted the address to the main search engines and added clear keywords to each page title, such as the name of the trail and the nearest village. Traffic grew slowly for six months. Then a local newspaper linked to her map page, and the numbers doubled in a week.\n\nShe updates the site every Sunday evening. Each trail has a row of thumbnails that open as full-size photographs, and a form where walkers can leave feedback. \"People tell me when a bridge is closed or a path is flooded. That makes the site more useful than a printed guidebook.\"\n\nWhat would she say to someone who wants to publish a first site? \"Keep it small and finish it. A simple site that is up to date is better than a big one that is half empty. And look at sites you admire. I would never copy them, but they give me ideas.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why nurses need better computer training.", "The best hiking trails for beginners.", "How someone without technical training built and grew a successful hobby website.", "How newspapers use websites to find stories."], "answer": 2, "tag": "gist", "explain": "Đoạn mở đầu giới thiệu Marta là y tá, không phải lập trình viên, nhưng trang của cô có khoảng bốn nghìn lượt xem mỗi tháng; các đoạn sau kể cô đã làm thế nào."},
+      {"type": "mcq", "q": "What would Marta do differently if she started again?", "options": ["She would buy her own domain name from the first day.", "She would learn to write code first.", "She would pay for a more expensive template.", "She would begin with more than five pages."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: If I started again, I would buy the name on day one."},
+      {"type": "mcq", "q": "What made the number of visitors double in a week?", "options": ["She added keywords to every page title.", "She submitted the address to search engines.", "She started updating the site every Sunday.", "A local newspaper linked to one of her pages."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: Then a local newspaper linked to her map page, and the numbers doubled in a week. Từ khoá và công cụ tìm kiếm chỉ giúp tăng chậm trong sáu tháng."},
+      {"type": "mcq", "q": "According to Marta, why is her site more useful than a printed guidebook?", "options": ["It contains more photographs.", "Walkers report current problems on the trails.", "It is free to read.", "It was written by a local person."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: People tell me when a bridge is closed or a path is flooded. That makes the site more useful than a printed guidebook."},
+      {"type": "mcq", "q": "In paragraph 4, the word \"thumbnails\" refers to", "options": ["short comments left by walkers.", "links to other hiking sites.", "small versions of pictures.", "maps of each trail."], "answer": 2, "tag": "vocabulary", "explain": "Bài viết: a row of thumbnails that open as full-size photographs, tức là các ảnh thu nhỏ, nhấp vào thì mở ảnh kích thước đầy đủ."}
+    ]
+  }
+}

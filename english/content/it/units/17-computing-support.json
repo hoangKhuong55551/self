@@ -1,0 +1,81 @@
+{
+  "id": "it-17",
+  "order": 17,
+  "kind": "unit",
+  "title": "Computing Support",
+  "title_vi": "Hỗ trợ kỹ thuật máy tính",
+  "summary": "Nhân viên hỗ trợ phải hỏi đúng câu, đoán nguyên nhân sự cố và hướng dẫn người dùng cách khắc phục. Bài này học các từ về sự cố máy tính và luyện cách chẩn đoán lỗi (It sounds as if…, It could be…) rồi đưa lời khuyên (Try + V-ing, You'd better…).",
+  "words": [
+    {"w": "knowledge base", "pos": "n", "ipa": "/ˈnɒlɪdʒ beɪs/", "vi": "cơ sở tri thức (kho bài hướng dẫn xử lý sự cố)", "ex": "Search the knowledge base before you phone the support team.", "ex_vi": "Hãy tìm trong cơ sở tri thức trước khi gọi cho nhóm hỗ trợ."},
+    {"w": "technician", "pos": "n", "ipa": "/tekˈnɪʃn/", "vi": "kỹ thuật viên", "ex": "A technician will come to replace the broken screen tomorrow.", "ex_vi": "Ngày mai một kỹ thuật viên sẽ đến thay màn hình bị vỡ."},
+    {"w": "ticket", "pos": "n", "ipa": "/ˈtɪkɪt/", "vi": "phiếu yêu cầu hỗ trợ", "ex": "Every problem reported by a user is recorded as a ticket.", "ex_vi": "Mọi sự cố người dùng báo lên đều được ghi lại thành một phiếu yêu cầu hỗ trợ."},
+    {"w": "fault", "pos": "n", "ipa": "/fɔːlt/", "vi": "lỗi, hỏng hóc", "ex": "The engineer found a fault in the power supply.", "ex_vi": "Kỹ sư đã tìm ra một lỗi ở bộ nguồn."},
+    {"w": "diagnose", "pos": "v", "ipa": "/ˈdaɪəɡnəʊz/", "vi": "chẩn đoán", "ex": "It took an hour to diagnose the problem with the server.", "ex_vi": "Phải mất một tiếng mới chẩn đoán được vấn đề của máy chủ."},
+    {"w": "troubleshoot", "pos": "v", "ipa": "/ˈtrʌblʃuːt/", "vi": "dò tìm và xử lý sự cố", "ex": "This guide shows you how to troubleshoot common printer problems.", "ex_vi": "Tài liệu này chỉ cho bạn cách dò tìm và xử lý các sự cố máy in thường gặp."},
+    {"w": "crash", "pos": "v", "ipa": "/kræʃ/", "vi": "bị sập, treo hẳn (chương trình, máy)", "ex": "The program crashes whenever I open a large file.", "ex_vi": "Chương trình bị sập mỗi khi tôi mở một tệp lớn."},
+    {"w": "freeze", "pos": "v", "ipa": "/friːz/", "vi": "bị đơ, đứng hình", "ex": "The screen freezes for a few seconds after start-up.", "ex_vi": "Màn hình bị đơ vài giây sau khi khởi động."},
+    {"w": "reboot", "pos": "v", "ipa": "/ˌriːˈbuːt/", "vi": "khởi động lại", "ex": "Reboot the computer after the update has finished.", "ex_vi": "Hãy khởi động lại máy tính sau khi cập nhật xong."},
+    {"w": "error message", "pos": "n", "ipa": "/ˈerə ˌmesɪdʒ/", "vi": "thông báo lỗi", "ex": "Write down the error message before you close the window.", "ex_vi": "Hãy ghi lại thông báo lỗi trước khi bạn đóng cửa sổ."},
+    {"w": "driver", "pos": "n", "ipa": "/ˈdraɪvə/", "vi": "trình điều khiển, driver", "ex": "The scanner will not work without the correct driver.", "ex_vi": "Máy quét sẽ không hoạt động nếu thiếu driver phù hợp."},
+    {"w": "reinstall", "pos": "v", "ipa": "/ˌriːɪnˈstɔːl/", "vi": "cài đặt lại", "ex": "We had to reinstall the operating system after the disk failed.", "ex_vi": "Chúng tôi phải cài đặt lại hệ điều hành sau khi ổ đĩa hỏng."},
+    {"w": "escalate", "pos": "v", "ipa": "/ˈeskəleɪt/", "vi": "chuyển lên cấp hỗ trợ cao hơn", "ex": "If you cannot solve the problem, escalate it to a senior engineer.", "ex_vi": "Nếu bạn không giải quyết được sự cố, hãy chuyển nó lên cho một kỹ sư cấp cao."},
+    {"w": "patch", "pos": "n", "ipa": "/pætʃ/", "vi": "bản vá", "ex": "The company released a patch to fix the login bug.", "ex_vi": "Công ty đã phát hành một bản vá để sửa lỗi đăng nhập."},
+    {"w": "configure", "pos": "v", "ipa": "/kənˈfɪɡə/", "vi": "cấu hình, thiết lập", "ex": "The support team configured the new router in ten minutes.", "ex_vi": "Nhóm hỗ trợ đã cấu hình bộ định tuyến mới trong mười phút."},
+    {"w": "remote access", "pos": "n", "ipa": "/rɪˌməʊt ˈækses/", "vi": "truy cập từ xa", "ex": "With remote access, staff can repair your computer from another building.", "ex_vi": "Nhờ truy cập từ xa, nhân viên có thể sửa máy của bạn từ một toà nhà khác."},
+    {"w": "workaround", "pos": "n", "ipa": "/ˈwɜːkəraʊnd/", "vi": "giải pháp tạm thời", "ex": "Until the bug is fixed, use this workaround to print.", "ex_vi": "Trong lúc chờ sửa lỗi, hãy dùng giải pháp tạm thời này để in."},
+    {"w": "warranty", "pos": "n", "ipa": "/ˈwɒrənti/", "vi": "bảo hành", "ex": "The laptop is still under warranty, so the repair is free.", "ex_vi": "Chiếc máy tính xách tay vẫn còn bảo hành nên việc sửa chữa được miễn phí."}
+  ],
+  "focus": {
+    "title": "Chẩn đoán lỗi và đưa lời khuyên",
+    "summary": "Người làm hỗ trợ thường nói theo hai bước: đoán nguyên nhân với mức độ chắc chắn phù hợp (It sounds as if…, It could be…), rồi khuyên cách xử lý (Try + V-ing, You should…, You'd better…).",
+    "sections": [
+      {"heading": "Bước 1: đoán nguyên nhân", "body": [
+        {"t": "table", "head": ["Mức độ", "Cấu trúc", "Ví dụ"], "rows": [
+          ["Khá chắc", "It sounds as if + mệnh đề / It must be + N", "**It sounds as if** the disk is full."],
+          ["Có khả năng", "It's probably + N / It may be + N", "**It's probably** a driver problem."],
+          ["Một trong vài khả năng", "It could be / It might be + N", "**It could be** a loose cable."]
+        ]},
+        {"t": "p", "text": "Sau **It sounds as if / as though** là một mệnh đề đủ chủ ngữ và động từ. Sau **It sounds like** thường là danh từ: *It sounds like a virus.* Sau **could / might / may / must** là **be** nguyên mẫu."},
+        {"t": "example", "en": "**It sounds as if** you've installed the wrong driver.", "vi": "Nghe có vẻ như bạn đã cài nhầm driver."},
+        {"t": "example", "en": "**It might be** a fault in the memory.", "vi": "Có thể là lỗi ở bộ nhớ."},
+        {"t": "warn", "text": "Sai: *It sounds as you have a virus.* (thiếu if) và *It could being the battery.* Đúng: It sounds **as if** you have a virus. / It could **be** the battery."}
+      ]},
+      {"heading": "Bước 2: khuyên cách xử lý", "body": [
+        {"t": "formula", "text": "Try + V-ing   |   You should + V   |   You'd better (not) + V   |   Have you tried + V-ing?"},
+        {"t": "example", "en": "**Try restarting** the router.", "vi": "Hãy thử khởi động lại bộ định tuyến."},
+        {"t": "example", "en": "**You should update** the antivirus software.", "vi": "Bạn nên cập nhật phần mềm diệt virus."},
+        {"t": "example", "en": "**You'd better save** your work first.", "vi": "Tốt nhất bạn nên lưu công việc lại trước đã.", "note": "nếu không sẽ mất dữ liệu"},
+        {"t": "tip", "text": "Để nhẹ nhàng hơn, dùng câu hỏi: **Have you tried** reinstalling it? **Why don't you** check the cable?"}
+      ]},
+      {"heading": "try + V-ing và try + to V", "body": [
+        {"t": "p", "text": "**try + V-ing**: làm thử một cách để xem có giải quyết được vấn đề không. Đây là dạng dùng khi đưa lời khuyên. **try + to V**: cố gắng làm một việc khó, có thể không thành công."},
+        {"t": "example", "en": "**Try unplugging** the printer for a minute.", "vi": "Hãy thử rút điện máy in ra một phút.", "note": "một cách thử để sửa lỗi"},
+        {"t": "example", "en": "I **tried to open** the file, but the program crashed.", "vi": "Tôi đã cố mở tệp nhưng chương trình bị sập.", "note": "cố gắng mà không được"},
+        {"t": "list", "items": ["Hỏi triệu chứng: *What exactly happens? When did it start?*", "Chẩn đoán: *It sounds as if… / It could be…*", "Khuyên: *Try + V-ing… / You'd better…*", "Kiểm tra lại: *Is it working now?*"]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The screen is blank but the power light is on. It ___ a loose cable.", "options": ["sounds", "could be", "should", "tries"], "answer": 1, "explain": "Nêu một nguyên nhân có thể: **It could be + danh từ**. *sounds* cần *like / as if* theo sau, *should* và *tries* không dùng để chẩn đoán và thiếu động từ be."},
+      {"type": "mcq", "q": "Try ___ the printer driver; that often solves the problem.", "options": ["reinstalling", "reinstall", "reinstalled", "to reinstalling"], "answer": 0, "explain": "Khuyên thử một cách xử lý: **try + V-ing** → Try reinstalling."},
+      {"type": "mcq", "q": "It sounds ___ your hard disk is almost full.", "options": ["as", "like if", "that", "as if"], "answer": 3, "explain": "Trước một mệnh đề (*your hard disk is almost full*) dùng **It sounds as if**. *as* thiếu if, *like if* và *that* không dùng sau *sounds*."},
+      {"type": "mcq", "q": "You ___ save your work now; the battery is at two per cent.", "options": ["could have", "might be", "'d better", "sound as if"], "answer": 2, "explain": "Lời khuyên khẩn cấp, có hậu quả nếu không làm (hết pin, mất dữ liệu): **You'd better + V**."},
+      {"type": "fill", "q": "Have you tried ___ (restart) the router?", "answers": ["restarting"], "explain": "**Have you tried + V-ing?** là cách gợi ý một cách xử lý: restarting."},
+      {"type": "fill", "q": "It ___ (sound) as if the fan has stopped working.", "answers": ["sounds"], "explain": "Chủ ngữ *It* ở hiện tại đơn nên động từ thêm -s: It sounds as if…"},
+      {"type": "fill", "q": "You'd better ___ (not / open) that attachment until we have scanned it.", "answers": ["not open"], "explain": "Phủ định của had better: **'d better not + V** → not open."},
+      {"type": "error", "parts": ["It could", "being", "a problem", "with the power supply."], "answer": 1, "fix": "be", "explain": "Sau động từ khuyết thiếu *could* là động từ nguyên mẫu: could be."},
+      {"type": "error", "parts": ["If the mouse still freezes,", "you'd better", "to replace", "the batteries."], "answer": 2, "fix": "replace", "explain": "Sau **had better** là động từ nguyên mẫu không to: you'd better replace."},
+      {"type": "order", "words": ["it", "might", "be", "a", "faulty", "cable"], "answers": ["It might be a faulty cable."], "explain": "It + **might be** + cụm danh từ: It might be a faulty cable."}
+    ]
+  },
+  "reading": {
+    "title": "A morning on the help desk",
+    "text": "At eight o'clock the phones on the Northfield College help desk are already ringing. Support technician Bao Tran puts on his headset and opens the first ticket of the day.\n\nA lecturer says her laptop freezes every time she starts the video software. Bao asks the usual questions: When did the problem begin? Has anything been installed recently? Is there an error message? It turns out that she upgraded the operating system at the weekend. \"It sounds as if the graphics driver is out of date,\" he tells her. He connects to the laptop by remote access, installs the new driver and asks her to reboot. The software opens normally.\n\nThe second call is harder. A student's computer crashes at random, sometimes twice an hour. Bao cannot diagnose the fault over the phone. It could be overheating, a damaged memory module or a failing disk. He suggests a workaround, saving work to the college's cloud storage every few minutes, and books the machine into the workshop. Because it is still under warranty, the repair will cost the student nothing.\n\nNot every problem is technical. Around a third of the calls Bao receives are solved by one of three steps: checking the cables, restarting the device, or typing the password again with Caps Lock off. He never laughs at these calls. \"People ring us when they are stressed,\" he says. \"If they feel stupid, they won't call next time, and a small fault becomes a big one.\"\n\nBefore lunch he writes a short note on each ticket describing the fault and the fix. These notes are his favourite tool. When a similar problem appears next month, any technician can search the records and troubleshoot it in minutes instead of hours.",
+    "questions": [
+      {"type": "mcq", "q": "What does the text mainly describe?", "options": ["How to repair a laptop that overheats.", "Why colleges should buy new computers every year.", "The rules students must follow in a computer workshop.", "The everyday work of a support technician and how he deals with users."], "answer": 3, "tag": "gist", "explain": "Bài theo chân kỹ thuật viên Bao Tran qua một buổi sáng: hai cuộc gọi, những lỗi đơn giản, thái độ với người dùng và việc ghi chú trên phiếu."},
+      {"type": "mcq", "q": "What caused the lecturer's laptop to freeze?", "options": ["She had typed her password with Caps Lock on.", "An operating system upgrade had left the graphics driver out of date.", "The video software had been removed.", "The laptop was overheating."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: she upgraded the operating system at the weekend, và Bao nói *It sounds as if the graphics driver is out of date*; cài driver mới thì phần mềm chạy bình thường."},
+      {"type": "mcq", "q": "Why will the student pay nothing for the repair?", "options": ["The computer is still under warranty.", "The college pays for all student repairs.", "Bao fixed it by remote access.", "The fault was caused by the help desk."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: Because it is still under warranty, the repair will cost the student nothing."},
+      {"type": "mcq", "q": "Why does Bao never laugh at callers with simple problems?", "options": ["Because the college has a rule against it.", "Because simple problems are usually the hardest to solve.", "Because he wants users to keep reporting faults early.", "Because all calls are recorded."], "answer": 2, "tag": "inference", "explain": "Anh nói: *If they feel stupid, they won't call next time, and a small fault becomes a big one*, tức là anh muốn người dùng vẫn tiếp tục gọi báo lỗi sớm."},
+      {"type": "mcq", "q": "What is the purpose of the notes Bao writes on each ticket?", "options": ["To show his manager how many calls he answers.", "To help technicians solve similar problems faster in future.", "To send the user a bill for the repair.", "To remind users to restart their devices."], "answer": 1, "tag": "detail", "explain": "Đoạn cuối: khi lỗi tương tự xuất hiện, *any technician can search the records and troubleshoot it in minutes instead of hours*."}
+    ]
+  }
+}

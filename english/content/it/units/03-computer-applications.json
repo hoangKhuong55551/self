@@ -1,0 +1,80 @@
+{
+  "id": "it-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Computer Applications",
+  "title_vi": "Ứng dụng của máy tính",
+  "summary": "Máy tính có mặt ở quầy thu ngân, cây ATM, trên xe buýt và cả camera giao thông. Bài này học từ vựng về các hệ thống đó và dùng câu bị động ở hiện tại để mô tả từng bước của một quy trình.",
+  "words": [
+    {"w": "barcode", "pos": "n", "ipa": "/ˈbɑːkəʊd/", "vi": "mã vạch", "ex": "The cashier could not read the barcode on the wet packet.", "ex_vi": "Thu ngân không đọc được mã vạch trên gói hàng bị ướt."},
+    {"w": "checkout", "pos": "n", "ipa": "/ˈtʃekaʊt/", "vi": "quầy thanh toán", "ex": "There was a long queue at every checkout on Saturday morning.", "ex_vi": "Sáng thứ Bảy, quầy thanh toán nào cũng có hàng dài người chờ."},
+    {"w": "EPOS", "pos": "n", "ipa": "/ˈiːpɒs/", "vi": "hệ thống bán hàng điện tử tại quầy", "ex": "The new EPOS system updates the stock list after every sale.", "ex_vi": "Hệ thống EPOS mới cập nhật danh sách hàng tồn sau mỗi lần bán."},
+    {"w": "stock control", "pos": "n", "ipa": "/ˈstɒk kənˌtrəʊl/", "vi": "quản lý hàng tồn kho", "ex": "Good stock control means the shop never runs out of milk.", "ex_vi": "Quản lý hàng tồn kho tốt giúp cửa hàng không bao giờ hết sữa."},
+    {"w": "transaction", "pos": "n", "ipa": "/trænˈzækʃn/", "vi": "giao dịch", "ex": "Each transaction is saved with the date, time and amount.", "ex_vi": "Mỗi giao dịch được lưu kèm ngày, giờ và số tiền."},
+    {"w": "ATM", "pos": "n", "ipa": "/ˌeɪ tiː ˈem/", "vi": "máy rút tiền tự động", "ex": "She took out some cash from the ATM outside the station.", "ex_vi": "Cô ấy rút ít tiền mặt ở máy ATM bên ngoài nhà ga."},
+    {"w": "PIN", "pos": "n", "ipa": "/pɪn/", "vi": "mã PIN, mã số cá nhân", "ex": "Never tell anyone the PIN for your bank card.", "ex_vi": "Đừng bao giờ cho ai biết mã PIN thẻ ngân hàng của bạn."},
+    {"w": "smart card", "pos": "n", "ipa": "/ˈsmɑːt kɑːd/", "vi": "thẻ thông minh (thẻ gắn chip)", "ex": "Students pay for lunch with a smart card instead of cash.", "ex_vi": "Sinh viên trả tiền ăn trưa bằng thẻ thông minh thay cho tiền mặt."},
+    {"w": "swipe card", "pos": "n", "ipa": "/ˈswaɪp kɑːd/", "vi": "thẻ quẹt (thẻ từ)", "ex": "Staff open the office door with a swipe card.", "ex_vi": "Nhân viên mở cửa văn phòng bằng thẻ quẹt."},
+    {"w": "microprocessor", "pos": "n", "ipa": "/ˌmaɪkrəʊˈprəʊsesə/", "vi": "bộ vi xử lý", "ex": "A microprocessor inside the washing machine controls the water temperature.", "ex_vi": "Một bộ vi xử lý bên trong máy giặt điều khiển nhiệt độ nước."},
+    {"w": "sensor", "pos": "n", "ipa": "/ˈsensə/", "vi": "cảm biến", "ex": "A sensor in the car park counts the empty spaces.", "ex_vi": "Một cảm biến trong bãi đỗ xe đếm số chỗ còn trống."},
+    {"w": "OCR", "pos": "n", "ipa": "/ˌəʊ siː ˈɑː/", "vi": "nhận dạng ký tự quang học", "ex": "The camera uses OCR to read the number plate of each car.", "ex_vi": "Camera dùng OCR để đọc biển số của từng chiếc xe."},
+    {"w": "mail merge", "pos": "n", "ipa": "/ˈmeɪl mɜːdʒ/", "vi": "trộn thư", "ex": "With mail merge, one letter can be addressed to five hundred customers.", "ex_vi": "Nhờ trộn thư, một lá thư có thể được ghi địa chỉ gửi tới năm trăm khách hàng."},
+    {"w": "data", "pos": "n", "ipa": "/ˈdeɪtə/", "vi": "dữ liệu", "ex": "The weather station sends new data to the server every hour.", "ex_vi": "Trạm khí tượng gửi dữ liệu mới về máy chủ mỗi giờ."},
+    {"w": "process", "pos": "v", "ipa": "/ˈprəʊses/", "vi": "xử lý", "ex": "The system can process thousands of orders in one minute.", "ex_vi": "Hệ thống có thể xử lý hàng nghìn đơn hàng trong một phút."},
+    {"w": "record", "pos": "v", "ipa": "/rɪˈkɔːd/", "vi": "ghi lại, ghi nhận", "ex": "The machine records the time when each worker arrives.", "ex_vi": "Máy ghi lại thời điểm từng công nhân đến nơi."},
+    {"w": "transmit", "pos": "v", "ipa": "/trænzˈmɪt/", "vi": "truyền (tín hiệu, dữ liệu)", "ex": "The tills transmit the sales figures to head office at night.", "ex_vi": "Các máy tính tiền truyền số liệu bán hàng về trụ sở chính vào ban đêm."},
+    {"w": "calculate", "pos": "v", "ipa": "/ˈkælkjuleɪt/", "vi": "tính toán", "ex": "The program calculates the tax on every item automatically.", "ex_vi": "Chương trình tự động tính thuế cho từng mặt hàng."}
+  ],
+  "focus": {
+    "title": "Câu bị động ở hiện tại",
+    "summary": "Khi mô tả một hệ thống hoạt động thế nào, điều quan trọng là việc gì được thực hiện chứ không phải ai làm, nên tiếng Anh kỹ thuật dùng bị động hiện tại rất nhiều.",
+    "sections": [
+      {"heading": "Cấu tạo", "body": [
+        {"t": "formula", "text": "S + am / is / are + V3 (past participle)"},
+        {"t": "p", "text": "Tân ngữ của câu chủ động trở thành chủ ngữ của câu bị động. Động từ **be** chia theo chủ ngữ mới: số ít dùng *is*, số nhiều dùng *are*."},
+        {"t": "example", "en": "The scanner **reads** the barcode. → The barcode **is read** by the scanner.", "vi": "Máy quét đọc mã vạch. → Mã vạch được máy quét đọc."},
+        {"t": "example", "en": "The prices **are stored** in the branch computer.", "vi": "Giá bán được lưu trong máy tính của chi nhánh."},
+        {"t": "table", "head": ["Dạng", "Mẫu", "Ví dụ"], "rows": [
+          ["Khẳng định", "is / are + V3", "The total **is calculated** at the till."],
+          ["Phủ định", "is / are + not + V3", "The PIN **is not shown** on the screen."],
+          ["Câu hỏi", "Is / Are + S + V3?", "**Is** the card **checked** first?"],
+          ["Câu hỏi Wh-", "Wh- + is / are + S + V3?", "Where **are** the records **kept**?"]
+        ]}
+      ]},
+      {"heading": "Khi nào dùng, khi nào thêm by", "body": [
+        {"t": "p", "text": "Dùng bị động khi **hành động quan trọng hơn người hay vật thực hiện**, hoặc khi ai cũng biết tác nhân là gì. Vì vậy phần mô tả các bước của một quy trình thường viết ở bị động."},
+        {"t": "example", "en": "The data **is transmitted** to head office every night.", "vi": "Dữ liệu được truyền về trụ sở chính mỗi đêm.", "note": "không cần nói ai truyền"},
+        {"t": "p", "text": "Chỉ thêm **by + tác nhân** khi thông tin đó mới hoặc cần thiết cho người đọc."},
+        {"t": "example", "en": "Each vehicle **is identified by** OCR software.", "vi": "Mỗi phương tiện được nhận dạng bằng phần mềm OCR."},
+        {"t": "tip", "text": "Mô tả quy trình: nối các bước bằng **first, then, next, after that, finally** và giữ tất cả động từ ở bị động hiện tại."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Đừng quên **be** và đừng dùng V nguyên mẫu. Sai: *The card checked. / The card is check.* Đúng: The card **is checked**."},
+        {"t": "list", "items": ["Chủ ngữ số nhiều → **are**: The details **are** recorded.", "Danh từ không đếm được (*information, money, software*) → **is**: The information **is** sent.", "Động từ bất quy tắc: read → **read**, send → **sent**, keep → **kept**, write → **written**, hold → **held**."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Each product ___ by its barcode.", "options": ["identifies", "is identified", "is identify", "are identified"], "answer": 1, "explain": "Sản phẩm không tự nhận dạng mà **được nhận dạng** → bị động. *Each product* là số ít nên dùng **is identified**; *is identify* sai vì thiếu V3."},
+      {"type": "mcq", "q": "Prices ___ in the branch computer, not on the products themselves.", "options": ["is stored", "stores", "are storing", "are stored"], "answer": 3, "explain": "*Prices* là số nhiều và là thứ được lưu → **are stored**. *are storing* là chủ động tiếp diễn, sai nghĩa."},
+      {"type": "mcq", "q": "The card ___ by the machine before any money is given out.", "options": ["is checked", "checks", "is checking", "checked"], "answer": 0, "explain": "Có **by the machine** nên thẻ là đối tượng bị kiểm tra → **is checked**. *checked* đứng một mình thì thiếu động từ be."},
+      {"type": "mcq", "q": "How ___ the sales information ___ to head office?", "options": ["does / sent", "is / send", "is / sent", "are / sent"], "answer": 2, "explain": "Câu hỏi bị động: **is + S + V3**. *information* không đếm được nên dùng *is*, và V3 của send là **sent**."},
+      {"type": "fill", "q": "The total ___ (calculate) automatically at the checkout.", "answers": ["is calculated"], "explain": "Tổng tiền được tính, chủ ngữ số ít → **is calculated**."},
+      {"type": "fill", "q": "Speeding vehicles ___ (photograph) by a digital camera.", "answers": ["are photographed"], "explain": "*Vehicles* số nhiều, có **by** chỉ tác nhân → **are photographed**."},
+      {"type": "fill", "q": "For security, the PIN ___ (not / print) on the receipt.", "answers": ["is not printed", "isn't printed"], "explain": "Phủ định của bị động hiện tại: **is not + V3** → is not printed."},
+      {"type": "error", "parts": ["The details of each sale", "is recorded", "by the till", "and sent to the server."], "answer": 1, "fix": "are recorded", "explain": "Chủ ngữ chính là **details** (số nhiều), không phải *sale* → are recorded."},
+      {"type": "error", "parts": ["When stock is low,", "a new order", "is place", "automatically."], "answer": 2, "fix": "is placed", "explain": "Sau **is** trong câu bị động phải là V3: **placed**."},
+      {"type": "order", "words": ["is", "the", "on", "stored", "information", "chip", "a"], "answers": ["The information is stored on a chip."], "explain": "Chủ ngữ *The information* + **is stored** + cụm chỉ nơi chốn *on a chip*."}
+    ]
+  },
+  "reading": {
+    "title": "One second on the number 12 bus",
+    "text": "Every morning Ms Thu taps a plastic card on a reader as she gets on the number 12 bus. The beep takes less than a second, but a surprising amount of work is done in that time.\n\nThe card is a smart card. A tiny microprocessor and a small amount of memory are built into the plastic, and they are powered by radio waves from the reader, so no battery is needed. When the card is held near the reader, its number and the amount of money stored on it are read. The fare is calculated, the new balance is written back to the card, and a record of the transaction is saved in the reader.\n\nThe bus itself is also part of the system. Its position is found by satellite every few seconds, and sensors at the doors count the passengers who get on and off. All of this data is transmitted over the mobile network to the offices of Green Line Transport, the company that runs the buses.\n\nThere the information is processed by a central computer. Journeys are matched with card numbers, so a passenger who changes buses within an hour is not charged twice. Each night the totals are compared with the money that was paid in at ticket machines and through the company's app. If the figures do not agree, a report is produced for the accounts staff.\n\nThe data is useful in other ways too. Planners can see which routes are crowded at eight o'clock and which buses run almost empty. Last year two quiet routes were combined and extra buses were added to the busiest one. Ms Thu knows nothing about any of this. She only notices that she now gets a seat.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why bus fares have become more expensive.", "How a bus payment system collects and uses information.", "How to buy a ticket with a mobile app.", "Why passengers prefer cash to cards."], "answer": 1, "tag": "gist", "explain": "Bài đi từ lúc chạm thẻ, đến việc dữ liệu được truyền về công ty, được xử lý và dùng để lập kế hoạch tuyến; không nói về giá vé tăng hay hướng dẫn dùng ứng dụng."},
+      {"type": "mcq", "q": "How does the card get its power?", "options": ["From a small battery inside the plastic.", "From sunlight.", "From the passenger's phone.", "From radio waves sent by the reader."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: they are powered by radio waves from the reader, so no battery is needed."},
+      {"type": "mcq", "q": "What do the sensors at the doors do?", "options": ["They count the passengers getting on and off.", "They read the number on each card.", "They find the position of the bus.", "They check that passengers have paid."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: sensors at the doors count the passengers who get on and off. Vị trí xe do vệ tinh xác định, số thẻ do đầu đọc đọc."},
+      {"type": "mcq", "q": "Why is a passenger who changes buses within an hour not charged twice?", "options": ["The driver checks every ticket by hand.", "The second bus has no card reader.", "Journeys are matched with card numbers.", "The card stops working for an hour."], "answer": 2, "tag": "detail", "explain": "Đoạn 4: Journeys are matched with card numbers, so a passenger who changes buses within an hour is not charged twice."},
+      {"type": "mcq", "q": "Why does Ms Thu probably get a seat now?", "options": ["She leaves home much earlier than before.", "More buses were put on her crowded route.", "Her card gives her a reserved place.", "Fewer people travel by bus this year."], "answer": 1, "tag": "inference", "explain": "Đoạn cuối: extra buses were added to the busiest one, ngay sau đó bài nói cô ấy giờ có chỗ ngồi, nên có thể suy ra tuyến của cô được tăng chuyến."}
+    ]
+  }
+}

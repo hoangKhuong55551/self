@@ -1,0 +1,81 @@
+{
+  "id": "it-24",
+  "order": 24,
+  "kind": "unit",
+  "title": "The Future of IT",
+  "title_vi": "Tương lai của CNTT",
+  "summary": "Trí tuệ nhân tạo, sự hội tụ thiết bị, giao diện bằng giọng nói và làm việc từ xa sẽ thay đổi cuộc sống ra sao? Bài này học từ vựng để bàn về tương lai công nghệ và cách dự đoán bằng thì tương lai hoàn thành và cấu trúc It is likely/possible that…",
+  "words": [
+    {"w": "convergence", "pos": "n", "ipa": "/kənˈvɜːdʒəns/", "vi": "sự hội tụ (công nghệ)", "ex": "The smartphone is the best example of convergence between phones and computers.", "ex_vi": "Điện thoại thông minh là ví dụ rõ nhất về sự hội tụ giữa điện thoại và máy tính."},
+    {"w": "artificial intelligence", "pos": "n", "ipa": "/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/", "vi": "trí tuệ nhân tạo", "ex": "Artificial intelligence already helps doctors to read medical images.", "ex_vi": "Trí tuệ nhân tạo đã giúp bác sĩ đọc ảnh y khoa."},
+    {"w": "machine learning", "pos": "n", "ipa": "/məˌʃiːn ˈlɜːnɪŋ/", "vi": "học máy", "ex": "Machine learning allows a program to improve by studying examples.", "ex_vi": "Học máy cho phép chương trình tiến bộ nhờ học từ các ví dụ."},
+    {"w": "speech recognition", "pos": "n", "ipa": "/ˈspiːtʃ rekəɡˌnɪʃn/", "vi": "nhận dạng tiếng nói", "ex": "Speech recognition lets drivers send messages without touching the phone.", "ex_vi": "Nhận dạng tiếng nói cho phép người lái xe gửi tin nhắn mà không cần chạm vào điện thoại."},
+    {"w": "interface", "pos": "n", "ipa": "/ˈɪntəfeɪs/", "vi": "giao diện", "ex": "A simple interface makes new technology easier for older users.", "ex_vi": "Giao diện đơn giản giúp người lớn tuổi dùng công nghệ mới dễ hơn."},
+    {"w": "cyberspace", "pos": "n", "ipa": "/ˈsaɪbəspeɪs/", "vi": "không gian mạng", "ex": "Much of our shopping and banking now takes place in cyberspace.", "ex_vi": "Phần lớn việc mua sắm và giao dịch ngân hàng của chúng ta nay diễn ra trên không gian mạng."},
+    {"w": "teleworking", "pos": "n", "ipa": "/ˈteliwɜːkɪŋ/", "vi": "làm việc từ xa", "ex": "Teleworking saves employees several hours of travel every week.", "ex_vi": "Làm việc từ xa giúp nhân viên tiết kiệm vài giờ đi lại mỗi tuần."},
+    {"w": "virtual reality", "pos": "n", "ipa": "/ˌvɜːtʃuəl riˈæləti/", "vi": "thực tế ảo", "ex": "Pilots practise emergency landings in virtual reality before they fly.", "ex_vi": "Phi công luyện hạ cánh khẩn cấp trong thực tế ảo trước khi bay thật."},
+    {"w": "augmented reality", "pos": "n", "ipa": "/ɔːɡˌmentɪd riˈæləti/", "vi": "thực tế tăng cường", "ex": "With augmented reality, engineers see repair instructions on top of the real machine.", "ex_vi": "Với thực tế tăng cường, kỹ sư thấy hướng dẫn sửa chữa hiện chồng lên chiếc máy thật."},
+    {"w": "quantum computer", "pos": "n", "ipa": "/ˈkwɒntəm kəmˌpjuːtə/", "vi": "máy tính lượng tử", "ex": "A quantum computer could solve some problems far faster than today's machines.", "ex_vi": "Máy tính lượng tử có thể giải một số bài toán nhanh hơn nhiều so với máy hiện nay."},
+    {"w": "nanotechnology", "pos": "n", "ipa": "/ˌnænəʊtekˈnɒlədʒi/", "vi": "công nghệ nano", "ex": "Nanotechnology may one day produce machines that are too small to see.", "ex_vi": "Một ngày nào đó công nghệ nano có thể tạo ra những cỗ máy nhỏ đến mức không nhìn thấy được."},
+    {"w": "implant", "pos": "n", "ipa": "/ˈɪmplɑːnt/", "vi": "thiết bị cấy ghép", "ex": "A tiny implant in the ear helps some deaf people to hear.", "ex_vi": "Một thiết bị cấy ghép tí hon trong tai giúp một số người điếc nghe được."},
+    {"w": "automation", "pos": "n", "ipa": "/ˌɔːtəˈmeɪʃn/", "vi": "tự động hoá", "ex": "Automation has replaced many routine jobs in factories and offices.", "ex_vi": "Tự động hoá đã thay thế nhiều công việc lặp lại trong nhà máy và văn phòng."},
+    {"w": "obsolete", "pos": "adj", "ipa": "/ˈɒbsəliːt/", "vi": "lỗi thời", "ex": "Experts think that physical keys will soon be obsolete.", "ex_vi": "Các chuyên gia cho rằng chìa khoá vật lý sẽ sớm lỗi thời."},
+    {"w": "technophobe", "pos": "n", "ipa": "/ˈteknəfəʊb/", "vi": "người sợ, ngại công nghệ", "ex": "Even a technophobe can use a device that understands ordinary speech.", "ex_vi": "Ngay cả người ngại công nghệ cũng dùng được một thiết bị hiểu lời nói thông thường."},
+    {"w": "processing power", "pos": "n", "ipa": "/ˈprəʊsesɪŋ ˌpaʊə/", "vi": "năng lực xử lý", "ex": "The processing power of a modern phone exceeds that of old supercomputers.", "ex_vi": "Năng lực xử lý của một chiếc điện thoại hiện đại vượt các siêu máy tính đời cũ."},
+    {"w": "cashless", "pos": "adj", "ipa": "/ˈkæʃləs/", "vi": "không dùng tiền mặt", "ex": "Many cities are moving towards a cashless society.", "ex_vi": "Nhiều thành phố đang tiến tới một xã hội không dùng tiền mặt."},
+    {"w": "breakthrough", "pos": "n", "ipa": "/ˈbreɪkθruː/", "vi": "bước đột phá", "ex": "The new battery is a major breakthrough for electric vehicles.", "ex_vi": "Loại pin mới là một bước đột phá lớn cho xe điện."}
+  ],
+  "focus": {
+    "title": "Dự đoán: tương lai hoàn thành và It làm chủ ngữ",
+    "summary": "Để nói một việc sẽ xong trước một mốc trong tương lai, dùng will have + V3; để nêu mức độ chắc chắn của một dự đoán, mở đầu câu bằng It is likely / possible / unlikely that…",
+    "sections": [
+      {"heading": "Tương lai hoàn thành: will have + V3", "body": [
+        {"t": "formula", "text": "By + mốc thời gian, S + will have + V3"},
+        {"t": "p", "text": "Dùng cho việc sẽ **hoàn tất trước** một thời điểm trong tương lai. Thường đi với **by 2040, by the end of the decade, before the end of the century, within ten years, by the time + mệnh đề hiện tại đơn**."},
+        {"t": "example", "en": "By 2040, most cities **will have installed** sensors on every street.", "vi": "Đến năm 2040, phần lớn các thành phố sẽ đã lắp cảm biến trên mọi con phố."},
+        {"t": "example", "en": "By the end of the decade, many routine tasks **will have been automated**.", "vi": "Đến cuối thập kỷ này, nhiều công việc lặp lại sẽ đã được tự động hoá.", "note": "bị động: will have been + V3"},
+        {"t": "warn", "text": "Sau *will have* là quá khứ phân từ. Sai: *will have develop / will developed*. Đúng: **will have developed**."}
+      ]},
+      {"heading": "Thay đổi độ chắc chắn", "body": [
+        {"t": "p", "text": "Thay *will* bằng **may / might / could** khi chưa chắc, hoặc thêm trạng từ **certainly, probably** sau *will*."},
+        {"t": "table", "head": ["Mức độ", "Cấu trúc", "Ví dụ"], "rows": [
+          ["Chắc chắn", "will (certainly) have + V3", "Prices **will certainly have fallen** by then."],
+          ["Khá chắc", "will probably have + V3", "Paper tickets **will probably have disappeared**."],
+          ["Có thể", "may / might / could have + V3", "Scientists **may have built** a useful quantum computer."],
+          ["Khó xảy ra", "probably won't have + V3", "Robots **probably won't have replaced** teachers."]
+        ]},
+        {"t": "tip", "text": "Trạng từ đứng **sau will** nhưng **trước won't**: *will probably have…* / *probably won't have…*"}
+      ]},
+      {"heading": "It làm chủ ngữ: It is likely that…", "body": [
+        {"t": "formula", "text": "It + is + certain / likely / probable / possible / unlikely + that + S + will + V"},
+        {"t": "p", "text": "Chủ ngữ thật của câu là cả mệnh đề *that*, nhưng tiếng Anh không thích chủ ngữ dài ở đầu câu nên đặt **It** vào thay."},
+        {"t": "example", "en": "**It is likely that** computers will help to design the next generation of chips.", "vi": "Nhiều khả năng máy tính sẽ giúp thiết kế thế hệ chip kế tiếp."},
+        {"t": "example", "en": "**It is unlikely that** keyboards will disappear completely.", "vi": "Khó có khả năng bàn phím sẽ biến mất hoàn toàn."},
+        {"t": "warn", "text": "Cần đủ **It + is** và **that**. Sai: *Is likely that… / It likely that… / It is likely what…* Sau *It is* dùng tính từ (likely, probable), không dùng trạng từ *probably*."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "By 2040, electric vehicles ___ most petrol cars in large cities.", "options": ["replace", "will have replaced", "have replaced", "will replacing"], "answer": 1, "explain": "**By 2040** là mốc tương lai mà việc đã hoàn tất → tương lai hoàn thành: will have replaced."},
+      {"type": "mcq", "q": "___ is likely that most meetings will take place in virtual reality.", "options": ["There", "This", "That", "It"], "answer": 3, "explain": "Chủ ngữ giả đứng trước *is likely that…* là **It**; there, this, that không dùng trong cấu trúc này."},
+      {"type": "mcq", "q": "Nobody is sure, but by the end of the decade scientists ___ a practical quantum computer.", "options": ["may have built", "are building", "have built", "may built"], "answer": 0, "explain": "*Nobody is sure* → dự đoán chưa chắc về việc hoàn tất trước một mốc tương lai: **may have built**. *may built* thiếu have."},
+      {"type": "mcq", "q": "Most experts doubt it: it is ___ that paper money will disappear completely in the next five years.", "options": ["likely", "certain", "unlikely", "probably"], "answer": 2, "explain": "Chuyên gia nghi ngờ nên khả năng thấp: **unlikely**. *likely* và *certain* trái nghĩa với ngữ cảnh; *probably* là trạng từ, không đứng sau It is."},
+      {"type": "fill", "q": "By 2035, automation ___ (take over) many routine office tasks.", "answers": ["will have taken over", "'ll have taken over", "may have taken over", "might have taken over", "could have taken over"], "explain": "**By 2035** → will have + V3: will have taken over (take – took – taken); dùng may/might/could nếu muốn nói kém chắc chắn hơn."},
+      {"type": "fill", "q": "It is possible ___ computers will design the next generation of chips without human help.", "answers": ["that"], "explain": "Cấu trúc It is possible **that** + mệnh đề."},
+      {"type": "fill", "q": "By the time today's students retire, many current programming languages ___ (disappear).", "answers": ["will have disappeared", "'ll have disappeared", "may have disappeared", "might have disappeared", "could have disappeared"], "explain": "*By the time + hiện tại đơn* nói mốc tương lai → **will have disappeared** (hoặc may/might/could have disappeared nếu chưa chắc)."},
+      {"type": "error", "parts": ["By 2050,", "engineers will developed", "batteries that last", "for a whole month."], "answer": 1, "fix": "engineers will have developed", "explain": "Tương lai hoàn thành cần đủ will + **have** + V3: will have developed."},
+      {"type": "error", "parts": ["It probable that", "wearable devices", "will monitor our health", "all day long."], "answer": 0, "fix": "It is probable that", "explain": "Thiếu động từ *is*: **It is probable that**…"},
+      {"type": "order", "words": ["that", "robots", "unlikely", "it", "teachers", "is", "replace", "will"], "answers": ["It is unlikely that robots will replace teachers."], "explain": "It + is + tính từ + that + S + will + V: It is unlikely that robots will replace teachers."}
+    ]
+  },
+  "reading": {
+    "title": "Careful guesses about tomorrow",
+    "text": "Predicting the future of information technology is risky. In the 1990s, experts promised the paperless office, yet printers are still with us. Even so, some trends are strong enough for careful guesses.\n\nThe first is convergence. Phones, cameras, maps and wallets have already merged into one device, and the process will continue. By 2040, many separate gadgets will probably have disappeared into glasses, watches or clothing. In many countries the cashless society is close: it is likely that young children today will never carry coins.\n\nThe second trend is artificial intelligence. Thanks to machine learning and growing processing power, software can now write text, translate speech and find errors in code. It is possible that, within twenty years, most routine office tasks will have been handed over to such systems. This kind of automation will not simply destroy jobs, but it will change them, and people will need to learn new skills several times in a career.\n\nInterfaces are changing as well. Keyboards will not become obsolete overnight, but speech recognition is already good enough for a technophobe to use a computer simply by talking to it. Teleworking will feel different too. Instead of looking at faces in small boxes, colleagues may meet in virtual reality, or use augmented reality to examine the same 3D model from different cities.\n\nOther predictions are much less certain. A large quantum computer might have arrived by 2045, or it might still be ten years away. Brain implants that connect directly to cyberspace belong, for now, in science fiction. The safest prediction is probably this one: the next real breakthrough will be something that nobody has mentioned here.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main idea of the text?", "options": ["Technology predictions are always wrong.", "Artificial intelligence will destroy most jobs.", "Some IT trends can be predicted with care, although surprises are certain.", "Quantum computers will arrive before 2045."], "answer": 2, "tag": "gist", "explain": "Đoạn mở đầu nói dự đoán là rủi ro nhưng một số xu hướng đủ rõ; đoạn cuối kết rằng đột phá kế tiếp sẽ là điều chưa ai nhắc tới."},
+      {"type": "mcq", "q": "Why does the writer mention the paperless office?", "options": ["As an example of a prediction that did not come true.", "To show that printers are improving.", "To explain what convergence means.", "Because offices use less paper every year."], "answer": 0, "tag": "detail", "explain": "Đoạn 1: experts promised the paperless office, yet printers are still with us, tức là lời dự đoán đã không thành hiện thực."},
+      {"type": "mcq", "q": "According to the text, how will automation affect jobs?", "options": ["It will have no real effect on office work.", "It will only affect factory workers.", "It will remove the need for training.", "It will change jobs, so people will have to learn new skills repeatedly."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: automation will not simply destroy jobs, but it will change them, and people will need to learn new skills several times in a career."},
+      {"type": "mcq", "q": "How may colleagues in different cities work together in future?", "options": ["By sending each other printed 3D models.", "By meeting in virtual reality or sharing a model through augmented reality.", "By typing faster on new keyboards.", "By travelling to a central office every week."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: colleagues may meet in virtual reality, or use augmented reality to examine the same 3D model from different cities."},
+      {"type": "mcq", "q": "What does the writer imply about brain implants linked to cyberspace?", "options": ["They are already sold in some countries.", "They will be common by 2040.", "They are still far from becoming reality.", "They are more likely than cashless payment."], "answer": 2, "tag": "inference", "explain": "Bài viết: they belong, for now, in science fiction, nghĩa là hiện tại vẫn chỉ là chuyện viễn tưởng, còn xa mới thành hiện thực."}
+    ]
+  }
+}
