@@ -23,9 +23,30 @@
             <span class="topbar-chip d-none d-sm-inline-flex"><i class="bi bi-calendar3"></i><span>Tham gia {{ person.date_joined|date:"m/Y" }}</span></span>
             {% for link in info.links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer nofollow ugc" class="icon-btn" title="{{ link.label }}" aria-label="{{ link.label }}"><i class="bi {{ link.icon }}"></i></a>{% endfor %}
         </div>
+        <div class="profile-fans">
+            {% if relation == 'self' %}
+            <span><i class="bi bi-hand-thumbs-up-fill text-primary me-1"></i>Bạn có <strong class="text-white">{{ fans.likes }}</strong> lượt thích trang cá nhân</span>
+            <span><i class="bi bi-person-check-fill text-primary me-1"></i>Bạn có <strong class="text-white">{{ fans.followers }}</strong> người theo dõi</span>
+            {% else %}
+            <span><i class="bi bi-hand-thumbs-up-fill text-primary me-1"></i>Đã có <strong class="text-white">{{ fans.likes }}</strong> người thích trang cá nhân này</span>
+            <span><i class="bi bi-person-check-fill text-primary me-1"></i>Đã có <strong class="text-white">{{ fans.followers }}</strong> người theo dõi trang cá nhân này</span>
+            {% endif %}
+        </div>
     </div>
     {% if relation == 'self' %}
     <a href="{% url 'social:edit_profile' %}" class="btn btn-sm btn-outline-secondary flex-shrink-0"><i class="bi bi-pencil-square me-1"></i>Sửa hồ sơ</a>
+    {% elif relation != 'blocked' %}
+    <div class="d-flex gap-2 flex-wrap flex-shrink-0">
+        <form method="post" action="{% url 'social:friend_action' person.username fans.liked|yesno:'unlike,like' %}">
+            {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="btn btn-sm {% if fans.liked %}btn-primary{% else %}btn-outline-primary{% endif %}" aria-pressed="{{ fans.liked|yesno:'true,false' }}"><i class="bi bi-hand-thumbs-up{% if fans.liked %}-fill{% endif %} me-1"></i>{% if fans.liked %}Đã thích{% else %}Thích{% endif %}</button>
+        </form>
+        <form method="post" action="{% url 'social:friend_action' person.username fans.following|yesno:'unfollow,follow' %}">
+            {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button class="btn btn-sm {% if fans.following %}btn-primary{% else %}btn-outline-primary{% endif %}" aria-pressed="{{ fans.following|yesno:'true,false' }}"><i class="bi bi-{% if fans.following %}person-check-fill{% else %}person-plus{% endif %} me-1"></i>{% if fans.following %}Đang theo dõi{% else %}Theo dõi{% endif %}</button>
+        </form>
+        {% include "social/partials/friend_buttons.html" with back=request.path show_remove=True %}
+    </div>
     {% else %}
     {% include "social/partials/friend_buttons.html" with back=request.path show_remove=True %}
     {% endif %}

@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
-from . import calls, communities, posts, privacy, services
+from . import alerts, calls, communities, posts, privacy, services
 from .models import Comment, Message, Post
 from .stickers import STICKERS
 from .services import SocialError
@@ -75,6 +75,12 @@ def friend_action(request, username, action):
         elif action == 'unblock':
             services.unblock(request.user, person)
             messages.info(request, f'Đã bỏ chặn {name}.')
+        elif action in ('like', 'unlike'):
+            services.set_profile_like(request.user, person, action == 'like')
+        elif action in ('follow', 'unfollow'):
+            services.set_follow(request.user, person, action == 'follow')
+            if action == 'follow':
+                messages.success(request, f'Bạn đang theo dõi {name}. Bạn sẽ được báo khi {name} đăng bài mới.')
         else:
             raise Http404
     except SocialError as error:
@@ -108,6 +114,7 @@ def profile(request, username):
         'age': services.age_of(info['birth_date']) if info.get('birth_date') else None,
         'is_open': privacy.can_see(person_profile, 'activity', rel),
         'friend_count': services.friends_of(person).count(),
+        'fans': services.profile_counts(person, request.user),
     }
     if tab == 'about' and context['is_open']:
         context.update({
@@ -256,6 +263,33 @@ def comment_react(request, comment_id):
     if _wants_fragment(request):
         return _post_card(request, post, with_comments=True)
     return _back(request, reverse('social:post', args=[post.pk]))
+
+
+@login_required
+@require_POST
+def comment_quote(request, comment_id):
+    """Chia sẻ một bình luận lên trang của mình."""
+    comment = get_object_or_404(Comment.objects.select_related('author', 'post__community', 'post__shared'),
+                                pk=comment_id)
+    post = posts.get_visible(request.user, comment.post_id)
+    if post is None or services.is_blocked(request.user, comment.author):
+        raise Http404
+    try:
+        posts.share_comment(request.user, comment, request.POST.get('body', ''), request.POST.get('visibility', ''))
+        messages.success(request, 'Đã chia sẻ bình luận lên trang của bạn.')
+    except SocialError as error:
+        messages.error(request, str(error))
+    return _back(request, reverse('social:post', args=[post.pk]))
+
+
+@login_required
+def alert_list(request):
+    """Thông báo. Chuông trên topbar tải bản rút gọn mỗi lần mở; mở ra là coi như đã xem."""
+    in_bell = _wants_fragment(request)
+    items = alerts.recent(request.user, alerts.BELL_LIMIT if in_bell else alerts.PAGE_LIMIT)
+    alerts.mark_read(request.user)
+    return render(request, 'social/partials/alert_items.html' if in_bell else 'social/alerts.html',
+                  {'items': items, 'in_bell': in_bell})
 
 
 @login_required

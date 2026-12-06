@@ -554,11 +554,31 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
       const counts = await res.json();
       announceCall(counts.call);
       badges.forEach(el => {
-        const n = counts[el.dataset.socialCount] || 0;
+        // Chuông: thông báo chưa xem cộng với số nhắc hạn (data-base) đã có sẵn trên trang
+        const n = (counts[el.dataset.socialCount] || 0) + (Number(el.dataset.base) || 0);
         el.textContent = n > 99 ? '99+' : n;
         el.hidden = !n;
       });
     } catch (e) { /* mất mạng: lần sau thử lại */ }
+  }
+
+  // Mở chuông: tải các thông báo mới nhất (máy chủ đánh dấu đã xem), huy hiệu chỉ còn số nhắc hạn
+  const bell = document.getElementById('bellBtn');
+  const alertList = document.getElementById('alertList');
+  if (bell && alertList) {
+    bell.addEventListener('show.bs.dropdown', async () => {
+      try {
+        const res = await fetch(alertList.dataset.url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+        if (!res.ok || res.redirected) throw new Error('load');
+        alertList.innerHTML = await res.text();
+        const dot = bell.querySelector('.notif-dot');
+        const base = Number(dot.dataset.base) || 0;
+        dot.textContent = base;
+        dot.hidden = !base;
+      } catch (e) {
+        alertList.innerHTML = '<div class="notif-empty">Chưa tải được thông báo.</div>';
+      }
+    });
   }
 
   // 20 giây một lần: đủ nhanh để kịp thấy cuộc gọi đến (chuông đổ 45 giây)

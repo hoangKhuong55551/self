@@ -199,6 +199,8 @@ class Post(models.Model):
     community = models.ForeignKey(Community, null=True, blank=True, on_delete=models.CASCADE, related_name='posts')
     is_share = models.BooleanField(default=False)
     shared = models.ForeignKey('self', null=True, blank=True, on_delete=models.SET_NULL, related_name='shares')
+    # Lượt chia sẻ một bình luận: `shared` là bài chứa bình luận đó. Xoá bình luận thì lượt chia sẻ cũng mất.
+    shared_comment = models.ForeignKey('Comment', null=True, blank=True, on_delete=models.CASCADE, related_name='+')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -259,6 +261,63 @@ class SavedPost(models.Model):
     class Meta:
         ordering = ['-id']
         constraints = [models.UniqueConstraint(fields=['user', 'post'], name='save_post_once')]
+
+
+class ProfileLike(models.Model):
+    """`user` đã thích trang cá nhân của `target`."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile_likes_given')
+    target = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='profile_likes')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'target'], name='profile_like_once'),
+            models.CheckConstraint(condition=~Q(user=F('target')), name='profile_like_not_self'),
+        ]
+
+
+class Follow(models.Model):
+    """`user` theo dõi `target`: được báo khi `target` đăng bài mới mà `user` xem được."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='following')
+    target = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='followers')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'target'], name='follow_once'),
+            models.CheckConstraint(condition=~Q(user=F('target')), name='follow_not_self'),
+        ]
+
+
+class Notification(models.Model):
+    """
+    Một thông báo trong chuông: `actor` đã làm gì đó liên quan tới `recipient`.
+    Câu chữ và đường dẫn dựng lúc hiển thị (social/alerts.py); `text` chỉ giữ đoạn trích (bình luận, emoji).
+    """
+
+    class Kind(models.TextChoices):
+        POST_REACT = 'post_react', 'Cảm xúc về bài viết'
+        COMMENT = 'comment', 'Bình luận bài viết'
+        COMMENT_REACT = 'comment_react', 'Cảm xúc về bình luận'
+        REPLY = 'reply', 'Trả lời bình luận'
+        POST_SHARE = 'post_share', 'Chia sẻ bài viết'
+        COMMENT_SHARE = 'comment_share', 'Chia sẻ bình luận'
+        PROFILE_LIKE = 'profile_like', 'Thích trang cá nhân'
+        FOLLOW = 'follow', 'Theo dõi'
+        NEW_POST = 'new_post', 'Bài viết mới của người đang theo dõi'
+
+    recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='alerts')
+    actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
+    kind = models.CharField(max_length=14, choices=Kind.choices)
+    post = models.ForeignKey(Post, null=True, blank=True, on_delete=models.CASCADE, related_name='+')
+    comment = models.ForeignKey(Comment, null=True, blank=True, on_delete=models.CASCADE, related_name='+')
+    text = models.CharField(max_length=140, blank=True, default='')
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-id']
+        indexes = [models.Index(fields=['recipient', '-id']), models.Index(fields=['recipient', 'read_at'])]
 
 
 class Call(models.Model):

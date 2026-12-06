@@ -10,7 +10,7 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
             <a href="{% url 'social:profile' post.author.username %}" class="person-link">
                 {% include "social/partials/avatar.html" with person=post.author %}
                 <span class="min-w-0">
-                    <span class="d-block small fw-semibold text-white text-truncate">{{ post.author.get_full_name|default:post.author.username }}{% if post.is_share %} <span class="fw-normal text-muted">đã chia sẻ một bài viết</span>{% endif %}</span>
+                    <span class="d-block small fw-semibold text-white text-truncate">{{ post.author.get_full_name|default:post.author.username }}{% if post.is_share %} <span class="fw-normal text-muted">đã chia sẻ một {% if post.shared_comment_id %}bình luận{% else %}bài viết{% endif %}</span>{% endif %}</span>
                     <span class="d-block text-dim" style="font-size: 0.74rem;" title="{{ post.created_at|date:'H:i d/m/Y' }}">{{ post.created_at|ago }} &bull; <i class="bi {{ post.visibility_icon }}" title="{{ post.get_visibility_display }}"></i> <span class="visually-hidden">{{ post.get_visibility_display }}</span></span>
                 </span>
             </a>
@@ -34,7 +34,16 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
 
         {% if post.is_share %}
         <div class="post-shared">
-            {% if post.original %}
+            {% if post.quoted %}
+            <div class="comment-quote">
+                <a href="{% url 'social:profile' post.quoted.author.username %}" class="small fw-semibold text-white text-decoration-none">{{ post.quoted.author.get_full_name|default:post.quoted.author.username }}</a>
+                <span class="small text-muted">đã bình luận:</span>
+                <div class="comment-text">{{ post.quoted.body|urlize }}</div>
+            </div>
+            <a href="{% url 'social:post' post.original.pk %}#comment-{{ post.quoted.pk }}" class="small">Xem trong bài viết của {{ post.original.author.get_full_name|default:post.original.author.username }} <i class="bi bi-arrow-right"></i></a>
+            {% elif post.shared_comment_id %}
+            <div class="small text-muted"><i class="bi bi-lock-fill me-1"></i>Bình luận này đã bị xoá hoặc bạn không có quyền xem.</div>
+            {% elif post.original %}
             <a href="{% url 'social:profile' post.original.author.username %}" class="person-link mb-2">
                 {% include "social/partials/avatar.html" with person=post.original.author %}
                 <span class="min-w-0">

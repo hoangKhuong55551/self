@@ -42,7 +42,7 @@ class FriendshipTests(Base):
         self.act('binh', 'add')
         self.assertEqual(services.relation(self.an, self.binh), services.OUTGOING)
         self.assertEqual(services.relation(self.binh, self.an), services.INCOMING)
-        self.assertEqual(services.counts(self.binh), {'requests': 1, 'unread': 0})
+        self.assertEqual(services.counts(self.binh), {'requests': 1, 'unread': 0, 'alerts': 0})
 
         self.client.force_login(self.binh)
         self.act('an', 'accept')
@@ -318,7 +318,7 @@ class MessagingTests(Base):
     def test_counts_endpoint(self):
         services.send_request(self.chi, self.an)
         services.send_message(self.binh, self.an, 'Alo')
-        self.assertEqual(json.loads(self.client.get(reverse('social:counts')).content), {'requests': 1, 'unread': 1, 'call': None})
+        self.assertEqual(json.loads(self.client.get(reverse('social:counts')).content), {'requests': 1, 'unread': 1, 'alerts': 0, 'call': None})
 
 
 def png(size=(2400, 1200), mode='RGB'):

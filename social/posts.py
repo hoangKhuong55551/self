@@ -6,11 +6,10 @@ from datetime import timedelta
 
 from django.db import transaction
 from django.db.models import Count, Q
-from django.urls import reverse
 from django.utils import timezone
 
-from . import services
-from .models import Comment, CommentReaction, CommunityMember, Message, Post, Reaction, SavedPost
+from . import alerts, services
+from .models import Comment, CommentReaction, CommunityMember, Message, Notification, Post, Reaction, SavedPost
 from .services import SocialError
 
 PAGE_SIZE = 10
@@ -53,7 +52,7 @@ def visible_q(viewer):
 
 def base_queryset():
     return Post.objects.select_related('author__profile', 'shared__author__profile', 'community',
-                                       'shared__community')
+                                       'shared__community', 'shared_comment__author__profile')
 
 
 def visible_posts(viewer):
@@ -129,7 +128,7 @@ def decorate(posts, viewer, with_comments=False):
     mine = dict(Reaction.objects.filter(post_id__in=ids, user=viewer).values_list('post_id', 'kind'))
     comment_counts = dict(Comment.objects.filter(post_id__in=ids).exclude(author_id__in=blocked).values('post_id')
                           .annotate(n=Count('id')).values_list('post_id', 'n'))
-    share_counts = dict(Post.objects.filter(shared_id__in=ids).values('shared_id')
+    share_counts = dict(Post.objects.filter(shared_id__in=ids, shared_comment__isnull=True).values('shared_id')
                         .annotate(n=Count('id')).values_list('shared_id', 'n'))
     saved = set(SavedPost.objects.filter(user=viewer, post_id__in=ids).values_list('post_id', flat=True))
     shared_ids = [p.shared_id for p in posts if p.shared_id]
@@ -147,6 +146,9 @@ def decorate(posts, viewer, with_comments=False):
         post.can_delete = post.is_mine or bool(post.community_id and post.community.owner_id == viewer.pk)
         post.visibility_icon = 'bi-collection-fill' if post.community_id else VISIBILITY_ICONS[post.visibility]
         post.original = post.shared if post.shared_id in shared_ok else None
+        # Bình luận được chia sẻ: chỉ hiện khi xem được bài chứa nó và không dính chặn với người viết
+        quoted = post.shared_comment if post.original else None
+        post.quoted = quoted if quoted and quoted.author_id not in blocked else None
         # Chia sẻ một lượt chia sẻ thì chia sẻ bài gốc
         target = post.original if post.is_share else post
         post.share_target = target if _shareable(target) else None
@@ -210,6 +212,7 @@ def create_post(author, body, visibility, upload=None, community=None):
     if content:
         post.image.save('post.jpg', content, save=False)
     post.save()
+    alerts.announce_post(post)
     return post
 
 
@@ -222,10 +225,23 @@ def share_post(user, post, body, visibility):
     _check_post_rate(user)
     share = Post.objects.create(author=user, body=body, visibility=_clean_visibility(visibility),
                                 is_share=True, shared=original)
-    if original.author_id != user.pk:
-        services.notify(original.author, '🔁 Bài viết được chia sẻ',
-                        f'{services.display_name(user)} đã chia sẻ bài viết của bạn.',
-                        reverse('social:post', args=[original.pk]), tag=f'post-{original.pk}')
+    alerts.send(original.author, user, Notification.Kind.POST_SHARE, post=original, text=body)
+    return share
+
+
+def share_comment(user, comment, body='', visibility=''):
+    """Chia sẻ một bình luận lên trang của mình, kèm đường dẫn về bài chứa nó."""
+    original = _share_source(user, comment.post)
+    if services.is_blocked(user, comment.author):
+        raise SocialError('Bình luận này không chia sẻ được.')
+    body = (body or '').replace('\r\n', '\n').strip()
+    if len(body) > MAX_POST_LENGTH:
+        raise SocialError(f'Bài viết dài quá {MAX_POST_LENGTH} ký tự.')
+    _check_post_rate(user)
+    share = Post.objects.create(author=user, body=body, visibility=_clean_visibility(visibility),
+                                is_share=True, shared=original, shared_comment=comment)
+    alerts.send(comment.author, user, Notification.Kind.COMMENT_SHARE, post=original, comment=comment,
+                text=comment.body)
     return share
 
 
@@ -261,7 +277,12 @@ def delete_post(user, post):
 
 
 def react(user, post, kind):
-    return _toggle_reaction(Reaction, 'post', post, user, kind)
+    now = _toggle_reaction(Reaction, 'post', post, user, kind)
+    if now:
+        alerts.send(post.author, user, Notification.Kind.POST_REACT, post=post, text=Reaction.EMOJI[now])
+    else:
+        alerts.retract(post.author, user, Notification.Kind.POST_REACT, post=post)
+    return now
 
 
 def _toggle_reaction(model, target_field, target, user, kind):
@@ -278,7 +299,13 @@ def _toggle_reaction(model, target_field, target, user, kind):
 
 
 def react_comment(user, comment, kind):
-    return _toggle_reaction(CommentReaction, 'comment', comment, user, kind)
+    now = _toggle_reaction(CommentReaction, 'comment', comment, user, kind)
+    if now:
+        alerts.send(comment.author, user, Notification.Kind.COMMENT_REACT, post=comment.post, comment=comment,
+                    text=Reaction.EMOJI[now])
+    else:
+        alerts.retract(comment.author, user, Notification.Kind.COMMENT_REACT, post=comment.post, comment=comment)
+    return now
 
 
 def add_comment(user, post, body, parent_id=None):
@@ -299,13 +326,10 @@ def add_comment(user, post, body, parent_id=None):
         parent = parent.parent or parent   # chỉ một tầng trả lời
     with transaction.atomic():
         comment = Comment.objects.create(post=post, author=user, body=body, parent=parent)
-    url = reverse('social:post', args=[post.pk])
-    if parent is not None and parent.author_id != user.pk:
-        services.notify(parent.author, f'↩️ {services.display_name(user)} đã trả lời bình luận của bạn', body[:120],
-                        url, tag=f'post-{post.pk}')
-    if post.author_id != user.pk and (parent is None or parent.author_id != post.author_id):
-        services.notify(post.author, f'💬 {services.display_name(user)} đã bình luận', body[:120],
-                        url, tag=f'post-{post.pk}')
+    if parent is not None:
+        alerts.send(parent.author, user, Notification.Kind.REPLY, post=post, comment=comment, text=body)
+    if parent is None or parent.author_id != post.author_id:
+        alerts.send(post.author, user, Notification.Kind.COMMENT, post=post, comment=comment, text=body)
     return comment
 
 

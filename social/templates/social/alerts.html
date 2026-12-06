@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Thông báo | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+<div class="row"><div class="col-xl-8">
+    <div class="card">
+        <div class="card-header"><i class="bi bi-bell-fill me-2 text-primary"></i>Thông báo</div>
+        <div class="card-body p-2">
+            {% include "social/partials/alert_items.html" %}
+        </div>
+    </div>
+</div></div>
+{% endblock %}

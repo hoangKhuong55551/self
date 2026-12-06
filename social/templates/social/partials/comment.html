@@ -12,6 +12,12 @@
             {% url 'social:comment_react' c.pk as react_url %}
             {% include "social/partials/react.html" with url=react_url item=c key=c.pk small=True %}
             <button type="button" class="comment-link" data-reply-toggle="{{ root.pk }}" data-reply-name="{{ c.author.get_full_name|default:c.author.username }}">Trả lời</button>
+            {% if post.share_target %}
+            <form method="post" action="{% url 'social:comment_quote' c.pk %}" class="d-inline" onsubmit="return confirm('Chia sẻ bình luận này lên trang của bạn (bạn bè xem được)?');">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                <button class="comment-link">Chia sẻ</button>
+            </form>
+            {% endif %}
             {% if c.can_delete %}
             <form method="post" action="{% url 'social:comment_delete' c.pk %}" class="js-post-form d-inline">
                 {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
