@@ -17,7 +17,8 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt ruff
+      # tblib: không có nó thì test chạy song song không in được traceback khi một test hỏng
+      - run: pip install -r requirements.txt ruff tblib
       - name: Lint
         run: ruff check .
       - name: Missing migrations
@@ -47,6 +48,7 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
+      # tblib: không có nó thì test chạy song song không in được traceback khi một test hỏng
+      - run: pip install -r requirements.txt tblib
       - name: Tests (Postgres)
         run: python manage.py test --parallel auto
