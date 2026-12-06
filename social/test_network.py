@@ -258,7 +258,8 @@ class PostTests(Base):
             self.assertEqual(self.client.get(reverse('social:post', args=[post.pk])).status_code, 404)
             self.assertEqual(self.client.get(reverse('social:post_image', args=[post.pk])).status_code, 404)
             for action, data in (('react', {'kind': 'like'}), ('comment', {'body': 'hi'}), ('save', {}),
-                                 ('share', {}), ('delete', {}), ('comments', {})):
+                                 ('share', {}), ('visibility', {'visibility': 'public'}), ('delete', {}),
+                                 ('comments', {})):
                 self.assertEqual(self.act(post, action, **data).status_code, 404, action)
         self.assertEqual((Reaction.objects.count(), Comment.objects.count(), SavedPost.objects.count(),
                           Post.objects.count()), (0, 0, 0, 2))
@@ -352,6 +353,41 @@ class PostTests(Base):
         first.refresh_from_db()
         self.assertTrue(first.is_share)
         self.assertIsNone(posts.decorate([first], self.an)[0].original)
+
+    def test_author_changes_visibility_after_posting(self):
+        post = self.post(self.an, 'Đổi chế độ', 'public')
+        r = self.act(post, 'visibility', visibility='me')
+        self.assertContains(r, 'bi-lock-fill')
+        post.refresh_from_db()
+        self.assertEqual(post.visibility, 'me')
+        self.assertEqual(self.feed_bodies(self.binh), [])
+        self.assertEqual(self.feed_bodies(self.an), ['Đổi chế độ'])
+        self.act(post, 'visibility', visibility='friends')
+        self.assertEqual(self.feed_bodies(self.binh), ['Đổi chế độ'])
+        self.assertEqual(self.feed_bodies(self.dung), [])
+        self.assertEqual(self.act(post, 'visibility', visibility='everyone').status_code, 400)
+        r = self.client.post(reverse('social:post_action', args=[post.pk, 'visibility']), {'visibility': 'public'})
+        self.assertRedirects(r, reverse('social:post', args=[post.pk]))   # không có JS vẫn đổi được
+        self.assertEqual(self.feed_bodies(self.dung), ['Đổi chế độ'])
+        self.as_user(self.binh)   # người khác không đổi được bài của An
+        self.assertEqual(self.act(post, 'visibility', visibility='me').status_code, 400)
+        self.assertNotContains(self.client.get(reverse('social:feed')), 'Ai xem được bài này')
+        post.refresh_from_db()
+        self.assertEqual(post.visibility, 'public')
+
+    def test_narrowing_visibility_drops_stale_notifications(self):
+        from social.models import Notification
+        self.befriend(self.an, self.chi)
+        post = self.post(self.an, 'Bài công khai', 'public')
+        comment = posts.add_comment(self.dung, post, 'Dũng bình luận')
+        posts.react_comment(self.an, comment, 'like')              # báo cho Dũng (người lạ)
+        posts.react_comment(self.an, posts.add_comment(self.chi, post, 'Chi bình luận'), 'like')  # báo cho Chi (bạn)
+        posts.set_visibility(self.an, post, 'friends')
+        self.assertFalse(Notification.objects.filter(recipient=self.dung, post=post).exists())
+        self.assertTrue(Notification.objects.filter(recipient=self.chi, post=post).exists())
+        self.assertTrue(Notification.objects.filter(recipient=self.an, post=post).exists())
+        posts.set_visibility(self.an, post, 'me')
+        self.assertFalse(Notification.objects.filter(post=post).exclude(recipient=self.an).exists())
 
     def test_only_the_author_deletes_and_files_go_too(self):
         post = posts.create_post(self.binh, 'Có ảnh', 'public', upload=png())

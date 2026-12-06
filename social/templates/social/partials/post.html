@@ -18,6 +18,17 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                 <button class="icon-btn" data-bs-toggle="dropdown" aria-label="Tuỳ chọn bài viết"><i class="bi bi-three-dots"></i></button>
                 <div class="dropdown-menu dropdown-menu-end">
                     <a class="dropdown-item" href="{% url 'social:post' post.pk %}"><i class="bi bi-box-arrow-up-right me-2"></i>Mở bài viết</a>
+                    {% if post.can_set_visibility %}
+                    <form method="post" action="{% url 'social:post_action' post.pk 'visibility' %}" class="js-post-form">
+                        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                        <div class="dropdown-divider"></div>
+                        <h6 class="dropdown-header">Ai xem được bài này</h6>
+                        {% for value, label in visibilities %}
+                        <button class="dropdown-item" name="visibility" value="{{ value }}"{% if value == post.visibility %} aria-current="true"{% endif %}><i class="bi {% if value == 'me' %}bi-lock-fill{% elif value == 'friends' %}bi-people-fill{% else %}bi-globe2{% endif %} me-2"></i>{{ label }}{% if value == post.visibility %}<i class="bi bi-check2 ms-2"></i>{% endif %}</button>
+                        {% endfor %}
+                        <div class="dropdown-divider"></div>
+                    </form>
+                    {% endif %}
                     {% if post.can_delete %}
                     <form method="post" action="{% url 'social:post_action' post.pk 'delete' %}" onsubmit="return confirm('Xoá bài viết này? Bình luận và cảm xúc cũng bị xoá.');">
                         {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">

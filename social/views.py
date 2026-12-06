@@ -195,7 +195,7 @@ def post_detail(request, post_id):
 @login_required
 @require_POST
 def post_action(request, post_id, action):
-    """react | comment | save | share | send | delete | comments (mở phần bình luận). Trả về thẻ bài viết mới."""
+    """react | comment | save | share | send | visibility | delete | comments (mở phần bình luận). Trả về thẻ bài viết mới."""
     post = posts.get_visible(request.user, post_id)
     if post is None:
         raise Http404
@@ -220,6 +220,10 @@ def post_action(request, post_id, action):
             if fragment:
                 return JsonResponse({'ok': True, 'message': 'Đã gửi bài viết qua tin nhắn.'})
             messages.success(request, 'Đã gửi bài viết qua tin nhắn.')
+        elif action == 'visibility':
+            posts.set_visibility(request.user, post, request.POST.get('visibility', ''))
+            if not fragment:
+                messages.success(request, f'Đã đổi chế độ bài viết thành "{post.get_visibility_display()}".')
         elif action == 'delete':
             posts.delete_post(request.user, post)
             messages.info(request, 'Đã xoá bài viết.')

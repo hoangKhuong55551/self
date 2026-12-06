@@ -121,6 +121,16 @@ def announce_post(post):
         for user_id in followers.values_list('user_id', flat=True)[:MAX_FOLLOWERS_NOTIFIED]])
 
 
+def forget_hidden_post(post):
+    """Tác giả thu hẹp người xem: gỡ thông báo về bài này của những ai không còn mở được nó."""
+    stale = Notification.objects.filter(post=post).exclude(recipient_id=post.author_id)
+    if post.visibility == Post.Visibility.PUBLIC and services.is_discoverable(post.author):
+        return
+    if post.visibility != Post.Visibility.ME:
+        stale = stale.exclude(recipient_id__in=services.friend_ids(post.author))
+    stale.delete()
+
+
 def _visible(user):
     return Notification.objects.filter(recipient=user, actor__is_active=True).select_related('actor__profile')
 
