@@ -23,7 +23,7 @@
     select.dataset.loaded = '1';
     try {
       if (!shareTargets) {
-        const res = await fetch(select.dataset.shareTargets, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+        const res = await fetch(select.dataset.fwdTargets, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
         if (!res.ok) throw new Error('load');
         shareTargets = await res.json();
       }
@@ -73,9 +73,9 @@
           const out = await res.json().catch(() => ({}));
           window.showToast?.(out.message || 'Đã gửi.', 'success');
           form.reset();
-          const panel = form.closest('.post-share');
+          const panel = form.closest('.post-fwd');
           if (panel) panel.hidden = true;
-          card.querySelector('[data-share-toggle]')?.setAttribute('aria-expanded', 'false');
+          card.querySelector('[data-fwd-toggle]')?.setAttribute('aria-expanded', 'false');
           return;
         }
         const holder = document.createElement('template');
@@ -99,13 +99,13 @@
     list.addEventListener('click', async e => {
       const card = e.target.closest('[data-post]');
       if (!card) return;
-      const share = e.target.closest('[data-share-toggle]');
+      const share = e.target.closest('[data-fwd-toggle]');
       if (share) {
-        const panel = card.querySelector('.post-share');
+        const panel = card.querySelector('.post-fwd');
         panel.hidden = !panel.hidden;
         share.setAttribute('aria-expanded', String(!panel.hidden));
         if (!panel.hidden) {
-          const select = panel.querySelector('[data-share-targets]');
+          const select = panel.querySelector('[data-fwd-targets]');
           if (select) loadTargets(select);
           panel.querySelector('textarea').focus();
         }
