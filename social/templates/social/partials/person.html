@@ -1,0 +1,8 @@
+{% comment %}Một người trong danh sách: ảnh, tên, cấp độ. Variables: person, note (tuỳ chọn){% endcomment %}
+<a href="{% url 'social:profile' person.username %}" class="person-link">
+    {% include "social/partials/avatar.html" %}
+    <span class="min-w-0">
+        <span class="d-block small fw-semibold text-white text-truncate">{{ person.get_full_name|default:person.username }}</span>
+        <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">@{{ person.username }} &bull; Lv.{{ person.profile.level|default:1 }}{% if note %} &bull; {{ note }}{% endif %}</span>
+    </span>
+</a>

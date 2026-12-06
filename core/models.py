@@ -15,6 +15,8 @@ class UserProfile(models.Model):
     )
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
     bio = models.CharField(max_length=160, blank=True, default='', db_default='')
+    # Cho người khác tìm thấy trong mục Bạn bè và gửi lời mời kết bạn (bạn bè hiện có không bị ảnh hưởng)
+    is_discoverable = models.BooleanField(default=True, db_default=True)
 
     # --- Cài đặt nhắc việc (thông báo đẩy) ---
     notify_digest = models.BooleanField(default=True, db_default=True)

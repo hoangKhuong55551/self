@@ -123,10 +123,13 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = UserProfile
-        fields = ['bio']
-        labels = {'bio': 'Giới thiệu ngắn'}
-        widgets = {'bio': forms.TextInput(attrs={
-            'class': 'form-control', 'maxlength': 160, 'placeholder': 'VD: Sinh viên năm 3, đang học Django'})}
+        fields = ['bio', 'is_discoverable']
+        labels = {'bio': 'Giới thiệu ngắn', 'is_discoverable': 'Cho phép người khác tìm thấy tôi và gửi lời mời kết bạn'}
+        widgets = {
+            'bio': forms.TextInput(attrs={
+                'class': 'form-control', 'maxlength': 160, 'placeholder': 'VD: Sinh viên năm 3, đang học Django'}),
+            'is_discoverable': forms.CheckboxInput(attrs={'class': 'form-check-input', 'role': 'switch'}),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -149,7 +152,7 @@ class ProfileForm(forms.ModelForm):
             profile.avatar.delete(save=False)
         if new_avatar:
             profile.avatar.save(f'u{user.pk}.jpg', new_avatar, save=False)
-        profile.save(update_fields=['bio', 'avatar'])
+        profile.save(update_fields=['bio', 'is_discoverable', 'avatar'])
         return profile
 
 

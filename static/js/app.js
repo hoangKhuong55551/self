@@ -525,3 +525,28 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
+
+// ─────────────────────────────────────────────
+// 10. Huy hiệu Bạn bè / Tin nhắn trên menu: cập nhật mỗi phút khi tab đang mở
+// ─────────────────────────────────────────────
+(function () {
+  const badges = document.querySelectorAll('[data-social-count]');
+  if (!badges.length || !window.fetch) return;
+
+  async function refresh() {
+    if (document.hidden) return;
+    try {
+      const res = await fetch('/social/counts/', { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+      if (!res.ok || res.redirected) return;
+      const counts = await res.json();
+      badges.forEach(el => {
+        const n = counts[el.dataset.socialCount] || 0;
+        el.textContent = n > 99 ? '99+' : n;
+        el.hidden = !n;
+      });
+    } catch (e) { /* mất mạng: lần sau thử lại */ }
+  }
+
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', refresh);
+})();

@@ -22,6 +22,14 @@
                             <div class="form-check">{{ field }} <label class="form-check-label small" for="{{ field.id_for_label }}">{{ field.label }}</label></div>
                         </div>
                         {% endif %}
+                        {% elif field.name == 'is_discoverable' %}
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                {{ field }}
+                                <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                <div class="form-text mt-0">Tắt đi thì bạn không hiện trong kết quả tìm kiếm và người lạ không mở được hồ sơ của bạn. Bạn bè hiện có vẫn thấy và nhắn tin bình thường.</div>
+                            </div>
+                        </div>
                         {% else %}
                         <div class="{% if field.name == 'first_name' or field.name == 'last_name' %}col-sm-6{% else %}col-12{% endif %}">
                             <label class="form-label small fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>

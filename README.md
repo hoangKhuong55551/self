@@ -17,6 +17,7 @@ Website quản lý cuộc sống cá nhân "tất cả trong một" cho sinh vi�
 | **Học tập** (`academic`) | Học kỳ, môn học, GPA thang 4, mô phỏng GPA, thời khoá biểu, ghi chú Markdown, kho đoạn code |
 | **Sức khoẻ** (trong `finance`) | Nhật ký vận động, cân nặng, máy tính chỉ số cơ thể (BMI, BMR, TDEE, % mỡ, vòng eo) kèm đánh giá và cảnh báo, tài sản và dụng cụ |
 | **Thư viện** (`library`) | Sách, phim, series, game: trạng thái, tiến độ, đánh giá, mục tiêu đọc theo năm |
+| **Bạn bè** (`social`) | Tìm và kết bạn, nhắn tin riêng giữa bạn bè kèm ảnh và file (có báo "Đã xem"), xem hồ sơ của nhau: cấp độ, lưới hoạt động, cây kỹ năng, huy hiệu. Dữ liệu riêng (tiền, ghi chú, task) không bao giờ hiện cho người khác |
 | **Tự động hoá** (`automation`) | 3 nhiệm vụ mỗi ngày sinh từ dữ liệu thật, luật "Nếu… thì…", thói quen tự tick, danh mục tự học, phát hiện khoản lặp lại, task ôn thi tự sinh từ lịch thi, nhận xét tuần tự động |
 
 Ngoài ra web cài được lên điện thoại như một ứng dụng (PWA), có chế độ sáng/tối và giao diện responsive.
@@ -63,6 +64,7 @@ finance/        Phân hệ tài chính
 productivity/   Mục tiêu, task, thói quen, Pomodoro
 academic/       Học kỳ, môn học, thời khoá biểu, ghi chú
 library/        Thư viện sách, phim, game
+social/         Kết bạn, nhắn tin, hồ sơ công khai
 automation/     Trang Hôm nay, nhiệm vụ ngày, luật Nếu–thì, gợi ý và nhận xét tự động
 templates/      Khung giao diện chung (base.html), Service Worker
 static/         CSS, JavaScript, biểu tượng, manifest

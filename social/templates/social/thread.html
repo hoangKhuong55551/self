@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ person.get_full_name|default:person.username }} · Tin nhắn | Life OS{% endblock %}
+
+{% block content %}
+<div class="chat card" id="chat">
+    <div class="card-header chat-head">
+        <a href="{% url 'social:inbox' %}" class="icon-btn" title="Về hộp thư" aria-label="Về hộp thư"><i class="bi bi-arrow-left"></i></a>
+        <a href="{% url 'social:profile' person.username %}" class="person-link">
+            {% include "social/partials/avatar.html" %}
+            <span class="min-w-0">
+                <span class="d-block fw-semibold text-white text-truncate">{{ person.get_full_name|default:person.username }}</span>
+                <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">@{{ person.username }} &bull; Lv.{{ person_profile.level|default:1 }}</span>
+            </span>
+        </a>
+    </div>
+
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Tin nhắn với {{ person.username }}" tabindex="0">
+        {% if chat.has_older %}<button type="button" class="btn btn-sm btn-outline-secondary chat-older" id="chatOlder">Xem tin cũ hơn</button>{% endif %}
+        {% for m in chat.messages %}
+        {% ifchanged m.day %}<div class="chat-day" data-day="{{ m.day }}">{{ m.day }}</div>{% endifchanged %}
+        <div class="chat-msg{% if m.mine %} is-mine{% endif %}" data-id="{{ m.id }}"><div class="chat-bubble{% if m.attachment.image %} has-image{% endif %}">{% if m.attachment.image %}<a href="{{ m.attachment.url }}" target="_blank" rel="noopener" class="chat-image"><img src="{{ m.attachment.url }}" alt="Ảnh: {{ m.attachment.name }}"></a>{% elif m.attachment %}<a href="{{ m.attachment.url }}" class="chat-file" download><i class="bi bi-file-earmark-arrow-down"></i><span class="min-w-0"><span class="chat-file-name">{{ m.attachment.name }}</span><span class="chat-file-size">{{ m.attachment.size }}</span></span></a>{% endif %}{% if m.body %}<div class="chat-text">{{ m.body }}</div>{% endif %}</div><span class="chat-time">{{ m.time }}</span></div>
+        {% empty %}
+        <div class="chat-empty" id="chatEmpty"><i class="bi bi-chat-heart fs-2 d-block mb-2"></i>Chưa có tin nhắn nào. Gửi lời chào đầu tiên đi!</div>
+        {% endfor %}
+    </div>
+
+    {% if can_send %}
+    <div class="chat-attach" id="chatAttach" hidden>
+        <i class="bi bi-paperclip"></i>
+        <span class="text-truncate" id="chatAttachName"></span>
+        <span class="text-dim text-nowrap" id="chatAttachSize"></span>
+        <button type="button" class="btn-close btn-close-sm ms-auto" id="chatAttachClear" aria-label="Bỏ file đính kèm"></button>
+    </div>
+    <form method="post" action="{{ chat.send_url }}" class="chat-form" id="chatForm" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="icon-btn chat-attach-btn" for="chatFile" title="Gửi ảnh hoặc file (ảnh tối đa 8 MB, file tối đa 5 MB)"><i class="bi bi-paperclip"></i><span class="visually-hidden">Đính kèm ảnh hoặc file</span></label>
+        <input type="file" name="file" id="chatFile" class="visually-hidden">
+        <textarea name="body" id="chatInput" class="form-control" rows="1" maxlength="{{ chat.max_length }}" placeholder="Nhập tin nhắn..." aria-label="Nội dung tin nhắn" autofocus></textarea>
+        <button class="btn btn-primary" id="chatSend" aria-label="Gửi"><i class="bi bi-send-fill"></i></button>
+    </form>
+    <div class="chat-hint">Enter để gửi, Shift+Enter để xuống dòng. Dán hoặc kéo thả ảnh vào đây để gửi.</div>
+    {% else %}
+    <div class="chat-closed"><i class="bi bi-lock-fill me-1"></i>Hai bạn không còn là bạn bè nên không nhắn tiếp được. Tin nhắn cũ vẫn được giữ lại.</div>
+    {% endif %}
+</div>
+{{ chat|json_script:"chatData" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/chat.js' %}?v=1.1"></script>
+{% endblock %}

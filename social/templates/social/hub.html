@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Bạn bè | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+
+<div class="row g-3">
+    <div class="col-xl-7">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-search me-2 text-primary"></i>Tìm bạn</div>
+            <div class="card-body">
+                <form method="get" class="d-flex gap-2" role="search">
+                    <input type="search" name="q" value="{{ query }}" class="form-control" maxlength="50" placeholder="Tên đăng nhập hoặc họ tên" aria-label="Tìm người theo tên đăng nhập hoặc họ tên" autocomplete="off">
+                    <button class="btn btn-primary text-nowrap"><i class="bi bi-search me-1"></i>Tìm</button>
+                </form>
+                {% if not discoverable %}
+                <p class="small text-warning mt-2 mb-0"><i class="bi bi-eye-slash me-1"></i>Bạn đang ẩn khỏi tìm kiếm nên người khác không tìm thấy bạn. <a href="{% url 'core:settings' %}">Đổi trong Cài đặt</a>.</p>
+                {% endif %}
+            </div>
+            {% if results is not None %}
+            <div class="list-group list-group-flush">
+                {% for person, relation in results %}
+                <div class="list-group-item person-row">
+                    {% include "social/partials/person.html" %}
+                    {% include "social/partials/friend_buttons.html" with back=request.get_full_path %}
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center text-muted small py-4">
+                    {% if query|length < 2 %}Gõ ít nhất 2 ký tự để tìm.{% else %}Không tìm thấy ai tên “{{ query }}”. Thử gõ đúng tên đăng nhập của bạn mình.{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-people-fill me-2 text-success"></i>Bạn bè của tôi</span>
+                <span class="small text-muted">{{ friends|length }} người</span>
+            </div>
+            {% if friends %}
+            <div class="list-group list-group-flush">
+                {% for person in friends %}
+                <div class="list-group-item person-row">
+                    {% include "social/partials/person.html" with note=person.profile.bio %}
+                    {% include "social/partials/friend_buttons.html" with relation='friends' back=request.get_full_path %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="card-body">
+                {% include "partials/empty_state.html" with icon="bi-people" title="Chưa có bạn nào" text="Tìm bạn bằng tên đăng nhập ở ô phía trên rồi gửi lời mời kết bạn." %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-envelope-heart-fill me-2 text-danger"></i>Lời mời kết bạn</span>
+                {% if incoming %}<span class="badge rounded-pill text-bg-danger">{{ incoming|length }}</span>{% endif %}
+            </div>
+            <div class="list-group list-group-flush">
+                {% for link in incoming %}
+                <div class="list-group-item person-row">
+                    {% include "social/partials/person.html" with person=link.requester %}
+                    {% include "social/partials/friend_buttons.html" with person=link.requester relation='incoming' back=request.get_full_path %}
+                </div>
+                {% empty %}
+                <div class="list-group-item text-center text-muted small py-4">Không có lời mời nào đang chờ.</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if outgoing %}
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-send-fill me-2 text-info"></i>Lời mời đã gửi</div>
+            <div class="list-group list-group-flush">
+                {% for link in outgoing %}
+                <div class="list-group-item person-row">
+                    {% include "social/partials/person.html" with person=link.addressee %}
+                    {% include "social/partials/friend_buttons.html" with person=link.addressee relation='outgoing' back=request.get_full_path %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

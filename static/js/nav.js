@@ -12,7 +12,7 @@
   if (!window.fetch || !window.DOMParser || !history.pushState) return;
 
   // Trang có trạng thái chạy liên tục (setInterval, kéo thả, biến toàn cục) → luôn tải đủ
-  const FULL_RELOAD = [/^\/productivity\/pomodoro/, /^\/productivity\/kanban/];
+  const FULL_RELOAD = [/^\/productivity\/pomodoro/, /^\/productivity\/kanban/, /^\/social\/chat\/[^/]+\//];
   const NAV_LINKS = '.app-sidebar a[href], .bottom-nav a[href], .finance-subnav a[href]';
   const SUBNAV = '.content-container .finance-subnav';
   const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

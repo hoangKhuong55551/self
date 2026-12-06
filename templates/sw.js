@@ -53,7 +53,8 @@ self.addEventListener('fetch', event => {
   // Chỉ xử lý GET cùng origin, bỏ qua admin và các API JSON
   if (request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.startsWith(ADMIN_PREFIX) || url.pathname.startsWith('/search/') ||
-      url.pathname.startsWith('/export/') || url.pathname.endsWith('/lookup/')) return;
+      url.pathname.startsWith('/export/') || url.pathname.endsWith('/lookup/') ||
+      url.pathname.startsWith('/social/chat/file/')) return; // ảnh/file trong tin nhắn: không giữ bản sao offline
 
   // File tĩnh có ?v= (main.css, app.js, fx.js...) đổi tên khi đổi nội dung: lấy thẳng từ cache,
   // khỏi tải lại mỗi lần chuyển trang (chúng chặn lần vẽ đầu tiên).
