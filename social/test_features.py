@@ -14,18 +14,19 @@ from .services import SocialError
 from .stickers import STICKERS
 
 User = get_user_model()
-TMP = tempfile.mkdtemp(prefix='lifeos-social-features-')
 SDP = 'v=0\r\no=- 1 2 IN IP4 127.0.0.1\r\n'
 WEBM = b'\x1aE\xdf\xa3' + b'\x00' * 400
 
 
-def tearDownModule():
-    shutil.rmtree(TMP, ignore_errors=True)
-
-
-@override_settings(PRIVATE_MEDIA_ROOT=TMP)
 class Base(TestCase):
     def setUp(self):
+        # Mỗi test một thư mục riêng: `test --parallel` chạy các lớp của file này ở nhiều tiến trình cùng lúc,
+        # dùng chung một thư mục thì tiến trình xong trước sẽ xoá file của tiến trình còn đang chạy.
+        self.tmp = tempfile.mkdtemp(prefix='lifeos-social-features-')
+        self.override = override_settings(PRIVATE_MEDIA_ROOT=self.tmp)
+        self.override.enable()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.addCleanup(self.override.disable)
         self.an = User.objects.create_user('an', password='password123', first_name='Nguyễn', last_name='An')
         self.binh = User.objects.create_user('binh', password='password123', first_name='Trần', last_name='Bình')
         self.chi = User.objects.create_user('chi', password='password123', first_name='Lê', last_name='Chi')
