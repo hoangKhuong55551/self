@@ -19,6 +19,7 @@ urlpatterns = [
     path('library/', include('library.urls', namespace='library')),
     path('toeic/', include('toeic.urls', namespace='toeic')),
     path('english/', include('english.urls', namespace='english')),
+    path('social/', include('social.urls', namespace='social')),
     path('cron/<path:secret>/', views_deploy.cron_run, name='cron_run'),
 ]
 

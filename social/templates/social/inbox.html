@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Tin nhắn | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-chat-dots-fill me-2 text-primary"></i>Cuộc trò chuyện</div>
+            {% if conversations %}
+            <div class="list-group list-group-flush">
+                {% for c in conversations %}
+                <a href="{% url 'social:thread' c.partner.username %}" class="list-group-item list-group-item-action person-row{% if c.unread %} is-unread{% endif %}">
+                    <span class="person-link">
+                        {% include "social/partials/avatar.html" with person=c.partner %}
+                        <span class="min-w-0">
+                            <span class="d-block small fw-semibold text-white text-truncate">{{ c.partner.get_full_name|default:c.partner.username }}</span>
+                            <span class="d-block text-truncate chat-preview">{% if c.last_is_mine %}Bạn: {% endif %}{{ c.preview|truncatechars:90 }}</span>
+                        </span>
+                    </span>
+                    <span class="text-end flex-shrink-0">
+                        <span class="d-block text-dim" style="font-size: 0.72rem;">{{ c.last_message_at|date:"H:i d/m" }}</span>
+                        {% if c.unread %}<span class="badge rounded-pill text-bg-danger">{{ c.unread }}</span>{% endif %}
+                    </span>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="card-body">
+                {% url 'social:hub' as hub_url %}
+                {% if fresh_friends %}
+                {% include "partials/empty_state.html" with icon="bi-chat-dots" title="Chưa có tin nhắn nào" text="Chọn một người bạn ở danh sách bên cạnh để bắt đầu trò chuyện." %}
+                {% else %}
+                {% include "partials/empty_state.html" with icon="bi-chat-dots" title="Chưa có tin nhắn nào" text="Bạn chỉ nhắn tin được với bạn bè. Hãy kết bạn trước." cta_url=hub_url cta_label="Tìm bạn" %}
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-pencil-square me-2 text-success"></i>Bắt đầu trò chuyện</div>
+            <div class="list-group list-group-flush">
+                {% for person in fresh_friends %}
+                <a href="{% url 'social:thread' person.username %}" class="list-group-item list-group-item-action person-row">
+                    <span class="person-link">
+                        {% include "social/partials/avatar.html" %}
+                        <span class="min-w-0">
+                            <span class="d-block small fw-semibold text-white text-truncate">{{ person.get_full_name|default:person.username }}</span>
+                            <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">@{{ person.username }}</span>
+                        </span>
+                    </span>
+                    <i class="bi bi-chevron-right text-dim"></i>
+                </a>
+                {% empty %}
+                <div class="list-group-item text-center text-muted small py-4">{% if conversations %}Bạn đã trò chuyện với tất cả bạn bè.{% else %}Chưa có bạn nào để nhắn tin.{% endif %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

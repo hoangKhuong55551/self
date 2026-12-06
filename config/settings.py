@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'automation.apps.AutomationConfig',
     'toeic.apps.ToeicConfig',
     'english.apps.EnglishConfig',
+    'social.apps.SocialConfig',
 ]
 
 MIDDLEWARE = [
@@ -93,6 +94,7 @@ TEMPLATES = [
                 'core.context_processors.user_profile_context',
                 'core.context_processors.notifications_context',
                 'core.context_processors.site_settings',
+                'social.context_processors.social_counts',
             ],
             'libraries': {
                 'core_tags': 'core.templatetags.core_tags',

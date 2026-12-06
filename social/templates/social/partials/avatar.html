@@ -1,0 +1,1 @@
+<span class="avatar-badge{% if large %} avatar-lg{% endif %}" aria-hidden="true">{% if person.profile.avatar %}<img src="{{ person.profile.avatar.url }}" alt="">{% else %}{{ person.username|slice:":1"|upper }}{% endif %}</span>

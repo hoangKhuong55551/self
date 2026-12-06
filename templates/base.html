@@ -50,7 +50,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Life OS Design System -->
-    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=7.1">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=7.3">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -121,6 +121,15 @@
                     <a href="{% url 'finance:workout_list' %}" class="sidebar-link {% if request.resolver_match.url_name in 'asset_list workout_list asset_edit workout_edit body' %}active{% endif %}"><span class="nav-pill" aria-hidden="true"></span>
                         <i class="bi bi-activity"></i>
                         <span>Vận động & Tài sản</span>
+                    </a>
+                </li>
+
+                <li class="nav-category">Kết nối</li>
+                <li>
+                    <a href="{% url 'social:hub' %}" class="sidebar-link {% if request.resolver_match.app_name == 'social' %}active{% endif %}"><span class="nav-pill" aria-hidden="true"></span>
+                        <i class="bi bi-people-fill"></i>
+                        <span>Bạn bè</span>
+                        <span class="nav-count" data-social-count="requests"{% if not social.requests %} hidden{% endif %}>{{ social.requests }}</span>
                     </a>
                 </li>
 
@@ -218,6 +227,11 @@
                 <!-- User profile badge on Topbar -->
                 {% if user.is_authenticated %}
                 <div class="d-flex align-items-center gap-2">
+                    <!-- Tin nhắn -->
+                    <a href="{% url 'social:inbox' %}" class="icon-btn notif-btn" title="Tin nhắn" aria-label="Tin nhắn">
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span class="notif-dot" data-social-count="unread"{% if not social.unread %} hidden{% endif %}>{{ social.unread }}</span>
+                    </a>
                     <!-- Notifications -->
                     <div class="dropdown">
                         <button class="icon-btn notif-btn{% if notification_count %} has-alerts{% endif %}" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="Nhắc hạn ({{ notification_count }})" title="Nhắc hạn">
@@ -368,6 +382,9 @@
             {"title": "Ghi chú", "icon": "bi-journal-text", "url": "{% url 'academic:note_list' %}", "keywords": "ghi chu note"},
             {"title": "Code snippets", "icon": "bi-code-slash", "url": "{% url 'academic:snippet_list' %}", "keywords": "code doan ma"},
             {"title": "Tổng kết tuần", "icon": "bi-calendar-heart", "url": "{% url 'core:weekly_review' %}", "keywords": "tong ket tuan review suy ngam"},
+            {"title": "Bạn bè", "icon": "bi-people-fill", "url": "{% url 'social:hub' %}", "keywords": "ban be ket ban tim nguoi loi moi friend social"},
+            {"title": "Tin nhắn", "icon": "bi-chat-dots-fill", "url": "{% url 'social:inbox' %}", "keywords": "tin nhan nhan tin chat message tro chuyen"},
+            {"title": "Hồ sơ công khai của tôi", "icon": "bi-person-badge", "url": "{% url 'social:profile' user.username %}", "keywords": "ho so cong khai ban be thay profile"},
             {"title": "Trang cá nhân", "icon": "bi-person-circle", "url": "{% url 'core:profile' %}", "keywords": "ca nhan ho so profile tong quan toi"},
             {"title": "Cây kỹ năng", "icon": "bi-diagram-3-fill", "url": "{% url 'core:skills' %}", "keywords": "cay ky nang skill tree nhanh lo trinh"},
             {"title": "Cài đặt cá nhân", "icon": "bi-gear-fill", "url": "{% url 'core:settings' %}", "keywords": "cai dat settings mat khau avatar anh dai dien nhac viec thong bao"},
@@ -400,9 +417,9 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <script src="{% static 'js/app.js' %}?v=4.3"></script>
+    <script src="{% static 'js/app.js' %}?v=4.4"></script>
     <script src="{% static 'js/fx.js' %}?v=1.6"></script>
-    <script src="{% static 'js/nav.js' %}?v=1.1"></script>
+    <script src="{% static 'js/nav.js' %}?v=1.2"></script>
     <!-- Script riêng của từng trang: nav.js thay và chạy lại khối này khi đổi trang -->
     <div id="pageScripts" hidden>{% block extra_js %}{% endblock %}</div>
 </body>
