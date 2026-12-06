@@ -117,7 +117,7 @@
             {% ifchanged m.day %}<div class="chat-day">{{ m.day }}</div>{% endifchanged %}
             {% if m.system %}<div class="chat-msg chat-system">{{ m.body }}</div>
             {% else %}
-            <div class="chat-msg{% if m.mine %} is-mine{% endif %}"><div class="chat-stack">{% if m.sender %}<span class="chat-sender">{{ m.sender }}</span>{% endif %}{% if m.sticker %}<div class="chat-sticker">{{ m.sticker }}</div>{% else %}<div class="chat-bubble{% if m.attachment.image %} has-image{% endif %}">{% if m.attachment.image %}<a href="{{ m.attachment.url }}" target="_blank" rel="noopener" class="chat-image"><img src="{{ m.attachment.url }}" alt="Ảnh: {{ m.attachment.name }}"></a>{% elif m.attachment.audio %}<audio controls preload="none" src="{{ m.attachment.url }}"></audio>{% elif m.attachment %}<a href="{{ m.attachment.url }}" class="chat-file" download><i class="bi bi-file-earmark-arrow-down"></i><span class="min-w-0"><span class="chat-file-name">{{ m.attachment.name }}</span><span class="chat-file-size">{{ m.attachment.size }}</span></span></a>{% endif %}{% if m.post.url %}<a href="{{ m.post.url }}" class="chat-post"><span class="chat-post-meta"><strong>Bài viết của {{ m.post.author }}</strong><span>{{ m.post.text }}</span></span></a>{% elif m.post %}<div class="chat-post is-gone">Bài viết đã bị xoá hoặc bạn không có quyền xem.</div>{% endif %}{% if m.body %}<div class="chat-text">{{ m.body }}</div>{% endif %}</div>{% endif %}</div><span class="chat-time">{{ m.time }}</span></div>
+            <div class="chat-msg{% if m.mine %} is-mine{% endif %}"><div class="chat-stack">{% if m.sender %}<span class="chat-sender">{{ m.sender }}</span>{% endif %}{% if m.sticker_url %}<div class="chat-sticker is-image"><img src="{{ m.sticker_url }}" alt="Nhãn dán"></div>{% elif m.sticker %}<div class="chat-sticker">{{ m.sticker }}</div>{% else %}<div class="chat-bubble{% if m.attachment.image %} has-image{% endif %}">{% if m.attachment.image %}<a href="{{ m.attachment.url }}" target="_blank" rel="noopener" class="chat-image"><img src="{{ m.attachment.url }}" alt="Ảnh: {{ m.attachment.name }}"></a>{% elif m.attachment.audio %}<audio controls preload="none" src="{{ m.attachment.url }}"></audio>{% elif m.attachment %}<a href="{{ m.attachment.url }}" class="chat-file" download><i class="bi bi-file-earmark-arrow-down"></i><span class="min-w-0"><span class="chat-file-name">{{ m.attachment.name }}</span><span class="chat-file-size">{{ m.attachment.size }}</span></span></a>{% endif %}{% if m.post.url %}<a href="{{ m.post.url }}" class="chat-post"><span class="chat-post-meta"><strong>Bài viết của {{ m.post.author }}</strong><span>{{ m.post.text }}</span></span></a>{% elif m.post %}<div class="chat-post is-gone">Bài viết đã bị xoá hoặc bạn không có quyền xem.</div>{% endif %}{% if m.body %}<div class="chat-text">{{ m.body }}</div>{% endif %}</div>{% endif %}</div><span class="chat-time">{{ m.time }}</span></div>
             {% endif %}
             {% endfor %}
         </noscript>
@@ -140,7 +140,7 @@
         {% csrf_token %}
         <label class="icon-btn chat-attach-btn" for="chatFile" title="Gửi ảnh hoặc file (ảnh tối đa 8 MB, file tối đa 5 MB)"><i class="bi bi-paperclip"></i><span class="visually-hidden">Đính kèm ảnh hoặc file</span></label>
         <input type="file" name="file" id="chatFile" class="visually-hidden">
-        <button type="button" class="icon-btn chat-attach-btn" data-emoji="#chatInput" data-emoji-stickers title="Emoji và sticker" aria-label="Emoji và sticker"><i class="bi bi-emoji-smile"></i></button>
+        <button type="button" class="icon-btn chat-attach-btn" data-emoji="#chatInput" data-emoji-stickers title="Emoji và nhãn dán" aria-label="Emoji và nhãn dán"><i class="bi bi-emoji-smile"></i></button>
         <textarea name="body" id="chatInput" class="form-control" rows="1" maxlength="{{ chat.max_length }}" placeholder="Nhập tin nhắn..." aria-label="Nội dung tin nhắn" autofocus></textarea>
         <button type="button" class="icon-btn chat-attach-btn" id="chatMic" title="Gửi tin nhắn thoại" aria-label="Thu và gửi tin nhắn thoại"><i class="bi bi-mic-fill"></i></button>
         <button class="btn btn-primary" id="chatSend" aria-label="Gửi"><i class="bi bi-send-fill"></i></button>
@@ -155,6 +155,6 @@
 
 {% block extra_js %}
 <script src="{% static 'js/emoji-data.js' %}?v=1.0"></script>
-<script src="{% static 'js/emoji.js' %}?v=1.0"></script>
-<script src="{% static 'js/chat.js' %}?v=2.0"></script>
+<script src="{% static 'js/emoji.js' %}?v=1.1"></script>
+<script src="{% static 'js/chat.js' %}?v=2.1"></script>
 {% endblock %}

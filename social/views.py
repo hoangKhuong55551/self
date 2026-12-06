@@ -11,7 +11,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import alerts, calls, communities, posts, privacy, services
 from .models import Comment, Message, Post
-from .stickers import STICKERS
+from .stickers import STICKERS, image_packs
 from .services import SocialError
 
 User = get_user_model()
@@ -158,15 +158,22 @@ def feed(request):
     """Bảng tin: bài của mình, của bạn bè và bài công khai. POST: đăng bài mới."""
     if request.method == 'POST':
         try:
+            # Ô "Đăng lên": để trống là trang cá nhân, còn lại là id một cộng đồng mình đã tham gia
+            community, target = None, request.POST.get('community', '')
+            if target:
+                community = communities.get(int(target)) if target.isdigit() else None
+                if community is None:
+                    raise SocialError('Không tìm thấy cộng đồng để đăng bài.')
             posts.create_post(request.user, request.POST.get('body', ''), request.POST.get('visibility', ''),
-                              upload=request.FILES.get('image'))
-            messages.success(request, 'Đã đăng bài.')
+                              upload=request.FILES.get('image'), community=community)
+            messages.success(request, f'Đã đăng bài vào cộng đồng {community.name}.' if community else 'Đã đăng bài.')
         except SocialError as error:
             messages.error(request, str(error))
         return redirect('social:feed')
     rows, more = posts.feed(request.user, _before(request))
     return render(request, 'social/feed.html', {
         'posts': rows, 'more': more, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
+        'my_communities': communities.joined(request.user),
         'suggestions': services.suggestions(request.user, limit=4),
         'max_length': posts.MAX_POST_LENGTH,
     })
@@ -338,6 +345,37 @@ def edit_profile(request):
         messages.success(request, 'Đã lưu hồ sơ.')
         return redirect(reverse('social:profile', args=[request.user.username]) + '?tab=about')
     return render(request, 'social/edit_profile.html', {'form': form, 'level_icons': privacy.LEVEL_ICONS})
+
+
+@login_required
+@require_POST
+def cover(request):
+    """Đổi hoặc gỡ ảnh bìa của chính mình (form nằm ngay trên ảnh bìa ở trang cá nhân)."""
+    from django.forms import ValidationError
+
+    from core.forms import process_cover
+    from core.models import UserProfile
+
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    upload = request.FILES.get('cover')
+    try:
+        if upload:
+            content = process_cover(upload)
+            if profile.cover:
+                profile.cover.delete(save=False)
+            profile.cover.save(f'u{request.user.pk}.jpg', content, save=False)
+            profile.save(update_fields=['cover'])
+            messages.success(request, 'Đã đổi ảnh bìa.')
+        elif request.POST.get('remove') == '1':
+            if profile.cover:
+                profile.cover.delete(save=False)
+                profile.save(update_fields=['cover'])
+            messages.info(request, 'Đã gỡ ảnh bìa.')
+        else:
+            messages.error(request, 'Bạn chưa chọn ảnh nào.')
+    except ValidationError as error:
+        messages.error(request, ' '.join(error.messages))
+    return redirect('social:profile', username=request.user.username)
 
 
 # ─── Cộng đồng ───
@@ -523,7 +561,7 @@ def _chat_data(request, conversation, can_send, send_url, messages_url, is_group
         'send_url': send_url, 'messages_url': messages_url,
         'can_send': can_send, 'max_length': services.MAX_MESSAGE_LENGTH,
         'max_image_bytes': services.MAX_IMAGE_BYTES, 'max_file_bytes': services.MAX_FILE_BYTES,
-        'max_voice_seconds': services.MAX_VOICE_SECONDS, 'stickers': STICKERS,
+        'max_voice_seconds': services.MAX_VOICE_SECONDS, 'stickers': STICKERS, 'sticker_packs': image_packs(),
     }
 
 

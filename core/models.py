@@ -14,6 +14,8 @@ class UserProfile(models.Model):
         related_name='profile'
     )
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
+    # Ảnh bìa trên trang cá nhân (mục Cộng đồng): đổi ngay tại trang cá nhân, xem social.views.cover
+    cover = models.ImageField(upload_to='covers/', blank=True, null=True)
     bio = models.CharField(max_length=160, blank=True, default='', db_default='')
     # Cho người khác tìm thấy trong mục Bạn bè và gửi lời mời kết bạn (bạn bè hiện có không bị ảnh hưởng)
     is_discoverable = models.BooleanField(default=True, db_default=True)

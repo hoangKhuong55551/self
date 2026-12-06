@@ -84,14 +84,14 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
             {% include "social/partials/react.html" with url=react_url item=post key="post" %}
             <form method="post" action="{% url 'social:post_action' post.pk 'comments' %}" class="js-post-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
-                <button class="post-btn"><i class="bi bi-chat"></i> Bình luận</button>
+                <button class="post-btn"><i class="bi bi-chat"></i> <span class="post-btn-label">Bình luận</span></button>
             </form>
             {% if post.share_target %}
-            <button type="button" class="post-btn" data-fwd-toggle aria-expanded="false"><i class="bi bi-arrow-90deg-right"></i> Chia sẻ</button>
+            <button type="button" class="post-btn" data-fwd-toggle aria-expanded="false" title="Chia sẻ"><i class="bi bi-arrow-90deg-right"></i> <span class="post-btn-label is-optional">Chia sẻ</span></button>
             {% endif %}
             <form method="post" action="{% url 'social:post_action' post.pk 'save' %}" class="js-post-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-                <button class="post-btn{% if post.is_saved %} is-on{% endif %}" aria-pressed="{% if post.is_saved %}true{% else %}false{% endif %}"><i class="bi bi-bookmark{% if post.is_saved %}-fill{% endif %}"></i> {% if post.is_saved %}Đã lưu{% else %}Lưu{% endif %}</button>
+                <button class="post-btn{% if post.is_saved %} is-on{% endif %}" aria-pressed="{% if post.is_saved %}true{% else %}false{% endif %}" title="{% if post.is_saved %}Bỏ lưu bài viết{% else %}Lưu bài viết{% endif %}"><i class="bi bi-bookmark{% if post.is_saved %}-fill{% endif %}"></i> <span class="post-btn-label is-optional">{% if post.is_saved %}Đã lưu{% else %}Lưu{% endif %}</span></button>
             </form>
         </div>
 

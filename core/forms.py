@@ -86,27 +86,39 @@ class EventForm(forms.ModelForm):
 
 AVATAR_MAX_BYTES = 5 * 1024 * 1024
 AVATAR_SIDE = 320
+COVER_MAX_BYTES = 8 * 1024 * 1024
+COVER_SIZE = (1500, 500)
 
 
-def process_avatar(upload):
-    """Kiểm tra đúng là ảnh, xoay theo EXIF, cắt vuông ở giữa, thu về 320px và lưu JPEG (bỏ hết EXIF)."""
+def _process_image(upload, size, max_bytes, name):
+    """Kiểm tra đúng là ảnh, xoay theo EXIF, cắt ở giữa cho vừa `size` và lưu JPEG (bỏ hết EXIF)."""
     from io import BytesIO
 
     from django.core.files.base import ContentFile
     from PIL import Image, ImageOps, UnidentifiedImageError
 
-    if upload.size > AVATAR_MAX_BYTES:
-        raise forms.ValidationError('Ảnh tối đa 5 MB.')
+    if upload.size > max_bytes:
+        raise forms.ValidationError(f'Ảnh tối đa {max_bytes // (1024 * 1024)} MB.')
     try:
         image = Image.open(upload)
         image.load()
-    except (UnidentifiedImageError, OSError, ValueError):
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
         raise forms.ValidationError('File không phải ảnh hợp lệ (JPG, PNG, WebP...).')
     image = ImageOps.exif_transpose(image).convert('RGB')
-    image = ImageOps.fit(image, (AVATAR_SIDE, AVATAR_SIDE))
+    image = ImageOps.fit(image, size)
     out = BytesIO()
     image.save(out, 'JPEG', quality=85, optimize=True)
-    return ContentFile(out.getvalue(), name='avatar.jpg')
+    return ContentFile(out.getvalue(), name=name)
+
+
+def process_avatar(upload):
+    """Ảnh đại diện: cắt vuông ở giữa, thu về 320px."""
+    return _process_image(upload, (AVATAR_SIDE, AVATAR_SIDE), AVATAR_MAX_BYTES, 'avatar.jpg')
+
+
+def process_cover(upload):
+    """Ảnh bìa trang cá nhân: cắt ở giữa theo tỉ lệ 3:1, thu về 1500x500."""
+    return _process_image(upload, COVER_SIZE, COVER_MAX_BYTES, 'cover.jpg')
 
 
 class ProfileForm(forms.ModelForm):
