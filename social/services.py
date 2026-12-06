@@ -8,7 +8,7 @@ from django.db.models import Count, OuterRef, Q, Subquery
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import Conversation, Friendship, Message
+from .models import Block, Conversation, ConversationMember, Friendship, Message
 
 User = get_user_model()
 
@@ -16,6 +16,12 @@ MAX_MESSAGE_LENGTH = 2000
 # Bản chạy online lưu file ngay trong Postgres nên giới hạn phải nhỏ
 MAX_IMAGE_BYTES = 8 * 1024 * 1024   # ảnh gốc; sau đó được thu về IMAGE_MAX_SIDE và nén JPEG
 MAX_FILE_BYTES = 5 * 1024 * 1024
+MAX_VOICE_BYTES = 3 * 1024 * 1024
+MAX_VOICE_SECONDS = 180
+MAX_GROUP_MEMBERS = 50
+MAX_GROUP_TITLE = 80
+# Tin nhắn thoại: đuôi file (theo chữ ký đầu file) -> kiểu nội dung khi phát lại
+AUDIO_TYPES = {'webm': 'audio/webm', 'ogg': 'audio/ogg', 'm4a': 'audio/mp4'}
 IMAGE_MAX_SIDE = 1600
 MAX_PENDING_REQUESTS = 50       # số lời mời đang chờ một người được gửi đi
 MAX_MESSAGES_PER_MINUTE = 30
@@ -24,6 +30,7 @@ SEARCH_LIMIT = 20
 
 # Quan hệ của người xem với người kia
 SELF, FRIENDS, OUTGOING, INCOMING, NONE = 'self', 'friends', 'outgoing', 'incoming', 'none'
+BLOCKED = 'blocked'   # người xem đã chặn người kia
 
 
 class SocialError(Exception):
@@ -46,7 +53,8 @@ def relation(viewer, other):
         return SELF
     link = friendship_between(viewer, other)
     if link is None:
-        return NONE
+        # Chặn luôn xoá quan hệ bạn bè nên chỉ cần xem khi hai người không có liên kết nào
+        return BLOCKED if Block.objects.filter(blocker=viewer, blocked=other).exists() else NONE
     if link.status == Friendship.Status.ACCEPTED:
         return FRIENDS
     return OUTGOING if link.requester_id == viewer.pk else INCOMING
@@ -63,7 +71,47 @@ def is_discoverable(user):
 
 def can_view(viewer, other):
     """Người đã tắt "cho phép tìm thấy tôi" chỉ hiện với bạn bè và người họ đã gửi / nhận lời mời."""
-    return other.is_active and (is_discoverable(other) or relation(viewer, other) != NONE)
+    if not other.is_active or Block.objects.filter(blocker=other, blocked=viewer).exists():
+        return False  # người đã chặn mình: coi như không tồn tại
+    return is_discoverable(other) or relation(viewer, other) != NONE
+
+
+# ─── Chặn ───
+
+def blocked_ids(user):
+    """Id những người `user` đã chặn và những người đã chặn `user`: hai bên không thấy nhau."""
+    ids = set()
+    for blocker_id, blocked_id in Block.objects.filter(Q(blocker=user) | Q(blocked=user)) \
+            .values_list('blocker_id', 'blocked_id'):
+        ids.add(blocked_id if blocker_id == user.pk else blocker_id)
+    return ids
+
+
+def is_blocked(a, b):
+    return Block.objects.filter(Q(blocker=a, blocked=b) | Q(blocker=b, blocked=a)).exists()
+
+
+def blocked_people(user):
+    """Danh sách người `user` đã chặn, mới nhất trước."""
+    return Block.objects.filter(blocker=user).select_related('blocked__profile')
+
+
+def block(user, target):
+    """Chặn: huỷ kết bạn / lời mời giữa hai người, đóng cuộc gọi đang mở. Người bị chặn không được báo."""
+    from .models import Call
+
+    if user.pk == target.pk:
+        raise SocialError('Bạn không thể chặn chính mình.')
+    with transaction.atomic():
+        Block.objects.get_or_create(blocker=user, blocked=target)
+        Friendship.objects.filter(Q(requester=user, addressee=target) | Q(requester=target, addressee=user)).delete()
+        Call.objects.filter(Q(caller=user, callee=target) | Q(caller=target, callee=user),
+                            status__in=[Call.Status.RINGING, Call.Status.ACTIVE]) \
+            .update(status=Call.Status.ENDED, ended_at=timezone.now())
+
+
+def unblock(user, target):
+    Block.objects.filter(blocker=user, blocked=target).delete()
 
 
 def friend_ids(user):
@@ -92,6 +140,8 @@ def send_request(sender, target):
     """Gửi lời mời. Nếu người kia đã mời mình trước thì thành bạn luôn. Trả về quan hệ mới."""
     if sender.pk == target.pk:
         raise SocialError('Bạn không thể kết bạn với chính mình.')
+    if is_blocked(sender, target):
+        raise SocialError('Bạn không gửi được lời mời cho người này.')
     with transaction.atomic():
         link = friendship_between(sender, target)
         if link:
@@ -182,7 +232,8 @@ def search_people(viewer, query):
     for field in SEARCH_FIELDS:
         match |= Q(**{f'profile__{field}__icontains': query})
     candidates = list(User.objects.filter(match, is_active=True, profile__is_discoverable=True)
-                      .exclude(pk=viewer.pk).select_related('profile').order_by('username')[:200])
+                      .exclude(pk=viewer.pk).exclude(pk__in=blocked_ids(viewer))
+                      .select_related('profile').order_by('username')[:200])
     state = _relations(viewer, candidates)
     needle, words = query.casefold(), query.casefold().split()
     out = []
@@ -216,7 +267,7 @@ def suggestions(user, limit=6):
 
     mine = friend_ids(user)
     pending = Friendship.objects.filter(Q(requester=user) | Q(addressee=user), status=Friendship.Status.PENDING)
-    excluded = mine | {user.pk}
+    excluded = mine | {user.pk} | blocked_ids(user)
     for link in pending:
         excluded.update((link.requester_id, link.addressee_id))
 
@@ -277,23 +328,73 @@ def get_conversation(a, b, create=False):
     return Conversation.objects.filter(user_low=low, user_high=high).first()
 
 
+def is_member(conversation, user):
+    if conversation.is_group:
+        return ConversationMember.objects.filter(conversation=conversation, user=user).exists()
+    return user.pk in (conversation.user_low_id, conversation.user_high_id)
+
+
+def get_group(user, group_id):
+    """Nhóm chat nếu `user` là thành viên, ngược lại None."""
+    return Conversation.objects.filter(pk=group_id, is_group=True, members__user=user).first()
+
+
+def group_members(group):
+    return (User.objects.filter(group_memberships__conversation=group).select_related('profile')
+            .order_by('group_memberships__id'))
+
+
+def groups_of(user):
+    return Conversation.objects.filter(is_group=True, members__user=user).order_by('-last_message_at')
+
+
+def group_unread(user):
+    """{id nhóm: số tin chưa đọc}. Nhóm đếm theo mốc đã xem của từng thành viên, không theo read_at."""
+    marks = dict(ConversationMember.objects.filter(user=user).values_list('conversation_id', 'last_read_id'))
+    if not marks:
+        return {}
+    newer = Q()
+    for conversation_id, last in marks.items():
+        newer |= Q(conversation_id=conversation_id, id__gt=last)
+    rows = Message.objects.filter(newer).exclude(sender=user).values('conversation_id').annotate(n=Count('id'))
+    return {row['conversation_id']: row['n'] for row in rows}
+
+
 def conversations_of(user):
-    """Hộp thư: cuộc trò chuyện mới nhất trước, kèm tin cuối và số tin chưa đọc."""
+    """Hộp thư: cuộc trò chuyện (hai người và nhóm) mới nhất trước, kèm tin cuối và số tin chưa đọc."""
     last = Message.objects.filter(conversation=OuterRef('pk')).order_by('-id')
-    rows = (Conversation.objects.filter(Q(user_low=user) | Q(user_high=user), last_message_at__isnull=False)
+    groups = ConversationMember.objects.filter(user=user).values('conversation_id')
+    rows = (Conversation.objects.filter(Q(user_low=user) | Q(user_high=user) | Q(pk__in=groups),
+                                        last_message_at__isnull=False)
             .select_related('user_low__profile', 'user_high__profile')
             .annotate(
                 last_body=Subquery(last.values('body')[:1]),
                 last_sender_id=Subquery(last.values('sender_id')[:1]),
+                last_sender_name=Subquery(last.values('sender__first_name')[:1]),
+                last_sender_username=Subquery(last.values('sender__username')[:1]),
                 last_kind=Subquery(last.values('attachment_kind')[:1]),
                 last_name=Subquery(last.values('attachment_name')[:1]),
+                last_sticker=Subquery(last.values('sticker')[:1]),
+                last_shared=Subquery(last.values('shared_post_id')[:1]),
+                last_system=Subquery(last.values('is_system')[:1]),
                 unread=Count('messages', filter=Q(messages__read_at__isnull=True) & ~Q(messages__sender=user)))
             .order_by('-last_message_at'))
+    unread_in_groups = None
     out = []
     for row in rows:
-        row.partner = row.other(user)
-        row.last_is_mine = row.last_sender_id == user.pk
-        row.preview = preview_text(row.last_body, row.last_kind, row.last_name)
+        row.last_is_mine = row.last_sender_id == user.pk and not row.last_system
+        row.preview = preview_text(row.last_body, row.last_kind, row.last_name, row.last_sticker, row.last_shared)
+        if row.is_group:
+            if unread_in_groups is None:
+                unread_in_groups = group_unread(user)
+            row.partner = None
+            row.unread = unread_in_groups.get(row.pk, 0)
+            row.url = reverse('social:group', args=[row.pk])
+            if not row.last_is_mine and not row.last_system:
+                row.preview = f'{row.last_sender_name or row.last_sender_username}: {row.preview}'
+        else:
+            row.partner = row.other(user)
+            row.url = reverse('social:thread', args=[row.partner.username])
         out.append(row)
     return out
 
@@ -356,72 +457,292 @@ def prepare_attachment(upload):
     return Message.Kind.FILE, ContentFile(upload.read()), name
 
 
-def preview_text(body, kind, name):
+def prepare_voice(upload):
+    """Tin nhắn thoại thu từ trình duyệt: chỉ nhận WebM / Ogg / MP4, nhận ra bằng chữ ký đầu file."""
+    from django.core.files.base import ContentFile
+
+    if not upload.size:
+        raise SocialError('Tin nhắn thoại đang trống.')
+    if upload.size > MAX_VOICE_BYTES:
+        raise SocialError('Tin nhắn thoại dài quá, tối đa khoảng 3 phút.')
+    head = upload.read(12)
+    upload.seek(0)
+    if head[:4] == b'\x1aE\xdf\xa3':
+        ext = 'webm'
+    elif head[:4] == b'OggS':
+        ext = 'ogg'
+    elif head[4:8] == b'ftyp':
+        ext = 'm4a'
+    else:
+        raise SocialError('Tin nhắn thoại không hợp lệ.')
+    return Message.Kind.AUDIO, ContentFile(upload.read()), f'voice.{ext}'
+
+
+def preview_text(body, kind, name, sticker='', shared=None):
     """Một dòng tóm tắt tin nhắn cho hộp thư và thông báo đẩy."""
+    if sticker:
+        return f'{sticker} Sticker'
     if body:
         return body
-    return '📷 Ảnh' if kind == Message.Kind.IMAGE else f'📎 {name}' if kind else ''
+    if kind == Message.Kind.IMAGE:
+        return '📷 Ảnh'
+    if kind == Message.Kind.AUDIO:
+        return '🎤 Tin nhắn thoại'
+    if kind:
+        return f'📎 {name}'
+    return '🔗 Đã chia sẻ một bài viết' if shared else ''
 
 
-def send_message(sender, recipient, body, upload=None):
+def _prepare(sender, body, upload, voice, duration, sticker, shared_post):
+    """Kiểm tra và chuẩn bị nội dung một tin nhắn (dùng chung cho chat hai người và nhóm)."""
+    from .stickers import STICKER_SET
+
     body = (body or '').replace('\r\n', '\n').strip()
-    if not body and not upload:
+    sticker = (sticker or '').strip()
+    if sticker:
+        if sticker not in STICKER_SET:
+            raise SocialError('Sticker không hợp lệ.')
+        body, upload, shared_post = '', None, None
+    if not body and not upload and not sticker and not shared_post:
         raise SocialError('Tin nhắn đang trống.')
     if len(body) > MAX_MESSAGE_LENGTH:
         raise SocialError(f'Tin nhắn dài quá {MAX_MESSAGE_LENGTH} ký tự.')
+    minute_ago = timezone.now() - timedelta(minutes=1)
+    if Message.objects.filter(sender=sender, created_at__gte=minute_ago, is_system=False).count() \
+            >= MAX_MESSAGES_PER_MINUTE:
+        raise SocialError('Bạn gửi nhanh quá, chờ một chút rồi gửi tiếp.')
+    kind, content, filename, seconds = '', None, '', 0
+    if upload and voice:
+        kind, content, filename = prepare_voice(upload)
+        try:
+            seconds = min(max(int(float(duration or 0)), 1), MAX_VOICE_SECONDS)
+        except (TypeError, ValueError):
+            seconds = 1
+    elif upload:
+        kind, content, filename = prepare_attachment(upload)
+    return {'body': body, 'sticker': sticker, 'shared_post': shared_post, 'kind': kind, 'content': content,
+            'filename': filename, 'duration': seconds}
+
+
+def _store(sender, conversation, parts):
+    """Lưu tin nhắn đã chuẩn bị vào cuộc trò chuyện (gọi bên trong transaction)."""
+    content = parts['content']
+    message = Message(conversation=conversation, sender=sender, body=parts['body'], sticker=parts['sticker'],
+                      shared_post=parts['shared_post'], attachment_kind=parts['kind'],
+                      attachment_name=parts['filename'], attachment_size=content.size if content else 0,
+                      duration=parts['duration'])
+    if content:
+        message.attachment.save(parts['filename'], content, save=False)
+    message.save()
+    Conversation.objects.filter(pk=conversation.pk).update(last_message_at=message.created_at)
+    return message
+
+
+def _preview(parts):
+    return preview_text(parts['body'], parts['kind'], parts['filename'], parts['sticker'], parts['shared_post'])[:120]
+
+
+def send_message(sender, recipient, body, upload=None, *, voice=False, duration=0, sticker='', shared_post=None):
     if not are_friends(sender, recipient):
         raise SocialError('Chỉ nhắn tin được với bạn bè.')
-    minute_ago = timezone.now() - timedelta(minutes=1)
-    if Message.objects.filter(sender=sender, created_at__gte=minute_ago).count() >= MAX_MESSAGES_PER_MINUTE:
-        raise SocialError('Bạn gửi nhanh quá, chờ một chút rồi gửi tiếp.')
-    kind, content, filename = prepare_attachment(upload) if upload else ('', None, '')
-
+    parts = _prepare(sender, body, upload, voice, duration, sticker, shared_post)
     with transaction.atomic():
         conversation = get_conversation(sender, recipient, create=True)
         # Người nhận đang có tin chưa đọc thì đã được báo rồi: không đẩy thông báo cho từng tin
         already_waiting = conversation.messages.filter(sender=sender, read_at__isnull=True).exists()
-        message = Message(conversation=conversation, sender=sender, body=body, attachment_kind=kind,
-                          attachment_name=filename, attachment_size=content.size if content else 0)
-        if content:
-            message.attachment.save(filename, content, save=False)
-        message.save()
-        Conversation.objects.filter(pk=conversation.pk).update(last_message_at=message.created_at)
+        message = _store(sender, conversation, parts)
     if not already_waiting:
-        notify(recipient, f'💬 {display_name(sender)}', preview_text(body, kind, filename)[:120],
+        notify(recipient, f'💬 {display_name(sender)}', _preview(parts),
                reverse('social:thread', args=[sender.username]), tag=f'chat-{sender.pk}')
     return message
 
 
+def send_group_message(sender, group, body, upload=None, *, voice=False, duration=0, sticker='', shared_post=None):
+    if not group.is_group or not is_member(group, sender):
+        raise SocialError('Bạn không ở trong nhóm này.')
+    parts = _prepare(sender, body, upload, voice, duration, sticker, shared_post)
+    with transaction.atomic():
+        previous = group.messages.order_by('-id').values_list('id', flat=True).first() or 0
+        message = _store(sender, group, parts)
+        ConversationMember.objects.filter(conversation=group, user=sender).update(last_read_id=message.pk)
+        # Chỉ báo cho người đã đọc hết tin trước đó: người đang có tin chờ thì đã được báo rồi
+        caught_up = list(User.objects.filter(group_memberships__conversation=group, is_active=True,
+                                             group_memberships__last_read_id__gte=previous).exclude(pk=sender.pk))
+    for member in caught_up:
+        notify(member, f'👥 {group.title}', f'{display_name(sender)}: {_preview(parts)}'[:120],
+               reverse('social:group', args=[group.pk]), tag=f'group-{group.pk}')
+    return message
+
+
 def mark_read(conversation, reader):
+    if conversation.is_group:
+        latest = conversation.messages.order_by('-id').values_list('id', flat=True).first() or 0
+        return (ConversationMember.objects.filter(conversation=conversation, user=reader, last_read_id__lt=latest)
+                .update(last_read_id=latest))
     return (conversation.messages.filter(read_at__isnull=True).exclude(sender=reader)
             .update(read_at=timezone.now()))
 
 
 def last_seen_id(conversation, user):
-    """Id tin mới nhất của `user` mà người kia đã đọc (để hiện "Đã xem")."""
+    """Id tin mới nhất của `user` mà người kia đã đọc (để hiện "Đã xem"). Nhóm không hiện "Đã xem"."""
+    if conversation.is_group:
+        return 0
     return (conversation.messages.filter(sender=user, read_at__isnull=False)
             .order_by('-id').values_list('id', flat=True).first()) or 0
 
 
-def serialize(message, viewer):
+def _post_card(post):
+    """Thẻ tóm tắt bài viết được gửi kèm tin nhắn."""
+    return {
+        'url': reverse('social:post', args=[post.pk]), 'author': display_name(post.author),
+        'text': post.body[:160], 'image': reverse('social:post_image', args=[post.pk]) if post.image else '',
+    }
+
+
+def serialize(message, viewer, group=False, visible=None):
+    """`visible`: {id: bài viết} người xem được phép thấy (serialize_many tính sẵn cho cả trang)."""
     local = timezone.localtime(message.created_at)
     attachment = None
     if message.attachment:
         attachment = {
             'url': reverse('social:attachment', args=[message.pk]), 'image': message.is_image,
+            'audio': message.is_audio, 'duration': message.duration,
             'name': message.attachment_name, 'size': size_label(message.attachment_size),
         }
-    return {
-        'id': message.pk, 'mine': message.sender_id == viewer.pk, 'body': message.body,
+    out = {
+        'id': message.pk, 'mine': message.sender_id == viewer.pk and not message.is_system, 'body': message.body,
         'attachment': attachment, 'time': local.strftime('%H:%M'), 'day': local.strftime('%d/%m/%Y'),
+        'sticker': message.sticker, 'system': message.is_system, 'post': None, 'sender': '',
     }
+    if group and not out['mine'] and not message.is_system:
+        out['sender'] = display_name(message.sender)
+    if message.shared_post_id:
+        if visible is None:
+            from . import posts
+
+            post = posts.get_visible(viewer, message.shared_post_id)
+        else:
+            post = visible.get(message.shared_post_id)
+        out['post'] = _post_card(post) if post else {'gone': True}
+    return out
+
+
+def serialize_many(messages, viewer, group=False):
+    from . import posts
+
+    ids = {m.shared_post_id for m in messages if m.shared_post_id}
+    visible = {p.pk: p for p in posts.visible_posts(viewer).filter(pk__in=ids)} if ids else {}
+    return [serialize(m, viewer, group, visible) for m in messages]
+
+
+# ─── Nhóm chat ───
+
+def _system(group, actor, text):
+    message = Message.objects.create(conversation=group, sender=actor, body=text[:MAX_MESSAGE_LENGTH], is_system=True)
+    Conversation.objects.filter(pk=group.pk).update(last_message_at=message.created_at)
+    ConversationMember.objects.filter(conversation=group, user=actor).update(last_read_id=message.pk)
+    return message
+
+
+def _clean_title(title):
+    return ' '.join((title or '').split())[:MAX_GROUP_TITLE]
+
+
+def _friends_among(user, user_ids):
+    """Những người trong `user_ids` đang là bạn của `user` (chỉ thêm được bạn bè vào nhóm)."""
+    wanted = set()
+    for value in user_ids:
+        try:
+            wanted.add(int(value))
+        except (TypeError, ValueError):
+            continue
+    return list(User.objects.filter(pk__in=wanted & friend_ids(user), is_active=True))
+
+
+def create_group(owner, title, user_ids):
+    people = _friends_among(owner, user_ids)
+    if len(people) < 2:
+        raise SocialError('Chọn ít nhất 2 người bạn để tạo nhóm.')
+    if len(people) + 1 > MAX_GROUP_MEMBERS:
+        raise SocialError(f'Nhóm tối đa {MAX_GROUP_MEMBERS} người.')
+    title = _clean_title(title) or _clean_title(', '.join(display_name(p) for p in [owner, *people]))
+    with transaction.atomic():
+        group = Conversation.objects.create(is_group=True, title=title, owner=owner)
+        ConversationMember.objects.bulk_create(
+            [ConversationMember(conversation=group, user=person) for person in [owner, *people]])
+        _system(group, owner, f'{display_name(owner)} đã tạo nhóm.')
+    for person in people:
+        notify(person, f'👥 {title}', f'{display_name(owner)} đã thêm bạn vào nhóm.',
+               reverse('social:group', args=[group.pk]), tag=f'group-{group.pk}')
+    return group
+
+
+def add_to_group(user, group, user_ids):
+    """Thành viên nào cũng thêm được bạn của mình vào nhóm."""
+    current = set(ConversationMember.objects.filter(conversation=group).values_list('user_id', flat=True))
+    if user.pk not in current:
+        raise SocialError('Bạn không ở trong nhóm này.')
+    people = [p for p in _friends_among(user, user_ids) if p.pk not in current]
+    if not people:
+        raise SocialError('Chọn ít nhất một người bạn chưa ở trong nhóm.')
+    if len(current) + len(people) > MAX_GROUP_MEMBERS:
+        raise SocialError(f'Nhóm tối đa {MAX_GROUP_MEMBERS} người.')
+    with transaction.atomic():
+        latest = group.messages.order_by('-id').values_list('id', flat=True).first() or 0
+        # Người mới không bị đếm các tin cũ là "chưa đọc"
+        ConversationMember.objects.bulk_create(
+            [ConversationMember(conversation=group, user=person, last_read_id=latest) for person in people])
+        _system(group, user, f'{display_name(user)} đã thêm {", ".join(display_name(p) for p in people)}.')
+    for person in people:
+        notify(person, f'👥 {group.title}', f'{display_name(user)} đã thêm bạn vào nhóm.',
+               reverse('social:group', args=[group.pk]), tag=f'group-{group.pk}')
+    return people
+
+
+def leave_group(user, group):
+    """Rời nhóm. Trưởng nhóm rời thì người vào sớm nhất lên thay; không còn ai thì nhóm bị xoá."""
+    with transaction.atomic():
+        if not ConversationMember.objects.filter(conversation=group, user=user).delete()[0]:
+            raise SocialError('Bạn không ở trong nhóm này.')
+        heir = ConversationMember.objects.filter(conversation=group).select_related('user').first()
+        if heir is None:
+            group.delete()
+            return
+        if group.owner_id == user.pk or group.owner_id is None:
+            group.owner = heir.user
+            group.save(update_fields=['owner'])
+        _system(group, user, f'{display_name(user)} đã rời nhóm.')
+
+
+def remove_from_group(user, group, target):
+    if group.owner_id != user.pk:
+        raise SocialError('Chỉ trưởng nhóm mới xoá được thành viên.')
+    if target.pk == user.pk:
+        raise SocialError('Muốn rời nhóm, hãy bấm "Rời nhóm".')
+    with transaction.atomic():
+        if not ConversationMember.objects.filter(conversation=group, user=target).delete()[0]:
+            raise SocialError('Người này không ở trong nhóm.')
+        _system(group, user, f'{display_name(user)} đã xoá {display_name(target)} khỏi nhóm.')
+
+
+def rename_group(user, group, title):
+    title = _clean_title(title)
+    if not title:
+        raise SocialError('Tên nhóm đang trống.')
+    if not is_member(group, user):
+        raise SocialError('Bạn không ở trong nhóm này.')
+    if title != group.title:
+        with transaction.atomic():
+            group.title = title
+            group.save(update_fields=['title'])
+            _system(group, user, f'{display_name(user)} đã đổi tên nhóm thành "{title}".')
 
 
 def counts(user):
     """Số trên huy hiệu ở menu: lời mời đang chờ và tin nhắn chưa đọc."""
     unread = (Message.objects.filter(Q(conversation__user_low=user) | Q(conversation__user_high=user),
                                      read_at__isnull=True).exclude(sender=user).count())
-    return {'requests': incoming_requests(user).count(), 'unread': unread}
+    return {'requests': incoming_requests(user).count(), 'unread': unread + sum(group_unread(user).values())}
 
 
 def age_of(birth_date, today=None):

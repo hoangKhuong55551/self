@@ -31,6 +31,12 @@
     {% endif %}
 </section>
 
+{% if relation == 'blocked' %}
+<div class="alert alert-warning d-flex align-items-center gap-2 py-2 small" role="note">
+    <i class="bi bi-slash-circle"></i>
+    <span>Bạn đã chặn người này nên hai bạn không thấy bài viết của nhau. <a href="{% url 'social:blocked' %}">Xem danh sách đã chặn</a></span>
+</div>
+{% endif %}
 <nav class="profile-tabs mb-3" aria-label="Hồ sơ của {{ person.username }}">
     <a href="?tab=posts" class="shelf-tab {% if tab == 'posts' %}active{% endif %}"><i class="bi bi-newspaper me-1"></i>Bài viết</a>
     <a href="?tab=about" class="shelf-tab {% if tab == 'about' %}active{% endif %}"><i class="bi bi-person-lines-fill me-1"></i>Giới thiệu</a>
@@ -182,5 +188,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/social.js' %}?v=1.0"></script>
+{% include "social/partials/scripts.html" %}
 {% endblock %}

@@ -12,11 +12,15 @@
             {% if conversations %}
             <div class="list-group list-group-flush">
                 {% for c in conversations %}
-                <a href="{% url 'social:thread' c.partner.username %}" class="list-group-item list-group-item-action person-row{% if c.unread %} is-unread{% endif %}">
+                <a href="{{ c.url }}" class="list-group-item list-group-item-action person-row{% if c.unread %} is-unread{% endif %}">
                     <span class="person-link">
+                        {% if c.is_group %}
+                        <span class="avatar-badge group-badge" aria-hidden="true"><i class="bi bi-people-fill"></i></span>
+                        {% else %}
                         {% include "social/partials/avatar.html" with person=c.partner %}
+                        {% endif %}
                         <span class="min-w-0">
-                            <span class="d-block small fw-semibold text-white text-truncate">{{ c.partner.get_full_name|default:c.partner.username }}</span>
+                            <span class="d-block small fw-semibold text-white text-truncate">{% if c.is_group %}{{ c.title }}{% else %}{{ c.partner.get_full_name|default:c.partner.username }}{% endif %}</span>
                             <span class="d-block text-truncate chat-preview">{% if c.last_is_mine %}Bạn: {% endif %}{{ c.preview|truncatechars:90 }}</span>
                         </span>
                     </span>
@@ -41,6 +45,30 @@
     </div>
 
     <div class="col-xl-4">
+        <details class="card mb-3 group-new"{% if not conversations %} open{% endif %}>
+            <summary class="card-header"><i class="bi bi-people-fill me-2 text-primary"></i>Tạo nhóm chat</summary>
+            {% if friends|length >= 2 %}
+            <form method="post" action="{% url 'social:group_new' %}" class="card-body">
+                {% csrf_token %}
+                <label class="form-label small" for="groupTitle">Tên nhóm</label>
+                <input type="text" name="title" id="groupTitle" class="form-control form-control-sm mb-3" maxlength="{{ max_title }}" placeholder="VD: Nhóm đồ án (bỏ trống thì lấy tên các thành viên)" autocomplete="off">
+                <div class="form-label small">Chọn ít nhất 2 người bạn</div>
+                <div class="member-pick mb-3">
+                    {% for person in friends %}
+                    <label class="member-pick-row">
+                        <input class="form-check-input" type="checkbox" name="members" value="{{ person.pk }}">
+                        {% include "social/partials/avatar.html" %}
+                        <span class="text-truncate small">{{ person.get_full_name|default:person.username }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+                <button class="btn btn-sm btn-primary w-100"><i class="bi bi-plus-lg me-1"></i>Tạo nhóm</button>
+            </form>
+            {% else %}
+            <div class="card-body small text-muted">Bạn cần ít nhất 2 người bạn để tạo nhóm chat.</div>
+            {% endif %}
+        </details>
+
         <div class="card mb-3">
             <div class="card-header"><i class="bi bi-pencil-square me-2 text-success"></i>Bắt đầu trò chuyện</div>
             <div class="list-group list-group-flush">

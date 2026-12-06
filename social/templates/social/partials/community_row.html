@@ -1,0 +1,21 @@
+{% comment %}Một cộng đồng trong danh sách. Variables: c (có member_count, my_state){% endcomment %}
+<div class="list-group-item person-row">
+    <a href="{% url 'social:community' c.pk %}" class="person-link">
+        <span class="avatar-badge community-badge" aria-hidden="true"><i class="bi bi-collection-fill"></i></span>
+        <span class="min-w-0">
+            <span class="d-block small fw-semibold text-white text-truncate">{{ c.name }}</span>
+            <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;"><i class="bi {% if c.is_private %}bi-lock-fill{% else %}bi-globe2{% endif %}"></i> {% if c.is_private %}Riêng tư{% else %}Công khai{% endif %} &bull; {{ c.member_count }} thành viên{% if c.description %} &bull; {{ c.description|truncatechars:70 }}{% endif %}</span>
+        </span>
+    </a>
+    <span class="flex-shrink-0">
+        {% if c.my_state == 'owner' %}<span class="badge text-bg-primary">Chủ cộng đồng</span>
+        {% elif c.my_state == 'member' %}<span class="badge text-bg-secondary">Thành viên</span>
+        {% elif c.my_state == 'pending' %}<span class="badge text-bg-warning">Chờ duyệt</span>
+        {% else %}
+        <form method="post" action="{% url 'social:community_action' c.pk 'join' %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-primary"><i class="bi bi-box-arrow-in-right me-1"></i>{% if c.is_private %}Xin tham gia{% else %}Tham gia{% endif %}</button>
+        </form>
+        {% endif %}
+    </span>
+</div>

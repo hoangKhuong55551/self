@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Cộng đồng | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+
+<div class="row g-3">
+    <div class="col-xl-7">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-collection-fill me-2 text-primary"></i>Cộng đồng của tôi</span>
+                <span class="small text-muted">{{ mine|length }}</span>
+            </div>
+            {% if mine %}
+            <div class="list-group list-group-flush">
+                {% for c in mine %}{% include "social/partials/community_row.html" %}{% endfor %}
+            </div>
+            {% else %}
+            <div class="card-body">
+                {% include "partials/empty_state.html" with icon="bi-collection" title="Bạn chưa ở cộng đồng nào" text="Tạo cộng đồng của riêng bạn, hoặc tham gia một cộng đồng ở danh sách bên dưới." %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-compass-fill me-2 text-success"></i>Khám phá cộng đồng</div>
+            <div class="card-body">
+                <form method="get" class="d-flex gap-2" role="search">
+                    <input type="search" name="q" value="{{ query }}" class="form-control" maxlength="50" placeholder="Tên hoặc chủ đề của cộng đồng..." aria-label="Tìm cộng đồng" autocomplete="off">
+                    <button class="btn btn-primary text-nowrap"><i class="bi bi-search me-1"></i>Tìm</button>
+                </form>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for c in discover %}{% include "social/partials/community_row.html" %}
+                {% empty %}
+                <div class="list-group-item text-center text-muted small py-4">{% if query %}Không có cộng đồng nào khớp “{{ query }}”.{% else %}Chưa có cộng đồng nào khác. Hãy là người tạo đầu tiên.{% endif %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <form method="post" class="card mb-3">
+            {% csrf_token %}
+            <div class="card-header"><i class="bi bi-plus-circle-fill me-2 text-warning"></i>Tạo cộng đồng</div>
+            <div class="card-body">
+                <label class="form-label small" for="communityName">Tên cộng đồng</label>
+                <input type="text" name="name" id="communityName" class="form-control mb-3" minlength="3" maxlength="{{ max_name }}" required placeholder="VD: Tự học lập trình Đà Nẵng" autocomplete="off">
+                <label class="form-label small" for="communityAbout">Giới thiệu</label>
+                <textarea name="description" id="communityAbout" class="form-control mb-3" rows="3" maxlength="{{ max_description }}" placeholder="Cộng đồng này nói về điều gì, dành cho ai?"></textarea>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="is_private" value="1" id="communityPrivate">
+                    <label class="form-check-label small" for="communityPrivate"><i class="bi bi-lock-fill me-1"></i>Riêng tư: chỉ thành viên đọc được bài, người mới phải được bạn duyệt</label>
+                </div>
+                <button class="btn btn-primary w-100"><i class="bi bi-plus-lg me-1"></i>Tạo cộng đồng</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -2,6 +2,7 @@
 Một bài viết. Variables: post (đã qua posts.decorate), visibilities, reactions, back (URL quay lại khi không có JS).
 Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả thẻ bằng bản mới máy chủ trả về.
 {% endcomment %}
+{% load core_tags %}
 {% with back=back|default:request.get_full_path %}
 <article class="card post mb-3" id="post-{{ post.pk }}" data-post="{{ post.pk }}">
     <div class="card-body">
@@ -17,7 +18,7 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                 <button class="icon-btn" data-bs-toggle="dropdown" aria-label="Tuỳ chọn bài viết"><i class="bi bi-three-dots"></i></button>
                 <div class="dropdown-menu dropdown-menu-end">
                     <a class="dropdown-item" href="{% url 'social:post' post.pk %}"><i class="bi bi-box-arrow-up-right me-2"></i>Mở bài viết</a>
-                    {% if post.is_mine %}
+                    {% if post.can_delete %}
                     <form method="post" action="{% url 'social:post_action' post.pk 'delete' %}" onsubmit="return confirm('Xoá bài viết này? Bình luận và cảm xúc cũng bị xoá.');">
                         {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
                         <button class="dropdown-item text-danger"><i class="bi bi-trash3 me-2"></i>Xoá bài viết</button>
@@ -26,6 +27,7 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                 </div>
             </div>
         </header>
+        {% if post.community %}<a href="{% url 'social:community' post.community.pk %}" class="post-community"><i class="bi bi-collection-fill"></i><span class="text-truncate">{{ post.community.name }}</span></a>{% endif %}
 
         {% if post.body %}<div class="post-body">{{ post.body|urlize }}</div>{% endif %}
         {% if post.image %}<a href="{% url 'social:post_image' post.pk %}" target="_blank" rel="noopener" class="post-image"><img src="{% url 'social:post_image' post.pk %}" alt="Ảnh trong bài viết của {{ post.author.username }}" loading="lazy"></a>{% endif %}
@@ -58,25 +60,8 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
         </div>
 
         <div class="post-actions">
-            <div class="react">
-                <form method="post" action="{% url 'social:post_action' post.pk 'react' %}" class="js-post-form flex-grow-1">
-                    {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-                    <input type="hidden" name="kind" value="{{ post.my_reaction|default:'like' }}">
-                    <button class="post-btn{% if post.my_reaction %} is-on react-{{ post.my_reaction }}{% endif %}" aria-pressed="{% if post.my_reaction %}true{% else %}false{% endif %}" title="{% if post.my_reaction %}Bỏ cảm xúc{% else %}Thích{% endif %}">
-                        {% if post.my_reaction %}<span aria-hidden="true">{{ post.my_emoji }}</span>{% else %}<i class="bi bi-hand-thumbs-up"></i>{% endif %} {{ post.my_label }}
-                    </button>
-                </form>
-                <button type="button" class="post-btn react-more" data-react-toggle aria-label="Chọn cảm xúc khác" aria-expanded="false"><i class="bi bi-chevron-up"></i></button>
-                <div class="react-picker" role="group" aria-label="Chọn cảm xúc">
-                    {% for kind, emoji, label in reactions %}
-                    <form method="post" action="{% url 'social:post_action' post.pk 'react' %}" class="js-post-form">
-                        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-                        <input type="hidden" name="kind" value="{{ kind }}">
-                        <button title="{{ label }}" aria-label="{{ label }}"{% if post.my_reaction == kind %} class="is-on"{% endif %}>{{ emoji }}</button>
-                    </form>
-                    {% endfor %}
-                </div>
-            </div>
+            {% url 'social:post_action' post.pk 'react' as react_url %}
+            {% include "social/partials/react.html" with url=react_url item=post key="post" %}
             <form method="post" action="{% url 'social:post_action' post.pk 'comments' %}" class="js-post-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
                 <button class="post-btn"><i class="bi bi-chat"></i> Bình luận</button>
@@ -91,41 +76,44 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
         </div>
 
         {% if post.share_target %}
-        <form method="post" action="{% url 'social:post_action' post.pk 'share' %}" class="post-share-form" hidden>
-            {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-            <textarea name="body" class="form-control form-control-sm mb-2" rows="2" maxlength="5000" placeholder="Nói gì đó về bài viết này (không bắt buộc)" aria-label="Lời dẫn khi chia sẻ"></textarea>
-            <div class="d-flex gap-2 justify-content-end align-items-center">
-                <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được lượt chia sẻ">
-                    {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
-                </select>
-                <button class="btn btn-sm btn-primary"><i class="bi bi-share-fill me-1"></i>Chia sẻ lên trang của tôi</button>
-            </div>
-        </form>
+        <div class="post-share" hidden>
+            <form method="post" action="{% url 'social:post_action' post.pk 'share' %}" class="post-share-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                <div class="post-share-title"><i class="bi bi-share-fill me-1"></i>Chia sẻ lên trang của tôi</div>
+                <textarea name="body" class="form-control form-control-sm mb-2" rows="2" maxlength="5000" placeholder="Nói gì đó về bài viết này (không bắt buộc)" aria-label="Lời dẫn khi chia sẻ"></textarea>
+                <div class="d-flex gap-2 justify-content-end align-items-center">
+                    <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được lượt chia sẻ">
+                        {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                    </select>
+                    <button class="btn btn-sm btn-primary"><i class="bi bi-share-fill me-1"></i>Chia sẻ</button>
+                </div>
+            </form>
+            <form method="post" action="{% url 'social:post_action' post.pk 'send' %}" class="post-share-form js-send-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                <div class="post-share-title"><i class="bi bi-chat-dots-fill me-1"></i>Gửi qua tin nhắn</div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <select name="to" class="form-select form-select-sm" style="flex: 1 1 11rem;" required aria-label="Gửi cho bạn bè hoặc nhóm" data-share-targets="{% url 'social:share_targets' %}">
+                        <option value="">Chọn bạn bè hoặc nhóm...</option>
+                    </select>
+                    <input type="text" name="body" class="form-control form-control-sm" style="flex: 2 1 12rem;" maxlength="500" placeholder="Lời nhắn (không bắt buộc)" aria-label="Lời nhắn kèm theo" autocomplete="off">
+                    <button class="btn btn-sm btn-primary"><i class="bi bi-send-fill me-1"></i>Gửi</button>
+                </div>
+            </form>
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-copy-link="{% url 'social:post' post.share_target.pk %}"><i class="bi bi-link-45deg me-1"></i>Sao chép liên kết</button>
+        </div>
         {% endif %}
 
         {% if post.show_comments %}
         <section class="post-comments" aria-label="Bình luận">
             {% for c in post.comment_list %}
-            <div class="comment">
-                <a href="{% url 'social:profile' c.author.username %}" class="flex-shrink-0" aria-label="{{ c.author.username }}">{% include "social/partials/avatar.html" with person=c.author %}</a>
-                <div class="comment-bubble">
-                    <a href="{% url 'social:profile' c.author.username %}" class="small fw-semibold text-white text-decoration-none">{{ c.author.get_full_name|default:c.author.username }}</a>
-                    <div class="comment-text">{{ c.body|urlize }}</div>
-                    <div class="text-dim" style="font-size: 0.7rem;">{{ c.created_at|ago }}</div>
-                </div>
-                {% if c.can_delete %}
-                <form method="post" action="{% url 'social:comment_delete' c.pk %}" class="js-post-form">
-                    {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
-                    <button class="icon-btn comment-del" title="Xoá bình luận" aria-label="Xoá bình luận"><i class="bi bi-x-lg"></i></button>
-                </form>
-                {% endif %}
-            </div>
+            {% include "social/partials/comment.html" with root=c is_reply=False %}
             {% empty %}
             <p class="small text-muted text-center my-2">Chưa có bình luận nào. Hãy là người đầu tiên.</p>
             {% endfor %}
             <form method="post" action="{% url 'social:post_action' post.pk 'comment' %}" class="js-post-form comment-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
                 <input type="text" name="body" class="form-control form-control-sm" maxlength="1000" placeholder="Viết bình luận..." aria-label="Viết bình luận" required autocomplete="off">
+                <button type="button" class="icon-btn emoji-btn" data-emoji title="Chèn emoji" aria-label="Chèn emoji"><i class="bi bi-emoji-smile"></i></button>
                 <button class="btn btn-sm btn-primary" aria-label="Gửi bình luận"><i class="bi bi-send-fill"></i></button>
             </form>
         </section>

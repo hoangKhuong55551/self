@@ -2,6 +2,8 @@
  * Life OS — trang trò chuyện.
  * Máy chủ chạy WSGI (không có WebSocket) nên trang hỏi tin mới định kỳ: 3 giây một lần khi đang
  * trò chuyện, thưa dần khi không ai nhắn, và dừng hẳn khi tab bị ẩn.
+ * Dùng chung cho chat hai người và nhóm. Tin nhắn có thể là chữ, ảnh, file, tin nhắn thoại, sticker,
+ * một bài viết được chia sẻ, hoặc dòng thông báo của nhóm. Gọi thoại / video chỉ có ở chat hai người.
  */
 (function () {
   const dataEl = document.getElementById('chatData');
@@ -9,6 +11,7 @@
   if (!dataEl || !log) return;
 
   const data = JSON.parse(dataEl.textContent);
+  window.LIFE_STICKERS = data.stickers || [];
   const form = document.getElementById('chatForm');
   const input = document.getElementById('chatInput');
   const sendBtn = document.getElementById('chatSend');
@@ -30,13 +33,116 @@
   const nearBottom = (slack = 120) => log.scrollHeight - log.scrollTop - log.clientHeight < slack;
   const toBottom = () => { log.scrollTop = log.scrollHeight; };
 
+  const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+  let playing = null; // tin nhắn thoại đang phát: mỗi lúc chỉ phát một cái
+
+  // Trình phát tin nhắn thoại. File thu từ trình duyệt thường không ghi sẵn độ dài nên dùng số giây máy chủ lưu.
+  function voice(att) {
+    const box = document.createElement('div');
+    box.className = 'chat-voice';
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'chat-voice-play';
+    play.setAttribute('aria-label', 'Phát tin nhắn thoại');
+    const icon = document.createElement('i');
+    icon.className = 'bi bi-play-fill';
+    play.append(icon);
+    const bar = document.createElement('span');
+    bar.className = 'chat-voice-bar';
+    const fill = document.createElement('span');
+    bar.append(fill);
+    const time = document.createElement('span');
+    time.className = 'chat-voice-time';
+    time.textContent = clock(att.duration || 0);
+    box.append(play, bar, time);
+
+    let audio = null;
+    const total = () => (audio && Number.isFinite(audio.duration) && audio.duration) || att.duration || 1;
+    const reset = () => {
+      icon.className = 'bi bi-play-fill';
+      play.setAttribute('aria-label', 'Phát tin nhắn thoại');
+    };
+    play.addEventListener('click', () => {
+      if (!audio) {
+        audio = new Audio(att.url);
+        audio.addEventListener('timeupdate', () => {
+          fill.style.width = Math.min(100, audio.currentTime / total() * 100) + '%';
+          time.textContent = clock(audio.currentTime);
+        });
+        audio.addEventListener('pause', reset);
+        audio.addEventListener('ended', () => { fill.style.width = '0'; time.textContent = clock(att.duration || 0); });
+        audio.addEventListener('error', () => { reset(); window.showToast?.('Không phát được tin nhắn thoại này.', 'danger'); });
+      }
+      if (!audio.paused) { audio.pause(); return; }
+      if (playing && playing !== audio) playing.pause();
+      playing = audio;
+      audio.play().then(() => {
+        icon.className = 'bi bi-pause-fill';
+        play.setAttribute('aria-label', 'Tạm dừng');
+      }).catch(() => {});
+    });
+    return box;
+  }
+
+  function postCard(post) {
+    if (post.gone) {
+      const gone = document.createElement('div');
+      gone.className = 'chat-post is-gone';
+      gone.textContent = 'Bài viết đã bị xoá hoặc bạn không có quyền xem.';
+      return gone;
+    }
+    const link = document.createElement('a');
+    link.className = 'chat-post';
+    link.href = post.url;
+    if (post.image) {
+      const img = document.createElement('img');
+      img.src = post.image; img.alt = ''; img.loading = 'lazy';
+      link.append(img);
+    }
+    const meta = document.createElement('span');
+    meta.className = 'chat-post-meta';
+    const author = document.createElement('strong');
+    author.textContent = 'Bài viết của ' + post.author;
+    const text = document.createElement('span');
+    text.textContent = post.text || (post.image ? 'Ảnh' : '');
+    meta.append(author, text);
+    link.append(meta);
+    return link;
+  }
+
   function bubble(m) {
     const row = document.createElement('div');
-    row.className = 'chat-msg' + (m.mine ? ' is-mine' : '');
     row.dataset.id = m.id;
+    // Chỉ dùng textContent / thuộc tính: nội dung và tên file của người khác không bao giờ thành HTML
+    if (m.system) {
+      row.className = 'chat-msg chat-system';
+      row.textContent = m.body;
+      return row;
+    }
+    row.className = 'chat-msg' + (m.mine ? ' is-mine' : '');
+    const stack = document.createElement('div');
+    stack.className = 'chat-stack';
+    if (m.sender) {
+      const who = document.createElement('span');
+      who.className = 'chat-sender';
+      who.textContent = m.sender;
+      stack.append(who);
+    }
+    const time = document.createElement('span');
+    time.className = 'chat-time';
+    time.textContent = m.time;
+    if (m.sticker) {
+      const sticker = document.createElement('div');
+      sticker.className = 'chat-sticker';
+      sticker.textContent = m.sticker;
+      sticker.setAttribute('role', 'img');
+      sticker.setAttribute('aria-label', 'Sticker ' + m.sticker);
+      stack.append(sticker);
+      row.append(stack, time);
+      return row;
+    }
     const body = document.createElement('div');
     body.className = 'chat-bubble';
-    // Chỉ dùng textContent / thuộc tính: nội dung và tên file của người khác không bao giờ thành HTML
     const att = m.attachment;
     if (att && att.image) {
       body.classList.add('has-image');
@@ -48,6 +154,8 @@
       img.addEventListener('load', () => { if (nearBottom(img.height + 160)) toBottom(); });
       link.append(img);
       body.append(link);
+    } else if (att && att.audio) {
+      body.append(voice(att));
     } else if (att) {
       const link = document.createElement('a');
       link.className = 'chat-file';
@@ -64,16 +172,15 @@
       link.append(icon, meta);
       body.append(link);
     }
+    if (m.post) body.append(postCard(m.post));
     if (m.body) {
       const text = document.createElement('div');
       text.className = 'chat-text';
       text.textContent = m.body;
       body.append(text);
     }
-    const time = document.createElement('span');
-    time.className = 'chat-time';
-    time.textContent = m.time;
-    row.append(body, time);
+    stack.append(body);
+    row.append(stack, time);
     return row;
   }
 
@@ -136,6 +243,7 @@
   function closeChat() {
     if (!form) return;
     form.hidden = true;
+    recorder.cancel();
     document.querySelector('.chat-hint')?.remove();
     const note = document.createElement('div');
     note.className = 'chat-closed';
@@ -144,6 +252,7 @@
   }
 
   async function poll() {
+    if (!log.isConnected) { stop(); return; } // nav.js đã chuyển sang trang khác
     if (polling || document.hidden) return;
     polling = true;
     try {
@@ -209,6 +318,7 @@
     }
     pending = file || null;
     if (fileInput) fileInput.value = ''; // file đi theo biến pending, không theo ô chọn file
+    updateButtons();
     if (!attachBar) return;
     attachBar.hidden = !pending;
     if (pending) {
@@ -237,14 +347,9 @@
     });
   }
 
-  async function send() {
-    const body = input.value.trim();
-    if (!body && !pending || sendBtn.disabled) return;
-    sendBtn.disabled = true;
+  // Gửi một tin bất kỳ (chữ, file, sticker, tin nhắn thoại). Trả về true nếu máy chủ nhận.
+  async function deliver(payload) {
     try {
-      const payload = new FormData();
-      payload.append('body', body);
-      if (pending) payload.append('file', pending, pending.name);
       const res = await fetch(data.send_url, {
         method: 'POST', credentials: 'same-origin',
         headers: { 'X-CSRFToken': csrf(), 'X-Requested-With': 'XMLHttpRequest' },
@@ -253,31 +358,139 @@
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) {
         window.showToast?.(out.error || 'Chưa gửi được tin nhắn, thử lại nhé.', 'danger');
-        return;
+        return false;
       }
-      input.value = '';
-      attach(null);
-      grow();
       append([out.message]);
       showSeen();
       toBottom();
       lastActivity = Date.now();
       schedule();
+      return true;
     } catch (e) {
       window.showToast?.('Mất kết nối, tin nhắn chưa được gửi.', 'danger');
-    } finally {
-      sendBtn.disabled = false;
-      input.focus();
+      return false;
     }
+  }
+
+  async function send() {
+    const body = input.value.trim();
+    if (!body && !pending || sendBtn.disabled) return;
+    sendBtn.disabled = true;
+    const payload = new FormData();
+    payload.append('body', body);
+    if (pending) payload.append('file', pending, pending.name);
+    if (await deliver(payload)) {
+      input.value = '';
+      attach(null);
+      grow();
+    }
+    sendBtn.disabled = false;
+    updateButtons();
+    input.focus();
+  }
+
+  // ── Tin nhắn thoại: thu bằng MediaRecorder rồi gửi như một file ──
+  const micBtn = document.getElementById('chatMic');
+  const recorder = (function () {
+    const bar = document.getElementById('chatRecord');
+    const timeEl = document.getElementById('chatRecordTime');
+    const supported = !!(bar && micBtn && window.MediaRecorder && navigator.mediaDevices?.getUserMedia);
+    let rec = null, stream = null, chunks = [], startedAt = 0, ticker = null, keep = false, opening = false;
+
+    function finish() {
+      clearInterval(ticker);
+      stream?.getTracks().forEach(t => t.stop());
+      bar.hidden = true;
+      if (data.can_send) form.hidden = false;
+      rec = stream = null;
+    }
+
+    async function start() {
+      if (!supported || rec || opening) return;
+      opening = true;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        window.showToast?.(e && e.name === 'NotAllowedError' ? 'Bạn cần cho phép dùng micro để thu âm.' : 'Không mở được micro.', 'danger');
+        return;
+      } finally {
+        opening = false;
+      }
+      const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t));
+      const current = rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+      chunks = [];
+      keep = false;
+      current.addEventListener('dataavailable', e => { if (e.data.size) chunks.push(e.data); });
+      current.addEventListener('stop', async () => {
+        const seconds = (Date.now() - startedAt) / 1000;
+        const mime = current.mimeType || type || 'audio/webm';
+        const blob = new Blob(chunks, { type: mime });
+        finish();
+        if (!keep) return;
+        if (seconds < 1 || !blob.size) { window.showToast?.('Tin nhắn thoại ngắn quá.', 'warning'); return; }
+        const payload = new FormData();
+        payload.append('voice', '1');
+        payload.append('duration', String(Math.round(seconds)));
+        payload.append('file', blob, mime.includes('mp4') ? 'voice.m4a' : mime.includes('ogg') ? 'voice.ogg' : 'voice.webm');
+        await deliver(payload);
+      });
+      current.start();
+      startedAt = Date.now();
+      bar.hidden = false;
+      form.hidden = true;
+      timeEl.textContent = '0:00';
+      ticker = setInterval(() => {
+        const seconds = (Date.now() - startedAt) / 1000;
+        timeEl.textContent = clock(seconds);
+        // Hết thời lượng cho phép thì tự gửi; đã rời trang chat thì bỏ
+        if (seconds >= data.max_voice_seconds || !log.isConnected) stop(log.isConnected);
+      }, 250);
+    }
+
+    function stop(send) {
+      if (!rec) return;
+      keep = send;
+      if (rec.state !== 'inactive') rec.stop(); else finish();
+    }
+
+    if (supported) {
+      micBtn.addEventListener('click', start);
+      document.getElementById('chatRecordCancel').addEventListener('click', () => stop(false));
+      document.getElementById('chatRecordSend').addEventListener('click', () => stop(true));
+    }
+    return { supported, cancel: () => stop(false) };
+  })();
+
+  // Đang gõ chữ hoặc có file chờ gửi thì hiện nút gửi, còn không thì hiện nút micro (như Messenger)
+  function updateButtons() {
+    if (!micBtn || !sendBtn || !input) return;
+    const typing = !!(input.value.trim() || pending);
+    micBtn.hidden = typing || !recorder.supported;
+    sendBtn.hidden = !typing && recorder.supported;
   }
 
   if (form && input) {
     form.addEventListener('submit', e => { e.preventDefault(); send(); });
-    input.addEventListener('input', grow);
+    input.addEventListener('input', () => { grow(); updateButtons(); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
     });
+    // Bảng emoji (emoji.js) báo sticker vừa chọn: gửi ngay thành một tin riêng
+    form.addEventListener('life:sticker', e => {
+      const payload = new FormData();
+      payload.append('sticker', e.detail);
+      deliver(payload);
+    });
+    updateButtons();
   }
+
+  // Nhóm chat: mở / đóng bảng thành viên
+  const groupToggle = document.getElementById('groupToggle');
+  const groupPanel = document.getElementById('groupPanel');
+  groupToggle?.addEventListener('click', () => {
+    groupPanel.hidden = !groupPanel.hidden;
+    groupToggle.setAttribute('aria-expanded', String(!groupPanel.hidden));
+  });
 
   olderBtn?.addEventListener('click', async () => {
     olderBtn.disabled = true;
@@ -296,49 +509,114 @@
     }
   });
 
-  // ── Gọi thoại (WebRTC) ──
-  // Âm thanh đi thẳng giữa hai trình duyệt. Máy chủ chỉ chuyển offer / answer; mỗi bên đợi gom xong
+  // ── Gọi thoại / video và chia sẻ màn hình (WebRTC, chỉ ở chat hai người) ──
+  // Tiếng và hình đi thẳng giữa hai trình duyệt. Máy chủ chỉ chuyển offer / answer; mỗi bên đợi gom xong
   // địa chỉ mạng (ICE) rồi mới gửi nên không cần kênh riêng cho từng candidate.
+  // Lời mời nào cũng có sẵn một đường hình (chưa phát gì) và một kênh dữ liệu. Nhờ vậy bật camera hay
+  // chia sẻ màn hình giữa cuộc gọi chỉ là đổi nguồn phát (replaceTrack), không phải thương lượng lại;
+  // kênh dữ liệu báo cho bên kia biết mình đang phát camera, màn hình hay không phát hình.
   window.LifeCall = (function () {
     const panel = document.getElementById('callPanel');
     const callBtn = document.getElementById('callBtn');
+    const videoBtn = document.getElementById('videoBtn');
     if (!panel || !window.RTCPeerConnection || !navigator.mediaDevices?.getUserMedia) {
-      if (callBtn) callBtn.hidden = true; // trình duyệt không hỗ trợ, hoặc trang không chạy trên https
+      // trình duyệt không hỗ trợ, hoặc trang không chạy trên https
+      if (callBtn) callBtn.hidden = true;
+      if (videoBtn) videoBtn.hidden = true;
       return { ring() {} };
     }
     const title = document.getElementById('callTitle');
     const status = document.getElementById('callStatus');
     const acceptBtn = document.getElementById('callAccept');
     const muteBtn = document.getElementById('callMute');
+    const cameraBtn = document.getElementById('callCamera');
+    const screenBtn = document.getElementById('callScreen');
     const endBtn = document.getElementById('callEnd');
     const endLabel = document.getElementById('callEndLabel');
     const audio = document.getElementById('callAudio');
+    const stage = document.getElementById('callStage');
+    const stageNote = document.getElementById('callStageNote');
+    const remoteVideo = document.getElementById('callRemote');
+    const localVideo = document.getElementById('callLocal');
+    const canShareScreen = !!navigator.mediaDevices.getDisplayMedia;
     const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+    const CAMERA = { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' };
 
-    let call = null;      // {id, status, outgoing, offer, answer}
-    let pc = null, stream = null, watch = null, clock = null, startedAt = 0;
+    let call = null;      // {id, status, outgoing, kind, offer, answer}
+    let pc = null, mic = null, cam = null, screen = null, videoTx = null, channel = null;
+    let remoteVideoMode = '';   // bên kia đang phát: '' | 'camera' | 'screen'
+    let shownLocal = null, watch = null, ticker = null, startedAt = 0, busy = false;
     const url = (id, action = '') => data.call_url.replace('__id__', id) + action;
 
-    function show(heading, text, { accept = false, mute = false, end = 'Kết thúc' } = {}) {
+    function show(heading, text, { accept = false, controls = false, end = 'Kết thúc' } = {}) {
       panel.hidden = false;
       title.textContent = heading;
       status.textContent = text;
       acceptBtn.hidden = !accept;
-      muteBtn.hidden = !mute;
+      muteBtn.hidden = !controls;
+      cameraBtn.hidden = !controls || !videoTx;
+      screenBtn.hidden = !controls || !videoTx || !canShareScreen;
       endLabel.textContent = end;
       if (callBtn) callBtn.disabled = true;
+      if (videoBtn) videoBtn.disabled = true;
+    }
+
+    // Khung hình: hình bên kia ở giữa, hình của mình (camera hoặc màn hình đang chia sẻ) ở góc
+    function renderStage() {
+      const local = screen || cam;
+      stage.hidden = !pc || !(local || remoteVideoMode);
+      remoteVideo.hidden = !remoteVideoMode;
+      stage.classList.toggle('is-screen', remoteVideoMode === 'screen');
+      stageNote.textContent = remoteVideoMode === 'screen' ? `${data.partner_name} đang chia sẻ màn hình`
+        : remoteVideoMode ? '' : `${data.partner_name} chưa bật camera`;
+      stageNote.classList.toggle('is-caption', !!remoteVideoMode);
+      if (local !== shownLocal) {
+        shownLocal = local;
+        localVideo.srcObject = local ? new MediaStream([local]) : null;
+      }
+      localVideo.hidden = !local;
+      localVideo.classList.toggle('is-screen', !!screen);
+      cameraBtn.setAttribute('aria-pressed', String(!!cam));
+      cameraBtn.querySelector('i').className = cam ? 'bi bi-camera-video-fill' : 'bi bi-camera-video-off-fill';
+      screenBtn.setAttribute('aria-pressed', String(!!screen));
+      screenBtn.classList.toggle('btn-primary', !!screen);
+      screenBtn.classList.toggle('btn-outline-secondary', !screen);
+    }
+
+    function tellPeer() {
+      if (channel?.readyState === 'open') channel.send(JSON.stringify({ video: screen ? 'screen' : cam ? 'camera' : '' }));
+    }
+
+    function bindChannel(ch) {
+      channel = ch;
+      ch.addEventListener('open', tellPeer);
+      ch.addEventListener('message', e => {
+        try {
+          const mode = JSON.parse(e.data).video;
+          remoteVideoMode = mode === 'screen' || mode === 'camera' ? mode : '';
+          renderStage();
+          if (remoteVideoMode) remoteVideo.play?.().catch(() => {});
+        } catch (err) { /* gói tin lạ: bỏ qua */ }
+      });
     }
 
     function cleanup(message) {
-      clearInterval(watch); clearInterval(clock);
-      watch = clock = null;
-      stream?.getTracks().forEach(t => t.stop());
+      clearInterval(watch); clearInterval(ticker);
+      watch = ticker = null;
+      [mic, cam, screen].forEach(track => { if (track) { track.onended = null; track.stop(); } });
+      try { channel?.close(); } catch (e) { /* đã đóng */ }
       pc?.close();
-      pc = stream = call = null;
-      audio.srcObject = null;
-      panel.hidden = true;
+      pc = mic = cam = screen = videoTx = channel = call = shownLocal = null;
+      remoteVideoMode = '';
+      busy = false;
+      audio.srcObject = remoteVideo.srcObject = localVideo.srcObject = null;
+      if (document.fullscreenElement === stage) document.exitFullscreen?.().catch(() => {});
+      panel.hidden = stage.hidden = true;
       panel.classList.remove('is-live');
+      muteBtn.setAttribute('aria-pressed', 'false');
+      muteBtn.querySelector('i').className = 'bi bi-mic-fill';
       if (callBtn) callBtn.disabled = false;
+      if (videoBtn) videoBtn.disabled = false;
       if (message) window.showToast?.(message, 'info');
       poll(); // lấy dòng "Cuộc gọi thoại · ..." vừa được ghi vào cuộc trò chuyện
     }
@@ -351,11 +629,31 @@
       return { ok: res.ok, out: await res.json().catch(() => ({})) };
     }
 
-    async function connect() {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // Xin micro (và camera nếu là cuộc gọi video). Không mở được camera thì vẫn gọi được bằng tiếng.
+    async function openMedia(withCamera) {
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withCamera ? CAMERA : false });
+      } catch (e) {
+        if (!withCamera) throw e;
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        window.showToast?.('Không mở được camera nên cuộc gọi chỉ có tiếng.', 'warning');
+      }
+      mic = stream.getAudioTracks()[0];
+      cam = stream.getVideoTracks()[0] || null;
+    }
+
+    function createPeer() {
       pc = new RTCPeerConnection(ICE);
-      stream.getTracks().forEach(t => pc.addTrack(t, stream));
-      pc.ontrack = e => { audio.srcObject = e.streams[0]; audio.play?.().catch(() => {}); };
+      pc.ontrack = e => {
+        if (e.track.kind === 'audio') {
+          audio.srcObject = new MediaStream([e.track]);
+          audio.play?.().catch(() => {});
+        } else {
+          remoteVideo.srcObject = new MediaStream([e.track]);
+        }
+      };
+      pc.ondatachannel = e => bindChannel(e.channel);
       pc.onconnectionstatechange = () => {
         if (!pc) return;
         if (pc.connectionState === 'connected') live();
@@ -367,23 +665,26 @@
     function gathered() {
       return new Promise(resolve => {
         if (pc.iceGatheringState === 'complete') return resolve();
-        const done = () => { pc.removeEventListener('icegatheringstatechange', check); resolve(); };
-        const check = () => { if (pc.iceGatheringState === 'complete') done(); };
-        pc.addEventListener('icegatheringstatechange', check);
+        const peer = pc;
+        const done = () => { peer.removeEventListener('icegatheringstatechange', check); resolve(); };
+        const check = () => { if (peer.iceGatheringState === 'complete') done(); };
+        peer.addEventListener('icegatheringstatechange', check);
         setTimeout(done, 3000);
       });
     }
 
     function live() {
-      if (clock) return;
+      if (ticker) return;
       startedAt = Date.now();
       panel.classList.add('is-live');
       const tick = () => {
         const s = Math.floor((Date.now() - startedAt) / 1000);
-        show(data.partner_name, `Đang gọi · ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, { mute: true });
+        show(data.partner_name, `Đang gọi · ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, { controls: true });
       };
       tick();
-      clock = setInterval(tick, 1000);
+      ticker = setInterval(tick, 1000);
+      tellPeer();
+      renderStage();
     }
 
     // Theo dõi trạng thái trên máy chủ: bên kia trả lời, từ chối, kết thúc, hoặc hết giờ đổ chuông
@@ -391,6 +692,7 @@
       clearInterval(watch);
       watch = setInterval(async () => {
         if (!call) return;
+        if (!log.isConnected) { hangUp(); return; } // đã rời trang chat giữa cuộc gọi
         try {
           const res = await fetch(url(call.id), { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
           if (!res.ok) return;
@@ -398,7 +700,7 @@
           if (!call || now.id !== call.id) return;
           if (now.status === 'active' && call.outgoing && now.answer && pc && !pc.currentRemoteDescription) {
             await pc.setRemoteDescription({ type: 'answer', sdp: now.answer });
-            show(data.partner_name, 'Đang kết nối...', { mute: true });
+            if (!ticker) show(data.partner_name, 'Đang kết nối...', { controls: true });
           }
           if (['ended', 'declined', 'missed'].includes(now.status)) {
             cleanup({ declined: call.outgoing ? `${data.partner_name} đã từ chối cuộc gọi.` : '', missed: call.outgoing ? `${data.partner_name} không trả lời.` : 'Cuộc gọi nhỡ.', ended: 'Cuộc gọi đã kết thúc.' }[now.status]);
@@ -407,48 +709,82 @@
       }, 1500);
     }
 
-    async function dial() {
-      if (call) return;
-      show(data.partner_name, 'Đang xin quyền micro...', { end: 'Huỷ' });
+    const mediaError = (e, doing) => e && e.name === 'NotAllowedError'
+      ? `Bạn cần cho phép dùng micro để ${doing}.` : 'Không mở được micro.';
+
+    async function dial(kind) {
+      if (call || busy) return;
+      busy = true;
+      show(data.partner_name, kind === 'video' ? 'Đang xin quyền micro và camera...' : 'Đang xin quyền micro...', { end: 'Huỷ' });
       try {
-        await connect();
+        await openMedia(kind === 'video');
+        if (!busy) { cleanup(); return; } // đã bấm Huỷ trong lúc trình duyệt hỏi quyền
+        createPeer();
+        pc.addTrack(mic, new MediaStream([mic]));
+        videoTx = pc.addTransceiver('video', { direction: 'sendrecv' });
+        if (cam) await videoTx.sender.replaceTrack(cam);
+        bindChannel(pc.createDataChannel('state'));
+        renderStage();
         await pc.setLocalDescription(await pc.createOffer());
         await gathered();
-        const { ok, out } = await post(data.call_start_url, { offer: pc.localDescription.sdp });
+        if (!busy || !pc) { cleanup(); return; }
+        const { ok, out } = await post(data.call_start_url, { offer: pc.localDescription.sdp, kind });
         if (!ok) { cleanup(); window.showToast?.(out.error || 'Chưa gọi được.', 'danger'); return; }
+        if (!busy || !pc) { cleanup(); post(url(out.call.id, 'end/')); return; }
         call = out.call;
         show(data.partner_name, 'Đang đổ chuông...', { end: 'Huỷ' });
         watchState();
       } catch (e) {
         cleanup();
-        window.showToast?.(e && e.name === 'NotAllowedError' ? 'Bạn cần cho phép dùng micro để gọi.' : 'Không mở được micro.', 'danger');
+        window.showToast?.(mediaError(e, 'gọi'), 'danger');
       }
     }
 
     function ring(incoming) {
-      if (call) return;
+      if (call || busy) return;
       call = incoming;
-      show(`${data.partner_name} đang gọi`, 'Cuộc gọi thoại đến', { accept: true, end: 'Từ chối' });
+      const video = incoming.kind === 'video';
+      show(`${data.partner_name} đang gọi${video ? ' video' : ''}`, video ? 'Cuộc gọi video đến' : 'Cuộc gọi thoại đến', { accept: true, end: 'Từ chối' });
       watchState();
     }
 
     async function accept() {
-      if (!call || call.outgoing) return;
+      if (!call || call.outgoing || busy) return;
+      busy = true;
+      const mine = call;
       acceptBtn.hidden = true;
       status.textContent = 'Đang kết nối...';
       try {
-        await connect();
-        await pc.setRemoteDescription({ type: 'offer', sdp: call.offer });
+        await openMedia(mine.kind === 'video');
+        if (call !== mine) { // bên kia đã huỷ (hoặc mình bấm Từ chối) trong lúc trình duyệt hỏi quyền
+          [mic, cam].forEach(track => track?.stop());
+          mic = cam = null;
+          busy = false;
+          return;
+        }
+        createPeer();
+        await pc.setRemoteDescription({ type: 'offer', sdp: mine.offer });
+        for (const tx of pc.getTransceivers()) {
+          const kind = tx.receiver.track.kind;
+          if (kind === 'audio') {
+            tx.direction = 'sendrecv';
+            await tx.sender.replaceTrack(mic);
+          } else if (kind === 'video') {
+            videoTx = tx;
+            tx.direction = 'sendrecv';
+            if (cam) await tx.sender.replaceTrack(cam);
+          }
+        }
+        renderStage();
         await pc.setLocalDescription(await pc.createAnswer());
         await gathered();
-        const { ok, out } = await post(url(call.id, 'answer/'), { answer: pc.localDescription.sdp });
+        if (call !== mine || !pc) return;
+        const { ok, out } = await post(url(mine.id, 'answer/'), { answer: pc.localDescription.sdp });
         if (!ok) { cleanup(out.error || 'Cuộc gọi đã kết thúc.'); return; }
-        endLabel.textContent = 'Kết thúc';
-        muteBtn.hidden = false;
+        if (!ticker && pc) show(data.partner_name, 'Đang kết nối...', { controls: true });
       } catch (e) {
-        const id = call && call.id;
-        cleanup(e && e.name === 'NotAllowedError' ? 'Bạn cần cho phép dùng micro để nghe máy.' : 'Không mở được micro.');
-        if (id) post(url(id, 'end/'));
+        cleanup(mediaError(e, 'nghe máy'));
+        post(url(mine.id, 'end/'));
       }
     }
 
@@ -458,15 +794,69 @@
       if (id) post(url(id, 'end/'));
     }
 
-    callBtn?.addEventListener('click', dial);
+    async function toggleCamera() {
+      if (!videoTx || !pc) return;
+      try {
+        if (cam) {
+          cam.stop();
+          cam = null;
+          if (!screen) await videoTx.sender.replaceTrack(null);
+        } else {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA });
+          if (!pc) { stream.getTracks().forEach(t => t.stop()); return; }
+          cam = stream.getVideoTracks()[0];
+          if (!screen) await videoTx.sender.replaceTrack(cam);
+        }
+      } catch (e) {
+        window.showToast?.(e && e.name === 'NotAllowedError' ? 'Bạn cần cho phép dùng camera.' : 'Không mở được camera.', 'danger');
+      }
+      if (!pc) return;
+      tellPeer();
+      renderStage();
+    }
+
+    async function stopScreen() {
+      if (!screen) return;
+      screen.onended = null;
+      screen.stop();
+      screen = null;
+      try { await videoTx?.sender.replaceTrack(cam); } catch (e) { /* cuộc gọi đã đóng */ }
+      if (!pc) return;
+      tellPeer();
+      renderStage();
+    }
+
+    async function toggleScreen() {
+      if (!videoTx || !pc || !canShareScreen) return;
+      if (screen) { stopScreen(); return; }
+      try {
+        const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+        if (!pc) { stream.getTracks().forEach(t => t.stop()); return; }
+        screen = stream.getVideoTracks()[0];
+        screen.onended = stopScreen; // bấm "Dừng chia sẻ" trên thanh của trình duyệt
+        await videoTx.sender.replaceTrack(screen);
+        tellPeer();
+        renderStage();
+      } catch (e) {
+        // Bấm Huỷ ở hộp chọn màn hình thì không báo lỗi
+        if (e && !['NotAllowedError', 'AbortError'].includes(e.name)) window.showToast?.('Không chia sẻ được màn hình.', 'danger');
+      }
+    }
+
+    callBtn?.addEventListener('click', () => dial('voice'));
+    videoBtn?.addEventListener('click', () => dial('video'));
     acceptBtn.addEventListener('click', accept);
     endBtn.addEventListener('click', hangUp);
+    cameraBtn.addEventListener('click', toggleCamera);
+    screenBtn.addEventListener('click', toggleScreen);
     muteBtn.addEventListener('click', () => {
-      const track = stream?.getAudioTracks()[0];
-      if (!track) return;
-      track.enabled = !track.enabled;
-      muteBtn.setAttribute('aria-pressed', String(!track.enabled));
-      muteBtn.querySelector('i').className = track.enabled ? 'bi bi-mic-fill' : 'bi bi-mic-mute-fill';
+      if (!mic) return;
+      mic.enabled = !mic.enabled;
+      muteBtn.setAttribute('aria-pressed', String(!mic.enabled));
+      muteBtn.querySelector('i').className = mic.enabled ? 'bi bi-mic-fill' : 'bi bi-mic-mute-fill';
+    });
+    document.getElementById('callFull')?.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen?.(); else stage.requestFullscreen?.().catch(() => {});
     });
     // Đóng tab giữa cuộc gọi: báo máy chủ để bên kia không phải chờ
     window.addEventListener('pagehide', () => {
@@ -475,6 +865,7 @@
     return { ring };
   })();
 
+  append(data.messages || []);
   cursor = lastId();
   showSeen();
   toBottom();

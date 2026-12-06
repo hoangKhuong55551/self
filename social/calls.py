@@ -1,7 +1,8 @@
 """
-Gọi thoại giữa hai người bạn bằng WebRTC. Máy chủ không có WebSocket nên hai trình duyệt trao đổi
-offer / answer qua các lần hỏi định kỳ; mỗi bên gom xong địa chỉ mạng (ICE) rồi mới gửi, nên chỉ
-cần đúng hai gói tin để nối máy.
+Gọi thoại / gọi video giữa hai người bạn bằng WebRTC. Máy chủ không có WebSocket nên hai trình duyệt
+trao đổi offer / answer qua các lần hỏi định kỳ; mỗi bên gom xong địa chỉ mạng (ICE) rồi mới gửi, nên
+chỉ cần đúng hai gói tin để nối máy. Lời mời luôn có sẵn đường hình nên bật camera hay chia sẻ màn
+hình giữa cuộc gọi không cần thương lượng lại (xem static/js/chat.js).
 """
 from datetime import timedelta
 
@@ -16,7 +17,7 @@ from .services import SocialError
 
 RING_SECONDS = 45
 MAX_CALL_HOURS = 4
-MAX_SDP_LENGTH = 20000
+MAX_SDP_LENGTH = 60000   # có cả đường hình và kênh dữ liệu nên dài hơn cuộc gọi chỉ có tiếng
 
 
 def _log(call, text):
@@ -35,13 +36,15 @@ def _finish(call, status):
             call.refresh_from_db()
             return call
         call.status, call.ended_at = status, now
+        video = call.kind == Call.Kind.VIDEO
+        icon, name = ('📹', 'video') if video else ('📞', 'thoại')
         if status == Call.Status.ENDED and call.answered_at:
             seconds = int((now - call.answered_at).total_seconds())
-            _log(call, f'📞 Cuộc gọi thoại · {seconds // 60} phút {seconds % 60:02d} giây')
+            _log(call, f'{icon} Cuộc gọi {name} · {seconds // 60} phút {seconds % 60:02d} giây')
         elif status == Call.Status.DECLINED:
-            _log(call, '📞 Cuộc gọi bị từ chối')
+            _log(call, f'{icon} Cuộc gọi {name} bị từ chối' if video else '📞 Cuộc gọi bị từ chối')
         else:
-            _log(call, '📞 Cuộc gọi nhỡ')
+            _log(call, f'{icon} Cuộc gọi {name} nhỡ' if video else '📞 Cuộc gọi nhỡ')
     return call
 
 
@@ -62,8 +65,9 @@ def _check_sdp(sdp):
     return sdp
 
 
-def start(caller, callee, offer):
+def start(caller, callee, offer, kind=''):
     offer = _check_sdp(offer)
+    kind = kind if kind in Call.Kind.values else Call.Kind.VOICE
     if not services.are_friends(caller, callee):
         raise SocialError('Chỉ gọi được cho bạn bè.')
     busy = Call.objects.filter(Q(caller__in=[caller, callee]) | Q(callee__in=[caller, callee]),
@@ -74,8 +78,9 @@ def start(caller, callee, offer):
                 raise SocialError('Bạn đang có một cuộc gọi khác.')
             raise SocialError(f'{services.display_name(callee)} đang bận cuộc gọi khác.')
     conversation = services.get_conversation(caller, callee, create=True)
-    call = Call.objects.create(conversation=conversation, caller=caller, callee=callee, offer=offer)
-    services.notify(callee, f'📞 {services.display_name(caller)} đang gọi', 'Mở Life OS để trả lời.',
+    call = Call.objects.create(conversation=conversation, caller=caller, callee=callee, offer=offer, kind=kind)
+    icon = '📹' if kind == Call.Kind.VIDEO else '📞'
+    services.notify(callee, f'{icon} {services.display_name(caller)} đang gọi', 'Mở Life OS để trả lời.',
                     reverse('social:thread', args=[caller.username]), tag=f'call-{caller.pk}')
     return call
 
@@ -116,7 +121,7 @@ def incoming(user):
 def serialize(call, user):
     mine = call.caller_id == user.pk
     return {
-        'id': call.pk, 'status': call.status, 'outgoing': mine,
+        'id': call.pk, 'status': call.status, 'outgoing': mine, 'kind': call.kind,
         'offer': '' if mine else call.offer,
         'answer': call.answer if mine else '',
     }

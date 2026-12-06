@@ -1,0 +1,38 @@
+{% comment %}Một bình luận (hoặc một câu trả lời). Variables: c, root (bình luận gốc của cụm), post, is_reply, reactions, back{% endcomment %}
+{% load core_tags %}
+<div class="comment{% if is_reply %} is-reply{% endif %}" id="comment-{{ c.pk }}">
+    <a href="{% url 'social:profile' c.author.username %}" class="flex-shrink-0" aria-label="{{ c.author.username }}">{% include "social/partials/avatar.html" with person=c.author %}</a>
+    <div class="comment-main">
+        <div class="comment-bubble">
+            <a href="{% url 'social:profile' c.author.username %}" class="small fw-semibold text-white text-decoration-none">{{ c.author.get_full_name|default:c.author.username }}</a>
+            <div class="comment-text">{{ c.body|urlize }}</div>
+            {% if c.reaction_total %}<span class="comment-reacts" title="{{ c.reaction_total }} lượt bày tỏ cảm xúc"><span class="post-emojis">{% for e in c.reaction_top %}{{ e }}{% endfor %}</span> {{ c.reaction_total }}</span>{% endif %}
+        </div>
+        <div class="comment-meta">
+            {% url 'social:comment_react' c.pk as react_url %}
+            {% include "social/partials/react.html" with url=react_url item=c key=c.pk small=True %}
+            <button type="button" class="comment-link" data-reply-toggle="{{ root.pk }}" data-reply-name="{{ c.author.get_full_name|default:c.author.username }}">Trả lời</button>
+            {% if c.can_delete %}
+            <form method="post" action="{% url 'social:comment_delete' c.pk %}" class="js-post-form d-inline">
+                {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
+                <button class="comment-link comment-del" title="Xoá bình luận{% if not is_reply and c.reply_list %} và các câu trả lời{% endif %}">Xoá</button>
+            </form>
+            {% endif %}
+            <span class="text-dim" title="{{ c.created_at|date:'H:i d/m/Y' }}">{{ c.created_at|ago }}</span>
+        </div>
+        {% if not is_reply %}
+        {% if c.reply_list %}
+        <div class="comment-replies">
+            {% for r in c.reply_list %}{% include "social/partials/comment.html" with c=r root=c is_reply=True %}{% endfor %}
+        </div>
+        {% endif %}
+        <form method="post" action="{% url 'social:post_action' post.pk 'comment' %}" class="js-post-form comment-form reply-form" data-reply-form="{{ c.pk }}" hidden>
+            {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
+            <input type="hidden" name="parent" value="{{ c.pk }}">
+            <input type="text" name="body" class="form-control form-control-sm" maxlength="1000" placeholder="Viết câu trả lời..." aria-label="Trả lời bình luận của {{ c.author.username }}" required autocomplete="off">
+            <button type="button" class="icon-btn emoji-btn" data-emoji title="Chèn emoji" aria-label="Chèn emoji"><i class="bi bi-emoji-smile"></i></button>
+            <button class="btn btn-sm btn-primary" aria-label="Gửi câu trả lời"><i class="bi bi-send-fill"></i></button>
+        </form>
+        {% endif %}
+    </div>
+</div>

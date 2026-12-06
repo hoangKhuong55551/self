@@ -388,13 +388,13 @@ class PostTests(Base):
     def test_feed_query_count_does_not_grow_with_posts(self):
         for i in range(3):
             self.post(self.binh, f'bài {i}', 'public')
-        with self.assertNumQueries(8):
+        with self.assertNumQueries(10):
             posts.feed(self.an)
         for i in range(6):
             p = self.post(self.binh, f'thêm {i}', 'public')
             posts.react(self.an, p, 'like')
             posts.add_comment(self.chi, p, 'hay')
-        with self.assertNumQueries(8):
+        with self.assertNumQueries(10):
             posts.feed(self.an)
 
 
