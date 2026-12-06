@@ -527,11 +527,24 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 }
 
 // ─────────────────────────────────────────────
-// 10. Huy hiệu Bạn bè / Tin nhắn trên menu: cập nhật mỗi phút khi tab đang mở
+// 10. Huy hiệu Bạn bè / Tin nhắn trên menu và cuộc gọi đến: cập nhật định kỳ khi tab đang mở
 // ─────────────────────────────────────────────
 (function () {
   const badges = document.querySelectorAll('[data-social-count]');
   if (!badges.length || !window.fetch) return;
+
+  // Có người gọi tới khi mình đang ở trang khác: hiện một lời nhắc, bấm vào để sang trang chat trả lời
+  let announced = 0;
+  function announceCall(call) {
+    if (!call || call.id === announced || location.pathname === call.url) return;
+    announced = call.id;
+    showToast(`📞 ${call.from} đang gọi cho bạn. Bấm vào đây để trả lời.`, 'info', 30000);
+    const toast = document.querySelector('#toastContainer .lifeos-toast:last-child');
+    if (toast) {
+      toast.style.cursor = 'pointer';
+      toast.addEventListener('click', e => { if (!e.target.closest('.btn-close')) location.href = call.url; });
+    }
+  }
 
   async function refresh() {
     if (document.hidden) return;
@@ -539,6 +552,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
       const res = await fetch('/social/counts/', { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
       if (!res.ok || res.redirected) return;
       const counts = await res.json();
+      announceCall(counts.call);
       badges.forEach(el => {
         const n = counts[el.dataset.socialCount] || 0;
         el.textContent = n > 99 ? '99+' : n;
@@ -547,6 +561,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     } catch (e) { /* mất mạng: lần sau thử lại */ }
   }
 
-  setInterval(refresh, 60000);
+  // 20 giây một lần: đủ nhanh để kịp thấy cuộc gọi đến (chuông đổ 45 giây)
+  setInterval(refresh, 20000);
   document.addEventListener('visibilitychange', refresh);
 })();

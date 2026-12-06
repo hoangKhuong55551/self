@@ -1,0 +1,13 @@
+{% if suggestions %}
+<div class="card mb-3">
+    <div class="card-header"><i class="bi bi-stars me-2 text-warning"></i>Gợi ý kết bạn</div>
+    <div class="list-group list-group-flush">
+        {% for person in suggestions %}
+        <div class="list-group-item person-row">
+            {% include "social/partials/person.html" with note=person.reason %}
+            {% include "social/partials/friend_buttons.html" with relation='none' back=request.get_full_path %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}

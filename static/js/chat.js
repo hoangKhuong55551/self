@@ -161,6 +161,7 @@
       }
       if (out.seen !== seen) { seen = out.seen; showSeen(); if (stick) toBottom(); }
       if (!out.can_send && data.can_send) { data.can_send = false; closeChat(); }
+      if (out.call) window.LifeCall?.ring(out.call);
     } catch (e) {
       /* mất mạng tạm thời: lần hỏi sau thử lại */
     } finally {
@@ -294,6 +295,185 @@
       olderBtn.disabled = false;
     }
   });
+
+  // ── Gọi thoại (WebRTC) ──
+  // Âm thanh đi thẳng giữa hai trình duyệt. Máy chủ chỉ chuyển offer / answer; mỗi bên đợi gom xong
+  // địa chỉ mạng (ICE) rồi mới gửi nên không cần kênh riêng cho từng candidate.
+  window.LifeCall = (function () {
+    const panel = document.getElementById('callPanel');
+    const callBtn = document.getElementById('callBtn');
+    if (!panel || !window.RTCPeerConnection || !navigator.mediaDevices?.getUserMedia) {
+      if (callBtn) callBtn.hidden = true; // trình duyệt không hỗ trợ, hoặc trang không chạy trên https
+      return { ring() {} };
+    }
+    const title = document.getElementById('callTitle');
+    const status = document.getElementById('callStatus');
+    const acceptBtn = document.getElementById('callAccept');
+    const muteBtn = document.getElementById('callMute');
+    const endBtn = document.getElementById('callEnd');
+    const endLabel = document.getElementById('callEndLabel');
+    const audio = document.getElementById('callAudio');
+    const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+
+    let call = null;      // {id, status, outgoing, offer, answer}
+    let pc = null, stream = null, watch = null, clock = null, startedAt = 0;
+    const url = (id, action = '') => data.call_url.replace('__id__', id) + action;
+
+    function show(heading, text, { accept = false, mute = false, end = 'Kết thúc' } = {}) {
+      panel.hidden = false;
+      title.textContent = heading;
+      status.textContent = text;
+      acceptBtn.hidden = !accept;
+      muteBtn.hidden = !mute;
+      endLabel.textContent = end;
+      if (callBtn) callBtn.disabled = true;
+    }
+
+    function cleanup(message) {
+      clearInterval(watch); clearInterval(clock);
+      watch = clock = null;
+      stream?.getTracks().forEach(t => t.stop());
+      pc?.close();
+      pc = stream = call = null;
+      audio.srcObject = null;
+      panel.hidden = true;
+      panel.classList.remove('is-live');
+      if (callBtn) callBtn.disabled = false;
+      if (message) window.showToast?.(message, 'info');
+      poll(); // lấy dòng "Cuộc gọi thoại · ..." vừa được ghi vào cuộc trò chuyện
+    }
+
+    async function post(path, fields) {
+      const res = await fetch(path, {
+        method: 'POST', credentials: 'same-origin', body: new URLSearchParams(fields || {}),
+        headers: { 'X-CSRFToken': csrf(), 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      return { ok: res.ok, out: await res.json().catch(() => ({})) };
+    }
+
+    async function connect() {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      pc = new RTCPeerConnection(ICE);
+      stream.getTracks().forEach(t => pc.addTrack(t, stream));
+      pc.ontrack = e => { audio.srcObject = e.streams[0]; audio.play?.().catch(() => {}); };
+      pc.onconnectionstatechange = () => {
+        if (!pc) return;
+        if (pc.connectionState === 'connected') live();
+        if (pc.connectionState === 'failed') hangUp('Không nối được cuộc gọi. Mạng của một trong hai bên có thể đang chặn kết nối trực tiếp.');
+      };
+    }
+
+    // Đợi gom xong ICE (tối đa 3 giây) để SDP gửi đi đã chứa đủ địa chỉ
+    function gathered() {
+      return new Promise(resolve => {
+        if (pc.iceGatheringState === 'complete') return resolve();
+        const done = () => { pc.removeEventListener('icegatheringstatechange', check); resolve(); };
+        const check = () => { if (pc.iceGatheringState === 'complete') done(); };
+        pc.addEventListener('icegatheringstatechange', check);
+        setTimeout(done, 3000);
+      });
+    }
+
+    function live() {
+      if (clock) return;
+      startedAt = Date.now();
+      panel.classList.add('is-live');
+      const tick = () => {
+        const s = Math.floor((Date.now() - startedAt) / 1000);
+        show(data.partner_name, `Đang gọi · ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`, { mute: true });
+      };
+      tick();
+      clock = setInterval(tick, 1000);
+    }
+
+    // Theo dõi trạng thái trên máy chủ: bên kia trả lời, từ chối, kết thúc, hoặc hết giờ đổ chuông
+    function watchState() {
+      clearInterval(watch);
+      watch = setInterval(async () => {
+        if (!call) return;
+        try {
+          const res = await fetch(url(call.id), { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+          if (!res.ok) return;
+          const now = (await res.json()).call;
+          if (!call || now.id !== call.id) return;
+          if (now.status === 'active' && call.outgoing && now.answer && pc && !pc.currentRemoteDescription) {
+            await pc.setRemoteDescription({ type: 'answer', sdp: now.answer });
+            show(data.partner_name, 'Đang kết nối...', { mute: true });
+          }
+          if (['ended', 'declined', 'missed'].includes(now.status)) {
+            cleanup({ declined: call.outgoing ? `${data.partner_name} đã từ chối cuộc gọi.` : '', missed: call.outgoing ? `${data.partner_name} không trả lời.` : 'Cuộc gọi nhỡ.', ended: 'Cuộc gọi đã kết thúc.' }[now.status]);
+          }
+        } catch (e) { /* mất mạng tạm thời */ }
+      }, 1500);
+    }
+
+    async function dial() {
+      if (call) return;
+      show(data.partner_name, 'Đang xin quyền micro...', { end: 'Huỷ' });
+      try {
+        await connect();
+        await pc.setLocalDescription(await pc.createOffer());
+        await gathered();
+        const { ok, out } = await post(data.call_start_url, { offer: pc.localDescription.sdp });
+        if (!ok) { cleanup(); window.showToast?.(out.error || 'Chưa gọi được.', 'danger'); return; }
+        call = out.call;
+        show(data.partner_name, 'Đang đổ chuông...', { end: 'Huỷ' });
+        watchState();
+      } catch (e) {
+        cleanup();
+        window.showToast?.(e && e.name === 'NotAllowedError' ? 'Bạn cần cho phép dùng micro để gọi.' : 'Không mở được micro.', 'danger');
+      }
+    }
+
+    function ring(incoming) {
+      if (call) return;
+      call = incoming;
+      show(`${data.partner_name} đang gọi`, 'Cuộc gọi thoại đến', { accept: true, end: 'Từ chối' });
+      watchState();
+    }
+
+    async function accept() {
+      if (!call || call.outgoing) return;
+      acceptBtn.hidden = true;
+      status.textContent = 'Đang kết nối...';
+      try {
+        await connect();
+        await pc.setRemoteDescription({ type: 'offer', sdp: call.offer });
+        await pc.setLocalDescription(await pc.createAnswer());
+        await gathered();
+        const { ok, out } = await post(url(call.id, 'answer/'), { answer: pc.localDescription.sdp });
+        if (!ok) { cleanup(out.error || 'Cuộc gọi đã kết thúc.'); return; }
+        endLabel.textContent = 'Kết thúc';
+        muteBtn.hidden = false;
+      } catch (e) {
+        const id = call && call.id;
+        cleanup(e && e.name === 'NotAllowedError' ? 'Bạn cần cho phép dùng micro để nghe máy.' : 'Không mở được micro.');
+        if (id) post(url(id, 'end/'));
+      }
+    }
+
+    function hangUp(message) {
+      const id = call && call.id;
+      cleanup(typeof message === 'string' ? message : '');
+      if (id) post(url(id, 'end/'));
+    }
+
+    callBtn?.addEventListener('click', dial);
+    acceptBtn.addEventListener('click', accept);
+    endBtn.addEventListener('click', hangUp);
+    muteBtn.addEventListener('click', () => {
+      const track = stream?.getAudioTracks()[0];
+      if (!track) return;
+      track.enabled = !track.enabled;
+      muteBtn.setAttribute('aria-pressed', String(!track.enabled));
+      muteBtn.querySelector('i').className = track.enabled ? 'bi bi-mic-fill' : 'bi bi-mic-mute-fill';
+    });
+    // Đóng tab giữa cuộc gọi: báo máy chủ để bên kia không phải chờ
+    window.addEventListener('pagehide', () => {
+      if (call) navigator.sendBeacon?.(url(call.id, 'end/'), new URLSearchParams({ csrfmiddlewaretoken: csrf() }));
+    });
+    return { ring };
+  })();
 
   cursor = lastId();
   showSeen();

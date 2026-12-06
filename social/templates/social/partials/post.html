@@ -1,0 +1,135 @@
+{% comment %}
+Một bài viết. Variables: post (đã qua posts.decorate), visibilities, reactions, back (URL quay lại khi không có JS).
+Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả thẻ bằng bản mới máy chủ trả về.
+{% endcomment %}
+{% with back=back|default:request.get_full_path %}
+<article class="card post mb-3" id="post-{{ post.pk }}" data-post="{{ post.pk }}">
+    <div class="card-body">
+        <header class="post-head">
+            <a href="{% url 'social:profile' post.author.username %}" class="person-link">
+                {% include "social/partials/avatar.html" with person=post.author %}
+                <span class="min-w-0">
+                    <span class="d-block small fw-semibold text-white text-truncate">{{ post.author.get_full_name|default:post.author.username }}{% if post.is_share %} <span class="fw-normal text-muted">đã chia sẻ một bài viết</span>{% endif %}</span>
+                    <span class="d-block text-dim" style="font-size: 0.74rem;" title="{{ post.created_at|date:'H:i d/m/Y' }}">{{ post.created_at|ago }} &bull; <i class="bi {{ post.visibility_icon }}" title="{{ post.get_visibility_display }}"></i> <span class="visually-hidden">{{ post.get_visibility_display }}</span></span>
+                </span>
+            </a>
+            <div class="dropdown flex-shrink-0">
+                <button class="icon-btn" data-bs-toggle="dropdown" aria-label="Tuỳ chọn bài viết"><i class="bi bi-three-dots"></i></button>
+                <div class="dropdown-menu dropdown-menu-end">
+                    <a class="dropdown-item" href="{% url 'social:post' post.pk %}"><i class="bi bi-box-arrow-up-right me-2"></i>Mở bài viết</a>
+                    {% if post.is_mine %}
+                    <form method="post" action="{% url 'social:post_action' post.pk 'delete' %}" onsubmit="return confirm('Xoá bài viết này? Bình luận và cảm xúc cũng bị xoá.');">
+                        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                        <button class="dropdown-item text-danger"><i class="bi bi-trash3 me-2"></i>Xoá bài viết</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        {% if post.body %}<div class="post-body">{{ post.body|urlize }}</div>{% endif %}
+        {% if post.image %}<a href="{% url 'social:post_image' post.pk %}" target="_blank" rel="noopener" class="post-image"><img src="{% url 'social:post_image' post.pk %}" alt="Ảnh trong bài viết của {{ post.author.username }}" loading="lazy"></a>{% endif %}
+
+        {% if post.is_share %}
+        <div class="post-shared">
+            {% if post.original %}
+            <a href="{% url 'social:profile' post.original.author.username %}" class="person-link mb-2">
+                {% include "social/partials/avatar.html" with person=post.original.author %}
+                <span class="min-w-0">
+                    <span class="d-block small fw-semibold text-white text-truncate">{{ post.original.author.get_full_name|default:post.original.author.username }}</span>
+                    <span class="d-block text-dim" style="font-size: 0.74rem;">{{ post.original.created_at|date:"H:i d/m/Y" }}</span>
+                </span>
+            </a>
+            {% if post.original.body %}<div class="post-body">{{ post.original.body|urlize }}</div>{% endif %}
+            {% if post.original.image %}<a href="{% url 'social:post' post.original.pk %}" class="post-image"><img src="{% url 'social:post_image' post.original.pk %}" alt="Ảnh trong bài viết gốc" loading="lazy"></a>{% endif %}
+            <a href="{% url 'social:post' post.original.pk %}" class="small">Xem bài gốc <i class="bi bi-arrow-right"></i></a>
+            {% else %}
+            <div class="small text-muted"><i class="bi bi-lock-fill me-1"></i>Bài viết gốc đã bị xoá hoặc bạn không có quyền xem.</div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="post-summary">
+            <span>{% if post.reaction_total %}<span class="post-emojis">{% for e in post.reaction_top %}{{ e }}{% endfor %}</span> {{ post.reaction_total }}{% endif %}</span>
+            <span>
+                {% if post.comment_count %}<a href="{% url 'social:post' post.pk %}" class="text-reset text-decoration-none">{{ post.comment_count }} bình luận</a>{% endif %}
+                {% if post.share_count %}{% if post.comment_count %} &bull; {% endif %}{{ post.share_count }} lượt chia sẻ{% endif %}
+            </span>
+        </div>
+
+        <div class="post-actions">
+            <div class="react">
+                <form method="post" action="{% url 'social:post_action' post.pk 'react' %}" class="js-post-form flex-grow-1">
+                    {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                    <input type="hidden" name="kind" value="{{ post.my_reaction|default:'like' }}">
+                    <button class="post-btn{% if post.my_reaction %} is-on react-{{ post.my_reaction }}{% endif %}" aria-pressed="{% if post.my_reaction %}true{% else %}false{% endif %}" title="{% if post.my_reaction %}Bỏ cảm xúc{% else %}Thích{% endif %}">
+                        {% if post.my_reaction %}<span aria-hidden="true">{{ post.my_emoji }}</span>{% else %}<i class="bi bi-hand-thumbs-up"></i>{% endif %} {{ post.my_label }}
+                    </button>
+                </form>
+                <button type="button" class="post-btn react-more" data-react-toggle aria-label="Chọn cảm xúc khác" aria-expanded="false"><i class="bi bi-chevron-up"></i></button>
+                <div class="react-picker" role="group" aria-label="Chọn cảm xúc">
+                    {% for kind, emoji, label in reactions %}
+                    <form method="post" action="{% url 'social:post_action' post.pk 'react' %}" class="js-post-form">
+                        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                        <input type="hidden" name="kind" value="{{ kind }}">
+                        <button title="{{ label }}" aria-label="{{ label }}"{% if post.my_reaction == kind %} class="is-on"{% endif %}>{{ emoji }}</button>
+                    </form>
+                    {% endfor %}
+                </div>
+            </div>
+            <form method="post" action="{% url 'social:post_action' post.pk 'comments' %}" class="js-post-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
+                <button class="post-btn"><i class="bi bi-chat"></i> Bình luận</button>
+            </form>
+            {% if post.share_target %}
+            <button type="button" class="post-btn" data-share-toggle aria-expanded="false"><i class="bi bi-share"></i> Chia sẻ</button>
+            {% endif %}
+            <form method="post" action="{% url 'social:post_action' post.pk 'save' %}" class="js-post-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                <button class="post-btn{% if post.is_saved %} is-on{% endif %}" aria-pressed="{% if post.is_saved %}true{% else %}false{% endif %}"><i class="bi bi-bookmark{% if post.is_saved %}-fill{% endif %}"></i> {% if post.is_saved %}Đã lưu{% else %}Lưu{% endif %}</button>
+            </form>
+        </div>
+
+        {% if post.share_target %}
+        <form method="post" action="{% url 'social:post_action' post.pk 'share' %}" class="post-share-form" hidden>
+            {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+            <textarea name="body" class="form-control form-control-sm mb-2" rows="2" maxlength="5000" placeholder="Nói gì đó về bài viết này (không bắt buộc)" aria-label="Lời dẫn khi chia sẻ"></textarea>
+            <div class="d-flex gap-2 justify-content-end align-items-center">
+                <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được lượt chia sẻ">
+                    {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                </select>
+                <button class="btn btn-sm btn-primary"><i class="bi bi-share-fill me-1"></i>Chia sẻ lên trang của tôi</button>
+            </div>
+        </form>
+        {% endif %}
+
+        {% if post.show_comments %}
+        <section class="post-comments" aria-label="Bình luận">
+            {% for c in post.comment_list %}
+            <div class="comment">
+                <a href="{% url 'social:profile' c.author.username %}" class="flex-shrink-0" aria-label="{{ c.author.username }}">{% include "social/partials/avatar.html" with person=c.author %}</a>
+                <div class="comment-bubble">
+                    <a href="{% url 'social:profile' c.author.username %}" class="small fw-semibold text-white text-decoration-none">{{ c.author.get_full_name|default:c.author.username }}</a>
+                    <div class="comment-text">{{ c.body|urlize }}</div>
+                    <div class="text-dim" style="font-size: 0.7rem;">{{ c.created_at|ago }}</div>
+                </div>
+                {% if c.can_delete %}
+                <form method="post" action="{% url 'social:comment_delete' c.pk %}" class="js-post-form">
+                    {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
+                    <button class="icon-btn comment-del" title="Xoá bình luận" aria-label="Xoá bình luận"><i class="bi bi-x-lg"></i></button>
+                </form>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p class="small text-muted text-center my-2">Chưa có bình luận nào. Hãy là người đầu tiên.</p>
+            {% endfor %}
+            <form method="post" action="{% url 'social:post_action' post.pk 'comment' %}" class="js-post-form comment-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
+                <input type="text" name="body" class="form-control form-control-sm" maxlength="1000" placeholder="Viết bình luận..." aria-label="Viết bình luận" required autocomplete="off">
+                <button class="btn btn-sm btn-primary" aria-label="Gửi bình luận"><i class="bi bi-send-fill"></i></button>
+            </form>
+        </section>
+        {% endif %}
+    </div>
+</article>
+{% endwith %}

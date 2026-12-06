@@ -158,12 +158,12 @@ class ProfileTests(Base):
         Wallet.objects.create(user=self.binh, name='Ví kín của Bình', balance=987654321)
         self.binh.email = 'binh-secret@example.com'
         self.binh.save()
-        self.url = reverse('social:profile', args=['binh'])
+        self.url = reverse('social:profile', args=['binh']) + '?tab=about'
 
     def test_stranger_sees_only_the_card(self):
         r = self.client.get(self.url)
         self.assertContains(r, 'Trần Bình')
-        self.assertContains(r, 'Chỉ bạn bè mới xem được hoạt động')
+        self.assertContains(r, 'Hoạt động đang được giữ riêng')
         self.assertFalse(r.context['is_open'])
         self.assertNotIn('stats', r.context)
         self.assertNotContains(r, 'heatmap-grid')
@@ -185,9 +185,9 @@ class ProfileTests(Base):
         self.assertEqual((self.binh.profile.xp, self.binh.achievements.count(), self.binh.xp_events.count()), before)
 
     def test_own_public_profile(self):
-        r = self.client.get(reverse('social:profile', args=['an']))
+        r = self.client.get(reverse('social:profile', args=['an']) + '?tab=about')
         self.assertEqual(r.context['relation'], services.SELF)
-        self.assertContains(r, 'Đây là hồ sơ bạn bè nhìn thấy')
+        self.assertContains(r, 'Bạn đang thấy mọi mục của mình')
         self.assertNotContains(r, 'Kết bạn</button>')
 
     def test_login_required_everywhere(self):
@@ -230,7 +230,8 @@ class MessagingTests(Base):
 
         self.client.force_login(self.an)
         self.assertEqual(self.client.get(self.poll_url, {'after': data['message']['id']}).json(),
-                         {'messages': [], 'seen': data['message']['id'], 'has_older': False, 'can_send': True})
+                         {'messages': [], 'seen': data['message']['id'], 'has_older': False, 'can_send': True,
+                          'call': None})
 
     def test_message_body_is_escaped(self):
         self.send('<script>alert(1)</script>')
@@ -317,7 +318,7 @@ class MessagingTests(Base):
     def test_counts_endpoint(self):
         services.send_request(self.chi, self.an)
         services.send_message(self.binh, self.an, 'Alo')
-        self.assertEqual(json.loads(self.client.get(reverse('social:counts')).content), {'requests': 1, 'unread': 1})
+        self.assertEqual(json.loads(self.client.get(reverse('social:counts')).content), {'requests': 1, 'unread': 1, 'call': None})
 
 
 def png(size=(2400, 1200), mode='RGB'):

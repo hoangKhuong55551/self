@@ -66,11 +66,15 @@ def can_view(viewer, other):
     return other.is_active and (is_discoverable(other) or relation(viewer, other) != NONE)
 
 
-def friends_of(user):
+def friend_ids(user):
     links = Friendship.objects.filter(status=Friendship.Status.ACCEPTED)
     ids = set(links.filter(requester=user).values_list('addressee_id', flat=True))
     ids.update(links.filter(addressee=user).values_list('requester_id', flat=True))
-    return (User.objects.filter(pk__in=ids, is_active=True).select_related('profile')
+    return ids
+
+
+def friends_of(user):
+    return (User.objects.filter(pk__in=friend_ids(user), is_active=True).select_related('profile')
             .order_by('first_name', 'last_name', 'username'))
 
 
@@ -142,25 +146,122 @@ def unfriend(user, other):
         link.delete()
 
 
+def _relations(viewer, people):
+    """{id người kia: quan hệ} cho cả danh sách bằng một truy vấn."""
+    state = {}
+    links = Friendship.objects.filter(
+        Q(requester=viewer, addressee__in=people) | Q(addressee=viewer, requester__in=people))
+    for link in links:
+        other_id = link.addressee_id if link.requester_id == viewer.pk else link.requester_id
+        if link.status == Friendship.Status.ACCEPTED:
+            state[other_id] = FRIENDS
+        else:
+            state[other_id] = OUTGOING if link.requester_id == viewer.pk else INCOMING
+    return state
+
+
+# Mục hồ sơ tìm được -> (mục quyền riêng tư, nhãn hiện trong kết quả)
+SEARCH_FIELDS = {'location': ('location', 'Sống tại'), 'school': ('school', 'Học tại'),
+                 'interests': ('interests', 'Sở thích'), 'about': ('about', 'Tiểu sử')}
+
+
 def search_people(viewer, query):
-    """Tìm theo tên đăng nhập hoặc họ tên; trả về [(user, quan hệ)]."""
-    query = (query or '').strip().lstrip('@')[:50]
+    """
+    Tìm theo tên đăng nhập, họ tên, nơi sống, trường, sở thích, tiểu sử; trả về [(user, quan hệ)].
+    Một mục hồ sơ chỉ được dùng để tìm khi người tìm được phép xem mục đó: tìm "Đà Nẵng"
+    không làm lộ người đang để nơi sống ở chế độ kín.
+    """
+    from . import privacy
+
+    query = ' '.join((query or '').split()).lstrip('@')[:50]
     if len(query) < 2:
         return []
     match = Q(username__icontains=query)
     for word in query.split():
         match |= Q(first_name__icontains=word) | Q(last_name__icontains=word)
-    people = list(User.objects.filter(match, is_active=True, profile__is_discoverable=True)
-                  .exclude(pk=viewer.pk).select_related('profile').order_by('username')[:SEARCH_LIMIT])
-    links = Friendship.objects.filter(
-        Q(requester=viewer, addressee__in=people) | Q(addressee=viewer, requester__in=people))
-    state = {}
-    for link in links:
-        if link.status == Friendship.Status.ACCEPTED:
-            state[link.other(viewer).pk] = FRIENDS
-        else:
-            state[link.other(viewer).pk] = OUTGOING if link.requester_id == viewer.pk else INCOMING
-    return [(person, state.get(person.pk, NONE)) for person in people]
+    for field in SEARCH_FIELDS:
+        match |= Q(**{f'profile__{field}__icontains': query})
+    candidates = list(User.objects.filter(match, is_active=True, profile__is_discoverable=True)
+                      .exclude(pk=viewer.pk).select_related('profile').order_by('username')[:200])
+    state = _relations(viewer, candidates)
+    needle, words = query.casefold(), query.casefold().split()
+    out = []
+    for person in candidates:
+        rel = state.get(person.pk, NONE)
+        person.match_note = ''
+        names = (person.username.casefold(), person.first_name.casefold(), person.last_name.casefold())
+        by_name = needle in names[0] or any(word in name for word in words for name in names[1:])
+        if not by_name:
+            for field, (section, label) in SEARCH_FIELDS.items():
+                value = getattr(person.profile, field)
+                if needle in value.casefold() and privacy.can_see(person.profile, section, rel):
+                    person.match_note = f'{label}: {value}' if field != 'about' else 'Khớp phần tiểu sử'
+                    break
+            else:
+                continue
+        out.append((person, rel))
+        if len(out) >= SEARCH_LIMIT:
+            break
+    return out
+
+
+def suggestions(user, limit=6):
+    """
+    Gợi ý kết bạn: bạn chung, cùng trường, cùng nơi sống, chung sở thích. Chỉ dùng những mục
+    mà người được gợi ý để công khai. Trả về [user] kèm thuộc tính `reason`.
+    """
+    from collections import Counter
+
+    from . import privacy
+
+    mine = friend_ids(user)
+    pending = Friendship.objects.filter(Q(requester=user) | Q(addressee=user), status=Friendship.Status.PENDING)
+    excluded = mine | {user.pk}
+    for link in pending:
+        excluded.update((link.requester_id, link.addressee_id))
+
+    mutual = Counter()
+    if mine:
+        links = Friendship.objects.filter(Q(requester__in=mine) | Q(addressee__in=mine),
+                                          status=Friendship.Status.ACCEPTED)
+        for a, b in links.values_list('requester_id', 'addressee_id'):
+            for other in (a, b):
+                if other not in excluded:
+                    mutual[other] += 1
+
+    profile = getattr(user, 'profile', None)
+    my_interests = {i.casefold() for i in privacy.split_interests(getattr(profile, 'interests', ''))}
+    alike = Q(pk__in=list(mutual))
+    if profile and profile.school:
+        alike |= Q(profile__school__iexact=profile.school)
+    if profile and profile.location:
+        alike |= Q(profile__location__iexact=profile.location)
+    for interest in my_interests:
+        alike |= Q(profile__interests__icontains=interest)
+    people = (User.objects.filter(alike, is_active=True, profile__is_discoverable=True)
+              .exclude(pk__in=excluded).select_related('profile')[:300])
+
+    scored = []
+    for person in people:
+        info = privacy.visible_info(person, NONE)
+        reasons, score = [], mutual[person.pk] * 3
+        if mutual[person.pk]:
+            reasons.append(f'{mutual[person.pk]} bạn chung')
+        if profile and profile.school and info.get('school', '').casefold() == profile.school.casefold():
+            reasons.append('Cùng trường')
+            score += 2
+        if profile and profile.location and info.get('location', '').casefold() == profile.location.casefold():
+            reasons.append('Cùng nơi sống')
+            score += 1
+        shared = [i for i in info.get('interests', []) if i.casefold() in my_interests]
+        if shared:
+            reasons.append('Cùng thích ' + ', '.join(shared[:2]))
+            score += len(shared)
+        if score:
+            person.reason = ' · '.join(reasons)
+            scored.append((score, person.pk, person))
+    scored.sort(key=lambda row: (-row[0], row[1]))
+    return [person for _, _, person in scored[:limit]]
 
 
 # ─── Nhắn tin ───
@@ -321,6 +422,11 @@ def counts(user):
     unread = (Message.objects.filter(Q(conversation__user_low=user) | Q(conversation__user_high=user),
                                      read_at__isnull=True).exclude(sender=user).count())
     return {'requests': incoming_requests(user).count(), 'unread': unread}
+
+
+def age_of(birth_date, today=None):
+    today = today or timezone.localdate()
+    return today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))
 
 
 # ─── Thông báo đẩy ───

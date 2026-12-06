@@ -6,6 +6,16 @@ app_name = 'social'
 
 urlpatterns = [
     path('', views.hub, name='hub'),
+    path('feed/', views.feed, name='feed'),
+    path('saved/', views.saved, name='saved'),
+    path('edit/', views.edit_profile, name='edit_profile'),
+    path('posts/<int:post_id>/', views.post_detail, name='post'),
+    path('posts/<int:post_id>/image/', views.post_image, name='post_image'),
+    path('posts/<int:post_id>/<slug:action>/', views.post_action, name='post_action'),
+    path('comments/<int:comment_id>/delete/', views.comment_delete, name='comment_delete'),
+    path('call/<int:call_id>/', views.call_state, name='call_state'),
+    path('call/<int:call_id>/<slug:action>/', views.call_action, name='call_action'),
+    path('chat/<str:username>/call/', views.call_start, name='call_start'),
     path('counts/', views.counts, name='counts'),
     path('u/<str:username>/', views.profile, name='profile'),
     path('u/<str:username>/<slug:action>/', views.friend_action, name='friend_action'),

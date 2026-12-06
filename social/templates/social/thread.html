@@ -14,6 +14,19 @@
                 <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">@{{ person.username }} &bull; Lv.{{ person_profile.level|default:1 }}</span>
             </span>
         </a>
+        {% if can_send %}<button type="button" class="icon-btn ms-auto" id="callBtn" title="Gọi thoại" aria-label="Gọi thoại cho {{ person.username }}"><i class="bi bi-telephone-fill"></i></button>{% endif %}
+    </div>
+
+    <div class="call-panel" id="callPanel" hidden role="status" aria-live="polite">
+        <span class="call-pulse" aria-hidden="true"><i class="bi bi-telephone-fill"></i></span>
+        <span class="flex-grow-1 min-w-0">
+            <span class="d-block fw-semibold text-white text-truncate" id="callTitle"></span>
+            <span class="d-block small text-muted" id="callStatus"></span>
+        </span>
+        <button type="button" class="btn btn-sm btn-success" id="callAccept" hidden><i class="bi bi-telephone-fill me-1"></i>Trả lời</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="callMute" hidden aria-pressed="false"><i class="bi bi-mic-fill"></i><span class="visually-hidden">Tắt tiếng micro</span></button>
+        <button type="button" class="btn btn-sm btn-danger" id="callEnd"><i class="bi bi-telephone-x-fill me-1"></i><span id="callEndLabel">Kết thúc</span></button>
+        <audio id="callAudio" autoplay playsinline></audio>
     </div>
 
     <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Tin nhắn với {{ person.username }}" tabindex="0">
@@ -49,5 +62,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/chat.js' %}?v=1.1"></script>
+<script src="{% static 'js/chat.js' %}?v=1.2"></script>
 {% endblock %}

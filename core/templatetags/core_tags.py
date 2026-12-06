@@ -91,6 +91,25 @@ def markdownify(text):
 
 
 @register.filter
+def ago(value):
+    """Thời gian tương đối bằng tiếng Việt: 'Vừa xong', '5 phút trước', '3 giờ trước', quá một tuần thì in ngày."""
+    from django.utils import timezone
+
+    if not value:
+        return ''
+    seconds = (timezone.now() - value).total_seconds()
+    if seconds < 60:
+        return 'Vừa xong'
+    if seconds < 3600:
+        return f'{int(seconds // 60)} phút trước'
+    if seconds < 86400:
+        return f'{int(seconds // 3600)} giờ trước'
+    if seconds < 7 * 86400:
+        return f'{int(seconds // 86400)} ngày trước'
+    return timezone.localtime(value).strftime('%d/%m/%Y')
+
+
+@register.filter
 def css_pct(value):
     """
     Phần trăm dùng trong CSS (style="width: ...%"), luôn dùng dấu chấm và nằm trong 0..100.
