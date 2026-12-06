@@ -1,0 +1,85 @@
+{
+  "id": "it-25",
+  "order": 25,
+  "kind": "interview",
+  "title": "Interview: Electronic Publishing",
+  "title_vi": "Phỏng vấn: Xuất bản điện tử",
+  "summary": "Người làm xuất bản điện tử nói về sách điện tử, máy đọc sách, bản quyền và tương lai của sách giấy. Bài này học từ vựng ngành xuất bản số, cách nhấn mạnh bằng câu chẻ (It is … that…, What … is …), cùng các tiền tố và động từ đuôi -ise.",
+  "words": [
+    {"w": "electronic publishing", "pos": "n", "ipa": "/ɪˌlekˌtrɒnɪk ˈpʌblɪʃɪŋ/", "vi": "xuất bản điện tử", "ex": "Electronic publishing lets a small company sell books all over the world.", "ex_vi": "Xuất bản điện tử cho phép một công ty nhỏ bán sách ra khắp thế giới."},
+    {"w": "ebook", "pos": "n", "ipa": "/ˈiːbʊk/", "vi": "sách điện tử", "ex": "I bought the ebook because it was cheaper than the paper copy.", "ex_vi": "Tôi mua bản sách điện tử vì nó rẻ hơn bản giấy."},
+    {"w": "e-reader", "pos": "n", "ipa": "/ˈiː riːdə/", "vi": "máy đọc sách điện tử", "ex": "Her e-reader holds more than a thousand novels.", "ex_vi": "Máy đọc sách của cô ấy chứa hơn một nghìn cuốn tiểu thuyết."},
+    {"w": "publisher", "pos": "n", "ipa": "/ˈpʌblɪʃə/", "vi": "nhà xuất bản", "ex": "The publisher releases the print and digital versions on the same day.", "ex_vi": "Nhà xuất bản phát hành bản in và bản số trong cùng một ngày."},
+    {"w": "author", "pos": "n", "ipa": "/ˈɔːθə/", "vi": "tác giả", "ex": "The author answers readers' questions on her website.", "ex_vi": "Tác giả trả lời câu hỏi của độc giả trên website của mình."},
+    {"w": "copyright", "pos": "n", "ipa": "/ˈkɒpiraɪt/", "vi": "bản quyền", "ex": "Copyright protects a writer's work from being copied without permission.", "ex_vi": "Bản quyền bảo vệ tác phẩm của người viết khỏi bị sao chép khi chưa được phép."},
+    {"w": "DRM", "pos": "n", "ipa": "/ˌdiː ɑːr ˈem/", "vi": "quản lý bản quyền số", "ex": "Because of DRM, the file opens only on registered devices.", "ex_vi": "Do có quản lý bản quyền số, tệp chỉ mở được trên các thiết bị đã đăng ký."},
+    {"w": "piracy", "pos": "n", "ipa": "/ˈpaɪrəsi/", "vi": "sao chép lậu, vi phạm bản quyền", "ex": "Piracy reduces the income of writers and musicians.", "ex_vi": "Nạn sao chép lậu làm giảm thu nhập của nhà văn và nhạc sĩ."},
+    {"w": "royalty", "pos": "n", "ipa": "/ˈrɔɪəlti/", "vi": "tiền bản quyền, nhuận bút", "ex": "The writer receives a royalty for every copy sold.", "ex_vi": "Người viết nhận tiền bản quyền cho mỗi bản bán được."},
+    {"w": "audiobook", "pos": "n", "ipa": "/ˈɔːdiəʊbʊk/", "vi": "sách nói", "ex": "He listens to an audiobook while he drives to work.", "ex_vi": "Anh ấy nghe sách nói trong lúc lái xe đi làm."},
+    {"w": "EPUB", "pos": "n", "ipa": "/ˈiːpʌb/", "vi": "định dạng sách điện tử EPUB", "ex": "Most ebook shops sell their titles as EPUB files.", "ex_vi": "Phần lớn cửa hàng sách điện tử bán các đầu sách dưới dạng tệp EPUB."},
+    {"w": "edition", "pos": "n", "ipa": "/ɪˈdɪʃn/", "vi": "ấn bản, lần xuất bản", "ex": "The second edition of the manual corrects several mistakes.", "ex_vi": "Ấn bản thứ hai của cuốn hướng dẫn sửa một số lỗi."},
+    {"w": "print on demand", "pos": "n", "ipa": "/ˌprɪnt ɒn dɪˈmɑːnd/", "vi": "in theo yêu cầu", "ex": "With print on demand, a copy is produced only when someone orders it.", "ex_vi": "Với in theo yêu cầu, một bản sách chỉ được in khi có người đặt mua."},
+    {"w": "e-ink", "pos": "n", "ipa": "/ˈiː ɪŋk/", "vi": "mực điện tử", "ex": "An e-ink screen is easy to read in bright sunlight.", "ex_vi": "Màn hình mực điện tử dễ đọc dưới ánh nắng gắt."},
+    {"w": "self-publishing", "pos": "n", "ipa": "/ˌself ˈpʌblɪʃɪŋ/", "vi": "tự xuất bản", "ex": "Self-publishing allows writers to sell their books without a traditional publisher.", "ex_vi": "Tự xuất bản cho phép người viết bán sách mà không cần nhà xuất bản truyền thống."},
+    {"w": "subscription", "pos": "n", "ipa": "/səbˈskrɪpʃn/", "vi": "gói thuê bao, đăng ký trả phí định kỳ", "ex": "A monthly subscription gives access to thousands of magazines.", "ex_vi": "Một gói thuê bao hằng tháng cho phép đọc hàng nghìn tạp chí."},
+    {"w": "digitise", "pos": "v", "ipa": "/ˈdɪdʒɪtaɪz/", "vi": "số hoá", "ex": "The library plans to digitise its collection of old newspapers.", "ex_vi": "Thư viện dự định số hoá bộ sưu tập báo cũ của mình."},
+    {"w": "annotate", "pos": "v", "ipa": "/ˈænəteɪt/", "vi": "ghi chú (vào văn bản)", "ex": "Students can annotate the text and share their notes online.", "ex_vi": "Sinh viên có thể ghi chú vào văn bản và chia sẻ ghi chú trực tuyến."}
+  ],
+  "focus": {
+    "title": "Nhấn mạnh bằng câu chẻ; tiền tố và động từ đuôi -ise",
+    "summary": "Khi muốn người nghe chú ý vào đúng một thông tin, tiếng Anh tách nó ra bằng It is/was … that… hoặc What … is …; phần Word study ôn các tiền tố thường gặp và cách tạo động từ bằng đuôi -ise.",
+    "sections": [
+      {"heading": "It is / was … that …", "body": [
+        {"t": "formula", "text": "It + is / was + phần cần nhấn mạnh + that (who) + phần còn lại của câu"},
+        {"t": "p", "text": "Từ câu gốc *The publisher released the ebook in March*, có thể nhấn mạnh gần như bất kỳ thành phần nào: chủ ngữ, tân ngữ hoặc trạng ngữ."},
+        {"t": "example", "en": "**It was the publisher that** released the ebook in March.", "vi": "Chính nhà xuất bản đã phát hành cuốn sách điện tử vào tháng Ba.", "note": "nhấn chủ ngữ; với người có thể dùng who"},
+        {"t": "example", "en": "**It was the ebook that** the publisher released in March.", "vi": "Thứ mà nhà xuất bản phát hành vào tháng Ba chính là cuốn sách điện tử.", "note": "nhấn tân ngữ"},
+        {"t": "example", "en": "**It was in March that** the publisher released the ebook.", "vi": "Chính vào tháng Ba nhà xuất bản đã phát hành cuốn sách điện tử.", "note": "nhấn thời gian"},
+        {"t": "warn", "text": "Từ nối là **that** (hoặc *who* cho người), không dùng *what* hay *when*. Sai: *It was in 2007 when/what the device appeared.* Đúng: It was in 2007 **that** the device appeared."}
+      ]},
+      {"heading": "What … is / was …", "body": [
+        {"t": "formula", "text": "What + S + V + is / was + phần cần nhấn mạnh"},
+        {"t": "p", "text": "Mệnh đề *What…* đưa thông tin đã biết lên trước, dồn sự chú ý vào phần đứng **sau be**. Mệnh đề What được coi là số ít nên dùng **is / was**."},
+        {"t": "example", "en": "**What readers want is** a lower price.", "vi": "Điều độc giả muốn là giá thấp hơn.", "note": "câu gốc: Readers want a lower price."},
+        {"t": "example", "en": "**What I like about ebooks is** being able to search the text.", "vi": "Điều tôi thích ở sách điện tử là có thể tìm kiếm trong văn bản."},
+        {"t": "tip", "text": "Để nhấn mạnh hành động, dùng *do*: **What the software does is (to) convert** the file into another format."}
+      ]},
+      {"heading": "Word study: tiền tố và động từ đuôi -ise", "body": [
+        {"t": "table", "head": ["Tiền tố", "Nghĩa", "Ví dụ"], "rows": [
+          ["e-", "điện tử", "ebook, e-reader, e-commerce"],
+          ["tele-", "từ xa", "telecommunications, teleworking"],
+          ["multi-", "nhiều", "multimedia, multitasking"],
+          ["hyper-", "vượt ra ngoài, liên kết", "hyperlink, hypertext"],
+          ["re-", "lại", "reprint, reformat"],
+          ["up- / down-", "lên / xuống", "upload, update, download"],
+          ["de-", "làm ngược lại", "decode, decompress"]
+        ]},
+        {"t": "p", "text": "Thêm **-ise** vào tính từ hoặc danh từ để tạo động từ mang nghĩa *làm cho trở nên…*: digital → **digitise**, computer → **computerise**, standard → **standardise**, custom → **customise**, minimum → **minimise**, synchronous → **synchronise**."},
+        {"t": "tip", "text": "Tiếng Anh Mỹ viết **-ize** (digitize, customize); cả hai cách viết đều đúng, chỉ cần nhất quán trong một văn bản."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "It was in 2007 ___ the company released its first e-reader.", "options": ["what", "when it", "that", "which it"], "answer": 2, "explain": "Câu chẻ It was + trạng ngữ + **that** + mệnh đề. *what* không dùng làm từ nối ở đây; *when it* và *which it* làm câu thừa chủ ngữ."},
+      {"type": "mcq", "q": "___ I like most about ebooks is the built-in dictionary.", "options": ["It", "What", "That", "Which"], "answer": 1, "explain": "Cấu trúc **What** + S + V + is + phần nhấn mạnh: What I like most … is the built-in dictionary."},
+      {"type": "mcq", "q": "It is the publisher, not the author, ___ decides the price of the book.", "options": ["who", "what", "whom", "whose"], "answer": 0, "explain": "Nhấn mạnh chủ ngữ chỉ người/tổ chức trong câu chẻ: dùng **who** (hoặc that). *whom* làm tân ngữ, *whose* chỉ sở hữu, *what* không dùng."},
+      {"type": "mcq", "q": "The archive wants to ___ its paper records so that people can search them online.", "options": ["digital", "digitally", "digitisation", "digitise"], "answer": 3, "explain": "Sau *wants to* cần động từ: **digitise** (số hoá). *digital* là tính từ, *digitally* là trạng từ, *digitisation* là danh từ."},
+      {"type": "fill", "q": "The app lets you ___ (custom) the font and the background colour.", "answers": ["customise", "customize"], "explain": "Thêm -ise vào *custom* để tạo động từ: **customise** = tuỳ biến (tiếng Anh Mỹ: customize)."},
+      {"type": "fill", "q": "What students need ___ a version that is updated every year.", "answers": ["is"], "explain": "Mệnh đề *What students need* được coi là số ít nên động từ là **is**."},
+      {"type": "fill", "q": "Working from home through a network connection is called ___working.", "answers": ["tele", "tele-"], "explain": "Tiền tố **tele-** nghĩa là *từ xa*: teleworking = làm việc từ xa."},
+      {"type": "error", "parts": ["It was the high price", "what stopped", "many readers from buying", "the first devices."], "answer": 1, "fix": "that stopped", "explain": "Trong câu chẻ với It, từ nối là **that**, không phải what: It was the high price that stopped…"},
+      {"type": "error", "parts": ["What I dislike", "about reading on a phone", "are", "the small screen."], "answer": 2, "fix": "is", "explain": "Mệnh đề What làm chủ ngữ số ít và phần nhấn mạnh *the small screen* cũng số ít → **is**."},
+      {"type": "order", "words": ["that", "content", "it", "most", "the", "is", "matters"], "answers": ["It is the content that matters most."], "explain": "It + is + phần nhấn mạnh (the content) + that + phần còn lại (matters most)."}
+    ]
+  },
+  "reading": {
+    "title": "More than half our income is digital",
+    "text": "Elena Marsh is head of digital at Lanternhouse Press, a small publisher of travel guides and technical manuals. Ten years ago the company printed everything on paper. Today more than half of its income comes from electronic publishing.\n\n'It was the travel guides that changed first,' Elena says. 'A printed guide is out of date before it reaches the shop. With an ebook, we can correct a bus timetable in an afternoon and send the new edition to every customer.' Readers also like being able to search the text, follow a hyperlink to a map and annotate the pages without damaging them.\n\nNot every title sells in the same way. Novels are usually read on an e-reader, whose e-ink screen is comfortable for hours. Manuals full of diagrams need a tablet with high resolution, so Lanternhouse produces each book in more than one format. For customers who still want paper, the company uses print on demand: a single copy is printed only after it has been ordered, so there are no unsold books in a warehouse.\n\nThe biggest worry is piracy. Some publishers add DRM to every file, but Elena is not convinced. 'What it mostly does is annoy honest customers,' she says, 'because they cannot move a book they have paid for to a new device.' Instead, Lanternhouse keeps prices low and offers a subscription that includes regular updates. The author still receives a royalty on each sale.\n\nWill paper disappear? Elena does not think so. 'People love beautiful books, and they will go on buying them as presents. What will disappear is the cheap paperback that you read once and throw away.'",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why printed travel guides are better than digital ones.", "How a small publisher has moved into digital books and what it has learned.", "How to protect an ebook with DRM.", "The life of a successful author."], "answer": 1, "tag": "gist", "explain": "Bài kể Lanternhouse Press chuyển từ in giấy sang xuất bản điện tử: loại sách nào đổi trước, định dạng, in theo yêu cầu, cách đối phó sao chép lậu và tương lai sách giấy."},
+      {"type": "mcq", "q": "Why were travel guides the first books to go digital?", "options": ["They contain many photographs.", "They were the most expensive to print.", "Customers refused to buy paper copies.", "Their information goes out of date quickly and a digital version is easy to correct."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: a printed guide is out of date before it reaches the shop, còn với ebook có thể sửa lịch xe buýt trong một buổi chiều."},
+      {"type": "mcq", "q": "Why does Lanternhouse produce each book in more than one format?", "options": ["Different kinds of book are read on different devices.", "The law requires several versions.", "It makes piracy impossible.", "Authors ask for it in their contracts."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: tiểu thuyết thường đọc trên e-reader, còn sách hướng dẫn nhiều sơ đồ cần máy tính bảng độ phân giải cao, vì vậy mỗi cuốn có nhiều định dạng."},
+      {"type": "mcq", "q": "What is Elena's opinion of DRM?", "options": ["It is the best answer to piracy.", "It makes ebooks cheaper.", "It mainly causes trouble for paying customers.", "It should be added to printed books as well."], "answer": 2, "tag": "detail", "explain": "Đoạn 4: What it mostly does is annoy honest customers, vì họ không chuyển được cuốn sách đã mua sang thiết bị mới."},
+      {"type": "mcq", "q": "What can be inferred about the future of paper books?", "options": ["They will disappear within ten years.", "Only technical manuals will be printed.", "They will become cheaper than ebooks.", "Attractive printed books will survive, but disposable ones will not."], "answer": 3, "tag": "inference", "explain": "Đoạn cuối: người ta vẫn mua sách đẹp làm quà; thứ sẽ biến mất là loại sách bìa mềm rẻ tiền đọc một lần rồi bỏ."}
+    ]
+  }
+}

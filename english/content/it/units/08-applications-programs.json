@@ -1,0 +1,82 @@
+{
+  "id": "it-08",
+  "order": 8,
+  "kind": "unit",
+  "title": "Applications Programs",
+  "title_vi": "Chương trình ứng dụng",
+  "summary": "Trình soạn thảo, bảng tính, cơ sở dữ liệu, phần mềm tính lương hay trình chiếu đều là chương trình ứng dụng phục vụ một việc cụ thể. Bài này học thuật ngữ về các loại ứng dụng văn phòng và cách viết câu hướng dẫn từng bước bằng tiếng Anh.",
+  "words": [
+    {"w": "application", "pos": "n", "ipa": "/ˌæplɪˈkeɪʃn/", "vi": "ứng dụng, chương trình ứng dụng", "ex": "This application helps small shops keep track of their stock.", "ex_vi": "Ứng dụng này giúp các cửa hàng nhỏ theo dõi hàng tồn kho."},
+    {"w": "word processing", "pos": "n", "ipa": "/ˈwɜːd ˌprəʊsesɪŋ/", "vi": "xử lý văn bản, soạn thảo văn bản", "ex": "Most office staff use word processing every day to write letters.", "ex_vi": "Phần lớn nhân viên văn phòng dùng soạn thảo văn bản hằng ngày để viết thư."},
+    {"w": "worksheet", "pos": "n", "ipa": "/ˈwɜːkʃiːt/", "vi": "trang tính", "ex": "Put the sales for each month on a separate worksheet.", "ex_vi": "Hãy đặt doanh số của mỗi tháng trên một trang tính riêng."},
+    {"w": "payroll", "pos": "n", "ipa": "/ˈpeɪrəʊl/", "vi": "bảng lương; việc tính lương", "ex": "The payroll program calculates every employee's salary at the end of the month.", "ex_vi": "Chương trình tính lương tính lương của mọi nhân viên vào cuối tháng."},
+    {"w": "graphics package", "pos": "n", "ipa": "/ˈɡræfɪks ˌpækɪdʒ/", "vi": "gói phần mềm đồ hoạ", "ex": "She drew the company logo with a simple graphics package.", "ex_vi": "Cô ấy vẽ logo công ty bằng một gói phần mềm đồ hoạ đơn giản."},
+    {"w": "presentation", "pos": "n", "ipa": "/ˌpreznˈteɪʃn/", "vi": "bài thuyết trình, bài trình chiếu", "ex": "He prepared a ten-slide presentation for the sales meeting.", "ex_vi": "Anh ấy chuẩn bị một bài trình chiếu mười slide cho cuộc họp kinh doanh."},
+    {"w": "desktop publishing", "pos": "n", "ipa": "/ˌdesktɒp ˈpʌblɪʃɪŋ/", "vi": "chế bản điện tử", "ex": "The school magazine is designed with desktop publishing software.", "ex_vi": "Tạp chí của trường được thiết kế bằng phần mềm chế bản điện tử."},
+    {"w": "template", "pos": "n", "ipa": "/ˈtempleɪt/", "vi": "mẫu có sẵn (tài liệu, bảng tính)", "ex": "Choose an invoice template and type in your own details.", "ex_vi": "Hãy chọn một mẫu hoá đơn rồi gõ thông tin của bạn vào."},
+    {"w": "formula", "pos": "n", "ipa": "/ˈfɔːmjələ/", "vi": "công thức", "ex": "Type a formula at the bottom to add up the column.", "ex_vi": "Hãy gõ một công thức ở cuối để cộng cả cột."},
+    {"w": "cell", "pos": "n", "ipa": "/sel/", "vi": "ô (trong bảng tính)", "ex": "Click on the cell where you want the total to appear.", "ex_vi": "Hãy nhấp vào ô mà bạn muốn hiện tổng."},
+    {"w": "slide", "pos": "n", "ipa": "/slaɪd/", "vi": "trang chiếu (slide)", "ex": "Keep the text on each slide short and easy to read.", "ex_vi": "Hãy giữ phần chữ trên mỗi trang chiếu ngắn gọn và dễ đọc."},
+    {"w": "field", "pos": "n", "ipa": "/fiːld/", "vi": "trường (dữ liệu)", "ex": "The date of birth field must not be left empty.", "ex_vi": "Trường ngày sinh không được để trống."},
+    {"w": "query", "pos": "n", "ipa": "/ˈkwɪəri/", "vi": "truy vấn", "ex": "Run a query to find all the customers who live in Hanoi.", "ex_vi": "Hãy chạy một truy vấn để tìm tất cả khách hàng sống ở Hà Nội."},
+    {"w": "clipboard", "pos": "n", "ipa": "/ˈklɪpbɔːd/", "vi": "bộ nhớ tạm (clipboard)", "ex": "Text that you copy is kept on the clipboard until you paste it.", "ex_vi": "Đoạn văn bản bạn sao chép được giữ trong bộ nhớ tạm cho đến khi bạn dán nó."},
+    {"w": "format", "pos": "v", "ipa": "/ˈfɔːmæt/", "vi": "định dạng", "ex": "Format the headings in bold so that they stand out.", "ex_vi": "Hãy định dạng các tiêu đề bằng chữ đậm để chúng nổi bật."},
+    {"w": "spellchecker", "pos": "n", "ipa": "/ˈspeltʃekə/", "vi": "trình kiểm tra chính tả", "ex": "The spellchecker underlines words that it does not recognise.", "ex_vi": "Trình kiểm tra chính tả gạch chân những từ mà nó không nhận ra."},
+    {"w": "macro", "pos": "n", "ipa": "/ˈmækrəʊ/", "vi": "macro (chuỗi thao tác được ghi lại để chạy tự động)", "ex": "A macro can repeat the same series of steps with one click.", "ex_vi": "Một macro có thể lặp lại cùng một chuỗi thao tác chỉ bằng một cú nhấp."},
+    {"w": "font", "pos": "n", "ipa": "/fɒnt/", "vi": "phông chữ", "ex": "Use a clear font and a larger size for the title.", "ex_vi": "Hãy dùng phông chữ rõ ràng và cỡ lớn hơn cho tiêu đề."}
+  ],
+  "focus": {
+    "title": "Câu hướng dẫn: từ một bước đến nhiều bước",
+    "summary": "Hướng dẫn dùng phần mềm được viết bằng câu mệnh lệnh; khi cần nói thêm mục đích, cách làm hay thứ tự, ta ghép thêm To + V, by + V-ing và các từ chỉ trình tự.",
+    "sections": [
+      {"heading": "Câu mệnh lệnh và từ chỉ trình tự", "body": [
+        {"t": "formula", "text": "V (nguyên mẫu) + O  ·  Don't / Do not + V + O"},
+        {"t": "p", "text": "Tài liệu hướng dẫn, phần Help và lời chỉ dẫn của nhân viên hỗ trợ đều bắt đầu câu bằng **động từ nguyên mẫu**, không có chủ ngữ. Câu ngắn, mỗi câu một thao tác."},
+        {"t": "example", "en": "**Select** the text. **Click** the Bold button.", "vi": "Chọn đoạn văn bản. Nhấp nút Bold."},
+        {"t": "example", "en": "**Don't close** the window before the file is saved.", "vi": "Đừng đóng cửa sổ trước khi tệp được lưu."},
+        {"t": "list", "items": ["Mở đầu: **First, / To begin with,**", "Các bước giữa: **Then / Next, / After that,**", "Bước cuối: **Finally,**"]},
+        {"t": "tip", "text": "Sau **First, Next, After that, Finally** thường có dấu phẩy; sau **Then** thường không cần."}
+      ]},
+      {"heading": "Nói rõ mục đích và cách làm", "body": [
+        {"t": "formula", "text": "To + V (mục đích), + câu mệnh lệnh"},
+        {"t": "example", "en": "**To create** a new document, choose New from the File menu.", "vi": "Để tạo tài liệu mới, hãy chọn New trong menu File.", "note": "mục đích đứng trước, thao tác đứng sau"},
+        {"t": "formula", "text": "Câu mệnh lệnh / You can + V … + by + V-ing (cách làm)"},
+        {"t": "example", "en": "Add up the column **by typing** a formula in the last cell.", "vi": "Cộng cả cột bằng cách gõ một công thức vào ô cuối."},
+        {"t": "example", "en": "You can change the font **by clicking** the arrow on the toolbar.", "vi": "Bạn có thể đổi phông chữ bằng cách nhấp mũi tên trên thanh công cụ."},
+        {"t": "warn", "text": "Sau **by** luôn là **V-ing**, sau **To** (chỉ mục đích) luôn là **V nguyên mẫu**. Sai: *by click*, *To creating a table, …*"}
+      ]},
+      {"heading": "Ghép hai bước vào một câu", "body": [
+        {"t": "p", "text": "Hướng dẫn phức nối hai thao tác bằng **before / after + V-ing**, hoặc bằng **when / once + mệnh đề**. Cách này cho người đọc biết rõ việc nào trước, việc nào sau."},
+        {"t": "table", "head": ["Cấu trúc", "Ví dụ", "Thứ tự thực hiện"], "rows": [
+          ["After + V-ing, …", "**After selecting** the cells, choose a number format.", "chọn ô → chọn định dạng"],
+          ["Before + V-ing, …", "**Before printing**, run the spellchecker.", "kiểm tra chính tả → in"],
+          ["When / Once + S + V, …", "**Once the query has finished**, save the results.", "truy vấn xong → lưu"]
+        ]},
+        {"t": "tip", "text": "Muốn lời hướng dẫn nhẹ nhàng hơn (khi nói với đồng nghiệp, khách hàng), dùng **You should / You need to / You can + V** thay cho câu mệnh lệnh trần."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "___ the file before you close the program.", "options": ["Saving", "Save", "To save", "Saved"], "answer": 1, "explain": "Câu hướng dẫn bắt đầu bằng động từ nguyên mẫu không có chủ ngữ: **Save** the file. *Saving*, *To save* và *Saved* không tạo thành câu mệnh lệnh."},
+      {"type": "mcq", "q": "You can make the text bold ___ on the B button.", "options": ["by click", "to clicking", "by clicking", "for click"], "answer": 2, "explain": "Nói **cách làm** dùng by + V-ing: **by clicking**. *by click* thiếu -ing; *to clicking* và *for click* sai cấu trúc."},
+      {"type": "mcq", "q": "___ a new spreadsheet, choose New from the File menu.", "options": ["To create", "By create", "Creating to", "For create"], "answer": 0, "explain": "Phần đầu câu nêu **mục đích** của thao tác phía sau nên dùng To + V nguyên mẫu: **To create** a new spreadsheet, …"},
+      {"type": "mcq", "q": "First, select the cells. ___ choose a number format from the list.", "options": ["Before", "By", "To", "Then"], "answer": 3, "explain": "Sau **First** là bước kế tiếp nên dùng từ chỉ trình tự **Then**. *Before*, *By* và *To* cần cấu trúc khác theo sau (V-ing hoặc V) và không chỉ bước tiếp theo."},
+      {"type": "fill", "q": "___ (not / switch) off the computer while the update is installing.", "answers": ["Do not switch", "Don't switch"], "explain": "Câu mệnh lệnh phủ định: **Do not / Don't + V nguyên mẫu** → Don't switch off the computer."},
+      {"type": "fill", "q": "Add up the column by ___ (type) a formula in the last cell.", "answers": ["typing"], "explain": "Sau **by** (chỉ cách làm) động từ ở dạng V-ing: by **typing**."},
+      {"type": "fill", "q": "___ (print) the letter, click the printer icon on the toolbar.", "answers": ["To print", "In order to print"], "explain": "Vế đầu nêu mục đích của thao tác *click the printer icon* nên dùng **To + V**: To print the letter, …"},
+      {"type": "error", "parts": ["To insert a picture,", "you clicking", "the Insert menu", "and choose Picture."], "answer": 1, "fix": "click", "explain": "Sau vế mục đích *To insert a picture,* là câu mệnh lệnh với động từ nguyên mẫu, song song với *choose*: **click** the Insert menu and choose Picture."},
+      {"type": "error", "parts": ["You can check", "your spelling", "by run", "the spellchecker."], "answer": 2, "fix": "by running", "explain": "Sau giới từ **by** phải là V-ing: **by running** the spellchecker."},
+      {"type": "order", "words": ["after", "selecting", "the", "text", "choose", "a", "new", "font"], "answers": ["After selecting the text, choose a new font.", "Choose a new font after selecting the text."], "explain": "**After + V-ing** cho biết bước làm trước (chọn văn bản), câu mệnh lệnh **choose a new font** là bước làm sau. Vế *after selecting the text* có thể đứng đầu hoặc cuối câu."}
+    ]
+  },
+  "reading": {
+    "title": "One small bakery, five programs",
+    "text": "Mai Anh runs a small bakery with six employees. She is not a computer specialist, but five applications programs do a large part of her office work.\n\nEvery morning she opens a spreadsheet. Each row is a product, and a formula in the last cell of the row multiplies the number sold by the price. When she types in yesterday's sales, the totals change at once, so she can see which cakes make money and which do not.\n\nHer customers are kept in a database. Each customer has one record, with fields for name, address, phone number and favourite order. Before a holiday, Mai Anh runs a query to find everyone who bought a birthday cake last year. Then she uses mail merge in her word processor: she writes one letter, and the program produces a personal copy for each person on the list.\n\nAt the end of the month, a payroll program calculates the salaries. She only enters the hours each employee has worked; the program works out tax and insurance and prints the payslips. This used to take her a whole evening with a calculator. Now it takes twenty minutes.\n\nThe last two programs are for marketing. She designs price lists from a template in a desktop publishing program, and she prepared a short presentation when she asked the bank for a loan. \"I didn't need to learn everything,\" she says. \"I learned the ten things I do every week, and I recorded a macro for the boring ones.\" Her advice to other small business owners is simple: choose a few applications, learn them well, and let them do the repetitive work.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main idea of the text?", "options": ["Bakeries need specially written software to survive.", "Spreadsheets are more useful than databases.", "A small business can save time by using a few applications well.", "Business owners should study computing before they start a company."], "answer": 2, "tag": "gist", "explain": "Cả bài kể năm chương trình làm thay phần lớn việc văn phòng của Mai Anh, và câu kết khuyên: choose a few applications, learn them well, and let them do the repetitive work."},
+      {"type": "mcq", "q": "What does the formula in each row of the spreadsheet do?", "options": ["It multiplies the number sold by the price.", "It adds the names of new customers.", "It prints a list of yesterday's sales.", "It calculates the employees' working hours."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: a formula in the last cell of the row multiplies the number sold by the price."},
+      {"type": "mcq", "q": "Why does Mai Anh run a query before a holiday?", "options": ["To check which cakes make money.", "To correct the addresses in the database.", "To count how many letters she wrote last year.", "To find the customers who bought a birthday cake the year before."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: Mai Anh runs a query to find everyone who bought a birthday cake last year, rồi mới dùng mail merge gửi thư cho họ."},
+      {"type": "mcq", "q": "What does Mai Anh have to enter into the payroll program?", "options": ["The tax and insurance for each person.", "The hours that each employee has worked.", "The price of every product.", "The text of each payslip."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: She only enters the hours each employee has worked; thuế và bảo hiểm do chương trình tự tính."},
+      {"type": "mcq", "q": "What can we infer about the way Mai Anh learned to use her programs?", "options": ["She attended a long course on every program.", "She concentrated on the tasks she needs regularly.", "She asked her employees to do the computer work.", "She stopped using the programs that were difficult."], "answer": 1, "tag": "inference", "explain": "Cô nói: \"I didn't need to learn everything. I learned the ten things I do every week\" – tức là chỉ tập trung vào những việc mình làm thường xuyên."}
+    ]
+  }
+}

@@ -2811,3 +2811,9 @@ button.tq-option:not(:disabled):hover { border-color: rgba(var(--accent-rgb), 0.
   .tq-slot, .tq-tile { width: 2.1rem; height: 2.5rem; font-size: 1.1rem; }
   .tq-cloze { font-size: 1.05rem; }
 }
+
+/* Học tiếng Anh · bài đọc chuyên ngành */
+.en-passage .tq-doc-text { white-space: normal; }
+.en-passage .tq-doc-text p { margin-bottom: 0.9rem; }
+.en-passage .tq-doc-text p:last-child { margin-bottom: 0; }
+@media (min-width: 992px) { .en-passage { position: sticky; top: 5rem; max-height: calc(100vh - 6.5rem); overflow-y: auto; } }

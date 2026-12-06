@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Học tiếng Anh | Life OS{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h2 class="fw-bold mb-1">Học tiếng Anh</h2>
+    <p class="text-muted mb-0 small">Hai hướng học song song: tiếng Anh theo chuyên ngành để đọc tài liệu và làm việc, TOEIC để lấy chứng chỉ.</p>
+</div>
+{% include 'english/partials/nav.html' %}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <a class="tq-level" href="{% url 'english:esp' %}">
+            <span class="tq-level-top">
+                <span class="tq-level-step"><b><i class="bi bi-briefcase"></i></b>Mục 1</span>
+                {% if esp.due %}<span class="tq-level-flag"><i class="bi bi-arrow-repeat me-1"></i>{{ esp.due }} từ đến hạn</span>{% endif %}
+            </span>
+            <span class="tq-level-band">Chuyên ngành</span>
+            <span class="tq-level-name">Tiếng Anh theo chuyên ngành</span>
+            <span class="tq-level-meta">{% for o in overviews %}{{ o.course.short }}{% if not forloop.last %}, {% endif %}{% endfor %} · {{ esp.units }} bài · {{ esp.words }} thuật ngữ</span>
+            <span class="tq-progress-bar"><span style="width: {{ esp.percent|css_pct }}%"></span></span>
+            <span class="tq-level-foot">
+                <span>Xong {{ esp.units_done }}/{{ esp.units }} bài · đã học {{ esp.learned }}/{{ esp.words }} từ</span>
+                <span class="tq-level-go">{% if esp.started %}Học tiếp{% else %}Bắt đầu{% endif %} <i class="bi bi-arrow-right"></i></span>
+            </span>
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a class="tq-level is-success" href="{% url 'toeic:home' %}">
+            <span class="tq-level-top">
+                <span class="tq-level-step"><b><i class="bi bi-award"></i></b>Mục 2</span>
+                {% if toeic.vocab.due %}<span class="tq-level-flag"><i class="bi bi-arrow-repeat me-1"></i>{{ toeic.vocab.due }} từ đến hạn</span>{% endif %}
+            </span>
+            <span class="tq-level-band">TOEIC</span>
+            <span class="tq-level-name">Luyện thi Listening &amp; Reading</span>
+            <span class="tq-level-meta">
+                {% if toeic.target %}Mục tiêu {{ toeic.target }}{% if toeic.days_left is not None and toeic.days_left >= 0 %} · còn {{ toeic.days_left }} ngày tới ngày thi{% endif %}{% if toeic.best %} · thi thử cao nhất {{ toeic.best }}{% endif %}
+                {% else %}Ngữ pháp, từ vựng, luyện từng Part và làm đề đủ 200 câu{% endif %}
+            </span>
+            <span class="tq-progress-bar"><span style="width: {{ toeic.vocab.percent|css_pct }}%"></span></span>
+            <span class="tq-level-foot">
+                <span>Ngữ pháp {{ toeic.lessons_done }}/{{ toeic.lessons }} bài · đã học {{ toeic.vocab.learned }}/{{ toeic.vocab.total }} từ</span>
+                <span class="tq-level-go">{% if toeic.started %}Học tiếp{% else %}Bắt đầu{% endif %} <i class="bi bi-arrow-right"></i></span>
+            </span>
+        </a>
+    </div>
+</div>
+
+<h5 class="fw-bold mb-1"><i class="bi bi-briefcase me-2 text-primary"></i>Chuyên ngành đang có</h5>
+<p class="text-muted small mb-3">Mỗi chuyên ngành gồm các bài có thuật ngữ, trọng tâm ngôn ngữ và bài đọc.</p>
+{% include 'english/partials/course_cards.html' %}
+{% endblock %}

@@ -1,0 +1,84 @@
+{
+  "id": "it-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Computer Architecture",
+  "title_vi": "Kiến trúc máy tính",
+  "summary": "Bên trong thùng máy có những gì và mỗi bộ phận làm nhiệm vụ gì? Bài này học tên các thành phần chính của máy tính, cách mô tả chức năng của một bộ phận và các giới từ chỉ vị trí, hướng di chuyển của dữ liệu.",
+  "words": [
+    {"w": "processor", "pos": "n", "ipa": "/ˈprəʊsesə/", "vi": "bộ xử lý", "ex": "A faster processor lets the laptop run several programs smoothly.", "ex_vi": "Bộ xử lý nhanh hơn giúp laptop chạy mượt nhiều chương trình cùng lúc."},
+    {"w": "chip", "pos": "n", "ipa": "/tʃɪp/", "vi": "chip, vi mạch", "ex": "Millions of tiny switches are built into a single chip.", "ex_vi": "Hàng triệu công tắc tí hon được tích hợp trong một con chip duy nhất."},
+    {"w": "motherboard", "pos": "n", "ipa": "/ˈmʌðəbɔːd/", "vi": "bo mạch chủ", "ex": "The technician fixed the new motherboard inside the case with six screws.", "ex_vi": "Kỹ thuật viên gắn bo mạch chủ mới vào thùng máy bằng sáu con vít."},
+    {"w": "memory", "pos": "n", "ipa": "/ˈmeməri/", "vi": "bộ nhớ", "ex": "This video editor needs a lot of memory to work properly.", "ex_vi": "Trình dựng video này cần rất nhiều bộ nhớ để chạy ổn định."},
+    {"w": "RAM", "pos": "n", "ipa": "/ræm/", "vi": "bộ nhớ truy cập ngẫu nhiên (RAM)", "ex": "Everything held in RAM is lost when you switch the computer off.", "ex_vi": "Mọi thứ nằm trong RAM sẽ mất khi bạn tắt máy tính."},
+    {"w": "ROM", "pos": "n", "ipa": "/rɒm/", "vi": "bộ nhớ chỉ đọc (ROM)", "ex": "The start-up instructions are kept in ROM and cannot easily be changed.", "ex_vi": "Các lệnh khởi động được giữ trong ROM và không dễ thay đổi."},
+    {"w": "cache memory", "pos": "n", "ipa": "/ˈkæʃ ˌmeməri/", "vi": "bộ nhớ đệm (cache)", "ex": "Cache memory holds the data that the processor needs most often.", "ex_vi": "Bộ nhớ đệm giữ những dữ liệu mà bộ xử lý cần dùng thường xuyên nhất."},
+    {"w": "bus", "pos": "n", "ipa": "/bʌs/", "vi": "bus, đường truyền dữ liệu", "ex": "Signals travel along the bus between the processor and the memory.", "ex_vi": "Tín hiệu đi dọc theo bus giữa bộ xử lý và bộ nhớ."},
+    {"w": "expansion slot", "pos": "n", "ipa": "/ɪkˈspænʃn slɒt/", "vi": "khe cắm mở rộng", "ex": "There is one free expansion slot left on this board.", "ex_vi": "Trên bo mạch này còn trống một khe cắm mở rộng."},
+    {"w": "expansion card", "pos": "n", "ipa": "/ɪkˈspænʃn kɑːd/", "vi": "card mở rộng", "ex": "He added an expansion card to give the PC better sound.", "ex_vi": "Anh ấy lắp thêm một card mở rộng để máy có âm thanh tốt hơn."},
+    {"w": "port", "pos": "n", "ipa": "/pɔːt/", "vi": "cổng kết nối", "ex": "Plug the cable into the port at the back of the case.", "ex_vi": "Hãy cắm dây cáp vào cổng kết nối ở phía sau thùng máy."},
+    {"w": "hard disk", "pos": "n", "ipa": "/ˌhɑːd ˈdɪsk/", "vi": "ổ đĩa cứng", "ex": "All her photos were saved on the hard disk of the old computer.", "ex_vi": "Toàn bộ ảnh của cô ấy được lưu trên ổ đĩa cứng của chiếc máy cũ."},
+    {"w": "clock", "pos": "n", "ipa": "/klɒk/", "vi": "bộ tạo xung nhịp", "ex": "The clock sends regular pulses that keep every part working in step.", "ex_vi": "Bộ tạo xung nhịp phát ra các xung đều đặn để mọi bộ phận hoạt động nhịp nhàng."},
+    {"w": "gigahertz", "pos": "n", "ipa": "/ˈɡɪɡəhɜːts/", "vi": "gigahertz (GHz), đơn vị tốc độ xung nhịp", "ex": "The speed of this chip is three gigahertz.", "ex_vi": "Tốc độ của con chip này là ba gigahertz."},
+    {"w": "byte", "pos": "n", "ipa": "/baɪt/", "vi": "byte (8 bit)", "ex": "One byte is enough to store a single English letter.", "ex_vi": "Một byte là đủ để lưu một chữ cái tiếng Anh."},
+    {"w": "bit", "pos": "n", "ipa": "/bɪt/", "vi": "bit, đơn vị thông tin nhỏ nhất", "ex": "A bit can only have the value zero or one.", "ex_vi": "Một bit chỉ có thể mang giá trị không hoặc một."},
+    {"w": "mainframe", "pos": "n", "ipa": "/ˈmeɪnfreɪm/", "vi": "máy tính lớn (mainframe)", "ex": "The bank processes millions of payments a day on its mainframe.", "ex_vi": "Ngân hàng xử lý hàng triệu khoản thanh toán mỗi ngày trên máy tính lớn của mình."},
+    {"w": "supercomputer", "pos": "n", "ipa": "/ˈsuːpəkəmpjuːtə/", "vi": "siêu máy tính", "ex": "Scientists use a supercomputer to predict the weather for next week.", "ex_vi": "Các nhà khoa học dùng siêu máy tính để dự báo thời tiết tuần tới."}
+  ],
+  "focus": {
+    "title": "Mô tả chức năng và giới từ chỉ vị trí",
+    "summary": "Để nói một bộ phận dùng để làm gì, tiếng Anh có vài mẫu câu cố định; để nói dữ liệu nằm ở đâu và đi theo hướng nào, cần chọn đúng giới từ.",
+    "sections": [
+      {"heading": "Bốn cách nói một bộ phận dùng để làm gì", "body": [
+        {"t": "formula", "text": "X is used to + V  |  X is used for + V-ing"},
+        {"t": "formula", "text": "The function of X is to + V  |  X + V(s/es)"},
+        {"t": "p", "text": "Cả bốn mẫu đều có cùng ý nghĩa. Điểm cần nhớ là **dạng của động từ theo sau**: sau *used to* và *is to* là động từ nguyên mẫu, sau *used for* là V-ing."},
+        {"t": "example", "en": "RAM **is used to hold** programs while they are running.", "vi": "RAM được dùng để chứa các chương trình khi chúng đang chạy."},
+        {"t": "example", "en": "A fan **is used for cooling** the processor.", "vi": "Quạt được dùng để làm mát bộ xử lý."},
+        {"t": "example", "en": "**The function of** the clock **is to control** the timing of the system.", "vi": "Chức năng của bộ tạo xung nhịp là điều khiển nhịp hoạt động của hệ thống."},
+        {"t": "example", "en": "The power supply **converts** mains electricity into low voltages.", "vi": "Bộ nguồn chuyển điện lưới thành các mức điện áp thấp.", "note": "hiện tại đơn: cách nói ngắn gọn nhất"}
+      ]},
+      {"heading": "Giới từ chỉ vị trí và hướng đi của dữ liệu", "body": [
+        {"t": "table", "head": ["Giới từ", "Ý nghĩa", "Ví dụ"], "rows": [
+          ["in / inside", "ở bên trong", "The processor is **inside** the system unit."],
+          ["on", "ở trên bề mặt", "The memory chips are **on** the motherboard."],
+          ["between", "ở giữa hai thứ", "Data moves **between** the processor and RAM."],
+          ["from … to", "từ … đến", "Signals go **from** the keyboard **to** the processor."],
+          ["into", "đi vào trong; chia thành", "The program is loaded **into** memory."],
+          ["onto", "đặt lên trên", "The address is put **onto** the bus."],
+          ["along", "dọc theo", "Data travels **along** the bus."],
+          ["across", "ngang qua bề mặt", "The head moves **across** the disk."]
+        ]},
+        {"t": "tip", "text": "**in / on** trả lời câu hỏi *ở đâu* (đứng yên); **into / onto** trả lời câu hỏi *đi tới đâu* (có chuyển động)."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Không trộn hai mẫu. Sai: *is used for hold*, *is used to holding*. Đúng: is used **for holding** / is used **to hold**."},
+        {"t": "p", "text": "Đừng nhầm *is used to + V* (được dùng để) với *used to + V* (trước đây thường làm): *Computers **used to fill** a whole room* nói về thói quen, tình trạng trong quá khứ."},
+        {"t": "list", "items": ["**be divided into**: A disk is divided **into** tracks and sectors.", "**be plugged into**: The card is plugged **into** a slot.", "**be connected to**: The printer is connected **to** a port."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "RAM is used ___ data while the computer is working.", "options": ["for hold", "to hold", "to holding", "hold"], "answer": 1, "explain": "Sau **is used** có hai cách: *to + V* hoặc *for + V-ing*. Chỉ **to hold** đúng mẫu; *for hold* thiếu -ing, *to holding* thừa -ing."},
+      {"type": "mcq", "q": "The function of the clock is ___ the timing of the processor.", "options": ["controls", "controlling of", "for control", "to control"], "answer": 3, "explain": "Mẫu **The function of X is to + V**: is **to control**. Các dạng còn lại không tạo thành mẫu câu này."},
+      {"type": "mcq", "q": "Signals travel ___ the bus that links the processor and the memory.", "options": ["along", "between", "among", "at"], "answer": 0, "explain": "Bus là một đường truyền nên tín hiệu đi **dọc theo** nó: *along*. *between* cần hai đối tượng, *among* dùng cho một nhóm, *at* chỉ một điểm đứng yên."},
+      {"type": "mcq", "q": "The program is loaded from the hard disk ___ RAM.", "options": ["on", "at", "into", "between"], "answer": 2, "explain": "Chương trình **đi vào trong** bộ nhớ, có chuyển động nên dùng **into**: load something into RAM."},
+      {"type": "fill", "q": "A heat sink is used for ___ (cool) the processor.", "answers": ["cooling"], "explain": "Sau **used for** là V-ing: for **cooling**."},
+      {"type": "fill", "q": "The function of a port is ___ (connect) external devices to the computer.", "answers": ["to connect"], "explain": "**The function of X is to + V** → to connect."},
+      {"type": "fill", "q": "Data flows ___ the processor and the memory in both directions. (giới từ)", "answers": ["between"], "explain": "Có hai đối tượng nối bằng *and* và dữ liệu đi qua lại giữa chúng → **between**."},
+      {"type": "error", "parts": ["The power supply", "is used for", "convert mains electricity", "into low voltages."], "answer": 2, "fix": "converting mains electricity", "explain": "Sau **used for** phải là V-ing: for **converting**."},
+      {"type": "error", "parts": ["The graphics card", "is plugged", "between an expansion slot", "on the motherboard."], "answer": 2, "fix": "into an expansion slot", "explain": "Card được cắm **vào trong** khe: plugged **into** a slot. *between* cần hai đối tượng."},
+      {"type": "order", "words": ["is", "used", "cache", "to", "speed", "up", "memory", "the", "processor"], "answers": ["Cache memory is used to speed up the processor."], "explain": "Chủ ngữ *Cache memory* + **is used to** + động từ nguyên mẫu *speed up* + tân ngữ *the processor*."}
+    ]
+  },
+  "reading": {
+    "title": "A look inside the case",
+    "text": "When Lan's desktop PC became painfully slow, she took it to a small repair shop called Sao Mai Computers. The technician, Mr Quang, removed the side panel and invited her to look inside. \"Most people never see this,\" he said, \"but it is not as mysterious as it looks.\"\n\nThe largest board, fixed to the side of the case, was the motherboard. Everything else is connected to it. In the middle, under a metal heat sink and a fan, sat the processor, the chip that carries out the instructions in every program. Mr Quang explained that its clock speed, measured in gigahertz, shows how many cycles it completes each second, but that speed alone does not make a computer fast.\n\nNext to the processor were two long, thin modules of RAM. Programs and data are copied into RAM from the hard disk while they are in use, because the processor can reach them there far more quickly. Lan's machine had only four gigabytes, and the web browser and video editor she used together needed much more. When memory is full, the computer has to keep moving data to and from the disk, and everything slows down.\n\nHe also pointed to the expansion slots near the bottom of the board. A graphics card was plugged into one of them, and two slots were empty. At the back of the case, a row of ports let her connect a keyboard, a screen and a network cable.\n\nIn the end the repair was simple. Mr Quang added two more memory modules and replaced the old hard disk with a solid-state drive. The processor was exactly the same as before, yet the PC started in fifteen seconds instead of two minutes.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to build a desktop PC from new parts.", "Why repair shops charge too much for simple jobs.", "What the main parts inside a PC do and why one machine was slow.", "The history of the processor."], "answer": 2, "tag": "gist", "explain": "Bài lần lượt giới thiệu bo mạch chủ, bộ xử lý, RAM, khe cắm, cổng kết nối và giải thích vì sao máy của Lan chậm; không hướng dẫn lắp máy hay nói về lịch sử."},
+      {"type": "mcq", "q": "According to Mr Quang, what does the clock speed show?", "options": ["How many cycles the processor completes each second.", "How much data the hard disk can hold.", "How many programs can be open at once.", "How hot the processor becomes."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: its clock speed, measured in gigahertz, shows how many cycles it completes each second."},
+      {"type": "mcq", "q": "Why was Lan's computer slow?", "options": ["The processor was damaged by heat.", "The graphics card was in the wrong slot.", "The motherboard was too old to repair.", "It did not have enough RAM for the programs she used."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: máy chỉ có bốn gigabyte trong khi trình duyệt và trình dựng video cần nhiều hơn, nên máy phải liên tục chuyển dữ liệu ra vào ổ đĩa."},
+      {"type": "mcq", "q": "Where was the graphics card?", "options": ["Under the heat sink.", "In one of the expansion slots.", "Next to the ports at the back.", "On top of the RAM modules."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: A graphics card was plugged into one of them, tức một trong các khe cắm mở rộng."},
+      {"type": "mcq", "q": "What can we infer from the last paragraph?", "options": ["Solid-state drives are slower than hard disks.", "Lan had to buy a new computer.", "A computer can become much faster without a new processor.", "Mr Quang could not find the real fault."], "answer": 2, "tag": "inference", "explain": "Bộ xử lý vẫn y như cũ (exactly the same as before) nhưng máy khởi động trong 15 giây thay vì 2 phút, tức tốc độ chung không chỉ phụ thuộc vào bộ xử lý."}
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "it-12",
+  "order": 12,
+  "kind": "unit",
+  "title": "The Internet",
+  "title_vi": "Internet",
+  "summary": "Internet không chỉ có Web mà còn có email, nhắn tin, truyền tệp và các cộng đồng thảo luận. Bài này học từ vựng về các dịch vụ Internet và phép lịch sự trên mạng, cùng cách viết lời cảnh báo bằng tiếng Anh.",
+  "words": [
+    {"w": "ISP", "pos": "n", "ipa": "/ˌaɪ es ˈpiː/", "vi": "nhà cung cấp dịch vụ Internet", "ex": "We changed our ISP because the connection was too slow in the evenings.", "ex_vi": "Chúng tôi đổi nhà cung cấp dịch vụ Internet vì kết nối quá chậm vào buổi tối."},
+    {"w": "lurk", "pos": "v", "ipa": "/lɜːk/", "vi": "chỉ đọc mà không đăng bài (trên diễn đàn)", "ex": "It is sensible to lurk for a few days before you post anything.", "ex_vi": "Bạn nên chỉ đọc vài ngày trước khi đăng bất cứ điều gì."},
+    {"w": "email address", "pos": "n", "ipa": "/ˈiːmeɪl əˌdres/", "vi": "địa chỉ email", "ex": "Never give your email address to a site you do not trust.", "ex_vi": "Đừng bao giờ đưa địa chỉ email của bạn cho một trang mà bạn không tin tưởng."},
+    {"w": "newsgroup", "pos": "n", "ipa": "/ˈnjuːzɡruːp/", "vi": "nhóm tin, nhóm thảo luận", "ex": "He asked for advice in a newsgroup for Linux users.", "ex_vi": "Anh ấy xin lời khuyên trong một nhóm thảo luận dành cho người dùng Linux."},
+    {"w": "chat room", "pos": "n", "ipa": "/ˈtʃæt ruːm/", "vi": "phòng trò chuyện trực tuyến", "ex": "Students from five countries met in a chat room to practise English.", "ex_vi": "Sinh viên từ năm nước gặp nhau trong một phòng trò chuyện trực tuyến để luyện tiếng Anh."},
+    {"w": "instant messaging", "pos": "n", "ipa": "/ˌɪnstənt ˈmesɪdʒɪŋ/", "vi": "nhắn tin tức thời", "ex": "Our team uses instant messaging for quick questions during the day.", "ex_vi": "Nhóm chúng tôi dùng nhắn tin tức thời cho những câu hỏi nhanh trong ngày."},
+    {"w": "FTP", "pos": "n", "ipa": "/ˌef tiː ˈpiː/", "vi": "giao thức truyền tệp (FTP)", "ex": "The designer sent the large files to the printing company by FTP.", "ex_vi": "Nhà thiết kế gửi các tệp lớn cho công ty in bằng FTP."},
+    {"w": "Telnet", "pos": "n", "ipa": "/ˈtelnet/", "vi": "Telnet (giao thức điều khiển máy tính từ xa bằng dòng lệnh)", "ex": "Telnet lets an administrator type commands on a distant computer.", "ex_vi": "Telnet cho phép quản trị viên gõ lệnh trên một máy tính ở xa."},
+    {"w": "mailing list", "pos": "n", "ipa": "/ˈmeɪlɪŋ lɪst/", "vi": "danh sách thư", "ex": "Join the mailing list to receive news about the project every week.", "ex_vi": "Hãy tham gia danh sách thư để nhận tin về dự án hằng tuần."},
+    {"w": "spam", "pos": "n", "ipa": "/spæm/", "vi": "thư rác", "ex": "The filter moves most spam out of my inbox automatically.", "ex_vi": "Bộ lọc tự động chuyển phần lớn thư rác ra khỏi hộp thư đến của tôi."},
+    {"w": "emoticon", "pos": "n", "ipa": "/ɪˈməʊtɪkɒn/", "vi": "biểu tượng cảm xúc", "ex": "She ended the message with a smiling emoticon.", "ex_vi": "Cô ấy kết thúc tin nhắn bằng một biểu tượng cảm xúc mặt cười."},
+    {"w": "netiquette", "pos": "n", "ipa": "/ˈnetɪket/", "vi": "phép lịch sự trên mạng", "ex": "Writing everything in capital letters is against netiquette.", "ex_vi": "Viết tất cả bằng chữ in hoa là trái với phép lịch sự trên mạng."},
+    {"w": "flame", "pos": "v", "ipa": "/fleɪm/", "vi": "công kích, lăng mạ (người khác) trên mạng", "ex": "Don't flame other members just because you disagree with them.", "ex_vi": "Đừng công kích các thành viên khác chỉ vì bạn không đồng ý với họ."},
+    {"w": "post", "pos": "v", "ipa": "/pəʊst/", "vi": "đăng (bài, câu hỏi)", "ex": "Read the rules before you post your first question.", "ex_vi": "Hãy đọc nội quy trước khi bạn đăng câu hỏi đầu tiên."},
+    {"w": "thread", "pos": "n", "ipa": "/θred/", "vi": "chuỗi bài thảo luận (về một chủ đề)", "ex": "The answer was already in a thread from last month.", "ex_vi": "Câu trả lời đã có sẵn trong một chuỗi thảo luận từ tháng trước."},
+    {"w": "subscribe", "pos": "v", "ipa": "/səbˈskraɪb/", "vi": "đăng ký (nhận tin, theo dõi)", "ex": "You can subscribe to the newsletter with one click.", "ex_vi": "Bạn có thể đăng ký nhận bản tin chỉ bằng một cú nhấp."},
+    {"w": "log on", "pos": "phr", "ipa": "/ˌlɒɡ ˈɒn/", "vi": "đăng nhập", "ex": "You must log on with your student number and password.", "ex_vi": "Bạn phải đăng nhập bằng mã số sinh viên và mật khẩu."},
+    {"w": "moderator", "pos": "n", "ipa": "/ˈmɒdəreɪtə/", "vi": "người kiểm duyệt, điều hành viên (diễn đàn)", "ex": "The moderator removed two messages that broke the forum's rules.", "ex_vi": "Điều hành viên đã gỡ hai bài đăng vi phạm nội quy diễn đàn."}
+  ],
+  "focus": {
+    "title": "Lời cảnh báo",
+    "summary": "Để cảnh báo người dùng về một việc không nên làm trên mạng, tiếng Anh dùng Don't / Never + V, Avoid + V-ing, và nêu hậu quả bằng or hoặc otherwise.",
+    "sections": [
+      {"heading": "Cấm và dặn: Don't, Never, Always", "body": [
+        {"t": "formula", "text": "Don't / Do not + V  ·  Never + V  ·  Always + V"},
+        {"t": "p", "text": "Đây là câu mệnh lệnh nên **không có chủ ngữ** và động từ ở **nguyên mẫu**. **Never** mạnh hơn *Don't*: tuyệt đối không, trong bất kỳ trường hợp nào. **Always** dặn một việc luôn phải làm."},
+        {"t": "example", "en": "**Don't open** attachments from people you don't know.", "vi": "Đừng mở tệp đính kèm từ người bạn không quen."},
+        {"t": "example", "en": "**Never give** your password to anyone.", "vi": "Tuyệt đối không đưa mật khẩu của bạn cho bất kỳ ai."},
+        {"t": "example", "en": "**Always log off** when you finish using a public computer.", "vi": "Luôn đăng xuất khi dùng xong máy tính công cộng."},
+        {"t": "warn", "text": "Sau *Don't* và *Never* không có *to*, không thêm -ing. Sai: *Don't to post…*, *Never giving…*"}
+      ]},
+      {"heading": "Avoid + V-ing và các cách nói nhẹ hơn", "body": [
+        {"t": "formula", "text": "Avoid + V-ing  ·  Take care not to + V  ·  Make sure (that) you + V"},
+        {"t": "p", "text": "**Avoid** (tránh) nhẹ nhàng hơn *Don't* và luôn đi với **V-ing**. *Take care not to* và *Make sure* hợp với văn bản hướng dẫn lịch sự."},
+        {"t": "example", "en": "**Avoid writing** whole messages in capital letters.", "vi": "Tránh viết cả tin nhắn bằng chữ in hoa."},
+        {"t": "example", "en": "**Take care not to send** private details to a mailing list.", "vi": "Cẩn thận đừng gửi thông tin riêng tư vào danh sách thư."},
+        {"t": "table", "head": ["Mức độ", "Cấu trúc", "Ví dụ"], "rows": [
+          ["rất mạnh", "Never + V", "Never share your password."],
+          ["mạnh", "Don't + V", "Don't reply to spam."],
+          ["nhẹ hơn", "Avoid + V-ing", "Avoid using the same password twice."]
+        ]}
+      ]},
+      {"heading": "Nêu hậu quả: or, otherwise, if", "body": [
+        {"t": "p", "text": "Lời cảnh báo thuyết phục hơn khi nói rõ **điều gì sẽ xảy ra** nếu không làm theo."},
+        {"t": "formula", "text": "Câu mệnh lệnh + , or + S + will / may + V  ·  Câu mệnh lệnh. Otherwise, S + will / may + V"},
+        {"t": "example", "en": "Check the address carefully, **or** your message may go to the wrong person.", "vi": "Hãy kiểm tra kỹ địa chỉ, nếu không thư của bạn có thể đến nhầm người."},
+        {"t": "example", "en": "Update your browser regularly. **Otherwise**, it may not be safe.", "vi": "Hãy cập nhật trình duyệt thường xuyên. Nếu không, nó có thể không an toàn."},
+        {"t": "example", "en": "**If you post** your phone number, strangers **may call** you.", "vi": "Nếu bạn đăng số điện thoại, người lạ có thể gọi cho bạn.", "note": "câu điều kiện loại 1"},
+        {"t": "tip", "text": "**or** nối hai vế trong cùng một câu (trước nó là dấu phẩy); **Otherwise** mở đầu một câu mới (sau nó là dấu phẩy). Cả hai đều có nghĩa *nếu không thì*."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "___ open attachments from people you don't know.", "options": ["Not", "Never", "No", "Avoid"], "answer": 1, "explain": "Cảnh báo mạnh: **Never + V nguyên mẫu**. *Not* và *No* không đứng một mình trước động từ để tạo câu mệnh lệnh; *Avoid* phải đi với V-ing (avoid opening)."},
+      {"type": "mcq", "q": "Avoid ___ your password in an email.", "options": ["send", "to send", "sending", "sent"], "answer": 2, "explain": "Sau **avoid** động từ luôn ở dạng V-ing: avoid **sending**."},
+      {"type": "mcq", "q": "Log off when you leave a public computer, ___ someone else may read your messages.", "options": ["or", "and", "so", "because"], "answer": 0, "explain": "Vế sau là hậu quả **nếu không làm theo** lời dặn → dùng **or** (nếu không thì). *and*, *so*, *because* sẽ thành nghĩa: đăng xuất thì người khác đọc được thư – ngược logic."},
+      {"type": "mcq", "q": "Update your browser regularly. ___, it may not be safe to use.", "options": ["Therefore", "Moreover", "For example", "Otherwise"], "answer": 3, "explain": "Câu sau nêu hậu quả nếu **không** cập nhật → **Otherwise** (nếu không). *Therefore* (vì vậy), *Moreover* (hơn nữa), *For example* (ví dụ) không diễn tả ý đó."},
+      {"type": "fill", "q": "___ (not / reply) to spam messages.", "answers": ["Do not reply", "Don't reply"], "explain": "Câu mệnh lệnh phủ định: **Do not / Don't + V nguyên mẫu** → Don't reply to spam messages."},
+      {"type": "fill", "q": "Avoid ___ (write) whole messages in capital letters.", "answers": ["writing"], "explain": "**Avoid + V-ing** → writing (bỏ *e* trước khi thêm -ing)."},
+      {"type": "fill", "q": "Never ___ (give) your bank details in a chat room.", "answers": ["give"], "explain": "Sau **Never** trong câu mệnh lệnh là động từ nguyên mẫu không *to*: Never **give**."},
+      {"type": "error", "parts": ["Don't to post", "personal information", "in a public", "newsgroup."], "answer": 0, "fix": "Don't post", "explain": "Sau *Don't* là động từ nguyên mẫu **không có to**: Don't post personal information."},
+      {"type": "error", "parts": ["Check the address carefully,", "and", "your email", "may go to the wrong person."], "answer": 1, "fix": "or", "explain": "Thư đến nhầm người là hậu quả khi **không** kiểm tra địa chỉ, nên phải nối bằng **or** (nếu không thì), không phải *and*."},
+      {"type": "order", "words": ["never", "share", "your", "password", "with", "other", "users"], "answers": ["Never share your password with other users."], "explain": "Lời cảnh báo mạnh bắt đầu bằng **Never + V nguyên mẫu**: Never share …, sau đó là tân ngữ *your password* và cụm *with other users*."}
+    ]
+  },
+  "reading": {
+    "title": "Read before you write",
+    "text": "The Internet is much more than the Web. It carries email, instant messaging, video calls, file transfers and thousands of discussion communities. For a student of information technology, these communities are one of the best free resources in the world, but only if you know how to behave in them.\n\nNgoc, a second-year student, learned this the hard way. When her first program refused to run, she posted the same question in three places within ten minutes, wrote the title in capital letters and added \"URGENT!!!\". Nobody helped. One member flamed her, and a moderator closed the thread.\n\nA week later she tried again, following the rules of netiquette. First she searched the forum, because many questions have already been answered. Then she wrote a clear title, explained what she had tried, and pasted the error message instead of a photo of her screen. Within an hour two experienced programmers had replied, and one of them is still her mentor today.\n\nSafety matters as much as politeness. Ngoc now uses a separate email address when she subscribes to a mailing list, so spam does not fill her main inbox. She never posts her phone number or home address, and she does not log on to her accounts from shared computers without logging off afterwards. When a stranger sent her a link in a private message, promising free software, she did not click it.\n\nHer advice to new members is short. Read before you write. Be patient, because the people answering are volunteers. And thank those who help you: a community is not a service you pay for, and it only works when people give as well as take.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main message of the text?", "options": ["Students should avoid discussion communities.", "Email is safer than instant messaging.", "Online communities are very useful if you behave politely and safely.", "Experienced programmers are usually unfriendly to beginners."], "answer": 2, "tag": "gist", "explain": "Đoạn 1 nói các cộng đồng là nguồn tài nguyên quý \"but only if you know how to behave in them\"; phần còn lại minh hoạ bằng chuyện của Ngọc về phép lịch sự và an toàn."},
+      {"type": "mcq", "q": "Why did nobody help Ngoc the first time?", "options": ["She posted the same question several times in an impolite way.", "Her question was too difficult.", "She wrote to the wrong forum.", "The moderator was not online."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: cô đăng cùng một câu hỏi ở ba nơi trong mười phút, viết tiêu đề bằng chữ in hoa và thêm \"URGENT!!!\" – những việc trái phép lịch sự trên mạng."},
+      {"type": "mcq", "q": "What did Ngoc do first when she tried again?", "options": ["She wrote a clear title.", "She sent a photo of her screen.", "She asked a mentor for help.", "She searched the forum for existing answers."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: First she searched the forum, because many questions have already been answered."},
+      {"type": "mcq", "q": "Why does Ngoc use a separate email address for mailing lists?", "options": ["Because the forum requires two addresses.", "To keep spam out of her main inbox.", "To hide her real name from the moderator.", "Because her main inbox is full."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: she uses a separate email address … so spam does not fill her main inbox."},
+      {"type": "mcq", "q": "In paragraph 2, \"flamed her\" most probably means", "options": ["sent her an angry, insulting reply", "gave her the correct answer", "reported her to the university", "copied her question to another forum"], "answer": 0, "tag": "vocabulary", "explain": "Câu đứng ngay sau \"Nobody helped\" và trước việc điều hành viên đóng chủ đề, nên *flamed* chỉ một phản ứng tiêu cực: gửi lời lẽ giận dữ, công kích."}
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "it-23",
+  "order": 23,
+  "kind": "unit",
+  "title": "Recent Developments in IT",
+  "title_vi": "Những phát triển gần đây của CNTT",
+  "summary": "Thẻ RFID, cảm biến, thiết bị đeo, nhà thông minh và rô-bốt tự hành đang đưa máy tính vào mọi đồ vật quanh ta. Bài này học từ vựng về các công nghệ đó và cách nói về khả năng với can, could, be able to.",
+  "words": [
+    {"w": "RFID", "pos": "n", "ipa": "/ˌɑːr ef aɪ ˈdiː/", "vi": "nhận dạng bằng sóng vô tuyến", "ex": "Each box carries an RFID label that a reader can detect.", "ex_vi": "Mỗi thùng hàng mang một nhãn RFID mà đầu đọc có thể nhận ra."},
+    {"w": "tag", "pos": "n", "ipa": "/tæɡ/", "vi": "thẻ (gắn trên vật thể)", "ex": "A small tag on each parcel stores its delivery address.", "ex_vi": "Một chiếc thẻ nhỏ trên mỗi bưu kiện lưu địa chỉ giao hàng."},
+    {"w": "Internet of Things", "pos": "n", "ipa": "/ˌɪntənet əv ˈθɪŋz/", "vi": "Internet vạn vật (IoT)", "ex": "The Internet of Things connects everyday objects such as fridges and door locks.", "ex_vi": "Internet vạn vật kết nối các đồ vật thường ngày như tủ lạnh và khoá cửa."},
+    {"w": "wearable", "pos": "n", "ipa": "/ˈweərəbl/", "vi": "thiết bị đeo", "ex": "This wearable measures your heart rate while you sleep.", "ex_vi": "Thiết bị đeo này đo nhịp tim của bạn trong lúc ngủ."},
+    {"w": "smart home", "pos": "n", "ipa": "/ˌsmɑːt ˈhəʊm/", "vi": "nhà thông minh", "ex": "In a smart home, the lights switch off when everyone leaves.", "ex_vi": "Trong nhà thông minh, đèn tự tắt khi mọi người ra ngoài."},
+    {"w": "robot", "pos": "n", "ipa": "/ˈrəʊbɒt/", "vi": "rô-bốt", "ex": "A robot carries medicine from the pharmacy to each hospital ward.", "ex_vi": "Một rô-bốt mang thuốc từ nhà thuốc tới từng khoa của bệnh viện."},
+    {"w": "robotics", "pos": "n", "ipa": "/rəʊˈbɒtɪks/", "vi": "ngành rô-bốt học", "ex": "She studied robotics and now designs machines for car factories.", "ex_vi": "Cô ấy học ngành rô-bốt và giờ thiết kế máy cho các nhà máy ô tô."},
+    {"w": "actuator", "pos": "n", "ipa": "/ˈæktʃueɪtə/", "vi": "cơ cấu chấp hành", "ex": "Each actuator moves one joint of the mechanical arm.", "ex_vi": "Mỗi cơ cấu chấp hành điều khiển một khớp của cánh tay máy."},
+    {"w": "humanoid", "pos": "adj", "ipa": "/ˈhjuːmənɔɪd/", "vi": "(có) hình người", "ex": "The humanoid machine can walk upstairs on two legs.", "ex_vi": "Cỗ máy hình người có thể đi lên cầu thang bằng hai chân."},
+    {"w": "autonomous", "pos": "adj", "ipa": "/ɔːˈtɒnəməs/", "vi": "tự hành, tự vận hành", "ex": "Autonomous vehicles use cameras and radar to avoid other cars.", "ex_vi": "Xe tự hành dùng camera và ra-đa để tránh các xe khác."},
+    {"w": "avatar", "pos": "n", "ipa": "/ˈævətɑː/", "vi": "nhân vật ảo, hình đại diện ảo", "ex": "Customers talk to an avatar on the screen instead of a human assistant.", "ex_vi": "Khách hàng nói chuyện với một nhân vật ảo trên màn hình thay vì nhân viên thật."},
+    {"w": "speech synthesis", "pos": "n", "ipa": "/ˈspiːtʃ ˌsɪnθəsɪs/", "vi": "tổng hợp tiếng nói", "ex": "Speech synthesis lets the device read messages aloud to the driver.", "ex_vi": "Tổng hợp tiếng nói cho phép thiết bị đọc to tin nhắn cho người lái xe."},
+    {"w": "embedded", "pos": "adj", "ipa": "/ɪmˈbedɪd/", "vi": "nhúng (gắn sẵn bên trong thiết bị)", "ex": "An embedded computer controls the temperature inside the oven.", "ex_vi": "Một máy tính nhúng điều khiển nhiệt độ bên trong lò nướng."},
+    {"w": "smartwatch", "pos": "n", "ipa": "/ˈsmɑːtwɒtʃ/", "vi": "đồng hồ thông minh", "ex": "Her smartwatch vibrates when a message arrives on her phone.", "ex_vi": "Đồng hồ thông minh của cô ấy rung khi có tin nhắn đến điện thoại."},
+    {"w": "transceiver", "pos": "n", "ipa": "/trænˈsiːvə/", "vi": "bộ thu phát", "ex": "A tiny radio transceiver links the watch to your phone.", "ex_vi": "Một bộ thu phát vô tuyến tí hon kết nối đồng hồ với điện thoại của bạn."},
+    {"w": "circuit board", "pos": "n", "ipa": "/ˈsɜːkɪt bɔːd/", "vi": "bảng mạch", "ex": "The circuit board is coated with resin to keep water out.", "ex_vi": "Bảng mạch được phủ nhựa để chống nước."},
+    {"w": "appliance", "pos": "n", "ipa": "/əˈplaɪəns/", "vi": "thiết bị gia dụng", "ex": "You can switch on any appliance in the kitchen from your phone.", "ex_vi": "Bạn có thể bật bất kỳ thiết bị gia dụng nào trong bếp từ điện thoại."},
+    {"w": "drone", "pos": "n", "ipa": "/drəʊn/", "vi": "máy bay không người lái", "ex": "The farmer flies a drone over the fields to check the crops.", "ex_vi": "Người nông dân cho máy bay không người lái bay trên cánh đồng để kiểm tra cây trồng."}
+  ],
+  "focus": {
+    "title": "Nói về khả năng: can, could, be able to",
+    "summary": "Mô tả một công nghệ là mô tả nó làm được gì: dùng can cho hiện tại, could hoặc was/were able to cho quá khứ, và be able to ở những chỗ can không có dạng tương ứng.",
+    "sections": [
+      {"heading": "Hiện tại: can và be able to", "body": [
+        {"t": "formula", "text": "S + can / cannot (can't) + V     |     S + am / is / are (not) able to + V"},
+        {"t": "p", "text": "**can** là cách nói thông dụng nhất. **be able to** trang trọng hơn và cùng nghĩa."},
+        {"t": "example", "en": "The reader **can** detect a tag from five metres away.", "vi": "Đầu đọc có thể nhận ra một chiếc thẻ từ cách xa năm mét."},
+        {"t": "example", "en": "The robot **is able to** recognise its owner's voice.", "vi": "Rô-bốt có thể nhận ra giọng nói của chủ."},
+        {"t": "warn", "text": "Sau **can** là động từ nguyên mẫu không *to*; sau **able** luôn có *to*. Sai: *It can to fly. / It is able fly.*"}
+      ]},
+      {"heading": "Quá khứ: could hay was/were able to?", "body": [
+        {"t": "table", "head": ["Tình huống", "Dùng", "Ví dụ"], "rows": [
+          ["Khả năng chung trong quá khứ", "could / was able to", "Early robots **could** only repeat one task."],
+          ["Làm được trong một lần cụ thể", "was/were able to, managed to", "After the update, the team **was able to** restart the drone."],
+          ["Phủ định (cả hai trường hợp)", "couldn't / wasn't able to", "The sensor **couldn't** work in the rain."]
+        ]},
+        {"t": "warn", "text": "Không dùng *could* cho việc đã làm được trong **một lần cụ thể**. Sai: *The battery was low, but the robot could reach its charger.* Đúng: … the robot **was able to** reach / **managed to** reach its charger."}
+      ]},
+      {"heading": "Những chỗ can không dùng được", "body": [
+        {"t": "p", "text": "**can** không có dạng tương lai, hoàn thành hay nguyên mẫu. Ở các vị trí đó dùng **be able to**."},
+        {"t": "table", "head": ["Vị trí", "Ví dụ"], "rows": [
+          ["Tương lai", "Doctors **will be able to** monitor patients at home."],
+          ["Hiện tại hoàn thành", "Engineers **have been able to** halve the size of the chip."],
+          ["Sau một động từ khuyết thiếu khác", "The device **should be able to** run for a week."],
+          ["Sau to", "Users want **to be able to** control everything by voice."]
+        ]},
+        {"t": "tip", "text": "Hai cách nói gần nghĩa hay gặp trong bài đọc kỹ thuật: **be capable of + V-ing** và **enable / allow + O + to V** (*The sensor enables the car to park itself*)."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "In a few years, robots ___ carry out simple repairs without human help.", "options": ["can to", "will be able to", "will can", "are able"], "answer": 1, "explain": "*In a few years* là tương lai; can không có dạng tương lai nên dùng **will be able to**. *will can* và *can to* sai, *are able* thiếu to."},
+      {"type": "mcq", "q": "The prototype kept falling over, but after two hours of adjustments it ___ climb the stairs.", "options": ["could to", "can", "is able to", "was able to"], "answer": 3, "explain": "Một lần làm được cụ thể trong quá khứ → **was able to**. *can* và *is able to* là hiện tại; *could to* sai cấu trúc."},
+      {"type": "mcq", "q": "Early mobile phones ___ send photographs; they were only for calls and texts.", "options": ["couldn't", "can't", "weren't able", "aren't able to"], "answer": 0, "explain": "Nói về điều không làm được trong quá khứ → **couldn't**. *can't* và *aren't able to* là hiện tại; *weren't able* thiếu to."},
+      {"type": "mcq", "q": "Since 2020, engineers have ___ reduce the size of the sensor by half.", "options": ["could", "can", "been able to", "be able to"], "answer": 2, "explain": "Sau *have* cần quá khứ phân từ: have **been able to**. can/could không có dạng hoàn thành."},
+      {"type": "fill", "q": "RFID tags ___ (can / read) from several metres away, so nobody has to scan them by hand.", "answers": ["can be read"], "explain": "Thẻ *được đọc* nên dùng bị động sau can: **can be read**."},
+      {"type": "fill", "q": "Next year users ___ (be able to) control every appliance in the house by voice.", "answers": ["will be able to", "'ll be able to"], "explain": "*Next year* → tương lai của khả năng: **will be able to**."},
+      {"type": "fill", "q": "The drone lost its signal, but the pilot ___ (be able to) land it safely.", "answers": ["was able to"], "explain": "Một việc đã làm được trong tình huống cụ thể ở quá khứ → **was able to** (không dùng could)."},
+      {"type": "error", "parts": ["Thanks to the new battery,", "the robot will can", "work for ten hours", "without charging."], "answer": 1, "fix": "the robot will be able to", "explain": "Không đặt hai động từ khuyết thiếu cạnh nhau; tương lai của can là **will be able to**."},
+      {"type": "error", "parts": ["When the sensor failed,", "the engineers worked all night", "and could repair it", "before the demonstration."], "answer": 2, "fix": "and were able to repair it", "explain": "Sửa được trong một lần cụ thể → **were able to repair** (hoặc managed to repair), không dùng could."},
+      {"type": "order", "words": ["be", "monitor", "doctors", "able", "patients", "will", "to", "remotely"], "answers": ["Doctors will be able to monitor patients remotely.", "Doctors will be able to remotely monitor patients."], "explain": "Tương lai của khả năng: S + **will be able to** + V: Doctors will be able to monitor patients remotely."}
+    ]
+  },
+  "reading": {
+    "title": "The hospital staff who never take a break",
+    "text": "At Riverside Hospital, the newest members of staff do not need a lunch break. Over the past three years the hospital has introduced several technologies that were still laboratory experiments a decade ago.\n\nThe first change was simple. Every wheelchair, pump and monitor now carries an RFID tag. Readers in the ceilings detect the tags, so a nurse can find the nearest free wheelchair on a touchscreen in seconds. Before, staff could spend twenty minutes searching the corridors.\n\nPatients are connected too. Instead of being woken every few hours, many of them wear a light wearable on the arm. Its sensors measure heart rate, temperature and movement, and a small transceiver sends the readings to the ward computer. If the numbers change suddenly, the system alerts a nurse at once.\n\nThe most visible newcomers are the delivery robots. These autonomous machines carry medicines, meals and clean sheets around the building at night. They are not humanoid: each one looks like a cupboard on wheels. They can call the lift, avoid people in the corridor and return to their charging point when the battery is low. When one robot was blocked by a bed last winter, it was able to plan a different route by itself.\n\nAt the main entrance, an avatar on a large screen answers visitors' questions. It uses speech synthesis in four languages and can show the way to any department.\n\nNot everyone is convinced. Some patients say they would rather talk to a person, and the hospital admits that data from wearables must be protected carefully. The director insists that the aim is not to replace nurses. 'A robot can carry a tray,' she says, 'but it cannot hold someone's hand.'",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How a hospital uses new technologies to support its staff, and where their limits are.", "Why robots will soon replace nurses.", "How RFID tags are manufactured.", "The cost of building a modern hospital."], "answer": 0, "tag": "gist", "explain": "Bài lần lượt giới thiệu thẻ RFID, thiết bị đeo, rô-bốt giao hàng, nhân vật ảo ở Riverside Hospital rồi nêu những băn khoăn và giới hạn ở đoạn cuối."},
+      {"type": "mcq", "q": "How do nurses now find a free wheelchair?", "options": ["They phone the main entrance.", "They ask a delivery robot to bring one.", "They look at a touchscreen that shows tagged equipment.", "They search the corridors for twenty minutes."], "answer": 2, "tag": "detail", "explain": "Đoạn 2: readers detect the tags, so a nurse can find the nearest free wheelchair on a touchscreen in seconds."},
+      {"type": "mcq", "q": "What happens if a patient's readings change suddenly?", "options": ["The wearable switches itself off.", "A nurse is alerted immediately.", "The patient is woken by an alarm.", "A robot brings medicine to the ward."], "answer": 1, "tag": "detail", "explain": "Đoạn 3: If the numbers change suddenly, the system alerts a nurse at once."},
+      {"type": "mcq", "q": "What do the delivery robots look like?", "options": ["Small drones.", "People with two legs.", "Wheelchairs with screens.", "Cupboards on wheels."], "answer": 3, "tag": "detail", "explain": "Đoạn 4: They are not humanoid: each one looks like a cupboard on wheels."},
+      {"type": "mcq", "q": "What does the director's final comment suggest?", "options": ["Robots are too expensive for hospitals.", "Patients dislike all new technology.", "Machines can take over tasks, but human care is still needed.", "Nurses will have to learn robotics."], "answer": 2, "tag": "inference", "explain": "Câu *A robot can carry a tray, but it cannot hold someone's hand* hàm ý máy làm được việc vặt, còn sự chăm sóc của con người thì không thay được."}
+    ]
+  }
+}

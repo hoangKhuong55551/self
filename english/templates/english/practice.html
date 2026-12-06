@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bài tập: {{ unit.focus.title }} | {{ unit.title }}{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+{% url 'english:focus' unit.id as focus_url %}
+<div class="tq-stage" data-toeic="grammar" data-submit="{% url 'english:focus_practice' unit.id %}" data-lesson="{{ focus_url }}" data-list="{{ unit_url }}"
+     data-next="{{ next_url }}" data-next-label="{{ next_label }}">
+    {% include 'toeic/partials/stage_head.html' with back_url=focus_url back_label='Xem lại lý thuyết' heading=unit.focus.title %}
+    <div class="card"><div class="card-body" data-role="body"></div></div>
+</div>
+{{ exercises|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.5"></script>{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ unit.reading.title }} | {{ unit.title }}{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+<a href="{{ unit_url }}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Bài {{ unit.order }} · {{ unit.title }}</a>
+<div class="row g-4 mt-0">
+    <div class="col-lg-6">
+        <article class="tq-doc en-passage">
+            <header><span class="tq-doc-kind">Bài đọc</span><span class="tq-doc-title">{{ unit.reading.title }}</span><span class="small text-dim ms-auto">{{ unit.reading.size }} từ</span></header>
+            <div class="tq-doc-text">{% for p in unit.reading.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
+        </article>
+    </div>
+    <div class="col-lg-6">
+        <div class="tq-stage" data-toeic="grammar" data-submit="{% url 'english:reading' unit.id %}" data-lesson="" data-list="{{ unit_url }}" data-list-label="Về bài học"
+             data-next="{{ next_url }}" data-next-label="{{ next_label }}">
+            <div class="tq-stage-head">
+                <div class="d-flex justify-content-between align-items-end gap-3">
+                    <h4 class="fw-bold mb-0">Câu hỏi đọc hiểu</h4>
+                    <span class="small text-dim text-nowrap" data-role="count"></span>
+                </div>
+                <div class="tq-progress-bar mt-2"><span data-role="progress" style="width: 0"></span></div>
+            </div>
+            <div class="card"><div class="card-body" data-role="body"></div></div>
+            {% if activity.completed_at %}<p class="small text-dim mt-2 mb-0">Kết quả tốt nhất: {{ activity.best_correct }}/{{ activity.total }} · đã làm {{ activity.attempts }} lần</p>{% endif %}
+        </div>
+    </div>
+</div>
+{{ exercises|json_script:'toeicData' }}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.5"></script>{% endblock %}

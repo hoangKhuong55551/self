@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static core_tags %}
+
+{% block title %}{{ unit.title }} | {{ course.title_vi }}{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+<a href="{% url 'english:course' course.id %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>{{ course.title_vi }}</a>
+<div class="mt-2 mb-4">
+    <div class="small text-dim">Bài {{ unit.order }} · đã xong {{ item.steps_done }}/3 phần</div>
+    <h2 class="fw-bold mb-1">{{ unit.title }}</h2>
+    <p class="text-muted mb-1">{{ unit.title_vi }}</p>
+    <p class="text-muted small mb-0">{{ unit.summary }}</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="tq-lesson {% if item.steps.0 %}is-done{% endif %}">
+            <div class="tq-lesson-main">
+                <span class="tq-lesson-no"><i class="bi bi-translate"></i></span>
+                <span class="min-w-0 flex-grow-1">
+                    <span class="d-block small text-dim">Phần 1</span>
+                    <span class="d-block fw-semibold">Thuật ngữ</span>
+                    <span class="d-block small text-muted">Đã học <span data-role="learned-count" data-total="{{ item.words }}">{{ item.learned }}</span>/{{ item.words }} từ{% if item.due %} · {{ item.due }} đến hạn{% endif %}</span>
+                    <span class="tq-progress-bar is-thin mt-2"><span data-role="learned-bar" style="width: {% widthratio item.learned item.words 100 %}%"></span></span>
+                </span>
+            </div>
+            <div class="tq-lesson-foot flex-wrap">
+                <a class="btn btn-sm {% if next_step == 'words' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'english:learn' unit.id %}"><i class="bi bi-collection me-1"></i>{% if item.steps.0 %}Xem lại thẻ từ{% elif item.learned %}Học tiếp{% else %}Học thẻ từ{% endif %}</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'english:review' course.id %}?scope=unit&unit={{ unit.id }}"><i class="bi bi-arrow-repeat me-1"></i>Ôn tập</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="tq-lesson {% if item.steps.1 %}is-done{% endif %}">
+            <div class="tq-lesson-main">
+                <span class="tq-lesson-no"><i class="bi bi-journal-text"></i></span>
+                <span class="min-w-0">
+                    <span class="d-block small text-dim">Phần 2 · Trọng tâm ngôn ngữ</span>
+                    <span class="d-block fw-semibold">{{ unit.focus.title }}</span>
+                    <span class="d-block small text-muted">{{ unit.focus.exercises|length }} bài tập{% if item.steps.1 %} · tốt nhất {{ item.focus.best_correct }}/{{ item.focus.total }}{% endif %}</span>
+                </span>
+            </div>
+            <div class="tq-lesson-foot flex-wrap">
+                <a class="btn btn-sm {% if next_step == 'focus' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'english:focus' unit.id %}"><i class="bi bi-book-half me-1"></i>Lý thuyết</a>
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'english:focus_practice' unit.id %}"><i class="bi bi-pencil-square me-1"></i>{% if item.steps.1 %}Làm lại bài tập{% else %}Làm bài tập{% endif %}</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="tq-lesson {% if item.steps.2 %}is-done{% endif %}">
+            <div class="tq-lesson-main">
+                <span class="tq-lesson-no"><i class="bi bi-book"></i></span>
+                <span class="min-w-0">
+                    <span class="d-block small text-dim">Phần 3 · Bài đọc</span>
+                    <span class="d-block fw-semibold">{{ unit.reading.title }}</span>
+                    <span class="d-block small text-muted">{{ unit.reading.size }} từ · {{ unit.reading.questions|length }} câu hỏi{% if item.steps.2 %} · tốt nhất {{ item.reading.best_correct }}/{{ item.reading.total }}{% endif %}</span>
+                </span>
+            </div>
+            <div class="tq-lesson-foot">
+                <a class="btn btn-sm {% if next_step == 'reading' %}btn-primary{% else %}btn-outline-primary{% endif %}" href="{% url 'english:reading' unit.id %}"><i class="bi bi-eyeglasses me-1"></i>{% if item.steps.2 %}Đọc lại{% else %}Đọc và trả lời{% endif %}</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-end mb-2">
+    <h5 class="fw-bold mb-0"><i class="bi bi-translate me-2 text-primary"></i>{{ words|length }} thuật ngữ của bài</h5>
+    <span class="small text-dim d-none d-md-inline">Tick vào ô bên trái mỗi từ khi bạn đã học xong</span>
+</div>
+<div class="card"><div class="card-body">
+    {% include 'english/partials/word_table.html' %}
+</div></div>
+
+<div class="d-flex justify-content-between mt-4">
+    {% if prev %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'english:unit' prev.id %}"><i class="bi bi-arrow-left me-1"></i>{{ prev.title|truncatechars:30 }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'english:unit' next.id %}">{{ next.title|truncatechars:30 }}<i class="bi bi-arrow-right ms-1"></i></a>{% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.5"></script>{% endblock %}

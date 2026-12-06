@@ -1,0 +1,81 @@
+{
+  "id": "it-21",
+  "order": 21,
+  "kind": "unit",
+  "title": "Software Engineering",
+  "title_vi": "Kỹ nghệ phần mềm",
+  "summary": "Một phần mềm đi qua nhiều giai đoạn: phân tích, thiết kế, viết mã, kiểm thử, viết tài liệu và bảo trì. Bài này học từ vựng của từng giai đoạn và ôn cách diễn đạt logic chương trình bằng tiếng Anh: If X, then Y và Do until / Do while.",
+  "words": [
+    {"w": "systems analyst", "pos": "n", "ipa": "/ˈsɪstəmz ˌænəlɪst/", "vi": "nhà phân tích hệ thống", "ex": "The systems analyst interviewed the staff about their daily tasks.", "ex_vi": "Nhà phân tích hệ thống phỏng vấn nhân viên về công việc hằng ngày của họ."},
+    {"w": "specification", "pos": "n", "ipa": "/ˌspesɪfɪˈkeɪʃn/", "vi": "bản đặc tả", "ex": "The specification describes exactly what the new program must do.", "ex_vi": "Bản đặc tả mô tả chính xác chương trình mới phải làm những gì."},
+    {"w": "feasibility study", "pos": "n", "ipa": "/ˌfiːzəˈbɪləti ˌstʌdi/", "vi": "nghiên cứu khả thi", "ex": "A feasibility study showed that the project would cost too much.", "ex_vi": "Một nghiên cứu khả thi cho thấy dự án sẽ quá tốn kém."},
+    {"w": "flowchart", "pos": "n", "ipa": "/ˈfləʊtʃɑːt/", "vi": "lưu đồ", "ex": "She drew a flowchart to show each step of the booking process.", "ex_vi": "Cô ấy vẽ một lưu đồ để thể hiện từng bước của quy trình đặt chỗ."},
+    {"w": "pseudocode", "pos": "n", "ipa": "/ˈsjuːdəʊkəʊd/", "vi": "mã giả", "ex": "Write the logic in pseudocode before you choose a programming language.", "ex_vi": "Hãy viết phần logic bằng mã giả trước khi chọn ngôn ngữ lập trình."},
+    {"w": "algorithm", "pos": "n", "ipa": "/ˈælɡərɪðəm/", "vi": "thuật toán", "ex": "This algorithm sorts a million records in less than a second.", "ex_vi": "Thuật toán này sắp xếp một triệu bản ghi trong chưa đầy một giây."},
+    {"w": "source code", "pos": "n", "ipa": "/ˈsɔːs kəʊd/", "vi": "mã nguồn", "ex": "All the source code is stored in a shared repository.", "ex_vi": "Toàn bộ mã nguồn được lưu trong một kho dùng chung."},
+    {"w": "compiler", "pos": "n", "ipa": "/kəmˈpaɪlə/", "vi": "trình biên dịch", "ex": "The compiler reported two errors in the first file.", "ex_vi": "Trình biên dịch báo hai lỗi trong tệp đầu tiên."},
+    {"w": "bug", "pos": "n", "ipa": "/bʌɡ/", "vi": "lỗi phần mềm", "ex": "A small bug in the program caused the wrong total to appear.", "ex_vi": "Một lỗi nhỏ trong chương trình làm hiện ra tổng sai."},
+    {"w": "debug", "pos": "v", "ipa": "/ˌdiːˈbʌɡ/", "vi": "gỡ lỗi", "ex": "It took the team two days to debug the payment module.", "ex_vi": "Nhóm mất hai ngày để gỡ lỗi mô-đun thanh toán."},
+    {"w": "loop", "pos": "n", "ipa": "/luːp/", "vi": "vòng lặp", "ex": "The loop repeats until the user types the correct code.", "ex_vi": "Vòng lặp chạy lại cho tới khi người dùng gõ đúng mã."},
+    {"w": "iteration", "pos": "n", "ipa": "/ˌɪtəˈreɪʃn/", "vi": "lần lặp, sự lặp", "ex": "On each iteration the program reads one more record from the file.", "ex_vi": "Ở mỗi lần lặp, chương trình đọc thêm một bản ghi từ tệp."},
+    {"w": "variable", "pos": "n", "ipa": "/ˈveəriəbl/", "vi": "biến", "ex": "A variable called total holds the sum of all the prices.", "ex_vi": "Một biến tên là total giữ tổng của tất cả các giá."},
+    {"w": "module", "pos": "n", "ipa": "/ˈmɒdjuːl/", "vi": "mô-đun", "ex": "Each module of the system was written by a different team.", "ex_vi": "Mỗi mô-đun của hệ thống do một nhóm khác nhau viết."},
+    {"w": "prototype", "pos": "n", "ipa": "/ˈprəʊtətaɪp/", "vi": "bản mẫu, nguyên mẫu", "ex": "Users tried a prototype of the app and suggested several changes.", "ex_vi": "Người dùng thử một bản mẫu của ứng dụng và đề xuất vài thay đổi."},
+    {"w": "documentation", "pos": "n", "ipa": "/ˌdɒkjumenˈteɪʃn/", "vi": "tài liệu (kỹ thuật, hướng dẫn)", "ex": "Good documentation helps new programmers understand the system quickly.", "ex_vi": "Tài liệu tốt giúp lập trình viên mới hiểu hệ thống nhanh chóng."},
+    {"w": "maintenance", "pos": "n", "ipa": "/ˈmeɪntənəns/", "vi": "bảo trì", "ex": "Maintenance often costs more than writing the original program.", "ex_vi": "Bảo trì thường tốn kém hơn việc viết chương trình ban đầu."},
+    {"w": "test case", "pos": "n", "ipa": "/ˈtest keɪs/", "vi": "ca kiểm thử", "ex": "Every test case checks one feature with known input and output.", "ex_vi": "Mỗi ca kiểm thử kiểm tra một tính năng với đầu vào và đầu ra đã biết."}
+  ],
+  "focus": {
+    "title": "Mô tả logic chương trình: If X, then Y và Do until / Do while",
+    "summary": "Để đọc một lưu đồ hay giải thích mã cho đồng nghiệp, bạn cần hai cấu trúc: câu điều kiện If…, (then)… cho nhánh rẽ và until / while cho vòng lặp.",
+    "sections": [
+      {"heading": "Nhánh rẽ: If X, (then) Y", "body": [
+        {"t": "formula", "text": "If + điều kiện (hiện tại đơn), (then) + kết quả (hiện tại đơn / câu mệnh lệnh)"},
+        {"t": "p", "text": "Mô tả việc chương trình **luôn làm** khi điều kiện đúng, nên cả hai vế dùng hiện tại đơn. *then* có thể bỏ; nhánh còn lại dùng **otherwise** hoặc **if not**."},
+        {"t": "example", "en": "**If** the password **is** correct, **then** the system **opens** the main menu.", "vi": "Nếu mật khẩu đúng thì hệ thống mở menu chính."},
+        {"t": "example", "en": "**If** the file **is not found**, display an error message. **Otherwise**, open it.", "vi": "Nếu không tìm thấy tệp, hiển thị thông báo lỗi. Nếu có, mở tệp.", "note": "vế kết quả là câu mệnh lệnh"},
+        {"t": "warn", "text": "Không dùng *will* trong vế if. Sai: *If the disk will be full, …* Đúng: If the disk **is** full, …"}
+      ]},
+      {"heading": "Vòng lặp: until và while", "body": [
+        {"t": "formula", "text": "Do A until B  →  làm A cho tới khi B xảy ra (B là điểm dừng)"},
+        {"t": "formula", "text": "Do A while B  →  làm A chừng nào B còn đúng (B là điều kiện để tiếp tục)"},
+        {"t": "example", "en": "Read the next record **until** there are no more records.", "vi": "Đọc bản ghi kế tiếp cho tới khi không còn bản ghi nào.", "note": "hết bản ghi thì dừng"},
+        {"t": "example", "en": "Read the next record **while** there are still records in the file.", "vi": "Đọc bản ghi kế tiếp chừng nào trong tệp vẫn còn bản ghi.", "note": "còn bản ghi thì tiếp tục"},
+        {"t": "table", "head": ["", "until", "while"], "rows": [
+          ["Điều kiện nói về", "lúc dừng lại", "lúc còn tiếp tục"],
+          ["Hay đi với", "no more, empty, full, reaches, equals", "still, remain, is less than, is not empty"],
+          ["Ví dụ", "Add 1 **until** the counter reaches 10.", "Add 1 **while** the counter is less than 10."]
+        ]},
+        {"t": "warn", "text": "Hai từ mang điều kiện **ngược nhau**. Sai: *Print the names until there are still names.* Đúng: … **while** there are still names / … **until** there are no names left."}
+      ]},
+      {"heading": "Đọc lưu đồ thành lời", "body": [
+        {"t": "p", "text": "Mỗi ô chữ nhật là một hành động (dùng câu mệnh lệnh hoặc hiện tại đơn), mỗi ô hình thoi là một điều kiện (dùng if hoặc until/while). Nối các bước bằng từ chỉ trình tự."},
+        {"t": "list", "items": ["**First,** set the total to zero.", "**Then / Next,** read an order.", "**If** the order is paid, add its amount to the total.", "Repeat these steps **until** all the orders have been read.", "**Finally,** print the total."]},
+        {"t": "tip", "text": "**unless** = if … not: *Unless the user confirms, the file is not deleted* = If the user does not confirm, …"}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "If the user ___ the wrong PIN three times, the program locks the account.", "options": ["will enter", "entered", "enters", "entering"], "answer": 2, "explain": "Mô tả quy tắc luôn đúng của chương trình: vế if dùng hiện tại đơn **enters**, không dùng will hay quá khứ."},
+      {"type": "mcq", "q": "Repeat the calculation ___ there are no more invoices to process.", "options": ["until", "while", "if", "then"], "answer": 0, "explain": "*there are no more invoices* là điểm dừng của vòng lặp nên dùng **until**. *while* cần điều kiện còn tiếp tục (there are still invoices)."},
+      {"type": "mcq", "q": "Keep the connection open ___ data is still arriving from the client.", "options": ["until", "then", "unless", "while"], "answer": 3, "explain": "*data is still arriving* là điều kiện để tiếp tục giữ kết nối nên dùng **while**; *until* và *unless* sẽ cho nghĩa ngược lại."},
+      {"type": "mcq", "q": "If the disk is full, ___ the program displays a warning and stops saving.", "options": ["until", "then", "while", "so that"], "answer": 1, "explain": "Cấu trúc nhánh rẽ **If X, then Y**: *then* mở đầu vế kết quả."},
+      {"type": "fill", "q": "If the stock level ___ (fall) below ten, the system orders more items.", "answers": ["falls"], "explain": "Vế if dùng hiện tại đơn; chủ ngữ *the stock level* số ít nên động từ thêm -s: **falls**."},
+      {"type": "fill", "q": "The loop adds one to the counter ___ the counter reaches 100.", "answers": ["until"], "explain": "*reaches 100* là giới hạn để dừng lại nên dùng **until**."},
+      {"type": "fill", "q": "The program goes on asking for a password ___ the password entered is wrong.", "answers": ["while", "as long as"], "explain": "Mật khẩu còn sai thì chương trình còn hỏi: điều kiện để tiếp tục dùng **while** (hoặc as long as)."},
+      {"type": "error", "parts": ["If the file", "will be", "too large, the server", "rejects the upload."], "answer": 1, "fix": "is", "explain": "Không dùng will trong vế if; dùng hiện tại đơn: If the file **is** too large."},
+      {"type": "error", "parts": ["Read the customer records", "one by one", "until there are still", "records left in the file."], "answer": 2, "fix": "while there are still", "explain": "*there are still records left* là điều kiện để tiếp tục, phải dùng **while**; until đi với điểm dừng (no records left)."},
+      {"type": "order", "words": ["until", "print", "empty", "each", "the", "name", "is", "list"], "answers": ["Print each name until the list is empty."], "explain": "Câu mệnh lệnh mô tả hành động lặp + **until** + điểm dừng: Print each name until the list is empty."}
+    ]
+  },
+  "reading": {
+    "title": "A new ordering system for Golden Crust",
+    "text": "Golden Crust is a chain of twelve bakeries. Until last year, each shop phoned its orders to the central kitchen every evening, and a clerk typed them into a spreadsheet. Mistakes were common, so the owner asked Brightpath Software for a better system.\n\nThe project began with questions, not code. Linh Tran, the systems analyst, spent a week in the shops and the kitchen, watching how the staff worked. She then wrote a short feasibility study, which showed that a web-based ordering system would pay for itself in about a year. After the owner agreed, Linh produced a specification listing everything the software had to do.\n\nNext, the designers drew a flowchart for each process and built a simple prototype. Shop managers tried it on their tablets and asked for one important change: they wanted to copy yesterday's order instead of starting from an empty form. Because the problem was found so early, it was cheap to fix.\n\nOnly then did the programmers start writing the source code. The work was divided into modules, such as ordering, delivery and reports, and every module had its own set of test cases. Testing revealed a serious bug: if a shop changed an order after six o'clock, the kitchen received it twice. The programmers needed two days to debug the loop that read the orders.\n\nThe system has now been running for eight months. Brightpath wrote documentation for the shop staff and for future programmers, and it has a contract for maintenance. Linh says that this last stage is easy to forget. 'A program is never really finished,' she explains. 'The business changes, so the software has to change with it.'",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why bakeries should stop using spreadsheets.", "The stages a software project went through, from analysis to maintenance.", "How to write source code for a web application.", "The career of a systems analyst."], "answer": 1, "tag": "gist", "explain": "Bài lần lượt kể các giai đoạn của dự án: khảo sát, nghiên cứu khả thi, đặc tả, bản mẫu, viết mã, kiểm thử, tài liệu và bảo trì."},
+      {"type": "mcq", "q": "What did the feasibility study show?", "options": ["The staff did not want a new system.", "The spreadsheet contained too many mistakes.", "The project would take eight months.", "The system would cover its cost in about a year."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: a web-based ordering system would pay for itself in about a year, tức là hoàn vốn sau khoảng một năm."},
+      {"type": "mcq", "q": "What change did the shop managers ask for after trying the prototype?", "options": ["A way to reuse the previous day's order.", "A bigger screen for their tablets.", "A report on deliveries.", "A form with fewer fields."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: they wanted to copy yesterday's order instead of starting from an empty form."},
+      {"type": "mcq", "q": "When did the kitchen receive the same order twice?", "options": ["When two shops ordered at the same time.", "When a manager used a tablet.", "When an order was changed after six o'clock.", "When the delivery module was switched off."], "answer": 2, "tag": "detail", "explain": "Đoạn 4 mô tả lỗi: if a shop changed an order after six o'clock, the kitchen received it twice."},
+      {"type": "mcq", "q": "What can be inferred from Linh's final comment?", "options": ["The Golden Crust system still has many bugs.", "Maintenance is a necessary stage that people tend to overlook.", "Brightpath plans to rewrite the whole program.", "Documentation is less important than testing."], "answer": 1, "tag": "inference", "explain": "Linh nói giai đoạn cuối dễ bị quên và chương trình không bao giờ thật sự xong vì doanh nghiệp thay đổi: bảo trì là cần thiết nhưng hay bị xem nhẹ."}
+    ]
+  }
+}

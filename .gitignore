@@ -28,3 +28,4 @@ staticfiles/
 
 # Sách scan dùng để tham khảo, không đưa lên repo
 /Barrons*.pdf
+/Oxford*.pdf

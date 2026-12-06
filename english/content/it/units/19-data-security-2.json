@@ -1,0 +1,83 @@
+{
+  "id": "it-19",
+  "order": 19,
+  "kind": "unit",
+  "title": "Data Security 2",
+  "title_vi": "Bảo mật dữ liệu 2",
+  "summary": "Bảo vệ dữ liệu cần nhiều lớp: kiểm soát truy cập, mã hoá, tường lửa, sao lưu và chống sự cố điện. Bài này học tên các biện pháp bảo mật và cách nối nguyên nhân với kết quả bằng allow, enable, permit (cho phép) và prevent, stop (ngăn chặn).",
+  "words": [
+    {"w": "firewall", "pos": "n", "ipa": "/ˈfaɪəwɔːl/", "vi": "tường lửa", "ex": "The firewall blocks connections from unknown computers outside the company.", "ex_vi": "Tường lửa chặn các kết nối từ những máy tính lạ bên ngoài công ty."},
+    {"w": "password", "pos": "n", "ipa": "/ˈpɑːswɜːd/", "vi": "mật khẩu", "ex": "Choose a long password that nobody could guess.", "ex_vi": "Hãy chọn một mật khẩu dài mà không ai đoán được."},
+    {"w": "authentication", "pos": "n", "ipa": "/ɔːˌθentɪˈkeɪʃn/", "vi": "xác thực", "ex": "Two-step authentication sends a code to your phone.", "ex_vi": "Xác thực hai bước gửi một mã tới điện thoại của bạn."},
+    {"w": "authorisation", "pos": "n", "ipa": "/ˌɔːθəraɪˈzeɪʃn/", "vi": "sự cấp quyền, uỷ quyền", "ex": "You need authorisation from a manager to view these records.", "ex_vi": "Bạn cần được quản lý cấp quyền mới xem được các hồ sơ này."},
+    {"w": "access control", "pos": "n", "ipa": "/ˈækses kənˌtrəʊl/", "vi": "kiểm soát truy cập", "ex": "Access control limits each employee to the files they need.", "ex_vi": "Kiểm soát truy cập giới hạn mỗi nhân viên trong những tệp họ cần."},
+    {"w": "biometric", "pos": "adj", "ipa": "/ˌbaɪəʊˈmetrɪk/", "vi": "(thuộc) sinh trắc học", "ex": "The laboratory door has a biometric lock that scans your eye.", "ex_vi": "Cửa phòng thí nghiệm có khoá sinh trắc học quét mắt của bạn."},
+    {"w": "fingerprint", "pos": "n", "ipa": "/ˈfɪŋɡəprɪnt/", "vi": "dấu vân tay", "ex": "I unlock my phone with a fingerprint instead of a code.", "ex_vi": "Tôi mở khoá điện thoại bằng dấu vân tay thay vì mã số."},
+    {"w": "security token", "pos": "n", "ipa": "/sɪˈkjʊərəti ˌtəʊkən/", "vi": "token bảo mật (thiết bị tạo mã xác thực)", "ex": "The security token displays a new six-digit code every minute.", "ex_vi": "Token bảo mật hiển thị một mã sáu chữ số mới mỗi phút."},
+    {"w": "encryption", "pos": "n", "ipa": "/ɪnˈkrɪpʃn/", "vi": "sự mã hoá", "ex": "Encryption protects your messages while they travel across the internet.", "ex_vi": "Mã hoá bảo vệ tin nhắn của bạn khi chúng đi qua Internet."},
+    {"w": "decrypt", "pos": "v", "ipa": "/diːˈkrɪpt/", "vi": "giải mã", "ex": "Only the receiver's private key can decrypt the message.", "ex_vi": "Chỉ khoá riêng của người nhận mới giải mã được tin nhắn."},
+    {"w": "public key", "pos": "n", "ipa": "/ˌpʌblɪk ˈkiː/", "vi": "khoá công khai", "ex": "Anyone can use your public key to send you secret data.", "ex_vi": "Bất kỳ ai cũng có thể dùng khoá công khai của bạn để gửi dữ liệu mật cho bạn."},
+    {"w": "digital certificate", "pos": "n", "ipa": "/ˌdɪdʒɪtl səˈtɪfɪkət/", "vi": "chứng thư số", "ex": "A digital certificate proves that the website belongs to the bank.", "ex_vi": "Chứng thư số chứng minh rằng trang web thuộc về ngân hàng."},
+    {"w": "antivirus", "pos": "adj", "ipa": "/ˌæntiˈvaɪrəs/", "vi": "diệt virus, chống virus", "ex": "Update your antivirus software at least once a week.", "ex_vi": "Hãy cập nhật phần mềm diệt virus ít nhất mỗi tuần một lần."},
+    {"w": "backup", "pos": "n", "ipa": "/ˈbækʌp/", "vi": "bản sao lưu", "ex": "Keep one backup of your files in a different building.", "ex_vi": "Hãy giữ một bản sao lưu các tệp của bạn ở một toà nhà khác."},
+    {"w": "incremental backup", "pos": "n", "ipa": "/ˌɪŋkrəˈmentl ˈbækʌp/", "vi": "sao lưu gia tăng", "ex": "An incremental backup copies only the files changed since yesterday.", "ex_vi": "Sao lưu gia tăng chỉ sao chép những tệp đã thay đổi kể từ hôm qua."},
+    {"w": "disaster recovery", "pos": "n", "ipa": "/dɪˈzɑːstə rɪˌkʌvəri/", "vi": "khôi phục sau thảm hoạ", "ex": "The disaster recovery plan explains how to get the servers running again.", "ex_vi": "Kế hoạch khôi phục sau thảm hoạ giải thích cách đưa các máy chủ hoạt động trở lại."},
+    {"w": "uninterruptible power supply", "pos": "n", "ipa": "/ˌʌnɪntəˈrʌptəbl ˈpaʊə səˌplaɪ/", "vi": "bộ lưu điện (UPS)", "ex": "An uninterruptible power supply keeps the server on during a power cut.", "ex_vi": "Bộ lưu điện giữ cho máy chủ hoạt động khi mất điện."},
+    {"w": "surge protector", "pos": "n", "ipa": "/ˈsɜːdʒ prəˌtektə/", "vi": "thiết bị chống xung điện (chống sét lan truyền)", "ex": "Plug expensive equipment into a surge protector during storms.", "ex_vi": "Hãy cắm thiết bị đắt tiền vào ổ chống xung điện khi có giông bão."}
+  ],
+  "focus": {
+    "title": "Nguyên nhân và kết quả (2): allow và prevent",
+    "summary": "Biện pháp bảo mật hoặc cho phép một việc xảy ra (allow, enable, permit + tân ngữ + to V), hoặc ngăn nó xảy ra (prevent, stop + tân ngữ + from V-ing); hai nhóm này dùng hai dạng động từ khác nhau.",
+    "sections": [
+      {"heading": "Cho phép: allow / enable / permit + tân ngữ + to V", "body": [
+        {"t": "formula", "text": "X + allows / enables / permits + tân ngữ + to V"},
+        {"t": "p", "text": "**allow** và **permit** nghiêng về nghĩa \"cho phép\" (permit trang trọng hơn); **enable** nghiêng về \"làm cho có khả năng\". **let** cùng nghĩa nhưng theo sau là V **không to**."},
+        {"t": "example", "en": "The smart card **allows** staff **to enter** the server room.", "vi": "Thẻ thông minh cho phép nhân viên vào phòng máy chủ."},
+        {"t": "example", "en": "A UPS **enables** the server **to shut down** safely.", "vi": "Bộ lưu điện giúp máy chủ tắt một cách an toàn."},
+        {"t": "example", "en": "Only managers **are allowed to** change the settings.", "vi": "Chỉ quản lý mới được phép thay đổi các thiết lập.", "note": "bị động: be allowed / permitted to + V"},
+        {"t": "warn", "text": "Phải có tân ngữ trước *to V*. Sai: *The card allows to enter.* Đúng: The card allows **you** to enter. Với let: The card **lets you enter** (không to)."}
+      ]},
+      {"heading": "Ngăn chặn: prevent / stop + tân ngữ + (from) + V-ing", "body": [
+        {"t": "formula", "text": "X + prevents / stops + tân ngữ + (from) + V-ing"},
+        {"t": "example", "en": "A firewall **prevents** outsiders **from accessing** the network.", "vi": "Tường lửa ngăn người ngoài truy cập vào mạng."},
+        {"t": "example", "en": "Encryption **stops** thieves **reading** your files.", "vi": "Mã hoá khiến kẻ trộm không đọc được tệp của bạn.", "note": "from có thể lược bỏ, nhất là sau stop"},
+        {"t": "example", "en": "A surge protector **protects** equipment **from** damage.", "vi": "Thiết bị chống xung điện bảo vệ máy móc khỏi hư hại.", "note": "protect … from/against + danh từ"},
+        {"t": "warn", "text": "Sau prevent / stop không dùng *to V*. Sai: *It prevents users to log in.* Đúng: It prevents users **from logging in**."}
+      ]},
+      {"heading": "Nối thành chuỗi: if, therefore và mệnh đề -ing", "body": [
+        {"t": "p", "text": "Một hệ thống bảo mật thường được mô tả thành chuỗi: điều kiện → kết quả → điều được phép hoặc bị chặn. Dùng **If…** cho điều kiện (hai vế cùng thì hiện tại đơn), **therefore** cho kết quả tất yếu, và **, allowing / preventing…** để nối luôn kết quả tiếp theo."},
+        {"t": "example", "en": "**If** the scanner recognises your fingerprint, the door opens, **allowing** you **to enter**.", "vi": "Nếu máy quét nhận ra vân tay của bạn, cửa sẽ mở, cho phép bạn đi vào."},
+        {"t": "example", "en": "The code is wrong; **therefore** the account stays locked, **preventing** you **from logging in**.", "vi": "Mã sai; do đó tài khoản vẫn bị khoá, khiến bạn không đăng nhập được."},
+        {"t": "table", "head": ["Nhóm", "Động từ", "Theo sau"], "rows": [
+          ["Cho phép", "allow, enable, permit", "tân ngữ + **to V**"],
+          ["Cho phép", "let", "tân ngữ + **V**"],
+          ["Ngăn chặn", "prevent, stop", "tân ngữ + (from) + **V-ing**"]
+        ]},
+        {"t": "tip", "text": "**therefore** đứng sau dấu chấm phẩy hoặc đầu câu mới và thường có dấu phẩy theo sau; nó không nối hai mệnh đề như *so*."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "A firewall prevents outsiders ___ the internal network.", "options": ["to access", "from accessing", "access", "for accessing"], "answer": 1, "explain": "**prevent + tân ngữ + from + V-ing**: prevents outsiders from accessing. Không dùng *to V* hay *for* sau prevent."},
+      {"type": "mcq", "q": "The smart card allows staff ___ the server room.", "options": ["to enter", "entering from", "enter", "from entering"], "answer": 0, "explain": "**allow + tân ngữ + to V**: allows staff to enter. *from entering* là cấu trúc của prevent, mang nghĩa ngược lại."},
+      {"type": "mcq", "q": "The scanner recognises your fingerprint, ___ you to log in without a password.", "options": ["prevents", "stopping", "allow", "allowing"], "answer": 3, "explain": "Sau dấu phẩy dùng mệnh đề **-ing** để nêu kết quả, và *you to log in* cần động từ nhóm cho phép: **allowing**. *stopping* sai nghĩa và sai cấu trúc; *prevents*, *allow* sai dạng."},
+      {"type": "mcq", "q": "The password was entered wrongly three times; ___, the account was locked.", "options": ["because", "although", "therefore", "allowing"], "answer": 2, "explain": "Sau dấu chấm phẩy, nêu kết quả tất yếu bằng **therefore**. *because* nêu nguyên nhân, *although* nêu sự tương phản, *allowing* không đứng được ở vị trí này."},
+      {"type": "fill", "q": "Encryption stops thieves ___ (read) the data on a stolen laptop.", "answers": ["from reading", "reading"], "explain": "**stop + tân ngữ + (from) + V-ing**: stops thieves (from) reading."},
+      {"type": "fill", "q": "A UPS enables the server ___ (keep) running during a short power cut.", "answers": ["to keep"], "explain": "**enable + tân ngữ + to V**: enables the server to keep running."},
+      {"type": "fill", "q": "Only managers are ___ (allow) to view salary records.", "answers": ["allowed"], "explain": "Dạng bị động **be allowed to + V**: are allowed to view."},
+      {"type": "error", "parts": ["The antivirus program", "prevented the worm", "to spread", "to other machines."], "answer": 2, "fix": "from spreading", "explain": "Sau **prevent + tân ngữ** là *from + V-ing*: prevented the worm from spreading."},
+      {"type": "error", "parts": ["The surge protector", "stops from", "sudden voltage peaks", "damaging the equipment."], "answer": 1, "fix": "stops", "explain": "*from* phải đứng sau tân ngữ, ngay trước V-ing: stops sudden voltage peaks (from) damaging the equipment."},
+      {"type": "order", "words": ["backups", "allow", "you", "to", "restore", "lost", "data"], "answers": ["Backups allow you to restore lost data."], "explain": "**allow + tân ngữ + to V**: Backups allow you to restore lost data."}
+    ]
+  },
+  "reading": {
+    "title": "Three layers of protection at a dental clinic",
+    "text": "Riverside Dental is a small clinic with nine staff and the health records of six thousand patients. After a break-in at a neighbouring business, its owner asked a consultant, Imran Haddad, to review how the data was protected. His report describes three layers.\n\nThe first layer controls who gets in. Each employee now has a personal password of at least fourteen characters, and logging in requires a second step: a code sent to the user's phone. This kind of two-step authentication prevents a thief from using a stolen password alone. Access control is also stricter. Receptionists are allowed to see appointments and addresses, but only dentists can open treatment notes.\n\nThe second layer protects the network and the machines. A firewall filters traffic between the clinic and the internet, and antivirus software checks every file that arrives. The laptops used for home visits have full-disk encryption, so if one is left on a train, nobody can read what is on it.\n\nThe third layer assumes that something will still go wrong. Every night an incremental backup copies the files that changed during the day to a secure cloud service, and a full copy is made each weekend. Once a month Imran restores a few records from the backup to make sure it really works. An uninterruptible power supply keeps the server running long enough to shut down safely in a power cut.\n\nHis final point is about people. The best equipment fails if a nurse writes her password on a note beside the screen. The clinic now holds a short training session twice a year, and staff say it has changed their habits more than any device.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why a dental clinic was broken into.", "How a small clinic protects its data with several layers of security.", "How to choose a cloud service for medical records.", "Why passwords are no longer useful."], "answer": 1, "tag": "gist", "explain": "Đoạn đầu nói bản báo cáo *describes three layers*, các đoạn sau lần lượt trình bày từng lớp bảo vệ và yếu tố con người."},
+      {"type": "mcq", "q": "What does two-step authentication prevent?", "options": ["Receptionists seeing patients' addresses.", "Files being changed during the day.", "Staff forgetting their passwords.", "Someone logging in with only a stolen password."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: two-step authentication prevents a thief from using a stolen password alone."},
+      {"type": "mcq", "q": "Who is able to open treatment notes?", "options": ["Only dentists.", "All nine members of staff.", "Receptionists and dentists.", "Only the consultant."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: Receptionists are allowed to see appointments and addresses, but only dentists can open treatment notes."},
+      {"type": "mcq", "q": "Why does Imran restore a few records every month?", "options": ["Because patients often ask for copies of their records.", "Because the cloud service deletes old files.", "Because a backup that has never been tested might not work when it is needed.", "Because the weekend copy is always incomplete."], "answer": 2, "tag": "inference", "explain": "Bài viết: he restores a few records from the backup *to make sure it really works*, tức là bản sao lưu chưa thử thì chưa chắc dùng được khi cần."},
+      {"type": "mcq", "q": "What is the uninterruptible power supply for?", "options": ["Charging the laptops used for home visits.", "Keeping the server on long enough to shut down safely.", "Running the whole clinic during a long power cut.", "Protecting the firewall from attacks."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: An uninterruptible power supply keeps the server running long enough to shut down safely in a power cut."}
+    ]
+  }
+}

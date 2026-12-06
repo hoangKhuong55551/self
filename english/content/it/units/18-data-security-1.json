@@ -1,0 +1,89 @@
+{
+  "id": "it-18",
+  "order": 18,
+  "kind": "unit",
+  "title": "Data Security 1",
+  "title_vi": "Bảo mật dữ liệu 1",
+  "summary": "Virus, sâu máy tính, Trojan và các kiểu tội phạm mạng gây hại cho dữ liệu theo một chuỗi nguyên nhân và kết quả. Bài này học tên các mối đe doạ, cách diễn đạt quan hệ nhân quả bằng cause to, make và các động từ gây khiến, cùng nhóm động từ có en- và -en.",
+  "words": [
+    {"w": "virus", "pos": "n", "ipa": "/ˈvaɪrəs/", "vi": "virus máy tính", "ex": "The virus deleted every photograph on her hard disk.", "ex_vi": "Con virus đã xoá mọi tấm ảnh trên ổ cứng của cô ấy."},
+    {"w": "worm", "pos": "n", "ipa": "/wɜːm/", "vi": "sâu máy tính", "ex": "A worm spreads across a network without any help from users.", "ex_vi": "Sâu máy tính lây lan khắp mạng mà không cần người dùng làm gì."},
+    {"w": "Trojan", "pos": "n", "ipa": "/ˈtrəʊdʒən/", "vi": "mã độc Trojan", "ex": "The free game was really a Trojan that stole bank details.", "ex_vi": "Trò chơi miễn phí đó thực chất là một Trojan đánh cắp thông tin ngân hàng."},
+    {"w": "malware", "pos": "n", "ipa": "/ˈmælweə/", "vi": "phần mềm độc hại, mã độc", "ex": "Never install apps from unknown sites; they may contain malware.", "ex_vi": "Đừng bao giờ cài ứng dụng từ trang lạ; chúng có thể chứa mã độc."},
+    {"w": "spyware", "pos": "n", "ipa": "/ˈspaɪweə/", "vi": "phần mềm gián điệp", "ex": "Spyware secretly records the websites that you visit.", "ex_vi": "Phần mềm gián điệp bí mật ghi lại các trang web bạn truy cập."},
+    {"w": "ransomware", "pos": "n", "ipa": "/ˈrænsəmweə/", "vi": "mã độc tống tiền", "ex": "Ransomware locked the hospital's files until money was paid.", "ex_vi": "Mã độc tống tiền đã khoá các tệp của bệnh viện cho đến khi tiền được trả."},
+    {"w": "cybercriminal", "pos": "n", "ipa": "/ˈsaɪbəˌkrɪmɪnl/", "vi": "tội phạm mạng", "ex": "A cybercriminal sold thousands of stolen card numbers on the internet.", "ex_vi": "Một tên tội phạm mạng đã bán hàng nghìn số thẻ bị đánh cắp trên Internet."},
+    {"w": "infect", "pos": "v", "ipa": "/ɪnˈfekt/", "vi": "lây nhiễm", "ex": "One email attachment infected every computer in the office.", "ex_vi": "Một tệp đính kèm email đã lây nhiễm mọi máy tính trong văn phòng."},
+    {"w": "replicate", "pos": "v", "ipa": "/ˈreplɪkeɪt/", "vi": "tự nhân bản", "ex": "The program replicates itself each time the computer starts.", "ex_vi": "Chương trình tự nhân bản mỗi lần máy tính khởi động."},
+    {"w": "payload", "pos": "n", "ipa": "/ˈpeɪləʊd/", "vi": "phần mã thực hiện hành vi phá hoại", "ex": "The payload of this virus wipes the whole disk.", "ex_vi": "Phần mã phá hoại của con virus này xoá sạch toàn bộ ổ đĩa."},
+    {"w": "trigger", "pos": "n", "ipa": "/ˈtrɪɡə/", "vi": "điều kiện kích hoạt", "ex": "The trigger for the attack was a particular date in March.", "ex_vi": "Điều kiện kích hoạt cuộc tấn công là một ngày cụ thể trong tháng Ba."},
+    {"w": "logic bomb", "pos": "n", "ipa": "/ˈlɒdʒɪk bɒm/", "vi": "bom logic", "ex": "An angry programmer hid a logic bomb in the payroll system.", "ex_vi": "Một lập trình viên bất mãn đã giấu một quả bom logic trong hệ thống tính lương."},
+    {"w": "boot sector", "pos": "n", "ipa": "/ˈbuːt ˌsektə/", "vi": "cung khởi động (của ổ đĩa)", "ex": "Some early viruses hid in the boot sector of a disk.", "ex_vi": "Một số virus đời đầu ẩn trong cung khởi động của ổ đĩa."},
+    {"w": "phishing", "pos": "n", "ipa": "/ˈfɪʃɪŋ/", "vi": "lừa đảo giả mạo (để lấy thông tin)", "ex": "The phishing email asked users to confirm their passwords.", "ex_vi": "Email lừa đảo giả mạo yêu cầu người dùng xác nhận mật khẩu."},
+    {"w": "spoofing", "pos": "n", "ipa": "/ˈspuːfɪŋ/", "vi": "giả mạo (địa chỉ, danh tính)", "ex": "Spoofing makes a message look as if a friend sent it.", "ex_vi": "Kỹ thuật giả mạo làm cho một tin nhắn trông như do bạn bè gửi."},
+    {"w": "denial of service", "pos": "n", "ipa": "/dɪˌnaɪəl əv ˈsɜːvɪs/", "vi": "tấn công từ chối dịch vụ", "ex": "A denial of service attack kept the shop's site offline all day.", "ex_vi": "Một cuộc tấn công từ chối dịch vụ khiến trang của cửa hàng ngừng hoạt động cả ngày."},
+    {"w": "software piracy", "pos": "n", "ipa": "/ˌsɒftweə ˈpaɪrəsi/", "vi": "vi phạm bản quyền phần mềm", "ex": "Software piracy costs developers billions of dollars every year.", "ex_vi": "Vi phạm bản quyền phần mềm khiến các nhà phát triển thiệt hại hàng tỷ đô la mỗi năm."},
+    {"w": "scam", "pos": "n", "ipa": "/skæm/", "vi": "trò lừa đảo", "ex": "The message about a lottery prize was an obvious scam.", "ex_vi": "Tin nhắn báo trúng xổ số đó rõ ràng là một trò lừa đảo."}
+  ],
+  "focus": {
+    "title": "Nguyên nhân và kết quả (1): cause to, make, động từ gây khiến",
+    "summary": "Hoạt động của mã độc là một chuỗi sự kiện nối tiếp; tiếng Anh nối chúng bằng cause + to V, make + V, mệnh đề which + động từ gây khiến hoặc when, và dùng nhiều động từ có en- / -en mang nghĩa \"làm cho\".",
+    "sections": [
+      {"heading": "cause + to V và make + V", "body": [
+        {"t": "formula", "text": "X + causes + tân ngữ + to V   |   X + makes + tân ngữ + V (không to)"},
+        {"t": "p", "text": "Hai cấu trúc cùng nghĩa \"X khiến cho … làm gì\". Khác nhau ở dạng động từ theo sau: **cause … to V**, còn **make … V**."},
+        {"t": "example", "en": "Opening the file **causes** the worm **to copy** itself.", "vi": "Việc mở tệp khiến con sâu tự sao chép."},
+        {"t": "example", "en": "The virus **makes** the screen **flicker**.", "vi": "Con virus làm màn hình nhấp nháy."},
+        {"t": "warn", "text": "Sai: *It makes the computer to crash.* / *It causes the computer crash.* Đúng: It **makes** the computer **crash**. / It **causes** the computer **to crash**."},
+        {"t": "tip", "text": "Ở bị động, make lấy lại *to*: The user **is made to pay** a ransom."}
+      ]},
+      {"heading": "Nối chuỗi sự kiện: which + động từ gây khiến, when", "body": [
+        {"t": "p", "text": "Khi sự kiện này dẫn tới sự kiện kia, có thể nối bằng **, which + động từ** (which thay cho cả mệnh đề trước) hoặc bằng mệnh đề **When…**. Các động từ gây khiến hay gặp: **activate, trigger, start, launch, result in, lead to**."},
+        {"t": "example", "en": "A certain date arrives, **which activates** the logic bomb.", "vi": "Một ngày nhất định đến, và điều đó kích hoạt quả bom logic."},
+        {"t": "example", "en": "**When** the infected program runs, the virus loads into memory.", "vi": "Khi chương trình bị nhiễm chạy, virus nạp vào bộ nhớ."},
+        {"t": "example", "en": "The attack **resulted in** the loss of all customer records.", "vi": "Cuộc tấn công dẫn tới việc mất toàn bộ hồ sơ khách hàng.", "note": "result in / lead to + danh từ hoặc V-ing"},
+        {"t": "table", "head": ["Nguyên nhân", "Từ nối", "Kết quả"], "rows": [
+          ["The user clicks the link,", "which causes", "the malware to download."],
+          ["The malware runs,", "which triggers", "the payload."],
+          ["When the payload runs,", "–", "the files are encrypted."]
+        ]}
+      ]},
+      {"heading": "Động từ có en- và -en", "body": [
+        {"t": "p", "text": "Tiền tố **en-** và hậu tố **-en** tạo động từ mang nghĩa \"làm cho trở nên…\", nên bản thân chúng đã là động từ chỉ nguyên nhân – kết quả."},
+        {"t": "table", "head": ["Gốc", "Động từ", "Nghĩa"], "rows": [
+          ["able", "**en**able", "cho phép, làm cho có thể"],
+          ["sure", "**en**sure", "bảo đảm"],
+          ["code / crypt", "**en**code / **en**crypt", "mã hoá"],
+          ["large", "**en**large", "phóng to"],
+          ["wide / short", "wid**en** / short**en**", "mở rộng / rút ngắn"],
+          ["strength / weak", "strength**en** / weak**en**", "tăng cường / làm yếu đi"]
+        ]},
+        {"t": "example", "en": "The patch **strengthens** the system and **enables** it to block the worm.", "vi": "Bản vá tăng cường hệ thống và giúp nó chặn được con sâu."},
+        {"t": "warn", "text": "Không tự ghép: không có *enstrong*, *enweak*, *largen*. Hãy học từng từ: strengthen, weaken, enlarge."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Opening the attachment causes the worm ___ itself to every contact.", "options": ["send", "to send", "sending", "sends"], "answer": 1, "explain": "**cause + tân ngữ + to V**: causes the worm to send."},
+      {"type": "mcq", "q": "The virus makes the screen ___ every few seconds.", "options": ["flicker", "to flicker", "flickering", "flickers"], "answer": 0, "explain": "**make + tân ngữ + V nguyên mẫu không to**: makes the screen flicker."},
+      {"type": "mcq", "q": "Strong passwords help to ___ the security of the whole network.", "options": ["strength", "strong", "enstrong", "strengthen"], "answer": 3, "explain": "Sau *to* cần động từ: **strengthen** (strength + -en). *strength* là danh từ, *strong* là tính từ, *enstrong* không tồn tại."},
+      {"type": "mcq", "q": "A certain date arrives, ___ activates the logic bomb.", "options": ["what", "that", "which", "it"], "answer": 2, "explain": "Sau dấu phẩy, **which** thay cho cả mệnh đề phía trước và làm chủ ngữ của *activates*. *that* không đứng sau dấu phẩy theo cách này, *what* không thay cho mệnh đề trước, còn *it* sẽ tạo hai câu độc lập nối sai bằng dấu phẩy."},
+      {"type": "fill", "q": "The trigger routine runs, which causes the payload ___ (delete) all the files.", "answers": ["to delete"], "explain": "**cause + tân ngữ + to V**: causes the payload to delete."},
+      {"type": "fill", "q": "A fake login page made thousands of users ___ (give) away their passwords.", "answers": ["give"], "explain": "**make + tân ngữ + V** không to, kể cả khi make ở quá khứ: made users give."},
+      {"type": "fill", "q": "The update will ___ (able) the firewall to block the new worm.", "answers": ["enable"], "explain": "Thêm tiền tố **en-** vào *able* để tạo động từ: enable + tân ngữ + to V."},
+      {"type": "error", "parts": ["The Trojan", "made the computer", "to restart", "every ten minutes."], "answer": 2, "fix": "restart", "explain": "Sau **make + tân ngữ** là động từ nguyên mẫu không to: made the computer restart."},
+      {"type": "error", "parts": ["Hackers tried", "to weak", "the system", "by flooding it with requests."], "answer": 1, "fix": "to weaken", "explain": "*weak* là tính từ; động từ \"làm yếu đi\" là **weaken** (weak + -en)."},
+      {"type": "order", "words": ["the", "worm", "caused", "the", "network", "to", "slow", "down"], "answers": ["The worm caused the network to slow down."], "explain": "**cause + tân ngữ + to V**: The worm caused the network to slow down."}
+    ]
+  },
+  "reading": {
+    "title": "One click at Harlow Logistics",
+    "text": "On a quiet Friday afternoon, an accounts clerk at Harlow Logistics received an email that seemed to come from the company's bank. It asked her to open an attached invoice. The message was a phishing scam, and the attachment was a Trojan: a program that looks harmless but hides malware inside.\n\nNothing happened at first, which is typical. The malicious code had a trigger. It waited until the office was empty on Saturday night, and then its payload ran. This was ransomware. It encrypted every document it could reach and replaced each one with a note demanding payment. Because the program could also replicate across shared folders like a worm, it infected forty computers in under an hour.\n\nOn Monday morning nobody could open a single file. Lorries stood in the yard because drivers had no delivery lists. The hackers wanted the equivalent of two years' profit, and they promised to send a key once the money arrived.\n\nThe company refused to pay. Its IT manager had kept copies of the data on a system that was not connected to the main network, so the attackers had not been able to touch them. Rebuilding forty machines still took five days, and the firm lost several customers during that week.\n\nSecurity experts point out that the weakest part of the story was not the software. Protection programs were installed and up to date, but this version of the malware was too new to be recognised. What let the attack in was one click by a busy person. Since then, every employee at Harlow has been trained to check the sender's real address and to phone the bank before opening anything unexpected.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main message of the text?", "options": ["Companies should always pay when their files are locked.", "Email is no longer a safe way to send invoices.", "One careless action by a person can let serious malware in, even when protection software is installed.", "Lorry drivers depend too much on computers."], "answer": 2, "tag": "gist", "explain": "Đoạn cuối chốt lại: phần yếu nhất không phải phần mềm mà là *one click by a busy person*, dù các chương trình bảo vệ đã được cài và cập nhật."},
+      {"type": "mcq", "q": "Why did nothing happen on Friday afternoon?", "options": ["The malicious code was waiting for its trigger.", "The clerk did not open the attachment.", "The bank blocked the email.", "The office computers were switched off."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: The malicious code had a trigger. It waited until the office was empty on Saturday night, and then its payload ran."},
+      {"type": "mcq", "q": "How did the malware reach forty computers so quickly?", "options": ["The hackers visited the office at night.", "The clerk forwarded the email to her colleagues.", "Every employee opened the same invoice.", "It copied itself across shared folders."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: the program could also replicate across shared folders like a worm, it infected forty computers in under an hour."},
+      {"type": "mcq", "q": "Why was the company able to refuse to pay?", "options": ["The police had found the hackers.", "It had separate copies of its data that the attackers could not reach.", "The hackers had already sent the key.", "Only a few unimportant files had been encrypted."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: quản lý IT giữ bản sao dữ liệu trên một hệ thống *not connected to the main network*, nên kẻ tấn công không đụng tới được."},
+      {"type": "mcq", "q": "In paragraph 2, \"replicate\" is closest in meaning to", "options": ["hide from the user.", "delete files.", "make copies of itself.", "send a message."], "answer": 2, "tag": "vocabulary", "explain": "*replicate across shared folders like a worm* và kết quả là lây sang bốn mươi máy: từ này nghĩa là tự nhân bản, tự sao chép."}
+    ]
+  }
+}

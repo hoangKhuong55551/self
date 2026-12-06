@@ -1,0 +1,81 @@
+{
+  "id": "it-11",
+  "order": 11,
+  "kind": "unit",
+  "title": "Networks",
+  "title_vi": "Mạng máy tính",
+  "summary": "Mạng nối các máy tính lại để dùng chung dữ liệu, máy in và đường truyền Internet, bằng cáp hoặc sóng vô tuyến. Bài này học tên các loại mạng và thiết bị mạng, và cách rút gọn mệnh đề quan hệ bằng phân từ (V-ing, V3).",
+  "words": [
+    {"w": "LAN", "pos": "n", "ipa": "/læn/", "vi": "mạng cục bộ (LAN)", "ex": "All the computers in our office are connected to the same LAN.", "ex_vi": "Tất cả máy tính trong văn phòng chúng tôi được nối vào cùng một mạng LAN."},
+    {"w": "WAN", "pos": "n", "ipa": "/wæn/", "vi": "mạng diện rộng (WAN)", "ex": "The bank's WAN links branches in more than twenty cities.", "ex_vi": "Mạng WAN của ngân hàng nối các chi nhánh ở hơn hai mươi thành phố."},
+    {"w": "router", "pos": "n", "ipa": "/ˈruːtə/", "vi": "bộ định tuyến", "ex": "The router sends each message along the best available route.", "ex_vi": "Bộ định tuyến gửi mỗi thông điệp theo tuyến tốt nhất hiện có."},
+    {"w": "hub", "pos": "n", "ipa": "/hʌb/", "vi": "bộ tập trung (hub)", "ex": "An old hub sends the same data to every computer connected to it.", "ex_vi": "Một hub đời cũ gửi cùng một dữ liệu tới mọi máy tính nối với nó."},
+    {"w": "switch", "pos": "n", "ipa": "/swɪtʃ/", "vi": "bộ chuyển mạch (switch)", "ex": "Each classroom computer is cabled to a switch in the corridor.", "ex_vi": "Mỗi máy tính trong lớp được đi dây tới một bộ chuyển mạch ngoài hành lang."},
+    {"w": "server", "pos": "n", "ipa": "/ˈsɜːvə/", "vi": "máy chủ", "ex": "The server stores the files that everyone in the team shares.", "ex_vi": "Máy chủ lưu các tệp mà mọi người trong nhóm dùng chung."},
+    {"w": "client", "pos": "n", "ipa": "/ˈklaɪənt/", "vi": "máy khách", "ex": "Each client asks the central computer for the data it needs.", "ex_vi": "Mỗi máy khách yêu cầu máy tính trung tâm cung cấp dữ liệu nó cần."},
+    {"w": "access point", "pos": "n", "ipa": "/ˈækses pɔɪnt/", "vi": "điểm truy cập không dây", "ex": "We installed a second access point to cover the top floor.", "ex_vi": "Chúng tôi lắp thêm một điểm truy cập thứ hai để phủ sóng tầng trên cùng."},
+    {"w": "network interface card", "pos": "n", "ipa": "/ˌnetwɜːk ˈɪntəfeɪs kɑːd/", "vi": "card mạng", "ex": "Every desktop needs a network interface card to join the wired system.", "ex_vi": "Mỗi máy để bàn cần một card mạng để tham gia hệ thống có dây."},
+    {"w": "backbone", "pos": "n", "ipa": "/ˈbækbəʊn/", "vi": "đường trục (của mạng)", "ex": "A fibre-optic backbone carries data between the university's buildings.", "ex_vi": "Một đường trục cáp quang truyền dữ liệu giữa các toà nhà của trường đại học."},
+    {"w": "bridge", "pos": "n", "ipa": "/brɪdʒ/", "vi": "cầu nối (thiết bị nối hai đoạn mạng)", "ex": "A bridge joins the two parts of the system so that they work as one.", "ex_vi": "Một cầu nối ghép hai phần của hệ thống để chúng hoạt động như một."},
+    {"w": "gateway", "pos": "n", "ipa": "/ˈɡeɪtweɪ/", "vi": "cổng nối (gateway)", "ex": "The gateway connects the company's internal system to the outside world.", "ex_vi": "Cổng nối kết nối hệ thống nội bộ của công ty với thế giới bên ngoài."},
+    {"w": "topology", "pos": "n", "ipa": "/təˈpɒlədʒi/", "vi": "cấu trúc liên kết mạng (tô-pô)", "ex": "In a star topology, every device is linked to one central point.", "ex_vi": "Trong cấu trúc liên kết hình sao, mọi thiết bị đều nối về một điểm trung tâm."},
+    {"w": "Ethernet", "pos": "n", "ipa": "/ˈiːθənet/", "vi": "Ethernet (chuẩn mạng cục bộ có dây)", "ex": "Plug the Ethernet cable into the socket on the wall.", "ex_vi": "Hãy cắm cáp Ethernet vào ổ cắm mạng trên tường."},
+    {"w": "hotspot", "pos": "n", "ipa": "/ˈhɒtspɒt/", "vi": "điểm phát Wi-Fi công cộng", "ex": "The café offers a free hotspot for its customers.", "ex_vi": "Quán cà phê cung cấp một điểm phát Wi-Fi miễn phí cho khách."},
+    {"w": "peer-to-peer", "pos": "adj", "ipa": "/ˌpɪə tə ˈpɪə/", "vi": "ngang hàng", "ex": "In a peer-to-peer network, no computer is in charge of the others.", "ex_vi": "Trong mạng ngang hàng, không máy tính nào điều khiển các máy còn lại."},
+    {"w": "protocol", "pos": "n", "ipa": "/ˈprəʊtəkɒl/", "vi": "giao thức", "ex": "Both devices must use the same protocol to exchange data.", "ex_vi": "Cả hai thiết bị phải dùng cùng một giao thức để trao đổi dữ liệu."},
+    {"w": "node", "pos": "n", "ipa": "/nəʊd/", "vi": "nút mạng", "ex": "If one node fails, the others can still communicate.", "ex_vi": "Nếu một nút mạng hỏng, các nút khác vẫn liên lạc được với nhau."}
+  ],
+  "focus": {
+    "title": "Mệnh đề quan hệ rút gọn bằng phân từ",
+    "summary": "Trong mô tả kỹ thuật, mệnh đề quan hệ thường được rút gọn: bỏ đại từ quan hệ và trợ động từ, giữ lại V-ing nếu nghĩa chủ động hoặc V3 nếu nghĩa bị động.",
+    "sections": [
+      {"heading": "Nghĩa chủ động → V-ing", "body": [
+        {"t": "formula", "text": "N + which / that / who + V (chủ động)  →  N + V-ing"},
+        {"t": "p", "text": "Khi danh từ đứng trước **tự thực hiện** hành động, bỏ *which / that / who* và đổi động từ thành **V-ing**, bất kể động từ gốc ở thì nào."},
+        {"t": "example", "en": "A router is a device **which directs** data between networks. → A router is a device **directing** data between networks.", "vi": "Bộ định tuyến là thiết bị điều hướng dữ liệu giữa các mạng."},
+        {"t": "example", "en": "Staff **who work** from home use a secure gateway. → Staff **working** from home use a secure gateway.", "vi": "Nhân viên làm việc tại nhà dùng một cổng nối bảo mật."},
+        {"t": "tip", "text": "V-ing ở đây không có nghĩa là \"đang\". *A device linking two networks* chỉ đơn giản là *a device that links two networks*."}
+      ]},
+      {"heading": "Nghĩa bị động → V3 (quá khứ phân từ)", "body": [
+        {"t": "formula", "text": "N + which / that + be + V3  →  N + V3"},
+        {"t": "p", "text": "Khi danh từ đứng trước **chịu tác động** của hành động, bỏ cả đại từ quan hệ lẫn động từ *be*, chỉ giữ **V3**."},
+        {"t": "example", "en": "Data **which is sent** over a wireless link can be intercepted. → Data **sent** over a wireless link can be intercepted.", "vi": "Dữ liệu được gửi qua liên kết không dây có thể bị chặn bắt."},
+        {"t": "example", "en": "The cables **that were installed** last year need replacing. → The cables **installed** last year need replacing.", "vi": "Những sợi cáp được lắp năm ngoái cần phải thay."},
+        {"t": "warn", "text": "Đừng nhầm V3 rút gọn với động từ chính của câu. Trong *The cables installed last year need replacing*, động từ chính là **need**; *installed* chỉ bổ nghĩa cho *cables*."}
+      ]},
+      {"heading": "Chọn V-ing hay V3?", "body": [
+        {"t": "p", "text": "Hãy hỏi: danh từ đứng trước **làm** hay **bị/được làm**? Thử thêm lại *which is / which are*: nếu câu vẫn đúng ở thể bị động thì dùng V3."},
+        {"t": "table", "head": ["Danh từ + phân từ", "Danh từ làm hay bị làm?", "Dạng đầy đủ"], "rows": [
+          ["a server **providing** email services", "làm (chủ động)", "a server which provides …"],
+          ["services **provided** by the server", "được làm (bị động)", "services which are provided …"],
+          ["a hotspot **offering** free access", "làm (chủ động)", "a hotspot which offers …"],
+          ["computers **linked** by cables", "được làm (bị động)", "computers which are linked …"]
+        ]},
+        {"t": "warn", "text": "Chỉ rút gọn được khi đại từ quan hệ là **chủ ngữ** của mệnh đề. *The switch that we bought* có chủ ngữ riêng (*we*) nên không đổi thành *the switch buying* được; chỉ có thể bỏ *that*: the switch we bought."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "A router is a device ___ data between networks.", "options": ["directs", "directing", "directed", "is directing"], "answer": 1, "explain": "Thiết bị tự thực hiện việc điều hướng (chủ động) → rút gọn *which directs* thành **directing**. *directs* và *is directing* làm câu có hai động từ chính; *directed* mang nghĩa bị động."},
+      {"type": "mcq", "q": "Data ___ over a wireless network can be intercepted.", "options": ["sending", "which sent", "sent", "is sent"], "answer": 2, "explain": "Dữ liệu **được gửi** (bị động) → rút gọn *which is sent* thành **sent**. *which sent* thiếu *is*; *is sent* làm câu có hai động từ chính."},
+      {"type": "mcq", "q": "Files ___ on the server are backed up every night.", "options": ["stored", "storing", "store", "which stored"], "answer": 0, "explain": "Tệp **được lưu** trên máy chủ (bị động) → dùng V3: **stored** (= which are stored). *storing* là chủ động nên sai nghĩa."},
+      {"type": "mcq", "q": "Staff ___ from home reach the server through a secure gateway.", "options": ["worked", "are working", "who working", "working"], "answer": 3, "explain": "Nhân viên tự làm việc (chủ động) → rút gọn *who work* thành **working**. *who working* thiếu động từ chia; *are working* làm câu có hai động từ chính."},
+      {"type": "fill", "q": "A hotspot is a public place ___ (offer) wireless Internet access.", "answers": ["offering"], "explain": "Địa điểm **cung cấp** kết nối (chủ động) → V-ing: **offering** (= which offers)."},
+      {"type": "fill", "q": "The cables ___ (install) last year already need replacing.", "answers": ["installed"], "explain": "Cáp **được lắp** (bị động) → V3: **installed** (= which were installed). Động từ chính của câu là *need*."},
+      {"type": "fill", "q": "A gateway is a device ___ (link) two different kinds of network.", "answers": ["linking"], "explain": "Thiết bị **nối** hai loại mạng (chủ động) → V-ing: **linking** (= which links)."},
+      {"type": "error", "parts": ["The switch", "damaging by the storm", "was replaced", "this morning."], "answer": 1, "fix": "damaged by the storm", "explain": "Bộ chuyển mạch **bị** bão làm hỏng (bị động, có *by the storm*) → dùng V3: **damaged** by the storm."},
+      {"type": "error", "parts": ["A server is", "a computer", "provided", "services to other computers."], "answer": 2, "fix": "providing", "explain": "Máy chủ tự **cung cấp** dịch vụ (chủ động, phía sau có tân ngữ *services*) → dùng V-ing: **providing**."},
+      {"type": "order", "words": ["the", "access", "point", "installed", "on", "this", "floor", "covers", "every", "room"], "answers": ["The access point installed on this floor covers every room."], "explain": "*installed on this floor* là mệnh đề quan hệ bị động rút gọn (= which is installed on this floor), đứng ngay sau danh từ *access point*; động từ chính là **covers**."}
+    ]
+  },
+  "reading": {
+    "title": "A network for a new school building",
+    "text": "When Hoa Binh Primary School moved into a new building, the head teacher asked a local engineer, Mr Khoa, to design its network. The school has forty computers, three printers and nearly five hundred pupils with tablets.\n\nKhoa chose a star topology. Every classroom has a cable running to a switch on its floor, and the three switches are joined by a fast backbone to a server room on the ground floor. The server stores lesson materials and pupils' work, so a teacher can start a lesson in one room and finish it in another. Because each computer has its own cable to the switch, a damaged cable affects only one machine, not the whole LAN.\n\nCables are reliable, but tablets need a wireless connection. Khoa therefore fixed an access point to the ceiling of each corridor. The access points are connected to the same switches, so wireless and wired users share the same files and printers. He set up two wireless networks: one protected by a strong password for staff, and a limited one for pupils.\n\nThe whole LAN reaches the Internet through a single router supplied by the school's Internet provider. Here Khoa found the main weakness. The school's bandwidth was enough for email and web pages, but not for thirty tablets playing video at the same time. His advice was to keep the most popular videos on the school's own server.\n\nThe network has now worked for a year with only one serious failure, when builders cut the backbone cable by mistake. The lesson, Khoa says, is simple: draw a plan showing where every cable runs, and give a copy to anyone holding a drill.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why schools should replace computers with tablets.", "How pupils use the Internet in their lessons.", "How a school's wired and wireless network was designed.", "Why wireless networks are safer than cables."], "answer": 2, "tag": "gist", "explain": "Bài kể ông Khoa thiết kế mạng cho trường: cấu trúc hình sao có dây, các điểm truy cập không dây, đường ra Internet và bài học rút ra."},
+      {"type": "mcq", "q": "What is the advantage of giving each computer its own cable to the switch?", "options": ["A damaged cable affects only one computer.", "The computers do not need a server.", "The cables are cheaper to install.", "Pupils can move the computers easily."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: Because each computer has its own cable to the switch, a damaged cable affects only one machine, not the whole LAN."},
+      {"type": "mcq", "q": "Why did Khoa install access points in the corridors?", "options": ["Because the switches were too slow.", "Because the printers had no cables.", "Because staff wanted a stronger password.", "Because the tablets need a wireless connection."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: tablets need a wireless connection. Khoa therefore fixed an access point to the ceiling of each corridor."},
+      {"type": "mcq", "q": "What was the main weakness that Khoa found?", "options": ["The server room was on the ground floor.", "There was not enough bandwidth for many tablets to play video at once.", "The router was supplied by the Internet provider.", "Pupils could read the teachers' files."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: băng thông đủ cho email và trang web but not for thirty tablets playing video at the same time."},
+      {"type": "mcq", "q": "What does Khoa's final piece of advice suggest about the builders?", "options": ["They had been told to remove the cable.", "They refused to read the plan.", "They were not qualified to work in a school.", "They did not know where the backbone cable was."], "answer": 3, "tag": "inference", "explain": "Thợ xây cắt nhầm cáp trục (by mistake), và ông Khoa khuyên vẽ sơ đồ đường cáp rồi đưa cho bất kỳ ai cầm khoan – ngụ ý họ đã không biết cáp nằm ở đâu."}
+    ]
+  }
+}

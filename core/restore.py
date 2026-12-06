@@ -38,6 +38,7 @@ RESTORE_ORDER = [
     'automation.AutomationRule',
     'toeic.ToeicProfile', 'toeic.LessonProgress', 'toeic.WordProgress', 'toeic.PracticeAttempt',
     'toeic.QuestionProgress', 'toeic.OfficialScore',
+    'english.TermProgress', 'english.UnitActivity',
 ]
 GAMIFICATION = {'core.UserProfile', 'core.XPEvent', 'core.UserAchievement'}
 # Chế độ merge: bản ghi trùng "khoá tự nhiên" (ràng buộc duy nhất theo user) là cùng một thứ,
@@ -55,6 +56,8 @@ MERGE_BY = {
     'toeic.LessonProgress': ('lesson_id',),
     'toeic.WordProgress': ('word_id',),
     'toeic.QuestionProgress': ('qid',),
+    'english.TermProgress': ('word_id',),
+    'english.UnitActivity': ('unit_id', 'kind'),
 }
 
 

@@ -1,0 +1,79 @@
+{
+  "id": "it-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Computer Users",
+  "title_vi": "Người dùng máy tính",
+  "summary": "Mỗi người dùng máy tính vào một việc khác nhau: học, làm việc, giải trí, sáng tác. Bài này học các từ nói về việc sử dụng máy tính và ôn cách kể lại việc đã làm bằng quá khứ đơn và hiện tại hoàn thành.",
+  "words": [
+    {"w": "user", "pos": "n", "ipa": "/ˈjuːzə/", "vi": "người dùng", "ex": "Each user has a separate account on the school network.", "ex_vi": "Mỗi người dùng có một tài khoản riêng trên mạng của trường."},
+    {"w": "software", "pos": "n", "ipa": "/ˈsɒftweə/", "vi": "phần mềm", "ex": "The office bought new software for managing customer orders.", "ex_vi": "Văn phòng đã mua phần mềm mới để quản lý đơn hàng của khách."},
+    {"w": "hardware", "pos": "n", "ipa": "/ˈhɑːdweə/", "vi": "phần cứng", "ex": "Old hardware often cannot run the latest programs.", "ex_vi": "Phần cứng cũ thường không chạy được các chương trình mới nhất."},
+    {"w": "word processor", "pos": "n", "ipa": "/ˈwɜːd ˌprəʊsesə/", "vi": "trình soạn thảo văn bản", "ex": "She typed the whole report in a word processor.", "ex_vi": "Cô ấy gõ toàn bộ bản báo cáo trong một trình soạn thảo văn bản."},
+    {"w": "spreadsheet", "pos": "n", "ipa": "/ˈspredʃiːt/", "vi": "bảng tính", "ex": "The shop owner records daily sales in a spreadsheet.", "ex_vi": "Chủ cửa hàng ghi doanh số hằng ngày vào một bảng tính."},
+    {"w": "database", "pos": "n", "ipa": "/ˈdeɪtəbeɪs/", "vi": "cơ sở dữ liệu", "ex": "The library keeps the details of every book in a database.", "ex_vi": "Thư viện lưu thông tin của mọi cuốn sách trong một cơ sở dữ liệu."},
+    {"w": "scan", "pos": "v", "ipa": "/skæn/", "vi": "quét (ảnh, tài liệu)", "ex": "He scanned the old family photographs and saved them on a disk.", "ex_vi": "Anh ấy quét những tấm ảnh gia đình cũ rồi lưu vào đĩa."},
+    {"w": "clip art", "pos": "n", "ipa": "/ˈklɪp ɑːt/", "vi": "hình minh hoạ có sẵn", "ex": "The children added clip art to their birthday cards.", "ex_vi": "Bọn trẻ thêm hình minh hoạ có sẵn vào thiệp sinh nhật của mình."},
+    {"w": "soundtrack", "pos": "n", "ipa": "/ˈsaʊndtræk/", "vi": "phần âm thanh, nhạc nền", "ex": "The designer recorded a soundtrack for the slide show.", "ex_vi": "Nhà thiết kế đã thu một phần nhạc nền cho bài trình chiếu."},
+    {"w": "download", "pos": "v", "ipa": "/ˌdaʊnˈləʊd/", "vi": "tải xuống", "ex": "Students can download the course notes from the college site.", "ex_vi": "Sinh viên có thể tải ghi chú môn học xuống từ trang của trường."},
+    {"w": "upload", "pos": "v", "ipa": "/ˌʌpˈləʊd/", "vi": "tải lên", "ex": "Please upload your assignment before midnight.", "ex_vi": "Hãy tải bài tập của bạn lên trước nửa đêm."},
+    {"w": "attachment", "pos": "n", "ipa": "/əˈtætʃmənt/", "vi": "tệp đính kèm", "ex": "I sent the timetable as an attachment to my email.", "ex_vi": "Tôi đã gửi thời khoá biểu dưới dạng tệp đính kèm trong email."},
+    {"w": "interactive", "pos": "adj", "ipa": "/ˌɪntərˈæktɪv/", "vi": "có tính tương tác", "ex": "Interactive lessons let pupils answer questions on the screen.", "ex_vi": "Bài học tương tác cho phép học sinh trả lời câu hỏi ngay trên màn hình."},
+    {"w": "multimedia", "pos": "n", "ipa": "/ˌmʌltiˈmiːdiə/", "vi": "đa phương tiện", "ex": "The museum guide uses multimedia to explain each painting.", "ex_vi": "Phần hướng dẫn của bảo tàng dùng đa phương tiện để giải thích từng bức tranh."},
+    {"w": "website", "pos": "n", "ipa": "/ˈwebsaɪt/", "vi": "trang web, website", "ex": "The artist sells her work through her own website.", "ex_vi": "Nữ hoạ sĩ bán tác phẩm qua website riêng của cô ấy."},
+    {"w": "online", "pos": "adv", "ipa": "/ˌɒnˈlaɪn/", "vi": "trực tuyến", "ex": "Most of the students in this course study online.", "ex_vi": "Phần lớn sinh viên của khoá này học trực tuyến."},
+    {"w": "store", "pos": "v", "ipa": "/stɔː/", "vi": "lưu trữ", "ex": "This small card stores thousands of photographs.", "ex_vi": "Chiếc thẻ nhỏ này lưu trữ hàng nghìn tấm ảnh."},
+    {"w": "edit", "pos": "v", "ipa": "/ˈedɪt/", "vi": "chỉnh sửa", "ex": "You can edit the video before you share it.", "ex_vi": "Bạn có thể chỉnh sửa video trước khi chia sẻ."}
+  ],
+  "focus": {
+    "title": "Quá khứ đơn và hiện tại hoàn thành",
+    "summary": "Khi kể mình đã dùng máy tính làm gì, người nói chọn hiện tại hoàn thành nếu kết quả còn liên quan đến bây giờ, và quá khứ đơn nếu việc đã xong ở một thời điểm xác định.",
+    "sections": [
+      {"heading": "Hiện tại hoàn thành: việc đã làm, kết quả còn đến bây giờ", "body": [
+        {"t": "formula", "text": "S + have/has + V3 (past participle)"},
+        {"t": "p", "text": "Dùng khi **không nói rõ thời điểm** và điều quan trọng là kết quả ở hiện tại: tệp đã có, ảnh đã quét xong, việc tiếp theo có thể bắt đầu."},
+        {"t": "example", "en": "I**'ve scanned** all the drawings.", "vi": "Tôi đã quét xong tất cả các bản vẽ.", "note": "bây giờ các bản vẽ đã nằm trong máy"},
+        {"t": "example", "en": "She **has installed** a new word processor.", "vi": "Cô ấy đã cài một trình soạn thảo mới.", "note": "giờ có thể dùng"},
+        {"t": "tip", "text": "Hay đi với **just, already, yet, ever, never, so far, since, for**."}
+      ]},
+      {"heading": "Quá khứ đơn: việc đã xong ở một thời điểm xác định", "body": [
+        {"t": "formula", "text": "S + V2 (-ed / bất quy tắc)"},
+        {"t": "p", "text": "Dùng khi câu có (hoặc ngầm hiểu) **thời điểm đã qua**: *yesterday, last week, in 2019, two days ago, when I was a student*."},
+        {"t": "example", "en": "We **tried** the program out last term.", "vi": "Chúng tôi đã dùng thử chương trình vào học kỳ trước."},
+        {"t": "example", "en": "I **made** a slide show for my sister's birthday in May.", "vi": "Tôi đã làm một bài trình chiếu cho sinh nhật em gái hồi tháng Năm."},
+        {"t": "warn", "text": "Không dùng hiện tại hoàn thành với thời điểm quá khứ xác định. Sai: *I have bought it last year.* Đúng: I **bought** it last year."}
+      ]},
+      {"heading": "So sánh nhanh", "body": [
+        {"t": "table", "head": ["", "Hiện tại hoàn thành", "Quá khứ đơn"], "rows": [
+          ["Thời điểm", "không nêu, hoặc kéo dài đến nay", "đã qua, xác định"],
+          ["Từ đi kèm", "just, already, yet, since, for", "yesterday, last…, …ago, in 2020"],
+          ["Câu hỏi", "**Have** you **backed up** the files?", "**Did** you **back up** the files on Friday?"]
+        ]},
+        {"t": "p", "text": "Trong hội thoại, người ta thường mở đầu bằng hiện tại hoàn thành (đã làm gì), rồi chuyển sang quá khứ đơn để kể chi tiết (làm khi nào, như thế nào)."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "I ___ a new graphics program last week.", "options": ["have installed", "installed", "install", "has installed"], "answer": 1, "explain": "**last week** là thời điểm quá khứ xác định nên dùng quá khứ đơn: installed."},
+      {"type": "mcq", "q": "She ___ already ___ the photos, so you can open them now.", "options": ["did / scan", "was / scanning", "has / scanned", "is / scan"], "answer": 2, "explain": "**already** và kết quả ở hiện tại (bây giờ mở được) → hiện tại hoàn thành: has scanned."},
+      {"type": "mcq", "q": "___ you ever ___ a website of your own?", "options": ["Have / built", "Did / built", "Have / build", "Do / built"], "answer": 0, "explain": "Hỏi về trải nghiệm từ trước đến nay với **ever** → Have + V3: Have you ever built."},
+      {"type": "mcq", "q": "We ___ the old database two years ago.", "options": ["have replaced", "has replaced", "replace", "replaced"], "answer": 3, "explain": "**two years ago** → quá khứ đơn: replaced."},
+      {"type": "fill", "q": "The teacher ___ (not / upload) the answers yet.", "answers": ["has not uploaded", "hasn't uploaded"], "explain": "**yet** trong câu phủ định đi với hiện tại hoàn thành: has not uploaded."},
+      {"type": "fill", "q": "He ___ (buy) his first computer in 2015.", "answers": ["bought"], "explain": "**in 2015** là thời điểm đã qua → quá khứ đơn của buy là bought."},
+      {"type": "fill", "q": "I ___ (use) this spreadsheet since January.", "answers": ["have used", "have been using", "'ve used", "'ve been using"], "explain": "**since January**: việc bắt đầu trong quá khứ và còn kéo dài đến nay → have used / have been using."},
+      {"type": "error", "parts": ["My brother", "has downloaded", "that game", "yesterday evening."], "answer": 1, "fix": "downloaded", "explain": "Có **yesterday evening** nên phải dùng quá khứ đơn: downloaded."},
+      {"type": "error", "parts": ["I didn't", "finish", "editing the video", "yet."], "answer": 0, "fix": "I haven't", "explain": "**yet** cho biết việc chưa xong tính đến bây giờ → hiện tại hoàn thành: I haven't finished."},
+      {"type": "order", "words": ["have", "added", "i", "a", "soundtrack", "just"], "answers": ["I have just added a soundtrack."], "explain": "**just** đứng giữa have và V3: I have just added a soundtrack."}
+    ]
+  },
+  "reading": {
+    "title": "Four people, four ways of using a computer",
+    "text": "Computers are no longer tools for specialists. Four people in one small town show how differently they can be used.\n\nHoa is a nurse at the local clinic. Until last year she wrote every patient record by hand. Now she enters the details in a database, so any doctor in the building can find them in seconds. She has also learned to make simple charts in a spreadsheet to show how many patients visit each month.\n\nMr Tan owns a fruit farm. He has put small sensors in his fields, and they send information about the soil to his laptop. When the ground is too dry, the software warns him. He says he has saved a lot of water since he started.\n\nLinh is nine years old. At school she uses an interactive program to practise maths, and at home she makes birthday cards with clip art for her friends. Last week she recorded her own voice and added it to a short multimedia story about her cat.\n\nMinh is a retired teacher who loves photography. He has scanned more than two hundred old family photographs and edited the damaged ones. He stores the pictures online and has built a small website, so relatives in other countries can download them. His biggest problem is not the technology. It is deciding which photographs to leave out.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main idea of the text?", "options": ["Computers are too difficult for ordinary people.", "People of different ages and jobs use computers in different ways.", "Farmers use computers more than nurses do.", "Children should not use computers at home."], "answer": 1, "tag": "gist", "explain": "Câu mở đầu nói máy tính không còn chỉ dành cho chuyên gia, rồi bài kể bốn người dùng theo bốn cách khác nhau."},
+      {"type": "mcq", "q": "Why can doctors now find patient records quickly?", "options": ["Hoa writes them by hand more carefully.", "Hoa prints a chart every month.", "The clinic bought a faster printer.", "Hoa enters them in a database."], "answer": 3, "tag": "detail", "explain": "Bài viết: she enters the details in a database, so any doctor can find them in seconds."},
+      {"type": "mcq", "q": "What does the software on Mr Tan's laptop do?", "options": ["It warns him when the soil is too dry.", "It waters the fields automatically.", "It sells his fruit online.", "It counts the visitors to his farm."], "answer": 0, "tag": "detail", "explain": "When the ground is too dry, the software warns him: phần mềm chỉ cảnh báo, không tự tưới."},
+      {"type": "mcq", "q": "What did Linh add to her multimedia story?", "options": ["Clip art from a birthday card.", "A maths exercise.", "A recording of her own voice.", "Photographs of her friends."], "answer": 2, "tag": "detail", "explain": "She recorded her own voice and added it to a short multimedia story."},
+      {"type": "mcq", "q": "According to the text, what does Minh find most difficult?", "options": ["Learning to use the scanner.", "Choosing which photographs not to include.", "Building the website.", "Sending pictures to other countries."], "answer": 1, "tag": "inference", "explain": "Câu cuối: vấn đề lớn nhất không phải công nghệ mà là quyết định bỏ bớt tấm ảnh nào (which photographs to leave out)."}
+    ]
+  }
+}

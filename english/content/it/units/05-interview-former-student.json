@@ -1,0 +1,93 @@
+{
+  "id": "it-05",
+  "order": 5,
+  "kind": "interview",
+  "title": "Interview: Former Student",
+  "title_vi": "Phỏng vấn: Cựu sinh viên",
+  "summary": "Một cựu sinh viên ngành hỗ trợ kỹ thuật kể lại khoá học và công việc hiện tại. Bài này học từ vựng về việc học nghề và hỗ trợ máy tính, ôn cách đặt câu hỏi ở quá khứ đơn và nhóm động từ có up như upgrade, back up, set up.",
+  "words": [
+    {"w": "upgrade", "pos": "v", "ipa": "/ˌʌpˈɡreɪd/", "vi": "nâng cấp", "ex": "The college plans to upgrade all the lab computers this summer.", "ex_vi": "Trường dự định nâng cấp toàn bộ máy tính phòng thực hành vào mùa hè này."},
+    {"w": "update", "pos": "v", "ipa": "/ˌʌpˈdeɪt/", "vi": "cập nhật", "ex": "Remember to update the antivirus program every week.", "ex_vi": "Nhớ cập nhật chương trình diệt virus hằng tuần."},
+    {"w": "back up", "pos": "phr", "ipa": "/ˌbæk ˈʌp/", "vi": "sao lưu", "ex": "I back up my project files to the cloud every evening.", "ex_vi": "Tối nào tôi cũng sao lưu các tệp dự án lên đám mây."},
+    {"w": "set up", "pos": "phr", "ipa": "/ˌset ˈʌp/", "vi": "thiết lập, cài đặt ban đầu", "ex": "It took two hours to set up the new printer for the whole office.", "ex_vi": "Mất hai tiếng để thiết lập chiếc máy in mới cho cả văn phòng."},
+    {"w": "start up", "pos": "phr", "ipa": "/ˌstɑːt ˈʌp/", "vi": "khởi động (máy)", "ex": "Old laptops often start up slowly on cold mornings.", "ex_vi": "Laptop cũ thường khởi động chậm vào những buổi sáng lạnh."},
+    {"w": "free up", "pos": "phr", "ipa": "/ˌfriː ˈʌp/", "vi": "giải phóng (dung lượng, bộ nhớ)", "ex": "Delete the old videos to free up some space on the disk.", "ex_vi": "Hãy xoá các video cũ để giải phóng bớt dung lượng trên ổ đĩa."},
+    {"w": "keep up", "pos": "phr", "ipa": "/ˌkiːp ˈʌp/", "vi": "theo kịp, bắt kịp", "ex": "Technicians read forums to keep up with new products.", "ex_vi": "Kỹ thuật viên đọc các diễn đàn để theo kịp những sản phẩm mới."},
+    {"w": "install", "pos": "v", "ipa": "/ɪnˈstɔːl/", "vi": "cài đặt, lắp đặt", "ex": "Students learn to install an operating system in the first month.", "ex_vi": "Sinh viên học cách cài đặt hệ điều hành ngay trong tháng đầu tiên."},
+    {"w": "uninstall", "pos": "v", "ipa": "/ˌʌnɪnˈstɔːl/", "vi": "gỡ cài đặt", "ex": "Uninstall the programs you never use to make the laptop faster.", "ex_vi": "Hãy gỡ cài đặt những chương trình bạn không bao giờ dùng để laptop chạy nhanh hơn."},
+    {"w": "look up", "pos": "phr", "ipa": "/ˌlʊk ˈʌp/", "vi": "tra cứu", "ex": "I always look up the error code before I call a colleague.", "ex_vi": "Tôi luôn tra cứu mã lỗi trước khi gọi cho đồng nghiệp."},
+    {"w": "workstation", "pos": "n", "ipa": "/ˈwɜːksteɪʃn/", "vi": "máy trạm", "ex": "Each student has a workstation with two screens in the lab.", "ex_vi": "Mỗi sinh viên có một máy trạm với hai màn hình trong phòng thực hành."},
+    {"w": "support", "pos": "n", "ipa": "/səˈpɔːt/", "vi": "hỗ trợ kỹ thuật", "ex": "She works in IT support for a large insurance company.", "ex_vi": "Cô ấy làm hỗ trợ kỹ thuật CNTT cho một công ty bảo hiểm lớn."},
+    {"w": "diploma", "pos": "n", "ipa": "/dɪˈpləʊmə/", "vi": "bằng cao đẳng, văn bằng", "ex": "She finished a two-year diploma in computing support last June.", "ex_vi": "Cô ấy đã hoàn thành chương trình cao đẳng hai năm về hỗ trợ máy tính vào tháng Sáu vừa rồi."},
+    {"w": "hands-on", "pos": "adj", "ipa": "/ˌhændz ˈɒn/", "vi": "(mang tính) thực hành trực tiếp", "ex": "The course gives students a lot of hands-on practice with real hardware.", "ex_vi": "Khoá học cho sinh viên rất nhiều giờ thực hành trực tiếp trên phần cứng thật."},
+    {"w": "lecturer", "pos": "n", "ipa": "/ˈlektʃərə/", "vi": "giảng viên", "ex": "Our networking lecturer used to work for a telephone company.", "ex_vi": "Giảng viên môn mạng của chúng tôi từng làm cho một công ty điện thoại."},
+    {"w": "coursework", "pos": "n", "ipa": "/ˈkɔːswɜːk/", "vi": "bài tập tính điểm trong khoá học", "ex": "Half of the final mark comes from coursework, not from exams.", "ex_vi": "Một nửa điểm tổng kết đến từ bài tập trong khoá học chứ không phải từ bài thi."},
+    {"w": "work placement", "pos": "n", "ipa": "/ˈwɜːk ˌpleɪsmənt/", "vi": "đợt thực tập tại doanh nghiệp", "ex": "He did his work placement at a software company in Da Nang.", "ex_vi": "Anh ấy thực tập tại một công ty phần mềm ở Đà Nẵng."},
+    {"w": "manual", "pos": "n", "ipa": "/ˈmænjuəl/", "vi": "sách hướng dẫn sử dụng", "ex": "Check the manual before you open the case of the machine.", "ex_vi": "Hãy xem sách hướng dẫn trước khi mở vỏ máy."}
+  ],
+  "focus": {
+    "title": "Câu hỏi ở quá khứ đơn và động từ có up",
+    "summary": "Phỏng vấn ai đó về việc học đã qua cần đặt câu hỏi quá khứ đơn cho đúng trật tự; phần học từ gom các động từ quen thuộc trong ngành có up đứng trước hoặc đứng sau.",
+    "sections": [
+      {"heading": "Câu hỏi có did", "body": [
+        {"t": "formula", "text": "(Từ hỏi) + did + S + V nguyên mẫu …?"},
+        {"t": "p", "text": "Khi từ hỏi **không phải là chủ ngữ**, ta mượn trợ động từ **did** và đưa động từ chính về **nguyên mẫu**."},
+        {"t": "table", "head": ["Hỏi về", "Từ hỏi", "Ví dụ"], "rows": [
+          ["thời gian", "When", "**When did** you **finish** the course?"],
+          ["nơi chốn", "Where", "**Where did** you **do** your placement?"],
+          ["lý do", "Why", "**Why did** you **choose** IT support?"],
+          ["sự vật", "What / Which + N", "**Which module did** you **like** best?"],
+          ["số lượng đếm được", "How many + N số nhiều", "**How many exams did** you **take**?"],
+          ["lượng không đếm được", "How much + N", "**How much programming did** you **do**?"],
+          ["khoảng thời gian", "How long", "**How long did** the course **last**?"]
+        ]},
+        {"t": "warn", "text": "Đã có **did** thì động từ chính không chia quá khứ nữa. Sai: *Did you studied…? / Why did you chose…?* Đúng: Did you **study**…? Why did you **choose**…?"}
+      ]},
+      {"heading": "Câu hỏi về chủ ngữ: không dùng did", "body": [
+        {"t": "formula", "text": "Who / What / Which + N + V2 …?"},
+        {"t": "p", "text": "Khi **Who, What, Which…** chính là chủ ngữ (hỏi *ai, cái gì đã làm việc đó*), trật tự giống câu kể và động từ chia quá khứ bình thường."},
+        {"t": "example", "en": "**Who taught** you networking?", "vi": "Ai đã dạy bạn môn mạng?", "note": "Who là chủ ngữ"},
+        {"t": "example", "en": "**What happened** when the server failed?", "vi": "Chuyện gì đã xảy ra khi máy chủ hỏng?"},
+        {"t": "example", "en": "**Who did** you **ask** for help?", "vi": "Bạn đã hỏi ai để được giúp?", "note": "Who là tân ngữ nên cần did"},
+        {"t": "tip", "text": "Thử trả lời câu hỏi: nếu câu trả lời đứng ở vị trí chủ ngữ (*Mr Lam taught me*) thì câu hỏi không cần did."}
+      ]},
+      {"heading": "Học từ: động từ có up", "body": [
+        {"t": "p", "text": "**up-** viết liền phía trước tạo thành một từ; **up** đứng rời phía sau tạo thành cụm động từ, thường mang nghĩa *hoàn tất, làm cho đầy đủ hoặc sẵn sàng*."},
+        {"t": "table", "head": ["Động từ", "Nghĩa", "Ví dụ"], "rows": [
+          ["upgrade", "nâng cấp", "We **upgraded** the memory to 16 GB."],
+          ["update", "cập nhật", "**Update** your browser regularly."],
+          ["upload", "tải lên", "She **uploaded** the report to the server."],
+          ["back up", "sao lưu", "**Back up** your work before you start."],
+          ["set up", "thiết lập", "He **set up** a network at home."],
+          ["start up", "khởi động", "The PC **starts up** in ten seconds."],
+          ["free up", "giải phóng", "Uninstall old games to **free up** space."],
+          ["keep up (with)", "theo kịp", "It is hard to **keep up with** new technology."]
+        ]},
+        {"t": "warn", "text": "Động từ viết rời (**back up**), danh từ viết liền (**a backup**): *Did you back up the files? Yes, the backup is on the server.*"}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Which subjects ___ in your first year?", "options": ["you studied", "did you study", "did you studied", "do you studied"], "answer": 1, "explain": "*Which subjects* là tân ngữ nên cần **did + S + V nguyên mẫu**: did you study. Đã có did thì không dùng *studied*."},
+      {"type": "mcq", "q": "Who ___ you programming at college?", "options": ["did teach", "did taught", "teached", "taught"], "answer": 3, "explain": "*Who* ở đây là chủ ngữ (ai đã dạy) nên không dùng did, động từ chia quá khứ: **taught** (teach là động từ bất quy tắc, không có *teached*)."},
+      {"type": "mcq", "q": "How ___ practical work did the course include?", "options": ["much", "many", "long", "often"], "answer": 0, "explain": "*practical work* là danh từ không đếm được nên hỏi lượng bằng **How much**. *How many* đi với danh từ số nhiều."},
+      {"type": "mcq", "q": "You should ___ your files every day so that you don't lose any work.", "options": ["set up", "keep up", "back up", "start up"], "answer": 2, "explain": "Để không mất dữ liệu thì phải **sao lưu**: back up. *set up* là thiết lập, *keep up* là theo kịp, *start up* là khởi động."},
+      {"type": "fill", "q": "When ___ (you / finish) your diploma?", "answers": ["did you finish"], "explain": "*When* không phải chủ ngữ → **did + you + finish** (động từ nguyên mẫu)."},
+      {"type": "fill", "q": "What ___ (happen) when the network went down?", "answers": ["happened"], "explain": "*What* là chủ ngữ của câu hỏi nên không dùng did, động từ chia quá khứ: **happened**."},
+      {"type": "fill", "q": "We deleted the old video files to ___ up space on the server. (một động từ)", "answers": ["free"], "explain": "Xoá tệp để **giải phóng** dung lượng: free up space."},
+      {"type": "error", "parts": ["How long", "did the work placement", "lasted", "in your second year?"], "answer": 2, "fix": "last", "explain": "Sau **did** động từ chính ở nguyên mẫu: did the work placement **last**."},
+      {"type": "error", "parts": ["Who", "did set up", "the network", "in the computer lab?"], "answer": 1, "fix": "set up", "explain": "*Who* là chủ ngữ nên không cần did: Who **set up** the network? (quá khứ của set vẫn là set)."},
+      {"type": "order", "words": ["where", "did", "you", "do", "your", "work", "placement"], "answers": ["Where did you do your work placement?"], "explain": "Từ hỏi *Where* + **did** + chủ ngữ *you* + động từ nguyên mẫu *do* + tân ngữ."}
+    ]
+  },
+  "reading": {
+    "title": "From the classroom to the support desk",
+    "text": "Two years ago Khoa finished a college diploma in IT support. Today he is a technician at Hai Dang Logistics, where he looks after about eighty computers. We asked him how well his course prepared him for the job.\n\n\"Better than I expected,\" he says. The course had modules on hardware, networks, operating systems and a little programming. The one he enjoyed most was hardware, because the students took old machines apart, found the faults and built them again. \"I still do that every week. Last Tuesday I upgraded six PCs by adding memory, and I knew exactly what to do.\"\n\nSome lessons seemed less useful at the time. Khoa did not like the communication module, in which students wrote reports and practised explaining technical problems in simple words. Now he thinks it was the most valuable part of the course. \"Most people who call me are worried, not technical. I have to listen first and troubleshoot second.\"\n\nWhat was missing? In his opinion the course did not spend enough time on real workplaces. His work placement lasted only three weeks, and he would make it three months. He also says that nobody taught him how to keep up with new technology. The software he studied was already out of date when he started work, so he had to learn the company's systems from manuals, online forums and an older colleague.\n\nHis advice to new students is practical. Set up a small network at home, break it, and repair it. Back up everything before you change anything. And do not be afraid to say \"I don't know yet\" to a user. \"They don't mind waiting,\" he says, \"if you come back with the right answer.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["A former student describes how useful his course was for his job.", "A company explains how it chooses new technicians.", "A teacher compares two IT courses.", "A student complains about his exam results."], "answer": 0, "tag": "gist", "explain": "Câu cuối đoạn 1 nêu chủ đề: Khoa được hỏi khoá học đã chuẩn bị cho công việc tốt đến đâu, và cả bài là câu trả lời của anh ấy."},
+      {"type": "mcq", "q": "Which module did Khoa enjoy most?", "options": ["Networks", "Programming", "Hardware", "Communication"], "answer": 2, "tag": "detail", "explain": "Đoạn 2: The one he enjoyed most was hardware, vì sinh viên được tháo máy cũ, tìm lỗi rồi lắp lại."},
+      {"type": "mcq", "q": "Why does Khoa now value the communication module?", "options": ["It was the easiest module to pass.", "Most of the people he helps are worried and not technical.", "He has to write a long report every day.", "His manager teaches the same module."], "answer": 1, "tag": "detail", "explain": "Đoạn 3: Most people who call me are worried, not technical. I have to listen first, nên kỹ năng giải thích và lắng nghe trở nên quý nhất."},
+      {"type": "mcq", "q": "How long was Khoa's work placement?", "options": ["Two years", "Three months", "Six weeks", "Three weeks"], "answer": 3, "tag": "detail", "explain": "Đoạn 4: His work placement lasted only three weeks; ba tháng là độ dài mà anh ấy mong muốn."},
+      {"type": "mcq", "q": "What does Khoa suggest about the software taught at college?", "options": ["It was more modern than the company's software.", "It was too difficult for most students.", "Software changes so fast that you must go on learning after college.", "Students should not study software at all."], "answer": 2, "tag": "inference", "explain": "Phần mềm anh học đã lỗi thời khi đi làm (already out of date) và anh phải tự học từ sách hướng dẫn, diễn đàn, đồng nghiệp; từ đó suy ra phải tiếp tục học sau khi ra trường."}
+    ]
+  }
+}

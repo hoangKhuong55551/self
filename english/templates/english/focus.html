@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load toeic_extras %}
+
+{% block title %}{{ focus.title }} | {{ unit.title }}{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+<div class="tq-reader">
+    <a href="{% url 'english:unit' unit.id %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Bài {{ unit.order }} · {{ unit.title }}</a>
+    <div class="mt-2 mb-2">
+        <div class="small text-dim">Trọng tâm ngôn ngữ</div>
+        <h2 class="fw-bold mb-1">{{ focus.title }}</h2>
+        <p class="text-muted mb-0">{{ focus.summary|rich }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        {% if activity.completed_at %}<span class="badge text-bg-success"><i class="bi bi-check2 me-1"></i>Đã làm bài tập · tốt nhất {{ activity.best_correct }}/{{ activity.total }}</span>
+        {% else %}<span class="badge text-bg-secondary">Chưa làm bài tập</span>{% endif %}
+        <span class="badge text-bg-secondary text-wrap text-start">{{ focus.exercises|length }} bài tập: {{ counts.mcq }} trắc nghiệm · {{ counts.fill }} điền từ · {{ counts.error }} tìm lỗi · {{ counts.order }} sắp xếp câu</span>
+    </div>
+
+    {% for s in focus.sections %}
+    <section class="tq-section" id="s{{ forloop.counter }}">
+        <h4><span class="tq-section-no">{{ forloop.counter }}</span>{{ s.heading }}</h4>
+        {% include 'toeic/partials/blocks.html' with body=s.body %}
+    </section>
+    {% endfor %}
+
+    <div class="card mt-4"><div class="card-body d-flex flex-column flex-md-row align-items-md-center gap-3">
+        <div class="flex-grow-1">
+            <div class="fw-semibold">Học xong lý thuyết rồi?</div>
+            <div class="small text-muted">Làm {{ focus.exercises|length }} bài tập, mỗi câu đều có lời giải.</div>
+        </div>
+        <a class="btn btn-primary px-4" href="{% url 'english:focus_practice' unit.id %}">{% if activity.completed_at %}Làm lại bài tập{% else %}Làm bài tập{% endif %} <i class="bi bi-arrow-right ms-1"></i></a>
+    </div></div>
+</div>
+{% endblock %}

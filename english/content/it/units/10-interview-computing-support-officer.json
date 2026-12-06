@@ -1,0 +1,87 @@
+{
+  "id": "it-10",
+  "order": 10,
+  "kind": "interview",
+  "title": "Interview: Computing Support Officer",
+  "title_vi": "Phỏng vấn: Nhân viên hỗ trợ máy tính",
+  "summary": "Nhân viên hỗ trợ máy tính giúp người dùng xử lý sự cố hằng ngày, nhất là chuyện quản lý tệp và thư mục. Bài này học từ vựng về thao tác với tệp, câu điều kiện loại 1 và loại 2, và cách ghép danh từ + danh từ.",
+  "words": [
+    {"w": "folder", "pos": "n", "ipa": "/ˈfəʊldə/", "vi": "thư mục", "ex": "Keep all the contracts for this year in one folder.", "ex_vi": "Hãy giữ tất cả hợp đồng của năm nay trong một thư mục."},
+    {"w": "subfolder", "pos": "n", "ipa": "/ˈsʌbfəʊldə/", "vi": "thư mục con", "ex": "She created a subfolder for each month of the year.", "ex_vi": "Cô ấy tạo một thư mục con cho từng tháng trong năm."},
+    {"w": "directory", "pos": "n", "ipa": "/dəˈrektəri/", "vi": "thư mục (cách gọi trong hệ thống tệp, dòng lệnh)", "ex": "The command lists every file in the current directory.", "ex_vi": "Lệnh này liệt kê mọi tệp trong thư mục hiện tại."},
+    {"w": "drive", "pos": "n", "ipa": "/draɪv/", "vi": "ổ đĩa", "ex": "Shared documents are stored on the network drive, not on your laptop.", "ex_vi": "Tài liệu dùng chung được lưu trên ổ đĩa mạng, không phải trên laptop của bạn."},
+    {"w": "path", "pos": "n", "ipa": "/pɑːθ/", "vi": "đường dẫn", "ex": "The path shows exactly where the file is stored on the disk.", "ex_vi": "Đường dẫn cho biết chính xác tệp được lưu ở đâu trên đĩa."},
+    {"w": "file extension", "pos": "n", "ipa": "/ˈfaɪl ɪkˌstenʃn/", "vi": "phần mở rộng của tệp (đuôi tệp)", "ex": "The file extension tells the system which program should open the document.", "ex_vi": "Phần mở rộng của tệp cho hệ thống biết chương trình nào sẽ mở tài liệu."},
+    {"w": "file name", "pos": "n", "ipa": "/ˈfaɪl neɪm/", "vi": "tên tệp", "ex": "Give every document a clear file name that includes the date.", "ex_vi": "Hãy đặt cho mỗi tài liệu một tên tệp rõ ràng có kèm ngày tháng."},
+    {"w": "drag and drop", "pos": "v", "ipa": "/ˌdræɡ ən ˈdrɒp/", "vi": "kéo và thả", "ex": "You can drag and drop the photos into the new album.", "ex_vi": "Bạn có thể kéo và thả các tấm ảnh vào album mới."},
+    {"w": "right-click", "pos": "v", "ipa": "/ˈraɪt klɪk/", "vi": "nhấp chuột phải", "ex": "Right-click the document and choose Properties from the list.", "ex_vi": "Nhấp chuột phải vào tài liệu rồi chọn Properties trong danh sách."},
+    {"w": "file manager", "pos": "n", "ipa": "/ˈfaɪl ˌmænɪdʒə/", "vi": "trình quản lý tệp", "ex": "Open the file manager to see what is stored on each drive.", "ex_vi": "Hãy mở trình quản lý tệp để xem mỗi ổ đĩa đang lưu những gì."},
+    {"w": "context menu", "pos": "n", "ipa": "/ˈkɒntekst ˌmenjuː/", "vi": "menu ngữ cảnh (menu chuột phải)", "ex": "The context menu appears when you press the right mouse button.", "ex_vi": "Menu ngữ cảnh hiện ra khi bạn bấm nút chuột phải."},
+    {"w": "read-only", "pos": "adj", "ipa": "/ˌriːd ˈəʊnli/", "vi": "chỉ đọc", "ex": "The price list is read-only, so staff cannot change it by accident.", "ex_vi": "Bảng giá ở chế độ chỉ đọc nên nhân viên không thể vô tình sửa nó."},
+    {"w": "rename", "pos": "v", "ipa": "/ˌriːˈneɪm/", "vi": "đổi tên", "ex": "Please rename the report so that it includes today's date.", "ex_vi": "Vui lòng đổi tên bản báo cáo sao cho có ngày hôm nay."},
+    {"w": "delete", "pos": "v", "ipa": "/dɪˈliːt/", "vi": "xoá", "ex": "Do not delete system files unless you know what they do.", "ex_vi": "Đừng xoá các tệp hệ thống trừ khi bạn biết chúng dùng để làm gì."},
+    {"w": "restore", "pos": "v", "ipa": "/rɪˈstɔː/", "vi": "khôi phục", "ex": "We managed to restore the lost report from last night's copy.", "ex_vi": "Chúng tôi đã khôi phục được bản báo cáo bị mất từ bản sao đêm qua."},
+    {"w": "recycle bin", "pos": "n", "ipa": "/ˌriːˈsaɪkl bɪn/", "vi": "thùng rác (trên máy tính)", "ex": "Deleted files stay in the recycle bin until you empty it.", "ex_vi": "Các tệp đã xoá vẫn nằm trong thùng rác cho đến khi bạn dọn sạch nó."},
+    {"w": "wildcard", "pos": "n", "ipa": "/ˈwaɪldkɑːd/", "vi": "ký tự đại diện", "ex": "Use a wildcard such as an asterisk to find every file ending in .docx.", "ex_vi": "Hãy dùng một ký tự đại diện như dấu sao để tìm mọi tệp có đuôi .docx."},
+    {"w": "technical support", "pos": "n", "ipa": "/ˌteknɪkl səˈpɔːt/", "vi": "hỗ trợ kỹ thuật", "ex": "Call technical support if the screen stays black after restarting.", "ex_vi": "Hãy gọi hỗ trợ kỹ thuật nếu màn hình vẫn đen sau khi khởi động lại."}
+  ],
+  "focus": {
+    "title": "Câu điều kiện loại 1, loại 2 và danh từ ghép",
+    "summary": "Khi hướng dẫn người dùng, nhân viên hỗ trợ dùng câu điều kiện loại 1 cho việc có thể xảy ra thật và loại 2 cho việc giả định; bài cũng học cách ghép danh từ + danh từ để gọi tên thiết bị, chức danh.",
+    "sections": [
+      {"heading": "Loại 1: điều có thể xảy ra thật", "body": [
+        {"t": "formula", "text": "If + S + V (hiện tại đơn), S + will / can / may + V  ·  hoặc câu mệnh lệnh"},
+        {"t": "p", "text": "Dùng để nói **kết quả chắc chắn hoặc rất có thể xảy ra** của một thao tác, một sự cố. Đây là mẫu câu quen thuộc nhất trong lời hướng dẫn: *làm X thì Y sẽ xảy ra*."},
+        {"t": "example", "en": "If you **right-click** the file, a menu **will appear**.", "vi": "Nếu bạn nhấp chuột phải vào tệp, một menu sẽ hiện ra."},
+        {"t": "example", "en": "If the printer **doesn't respond**, **restart** it.", "vi": "Nếu máy in không phản hồi, hãy khởi động lại nó.", "note": "vế chính là câu mệnh lệnh"},
+        {"t": "warn", "text": "Vế **if** không dùng *will*. Sai: *If you will delete the folder, …* Đúng: If you **delete** the folder, …"}
+      ]},
+      {"heading": "Loại 2: điều giả định, khó xảy ra hoặc không có thật", "body": [
+        {"t": "formula", "text": "If + S + V2 (quá khứ đơn), S + would / could / might + V"},
+        {"t": "p", "text": "Động từ ở quá khứ nhưng **nghĩa là hiện tại hoặc tương lai**. Dùng khi tình huống trái với thực tế, khi người nói cho là khó xảy ra, và khi đưa lời khuyên với **If I were you**."},
+        {"t": "example", "en": "If we **had** a bigger budget, we **would replace** all the old PCs.", "vi": "Nếu chúng tôi có ngân sách lớn hơn thì chúng tôi sẽ thay hết máy cũ.", "note": "thực tế ngân sách không lớn"},
+        {"t": "example", "en": "If I **were** you, I **would keep** a copy on the network drive.", "vi": "Nếu tôi là bạn, tôi sẽ giữ một bản sao trên ổ đĩa mạng."},
+        {"t": "table", "head": ["", "Loại 1", "Loại 2"], "rows": [
+          ["Vế if", "hiện tại đơn", "quá khứ đơn (be → were)"],
+          ["Vế chính", "will / can + V", "would / could + V"],
+          ["Ý nghĩa", "có thể xảy ra thật", "giả định, trái thực tế"]
+        ]},
+        {"t": "tip", "text": "Vế **if** đứng trước thì có dấu phẩy; đứng sau thì không: *I would log in if I knew the password.*"}
+      ]},
+      {"heading": "Word study: danh từ + danh từ", "body": [
+        {"t": "p", "text": "Tiếng Anh chuyên ngành ghép hai danh từ rất nhiều. **Danh từ đứng sau là từ chính**, danh từ đứng trước bổ nghĩa cho nó, nên khi hiểu và dịch ta đi **từ phải sang trái**."},
+        {"t": "table", "head": ["Danh từ ghép", "Nghĩa diễn giải", "Tiếng Việt"], "rows": [
+          ["file name", "the name of a file", "tên tệp"],
+          ["disk drive", "a drive for disks", "ổ đĩa"],
+          ["virus checker", "a program that checks for viruses", "trình quét virus"],
+          ["support officer", "an officer who gives support", "nhân viên hỗ trợ"],
+          ["network printer", "a printer connected to a network", "máy in mạng"]
+        ]},
+        {"t": "warn", "text": "Danh từ đứng trước thường ở **số ít**, dù nghĩa là số nhiều: a **virus** checker (không phải *viruses checker*), a **support** officer (không phải *supports officer*)."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "If you ___ the file by mistake, you will find it in the recycle bin.", "options": ["will delete", "delete", "deleted", "would delete"], "answer": 1, "explain": "Vế chính có **will find** → câu điều kiện loại 1, vế if dùng hiện tại đơn: **delete**. Không dùng *will* hay *would* trong vế if."},
+      {"type": "mcq", "q": "If I ___ you, I would keep a copy on the network drive.", "options": ["am", "will be", "were", "have been"], "answer": 2, "explain": "Lời khuyên với cấu trúc cố định **If I were you, I would …** (loại 2): tôi không thể là bạn nên dùng quá khứ giả định *were*."},
+      {"type": "mcq", "q": "If the company had more support staff, users ___ wait so long for help.", "options": ["wouldn't", "won't", "don't", "aren't"], "answer": 0, "explain": "Vế if dùng quá khứ **had** để nói điều trái thực tế (công ty không có thêm người) → vế chính dùng would + V: **wouldn't** wait."},
+      {"type": "mcq", "q": "A program that checks for viruses is called a ___.", "options": ["checker virus", "viruses check", "virus's checking", "virus checker"], "answer": 3, "explain": "Trong danh từ ghép, từ chính đứng sau (checker = chương trình kiểm tra), từ bổ nghĩa đứng trước ở số ít (virus): **virus checker**."},
+      {"type": "fill", "q": "If you right-click the folder, a context menu ___ (appear).", "answers": ["will appear", "'ll appear", "appears"], "explain": "Loại 1: vế if ở hiện tại đơn, vế chính dùng **will appear**. Vì đây là điều luôn luôn đúng nên dùng hiện tại đơn *appears* cũng được."},
+      {"type": "fill", "q": "If we ___ (have) a faster server, backups would take only a few minutes.", "answers": ["had"], "explain": "Vế chính có **would take** → loại 2, vế if dùng quá khứ đơn: **had** (thực tế máy chủ không nhanh)."},
+      {"type": "fill", "q": "The name of a file is called a ___ (two words).", "answers": ["file name", "filename"], "explain": "*the name of a file* → ghép danh từ, từ chính *name* đứng sau: **file name** (cũng viết liền là filename)."},
+      {"type": "error", "parts": ["If you will drag", "the file onto the icon,", "the program", "will open it."], "answer": 0, "fix": "If you drag", "explain": "Trong câu điều kiện loại 1, vế if dùng hiện tại đơn, không dùng *will*: **If you drag** the file onto the icon, …"},
+      {"type": "error", "parts": ["Please ask", "the supports officer", "to restore", "your folder."], "answer": 1, "fix": "the support officer", "explain": "Danh từ đứng trước trong danh từ ghép để ở số ít: **the support officer**."},
+      {"type": "order", "words": ["if", "i", "knew", "the", "password", "i", "would", "log", "in"], "answers": ["If I knew the password, I would log in.", "I would log in if I knew the password."], "explain": "Loại 2: **If + quá khứ đơn (knew), would + V (would log in)** – thực tế là tôi không biết mật khẩu. Vế if đứng trước hay sau đều được."}
+    ]
+  },
+  "reading": {
+    "title": "A morning on the support desk",
+    "text": "Thu Trang is a computing support officer at a shipping company with about ninety staff. Her job is to keep everyone's computer working and, as she says, \"to translate between people and machines\".\n\nMost calls are simpler than people expect. This morning a new accountant phoned because a report had disappeared. Trang asked a few questions and found that he had dragged the file into the wrong folder by accident. She showed him how to search by file name and how to check the path at the top of the window. \"If you know where a file lives, you will never lose it,\" she told him.\n\nThe second call was more serious. A manager had deleted a whole subfolder of contracts and then emptied the recycle bin. Trang could not get the files back from his laptop, but the company copies the network drive every night, so she was able to restore yesterday's version in ten minutes. Only one morning's work was lost.\n\nTrang spends part of every week teaching. She runs short lessons on organising files: one folder for each client, clear names with dates, and shortcuts on the desktop for the things you open every day. She believes that training saves more time than repairing. \"If everyone kept their work on the network drive, I would have almost nothing to rescue,\" she says.\n\nWhat does she like about the job? Not the technology, surprisingly. She enjoys the moment when a worried person relaxes because the problem has gone. The hardest part is staying patient at five o'clock, when the same question arrives for the sixth time that day.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How a shipping company chooses its computers.", "Why managers should not use laptops.", "The work of a support officer who solves and prevents everyday computer problems.", "The best way to name files in an office."], "answer": 2, "tag": "gist", "explain": "Bài tả một buổi sáng của Thu Trang: nhận cuộc gọi, khôi phục tệp, và dạy cách sắp xếp tệp để phòng sự cố – tức là công việc của một nhân viên hỗ trợ."},
+      {"type": "mcq", "q": "Why had the accountant's report disappeared?", "options": ["He had moved it into the wrong folder by mistake.", "He had deleted it and emptied the recycle bin.", "The network drive had stopped working.", "Someone else had renamed it."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: he had dragged the file into the wrong folder by accident."},
+      {"type": "mcq", "q": "How did Trang get the manager's contracts back?", "options": ["She found them in the recycle bin.", "She repaired the manager's laptop.", "She asked the clients to send them again.", "She used the copy of the network drive made the night before."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: the company copies the network drive every night, so she was able to restore yesterday's version."},
+      {"type": "mcq", "q": "What does Trang teach in her short lessons?", "options": ["How to repair a laptop.", "How to organise files and folders.", "How to write reports for clients.", "How to answer support calls."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: She runs short lessons on organising files – mỗi khách hàng một thư mục, tên rõ ràng có ngày tháng, lối tắt trên màn hình nền."},
+      {"type": "mcq", "q": "\"If everyone kept their work on the network drive, I would have almost nothing to rescue.\" What does this sentence suggest?", "options": ["The network drive is too small for everyone.", "Trang wants to stop rescuing files.", "Everyone already saves their work on the network drive.", "Some staff still keep their work only on their own computers."], "answer": 3, "tag": "inference", "explain": "Đây là câu điều kiện loại 2 (kept … would have) nói điều trái thực tế: thực tế là chưa phải ai cũng lưu trên ổ đĩa mạng, nên Trang vẫn phải cứu dữ liệu."}
+    ]
+  }
+}

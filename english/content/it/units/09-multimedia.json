@@ -1,0 +1,78 @@
+{
+  "id": "it-09",
+  "order": 9,
+  "kind": "unit",
+  "title": "Multimedia",
+  "title_vi": "Đa phương tiện",
+  "summary": "Âm thanh và video số chỉ gửi được qua mạng nhờ kỹ thuật nén và phát trực tuyến. Bài này học thuật ngữ về định dạng, nén và phát lại âm thanh, video, đồng thời luyện mệnh đề -ing diễn tả nguyên nhân và kết quả.",
+  "words": [
+    {"w": "MP3", "pos": "n", "ipa": "/ˌem piː ˈθriː/", "vi": "định dạng âm thanh nén MP3", "ex": "An MP3 file is much smaller than the original recording on the CD.", "ex_vi": "Một tệp MP3 nhỏ hơn nhiều so với bản thu gốc trên đĩa CD."},
+    {"w": "MPEG", "pos": "n", "ipa": "/ˈempeɡ/", "vi": "chuẩn nén video MPEG", "ex": "The film was saved in MPEG format to reduce its size.", "ex_vi": "Bộ phim được lưu ở định dạng MPEG để giảm dung lượng."},
+    {"w": "MIDI", "pos": "n", "ipa": "/ˈmɪdi/", "vi": "chuẩn kết nối nhạc cụ điện tử MIDI", "ex": "She connected her keyboard to the laptop through a MIDI cable.", "ex_vi": "Cô ấy nối đàn phím với laptop qua một cáp MIDI."},
+    {"w": "compress", "pos": "v", "ipa": "/kəmˈpres/", "vi": "nén", "ex": "You should compress large images before putting them on a web page.", "ex_vi": "Bạn nên nén các ảnh lớn trước khi đưa chúng lên trang web."},
+    {"w": "codec", "pos": "n", "ipa": "/ˈkəʊdek/", "vi": "bộ mã hoá – giải mã (codec)", "ex": "The player cannot open this video without the right codec.", "ex_vi": "Trình phát không mở được video này nếu thiếu đúng codec."},
+    {"w": "bit rate", "pos": "n", "ipa": "/ˈbɪt reɪt/", "vi": "tốc độ bit", "ex": "A higher bit rate gives better sound but a larger file.", "ex_vi": "Tốc độ bit cao hơn cho âm thanh hay hơn nhưng tệp lớn hơn."},
+    {"w": "streaming", "pos": "n", "ipa": "/ˈstriːmɪŋ/", "vi": "phát trực tuyến (truyền phát liên tục)", "ex": "Streaming lets you watch a film without saving it first.", "ex_vi": "Phát trực tuyến cho phép bạn xem phim mà không cần lưu về trước."},
+    {"w": "playlist", "pos": "n", "ipa": "/ˈpleɪlɪst/", "vi": "danh sách phát", "ex": "He made a playlist of quiet songs for studying.", "ex_vi": "Anh ấy tạo một danh sách phát gồm các bài hát nhẹ nhàng để học bài."},
+    {"w": "encoder", "pos": "n", "ipa": "/ɪnˈkəʊdə/", "vi": "bộ mã hoá", "ex": "An encoder turns the recorded sound into a smaller file.", "ex_vi": "Bộ mã hoá biến âm thanh đã thu thành một tệp nhỏ hơn."},
+    {"w": "rip", "pos": "v", "ipa": "/rɪp/", "vi": "trích xuất (nhạc, phim từ đĩa sang tệp)", "ex": "You can rip the songs from your old CDs and keep them on your phone.", "ex_vi": "Bạn có thể trích xuất các bài hát từ đĩa CD cũ và lưu trên điện thoại."},
+    {"w": "sound card", "pos": "n", "ipa": "/ˈsaʊnd kɑːd/", "vi": "card âm thanh", "ex": "The sound card turns digital data into a signal you can hear.", "ex_vi": "Card âm thanh biến dữ liệu số thành tín hiệu mà bạn nghe được."},
+    {"w": "speaker", "pos": "n", "ipa": "/ˈspiːkə/", "vi": "loa", "ex": "One speaker on my laptop has stopped working.", "ex_vi": "Một chiếc loa trên laptop của tôi đã ngừng hoạt động."},
+    {"w": "animation", "pos": "n", "ipa": "/ˌænɪˈmeɪʃn/", "vi": "hoạt hình, ảnh động", "ex": "A short animation shows how the engine works.", "ex_vi": "Một đoạn hoạt hình ngắn cho thấy động cơ hoạt động thế nào."},
+    {"w": "sampling rate", "pos": "n", "ipa": "/ˈsɑːmplɪŋ reɪt/", "vi": "tần số lấy mẫu", "ex": "A higher sampling rate records the sound more accurately but needs more space.", "ex_vi": "Tần số lấy mẫu cao hơn ghi lại âm thanh chính xác hơn nhưng tốn nhiều dung lượng hơn."},
+    {"w": "frame rate", "pos": "n", "ipa": "/ˈfreɪm reɪt/", "vi": "tốc độ khung hình", "ex": "Games feel smoother when the frame rate is above sixty.", "ex_vi": "Trò chơi có cảm giác mượt hơn khi tốc độ khung hình trên sáu mươi."},
+    {"w": "file format", "pos": "n", "ipa": "/ˈfaɪl ˌfɔːmæt/", "vi": "định dạng tệp", "ex": "Check the file format before you send the video to the client.", "ex_vi": "Hãy kiểm tra định dạng tệp trước khi gửi video cho khách hàng."},
+    {"w": "decode", "pos": "v", "ipa": "/ˌdiːˈkəʊd/", "vi": "giải mã", "ex": "The media player has to decode the file before it can play the music.", "ex_vi": "Trình phát phải giải mã tệp trước khi phát được nhạc."},
+    {"w": "subtitle", "pos": "n", "ipa": "/ˈsʌbtaɪtl/", "vi": "phụ đề", "ex": "You can turn on English subtitles while watching the lecture.", "ex_vi": "Bạn có thể bật phụ đề tiếng Anh khi xem bài giảng."}
+  ],
+  "focus": {
+    "title": "Mệnh đề -ing chỉ nguyên nhân và kết quả",
+    "summary": "Để nối một hành động với kết quả của nó trong cùng một câu, tiếng Anh kỹ thuật thường thêm dấu phẩy và một mệnh đề bắt đầu bằng V-ing.",
+    "sections": [
+      {"heading": "Mệnh đề chính (nguyên nhân) + , V-ing (kết quả)", "body": [
+        {"t": "formula", "text": "S + V + … , V-ing + … (kết quả)"},
+        {"t": "p", "text": "Vế trước dấu phẩy là **nguyên nhân** (một hành động, một quá trình). Vế **V-ing** sau dấu phẩy là **kết quả** do toàn bộ hành động đó tạo ra. Cấu trúc này rất hay gặp khi giải thích công nghệ hoạt động thế nào."},
+        {"t": "example", "en": "The encoder removes sounds we cannot hear, **producing** a much smaller file.", "vi": "Bộ mã hoá loại bỏ những âm ta không nghe được, nhờ đó tạo ra một tệp nhỏ hơn nhiều."},
+        {"t": "example", "en": "The video arrives in small pieces, **allowing** you to start watching at once.", "vi": "Video đến theo từng phần nhỏ, cho phép bạn bắt đầu xem ngay."},
+        {"t": "tip", "text": "Khi dịch, thêm *nhờ đó, do đó, khiến cho, làm cho* trước vế V-ing là câu tiếng Việt sẽ tự nhiên."}
+      ]},
+      {"heading": "Viết lại từ hai câu hoặc từ \"and this / which\"", "body": [
+        {"t": "p", "text": "Mệnh đề -ing là cách viết gọn của **and this + V**, **which + V** hoặc của hai câu rời."},
+        {"t": "table", "head": ["Cách viết dài", "Cách viết gọn bằng -ing"], "rows": [
+          ["The program lowers the bit rate. **This reduces** the file size.", "The program lowers the bit rate, **reducing** the file size."],
+          ["The codec stores only the changes, **which saves** a lot of space.", "The codec stores only the changes, **saving** a lot of space."],
+          ["The connection failed **and this caused** the film to stop.", "The connection failed, **causing** the film to stop."]
+        ]},
+        {"t": "warn", "text": "Vế kết quả dùng **V-ing**, không dùng động từ nguyên mẫu, không dùng *to + V-ing*. Sai: *…, make the file smaller.* / *…, to making the file smaller.* Đúng: …, **making** the file smaller."}
+      ]},
+      {"heading": "Những động từ hay dùng ở vế kết quả", "body": [
+        {"t": "list", "items": ["**allowing / enabling** + O + **to V**: cho phép ai/cái gì làm gì", "**making** + O + **adj / V**: làm cho …", "**causing** + O + **to V**: khiến cho … (thường là kết quả xấu)", "**preventing** + O + **from V-ing**: ngăn không cho …", "**reducing / increasing / improving / saving** + N", "**resulting in** + N: dẫn đến …"]},
+        {"t": "example", "en": "The player downloads a few seconds in advance, **preventing** the picture **from freezing**.", "vi": "Trình phát tải trước vài giây, nhờ vậy ngăn hình ảnh bị đứng."},
+        {"t": "p", "text": "Mệnh đề -ing cũng có thể đứng **đầu câu** để nêu nguyên nhân hoặc phương tiện: **Using a better codec**, the studio halved the size of its videos."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The encoder removes sounds that people cannot hear, ___ the file much smaller.", "options": ["make", "making", "made", "to making"], "answer": 1, "explain": "Vế sau dấu phẩy nêu kết quả của việc loại bỏ âm thanh nên dùng V-ing: **making** the file much smaller. *make* và *made* không nối được với vế trước, *to making* sai cấu trúc."},
+      {"type": "mcq", "q": "The video is sent in small pieces, ___ users to start watching immediately.", "options": ["allow", "allowed", "allowing", "is allowing"], "answer": 2, "explain": "Kết quả của việc gửi theo từng phần là người dùng xem được ngay → mệnh đề -ing chủ động: **allowing** users to start. *allowed* sẽ thành nghĩa bị động, không hợp vì phía sau có tân ngữ *users*."},
+      {"type": "mcq", "q": "The connection dropped several times, ___ the film to stop.", "options": ["causing", "caused by", "cause", "to be caused"], "answer": 0, "explain": "Việc mất kết nối là nguyên nhân, phim dừng là kết quả → **causing** the film to stop. *caused by* đảo ngược quan hệ nhân quả."},
+      {"type": "mcq", "q": "A very low bit rate removes too much detail, ___ in poor sound quality.", "options": ["result", "resulted", "to result", "resulting"], "answer": 3, "explain": "Cụm **resulting in + N** (dẫn đến) ở dạng V-ing để nêu kết quả của vế trước: resulting in poor sound quality."},
+      {"type": "fill", "q": "The program compresses each frame, ___ (reduce) the size of the video.", "answers": ["reducing"], "explain": "Nén từng khung hình (nguyên nhân) làm giảm dung lượng (kết quả) → sau dấu phẩy dùng V-ing: **reducing**."},
+      {"type": "fill", "q": "Subtitles appear at the bottom of the screen, ___ (help) learners to follow the speaker.", "answers": ["helping"], "explain": "Vế sau là kết quả của việc phụ đề hiện trên màn hình → **helping** learners to follow the speaker."},
+      {"type": "fill", "q": "The sound card converts the data into an analogue signal, ___ (enable) the speakers to play it.", "answers": ["enabling"], "explain": "**enabling + O + to V**: việc chuyển đổi tín hiệu cho phép loa phát ra âm thanh. Bỏ *e* trước khi thêm -ing: enabling."},
+      {"type": "error", "parts": ["The player stores part of the video in advance,", "prevent", "the picture", "from freezing."], "answer": 1, "fix": "preventing", "explain": "Sau dấu phẩy là vế kết quả nên phải dùng V-ing: **preventing** the picture from freezing."},
+      {"type": "error", "parts": ["The software", "lowers the resolution,", "to making", "the file easier to send."], "answer": 2, "fix": "making", "explain": "Vế kết quả bắt đầu thẳng bằng V-ing, không có *to*: …, **making** the file easier to send."},
+      {"type": "order", "words": ["the", "codec", "compresses", "the", "video", "saving", "a", "lot", "of", "space"], "answers": ["The codec compresses the video, saving a lot of space."], "explain": "Mệnh đề chính nêu hành động (The codec compresses the video), sau dấu phẩy là kết quả ở dạng V-ing (**saving** a lot of space)."}
+    ]
+  },
+  "reading": {
+    "title": "How a film reaches your phone",
+    "text": "When Duc watches a film on the bus, he rarely thinks about the technology behind it. Yet an uncompressed film would be far too large to send over a mobile network. Multimedia works because of clever ways of making files smaller.\n\nA video is a series of still pictures, or frames, shown quickly one after another. Many frames are almost the same as the one before. A codec uses this fact. Instead of storing every frame completely, it stores only what has changed, reducing the amount of data enormously. Sound is treated in a similar way: the encoder removes sounds that the human ear cannot notice, leaving a file about a tenth of its original size.\n\nThe result depends on the bit rate, the amount of data used for each second of video or audio. A high bit rate keeps more detail but needs a faster connection. Streaming services therefore keep several copies of every film at different resolutions. The player on Duc's phone measures the speed of his connection every few seconds and chooses the best copy, switching to a lower resolution when the bus enters a tunnel.\n\nStreaming also means that the film is never saved as one complete file. The phone downloads a few seconds, decodes them and plays them while the next part is arriving. If the network is slow, the player has nothing to show, and the picture stops until more data arrives.\n\nAll of this happens without Duc noticing. He only sees a playlist, a play button and, if he wants them, subtitles. Good multimedia technology is like good sound in a cinema: when it works well, nobody talks about it.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why films are better in a cinema than on a phone.", "How to choose a mobile network for watching films.", "How compression and streaming make it possible to watch video over a network.", "Why modern films need more storage space than old ones."], "answer": 2, "tag": "gist", "explain": "Đoạn mở đầu nói đa phương tiện hoạt động được nhờ làm tệp nhỏ lại; các đoạn sau giải thích codec, bit rate và streaming đưa phim tới điện thoại như thế nào."},
+      {"type": "mcq", "q": "How does a codec reduce the size of a video?", "options": ["It stores only what has changed from one frame to the next.", "It deletes every second frame.", "It makes each picture smaller on the screen.", "It removes the sound from the film."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: Instead of storing every frame completely, it stores only what has changed."},
+      {"type": "mcq", "q": "Why do streaming services keep several copies of each film?", "options": ["Because copies are often damaged.", "Because each country needs different subtitles.", "So that users can save the film on their phones.", "So that the player can pick a copy that suits the connection speed."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: các bản ở độ phân giải khác nhau để trình phát đo tốc độ kết nối rồi chọn bản phù hợp nhất (chooses the best copy)."},
+      {"type": "mcq", "q": "What happens when the network becomes too slow?", "options": ["The phone saves the whole film first.", "The picture stops until more data arrives.", "The film starts again from the beginning.", "The sound continues without the picture."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: If the network is slow, the player has nothing to show, and the picture stops until more data arrives."},
+      {"type": "mcq", "q": "What will Duc probably notice when the bus enters a tunnel?", "options": ["The film changes to a different language.", "The playlist disappears from the screen.", "The phone begins to store the whole film.", "The picture becomes less sharp for a while."], "answer": 3, "tag": "inference", "explain": "Đoạn 3 nói trình phát chuyển sang độ phân giải thấp hơn khi xe vào hầm (switching to a lower resolution), nghĩa là hình sẽ kém nét hơn trong lúc đó."}
+    ]
+  }
+}

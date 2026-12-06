@@ -1,0 +1,21 @@
+{% load core_tags %}
+<div class="row g-3 mb-4">
+    {% for o in overviews %}
+    <div class="col-md-6 col-xl-4">
+        <a class="tq-level" href="{% url 'english:course' o.course.id %}">
+            <span class="tq-level-top">
+                <span class="tq-level-step"><b><i class="bi {{ o.course.icon }}"></i></b>Chuyên ngành</span>
+                {% if o.due %}<span class="tq-level-flag"><i class="bi bi-arrow-repeat me-1"></i>{{ o.due }} từ đến hạn</span>{% endif %}
+            </span>
+            <span class="tq-level-band">{{ o.course.short }}</span>
+            <span class="tq-level-name">{{ o.course.title_vi }}</span>
+            <span class="tq-level-meta">{{ o.unit_count }} bài · {{ o.words }} thuật ngữ · {{ o.course.title }}</span>
+            <span class="tq-progress-bar"><span style="width: {{ o.percent|css_pct }}%"></span></span>
+            <span class="tq-level-foot">
+                <span>Xong {{ o.done }}/{{ o.unit_count }} bài · đã học {{ o.learned }}/{{ o.words }} từ</span>
+                <span class="tq-level-go">{% if o.started %}Học tiếp{% else %}Bắt đầu{% endif %} <i class="bi bi-arrow-right"></i></span>
+            </span>
+        </a>
+    </div>
+    {% endfor %}
+</div>

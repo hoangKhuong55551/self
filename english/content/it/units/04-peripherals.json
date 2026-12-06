@@ -1,0 +1,84 @@
+{
+  "id": "it-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "Peripherals",
+  "title_vi": "Thiết bị ngoại vi",
+  "summary": "Máy in, máy quét, webcam, thẻ nhớ… là những thiết bị nối thêm vào máy tính. Bài này học tên và đặc điểm của các thiết bị ngoại vi, đồng thời luyện cách so sánh và nêu điểm giống, điểm khác giữa chúng.",
+  "words": [
+    {"w": "peripheral", "pos": "n", "ipa": "/pəˈrɪfərəl/", "vi": "thiết bị ngoại vi", "ex": "A printer is the most common peripheral in a small office.", "ex_vi": "Máy in là thiết bị ngoại vi phổ biến nhất trong một văn phòng nhỏ."},
+    {"w": "input device", "pos": "n", "ipa": "/ˈɪnpʊt dɪˌvaɪs/", "vi": "thiết bị nhập", "ex": "A microphone is an input device for recording your voice.", "ex_vi": "Micro là một thiết bị nhập dùng để thu giọng nói của bạn."},
+    {"w": "output device", "pos": "n", "ipa": "/ˈaʊtpʊt dɪˌvaɪs/", "vi": "thiết bị xuất", "ex": "Speakers are an output device that most laptops already have.", "ex_vi": "Loa là một thiết bị xuất mà hầu hết laptop đều có sẵn."},
+    {"w": "keyboard", "pos": "n", "ipa": "/ˈkiːbɔːd/", "vi": "bàn phím", "ex": "He spilt coffee on the keyboard and three keys stopped working.", "ex_vi": "Anh ấy làm đổ cà phê lên bàn phím và ba phím không còn dùng được."},
+    {"w": "scanner", "pos": "n", "ipa": "/ˈskænə/", "vi": "máy quét", "ex": "Put the document face down on the glass of the scanner.", "ex_vi": "Hãy đặt úp tài liệu lên mặt kính của máy quét."},
+    {"w": "webcam", "pos": "n", "ipa": "/ˈwebkæm/", "vi": "webcam, camera máy tính", "ex": "Please turn on your webcam at the start of the meeting.", "ex_vi": "Vui lòng bật webcam khi cuộc họp bắt đầu."},
+    {"w": "digital camera", "pos": "n", "ipa": "/ˌdɪdʒɪtl ˈkæmərə/", "vi": "máy ảnh kỹ thuật số", "ex": "She photographs the products with a digital camera for the online shop.", "ex_vi": "Cô ấy chụp sản phẩm bằng máy ảnh kỹ thuật số cho cửa hàng trực tuyến."},
+    {"w": "memory card", "pos": "n", "ipa": "/ˈmeməri kɑːd/", "vi": "thẻ nhớ", "ex": "The memory card was full after two days of the trip.", "ex_vi": "Thẻ nhớ đã đầy sau hai ngày của chuyến đi."},
+    {"w": "flash drive", "pos": "n", "ipa": "/ˈflæʃ draɪv/", "vi": "ổ USB (ổ flash)", "ex": "I carry my presentation on a flash drive in case the network fails.", "ex_vi": "Tôi mang bài thuyết trình trong một ổ USB phòng khi mạng gặp sự cố."},
+    {"w": "inkjet printer", "pos": "n", "ipa": "/ˈɪŋkdʒet ˌprɪntə/", "vi": "máy in phun", "ex": "An inkjet printer is a good choice for printing colour photos at home.", "ex_vi": "Máy in phun là lựa chọn tốt để in ảnh màu ở nhà."},
+    {"w": "laser printer", "pos": "n", "ipa": "/ˈleɪzə ˌprɪntə/", "vi": "máy in laser", "ex": "The office laser printer produces forty pages a minute.", "ex_vi": "Máy in laser của văn phòng in được bốn mươi trang mỗi phút."},
+    {"w": "toner", "pos": "n", "ipa": "/ˈtəʊnə/", "vi": "mực bột (mực in laser)", "ex": "The pages look pale because the toner is nearly finished.", "ex_vi": "Các trang in bị nhạt vì mực bột sắp hết."},
+    {"w": "cartridge", "pos": "n", "ipa": "/ˈkɑːtrɪdʒ/", "vi": "hộp mực", "ex": "You need to replace the black cartridge before printing the report.", "ex_vi": "Bạn cần thay hộp mực đen trước khi in bản báo cáo."},
+    {"w": "resolution", "pos": "n", "ipa": "/ˌrezəˈluːʃn/", "vi": "độ phân giải", "ex": "Small text is easier to read on a screen with a high resolution.", "ex_vi": "Chữ nhỏ dễ đọc hơn trên màn hình có độ phân giải cao."},
+    {"w": "pixel", "pos": "n", "ipa": "/ˈpɪksl/", "vi": "điểm ảnh", "ex": "One dead pixel in the middle of the screen is very annoying.", "ex_vi": "Một điểm ảnh chết ngay giữa màn hình gây khó chịu vô cùng."},
+    {"w": "monitor", "pos": "n", "ipa": "/ˈmɒnɪtə/", "vi": "màn hình máy tính", "ex": "Designers often work with a second monitor beside the laptop.", "ex_vi": "Các nhà thiết kế thường làm việc với một màn hình thứ hai đặt cạnh laptop."},
+    {"w": "touchscreen", "pos": "n", "ipa": "/ˈtʌtʃskriːn/", "vi": "màn hình cảm ứng", "ex": "Customers order their food on a touchscreen near the entrance.", "ex_vi": "Khách gọi món trên một màn hình cảm ứng đặt gần lối vào."},
+    {"w": "capacity", "pos": "n", "ipa": "/kəˈpæsəti/", "vi": "dung lượng", "ex": "This external drive has a capacity of two terabytes.", "ex_vi": "Ổ gắn ngoài này có dung lượng hai terabyte."}
+  ],
+  "focus": {
+    "title": "So sánh và đối chiếu",
+    "summary": "Khi chọn thiết bị, ta luôn phải so sánh: cái nào nhanh hơn, rẻ hơn, giống nhau ở đâu và khác nhau ở đâu; bài này gom các mẫu câu để làm việc đó.",
+    "sections": [
+      {"heading": "So sánh hơn, so sánh nhất, so sánh bằng", "body": [
+        {"t": "table", "head": ["Loại tính từ", "So sánh hơn", "So sánh nhất"], "rows": [
+          ["Ngắn (1 âm tiết): fast, cheap", "fast**er** than", "the fast**est**"],
+          ["Tận cùng -y: easy, noisy", "eas**ier** than", "the eas**iest**"],
+          ["Dài: expensive, portable", "**more** expensive than", "**the most** expensive"],
+          ["Bất quy tắc: good, bad", "**better / worse** than", "**the best / the worst**"]
+        ]},
+        {"t": "formula", "text": "(not) as + adj + as"},
+        {"t": "example", "en": "A laser printer is **faster than** an inkjet printer.", "vi": "Máy in laser nhanh hơn máy in phun."},
+        {"t": "example", "en": "A webcam is **not as sharp as** a digital camera.", "vi": "Webcam không nét bằng máy ảnh kỹ thuật số."},
+        {"t": "tip", "text": "Muốn nhấn mạnh mức độ, thêm **much, far, a lot** (nhiều) hoặc **slightly, a little** (một chút) trước so sánh hơn: *much faster, slightly more expensive*."}
+      ]},
+      {"heading": "Nêu điểm khác nhau", "body": [
+        {"t": "table", "head": ["Từ nối", "Đi với", "Ví dụ"], "rows": [
+          ["but", "mệnh đề", "Inkjets are cheap, **but** the ink is expensive."],
+          ["whereas / while", "mệnh đề", "A scanner is an input device, **whereas** a printer is an output device."],
+          ["however", "câu mới, sau dấu chấm", "The camera is small. **However**, its battery is weak."],
+          ["unlike", "danh từ", "**Unlike** a hard disk, a flash drive has no moving parts."],
+          ["in contrast to / compared with", "danh từ", "**Compared with** tape, a disk is much faster."]
+        ]},
+        {"t": "warn", "text": "**Unlike** là giới từ nên theo sau là danh từ, không phải mệnh đề. Sai: *Unlike a scanner takes up space, …* Đúng: **Whereas** a scanner takes up space, …"}
+      ]},
+      {"heading": "Nêu điểm giống nhau", "body": [
+        {"t": "list", "items": ["**Both** A **and** B + động từ số nhiều: **Both** scanners **and** webcams are input devices.", "**Like** + danh từ: **Like** a mouse, a touchpad moves the pointer.", "A is **similar to** B / A is **the same as** B: The price is **the same as** last year.", "**Neither** A **nor** B: **Neither** the keyboard **nor** the mouse needs a cable."]},
+        {"t": "example", "en": "**Both** memory cards **and** flash drives store data without power.", "vi": "Cả thẻ nhớ lẫn ổ USB đều lưu dữ liệu mà không cần nguồn điện."},
+        {"t": "warn", "text": "Không dùng *more* cùng với đuôi *-er*. Sai: *more quieter, more cheaper*. Đúng: **quieter, cheaper**."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "A laser printer is usually ___ than an inkjet printer.", "options": ["more fast", "fastest", "as fast", "faster"], "answer": 3, "explain": "Có **than** nên cần so sánh hơn; *fast* là tính từ ngắn → **faster**. *more fast* sai dạng, *fastest* là so sánh nhất, *as fast* phải đi với *as*."},
+      {"type": "mcq", "q": "Inkjet printers are cheap to buy, ___ their cartridges are expensive.", "options": ["unlike", "but", "both", "than"], "answer": 1, "explain": "Hai mệnh đề trái ngược nhau được nối bằng **but**. *unlike* chỉ đi với danh từ; *both* và *than* không nối hai mệnh đề đối lập."},
+      {"type": "mcq", "q": "___ a mouse, a touchscreen needs no extra desk space.", "options": ["Whereas", "However", "Unlike", "Both"], "answer": 2, "explain": "Sau chỗ trống là danh từ *a mouse* (không phải mệnh đề) nên dùng giới từ **Unlike**. *Whereas* cần một mệnh đề; *However* đứng đầu câu độc lập."},
+      {"type": "mcq", "q": "This monitor has ___ resolution of all the models in the shop.", "options": ["the highest", "higher", "the most high", "as high"], "answer": 0, "explain": "**of all the models** cho biết đây là so sánh nhất; *high* là tính từ ngắn → **the highest**."},
+      {"type": "fill", "q": "A flash drive is ___ (portable) than an external hard disk.", "answers": ["more portable"], "explain": "*portable* là tính từ dài nên so sánh hơn dùng **more**: more portable than."},
+      {"type": "fill", "q": "A memory card is not as ___ (expensive) as it was ten years ago.", "answers": ["expensive"], "explain": "Trong mẫu **as … as**, tính từ giữ nguyên dạng gốc: as **expensive** as."},
+      {"type": "fill", "q": "___ scanners and webcams are input devices. (một từ)", "answers": ["Both"], "explain": "Nêu điểm giống của hai thứ: **Both** A **and** B + động từ số nhiều."},
+      {"type": "error", "parts": ["The new keyboard", "is more quieter", "than", "the old one."], "answer": 1, "fix": "is quieter", "explain": "*quieter* đã là so sánh hơn, không thêm **more** nữa."},
+      {"type": "error", "parts": ["A webcam is small,", "unlike", "a scanner takes up", "a lot of space."], "answer": 1, "fix": "whereas", "explain": "Phía sau là một mệnh đề (*a scanner takes up…*) nên phải dùng liên từ **whereas** (hoặc *while, but*); *unlike* chỉ đi với danh từ."},
+      {"type": "order", "words": ["it", "is", "much", "lighter", "than", "my", "old", "monitor"], "answers": ["It is much lighter than my old monitor."], "explain": "**much** đứng trước so sánh hơn để nhấn mạnh: much lighter **than** + danh từ."}
+    ]
+  },
+  "reading": {
+    "title": "The cheapest printer is not always the cheapest",
+    "text": "Ms Ngan runs Binh Minh Accounting, an office of three people, and last month her old printer finally stopped working. Choosing a new peripheral sounded easy. In fact it took her a week, because the cheapest machine in the shop was not the cheapest one to own.\n\nShe began by comparing the two main types. An inkjet printer sprays tiny drops of liquid ink onto the paper. It is small, quiet and cheap to buy, and it prints colour photographs at a very high resolution. A laser printer works differently: it uses a laser beam and a dry powder called toner. It costs more than an inkjet, but it is much faster, and the text it produces is sharper and does not smudge when it gets wet.\n\nThe real difference appeared when she looked at running costs. An ink cartridge for the model she liked printed about 200 pages, whereas a toner cartridge for the laser printer lasted for around 2,500. Although the toner was three times as expensive, each page cost far less. Her office prints about 1,500 pages of invoices and reports every month, almost all of them in black and white.\n\nThere was one more thing to think about. The office also needed a scanner, because clients often bring paper receipts. A separate scanner would give better results, but it would take up more desk space. A multifunction laser printer could print, scan and copy, and it could even save scanned pages directly to a flash drive.\n\nIn the end Ms Ngan bought the multifunction laser model. It was the most expensive of the three machines she had considered. However, she worked out that it would pay for itself in less than a year.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to repair an old printer.", "Why accountants no longer print documents.", "How a small office compared printers and made a choice.", "The history of laser printing."], "answer": 2, "tag": "gist", "explain": "Bài kể cô Ngân so sánh máy in phun với máy in laser, tính chi phí vận hành, cân nhắc máy quét rồi quyết định mua; không nói về sửa máy hay lịch sử."},
+      {"type": "mcq", "q": "Which advantage of the inkjet printer is mentioned?", "options": ["It prints colour photographs at a very high resolution.", "Its text does not smudge when wet.", "It is much faster than a laser printer.", "Its cartridges last for 2,500 pages."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: it prints colour photographs at a very high resolution. Không lem và nhanh hơn là ưu điểm của máy in laser."},
+      {"type": "mcq", "q": "About how many pages did one toner cartridge print?", "options": ["200", "1,500", "3,000", "2,500"], "answer": 3, "tag": "detail", "explain": "Đoạn 3: a toner cartridge for the laser printer lasted for around 2,500. Con số 200 là của hộp mực phun, 1,500 là số trang văn phòng in mỗi tháng."},
+      {"type": "mcq", "q": "Why did the office need a scanner?", "options": ["The old scanner was too slow.", "Clients often bring paper receipts.", "Ms Ngan wanted to scan photographs.", "The tax office asked for one."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: The office also needed a scanner, because clients often bring paper receipts."},
+      {"type": "mcq", "q": "In the last sentence, \"pay for itself\" means that the printer would", "options": ["save enough money to cover its own price.", "be paid for by the clients.", "need no cartridges for a year.", "become cheaper in the shop."], "answer": 0, "tag": "vocabulary", "explain": "*pay for itself* nghĩa là số tiền tiết kiệm được (ở đây nhờ chi phí mỗi trang thấp) đủ bù lại giá mua, dù đây là máy đắt nhất trong ba máy."}
+    ]
+  }
+}

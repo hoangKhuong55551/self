@@ -1,0 +1,82 @@
+{
+  "id": "it-13",
+  "order": 13,
+  "kind": "unit",
+  "title": "The World Wide Web",
+  "title_vi": "World Wide Web",
+  "summary": "Từ lúc bạn nhấp một liên kết đến lúc trang hiện ra, trình duyệt, máy chủ DNS và máy chủ web đã trao đổi với nhau qua nhiều bước. Bài này học thuật ngữ về Web và cách dùng mệnh đề thời gian (when, once, after, before, until, as) để mô tả một quá trình.",
+  "words": [
+    {"w": "browser", "pos": "n", "ipa": "/ˈbraʊzə/", "vi": "trình duyệt", "ex": "Type the address into your browser and press Enter.", "ex_vi": "Hãy gõ địa chỉ vào trình duyệt rồi nhấn Enter."},
+    {"w": "URL", "pos": "n", "ipa": "/ˌjuː ɑːr ˈel/", "vi": "địa chỉ web (URL)", "ex": "Copy the URL and send it to me so I can read the article.", "ex_vi": "Hãy sao chép URL và gửi cho tôi để tôi đọc bài viết."},
+    {"w": "hyperlink", "pos": "n", "ipa": "/ˈhaɪpəlɪŋk/", "vi": "siêu liên kết", "ex": "Click the hyperlink at the bottom to go to the next chapter.", "ex_vi": "Hãy nhấp siêu liên kết ở cuối để sang chương tiếp theo."},
+    {"w": "webpage", "pos": "n", "ipa": "/ˈwebpeɪdʒ/", "vi": "trang web (một trang đơn lẻ)", "ex": "The webpage took ten seconds to load on my phone.", "ex_vi": "Trang web mất mười giây để tải trên điện thoại của tôi."},
+    {"w": "home page", "pos": "n", "ipa": "/ˈhəʊm peɪdʒ/", "vi": "trang chủ", "ex": "The company's home page shows its latest products.", "ex_vi": "Trang chủ của công ty giới thiệu các sản phẩm mới nhất."},
+    {"w": "domain name", "pos": "n", "ipa": "/dəˈmeɪn neɪm/", "vi": "tên miền", "ex": "They registered a short domain name that customers can remember easily.", "ex_vi": "Họ đăng ký một tên miền ngắn mà khách hàng dễ nhớ."},
+    {"w": "DNS", "pos": "n", "ipa": "/ˌdiː en ˈes/", "vi": "hệ thống tên miền (DNS)", "ex": "DNS turns the name you type into a numerical address.", "ex_vi": "DNS chuyển cái tên bạn gõ thành một địa chỉ dạng số."},
+    {"w": "IP address", "pos": "n", "ipa": "/ˌaɪ ˈpiː əˌdres/", "vi": "địa chỉ IP", "ex": "Every device on the Internet needs its own IP address.", "ex_vi": "Mỗi thiết bị trên Internet cần có địa chỉ IP riêng."},
+    {"w": "web server", "pos": "n", "ipa": "/ˈweb ˌsɜːvə/", "vi": "máy chủ web", "ex": "The web server sends the page back to the visitor's computer.", "ex_vi": "Máy chủ web gửi trang về máy tính của người truy cập."},
+    {"w": "HTTP", "pos": "n", "ipa": "/ˌeɪtʃ tiː tiː ˈpiː/", "vi": "giao thức truyền siêu văn bản (HTTP)", "ex": "Web clients and servers talk to each other using HTTP.", "ex_vi": "Máy khách và máy chủ web trao đổi với nhau bằng HTTP."},
+    {"w": "HTML", "pos": "n", "ipa": "/ˌeɪtʃ tiː em ˈel/", "vi": "ngôn ngữ đánh dấu siêu văn bản (HTML)", "ex": "She wrote the page in HTML and added a few photographs.", "ex_vi": "Cô ấy viết trang bằng HTML và thêm vài tấm ảnh."},
+    {"w": "search engine", "pos": "n", "ipa": "/ˈsɜːtʃ ˌendʒɪn/", "vi": "công cụ tìm kiếm", "ex": "A search engine found the manual in less than a second.", "ex_vi": "Một công cụ tìm kiếm đã tìm ra cuốn hướng dẫn trong chưa đầy một giây."},
+    {"w": "bookmark", "pos": "n", "ipa": "/ˈbʊkmɑːk/", "vi": "dấu trang", "ex": "Save a bookmark for the pages you visit every day.", "ex_vi": "Hãy lưu dấu trang cho những trang bạn vào hằng ngày."},
+    {"w": "packet", "pos": "n", "ipa": "/ˈpækɪt/", "vi": "gói tin", "ex": "Each packet may travel to the destination by a different route.", "ex_vi": "Mỗi gói tin có thể đi tới đích theo một tuyến khác nhau."},
+    {"w": "cookie", "pos": "n", "ipa": "/ˈkʊki/", "vi": "cookie (tệp nhỏ trang web lưu trên trình duyệt)", "ex": "A cookie lets the shop remember what is in your basket.", "ex_vi": "Cookie giúp cửa hàng nhớ trong giỏ hàng của bạn có gì."},
+    {"w": "plug-in", "pos": "n", "ipa": "/ˈplʌɡ ɪn/", "vi": "phần bổ trợ (plug-in)", "ex": "This old plug-in is no longer supported by modern browsers.", "ex_vi": "Phần bổ trợ cũ này không còn được các trình duyệt hiện đại hỗ trợ."},
+    {"w": "navigate", "pos": "v", "ipa": "/ˈnævɪɡeɪt/", "vi": "điều hướng, di chuyển (giữa các trang)", "ex": "The menu makes it easy to navigate around the site.", "ex_vi": "Menu giúp việc di chuyển quanh trang trở nên dễ dàng."},
+    {"w": "top-level domain", "pos": "n", "ipa": "/ˌtɒp levl dəˈmeɪn/", "vi": "tên miền cấp cao nhất", "ex": "The top-level domain .vn shows that the site is registered in Vietnam.", "ex_vi": "Tên miền cấp cao nhất .vn cho thấy trang được đăng ký tại Việt Nam."}
+  ],
+  "focus": {
+    "title": "Mệnh đề thời gian",
+    "summary": "Để mô tả các bước của một quá trình theo đúng thứ tự, ta nối các hành động bằng when, once, after, before, until và as; trong mệnh đề thời gian nói về tương lai không dùng will.",
+    "sections": [
+      {"heading": "Mỗi liên từ nói một quan hệ thời gian", "body": [
+        {"t": "table", "head": ["Liên từ", "Ý nghĩa", "Ví dụ"], "rows": [
+          ["when", "khi (việc này xảy ra thì việc kia xảy ra ngay)", "**When** you click a link, the browser sends a request."],
+          ["once", "ngay sau khi, một khi (việc 1 phải xong đã)", "**Once** the page has loaded, you can scroll down."],
+          ["after", "sau khi", "**After** the server finds the page, it sends it back."],
+          ["before", "trước khi", "Check the URL **before** you enter your password."],
+          ["until", "cho đến khi (việc 1 kéo dài tới lúc việc 2 xảy ra)", "The icon keeps turning **until** the page appears."],
+          ["as", "trong lúc, đồng thời với", "**As** the file downloads, a bar shows the progress."]
+        ]},
+        {"t": "tip", "text": "Mệnh đề thời gian đứng **trước** thì có dấu phẩy, đứng **sau** thì không: *The browser sends a request when you click a link.*"}
+      ]},
+      {"heading": "Thì của động từ trong mệnh đề thời gian", "body": [
+        {"t": "formula", "text": "When / Once / After / Before / Until + S + V (hiện tại đơn hoặc hiện tại hoàn thành), S + will + V / V(s/es)"},
+        {"t": "p", "text": "Dù nói về tương lai, **mệnh đề thời gian không dùng will**; chỉ mệnh đề chính mới dùng. Khi mô tả một quá trình luôn diễn ra như vậy, cả hai vế đều ở hiện tại đơn."},
+        {"t": "example", "en": "I'll send you the link when I **get** home.", "vi": "Tôi sẽ gửi bạn đường liên kết khi tôi về đến nhà."},
+        {"t": "example", "en": "Once the DNS server **finds** the IP address, the request **is sent** on.", "vi": "Một khi máy chủ DNS tìm ra địa chỉ IP, yêu cầu được gửi đi tiếp."},
+        {"t": "warn", "text": "Sai: *when I will get home*, *until the download will finish*. Đúng: when I **get** home, until the download **finishes**."},
+        {"t": "p", "text": "Dùng **hiện tại hoàn thành** sau *once, after, when, until* để nhấn mạnh việc thứ nhất phải **hoàn tất** rồi việc thứ hai mới xảy ra: *Don't close the window until the download **has finished**.*"}
+      ]},
+      {"heading": "Rút gọn với before / after + V-ing", "body": [
+        {"t": "p", "text": "Khi hai vế **cùng chủ ngữ**, sau *before* và *after* có thể dùng thẳng **V-ing** thay cho cả mệnh đề."},
+        {"t": "example", "en": "**Before entering** your card number, check that the address begins with https.", "vi": "Trước khi nhập số thẻ, hãy kiểm tra xem địa chỉ có bắt đầu bằng https không."},
+        {"t": "example", "en": "**After receiving** the packets, the computer puts them in order.", "vi": "Sau khi nhận các gói tin, máy tính sắp xếp chúng theo thứ tự."},
+        {"t": "list", "items": ["**until** thường đi với vế chính phủ định hoặc chỉ sự chờ đợi: *wait until…, not… until…*", "**as** chỉ hai việc diễn ra song song; đừng nhầm với *as* nghĩa là *vì*", "**once** không cần thêm *after*: nói *once it has loaded*, không nói *once after it has loaded*"]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The browser displays the page ___ it has received all the packets.", "options": ["until", "once", "unless", "as if"], "answer": 1, "explain": "Nhận đủ gói tin xong rồi mới hiển thị → **once** (ngay sau khi, một khi). *until* nghĩa là hiển thị cho tới lúc nhận đủ; *unless* (trừ khi) và *as if* (như thể) sai nghĩa."},
+      {"type": "mcq", "q": "When you ___ a URL, the browser contacts a DNS server.", "options": ["will enter", "entered", "enter", "are going to enter"], "answer": 2, "explain": "Mô tả quá trình luôn diễn ra nên vế chính ở hiện tại đơn (*contacts*), và mệnh đề thời gian với **when** cũng dùng hiện tại đơn: **enter**. Không dùng *will* hay *be going to* sau when."},
+      {"type": "mcq", "q": "The page won't appear ___ the server responds.", "options": ["until", "as", "once", "after"], "answer": 0, "explain": "Vế chính phủ định + **until**: trang sẽ không hiện ra **cho đến khi** máy chủ phản hồi. *once* và *after* sẽ thành nghĩa: máy chủ phản hồi rồi thì trang không hiện – ngược logic."},
+      {"type": "mcq", "q": "___ the page loads, a progress bar moves across the screen.", "options": ["Until", "Unless", "Although", "As"], "answer": 3, "explain": "Hai việc diễn ra song song (trang đang tải, thanh tiến trình đang chạy) → **As** (trong lúc). *Until*, *Unless*, *Although* không diễn tả sự đồng thời."},
+      {"type": "fill", "q": "After the server ___ (find) the page, it sends it back to your browser.", "answers": ["finds", "has found"], "explain": "Mệnh đề thời gian với **after** dùng hiện tại đơn (*finds*) hoặc hiện tại hoàn thành (*has found*) để nhấn mạnh việc đã xong; không dùng *will find*."},
+      {"type": "fill", "q": "I'll send you the link when I ___ (get) home.", "answers": ["get"], "explain": "Nói về tương lai nhưng sau **when** dùng hiện tại đơn: when I **get** home. *will* chỉ nằm ở vế chính (I'll send)."},
+      {"type": "fill", "q": "Check the URL before ___ (enter) your password.", "answers": ["entering", "you enter"], "explain": "Hai vế cùng chủ ngữ (you) nên sau **before** dùng V-ing: before **entering**. Viết đầy đủ *before you enter* cũng đúng."},
+      {"type": "error", "parts": ["Once the DNS server", "will find", "the IP address,", "the request is sent on."], "answer": 1, "fix": "finds", "explain": "Mệnh đề thời gian với **once** không dùng *will*: Once the DNS server **finds** (hoặc *has found*) the IP address, …"},
+      {"type": "error", "parts": ["The packets travel separately", "and are put together again", "when they", "will reach your computer."], "answer": 3, "fix": "reach your computer.", "explain": "Sau **when** dùng hiện tại đơn, không dùng *will*: when they **reach** your computer."},
+      {"type": "order", "words": ["wait", "until", "the", "page", "has", "loaded", "completely"], "answers": ["Wait until the page has loaded completely."], "explain": "**Wait until + mệnh đề**: hãy chờ cho đến khi…; hiện tại hoàn thành *has loaded* nhấn mạnh việc tải phải xong hẳn."}
+    ]
+  },
+  "reading": {
+    "title": "One second of hidden work",
+    "text": "Lan wants to buy a train ticket, so she opens her browser and clicks a hyperlink to the railway's site. The page appears in about a second. In that second, a surprising amount of work is done.\n\nThe link contains a URL, the address of the page. People prefer names, but computers on the Internet find each other by numbers. The browser therefore first asks a DNS server, which works like a telephone directory: it looks up the domain name and returns the matching IP address. Lan's computer keeps this answer for a while, so the next visit will be slightly faster.\n\nOnce the browser knows the address, it sends a request to the railway's web server using HTTP, or more often today its secure version, HTTPS. The request does not travel as one piece. It is divided into small packets, and each packet is passed from router to router until it reaches its destination. The server's reply comes back in the same way, and the packets are put in the right order again when they arrive.\n\nWhat arrives is not a picture of the page but a set of instructions written in HTML, together with separate files for the style, the images and the scripts. As the browser reads the instructions, it requests these other files and builds the page on the screen. This is why text often appears before the photographs.\n\nFinally, the server may ask the browser to store a cookie. Thanks to this small file, the site remembers that Lan has already chosen a seat when she moves to the payment page. Before she pays, Lan checks one last thing: the address must begin with https and show the railway's real domain name.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to buy a train ticket cheaply online.", "Why some websites are faster than others.", "The steps that take place between clicking a link and seeing a webpage.", "The history of the World Wide Web."], "answer": 2, "tag": "gist", "explain": "Đoạn 1 nói trong một giây đó có rất nhiều việc diễn ra; các đoạn sau lần lượt kể từng bước: tra DNS, gửi yêu cầu, nhận HTML, dựng trang, lưu cookie."},
+      {"type": "mcq", "q": "What does the DNS server do?", "options": ["It finds the IP address that matches a domain name.", "It stores a copy of every webpage.", "It checks that the site is secure.", "It divides the request into packets."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: it looks up the domain name and returns the matching IP address."},
+      {"type": "mcq", "q": "How does the request travel to the web server?", "options": ["As one large file sent directly to the server.", "Through the DNS server.", "As a picture of the page.", "In small packets passed from router to router."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: It is divided into small packets, and each packet is passed from router to router until it reaches its destination."},
+      {"type": "mcq", "q": "Why does text often appear before the photographs?", "options": ["Because photographs are sent by a different company.", "Because the images are separate files that the browser requests while reading the HTML.", "Because the cookie must be stored first.", "Because the browser reads the page from the bottom."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: ảnh nằm trong các tệp riêng; trình duyệt đọc chỉ dẫn HTML rồi mới yêu cầu các tệp đó (it requests these other files), nên chữ hiện trước."},
+      {"type": "mcq", "q": "Why does Lan check the address before she pays?", "options": ["To see how fast the connection is.", "To find out which seat she has chosen.", "To delete the cookie from her browser.", "To make sure she is on the railway's real, secure site."], "answer": 3, "tag": "inference", "explain": "Câu cuối: địa chỉ phải bắt đầu bằng https và hiện đúng tên miền thật của hãng đường sắt – tức là cô muốn chắc mình đang ở trang thật và kết nối an toàn trước khi nhập thông tin thanh toán."}
+    ]
+  }
+}

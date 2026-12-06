@@ -1,0 +1,84 @@
+{
+  "id": "it-14",
+  "order": 14,
+  "kind": "unit",
+  "title": "Websites",
+  "title_vi": "Trang web",
+  "summary": "Một website tốt phải dễ tìm đường, dễ dùng, chính xác và chạy được trên mọi thiết bị. Bài này học các từ dùng để mô tả, đánh giá một website và luyện cách đưa ra lời khuyên bằng should, ought to, had better, I recommend, It's a good idea to.",
+  "words": [
+    {"w": "navigation", "pos": "n", "ipa": "/ˌnævɪˈɡeɪʃn/", "vi": "điều hướng (trong website)", "ex": "Clear navigation helps people find the right page in seconds.", "ex_vi": "Điều hướng rõ ràng giúp mọi người tìm đúng trang chỉ trong vài giây."},
+    {"w": "landing page", "pos": "n", "ipa": "/ˈlændɪŋ peɪdʒ/", "vi": "trang đích", "ex": "The advert sends visitors to a landing page with a single clear offer.", "ex_vi": "Quảng cáo đưa người xem tới một trang đích chỉ có một ưu đãi rõ ràng."},
+    {"w": "site map", "pos": "n", "ipa": "/ˈsaɪt mæp/", "vi": "sơ đồ trang web", "ex": "A site map lists every section of a large website.", "ex_vi": "Sơ đồ trang web liệt kê mọi mục của một website lớn."},
+    {"w": "navigation bar", "pos": "n", "ipa": "/ˌnævɪˈɡeɪʃn bɑː/", "vi": "thanh điều hướng", "ex": "The navigation bar stays at the top of every page.", "ex_vi": "Thanh điều hướng luôn nằm ở đầu mỗi trang."},
+    {"w": "text link", "pos": "n", "ipa": "/ˈtekst lɪŋk/", "vi": "liên kết dạng chữ", "ex": "A text link loads faster than a button made from an image.", "ex_vi": "Liên kết dạng chữ tải nhanh hơn một nút làm bằng hình ảnh."},
+    {"w": "broken link", "pos": "n", "ipa": "/ˌbrəʊkən ˈlɪŋk/", "vi": "liên kết hỏng", "ex": "A broken link sends the visitor to an error page.", "ex_vi": "Liên kết hỏng đưa người xem tới một trang báo lỗi."},
+    {"w": "frame", "pos": "n", "ipa": "/freɪm/", "vi": "khung (chia trang web)", "ex": "Older sites used a frame on the left for the menu.", "ex_vi": "Các trang web cũ dùng một khung bên trái để đặt trình đơn."},
+    {"w": "breadcrumb", "pos": "n", "ipa": "/ˈbredkrʌm/", "vi": "đường dẫn phân cấp (breadcrumb)", "ex": "A breadcrumb above the title shows which section you are in.", "ex_vi": "Đường dẫn breadcrumb phía trên tiêu đề cho biết bạn đang ở mục nào."},
+    {"w": "layout", "pos": "n", "ipa": "/ˈleɪaʊt/", "vi": "bố cục", "ex": "The designer changed the layout to make the text easier to read.", "ex_vi": "Nhà thiết kế đã đổi bố cục để phần chữ dễ đọc hơn."},
+    {"w": "graphic", "pos": "n", "ipa": "/ˈɡræfɪk/", "vi": "hình ảnh đồ hoạ", "ex": "Too many large graphics make a page slow to open.", "ex_vi": "Quá nhiều hình đồ hoạ lớn làm trang mở chậm."},
+    {"w": "banner", "pos": "n", "ipa": "/ˈbænə/", "vi": "băng quảng cáo, banner", "ex": "The banner at the top advertises the summer sale.", "ex_vi": "Banner ở đầu trang quảng cáo đợt giảm giá mùa hè."},
+    {"w": "content", "pos": "n", "ipa": "/ˈkɒntent/", "vi": "nội dung", "ex": "Good content is the main reason people return to a site.", "ex_vi": "Nội dung hay là lý do chính khiến mọi người quay lại một trang web."},
+    {"w": "visitor", "pos": "n", "ipa": "/ˈvɪzɪtə/", "vi": "người truy cập", "ex": "Each visitor spends about two minutes on the site.", "ex_vi": "Mỗi người truy cập ở lại trang web khoảng hai phút."},
+    {"w": "search box", "pos": "n", "ipa": "/ˈsɜːtʃ bɒks/", "vi": "ô tìm kiếm", "ex": "Type the product name in the search box and press Enter.", "ex_vi": "Hãy gõ tên sản phẩm vào ô tìm kiếm rồi nhấn Enter."},
+    {"w": "accessibility", "pos": "n", "ipa": "/əkˌsesəˈbɪləti/", "vi": "khả năng tiếp cận (cho mọi người dùng)", "ex": "For better accessibility, add a text description to every image.", "ex_vi": "Để tăng khả năng tiếp cận, hãy thêm mô tả bằng chữ cho mọi hình ảnh."},
+    {"w": "compatibility", "pos": "n", "ipa": "/kəmˌpætəˈbɪləti/", "vi": "tính tương thích", "ex": "We tested the site's compatibility with four different browsers.", "ex_vi": "Chúng tôi đã kiểm tra tính tương thích của trang web với bốn trình duyệt khác nhau."},
+    {"w": "responsive", "pos": "adj", "ipa": "/rɪˈspɒnsɪv/", "vi": "tự co giãn theo màn hình (responsive)", "ex": "A responsive design looks right on both phones and laptops.", "ex_vi": "Thiết kế responsive hiển thị đẹp trên cả điện thoại lẫn máy tính xách tay."},
+    {"w": "usability", "pos": "n", "ipa": "/ˌjuːzəˈbɪləti/", "vi": "tính dễ sử dụng", "ex": "We improved usability by making the buttons larger.", "ex_vi": "Chúng tôi cải thiện tính dễ sử dụng bằng cách làm các nút to hơn."}
+  ],
+  "focus": {
+    "title": "Đưa ra lời khuyên",
+    "summary": "Khi góp ý về một website, người nói chọn should, ought to, câu mệnh lệnh, had better, I recommend hay It's a good idea to tuỳ theo mức độ mạnh nhẹ của lời khuyên, và thường nêu kèm lý do.",
+    "sections": [
+      {"heading": "should, ought to và câu mệnh lệnh", "body": [
+        {"t": "formula", "text": "S + should / ought to + V (nguyên mẫu)"},
+        {"t": "p", "text": "**should** là cách khuyên thông dụng nhất. **ought to** cùng nghĩa nhưng trang trọng hơn một chút; nhớ là sau *ought* phải có **to**. Phủ định: **shouldn't** + V."},
+        {"t": "example", "en": "Your menu **should be** in the same place on every page.", "vi": "Trình đơn của bạn nên nằm ở cùng một vị trí trên mọi trang."},
+        {"t": "example", "en": "You **ought to check** the site on a phone as well.", "vi": "Bạn cũng nên kiểm tra trang web trên điện thoại."},
+        {"t": "p", "text": "Trong hướng dẫn, người viết hay dùng **câu mệnh lệnh** cho gọn: *Use…*, *Don't use…*, *Avoid…*. Sau **avoid** là danh từ hoặc **V-ing**."},
+        {"t": "example", "en": "**Avoid using** long pieces of text on the home page.", "vi": "Tránh dùng những đoạn chữ dài trên trang chủ."},
+        {"t": "warn", "text": "Sau should không có *to*: sai *You should to test it.* Sau avoid không dùng *to V*: sai *Avoid to use frames.*"}
+      ]},
+      {"heading": "had better: lời khuyên gần với cảnh báo", "body": [
+        {"t": "formula", "text": "S + had better ('d better) + V   |   S + had better not + V"},
+        {"t": "p", "text": "Dùng **had better** khi nếu không làm theo thì sẽ có **hậu quả xấu**. Dù có chữ *had*, cấu trúc này nói về hiện tại hoặc tương lai, và theo sau là động từ nguyên mẫu **không to**."},
+        {"t": "example", "en": "You**'d better renew** the domain today, or the site will go offline.", "vi": "Bạn nên gia hạn tên miền ngay hôm nay, nếu không trang web sẽ ngừng hoạt động.", "note": "có hậu quả rõ ràng"},
+        {"t": "example", "en": "We**'d better not delete** the old pages yet.", "vi": "Chúng ta chưa nên xoá các trang cũ vội.", "note": "not đứng sau better"},
+        {"t": "tip", "text": "Xếp theo độ mạnh tăng dần: *It's a good idea to…* → *should / ought to* → *had better*."}
+      ]},
+      {"heading": "I recommend, It's a good idea to và nêu lý do", "body": [
+        {"t": "table", "head": ["Cấu trúc", "Ví dụ"], "rows": [
+          ["I recommend + danh từ / V-ing", "I recommend **adding** a search box."],
+          ["I recommend (that) + S + V", "I recommend **that you add** a search box."],
+          ["It's a good idea to + V", "It's a good idea **to include** a site map."]
+        ]},
+        {"t": "p", "text": "Lời khuyên thuyết phục hơn khi có **lý do** đi kèm. Nối lý do bằng **to + V**, **so that**, **because**, hoặc **or / otherwise** (nếu không thì)."},
+        {"t": "example", "en": "It's a good idea to use text links **because they load quickly**.", "vi": "Nên dùng liên kết dạng chữ vì chúng tải nhanh."},
+        {"t": "example", "en": "You should keep pages short **so that visitors don't have to scroll**.", "vi": "Bạn nên giữ các trang ngắn để người xem không phải cuộn."},
+        {"t": "warn", "text": "Không nói *I recommend to use…* hay *I recommend you to use…* trong văn viết chuẩn; hãy dùng **I recommend using…** hoặc **I recommend that you use…**"}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Your home page ___ load in under three seconds.", "options": ["should to", "should", "ought", "had better to"], "answer": 1, "explain": "Sau **should** là động từ nguyên mẫu không to. *should to* và *had better to* thừa to, còn *ought* thì lại thiếu to (phải là ought to)."},
+      {"type": "mcq", "q": "Avoid ___ large images that slow the page down.", "options": ["to use", "use", "used", "using"], "answer": 3, "explain": "Sau **avoid** là V-ing: avoid using. Không dùng *to use* hay động từ nguyên mẫu sau avoid."},
+      {"type": "mcq", "q": "You ___ back up the site before you change the layout, or you may lose everything.", "options": ["had better", "had better to", "would better", "have better"], "answer": 0, "explain": "Có hậu quả xấu (*or you may lose everything*) nên dùng **had better** + V không to. *would better* và *have better* không tồn tại."},
+      {"type": "mcq", "q": "Which sentence gives the strongest advice, close to a warning?", "options": ["It's a good idea to renew your domain name.", "I recommend renewing your domain name.", "You'd better renew your domain name today.", "You could renew your domain name."], "answer": 2, "explain": "**You'd better** hàm ý sẽ có chuyện không hay nếu không làm, nên mạnh hơn *It's a good idea to*, *I recommend* và *You could* (chỉ là gợi ý)."},
+      {"type": "fill", "q": "You ___ (ought / check) every link before you publish the site.", "answers": ["ought to check"], "explain": "**ought** luôn đi với **to** + V nguyên mẫu: ought to check."},
+      {"type": "fill", "q": "It's a good idea ___ (include) a site map so that visitors can find pages quickly.", "answers": ["to include"], "explain": "Cấu trúc **It's a good idea + to V**: to include. Vế *so that…* nêu lý do cho lời khuyên."},
+      {"type": "fill", "q": "You'd better ___ (not / put) too many banners on one page.", "answers": ["not put"], "explain": "Phủ định của had better là **had better not + V**: 'd better not put. Không dùng *don't* hay *to*."},
+      {"type": "error", "parts": ["You should", "to keep", "the navigation bar", "in the same place."], "answer": 1, "fix": "keep", "explain": "Sau **should** là động từ nguyên mẫu không to: should keep."},
+      {"type": "error", "parts": ["I recommend", "to use", "a simple layout", "for mobile visitors."], "answer": 1, "fix": "using", "explain": "**recommend + V-ing**: I recommend using a simple layout. Không dùng *recommend to V*."},
+      {"type": "order", "words": ["should", "your", "be", "links", "easy", "to", "see"], "answers": ["Your links should be easy to see."], "explain": "Chủ ngữ *Your links* + **should + be** + tính từ: Your links should be easy to see."}
+    ]
+  },
+  "reading": {
+    "title": "A second opinion on the bakery's website",
+    "text": "When Thu showed her bakery's new website to her friend Karim, a web designer, she expected praise. Instead, he took out a notebook.\n\nHis first comment was about navigation. The home page had a beautiful photograph, but the menu was hidden behind a small icon in the corner, and it moved to a different place on every page. \"Visitors should never have to hunt for the menu,\" he said. \"Put a navigation bar at the top and keep it there.\" He also recommended adding a site map and a search box, because the bakery now sells more than eighty products.\n\nNext, he tested the site on his phone. The layout was not responsive: the text was tiny and the buttons were too close together. Since most of Thu's customers order from their phones during the lunch break, this was a serious problem. An animated banner made things worse. It needed a plug-in that many browsers no longer support, so some visitors saw only an empty grey box.\n\nKarim then clicked every link. Three of them were broken links that led to pages Thu had deleted months ago. The opening hours were also out of date. \"People forgive a plain design,\" he told her, \"but they don't forgive wrong information.\"\n\nThu spent the following weekend making changes. She replaced the banner with a simple graphic, moved the important content to the top of each page and asked two friends to try ordering a cake while she watched. Both finished in under a minute. A month later, online orders had risen by a third. The site looks less dramatic than before, but its usability is far better, and that is what brings visitors back.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main point of the text?", "options": ["Small businesses should pay professionals to build their websites.", "Photographs are the most important part of a home page.", "A site that is easy to use and accurate matters more than one that looks impressive.", "Most customers no longer order food from websites."], "answer": 2, "tag": "gist", "explain": "Cả bài kể việc sửa điều hướng, bố cục, liên kết và thông tin; câu kết nói trang trông kém ấn tượng hơn nhưng *its usability is far better, and that is what brings visitors back*."},
+      {"type": "mcq", "q": "What was wrong with the menu?", "options": ["It was hard to find and changed position from page to page.", "It listed more than eighty products.", "It needed a plug-in to open.", "It covered the photograph on the home page."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: the menu was hidden behind a small icon in the corner, and it moved to a different place on every page."},
+      {"type": "mcq", "q": "Why did some visitors see an empty grey box?", "options": ["The site map had been deleted.", "Their phones had very small screens.", "The opening hours were out of date.", "The banner depended on a plug-in their browsers did not support."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: banner cần *a plug-in that many browsers no longer support, so some visitors saw only an empty grey box*."},
+      {"type": "mcq", "q": "What did Karim discover when he clicked every link?", "options": ["All of the links opened slowly.", "Three links pointed to pages that no longer existed.", "Several links led to other bakeries.", "The links were difficult to read on a phone."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: Three of them were broken links that led to pages Thu had deleted months ago."},
+      {"type": "mcq", "q": "Why did Thu probably watch two friends order a cake?", "options": ["She wanted to sell them a cake at a lower price.", "She wanted to check that ordinary users could complete an order easily.", "She needed help replacing the banner.", "She wanted them to write new content for the site."], "answer": 1, "tag": "inference", "explain": "Cô ấy quan sát bạn bè đặt hàng sau khi sửa trang, và bài ghi *Both finished in under a minute*: mục đích là thử xem người dùng thật có thao tác dễ dàng không."}
+    ]
+  }
+}
