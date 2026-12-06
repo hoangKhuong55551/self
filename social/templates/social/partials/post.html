@@ -67,7 +67,7 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                 <button class="post-btn"><i class="bi bi-chat"></i> Bình luận</button>
             </form>
             {% if post.share_target %}
-            <button type="button" class="post-btn" data-share-toggle aria-expanded="false"><i class="bi bi-share"></i> Chia sẻ</button>
+            <button type="button" class="post-btn" data-fwd-toggle aria-expanded="false"><i class="bi bi-arrow-90deg-right"></i> Chia sẻ</button>
             {% endif %}
             <form method="post" action="{% url 'social:post_action' post.pk 'save' %}" class="js-post-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
@@ -76,23 +76,23 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
         </div>
 
         {% if post.share_target %}
-        <div class="post-share" hidden>
-            <form method="post" action="{% url 'social:post_action' post.pk 'share' %}" class="post-share-form">
+        <div class="post-fwd" hidden>
+            <form method="post" action="{% url 'social:post_action' post.pk 'share' %}" class="post-fwd-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-                <div class="post-share-title"><i class="bi bi-share-fill me-1"></i>Chia sẻ lên trang của tôi</div>
+                <div class="post-fwd-title"><i class="bi bi-arrow-90deg-right me-1"></i>Chia sẻ lên trang của tôi</div>
                 <textarea name="body" class="form-control form-control-sm mb-2" rows="2" maxlength="5000" placeholder="Nói gì đó về bài viết này (không bắt buộc)" aria-label="Lời dẫn khi chia sẻ"></textarea>
                 <div class="d-flex gap-2 justify-content-end align-items-center">
                     <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được lượt chia sẻ">
                         {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
                     </select>
-                    <button class="btn btn-sm btn-primary"><i class="bi bi-share-fill me-1"></i>Chia sẻ</button>
+                    <button class="btn btn-sm btn-primary"><i class="bi bi-arrow-90deg-right me-1"></i>Chia sẻ</button>
                 </div>
             </form>
-            <form method="post" action="{% url 'social:post_action' post.pk 'send' %}" class="post-share-form js-send-form">
+            <form method="post" action="{% url 'social:post_action' post.pk 'send' %}" class="post-fwd-form js-send-form">
                 {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-                <div class="post-share-title"><i class="bi bi-chat-dots-fill me-1"></i>Gửi qua tin nhắn</div>
+                <div class="post-fwd-title"><i class="bi bi-chat-dots-fill me-1"></i>Gửi qua tin nhắn</div>
                 <div class="d-flex gap-2 flex-wrap">
-                    <select name="to" class="form-select form-select-sm" style="flex: 1 1 11rem;" required aria-label="Gửi cho bạn bè hoặc nhóm" data-share-targets="{% url 'social:share_targets' %}">
+                    <select name="to" class="form-select form-select-sm" style="flex: 1 1 11rem;" required aria-label="Gửi cho bạn bè hoặc nhóm" data-fwd-targets="{% url 'social:share_targets' %}">
                         <option value="">Chọn bạn bè hoặc nhóm...</option>
                     </select>
                     <input type="text" name="body" class="form-control form-control-sm" style="flex: 2 1 12rem;" maxlength="500" placeholder="Lời nhắn (không bắt buộc)" aria-label="Lời nhắn kèm theo" autocomplete="off">

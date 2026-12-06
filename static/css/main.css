@@ -2914,7 +2914,7 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 
 .composer textarea { resize: vertical; border-radius: 1rem; }
 .composer-preview { display: flex; align-items: center; margin-top: 0.5rem; color: var(--text-muted); }
-.composer-preview[hidden], .post-share[hidden], .call-panel[hidden] { display: none; }
+.composer-preview[hidden], .post-fwd[hidden], .call-panel[hidden] { display: none; }
 
 .post-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
 .post-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin-bottom: 0.7rem; }
@@ -2968,10 +2968,10 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
   padding: 0.15rem 0.6rem; border-radius: 99px; font-size: 0.74rem; text-decoration: none;
   color: var(--accent-light); background: var(--accent-primary-soft);
 }
-.post-share { margin-top: 0.7rem; display: grid; gap: 0.6rem; justify-items: start; }
-.post-share .post-share-form { width: 100%; margin-top: 0; }
-.post-share-title { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.45rem; }
-.post-share-form { margin-top: 0.7rem; padding: 0.7rem; border-radius: 0.9rem; background: var(--bg-inset); }
+.post-fwd { margin-top: 0.7rem; display: grid; gap: 0.6rem; justify-items: start; }
+.post-fwd .post-fwd-form { width: 100%; margin-top: 0; }
+.post-fwd-title { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.45rem; }
+.post-fwd-form { margin-top: 0.7rem; padding: 0.7rem; border-radius: 0.9rem; background: var(--bg-inset); }
 .post-comments { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--border-subtle); display: grid; gap: 0.6rem; }
 .comment { display: flex; align-items: flex-start; gap: 0.5rem; }
 .comment .avatar-badge { width: 32px; height: 32px; font-size: 0.78rem; }
