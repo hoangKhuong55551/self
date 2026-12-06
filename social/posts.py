@@ -144,7 +144,8 @@ def decorate(posts, viewer, with_comments=False):
         post.is_mine = post.author_id == viewer.pk
         # Chủ cộng đồng xoá được mọi bài trong cộng đồng của mình
         post.can_delete = post.is_mine or bool(post.community_id and post.community.owner_id == viewer.pk)
-        post.visibility_icon = 'bi-collection-fill' if post.community_id else VISIBILITY_ICONS[post.visibility]
+        post.can_set_visibility = post.is_mine and not post.community_id
+        post.visibility_icon ='bi-collection-fill' if post.community_id else VISIBILITY_ICONS[post.visibility]
         post.original = post.shared if post.shared_id in shared_ok else None
         # Bình luận được chia sẻ: chỉ hiện khi xem được bài chứa nó và không dính chặn với người viết
         quoted = post.shared_comment if post.original else None
@@ -268,6 +269,22 @@ def send_in_message(user, post, to, note=''):
             raise SocialError('Không tìm thấy nhóm.')
         return services.send_group_message(user, group, note, shared_post=original)
     raise SocialError('Chọn người hoặc nhóm để gửi.')
+
+
+def set_visibility(user, post, visibility):
+    """Tác giả đổi ai xem được bài sau khi đã đăng. Bài trong cộng đồng theo quyền của cộng đồng nên không đổi được."""
+    if post.author_id != user.pk:
+        raise SocialError('Bạn chỉ đổi được chế độ của bài mình đăng.')
+    if post.community_id:
+        raise SocialError('Bài trong cộng đồng hiển thị theo quyền của cộng đồng.')
+    if visibility not in Post.Visibility.values:
+        raise SocialError('Chế độ hiển thị không hợp lệ.')
+    if visibility == post.visibility:
+        return post
+    post.visibility = visibility
+    post.save(update_fields=['visibility'])
+    alerts.forget_hidden_post(post)
+    return post
 
 
 def delete_post(user, post):
