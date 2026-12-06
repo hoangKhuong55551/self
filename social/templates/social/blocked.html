@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Người đã chặn | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+<div class="row"><div class="col-xl-7">
+    <div class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-slash-circle me-2 text-danger"></i>Người đã chặn</span>
+            <span class="small text-muted">{{ blocks|length }} người</span>
+        </div>
+        {% if blocks %}
+        <div class="list-group list-group-flush">
+            {% for block in blocks %}
+            <div class="list-group-item person-row">
+                {% include "social/partials/person.html" with person=block.blocked %}
+                <span class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <span class="text-dim" style="font-size: 0.72rem;">Chặn ngày {{ block.created_at|date:"d/m/Y" }}</span>
+                    <form method="post" action="{% url 'social:friend_action' block.blocked.username 'unblock' %}">
+                        {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+                        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-unlock-fill me-1"></i>Bỏ chặn</button>
+                    </form>
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card-body">
+            {% include "partials/empty_state.html" with icon="bi-emoji-smile" title="Bạn chưa chặn ai" text="Muốn chặn một người, mở hồ sơ của họ rồi bấm Chặn." %}
+        </div>
+        {% endif %}
+    </div>
+    <p class="small text-muted"><i class="bi bi-info-circle me-1"></i>Khi chặn, hai bạn không còn là bạn bè, không tìm thấy nhau, không thấy bài viết và bình luận của nhau, không nhắn tin riêng hay gọi được. Người bị chặn không nhận được thông báo. Bỏ chặn không tự kết bạn lại.</p>
+    <a href="{% url 'social:hub' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Về trang Bạn bè</a>
+</div></div>
+{% endblock %}

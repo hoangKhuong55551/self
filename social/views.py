@@ -2,15 +2,16 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.http import FileResponse, Http404, JsonResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
-from . import calls, posts, privacy, services
-from .models import Post
+from . import calls, communities, posts, privacy, services
+from .models import Comment, Message, Post
+from .stickers import STICKERS
 from .services import SocialError
 
 User = get_user_model()
@@ -68,11 +69,23 @@ def friend_action(request, username, action):
         elif action == 'remove':
             services.unfriend(request.user, person)
             messages.info(request, f'Đã huỷ kết bạn với {name}.')
+        elif action == 'block':
+            services.block(request.user, person)
+            messages.info(request, f'Đã chặn {name}. Hai bạn không còn thấy bài viết và không nhắn tin được cho nhau.')
+        elif action == 'unblock':
+            services.unblock(request.user, person)
+            messages.info(request, f'Đã bỏ chặn {name}.')
         else:
             raise Http404
     except SocialError as error:
         messages.error(request, str(error))
     return _back(request, reverse('social:hub'))
+
+
+@login_required
+def blocked(request):
+    """Danh sách người mình đã chặn, kèm nút bỏ chặn."""
+    return render(request, 'social/blocked.html', {'blocks': services.blocked_people(request.user)})
 
 
 @login_required
@@ -175,7 +188,7 @@ def post_detail(request, post_id):
 @login_required
 @require_POST
 def post_action(request, post_id, action):
-    """react | comment | save | share | delete | comments (mở phần bình luận). Trả về thẻ bài viết mới."""
+    """react | comment | save | share | send | delete | comments (mở phần bình luận). Trả về thẻ bài viết mới."""
     post = posts.get_visible(request.user, post_id)
     if post is None:
         raise Http404
@@ -186,7 +199,7 @@ def post_action(request, post_id, action):
         if action == 'react':
             posts.react(request.user, post, request.POST.get('kind', ''))
         elif action == 'comment':
-            posts.add_comment(request.user, post, request.POST.get('body', ''))
+            posts.add_comment(request.user, post, request.POST.get('body', ''), request.POST.get('parent') or None)
         elif action == 'save':
             now_saved = posts.toggle_save(request.user, post)
             if not fragment:
@@ -195,6 +208,11 @@ def post_action(request, post_id, action):
             posts.share_post(request.user, post, request.POST.get('body', ''), request.POST.get('visibility', ''))
             messages.success(request, 'Đã chia sẻ lên trang của bạn.')
             return _back(request, reverse('social:feed'))
+        elif action == 'send':
+            posts.send_in_message(request.user, post, request.POST.get('to', ''), request.POST.get('body', ''))
+            if fragment:
+                return JsonResponse({'ok': True, 'message': 'Đã gửi bài viết qua tin nhắn.'})
+            messages.success(request, 'Đã gửi bài viết qua tin nhắn.')
         elif action == 'delete':
             posts.delete_post(request.user, post)
             messages.info(request, 'Đã xoá bài viết.')
@@ -213,10 +231,36 @@ def post_action(request, post_id, action):
 
 
 @login_required
+@require_GET
+def share_targets(request):
+    """Bạn bè và nhóm chat để chọn khi gửi một bài viết qua tin nhắn."""
+    friends = [{'value': f'u:{p.username}', 'label': services.display_name(p)}
+               for p in services.friends_of(request.user)[:200]]
+    groups = [{'value': f'g:{g.pk}', 'label': g.title} for g in services.groups_of(request.user)[:50]]
+    return JsonResponse({'friends': friends, 'groups': groups})
+
+
+@login_required
+@require_POST
+def comment_react(request, comment_id):
+    comment = get_object_or_404(Comment, pk=comment_id)
+    post = posts.get_visible(request.user, comment.post_id)
+    if post is None or services.is_blocked(request.user, comment.author):
+        raise Http404
+    try:
+        posts.react_comment(request.user, comment, request.POST.get('kind', ''))
+    except SocialError as error:
+        if _wants_fragment(request):
+            return JsonResponse({'error': str(error)}, status=400)
+        messages.error(request, str(error))
+    if _wants_fragment(request):
+        return _post_card(request, post, with_comments=True)
+    return _back(request, reverse('social:post', args=[post.pk]))
+
+
+@login_required
 @require_POST
 def comment_delete(request, comment_id):
-    from .models import Comment
-
     comment = get_object_or_404(Comment.objects.select_related('post'), pk=comment_id)
     post = posts.get_visible(request.user, comment.post_id)
     if post is None:
@@ -258,14 +302,112 @@ def edit_profile(request):
     return render(request, 'social/edit_profile.html', {'form': form, 'level_icons': privacy.LEVEL_ICONS})
 
 
-# ─── Gọi thoại ───
+# ─── Cộng đồng ───
+
+def _community(community_id):
+    community = communities.get(community_id)
+    if community is None:
+        raise Http404
+    return community
+
+
+@login_required
+def community_list(request):
+    """Cộng đồng của tôi, khám phá cộng đồng khác. POST: tạo cộng đồng mới."""
+    if request.method == 'POST':
+        try:
+            community = communities.create(request.user, request.POST.get('name', ''),
+                                           request.POST.get('description', ''),
+                                           request.POST.get('is_private') == '1')
+        except SocialError as error:
+            messages.error(request, str(error))
+            return redirect('social:communities')
+        messages.success(request, f'Đã tạo cộng đồng {community.name}.')
+        return redirect('social:community', community_id=community.pk)
+    query = request.GET.get('q', '').strip()
+    return render(request, 'social/communities.html', {
+        'query': query, 'mine': communities.mine(request.user),
+        'discover': communities.discover(request.user, query),
+        'max_name': communities.MAX_NAME, 'max_description': communities.MAX_DESCRIPTION,
+    })
+
+
+@login_required
+def community_detail(request, community_id):
+    """Trang một cộng đồng: bảng tin riêng, thành viên. POST: đăng bài vào cộng đồng."""
+    community = _community(community_id)
+    state = communities.state(community, request.user)
+    if request.method == 'POST':
+        try:
+            posts.create_post(request.user, request.POST.get('body', ''), '', upload=request.FILES.get('image'),
+                              community=community)
+            messages.success(request, 'Đã đăng bài vào cộng đồng.')
+        except SocialError as error:
+            messages.error(request, str(error))
+        return redirect('social:community', community_id=community.pk)
+    readable = communities.can_read(community, state)
+    context = {
+        'community': community, 'state': state, 'readable': readable,
+        'is_member': state in (communities.OWNER, communities.MEMBER),
+        'max_length': posts.MAX_POST_LENGTH, 'max_name': communities.MAX_NAME,
+        'max_description': communities.MAX_DESCRIPTION,
+        'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
+    }
+    if readable:
+        context['posts'], context['more'] = posts.community_posts(community, request.user, _before(request))
+        context['members'] = communities.members(community)[:60]
+    if state == communities.OWNER:
+        context['pending'] = communities.pending(community)
+    return render(request, 'social/community.html', context)
+
+
+@login_required
+@require_POST
+def community_action(request, community_id, action):
+    """join | leave | approve | decline | remove | edit | delete."""
+    community = _community(community_id)
+    here = reverse('social:community', args=[community.pk])
+    try:
+        if action == 'join':
+            now = communities.join(request.user, community)
+            messages.success(request, f'Bạn đã tham gia {community.name}.' if now == communities.MEMBER
+                             else 'Đã gửi yêu cầu tham gia. Chủ cộng đồng sẽ duyệt.')
+        elif action == 'leave':
+            communities.leave(request.user, community)
+            messages.info(request, f'Bạn đã rời {community.name}.')
+            return redirect('social:communities')
+        elif action in ('approve', 'decline', 'remove'):
+            target = get_object_or_404(User, username=request.POST.get('username', ''))
+            if action == 'approve':
+                communities.approve(request.user, community, target)
+                messages.success(request, f'Đã duyệt {services.display_name(target)}.')
+            else:
+                communities.remove(request.user, community, target)
+                messages.info(request, 'Đã từ chối yêu cầu.' if action == 'decline'
+                              else f'Đã mời {services.display_name(target)} ra khỏi cộng đồng.')
+        elif action == 'edit':
+            communities.update(request.user, community, request.POST.get('name', ''),
+                               request.POST.get('description', ''), request.POST.get('is_private') == '1')
+            messages.success(request, 'Đã lưu thông tin cộng đồng.')
+        elif action == 'delete':
+            communities.delete(request.user, community)
+            messages.info(request, f'Đã xoá cộng đồng {community.name}.')
+            return redirect('social:communities')
+        else:
+            raise Http404
+    except SocialError as error:
+        messages.error(request, str(error))
+    return redirect(here)
+
+
+# ─── Gọi thoại / video ───
 
 @login_required
 @require_POST
 def call_start(request, username):
     person, _, _ = _thread(request, username)
     try:
-        call = calls.start(request.user, person, request.POST.get('offer', ''))
+        call = calls.start(request.user, person, request.POST.get('offer', ''), request.POST.get('kind', ''))
     except SocialError as error:
         return JsonResponse({'ok': False, 'error': str(error)}, status=400)
     return JsonResponse({'ok': True, 'call': calls.serialize(call, request.user)})
@@ -296,13 +438,17 @@ def call_action(request, call_id, action):
     return JsonResponse({'ok': True, 'call': calls.serialize(call, request.user)})
 
 
+# ─── Tin nhắn ───
+
 @login_required
 def inbox(request):
     conversations = services.conversations_of(request.user)
-    talked_to = {c.partner.pk for c in conversations}
+    talked_to = {c.partner.pk for c in conversations if c.partner}
+    friends = list(services.friends_of(request.user))
     return render(request, 'social/inbox.html', {
-        'conversations': conversations,
-        'fresh_friends': [f for f in services.friends_of(request.user) if f.pk not in talked_to][:12],
+        'conversations': conversations, 'friends': friends,
+        'fresh_friends': [f for f in friends if f.pk not in talked_to][:12],
+        'max_title': services.MAX_GROUP_TITLE,
     })
 
 
@@ -318,54 +464,75 @@ def _thread(request, username):
     return person, conversation, can_send
 
 
-@login_required
-def thread(request, username):
-    person, conversation, can_send = _thread(request, username)
+def _group(request, group_id):
+    group = services.get_group(request.user, group_id)
+    if group is None:
+        raise Http404
+    return group
+
+
+def _chat_data(request, conversation, can_send, send_url, messages_url, is_group=False):
+    """Dữ liệu cho static/js/chat.js: trang tin mới nhất và các giới hạn."""
     rows, has_older = [], False
     if conversation:
         services.mark_read(conversation, request.user)
-        latest = list(conversation.messages.order_by('-id')[:services.PAGE_SIZE + 1])
+        latest = list(conversation.messages.select_related('sender').order_by('-id')[:services.PAGE_SIZE + 1])
         has_older = len(latest) > services.PAGE_SIZE
-        rows = [services.serialize(m, request.user) for m in reversed(latest[:services.PAGE_SIZE])]
-    return render(request, 'social/thread.html', {
-        'person': person, 'person_profile': getattr(person, 'profile', None), 'can_send': can_send,
-        'chat': {
-            'messages': rows, 'has_older': has_older,
-            'seen': services.last_seen_id(conversation, request.user) if conversation else 0,
-            'send_url': reverse('social:thread_send', args=[person.username]),
-            'messages_url': reverse('social:thread_messages', args=[person.username]),
-            'can_send': can_send, 'max_length': services.MAX_MESSAGE_LENGTH,
-            'max_image_bytes': services.MAX_IMAGE_BYTES, 'max_file_bytes': services.MAX_FILE_BYTES,
-            'call_start_url': reverse('social:call_start', args=[person.username]),
-            'call_url': reverse('social:call_state', args=[0]).replace('/0/', '/__id__/'),
-            'partner_name': services.display_name(person),
-        },
+        rows = services.serialize_many(latest[:services.PAGE_SIZE][::-1], request.user, group=is_group)
+    return {
+        'messages': rows, 'has_older': has_older, 'is_group': is_group,
+        'seen': services.last_seen_id(conversation, request.user) if conversation else 0,
+        'send_url': send_url, 'messages_url': messages_url,
+        'can_send': can_send, 'max_length': services.MAX_MESSAGE_LENGTH,
+        'max_image_bytes': services.MAX_IMAGE_BYTES, 'max_file_bytes': services.MAX_FILE_BYTES,
+        'max_voice_seconds': services.MAX_VOICE_SECONDS, 'stickers': STICKERS,
+    }
+
+
+@login_required
+def thread(request, username):
+    person, conversation, can_send = _thread(request, username)
+    chat = _chat_data(request, conversation, can_send, reverse('social:thread_send', args=[person.username]),
+                      reverse('social:thread_messages', args=[person.username]))
+    chat.update({
+        'call_start_url': reverse('social:call_start', args=[person.username]),
+        'call_url': reverse('social:call_state', args=[0]).replace('/0/', '/__id__/'),
+        'partner_name': services.display_name(person),
     })
+    return render(request, 'social/thread.html', {
+        'person': person, 'person_profile': getattr(person, 'profile', None), 'can_send': can_send, 'chat': chat,
+        'blocked': services.relation(request.user, person) == services.BLOCKED,
+    })
+
+
+def _send(request, send, back):
+    """Gửi một tin (chữ, ảnh / file, tin nhắn thoại, sticker) bằng hàm `send`; trả JSON cho chat.js."""
+    wants_json = _wants_fragment(request)
+    try:
+        message = send(request.POST.get('body', ''), upload=request.FILES.get('file'),
+                       voice=request.POST.get('voice') == '1', duration=request.POST.get('duration'),
+                       sticker=request.POST.get('sticker', ''))
+    except SocialError as error:
+        if wants_json:
+            return JsonResponse({'ok': False, 'error': str(error)}, status=400)
+        messages.error(request, str(error))
+        return redirect(back)
+    if wants_json:
+        return JsonResponse({'ok': True, 'message': services.serialize(
+            message, request.user, group=message.conversation.is_group)})
+    return redirect(back)
 
 
 @login_required
 @require_POST
 def thread_send(request, username):
     person, _, _ = _thread(request, username)
-    wants_json = request.headers.get('X-Requested-With') == 'XMLHttpRequest'
-    try:
-        message = services.send_message(request.user, person, request.POST.get('body', ''),
-                                        upload=request.FILES.get('file'))
-    except SocialError as error:
-        if wants_json:
-            return JsonResponse({'ok': False, 'error': str(error)}, status=400)
-        messages.error(request, str(error))
-        return redirect('social:thread', username=person.username)
-    if wants_json:
-        return JsonResponse({'ok': True, 'message': services.serialize(message, request.user)})
-    return redirect('social:thread', username=person.username)
+    return _send(request, lambda body, **extra: services.send_message(request.user, person, body, **extra),
+                 reverse('social:thread', args=[person.username]))
 
 
-@login_required
-@require_GET
-def thread_messages(request, username):
+def _messages(request, conversation, can_send, call=None):
     """?after=<id>: tin mới hơn (trang chat hỏi định kỳ). ?before=<id>: một trang tin cũ hơn."""
-    person, conversation, can_send = _thread(request, username)
     if not conversation:
         return JsonResponse({'messages': [], 'seen': 0, 'has_older': False, 'can_send': can_send, 'call': None})
 
@@ -377,18 +544,94 @@ def thread_messages(request, username):
 
     before, after = number('before'), number('after')
     has_older = False
+    history = conversation.messages.select_related('sender')
     if before is not None:
-        rows = list(conversation.messages.filter(id__lt=before).order_by('-id')[:services.PAGE_SIZE + 1])
+        rows = list(history.filter(id__lt=before).order_by('-id')[:services.PAGE_SIZE + 1])
         has_older = len(rows) > services.PAGE_SIZE
         rows = rows[:services.PAGE_SIZE][::-1]
     else:
         services.mark_read(conversation, request.user)
-        rows = list(conversation.messages.filter(id__gt=after or 0).order_by('id')[:200])
+        rows = list(history.filter(id__gt=after or 0).order_by('id')[:200])
     return JsonResponse({
-        'messages': [services.serialize(m, request.user) for m in rows],
+        'messages': services.serialize_many(rows, request.user, group=conversation.is_group),
         'seen': services.last_seen_id(conversation, request.user),
-        'has_older': has_older, 'can_send': can_send, 'call': _ringing(request.user, person),
+        'has_older': has_older, 'can_send': can_send, 'call': call,
     })
+
+
+@login_required
+@require_GET
+def thread_messages(request, username):
+    person, conversation, can_send = _thread(request, username)
+    return _messages(request, conversation, can_send, _ringing(request.user, person) if conversation else None)
+
+
+# ─── Nhóm chat ───
+
+@login_required
+@require_POST
+def group_new(request):
+    try:
+        group = services.create_group(request.user, request.POST.get('title', ''), request.POST.getlist('members'))
+    except SocialError as error:
+        messages.error(request, str(error))
+        return redirect('social:inbox')
+    return redirect('social:group', group_id=group.pk)
+
+
+@login_required
+def group_thread(request, group_id):
+    group = _group(request, group_id)
+    members = list(services.group_members(group))
+    inside = {m.pk for m in members}
+    chat = _chat_data(request, group, True, reverse('social:group_send', args=[group.pk]),
+                      reverse('social:group_messages', args=[group.pk]), is_group=True)
+    return render(request, 'social/thread.html', {
+        'group': group, 'members': members, 'can_send': True, 'chat': chat,
+        'is_owner': group.owner_id == request.user.pk, 'max_title': services.MAX_GROUP_TITLE,
+        'addable': [f for f in services.friends_of(request.user) if f.pk not in inside],
+    })
+
+
+@login_required
+@require_POST
+def group_send(request, group_id):
+    group = _group(request, group_id)
+    return _send(request, lambda body, **extra: services.send_group_message(request.user, group, body, **extra),
+                 reverse('social:group', args=[group.pk]))
+
+
+@login_required
+@require_GET
+def group_messages(request, group_id):
+    return _messages(request, _group(request, group_id), True)
+
+
+@login_required
+@require_POST
+def group_action(request, group_id, action):
+    """add | remove | rename | leave."""
+    group = _group(request, group_id)
+    try:
+        if action == 'add':
+            added = services.add_to_group(request.user, group, request.POST.getlist('members'))
+            messages.success(request, f'Đã thêm {len(added)} người vào nhóm.')
+        elif action == 'remove':
+            target = get_object_or_404(User, username=request.POST.get('username', ''))
+            services.remove_from_group(request.user, group, target)
+            messages.info(request, f'Đã xoá {services.display_name(target)} khỏi nhóm.')
+        elif action == 'rename':
+            services.rename_group(request.user, group, request.POST.get('title', ''))
+            messages.success(request, 'Đã đổi tên nhóm.')
+        elif action == 'leave':
+            services.leave_group(request.user, group)
+            messages.info(request, f'Bạn đã rời nhóm {group.title}.')
+            return redirect('social:inbox')
+        else:
+            raise Http404
+    except SocialError as error:
+        messages.error(request, str(error))
+    return redirect('social:group', group_id=group.pk)
 
 
 def _ringing(user, person=None):
@@ -400,19 +643,50 @@ def _ringing(user, person=None):
             'url': reverse('social:thread', args=[call.caller.username])}
 
 
+def _ranged(request, data, content_type):
+    """Trả `data` có hỗ trợ Range: Safari chỉ phát được âm thanh khi máy chủ trả từng khoảng byte."""
+    total, start, end = len(data), 0, len(data) - 1
+    header = request.headers.get('Range', '')
+    partial = False
+    if header.startswith('bytes=') and ',' not in header:
+        first, _, last = header[6:].partition('-')
+        try:
+            if first:
+                start, end = int(first), min(int(last), end) if last else end
+            elif last:
+                start = max(total - int(last), 0)
+            partial = True
+        except ValueError:
+            partial = False
+        if partial and not 0 <= start <= end:
+            response = HttpResponse(status=416)
+            response['Content-Range'] = f'bytes */{total}'
+            return response
+    response = HttpResponse(data[start:end + 1] if partial else data, content_type=content_type,
+                            status=206 if partial else 200)
+    if partial:
+        response['Content-Range'] = f'bytes {start}-{end}/{total}'
+    response['Accept-Ranges'] = 'bytes'
+    return response
+
+
 @login_required
 @require_GET
 def attachment(request, message_id):
-    """Ảnh / file trong tin nhắn: chỉ hai người trong cuộc trò chuyện tải được."""
-    from .models import Message
-
-    message = get_object_or_404(
-        Message.objects.filter(Q(conversation__user_low=request.user) | Q(conversation__user_high=request.user)),
-        pk=message_id)
-    if not message.attachment or not message.attachment.storage.exists(message.attachment.name):
+    """Ảnh / file / tin nhắn thoại: chỉ người trong cuộc trò chuyện (hai người hoặc nhóm) tải được."""
+    user = request.user
+    message = Message.objects.filter(
+        Q(conversation__user_low=user) | Q(conversation__user_high=user) | Q(conversation__members__user=user),
+        pk=message_id).first()
+    if message is None or not message.attachment or not message.attachment.storage.exists(message.attachment.name):
         raise Http404
     if message.is_image:
         response = FileResponse(message.attachment.open('rb'), content_type='image/jpeg')
+    elif message.is_audio:
+        # Kiểu nội dung do máy chủ chọn theo chữ ký file lúc nhận, không theo lời trình duyệt gửi lên
+        ext = message.attachment_name.rpartition('.')[2]
+        with message.attachment.open('rb') as handle:
+            response = _ranged(request, handle.read(), services.AUDIO_TYPES.get(ext, 'application/octet-stream'))
     else:
         # Luôn tải về dưới dạng file thô: trình duyệt không bao giờ mở HTML/SVG của người khác trên site này
         response = FileResponse(message.attachment.open('rb'), as_attachment=True,

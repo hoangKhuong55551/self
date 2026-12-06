@@ -1,4 +1,4 @@
-{% comment %}Nút theo quan hệ hiện tại. Variables: person, relation, back (URL quay lại sau khi bấm){% endcomment %}
+{% comment %}Nút theo quan hệ hiện tại. Variables: person, relation, back (URL quay lại sau khi bấm), show_remove (hiện cả Huỷ kết bạn và Chặn){% endcomment %}
 <div class="d-flex gap-2 flex-wrap flex-shrink-0">
     {% if relation == 'friends' %}
     <a href="{% url 'social:thread' person.username %}" class="btn btn-sm btn-primary"><i class="bi bi-chat-dots-fill me-1"></i>Nhắn tin</a>
@@ -26,6 +26,17 @@
     <form method="post" action="{% url 'social:friend_action' person.username 'add' %}">
         {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
         <button class="btn btn-sm btn-primary"><i class="bi bi-person-plus-fill me-1"></i>Kết bạn</button>
+    </form>
+    {% elif relation == 'blocked' %}
+    <form method="post" action="{% url 'social:friend_action' person.username 'unblock' %}">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-unlock-fill me-1"></i>Bỏ chặn</button>
+    </form>
+    {% endif %}
+    {% if show_remove and relation != 'blocked' %}
+    <form method="post" action="{% url 'social:friend_action' person.username 'block' %}" onsubmit="return confirm('Chặn {{ person.username|escapejs }}? Hai bạn sẽ không còn là bạn bè, không thấy bài viết của nhau và không nhắn tin riêng được.');">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+        <button class="btn btn-sm btn-outline-danger" title="Chặn người này"><i class="bi bi-slash-circle me-1"></i>Chặn</button>
     </form>
     {% endif %}
 </div>

@@ -2914,7 +2914,7 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 
 .composer textarea { resize: vertical; border-radius: 1rem; }
 .composer-preview { display: flex; align-items: center; margin-top: 0.5rem; color: var(--text-muted); }
-.composer-preview[hidden], .post-share-form[hidden], .call-panel[hidden] { display: none; }
+.composer-preview[hidden], .post-share[hidden], .call-panel[hidden] { display: none; }
 
 .post-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
 .post-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin-bottom: 0.7rem; }
@@ -2936,36 +2936,72 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 .post-btn.is-on { color: var(--accent-light); }
 .post-btn.react-love, .post-btn.react-angry { color: var(--accent-rose); }
 .post-btn.react-care, .post-btn.react-haha, .post-btn.react-sad { color: var(--accent-amber); }
+/* Nút cảm xúc kiểu Facebook: bấm là Thích; rê chuột vào (máy tính) hoặc đè giữ (cảm ứng) thì hiện bảng cảm xúc */
 .react { position: relative; }
-.post-btn.react-more { flex: none; padding-inline: 0.45rem; }
+.react-main { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .react-picker {
   position: absolute; left: 0; bottom: calc(100% + 0.3rem); z-index: 5;
-  display: none; gap: 0.1rem; padding: 0.3rem 0.4rem; border-radius: 99px;
+  display: flex; gap: 0.1rem; padding: 0.3rem 0.4rem; border-radius: 99px;
   background: var(--menu-solid); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-lg);
+  opacity: 0; visibility: hidden; transform: translateY(0.4rem) scale(0.92); transform-origin: left bottom;
+  transition: opacity 0.15s var(--ease), transform 0.15s var(--ease), visibility 0s linear 0.15s;
 }
-/* Rê chuột vào nút Thích (máy tính) hoặc bấm mũi tên bên cạnh (cảm ứng, bàn phím) để mở bảng cảm xúc */
-.react.is-open .react-picker { display: flex; }
-@media (hover: hover) { .react:hover .react-picker { display: flex; } .react::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.4rem; } }
+.react.is-open .react-picker, .react:has(:focus-visible) .react-picker {
+  opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+}
+@media (hover: hover) {
+  /* Chờ một nhịp rồi mới hiện để lướt chuột ngang qua không làm bảng nháy lên */
+  .react:hover .react-picker { opacity: 1; visibility: visible; transform: none; transition-delay: 0.35s; }
+  .react::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.4rem; }
+}
+.react.is-cooling .react-picker { opacity: 0 !important; visibility: hidden !important; }
 .react-picker button {
   width: 2.3rem; height: 2.3rem; padding: 0; border: 0; border-radius: 50%; background: transparent;
   font-size: 1.35rem; line-height: 1; transition: transform 0.15s var(--ease), background-color 0.15s var(--ease);
 }
-.react-picker button:hover, .react-picker button:focus-visible { transform: scale(1.25) translateY(-2px); }
+.react-picker button:hover, .react-picker button:focus-visible, .react-picker button.is-aim { transform: scale(1.3) translateY(-3px); }
 .react-picker button.is-on { background: var(--accent-primary-soft); }
+.react-sm .react-picker button { width: 2rem; height: 2rem; font-size: 1.15rem; }
+@media (prefers-reduced-motion: reduce) { .react-picker, .react-picker button { transition: none; } }
+.post-community {
+  display: inline-flex; align-items: center; gap: 0.35rem; max-width: 100%; margin: -0.3rem 0 0.7rem;
+  padding: 0.15rem 0.6rem; border-radius: 99px; font-size: 0.74rem; text-decoration: none;
+  color: var(--accent-light); background: var(--accent-primary-soft);
+}
+.post-share { margin-top: 0.7rem; display: grid; gap: 0.6rem; justify-items: start; }
+.post-share .post-share-form { width: 100%; margin-top: 0; }
+.post-share-title { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.45rem; }
 .post-share-form { margin-top: 0.7rem; padding: 0.7rem; border-radius: 0.9rem; background: var(--bg-inset); }
 .post-comments { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--border-subtle); display: grid; gap: 0.6rem; }
 .comment { display: flex; align-items: flex-start; gap: 0.5rem; }
 .comment .avatar-badge { width: 32px; height: 32px; font-size: 0.78rem; }
 .comment-bubble { min-width: 0; padding: 0.45rem 0.75rem; border-radius: 1rem; background: var(--bg-surface-elevated); border: 1px solid var(--glass-border); }
 .comment-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.88rem; }
-.comment-del { width: 1.8rem; height: 1.8rem; font-size: 0.7rem; opacity: 0.6; }
-.comment-del:hover { opacity: 1; }
+.comment-main { min-width: 0; flex: 1; }
+.comment-bubble { position: relative; display: inline-block; max-width: 100%; }
+.comment-reacts {
+  position: absolute; right: 0.4rem; bottom: -0.6rem; padding: 0 0.4rem; border-radius: 99px; font-size: 0.7rem;
+  line-height: 1.5; color: var(--text-muted); background: var(--menu-solid); border: 1px solid var(--glass-border);
+}
+.comment-bubble:has(.comment-reacts) { margin-bottom: 0.5rem; }
+.comment-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.75rem; padding: 0.2rem 0.6rem 0; font-size: 0.72rem; }
+.comment-link {
+  padding: 0; border: 0; background: none; font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+}
+.comment-link:hover, .comment-link:focus-visible { color: var(--text-strong); text-decoration: underline; }
+.comment-link.is-on { color: var(--accent-light); }
+.comment-link.react-love, .comment-link.react-angry { color: var(--accent-rose); }
+.comment-link.react-care, .comment-link.react-haha, .comment-link.react-sad { color: var(--accent-amber); }
+.comment-replies { display: grid; gap: 0.5rem; margin-top: 0.5rem; padding-left: 0.6rem; border-left: 2px solid var(--border-subtle); }
+.comment.is-reply .avatar-badge { width: 26px; height: 26px; font-size: 0.68rem; }
+.reply-form { margin-top: 0.5rem; }
+.reply-form[hidden] { display: none; }
+.emoji-btn { flex: none; width: 2.1rem; height: 2.1rem; }
 .comment-form { display: flex; gap: 0.5rem; }
 .comment-form input { border-radius: 99px; }
 .comment-form .btn { flex: none; border-radius: 50%; width: 2.1rem; height: 2.1rem; padding: 0; }
 @media (max-width: 575.98px) {
   .post-btn { font-size: 0.76rem; gap: 0.25rem; }
-  .post-btn.react-more { padding-inline: 0.25rem; }
 }
 
 .call-panel {
@@ -2980,3 +3016,122 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 .call-panel.is-live .call-pulse { background: var(--accent-emerald); animation: none; }
 @keyframes callPulse { 0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55); } 100% { box-shadow: 0 0 0 14px rgba(var(--accent-rgb), 0); } }
 @media (prefers-reduced-motion: reduce) { .call-pulse { animation: none; } }
+
+/* ─── Bảng emoji và sticker ─── */
+.emoji-panel {
+  position: fixed; z-index: 1080; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 1rem; background: var(--menu-solid); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-lg);
+}
+.emoji-tabs { display: flex; gap: 0.1rem; padding: 0.35rem; overflow-x: auto; border-bottom: 1px solid var(--border-subtle); scrollbar-width: none; }
+.emoji-tabs button {
+  flex: none; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; border-radius: 0.6rem; background: transparent;
+  font-size: 1.15rem; line-height: 1; opacity: 0.55;
+}
+.emoji-tabs button:hover, .emoji-tabs button.is-on { opacity: 1; background: var(--bg-surface-hover); }
+.emoji-title { padding: 0.4rem 0.7rem 0.1rem; font-size: 0.7rem; font-weight: 600; color: var(--text-dim); }
+.emoji-grid { flex: 1; overflow-y: auto; padding: 0.3rem 0.45rem 0.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(2.2rem, 1fr)); align-content: start; }
+.emoji-grid button {
+  height: 2.2rem; padding: 0; border: 0; border-radius: 0.5rem; background: transparent; font-size: 1.3rem; line-height: 1;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+.emoji-grid button:hover, .emoji-grid button:focus-visible { background: var(--bg-surface-hover); }
+.emoji-grid.is-stickers { grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); gap: 0.2rem; }
+.emoji-grid.is-stickers button { height: 3.4rem; font-size: 2.2rem; transition: transform 0.12s var(--ease); }
+.emoji-grid.is-stickers button:hover { transform: scale(1.12); }
+
+/* ─── Chat: nhóm, sticker, tin nhắn thoại, bài viết được chia sẻ ─── */
+.group-badge, .community-badge { color: #fff; background: var(--gradient-primary, var(--accent-primary)); }
+.community-badge { background: var(--accent-emerald); }
+.chat-stack { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.chat-msg.is-mine .chat-stack { align-items: flex-end; }
+.chat-sender { font-size: 0.68rem; font-weight: 600; color: var(--text-dim); margin: 0 0.6rem 0.1rem; }
+.chat-msg.chat-system {
+  align-self: center; max-width: 90%; padding: 0.15rem 0.8rem; border-radius: 99px; text-align: center;
+  font-size: 0.72rem; color: var(--text-dim); background: var(--bg-inset);
+}
+.chat-sticker {
+  font-size: 4.2rem; line-height: 1.1; padding: 0.1rem 0.2rem;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  animation: stickerPop 0.35s var(--ease);
+}
+@keyframes stickerPop { 0% { transform: scale(0.3); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chat-sticker { animation: none; } }
+.chat-voice { display: flex; align-items: center; gap: 0.6rem; min-width: min(13rem, 55vw); }
+.chat-voice-play {
+  flex: none; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  font-size: 1.2rem; color: inherit; background: rgba(127, 127, 127, 0.25);
+}
+.chat-voice-play:hover { background: rgba(127, 127, 127, 0.4); }
+.chat-voice-bar { flex: 1; height: 4px; border-radius: 99px; overflow: hidden; background: rgba(127, 127, 127, 0.35); }
+.chat-voice-bar > span { display: block; width: 0; height: 100%; background: currentColor; transition: width 0.2s linear; }
+.chat-voice-time { flex: none; font-size: 0.72rem; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.chat-voice + .chat-text, .chat-post + .chat-text { margin-top: 0.4rem; }
+.chat-post {
+  display: block; width: 240px; max-width: 100%; overflow: hidden; border-radius: 0.8rem; text-decoration: none;
+  color: var(--text-main); background: var(--bg-surface); border: 1px solid var(--glass-border);
+}
+.chat-post img { display: block; width: 100%; max-height: 150px; object-fit: cover; }
+.chat-post-meta { display: grid; gap: 0.15rem; padding: 0.5rem 0.65rem; font-size: 0.78rem; }
+.chat-post-meta strong { color: var(--text-strong); }
+.chat-post-meta span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: var(--text-muted); }
+.chat-post.is-gone { padding: 0.5rem 0.65rem; font-size: 0.78rem; color: var(--text-muted); }
+.chat-record {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1rem; font-size: 0.88rem;
+  border-top: 1px solid var(--border-subtle); background: var(--accent-rose-soft);
+}
+.chat-record[hidden] { display: none; }
+.chat-record-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--accent-rose); animation: recordBlink 1s ease-in-out infinite; }
+@keyframes recordBlink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .chat-record-dot { animation: none; } }
+.chat-record .btn { width: auto; height: auto; }
+.chat-form .chat-attach-btn { margin-bottom: 0.15rem; }
+.chat-form button.chat-attach-btn { border: 0; background: none; }
+
+.group-panel { max-height: 45%; overflow-y: auto; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-subtle); background: var(--bg-inset); }
+.group-panel[hidden] { display: none; }
+.group-panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 1.5rem; }
+.group-panel-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); margin-bottom: 0.4rem; }
+.member-pick { max-height: 14rem; overflow-y: auto; display: grid; gap: 0.15rem; }
+.member-pick-row { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.3rem 0.4rem; border-radius: 0.6rem; margin: 0; }
+label.member-pick-row { cursor: pointer; }
+label.member-pick-row:hover, .member-pick-row:has(input:checked) { background: var(--bg-surface-hover); }
+.member-pick-row .form-check-input { flex: none; margin: 0; }
+.member-pick-row .avatar-badge { width: 30px; height: 30px; font-size: 0.74rem; flex: none; }
+.member-pick-row .person-link { gap: 0.6rem; }
+details.card > summary { cursor: pointer; list-style: none; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary::after { content: '\F282'; font-family: 'bootstrap-icons'; float: right; transition: transform 0.2s var(--ease); }
+details.card[open] > summary::after { transform: rotate(180deg); }
+details.card:not([open]) > summary { border-bottom: 0; }
+
+/* ─── Cuộc gọi video và chia sẻ màn hình ─── */
+.call-buttons { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.call-buttons .btn[aria-pressed="true"] { color: #fff; background: var(--accent-primary); border-color: var(--accent-primary); }
+#callMute[aria-pressed="true"] { background: var(--accent-rose); border-color: var(--accent-rose); }
+.call-stage {
+  position: relative; flex: none; height: min(42dvh, 24rem); background: #05070d; overflow: hidden;
+  display: grid; place-items: center; border-bottom: 1px solid var(--border-subtle);
+}
+.call-stage[hidden] { display: none; }
+/* Đang có khung hình thì bỏ dòng gợi ý phím tắt để dành chỗ cho tin nhắn */
+.call-stage:not([hidden]) ~ .chat-hint { display: none; }
+.call-stage:fullscreen { height: 100%; }
+#callRemote { width: 100%; height: 100%; object-fit: cover; }
+.call-stage.is-screen #callRemote { object-fit: contain; }
+#callLocal {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; width: min(30%, 11rem); aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 0.7rem; border: 2px solid rgba(255, 255, 255, 0.7); background: #000; transform: scaleX(-1);
+}
+#callLocal.is-screen { transform: none; object-fit: contain; }
+#callRemote[hidden], #callLocal[hidden] { display: none; }
+.call-stage-note { color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; text-align: center; padding: 0 1rem; }
+.call-stage-note.is-caption {
+  position: absolute; left: 0.75rem; top: 0.75rem; padding: 0.2rem 0.7rem; border-radius: 99px; background: rgba(0, 0, 0, 0.55); color: #fff;
+}
+.call-stage-note:empty { display: none; }
+.call-full { position: absolute; right: 0.6rem; top: 0.6rem; color: #fff; background: rgba(0, 0, 0, 0.45); border: 0; }
+@media (max-width: 575.98px) {
+  .call-panel { flex-wrap: wrap; }
+  .call-buttons { width: 100%; justify-content: center; }
+  .call-stage { height: 40dvh; }
+}

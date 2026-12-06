@@ -13,12 +13,15 @@
             <div class="card-body">
                 <div class="d-flex gap-2">
                     {% include "social/partials/avatar.html" with person=user %}
-                    <textarea name="body" class="form-control" rows="2" maxlength="{{ max_length }}" placeholder="Bạn đang nghĩ gì, {{ user.first_name|default:user.username }}?" aria-label="Nội dung bài viết"></textarea>
+                    <textarea name="body" id="composerBody" class="form-control" rows="2" maxlength="{{ max_length }}" placeholder="Bạn đang nghĩ gì, {{ user.first_name|default:user.username }}?" aria-label="Nội dung bài viết"></textarea>
                 </div>
                 <div class="composer-preview small" id="composerPreview" hidden><i class="bi bi-image me-1"></i><span></span> <button type="button" class="btn-close btn-close-sm ms-2" aria-label="Bỏ ảnh"></button></div>
                 <div class="d-flex gap-2 align-items-center justify-content-between flex-wrap mt-2">
-                    <label class="btn btn-sm btn-outline-secondary mb-0" for="composerImage"><i class="bi bi-image me-1"></i>Ảnh</label>
-                    <input type="file" name="image" id="composerImage" accept="image/*" class="visually-hidden">
+                    <span class="d-flex gap-2">
+                        <label class="btn btn-sm btn-outline-secondary mb-0" for="composerImage"><i class="bi bi-image me-1"></i>Ảnh</label>
+                        <input type="file" name="image" id="composerImage" accept="image/*" class="visually-hidden">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-emoji="#composerBody"><i class="bi bi-emoji-smile me-1"></i>Emoji</button>
+                    </span>
                     <div class="d-flex gap-2 align-items-center">
                         <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được bài viết">
                             {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
@@ -47,5 +50,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/social.js' %}?v=1.0"></script>
+{% include "social/partials/scripts.html" %}
 {% endblock %}

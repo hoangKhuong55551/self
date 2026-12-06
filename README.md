@@ -17,7 +17,7 @@ Website quản lý cuộc sống cá nhân "tất cả trong một" cho sinh vi�
 | **Học tập** (`academic`) | Học kỳ, môn học, GPA thang 4, mô phỏng GPA, thời khoá biểu, ghi chú Markdown, kho đoạn code |
 | **Sức khoẻ** (trong `finance`) | Nhật ký vận động, cân nặng, máy tính chỉ số cơ thể (BMI, BMR, TDEE, % mỡ, vòng eo) kèm đánh giá và cảnh báo, tài sản và dụng cụ |
 | **Thư viện** (`library`) | Sách, phim, series, game: trạng thái, tiến độ, đánh giá, mục tiêu đọc theo năm |
-| **Cộng đồng** (`social`) | Bảng tin với bài viết (chữ, ảnh), 6 cảm xúc, bình luận, lưu và chia sẻ; kết bạn, gợi ý bạn bè, tìm theo tên, nơi sống, trường, sở thích; nhắn tin riêng kèm ảnh, file và gọi thoại; hồ sơ có tiểu sử, portfolio, liên kết mạng xã hội. Mỗi mục hồ sơ và mỗi bài viết chọn được "chỉ mình tôi / bạn bè / công khai"; dữ liệu riêng (tiền, ghi chú, task) không bao giờ hiện cho người khác |
+| **Mạng xã hội** (`social`) | Bảng tin với bài viết (chữ, ảnh), 6 cảm xúc (rê chuột hoặc đè giữ nút Thích để chọn), bình luận có trả lời và cảm xúc, lưu, chia sẻ lên trang cá nhân hoặc gửi qua tin nhắn; cộng đồng công khai / riêng tư có bảng tin riêng; kết bạn, gợi ý bạn bè, chặn và danh sách đã chặn; nhắn tin riêng và nhóm chat kèm ảnh, file, tin nhắn thoại, emoji, sticker; gọi thoại, gọi video và chia sẻ màn hình; hồ sơ có tiểu sử, portfolio, liên kết mạng xã hội. Mỗi mục hồ sơ và mỗi bài viết chọn được "chỉ mình tôi / bạn bè / công khai"; dữ liệu riêng (tiền, ghi chú, task) không bao giờ hiện cho người khác |
 | **Tự động hoá** (`automation`) | 3 nhiệm vụ mỗi ngày sinh từ dữ liệu thật, luật "Nếu… thì…", thói quen tự tick, danh mục tự học, phát hiện khoản lặp lại, task ôn thi tự sinh từ lịch thi, nhận xét tuần tự động |
 
 Ngoài ra web cài được lên điện thoại như một ứng dụng (PWA), có chế độ sáng/tối và giao diện responsive.
@@ -64,7 +64,7 @@ finance/        Phân hệ tài chính
 productivity/   Mục tiêu, task, thói quen, Pomodoro
 academic/       Học kỳ, môn học, thời khoá biểu, ghi chú
 library/        Thư viện sách, phim, game
-social/         Bảng tin, kết bạn, nhắn tin, gọi thoại, hồ sơ và quyền riêng tư
+social/         Bảng tin, cộng đồng, kết bạn, chặn, nhắn tin và nhóm chat, gọi thoại / video, hồ sơ và quyền riêng tư
 automation/     Trang Hôm nay, nhiệm vụ ngày, luật Nếu–thì, gợi ý và nhận xét tự động
 templates/      Khung giao diện chung (base.html), Service Worker
 static/         CSS, JavaScript, biểu tượng, manifest
