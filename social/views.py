@@ -1,3 +1,7 @@
+from datetime import datetime, timedelta, timezone as dt_timezone
+from urllib.parse import urlencode
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -9,7 +13,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
-from . import alerts, calls, communities, posts, privacy, services
+from . import alerts, calls, communities, posts, privacy, reports, services
 from .models import Comment, Message, Post
 from .stickers import STICKERS, image_packs
 from .services import SocialError
@@ -128,7 +132,7 @@ def profile(request, username):
         context['posts'], context['more'] = load(person, request.user, _before(request))
         context['visibilities'] = Post.Visibility.choices
         context['reactions'] = posts.REACTIONS
-    return render(request, 'social/profile.html', context)
+    return _post_page(request, 'social/profile.html', context)
 
 
 def _before(request):
@@ -140,6 +144,22 @@ def _before(request):
 
 def _wants_fragment(request):
     return request.headers.get('X-Requested-With') == 'XMLHttpRequest'
+
+
+def _page_query(request):
+    """Các tham số của trang hiện tại (tab, q...) trừ `before`, để nối vào link "Xem các bài cũ hơn"."""
+    kept = [(key, value) for key, value in request.GET.items() if key != 'before']
+    return urlencode(kept) + '&' if kept else ''
+
+
+def _post_page(request, template, context):
+    """Cả trang, hoặc chỉ các bài của trang kế khi social.js tải thêm lúc cuộn tới cuối danh sách."""
+    context = {**context, 'page_query': _page_query(request)}
+    if _wants_fragment(request) and request.GET.get('before'):
+        # Thẻ bài tải thêm vẫn nằm trên trang gốc: form trong thẻ quay về trang đó, không về URL ?before=
+        context['back'] = f'{request.path}?{context["page_query"]}'.rstrip('?&')
+        return render(request, 'social/partials/post_page.html', context)
+    return render(request, template, context)
 
 
 def _post_card(request, post, with_comments=False, status=200):
@@ -155,7 +175,8 @@ def _post_card(request, post, with_comments=False, status=200):
 
 @login_required
 def feed(request):
-    """Bảng tin: bài của mình, của bạn bè và bài công khai. POST: đăng bài mới."""
+    """Bảng tin, hai tab: "Dành cho bạn" và "Khám phá". POST: đăng bài mới."""
+    draft = {}
     if request.method == 'POST':
         try:
             # Ô "Đăng lên": để trống là trang cá nhân, còn lại là id một cộng đồng mình đã tham gia
@@ -165,24 +186,42 @@ def feed(request):
                 if community is None:
                     raise SocialError('Không tìm thấy cộng đồng để đăng bài.')
             posts.create_post(request.user, request.POST.get('body', ''), request.POST.get('visibility', ''),
-                              upload=request.FILES.get('image'), community=community)
+                              uploads=request.FILES.getlist('image'), community=community)
             messages.success(request, f'Đã đăng bài vào cộng đồng {community.name}.' if community else 'Đã đăng bài.')
+            return redirect('social:feed')
         except SocialError as error:
+            # Không chuyển trang: giữ lại chữ đã gõ để người dùng sửa rồi đăng lại (ảnh thì phải chọn lại)
             messages.error(request, str(error))
-        return redirect('social:feed')
-    rows, more = posts.feed(request.user, _before(request))
-    return render(request, 'social/feed.html', {
+            draft = {'body': request.POST.get('body', ''), 'visibility': request.POST.get('visibility', ''),
+                     'community': request.POST.get('community', ''), 'had_images': bool(request.FILES)}
+    tab = posts.EXPLORE if request.GET.get('tab') == posts.EXPLORE else posts.HOME
+    rows, more = posts.feed(request.user, _before(request), tab)
+    return _post_page(request, 'social/feed.html', {
         'posts': rows, 'more': more, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
-        'my_communities': communities.joined(request.user),
+        'my_communities': communities.joined(request.user), 'feed_tab': tab, 'draft': draft,
+        'draft_visibility': draft.get('visibility') or Post.Visibility.FRIENDS,
         'suggestions': services.suggestions(request.user, limit=4),
-        'max_length': posts.MAX_POST_LENGTH,
+        'trending': posts.trending_tags(request.user),
+        'max_length': posts.MAX_POST_LENGTH, 'max_images': posts.MAX_POST_IMAGES,
+        'max_image_bytes': services.MAX_IMAGE_BYTES,
+    })
+
+
+@login_required
+def search(request):
+    """Tìm bài viết theo chữ hoặc theo #hashtag, trong những bài mình được xem."""
+    rows, more, query = posts.search(request.user, request.GET.get('q', ''), _before(request))
+    return _post_page(request, 'social/search.html', {
+        'posts': rows, 'more': more, 'query': query, 'visibilities': Post.Visibility.choices,
+        'reactions': posts.REACTIONS, 'trending': posts.trending_tags(request.user),
+        'searched': query.startswith('#') or len(query) >= posts.SEARCH_MIN,
     })
 
 
 @login_required
 def saved(request):
     rows, more = posts.saved_of(request.user, request.user, _before(request))
-    return render(request, 'social/saved.html', {
+    return _post_page(request, 'social/saved.html', {
         'posts': rows, 'more': more, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
         'saved_level': dict(privacy.LEVELS)[privacy.level(request.user.profile, 'saved')],
     })
@@ -193,7 +232,12 @@ def post_detail(request, post_id):
     post = posts.get_visible(request.user, post_id)
     if post is None:
         raise Http404
-    post = posts.decorate([post], request.user, with_comments=True)[0]
+    # ?shown=: đã bấm "Xem bình luận cũ hơn" (bản không JS). ?c=: mở từ thông báo về một bình luận cụ thể.
+    shown = posts.clamp_shown(request.GET.get('shown'))
+    focus = request.GET.get('c', '')
+    if focus.isdigit():
+        shown = max(shown, posts.comments_needed(post, int(focus), request.user))
+    post = posts.decorate([post], request.user, with_comments=shown)[0]
     return render(request, 'social/post_detail.html', {
         'post': post, 'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
     })
@@ -202,12 +246,17 @@ def post_detail(request, post_id):
 @login_required
 @require_POST
 def post_action(request, post_id, action):
-    """react | comment | save | share | send | visibility | delete | comments (mở phần bình luận). Trả về thẻ bài viết mới."""
+    """
+    react | comment | save | share | send | visibility | edit | delete | comments (mở phần bình luận, hoặc
+    tải thêm bình luận cũ với `shown`). Trả về thẻ bài viết mới.
+    """
     post = posts.get_visible(request.user, post_id)
     if post is None:
         raise Http404
     fragment = _wants_fragment(request)
     open_comments = action in ('comment', 'comments') or request.POST.get('open') == '1'
+    # Số bình luận gốc đang hiện trên thẻ: giữ nguyên sau mỗi thao tác, không co về trang đầu
+    shown = posts.clamp_shown(request.POST.get('shown')) if open_comments else False
     fallback = reverse('social:post', args=[post.pk])
     try:
         if action == 'react':
@@ -231,6 +280,10 @@ def post_action(request, post_id, action):
             posts.set_visibility(request.user, post, request.POST.get('visibility', ''))
             if not fragment:
                 messages.success(request, f'Đã đổi chế độ bài viết thành "{post.get_visibility_display()}".')
+        elif action == 'edit':
+            posts.edit_post(request.user, post, request.POST.get('body', ''), request.POST.getlist('remove_image'))
+            if not fragment:
+                messages.success(request, 'Đã lưu bài viết.')
         elif action == 'delete':
             posts.delete_post(request.user, post)
             messages.info(request, 'Đã xoá bài viết.')
@@ -244,7 +297,7 @@ def post_action(request, post_id, action):
             return JsonResponse({'error': str(error)}, status=400)
         messages.error(request, str(error))
     if fragment:
-        return _post_card(request, post, with_comments=open_comments)
+        return _post_card(request, post, with_comments=shown)
     return _back(request, fallback)
 
 
@@ -272,8 +325,45 @@ def comment_react(request, comment_id):
             return JsonResponse({'error': str(error)}, status=400)
         messages.error(request, str(error))
     if _wants_fragment(request):
-        return _post_card(request, post, with_comments=True)
+        return _post_card(request, post, with_comments=posts.clamp_shown(request.POST.get('shown')))
     return _back(request, reverse('social:post', args=[post.pk]))
+
+
+@login_required
+@require_POST
+def comment_edit(request, comment_id):
+    comment = get_object_or_404(Comment.objects.select_related('post', 'author'), pk=comment_id)
+    post = posts.get_visible(request.user, comment.post_id)
+    if post is None or comment.author_id != request.user.pk:
+        raise Http404
+    try:
+        posts.edit_comment(request.user, comment, request.POST.get('body', ''))
+    except SocialError as error:
+        if _wants_fragment(request):
+            return JsonResponse({'error': str(error)}, status=400)
+        messages.error(request, str(error))
+    if _wants_fragment(request):
+        return _post_card(request, post, with_comments=posts.clamp_shown(request.POST.get('shown')))
+    return _back(request, reverse('social:post', args=[post.pk]))
+
+
+@login_required
+@require_POST
+def report(request):
+    """Báo cáo một bài viết, bình luận, người dùng hoặc cộng đồng cho quản trị viên của trang."""
+    try:
+        reports.file(request.user, request.POST.get('kind', ''), request.POST.get('target', ''),
+                     request.POST.get('reason', ''), request.POST.get('note', ''))
+    except SocialError as error:
+        if _wants_fragment(request):
+            return JsonResponse({'ok': False, 'error': str(error)}, status=400)
+        messages.error(request, str(error))
+        return _back(request, reverse('social:feed'))
+    done = 'Đã gửi báo cáo. Cảm ơn bạn, quản trị viên sẽ xem xét.'
+    if _wants_fragment(request):
+        return JsonResponse({'ok': True, 'message': done})
+    messages.success(request, done)
+    return _back(request, reverse('social:feed'))
 
 
 @login_required
@@ -306,7 +396,7 @@ def alert_list(request):
 @login_required
 @require_POST
 def comment_delete(request, comment_id):
-    comment = get_object_or_404(Comment.objects.select_related('post'), pk=comment_id)
+    comment = get_object_or_404(Comment.objects.select_related('post__community'), pk=comment_id)
     post = posts.get_visible(request.user, comment.post_id)
     if post is None:
         raise Http404
@@ -315,18 +405,19 @@ def comment_delete(request, comment_id):
     except SocialError:
         raise Http404
     if _wants_fragment(request):
-        return _post_card(request, post, with_comments=True)
+        return _post_card(request, post, with_comments=posts.clamp_shown(request.POST.get('shown')))
     return _back(request, reverse('social:post', args=[post.pk]))
 
 
 @login_required
 @require_GET
-def post_image(request, post_id):
-    """Ảnh của bài viết: chỉ trả cho người được xem bài."""
+def post_image(request, post_id, index=0):
+    """Ảnh thứ `index` (tính từ 0) của bài viết: chỉ trả cho người được xem bài."""
     post = posts.get_visible(request.user, post_id)
-    if post is None or not post.image or not post.image.storage.exists(post.image.name):
+    images = list(post.images.all()) if post is not None else []
+    if index >= len(images) or not images[index].image.storage.exists(images[index].image.name):
         raise Http404
-    response = FileResponse(post.image.open('rb'), content_type='image/jpeg')
+    response = FileResponse(images[index].image.open('rb'), content_type='image/jpeg')
     response['Cache-Control'] = 'private, max-age=86400'
     response['X-Content-Type-Options'] = 'nosniff'
     return response
@@ -413,18 +504,22 @@ def community_detail(request, community_id):
     """Trang một cộng đồng: bảng tin riêng, thành viên. POST: đăng bài vào cộng đồng."""
     community = _community(community_id)
     state = communities.state(community, request.user)
+    draft = {}
     if request.method == 'POST':
         try:
-            posts.create_post(request.user, request.POST.get('body', ''), '', upload=request.FILES.get('image'),
-                              community=community)
+            posts.create_post(request.user, request.POST.get('body', ''), '',
+                              uploads=request.FILES.getlist('image'), community=community)
             messages.success(request, 'Đã đăng bài vào cộng đồng.')
+            return redirect('social:community', community_id=community.pk)
         except SocialError as error:
             messages.error(request, str(error))
-        return redirect('social:community', community_id=community.pk)
+            draft = {'body': request.POST.get('body', ''), 'had_images': bool(request.FILES)}
     readable = communities.can_read(community, state)
+    is_staff = state in communities.STAFF
     context = {
-        'community': community, 'state': state, 'readable': readable,
-        'is_member': state in (communities.OWNER, communities.MEMBER),
+        'community': community, 'state': state, 'readable': readable, 'draft': draft,
+        'is_member': state in communities.INSIDE, 'is_staff': is_staff,
+        'max_images': posts.MAX_POST_IMAGES, 'max_image_bytes': services.MAX_IMAGE_BYTES,
         'max_length': posts.MAX_POST_LENGTH, 'max_name': communities.MAX_NAME,
         'max_description': communities.MAX_DESCRIPTION,
         'visibilities': Post.Visibility.choices, 'reactions': posts.REACTIONS,
@@ -432,15 +527,15 @@ def community_detail(request, community_id):
     if readable:
         context['posts'], context['more'] = posts.community_posts(community, request.user, _before(request))
         context['members'] = communities.members(community)[:60]
-    if state == communities.OWNER:
+    if is_staff:
         context['pending'] = communities.pending(community)
-    return render(request, 'social/community.html', context)
+    return _post_page(request, 'social/community.html', context)
 
 
 @login_required
 @require_POST
 def community_action(request, community_id, action):
-    """join | leave | approve | decline | remove | edit | delete."""
+    """join | leave | approve | decline | remove | promote | demote | edit | delete."""
     community = _community(community_id)
     here = reverse('social:community', args=[community.pk])
     try:
@@ -461,6 +556,12 @@ def community_action(request, community_id, action):
                 communities.remove(request.user, community, target)
                 messages.info(request, 'Đã từ chối yêu cầu.' if action == 'decline'
                               else f'Đã mời {services.display_name(target)} ra khỏi cộng đồng.')
+        elif action in ('promote', 'demote'):
+            target = get_object_or_404(User, username=request.POST.get('username', ''))
+            communities.set_role(request.user, community, target, action == 'promote')
+            name = services.display_name(target)
+            messages.success(request, f'{name} đã là quản trị viên.' if action == 'promote'
+                             else f'{name} không còn là quản trị viên.')
         elif action == 'edit':
             communities.update(request.user, community, request.POST.get('name', ''),
                                request.POST.get('description', ''), request.POST.get('is_private') == '1')
@@ -552,7 +653,7 @@ def _chat_data(request, conversation, can_send, send_url, messages_url, is_group
     rows, has_older = [], False
     if conversation:
         services.mark_read(conversation, request.user)
-        latest = list(conversation.messages.select_related('sender').order_by('-id')[:services.PAGE_SIZE + 1])
+        latest = list(services.history(conversation).order_by('-id')[:services.PAGE_SIZE + 1])
         has_older = len(latest) > services.PAGE_SIZE
         rows = services.serialize_many(latest[:services.PAGE_SIZE][::-1], request.user, group=is_group)
     return {
@@ -562,7 +663,16 @@ def _chat_data(request, conversation, can_send, send_url, messages_url, is_group
         'can_send': can_send, 'max_length': services.MAX_MESSAGE_LENGTH,
         'max_image_bytes': services.MAX_IMAGE_BYTES, 'max_file_bytes': services.MAX_FILE_BYTES,
         'max_voice_seconds': services.MAX_VOICE_SECONDS, 'stickers': STICKERS, 'sticker_packs': image_packs(),
+        # Thu hồi / cảm xúc: chat.js thay __id__ và __action__ bằng id tin và 'unsend' | 'react'
+        'message_url': reverse('social:message_action', args=[0, 'x']).replace('/0/x/', '/__id__/__action__/'),
+        'reactions': [{'kind': kind, 'emoji': emoji, 'label': label} for kind, emoji, label in posts.REACTIONS],
+        'stamp': _stamp(), 'ice_servers': settings.WEBRTC_ICE_SERVERS,
     }
+
+
+def _stamp():
+    """Mốc thời gian của máy chủ: chat.js gửi lại ở lần hỏi sau để nhận các tin đã đổi kể từ mốc này."""
+    return f'{timezone.now().timestamp():.3f}'
 
 
 @login_required
@@ -587,7 +697,7 @@ def _send(request, send, back):
     try:
         message = send(request.POST.get('body', ''), upload=request.FILES.get('file'),
                        voice=request.POST.get('voice') == '1', duration=request.POST.get('duration'),
-                       sticker=request.POST.get('sticker', ''))
+                       sticker=request.POST.get('sticker', ''), reply_to=request.POST.get('reply_to'))
     except SocialError as error:
         if wants_json:
             return JsonResponse({'ok': False, 'error': str(error)}, status=400)
@@ -608,9 +718,14 @@ def thread_send(request, username):
 
 
 def _messages(request, conversation, can_send, call=None):
-    """?after=<id>: tin mới hơn (trang chat hỏi định kỳ). ?before=<id>: một trang tin cũ hơn."""
+    """
+    ?after=<id>: tin mới hơn (trang chat hỏi định kỳ), kèm `changed` = các tin đã bị thu hồi / đổi cảm xúc
+    kể từ mốc ?since=<stamp của lần hỏi trước>. ?before=<id>: một trang tin cũ hơn.
+    """
+    stamp = _stamp()
     if not conversation:
-        return JsonResponse({'messages': [], 'seen': 0, 'has_older': False, 'can_send': can_send, 'call': None})
+        return JsonResponse({'messages': [], 'changed': [], 'seen': 0, 'has_older': False, 'can_send': can_send,
+                             'call': None, 'stamp': stamp})
 
     def number(name):
         try:
@@ -619,8 +734,8 @@ def _messages(request, conversation, can_send, call=None):
             return None
 
     before, after = number('before'), number('after')
-    has_older = False
-    history = conversation.messages.select_related('sender')
+    has_older, changed = False, []
+    history = services.history(conversation)
     if before is not None:
         rows = list(history.filter(id__lt=before).order_by('-id')[:services.PAGE_SIZE + 1])
         has_older = len(rows) > services.PAGE_SIZE
@@ -628,11 +743,42 @@ def _messages(request, conversation, can_send, call=None):
     else:
         services.mark_read(conversation, request.user)
         rows = list(history.filter(id__gt=after or 0).order_by('id')[:200])
+        changed = services.changed_since(conversation, _since(request))
+    group = conversation.is_group
     return JsonResponse({
-        'messages': services.serialize_many(rows, request.user, group=conversation.is_group),
+        'messages': services.serialize_many(rows, request.user, group=group),
+        'changed': services.serialize_many(changed, request.user, group=group),
         'seen': services.last_seen_id(conversation, request.user),
-        'has_older': has_older, 'can_send': can_send, 'call': call,
+        'has_older': has_older, 'can_send': can_send, 'call': call, 'stamp': stamp,
     })
+
+
+def _since(request):
+    """Mốc ?since= thành datetime, lùi 2 giây để không sót thay đổi rơi đúng lúc hỏi; None nếu thiếu / sai."""
+    try:
+        value = float(request.GET.get('since', ''))
+        return datetime.fromtimestamp(value, tz=dt_timezone.utc) - timedelta(seconds=2)
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+@login_required
+@require_POST
+def message_action(request, message_id, action):
+    """unsend (thu hồi tin của mình) | react (bày tỏ cảm xúc về một tin). Trả về tin đã cập nhật."""
+    message = services.get_message(request.user, message_id)
+    if message is None or action not in ('unsend', 'react'):
+        raise Http404
+    try:
+        if action == 'unsend':
+            services.unsend_message(request.user, message)
+        else:
+            services.react_message(request.user, message, request.POST.get('kind', ''))
+    except SocialError as error:
+        return JsonResponse({'ok': False, 'error': str(error)}, status=400)
+    message = services.get_message(request.user, message_id)
+    return JsonResponse({'ok': True, 'message': services.serialize(
+        message, request.user, group=message.conversation.is_group)})
 
 
 @login_required

@@ -1,0 +1,38 @@
+{% comment %}
+Hộp thoại báo cáo vi phạm, dùng chung cho mọi nút có data-report="post|comment|person|community"
+(social.js điền loại, id và tên của thứ bị báo cáo rồi mở hộp thoại).
+{% endcomment %}
+{% load social_tags %}
+{% report_reasons as reasons %}
+<div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="{% url 'social:report' %}" class="modal-content" id="reportForm">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <input type="hidden" name="kind" value="">
+            <input type="hidden" name="target" value="">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reportTitle"><i class="bi bi-flag-fill text-danger me-2"></i>Báo cáo <span id="reportLabel">nội dung</span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <fieldset>
+                    <legend class="form-label small">Vì sao bạn báo cáo?</legend>
+                    {% for value, label in reasons %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="reason" value="{{ value }}" id="reportReason{{ forloop.counter }}" required>
+                        <label class="form-check-label" for="reportReason{{ forloop.counter }}">{{ label }}</label>
+                    </div>
+                    {% endfor %}
+                </fieldset>
+                <label class="form-label small mt-3" for="reportNote">Mô tả thêm (không bắt buộc)</label>
+                <textarea name="note" id="reportNote" class="form-control form-control-sm" rows="2" maxlength="500"></textarea>
+                <p class="small text-muted mt-3 mb-0">Người bị báo cáo không biết ai đã báo. Nếu chỉ muốn không thấy người này nữa, bạn có thể chặn họ ở trang cá nhân của họ.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
+                <button class="btn btn-sm btn-danger"><i class="bi bi-flag-fill me-1"></i>Gửi báo cáo</button>
+            </div>
+        </form>
+    </div>
+</div>

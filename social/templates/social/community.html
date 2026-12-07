@@ -12,6 +12,7 @@
         <div class="profile-chips mt-2">
             <span class="topbar-chip"><i class="bi {% if community.is_private %}bi-lock-fill text-warning{% else %}bi-globe2 text-success{% endif %}"></i><span>{% if community.is_private %}Riêng tư{% else %}Công khai{% endif %}</span></span>
             <span class="topbar-chip"><i class="bi bi-people-fill text-primary"></i><span><strong class="text-white">{{ community.member_count }}</strong> thành viên</span></span>
+            {% if state == 'mod' %}<span class="topbar-chip"><i class="bi bi-shield-fill-check text-info"></i><span>Bạn là quản trị viên</span></span>{% endif %}
             {% if community.owner %}<a href="{% url 'social:profile' community.owner.username %}" class="topbar-chip text-decoration-none"><i class="bi bi-person-badge"></i><span>Chủ: {{ community.owner.get_full_name|default:community.owner.username }}</span></a>{% endif %}
         </div>
     </div>
@@ -25,9 +26,12 @@
             {% csrf_token %}<button class="btn btn-sm btn-outline-secondary"><i class="bi bi-hourglass-split me-1"></i>Đang chờ duyệt &bull; Rút yêu cầu</button>
         </form>
         {% else %}
-        <form method="post" action="{% url 'social:community_action' community.pk 'leave' %}" onsubmit="return confirm('Rời cộng đồng {{ community.name|escapejs }}?{% if state == 'owner' %} Bạn đang là chủ: thành viên vào sớm nhất sẽ lên thay, nếu không còn ai thì cộng đồng bị xoá.{% endif %}');">
+        <form method="post" action="{% url 'social:community_action' community.pk 'leave' %}" onsubmit="return confirm('Rời cộng đồng {{ community.name|escapejs }}?{% if state == 'owner' %} Bạn đang là chủ: quản trị viên (hoặc thành viên) vào sớm nhất sẽ lên thay, nếu không còn ai thì cộng đồng bị xoá.{% endif %}');">
             {% csrf_token %}<button class="btn btn-sm btn-outline-secondary"><i class="bi bi-box-arrow-right me-1"></i>Rời cộng đồng</button>
         </form>
+        {% endif %}
+        {% if state != 'owner' %}
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-report="community" data-report-id="{{ community.pk }}" data-report-label="cộng đồng {{ community.name }}" title="Báo cáo cộng đồng này"><i class="bi bi-flag"></i><span class="visually-hidden">Báo cáo cộng đồng</span></button>
         {% endif %}
     </div>
 </section>
@@ -35,24 +39,7 @@
 <div class="row g-3">
     <div class="col-xl-8">
         {% if is_member %}
-        <form method="post" enctype="multipart/form-data" class="card mb-3 composer" id="composer">
-            {% csrf_token %}
-            <div class="card-body">
-                <div class="d-flex gap-2">
-                    {% include "social/partials/avatar.html" with person=user %}
-                    <textarea name="body" id="composerBody" class="form-control" rows="2" maxlength="{{ max_length }}" placeholder="Viết gì đó cho {{ community.name }}..." aria-label="Nội dung bài viết"></textarea>
-                </div>
-                <div class="composer-preview small" id="composerPreview" hidden><i class="bi bi-image me-1"></i><span></span> <button type="button" class="btn-close btn-close-sm ms-2" aria-label="Bỏ ảnh"></button></div>
-                <div class="d-flex gap-2 align-items-center justify-content-between flex-wrap mt-2">
-                    <span class="d-flex gap-2">
-                        <label class="btn btn-sm btn-outline-secondary mb-0" for="composerImage"><i class="bi bi-image me-1"></i>Ảnh</label>
-                        <input type="file" name="image" id="composerImage" accept="image/*" class="visually-hidden">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" data-emoji="#composerBody"><i class="bi bi-emoji-smile me-1"></i>Emoji</button>
-                    </span>
-                    <button class="btn btn-sm btn-primary px-3"><i class="bi bi-send-fill me-1"></i>Đăng vào cộng đồng</button>
-                </div>
-            </div>
-        </form>
+        {% include "social/partials/composer.html" with placeholder="Viết gì đó cho "|add:community.name|add:"..." submit_label="Đăng vào cộng đồng" my_communities=None %}
         {% endif %}
 
         {% if readable %}
@@ -73,7 +60,7 @@
             </div>
         </div>
 
-        {% if state == 'owner' and community.is_private %}
+        {% if is_staff and community.is_private %}
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-person-check-fill me-2 text-warning"></i>Yêu cầu tham gia</span>
@@ -101,9 +88,20 @@
             <div class="list-group list-group-flush">
                 {% for person in members %}
                 <div class="list-group-item person-row">
-                    {% if person.pk == community.owner_id %}{% include "social/partials/person.html" with note="Chủ cộng đồng" %}{% else %}{% include "social/partials/person.html" %}{% endif %}
-                    {% if state == 'owner' and person != user %}
-                    <form method="post" action="{% url 'social:community_action' community.pk 'remove' %}" onsubmit="return confirm('Mời {{ person.username|escapejs }} ra khỏi cộng đồng?');">{% csrf_token %}<input type="hidden" name="username" value="{{ person.username }}"><button class="icon-btn" title="Mời ra khỏi cộng đồng" aria-label="Mời {{ person.username }} ra khỏi cộng đồng"><i class="bi bi-person-x"></i></button></form>
+                    {% if person.pk == community.owner_id %}{% include "social/partials/person.html" with note="Chủ cộng đồng" %}{% elif person.member_role == 'mod' %}{% include "social/partials/person.html" with note="Quản trị viên" %}{% else %}{% include "social/partials/person.html" %}{% endif %}
+                    {% if person != user and person.pk != community.owner_id %}
+                    <span class="d-flex gap-1 flex-shrink-0">
+                        {% if state == 'owner' %}
+                        {% if person.member_role == 'mod' %}
+                        <form method="post" action="{% url 'social:community_action' community.pk 'demote' %}">{% csrf_token %}<input type="hidden" name="username" value="{{ person.username }}"><button class="icon-btn is-on" title="Thôi làm quản trị viên" aria-label="Cho {{ person.username }} thôi làm quản trị viên"><i class="bi bi-shield-fill-check"></i></button></form>
+                        {% else %}
+                        <form method="post" action="{% url 'social:community_action' community.pk 'promote' %}">{% csrf_token %}<input type="hidden" name="username" value="{{ person.username }}"><button class="icon-btn" title="Chọn làm quản trị viên (duyệt người mới, mời thành viên ra, xoá bài và bình luận)" aria-label="Chọn {{ person.username }} làm quản trị viên"><i class="bi bi-shield-plus"></i></button></form>
+                        {% endif %}
+                        {% endif %}
+                        {% if state == 'owner' or state == 'mod' and person.member_role != 'mod' %}
+                        <form method="post" action="{% url 'social:community_action' community.pk 'remove' %}" onsubmit="return confirm('Mời {{ person.username|escapejs }} ra khỏi cộng đồng?');">{% csrf_token %}<input type="hidden" name="username" value="{{ person.username }}"><button class="icon-btn" title="Mời ra khỏi cộng đồng" aria-label="Mời {{ person.username }} ra khỏi cộng đồng"><i class="bi bi-person-x"></i></button></form>
+                        {% endif %}
+                    </span>
                     {% endif %}
                 </div>
                 {% endfor %}

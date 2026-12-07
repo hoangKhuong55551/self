@@ -1,0 +1,8 @@
+{% comment %}Lưới ảnh của một bài viết. Variables: owner (bài chứa ảnh), images (danh sách PostImage), link_post (bấm ảnh thì mở bài thay vì mở ảnh){% endcomment %}
+{% if images %}
+<div class="post-images count-{{ images|length }}">
+    {% for image in images %}
+    <a href="{% if link_post %}{% url 'social:post' owner.pk %}{% else %}{% url 'social:post_image_at' owner.pk forloop.counter0 %}{% endif %}"{% if not link_post %} target="_blank" rel="noopener"{% endif %} class="post-image"><img src="{% url 'social:post_image_at' owner.pk forloop.counter0 %}" alt="Ảnh {{ forloop.counter }}/{{ images|length }} trong bài viết của {{ owner.author.username }}" loading="lazy"></a>
+    {% endfor %}
+</div>
+{% endif %}

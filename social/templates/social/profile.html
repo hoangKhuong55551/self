@@ -65,6 +65,7 @@
             <button class="btn btn-sm {% if fans.following %}btn-primary{% else %}btn-outline-primary{% endif %}" aria-pressed="{{ fans.following|yesno:'true,false' }}"><i class="bi bi-{% if fans.following %}person-check-fill{% else %}person-plus{% endif %} me-1"></i>{% if fans.following %}Đang theo dõi{% else %}Theo dõi{% endif %}</button>
         </form>
         {% include "social/partials/friend_buttons.html" with back=request.path show_remove=True %}
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-report="person" data-report-id="{{ person.username }}" data-report-label="{{ person.get_full_name|default:person.username }}" title="Báo cáo người này"><i class="bi bi-flag"></i><span class="visually-hidden">Báo cáo người này</span></button>
     </div>
     {% else %}
     {% include "social/partials/friend_buttons.html" with back=request.path show_remove=True %}

@@ -9,6 +9,7 @@
     </a>
     <span class="flex-shrink-0">
         {% if c.my_state == 'owner' %}<span class="badge text-bg-primary">Chủ cộng đồng</span>
+        {% elif c.my_state == 'mod' %}<span class="badge text-bg-info">Quản trị viên</span>
         {% elif c.my_state == 'member' %}<span class="badge text-bg-secondary">Thành viên</span>
         {% elif c.my_state == 'pending' %}<span class="badge text-bg-warning">Chờ duyệt</span>
         {% else %}

@@ -210,15 +210,18 @@ class PostTests(Base):
     def act(self, post, action, **data):
         return self.client.post(reverse('social:post_action', args=[post.pk, action]), data, headers=XHR)
 
-    def feed_bodies(self, user):
-        return [p.body for p in posts.feed(user)[0]]
+    def feed_bodies(self, user, tab=posts.HOME):
+        return [p.body for p in posts.feed(user, tab=tab)[0]]
+
+    def explore_bodies(self, user):
+        return self.feed_bodies(user, posts.EXPLORE)
 
     def test_create_from_the_feed_page(self):
         r = self.client.post(reverse('social:feed'), {'body': ' Bài đầu tiên ', 'visibility': 'public', 'image': png()})
         self.assertRedirects(r, reverse('social:feed'))
         post = Post.objects.get()
         self.assertEqual((post.body, post.visibility, post.author), ('Bài đầu tiên', 'public', self.an))
-        self.assertTrue(post.image.name.endswith('.jpg'))
+        self.assertTrue(post.images.get().image.name.endswith('.jpg'))
         page = self.client.get(reverse('social:feed'))
         self.assertContains(page, 'Bài đầu tiên')
         self.assertEqual(self.client.get(reverse('social:post_image', args=[post.pk]))['Content-Type'], 'image/jpeg')
@@ -236,9 +239,13 @@ class PostTests(Base):
         self.post(self.binh, 'B-công khai', 'public')
         self.post(self.chi, 'C-bạn', 'friends')
         self.post(self.chi, 'C-công khai', 'public')
-        self.assertEqual(self.feed_bodies(self.an), ['C-công khai', 'B-công khai', 'B-bạn'])
-        self.assertEqual(self.feed_bodies(self.binh), ['C-công khai', 'B-công khai', 'B-bạn', 'B-riêng'])
-        self.assertEqual(self.feed_bodies(self.dung), ['C-công khai', 'B-công khai'])
+        # "Dành cho bạn": bài của mình và của bạn bè. "Khám phá": bài công khai của người chưa kết nối.
+        self.assertEqual(self.feed_bodies(self.an), ['B-công khai', 'B-bạn'])
+        self.assertEqual(self.explore_bodies(self.an), ['C-công khai'])
+        self.assertEqual(self.feed_bodies(self.binh), ['B-công khai', 'B-bạn', 'B-riêng'])
+        self.assertEqual(self.explore_bodies(self.binh), ['C-công khai'])
+        self.assertEqual(self.feed_bodies(self.dung), [])
+        self.assertEqual(self.explore_bodies(self.dung), ['C-công khai', 'B-công khai'])
 
     def test_hidden_or_inactive_authors_public_posts(self):
         self.post(self.chi, 'C-công khai', 'public')
@@ -333,9 +340,10 @@ class PostTests(Base):
         self.assertEqual((share.shared, share.author, share.visibility), (original, self.an, 'public'))
         mine = posts.feed(self.an)[0][0]
         self.assertEqual((mine.original, mine.share_target), (original, original))
-        for_dung = posts.feed(self.dung)[0][0]      # Dũng thấy lượt chia sẻ công khai nhưng không thấy bài gốc
+        # Dũng (người lạ) thấy lượt chia sẻ công khai ở tab Khám phá nhưng không thấy bài gốc
+        for_dung = posts.feed(self.dung, tab=posts.EXPLORE)[0][0]
         self.assertEqual((for_dung.body, for_dung.original), ('Hay nè', None))
-        page = self.as_user(self.dung).get(reverse('social:feed'))
+        page = self.as_user(self.dung).get(reverse('social:feed'), {'tab': 'explore'})
         self.assertContains(page, 'Hay nè')
         self.assertNotContains(page, 'Bài bạn bè của Bình')
         self.assertContains(page, 'bạn không có quyền xem')
@@ -364,11 +372,11 @@ class PostTests(Base):
         self.assertEqual(self.feed_bodies(self.an), ['Đổi chế độ'])
         self.act(post, 'visibility', visibility='friends')
         self.assertEqual(self.feed_bodies(self.binh), ['Đổi chế độ'])
-        self.assertEqual(self.feed_bodies(self.dung), [])
+        self.assertEqual(self.explore_bodies(self.dung), [])
         self.assertEqual(self.act(post, 'visibility', visibility='everyone').status_code, 400)
         r = self.client.post(reverse('social:post_action', args=[post.pk, 'visibility']), {'visibility': 'public'})
         self.assertRedirects(r, reverse('social:post', args=[post.pk]))   # không có JS vẫn đổi được
-        self.assertEqual(self.feed_bodies(self.dung), ['Đổi chế độ'])
+        self.assertEqual(self.explore_bodies(self.dung), ['Đổi chế độ'])
         self.as_user(self.binh)   # người khác không đổi được bài của An
         self.assertEqual(self.act(post, 'visibility', visibility='me').status_code, 400)
         self.assertNotContains(self.client.get(reverse('social:feed')), 'Ai xem được bài này')
@@ -391,7 +399,8 @@ class PostTests(Base):
 
     def test_only_the_author_deletes_and_files_go_too(self):
         post = posts.create_post(self.binh, 'Có ảnh', 'public', upload=png())
-        name, storage = post.image.name, post.image.storage
+        image = post.images.get().image
+        name, storage = image.name, image.storage
         self.assertEqual(self.act(post, 'delete').status_code, 400)
         self.assertTrue(Post.objects.filter(pk=post.pk).exists())
         self.as_user(self.binh)
@@ -422,15 +431,17 @@ class PostTests(Base):
         self.assertContains(self.client.get(reverse('social:post', args=[post.pk])), 'Bình luận 1')
 
     def test_feed_query_count_does_not_grow_with_posts(self):
+        # bạn bè (2), người đang theo dõi, chặn (2), trang bài, ảnh của các bài, 5 truy vấn số liệu
+        QUERIES = 12
         for i in range(3):
             self.post(self.binh, f'bài {i}', 'public')
-        with self.assertNumQueries(10):
+        with self.assertNumQueries(QUERIES):
             posts.feed(self.an)
         for i in range(6):
             p = self.post(self.binh, f'thêm {i}', 'public')
             posts.react(self.an, p, 'like')
             posts.add_comment(self.chi, p, 'hay')
-        with self.assertNumQueries(10):
+        with self.assertNumQueries(QUERIES):
             posts.feed(self.an)
 
 

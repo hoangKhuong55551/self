@@ -2,13 +2,15 @@
 Cộng đồng: nhóm người cùng đăng bài vào một bảng tin chung.
 Công khai: ai cũng đọc được và vào ngay. Riêng tư: chỉ thành viên đọc được, vào phải được chủ cộng đồng duyệt.
 Ai xem được bài nào vẫn do social/posts.py quyết định; ở đây chỉ lo thành viên.
+Ba vai trò: chủ cộng đồng (sửa, xoá cộng đồng, chọn quản trị viên), quản trị viên (duyệt người mới, mời
+thành viên ra, xoá bài và bình luận), thành viên.
 """
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Count, F, Q
 from django.urls import reverse
 
-from . import services
-from .models import Community, CommunityMember
+from . import alerts, services
+from .models import Community, CommunityMember, Notification
 from .services import SocialError
 
 MAX_NAME = 80
@@ -16,8 +18,12 @@ MAX_DESCRIPTION = 500
 MAX_OWNED = 20
 LIST_LIMIT = 30
 
-OWNER, MEMBER, PENDING, NONE = 'owner', 'member', 'pending', 'none'
+OWNER, MOD, MEMBER, PENDING, NONE = 'owner', 'mod', 'member', 'pending', 'none'
+INSIDE = (OWNER, MOD, MEMBER)     # các trạng thái là thành viên chính thức
+STAFF = (OWNER, MOD)              # được duyệt người mới, mời thành viên ra, xoá bài
 ACTIVE = CommunityMember.Status.ACTIVE
+ROLE_MOD = CommunityMember.Role.MOD
+ROLE_MEMBER = CommunityMember.Role.MEMBER
 
 
 def _with_counts(queryset):
@@ -41,25 +47,32 @@ def get(community_id):
 
 
 def state(community, user):
-    """Quan hệ của `user` với cộng đồng: owner | member | pending | none."""
+    """Quan hệ của `user` với cộng đồng: owner | mod | member | pending | none."""
     row = CommunityMember.objects.filter(community=community, user=user).first()
     if row is None:
         return NONE
-    if row.status != ACTIVE:
+    return _state_of(community, user.pk, row.status, row.role)
+
+
+def _state_of(community, user_id, status, role):
+    if status != ACTIVE:
         return PENDING
-    return OWNER if community.owner_id == user.pk else MEMBER
+    if community.owner_id == user_id:
+        return OWNER
+    return MOD if role == ROLE_MOD else MEMBER
 
 
 def can_read(community, user_state):
-    return not community.is_private or user_state in (OWNER, MEMBER)
+    return not community.is_private or user_state in INSIDE
 
 
 def mine(user):
     """Cộng đồng `user` đã tham gia hoặc đang chờ duyệt; mỗi dòng có `my_state`."""
-    states = dict(CommunityMember.objects.filter(user=user).values_list('community_id', 'status'))
+    states = {community_id: (status, role) for community_id, status, role in
+              CommunityMember.objects.filter(user=user).values_list('community_id', 'status', 'role')}
     rows = list(_with_counts(Community.objects.filter(pk__in=states)))
     for row in rows:
-        row.my_state = PENDING if states[row.pk] != ACTIVE else OWNER if row.owner_id == user.pk else MEMBER
+        row.my_state = _state_of(row, user.pk, *states[row.pk])
     return rows
 
 
@@ -82,9 +95,19 @@ def discover(user, query=''):
 
 
 def members(community):
+    """Thành viên chính thức, người vào trước đứng trước; mỗi người có `member_role` ('member' | 'mod')."""
     return (services.User.objects.filter(community_memberships__community=community,
                                          community_memberships__status=ACTIVE, is_active=True)
+            .annotate(member_role=F('community_memberships__role'))
             .select_related('profile').order_by('community_memberships__id'))
+
+
+def staff(community):
+    """Chủ cộng đồng và các quản trị viên (những người nhận yêu cầu tham gia)."""
+    return services.User.objects.filter(
+        Q(pk=community.owner_id) | Q(community_memberships__community=community,
+                                     community_memberships__status=ACTIVE,
+                                     community_memberships__role=ROLE_MOD), is_active=True).distinct()
 
 
 def pending(community):
@@ -115,6 +138,10 @@ def update(user, community, name, description, is_private):
         if not community.is_private:
             # Mở công khai: ai đang chờ duyệt thì vào luôn
             CommunityMember.objects.filter(community=community).update(status=ACTIVE)
+        else:
+            # Đóng lại: người ngoài không còn đọc được bài nên thông báo về các bài đó cũng gỡ
+            inside = CommunityMember.objects.filter(community=community, status=ACTIVE).values('user_id')
+            Notification.objects.filter(post__community=community).exclude(recipient_id__in=inside).delete()
 
 
 def delete(user, community):
@@ -129,25 +156,33 @@ def join(user, community):
     row, created = CommunityMember.objects.get_or_create(community=community, user=user, defaults={'status': status})
     if not created:
         return MEMBER if row.status == ACTIVE else PENDING
-    if status != ACTIVE and community.owner_id:
-        services.notify(community.owner, f'👥 {community.name}',
-                        f'{services.display_name(user)} xin tham gia cộng đồng.',
-                        reverse('social:community', args=[community.pk]), tag=f'community-{community.pk}')
+    if status != ACTIVE:
+        for person in staff(community):
+            services.notify(person, f'👥 {community.name}',
+                            f'{services.display_name(user)} xin tham gia cộng đồng.',
+                            reverse('social:community', args=[community.pk]), tag=f'community-{community.pk}')
     return MEMBER if status == ACTIVE else PENDING
 
 
 def leave(user, community):
-    """Rời cộng đồng (hoặc rút yêu cầu). Chủ rời thì thành viên lâu nhất lên thay; không còn ai thì xoá."""
+    """
+    Rời cộng đồng (hoặc rút yêu cầu). Chủ rời thì quản trị viên lâu nhất lên thay, không có thì thành viên
+    lâu nhất; không còn ai thì cộng đồng bị xoá.
+    """
     with transaction.atomic():
         CommunityMember.objects.filter(community=community, user=user).delete()
-        if community.owner_id not in (user.pk, None):
-            return
-        heir = CommunityMember.objects.filter(community=community, status=ACTIVE).select_related('user').first()
-        if heir is None:
-            community.delete()
-            return
-        community.owner = heir.user
-        community.save(update_fields=['owner'])
+        if community.owner_id in (user.pk, None):
+            active = CommunityMember.objects.filter(community=community, status=ACTIVE).select_related('user')
+            heir = active.filter(role=ROLE_MOD).first() or active.first()
+            if heir is None:
+                community.delete()
+                return
+            community.owner = heir.user
+            community.save(update_fields=['owner'])
+            if heir.role != ROLE_MEMBER:
+                heir.role = ROLE_MEMBER   # đã là chủ thì không cần vai trò quản trị viên nữa
+                heir.save(update_fields=['role'])
+    alerts.prune(user)
 
 
 def _as_owner(user, community):
@@ -155,8 +190,17 @@ def _as_owner(user, community):
         raise SocialError('Chỉ chủ cộng đồng mới làm được việc này.')
 
 
+def can_moderate(community, user):
+    return state(community, user) in STAFF
+
+
+def _as_staff(user, community):
+    if not can_moderate(community, user):
+        raise SocialError('Chỉ chủ cộng đồng và quản trị viên mới làm được việc này.')
+
+
 def approve(user, community, target):
-    _as_owner(user, community)
+    _as_staff(user, community)
     changed = CommunityMember.objects.filter(community=community, user=target,
                                              status=CommunityMember.Status.PENDING).update(status=ACTIVE)
     if not changed:
@@ -166,8 +210,34 @@ def approve(user, community, target):
 
 
 def remove(user, community, target):
-    """Từ chối yêu cầu hoặc mời một thành viên ra khỏi cộng đồng."""
-    _as_owner(user, community)
+    """Từ chối yêu cầu hoặc mời một thành viên ra khỏi cộng đồng. Quản trị viên không mời được chủ hay quản trị viên khác."""
+    _as_staff(user, community)
     if target.pk == user.pk:
         raise SocialError('Muốn rời cộng đồng, hãy bấm "Rời cộng đồng".')
-    CommunityMember.objects.filter(community=community, user=target).delete()
+    if target.pk == community.owner_id:
+        raise SocialError('Không mời được chủ cộng đồng ra khỏi cộng đồng.')
+    row = CommunityMember.objects.filter(community=community, user=target).first()
+    if row is None:
+        return
+    if row.role == ROLE_MOD and community.owner_id != user.pk:
+        raise SocialError('Chỉ chủ cộng đồng mới mời được quản trị viên ra.')
+    row.delete()
+    alerts.prune(target)
+
+
+def set_role(user, community, target, make_mod):
+    """Chủ cộng đồng chọn (hoặc thôi chọn) một thành viên làm quản trị viên."""
+    _as_owner(user, community)
+    if target.pk == user.pk:
+        raise SocialError('Bạn đang là chủ cộng đồng.')
+    role = ROLE_MOD if make_mod else ROLE_MEMBER
+    row = CommunityMember.objects.filter(community=community, user=target, status=ACTIVE).first()
+    if row is None:
+        raise SocialError('Người này không phải thành viên của cộng đồng.')
+    if row.role == role:
+        return
+    row.role = role
+    row.save(update_fields=['role'])
+    if make_mod:
+        services.notify(target, f'👥 {community.name}', 'Bạn vừa được chọn làm quản trị viên của cộng đồng.',
+                        reverse('social:community', args=[community.pk]), tag=f'community-{community.pk}')

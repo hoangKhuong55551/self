@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if query %}{{ query }} · {% endif %}Tìm bài viết | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        {% if searched %}
+        <p class="text-muted small mb-3">Kết quả cho <strong class="text-white">{{ query }}</strong> trong những bài bạn được xem.</p>
+        {% include "social/partials/post_list.html" with empty_title="Không tìm thấy bài nào" empty_text="Thử từ khoá khác, hoặc bấm vào một chủ đề ở bên cạnh." %}
+        {% else %}
+        <div class="card"><div class="card-body">
+            {% include "partials/empty_state.html" with icon="bi-search" title="Tìm bài viết" text="Nhập ít nhất 2 ký tự, hoặc một #hashtag, để tìm trong những bài bạn được xem." %}
+        </div></div>
+        {% endif %}
+    </div>
+    <div class="col-xl-4">
+        {% include "social/partials/tag_card.html" %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% include "social/partials/scripts.html" %}
+{% endblock %}

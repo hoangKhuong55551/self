@@ -4,6 +4,8 @@
  * trò chuyện, thưa dần khi không ai nhắn, và dừng hẳn khi tab bị ẩn.
  * Dùng chung cho chat hai người và nhóm. Tin nhắn có thể là chữ, ảnh, file, tin nhắn thoại, sticker,
  * một bài viết được chia sẻ, hoặc dòng thông báo của nhóm. Gọi thoại / video chỉ có ở chat hai người.
+ * Mỗi tin có thanh công cụ: bày tỏ cảm xúc, trả lời (trích tin đó), thu hồi (tin của mình). Tin bị thu hồi
+ * hoặc đổi cảm xúc ở máy khác được máy chủ trả về trong `changed` của lần hỏi kế tiếp và vẽ lại tại chỗ.
  */
 (function () {
   const dataEl = document.getElementById('chatData');
@@ -24,6 +26,8 @@
   // Mốc hỏi tin mới: chỉ tăng theo những gì máy chủ trả về, không tính tin mình vừa gửi,
   // để tin của người kia gửi cùng lúc (id nhỏ hơn) không bị bỏ sót.
   let cursor = 0;
+  let stamp = data.stamp || '';   // mốc thời gian của máy chủ: hỏi các tin đã đổi kể từ mốc này
+  let replyTo = null;             // tin đang được trả lời: {id, sender, text}
   let timer = null;
   let polling = false;
   let lastActivity = Date.now();
@@ -111,6 +115,95 @@
     return link;
   }
 
+  // Một dòng tóm tắt tin nhắn, cho thanh "Đang trả lời"
+  function summary(m) {
+    if (m.body) return m.body;
+    if (m.sticker) return 'Nhãn dán';
+    const att = m.attachment;
+    if (att) return att.image ? '📷 Ảnh' : att.audio ? '🎤 Tin nhắn thoại' : '📎 ' + att.name;
+    return m.post ? '🔗 Bài viết được chia sẻ' : '';
+  }
+
+  function toolButton(icon, label) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chat-tool';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    const i = document.createElement('i');
+    i.className = 'bi ' + icon;
+    button.append(i);
+    return button;
+  }
+
+  function closePickers() {
+    log.querySelectorAll('.chat-picker').forEach(el => el.remove());
+  }
+
+  // Bảng chọn cảm xúc của một tin: bấm lại cảm xúc đang chọn là gỡ
+  function togglePicker(m, tools) {
+    const open = tools.querySelector('.chat-picker');
+    closePickers();
+    if (open) return;
+    const picker = document.createElement('div');
+    picker.className = 'chat-picker';
+    picker.setAttribute('role', 'group');
+    picker.setAttribute('aria-label', 'Chọn cảm xúc');
+    (data.reactions || []).forEach(r => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = r.emoji;
+      button.title = r.label;
+      button.setAttribute('aria-label', r.label);
+      if (m.my_reaction === r.kind) button.classList.add('is-on');
+      button.addEventListener('click', () => { closePickers(); act(m.id, 'react', { kind: r.kind }); });
+      picker.append(button);
+    });
+    tools.append(picker);
+    picker.querySelector('button')?.focus();
+  }
+
+  // Thu hồi / bày tỏ cảm xúc: máy chủ trả về tin đã cập nhật, vẽ lại đúng tin đó
+  async function act(id, action, fields) {
+    const payload = new FormData();
+    Object.entries(fields || {}).forEach(([key, value]) => payload.append(key, value));
+    try {
+      const res = await fetch(data.message_url.replace('__id__', id).replace('__action__', action), {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'X-CSRFToken': csrf(), 'X-Requested-With': 'XMLHttpRequest' },
+        body: payload,
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) {
+        window.showToast?.(out.error || 'Chưa làm được, thử lại nhé.', 'danger');
+        return;
+      }
+      update(out.message);
+    } catch (e) {
+      window.showToast?.('Mất kết nối, thử lại nhé.', 'danger');
+    }
+  }
+
+  function setReply(m) {
+    const bar = document.getElementById('chatReply');
+    replyTo = m ? { id: m.id, sender: m.mine ? 'chính bạn' : (m.sender || data.partner_name || 'tin nhắn này'), text: summary(m) } : null;
+    if (!bar) return;
+    bar.hidden = !replyTo;
+    if (replyTo) {
+      document.getElementById('chatReplyName').textContent = replyTo.sender;
+      document.getElementById('chatReplyText').textContent = replyTo.text;
+      input?.focus();
+    }
+  }
+
+  function jumpTo(id) {
+    const row = log.querySelector(`.chat-msg[data-id="${Number(id)}"]`);
+    if (!row) { window.showToast?.('Tin được trả lời nằm ở phần cũ hơn. Bấm "Xem tin cũ hơn" để tải.', 'info'); return; }
+    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    row.classList.add('is-flash');
+    setTimeout(() => row.classList.remove('is-flash'), 1600);
+  }
+
   function bubble(m) {
     const row = document.createElement('div');
     row.dataset.id = m.id;
@@ -132,6 +225,27 @@
     const time = document.createElement('span');
     time.className = 'chat-time';
     time.textContent = m.time;
+    if (m.deleted) {
+      const gone = document.createElement('div');
+      gone.className = 'chat-bubble is-deleted';
+      gone.textContent = 'Tin nhắn đã thu hồi';
+      stack.append(gone);
+      row.append(stack, time);
+      return row;
+    }
+    if (m.reply) {
+      const quote = document.createElement('button');
+      quote.type = 'button';
+      quote.className = 'chat-reply';
+      quote.title = 'Tới tin được trả lời';
+      const who = document.createElement('strong');
+      who.textContent = 'Trả lời ' + m.reply.sender;
+      const text = document.createElement('span');
+      text.textContent = m.reply.text;
+      quote.append(who, text);
+      quote.addEventListener('click', () => jumpTo(m.reply.id));
+      stack.append(quote);
+    }
     if (m.sticker) {
       const sticker = document.createElement('div');
       sticker.className = 'chat-sticker';
@@ -148,9 +262,44 @@
         sticker.setAttribute('aria-label', 'Sticker ' + m.sticker);
       }
       stack.append(sticker);
-      row.append(stack, time);
-      return row;
+    } else {
+      stack.append(content(m));
     }
+
+    const tools = document.createElement('div');
+    tools.className = 'chat-tools';
+    const react = toolButton('bi-emoji-smile', 'Bày tỏ cảm xúc');
+    react.addEventListener('click', () => togglePicker(m, tools));
+    tools.append(react);
+    if (data.can_send) {
+      const reply = toolButton('bi-reply-fill', 'Trả lời tin này');
+      reply.addEventListener('click', () => setReply(m));
+      tools.append(reply);
+    }
+    if (m.mine) {
+      const unsend = toolButton('bi-trash3', 'Thu hồi tin nhắn');
+      unsend.addEventListener('click', () => {
+        if (window.confirm('Thu hồi tin nhắn này? Nội dung sẽ bị xoá với cả hai bên và không khôi phục được.')) act(m.id, 'unsend');
+      });
+      tools.append(unsend);
+    }
+    if (m.reactions && m.reactions.length) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chat-reacts' + (m.my_reaction ? ' is-mine-reaction' : '');
+      const total = m.reactions.reduce((sum, r) => sum + r.n, 0);
+      chip.textContent = m.reactions.slice(0, 3).map(r => r.emoji).join('') + (total > 1 ? ' ' + total : '');
+      chip.title = m.reactions.map(r => `${r.emoji} ${r.n}`).join('  ');
+      chip.setAttribute('aria-label', `${total} lượt bày tỏ cảm xúc. Bấm để chọn cảm xúc của bạn`);
+      chip.addEventListener('click', () => togglePicker(m, tools));
+      stack.append(chip);
+    }
+    row.append(stack, time, tools);
+    return row;
+  }
+
+  // Bong bóng của một tin không phải sticker: ảnh / tin nhắn thoại / file, bài viết được chia sẻ, chữ
+  function content(m) {
     const body = document.createElement('div');
     body.className = 'chat-bubble';
     const att = m.attachment;
@@ -189,9 +338,17 @@
       text.textContent = m.body;
       body.append(text);
     }
-    stack.append(body);
-    row.append(stack, time);
-    return row;
+    return body;
+  }
+
+  // Vẽ lại một tin đang hiện (vừa bị thu hồi hoặc đổi cảm xúc); tin chưa tải về thì bỏ qua
+  function update(m) {
+    const old = log.querySelector(`.chat-msg[data-id="${Number(m.id)}"]`);
+    if (!old) return;
+    // Tin nhắn thoại của dòng này có thể đang phát: dừng lại, vì trình phát cũ sắp bị thay
+    if (playing && old.querySelector('.chat-voice')) { playing.pause(); playing = null; }
+    old.replaceWith(bubble(m));
+    if (m.deleted && replyTo && replyTo.id === m.id) setReply(null);
   }
 
   function dayLabel(day) {
@@ -266,7 +423,7 @@
     if (polling || document.hidden) return;
     polling = true;
     try {
-      const res = await fetch(`${data.messages_url}?after=${cursor}`, {
+      const res = await fetch(`${data.messages_url}?after=${cursor}&since=${encodeURIComponent(stamp)}`, {
         credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
       if (res.status === 404 || res.redirected) { stop(); return; } // mất quyền xem hoặc hết phiên đăng nhập
@@ -278,6 +435,8 @@
         lastActivity = Date.now();
         if (stick) toBottom();
       }
+      (out.changed || []).forEach(update);
+      if (out.stamp) stamp = out.stamp;
       if (out.seen !== seen) { seen = out.seen; showSeen(); if (stick) toBottom(); }
       if (!out.can_send && data.can_send) { data.can_send = false; closeChat(); }
       if (out.call) window.LifeCall?.ring(out.call);
@@ -359,6 +518,7 @@
 
   // Gửi một tin bất kỳ (chữ, file, sticker, tin nhắn thoại). Trả về true nếu máy chủ nhận.
   async function deliver(payload) {
+    if (replyTo) payload.append('reply_to', replyTo.id);
     try {
       const res = await fetch(data.send_url, {
         method: 'POST', credentials: 'same-origin',
@@ -371,6 +531,7 @@
         return false;
       }
       append([out.message]);
+      setReply(null);
       showSeen();
       toBottom();
       lastActivity = Date.now();
@@ -494,6 +655,19 @@
     updateButtons();
   }
 
+  document.getElementById('chatReplyClear')?.addEventListener('click', () => setReply(null));
+  // Chạm vào một tin (màn hình cảm ứng) để hiện thanh công cụ của nó; chạm ra ngoài thì ẩn và đóng bảng cảm xúc
+  document.addEventListener('click', e => {
+    if (!log.isConnected) return;
+    if (!e.target.closest('.chat-tools, .chat-reacts')) closePickers();
+    const row = e.target.closest('.chat-msg');
+    log.querySelectorAll('.chat-msg.is-active').forEach(el => { if (el !== row) el.classList.remove('is-active'); });
+    if (row && log.contains(row) && !row.classList.contains('chat-system') && !e.target.closest('a, button, audio')) {
+      row.classList.toggle('is-active');
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePickers(); if (replyTo) setReply(null); } });
+
   // Nhóm chat: mở / đóng bảng thành viên
   const groupToggle = document.getElementById('groupToggle');
   const groupPanel = document.getElementById('groupPanel');
@@ -549,7 +723,10 @@
     const remoteVideo = document.getElementById('callRemote');
     const localVideo = document.getElementById('callLocal');
     const canShareScreen = !!navigator.mediaDevices.getDisplayMedia;
-    const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+    // Máy chủ STUN / TURN do máy chủ cấu hình (DJANGO_TURN_URLS). Không có TURN thì hai máy ở sau NAT chặt
+    // (4G, wifi công ty) có thể không nối được với nhau.
+    const ICE = { iceServers: data.ice_servers && data.ice_servers.length ? data.ice_servers
+      : [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
     const CAMERA = { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' };
 
     let call = null;      // {id, status, outgoing, kind, offer, answer}
