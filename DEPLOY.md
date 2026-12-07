@@ -45,6 +45,19 @@ Gói Free của Render không có Shell, nên không chạy `createsuperuser` đ
 
 Để nguyên biến này cũng không sao, vì lần build sau sẽ không làm gì thêm.
 
+### Xử lý báo cáo vi phạm của mạng xã hội
+
+Người dùng bấm **Báo cáo** trên bài viết, bình luận, hồ sơ hoặc cộng đồng. Báo cáo nằm ở trang admin, mục **Bạn bè & tin nhắn → Reports**. Chọn các báo cáo rồi dùng ô **Action**:
+
+- **Gỡ bài viết / bình luận bị báo cáo và đóng báo cáo**: xoá bài viết / bình luận đó và đóng mọi báo cáo đang mở về nó. Với báo cáo về một người hay một cộng đồng thì không tự xoá gì, bạn tự quyết định.
+- **Đánh dấu đã xử lý** / **Bỏ qua (không vi phạm)**: chỉ đóng báo cáo.
+
+Admin chỉ thấy đoạn trích của nội dung bị báo cáo, không duyệt được bài viết và tin nhắn riêng của người dùng.
+
+### Gọi thoại / video qua 4G (TURN)
+
+Mặc định cuộc gọi chỉ dùng STUN, nên hai máy ở sau mạng 4G hoặc tường lửa chặt có thể không nối được. Muốn chắc chắn thì thuê hoặc tự dựng một máy chủ TURN (ví dụ coturn), rồi thêm trên Render ba biến `DJANGO_TURN_URLS` (ví dụ `turn:turn.example.com:3478`, nhiều địa chỉ cách nhau bởi dấu phẩy), `DJANGO_TURN_USERNAME`, `DJANGO_TURN_CREDENTIAL`. Không đặt thì app chạy như cũ.
+
 ## 3. Chuyển dữ liệu từ máy lên
 
 1. Trên máy (`127.0.0.1:8000`): vào **Sao lưu → Tải file JSON**.

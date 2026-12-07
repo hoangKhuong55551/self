@@ -13,6 +13,8 @@
         <a href="{% url 'social:inbox' %}" class="shelf-tab {% if current == 'inbox' or current == 'thread' or current == 'group' %}active{% endif %}"><i class="bi bi-chat-dots-fill me-1"></i>Tin nhắn{% if social.unread %} <span class="badge rounded-pill text-bg-danger ms-1">{{ social.unread }}</span>{% endif %}</a>
         <a href="{% url 'social:saved' %}" class="shelf-tab {% if current == 'saved' %}active{% endif %}"><i class="bi bi-bookmark-fill me-1"></i>Đã lưu</a>
         <a href="{% url 'social:profile' user.username %}" class="shelf-tab {% if current == 'profile' and person == user or current == 'edit_profile' %}active{% endif %}"><i class="bi bi-person-badge me-1"></i>Hồ sơ của tôi</a>
+        <a href="{% url 'social:search' %}" class="shelf-tab {% if current == 'search' %}active{% endif %}"><i class="bi bi-search me-1"></i>Tìm bài</a>
     </div>
 </nav>
 {% endwith %}
+{% include "social/partials/report_modal.html" %}

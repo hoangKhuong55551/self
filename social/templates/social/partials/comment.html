@@ -1,30 +1,54 @@
 {% comment %}Một bình luận (hoặc một câu trả lời). Variables: c, root (bình luận gốc của cụm), post, is_reply, reactions, back{% endcomment %}
-{% load core_tags %}
+{% load core_tags social_tags %}
 <div class="comment{% if is_reply %} is-reply{% endif %}" id="comment-{{ c.pk }}">
     <a href="{% url 'social:profile' c.author.username %}" class="flex-shrink-0" aria-label="{{ c.author.username }}">{% include "social/partials/avatar.html" with person=c.author %}</a>
     <div class="comment-main">
         <div class="comment-bubble">
             <a href="{% url 'social:profile' c.author.username %}" class="small fw-semibold text-white text-decoration-none">{{ c.author.get_full_name|default:c.author.username }}</a>
-            <div class="comment-text">{{ c.body|urlize }}</div>
+            <div class="comment-text">{{ c.body|rich }}</div>
             {% if c.reaction_total %}<span class="comment-reacts" title="{{ c.reaction_total }} lượt bày tỏ cảm xúc"><span class="post-emojis">{% for e in c.reaction_top %}{{ e }}{% endfor %}</span> {{ c.reaction_total }}</span>{% endif %}
         </div>
         <div class="comment-meta">
             {% url 'social:comment_react' c.pk as react_url %}
             {% include "social/partials/react.html" with url=react_url item=c key=c.pk small=True %}
             <button type="button" class="comment-link" data-reply-toggle="{{ root.pk }}" data-reply-name="{{ c.author.get_full_name|default:c.author.username }}">Trả lời</button>
-            {% if post.share_target %}
-            <form method="post" action="{% url 'social:comment_quote' c.pk %}" class="d-inline" onsubmit="return confirm('Chia sẻ bình luận này lên trang của bạn (bạn bè xem được)?');">
-                {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
-                <button class="comment-link">Chia sẻ</button>
-            </form>
-            {% endif %}
             {% if c.can_delete %}
-            <form method="post" action="{% url 'social:comment_delete' c.pk %}" class="js-post-form d-inline">
+            <form method="post" action="{% url 'social:comment_delete' c.pk %}" class="js-post-form d-inline" data-confirm="Xoá bình luận này{% if not is_reply and c.reply_list %} và {{ c.reply_list|length }} câu trả lời của nó{% endif %}?">
                 {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
                 <button class="comment-link comment-del" title="Xoá bình luận{% if not is_reply and c.reply_list %} và các câu trả lời{% endif %}">Xoá</button>
             </form>
             {% endif %}
-            <span class="text-dim" title="{{ c.created_at|date:'H:i d/m/Y' }}">{{ c.created_at|ago }}</span>
+            {% if not c.is_mine %}
+            <button type="button" class="comment-link" data-report="comment" data-report-id="{{ c.pk }}" data-report-label="bình luận của {{ c.author.get_full_name|default:c.author.username }}">Báo cáo</button>
+            {% endif %}
+            <span class="text-dim" title="{{ c.created_at|date:'H:i d/m/Y' }}">{{ c.created_at|ago }}{% if c.edited_at %} &bull; <span title="Sửa lúc {{ c.edited_at|date:'H:i d/m/Y' }}">đã sửa</span>{% endif %}</span>
+            {# <details>: mở / đóng không cần JS. Khi mở, khung chiếm trọn một dòng bên dưới (xem .comment-more trong main.css) #}
+            {% if c.is_mine %}
+            <details class="comment-more">
+                <summary class="comment-link">Sửa</summary>
+                <form method="post" action="{% url 'social:comment_edit' c.pk %}" class="js-post-form comment-form">
+                    {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}">
+                    <input type="text" name="body" class="form-control form-control-sm" maxlength="1000" value="{{ c.body }}" aria-label="Sửa bình luận" required autocomplete="off">
+                    <button class="btn btn-sm btn-primary" aria-label="Lưu bình luận"><i class="bi bi-check-lg"></i></button>
+                </form>
+            </details>
+            {% endif %}
+            {% if post.share_target %}
+            <details class="comment-more">
+                <summary class="comment-link">Chia sẻ</summary>
+                <form method="post" action="{% url 'social:comment_quote' c.pk %}" class="post-fwd-form">
+                    {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                    <div class="post-fwd-title"><i class="bi bi-arrow-90deg-right me-1"></i>Chia sẻ bình luận này lên trang của tôi</div>
+                    <textarea name="body" class="form-control form-control-sm mb-2" rows="2" maxlength="5000" placeholder="Nói gì đó về bình luận này (không bắt buộc)" aria-label="Lời dẫn khi chia sẻ bình luận"></textarea>
+                    <div class="d-flex gap-2 justify-content-end align-items-center">
+                        <select name="visibility" class="form-select form-select-sm w-auto" aria-label="Ai xem được lượt chia sẻ">
+                            {% for value, label in visibilities %}<option value="{{ value }}"{% if value == 'friends' %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                        </select>
+                        <button class="btn btn-sm btn-primary"><i class="bi bi-arrow-90deg-right me-1"></i>Chia sẻ</button>
+                    </div>
+                </form>
+            </details>
+            {% endif %}
         </div>
         {% if not is_reply %}
         {% if c.reply_list %}

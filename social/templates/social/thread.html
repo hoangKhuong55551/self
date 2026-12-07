@@ -116,6 +116,7 @@
             {% for m in chat.messages %}
             {% ifchanged m.day %}<div class="chat-day">{{ m.day }}</div>{% endifchanged %}
             {% if m.system %}<div class="chat-msg chat-system">{{ m.body }}</div>
+            {% elif m.deleted %}<div class="chat-msg{% if m.mine %} is-mine{% endif %}"><div class="chat-stack"><div class="chat-bubble is-deleted">Tin nhắn đã thu hồi</div></div><span class="chat-time">{{ m.time }}</span></div>
             {% else %}
             <div class="chat-msg{% if m.mine %} is-mine{% endif %}"><div class="chat-stack">{% if m.sender %}<span class="chat-sender">{{ m.sender }}</span>{% endif %}{% if m.sticker_url %}<div class="chat-sticker is-image"><img src="{{ m.sticker_url }}" alt="Nhãn dán"></div>{% elif m.sticker %}<div class="chat-sticker">{{ m.sticker }}</div>{% else %}<div class="chat-bubble{% if m.attachment.image %} has-image{% endif %}">{% if m.attachment.image %}<a href="{{ m.attachment.url }}" target="_blank" rel="noopener" class="chat-image"><img src="{{ m.attachment.url }}" alt="Ảnh: {{ m.attachment.name }}"></a>{% elif m.attachment.audio %}<audio controls preload="none" src="{{ m.attachment.url }}"></audio>{% elif m.attachment %}<a href="{{ m.attachment.url }}" class="chat-file" download><i class="bi bi-file-earmark-arrow-down"></i><span class="min-w-0"><span class="chat-file-name">{{ m.attachment.name }}</span><span class="chat-file-size">{{ m.attachment.size }}</span></span></a>{% endif %}{% if m.post.url %}<a href="{{ m.post.url }}" class="chat-post"><span class="chat-post-meta"><strong>Bài viết của {{ m.post.author }}</strong><span>{{ m.post.text }}</span></span></a>{% elif m.post %}<div class="chat-post is-gone">Bài viết đã bị xoá hoặc bạn không có quyền xem.</div>{% endif %}{% if m.body %}<div class="chat-text">{{ m.body }}</div>{% endif %}</div>{% endif %}</div><span class="chat-time">{{ m.time }}</span></div>
             {% endif %}
@@ -129,6 +130,11 @@
         <span class="text-truncate" id="chatAttachName"></span>
         <span class="text-dim text-nowrap" id="chatAttachSize"></span>
         <button type="button" class="btn-close btn-close-sm ms-auto" id="chatAttachClear" aria-label="Bỏ file đính kèm"></button>
+    </div>
+    <div class="chat-attach chat-replying" id="chatReply" hidden>
+        <i class="bi bi-reply-fill"></i>
+        <span class="min-w-0"><span class="d-block text-dim">Đang trả lời <strong id="chatReplyName"></strong></span><span class="d-block text-truncate" id="chatReplyText"></span></span>
+        <button type="button" class="btn-close btn-close-sm ms-auto" id="chatReplyClear" aria-label="Thôi trả lời tin này"></button>
     </div>
     <div class="chat-record" id="chatRecord" hidden role="status">
         <span class="chat-record-dot" aria-hidden="true"></span>
@@ -145,7 +151,7 @@
         <button type="button" class="icon-btn chat-attach-btn" id="chatMic" title="Gửi tin nhắn thoại" aria-label="Thu và gửi tin nhắn thoại"><i class="bi bi-mic-fill"></i></button>
         <button class="btn btn-primary" id="chatSend" aria-label="Gửi"><i class="bi bi-send-fill"></i></button>
     </form>
-    <div class="chat-hint">Enter để gửi, Shift+Enter để xuống dòng. Dán hoặc kéo thả ảnh vào đây để gửi.</div>
+    <div class="chat-hint">Enter để gửi, Shift+Enter để xuống dòng. Dán hoặc kéo thả ảnh vào đây để gửi. Rê chuột (hoặc chạm) vào một tin để trả lời, thả cảm xúc hay thu hồi.</div>
     {% else %}
     <div class="chat-closed"><i class="bi bi-lock-fill me-1"></i>{% if blocked %}Bạn đã chặn người này nên không nhắn tiếp được.{% else %}Hai bạn không còn là bạn bè nên không nhắn tiếp được.{% endif %} Tin nhắn cũ vẫn được giữ lại.</div>
     {% endif %}
@@ -156,5 +162,5 @@
 {% block extra_js %}
 <script src="{% static 'js/emoji-data.js' %}?v=1.0"></script>
 <script src="{% static 'js/emoji.js' %}?v=1.1"></script>
-<script src="{% static 'js/chat.js' %}?v=2.1"></script>
+<script src="{% static 'js/chat.js' %}?v=3.0"></script>
 {% endblock %}

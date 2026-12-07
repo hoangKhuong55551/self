@@ -1,0 +1,7 @@
+{% comment %}Một trang bài viết và link sang trang kế. Variables: posts, more, page_query, back (khi được tải thêm bằng JS){% endcomment %}
+{% for post in posts %}
+{% include "social/partials/post.html" %}
+{% endfor %}
+{% if more %}
+<div class="text-center mb-3" data-more-wrap><a href="?{{ page_query }}before={{ more }}" class="btn btn-outline-secondary btn-sm px-4" data-more>Xem các bài cũ hơn</a></div>
+{% endif %}

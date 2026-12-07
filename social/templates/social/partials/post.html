@@ -2,16 +2,16 @@
 Một bài viết. Variables: post (đã qua posts.decorate), visibilities, reactions, back (URL quay lại khi không có JS).
 Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả thẻ bằng bản mới máy chủ trả về.
 {% endcomment %}
-{% load core_tags %}
+{% load core_tags social_tags %}
 {% with back=back|default:request.get_full_path %}
-<article class="card post mb-3" id="post-{{ post.pk }}" data-post="{{ post.pk }}">
+<article class="card post mb-3" id="post-{{ post.pk }}" data-post="{{ post.pk }}"{% if post.show_comments %} data-shown="{{ post.comments_shown }}"{% endif %}>
     <div class="card-body">
         <header class="post-head">
             <a href="{% url 'social:profile' post.author.username %}" class="person-link">
                 {% include "social/partials/avatar.html" with person=post.author %}
                 <span class="min-w-0">
                     <span class="d-block small fw-semibold text-white text-truncate">{{ post.author.get_full_name|default:post.author.username }}{% if post.is_share %} <span class="fw-normal text-muted">đã chia sẻ một {% if post.shared_comment_id %}bình luận{% else %}bài viết{% endif %}</span>{% endif %}</span>
-                    <span class="d-block text-dim" style="font-size: 0.74rem;" title="{{ post.created_at|date:'H:i d/m/Y' }}">{{ post.created_at|ago }} &bull; <i class="bi {{ post.visibility_icon }}" title="{{ post.get_visibility_display }}"></i> <span class="visually-hidden">{{ post.get_visibility_display }}</span></span>
+                    <span class="d-block text-dim" style="font-size: 0.74rem;" title="{{ post.created_at|date:'H:i d/m/Y' }}">{{ post.created_at|ago }} &bull; <i class="bi {{ post.visibility_icon }}" title="{{ post.get_visibility_display }}"></i> <span class="visually-hidden">{{ post.get_visibility_display }}</span>{% if post.edited_at %} &bull; <span title="Sửa lúc {{ post.edited_at|date:'H:i d/m/Y' }}">đã chỉnh sửa</span>{% endif %}</span>
                 </span>
             </a>
             <div class="dropdown flex-shrink-0">
@@ -29,6 +29,11 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                         <div class="dropdown-divider"></div>
                     </form>
                     {% endif %}
+                    {% if post.is_mine %}
+                    <button type="button" class="dropdown-item" data-edit-toggle><i class="bi bi-pencil-square me-2"></i>Sửa bài viết</button>
+                    {% else %}
+                    <button type="button" class="dropdown-item" data-report="post" data-report-id="{{ post.pk }}" data-report-label="bài viết của {{ post.author.get_full_name|default:post.author.username }}"><i class="bi bi-flag me-2"></i>Báo cáo bài viết</button>
+                    {% endif %}
                     {% if post.can_delete %}
                     <form method="post" action="{% url 'social:post_action' post.pk 'delete' %}" onsubmit="return confirm('Xoá bài viết này? Bình luận và cảm xúc cũng bị xoá.');">
                         {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
@@ -40,8 +45,30 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
         </header>
         {% if post.community %}<a href="{% url 'social:community' post.community.pk %}" class="post-community"><i class="bi bi-collection-fill"></i><span class="text-truncate">{{ post.community.name }}</span></a>{% endif %}
 
-        {% if post.body %}<div class="post-body">{{ post.body|urlize }}</div>{% endif %}
-        {% if post.image %}<a href="{% url 'social:post_image' post.pk %}" target="_blank" rel="noopener" class="post-image"><img src="{% url 'social:post_image' post.pk %}" alt="Ảnh trong bài viết của {{ post.author.username }}" loading="lazy"></a>{% endif %}
+        <div class="post-content">
+            {% if post.body %}<div class="post-body">{{ post.body|rich }}</div>{% endif %}
+            {% include "social/partials/post_images.html" with owner=post images=post.image_list %}
+        </div>
+        {% if post.is_mine %}
+        <form method="post" action="{% url 'social:post_action' post.pk 'edit' %}" class="js-post-form post-edit" hidden>
+            {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+            <textarea name="body" class="form-control mb-2" rows="4" maxlength="5000" aria-label="Nội dung bài viết"{% if not post.is_share and not post.image_list %} required{% endif %}>{{ post.body }}</textarea>
+            {% if post.image_list %}
+            <div class="post-edit-images">
+                {% for image in post.image_list %}
+                <label class="post-edit-image" title="Đánh dấu để gỡ ảnh này khỏi bài">
+                    <img src="{% url 'social:post_image_at' post.pk forloop.counter0 %}" alt="Ảnh {{ forloop.counter }}" loading="lazy">
+                    <span><input type="checkbox" class="form-check-input" name="remove_image" value="{{ image.pk }}"> Gỡ ảnh</span>
+                </label>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="d-flex gap-2 justify-content-end">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-edit-cancel>Huỷ</button>
+                <button class="btn btn-sm btn-primary"><i class="bi bi-check-lg me-1"></i>Lưu</button>
+            </div>
+        </form>
+        {% endif %}
 
         {% if post.is_share %}
         <div class="post-shared">
@@ -49,7 +76,7 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
             <div class="comment-quote">
                 <a href="{% url 'social:profile' post.quoted.author.username %}" class="small fw-semibold text-white text-decoration-none">{{ post.quoted.author.get_full_name|default:post.quoted.author.username }}</a>
                 <span class="small text-muted">đã bình luận:</span>
-                <div class="comment-text">{{ post.quoted.body|urlize }}</div>
+                <div class="comment-text">{{ post.quoted.body|rich }}</div>
             </div>
             <a href="{% url 'social:post' post.original.pk %}#comment-{{ post.quoted.pk }}" class="small">Xem trong bài viết của {{ post.original.author.get_full_name|default:post.original.author.username }} <i class="bi bi-arrow-right"></i></a>
             {% elif post.shared_comment_id %}
@@ -62,8 +89,8 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                     <span class="d-block text-dim" style="font-size: 0.74rem;">{{ post.original.created_at|date:"H:i d/m/Y" }}</span>
                 </span>
             </a>
-            {% if post.original.body %}<div class="post-body">{{ post.original.body|urlize }}</div>{% endif %}
-            {% if post.original.image %}<a href="{% url 'social:post' post.original.pk %}" class="post-image"><img src="{% url 'social:post_image' post.original.pk %}" alt="Ảnh trong bài viết gốc" loading="lazy"></a>{% endif %}
+            {% if post.original.body %}<div class="post-body">{{ post.original.body|rich }}</div>{% endif %}
+            {% include "social/partials/post_images.html" with owner=post.original images=post.original.images.all link_post=True %}
             <a href="{% url 'social:post' post.original.pk %}" class="small">Xem bài gốc <i class="bi bi-arrow-right"></i></a>
             {% else %}
             <div class="small text-muted"><i class="bi bi-lock-fill me-1"></i>Bài viết gốc đã bị xoá hoặc bạn không có quyền xem.</div>
@@ -125,6 +152,13 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
 
         {% if post.show_comments %}
         <section class="post-comments" aria-label="Bình luận">
+            {% if post.comments_more %}
+            <form method="post" action="{% url 'social:post_action' post.pk 'comments' %}" class="js-post-form">
+                {% csrf_token %}<input type="hidden" name="next" value="{% url 'social:post' post.pk %}?shown={{ post.comments_next }}">
+                <input type="hidden" name="shown" value="{{ post.comments_next }}">
+                <button class="comment-link" data-keep-scroll><i class="bi bi-arrow-up-circle me-1"></i>Xem các bình luận cũ hơn</button>
+            </form>
+            {% endif %}
             {% for c in post.comment_list %}
             {% include "social/partials/comment.html" with root=c is_reply=False %}
             {% empty %}

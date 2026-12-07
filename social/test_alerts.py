@@ -14,7 +14,9 @@ class AlertTests(Base):
         self.item = self.post(self.an, 'bài của An', 'public')
 
     def kinds(self, user):
-        return list(Notification.objects.filter(recipient=user).values_list('kind', flat=True))
+        # Thông báo đã gỡ còn nằm trong bảng một lúc (để chống gửi lại) nhưng không hiện với người dùng
+        return list(Notification.objects.filter(recipient=user, retracted_at__isnull=True)
+                    .values_list('kind', flat=True))
 
     def test_reacting_notifies_once_and_removing_it_takes_the_alert_back(self):
         posts.react(self.binh, self.item, 'like')
@@ -120,8 +122,9 @@ class ProfileFanTests(Base):
         self.act('follow')
         self.act('unlike')
         self.act('unfollow')
-        self.assertEqual((ProfileLike.objects.count(), Follow.objects.count(), Notification.objects.count()),
-                         (0, 0, 0))
+        shown = Notification.objects.filter(retracted_at__isnull=True).count()
+        self.assertEqual((ProfileLike.objects.count(), Follow.objects.count(), shown), (0, 0, 0))
+        self.assertEqual(alerts.unread_count(self.binh), 0)
         self.act('like', 'an')
         self.assertEqual(ProfileLike.objects.count(), 0)
 

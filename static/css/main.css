@@ -3189,3 +3189,87 @@ details.card:not([open]) > summary { border-bottom: 0; }
   .call-buttons { width: 100%; justify-content: center; }
   .call-stage { height: 40dvh; }
 }
+
+/* ─── Mạng xã hội: nhiều ảnh, sửa bài, hashtag, báo cáo, cảm xúc và trả lời tin nhắn ─── */
+.mention, .hashtag { font-weight: 600; text-decoration: none; }
+.mention:hover, .hashtag:hover { text-decoration: underline; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.hashtag-chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.65rem; border-radius: 99px;
+  font-size: 0.8rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere;
+  color: var(--accent-light); background: var(--accent-primary-soft);
+}
+.hashtag-chip:hover { background: rgba(var(--accent-rgb), 0.26); }
+.hashtag-chip span { font-weight: 400; font-size: 0.72rem; color: var(--text-muted); }
+.icon-btn.is-on { color: var(--accent-light); }
+
+/* Lưới ảnh: 1 ảnh giữ tỉ lệ gốc; từ 2 ảnh trở lên xếp ô vuông, số lẻ thì ảnh đầu chiếm cả hàng */
+.post-images { display: grid; gap: 4px; margin-bottom: 0.7rem; border-radius: 0.9rem; overflow: hidden; border: 1px solid var(--glass-border); }
+.post-images .post-image { margin: 0; min-width: 0; }
+.post-images .post-image img { border: 0; border-radius: 0; }
+.post-images:not(.count-1) { grid-template-columns: repeat(2, 1fr); }
+.post-images:not(.count-1) .post-image img { height: 100%; max-height: none; aspect-ratio: 1; }
+.post-images.count-3 .post-image:first-child, .post-images.count-5 .post-image:first-child { grid-column: 1 / -1; }
+.post-images.count-3 .post-image:first-child img, .post-images.count-5 .post-image:first-child img { aspect-ratio: 2; }
+.post-images.count-6 { grid-template-columns: repeat(3, 1fr); }
+
+.post-edit { margin-bottom: 0.7rem; }
+.post-edit[hidden] { display: none; }
+.post-edit-images { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+.post-edit-image { display: grid; gap: 0.25rem; font-size: 0.75rem; color: var(--text-muted); cursor: pointer; }
+.post-edit-image img { width: 84px; height: 84px; object-fit: cover; border-radius: 0.6rem; border: 1px solid var(--glass-border); }
+.post-edit-image:has(input:checked) img { opacity: 0.35; outline: 2px solid var(--accent-rose); }
+
+.composer-preview { gap: 0.5rem; }
+.composer-thumbs { display: flex; flex-wrap: wrap; gap: 0.35rem; flex: none; }
+.composer-thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--glass-border); }
+
+/* Sửa / chia sẻ bình luận: <details> nằm trong hàng meta, khi mở thì khung chiếm trọn một dòng bên dưới */
+.comment-more > summary { list-style: none; display: inline; cursor: pointer; }
+.comment-more > summary::-webkit-details-marker { display: none; }
+.comment-more[open] { flex: 1 0 100%; order: 9; }
+.comment-more[open] > summary { color: var(--text-strong); }
+.comment-more > form { margin-top: 0.4rem; }
+.post-list.is-loading [data-more] { opacity: 0.6; pointer-events: none; }
+
+/* Tin nhắn: thanh công cụ (cảm xúc, trả lời, thu hồi) hiện khi rê chuột, đang focus, hoặc vừa chạm vào tin */
+.chat-msg { position: relative; }
+.chat-tools { display: flex; gap: 0.1rem; flex: none; align-self: center; opacity: 0; visibility: hidden; transition: opacity 0.15s; position: relative; }
+.chat-msg:hover .chat-tools, .chat-msg:focus-within .chat-tools, .chat-msg.is-active .chat-tools { opacity: 1; visibility: visible; }
+.chat-tool {
+  width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.85rem; color: var(--text-muted); background: transparent;
+}
+.chat-tool:hover, .chat-tool:focus-visible { color: var(--text-strong); background: var(--bg-surface-hover); }
+.chat-picker {
+  position: absolute; bottom: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); z-index: 5;
+  display: flex; gap: 0.1rem; padding: 0.25rem 0.4rem; border-radius: 99px;
+  background: var(--menu-solid); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-lg);
+}
+.chat-msg.is-mine .chat-picker { left: auto; right: 0; transform: none; }
+.chat-msg:not(.is-mine) .chat-picker { left: 0; transform: none; }
+.chat-picker button { width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1.25rem; line-height: 1; transition: transform 0.12s; }
+.chat-picker button:hover, .chat-picker button:focus-visible { transform: scale(1.25); }
+.chat-picker button.is-on { background: var(--accent-primary-soft); }
+.chat-reacts {
+  display: inline-flex; align-items: center; gap: 0.2rem; margin: -0.35rem 0.5rem 0; padding: 0.05rem 0.4rem; z-index: 1;
+  border-radius: 99px; font-size: 0.72rem; color: var(--text-muted); cursor: pointer;
+  background: var(--menu-solid); border: 1px solid var(--glass-border);
+}
+.chat-reacts.is-mine-reaction { border-color: rgba(var(--accent-rgb), 0.6); color: var(--text-strong); }
+.chat-bubble.is-deleted, .chat-msg.is-mine .chat-bubble.is-deleted {
+  font-style: italic; color: var(--text-dim); background: transparent; border: 1px dashed var(--glass-border);
+}
+.chat-reply {
+  display: block; max-width: 100%; margin: 0 0.3rem -0.35rem; padding: 0.3rem 0.7rem 0.6rem; border: 0; text-align: left;
+  border-radius: 0.9rem; font-size: 0.75rem; color: var(--text-muted); background: var(--bg-inset); cursor: pointer;
+}
+.chat-reply strong { display: block; font-size: 0.7rem; color: var(--text-dim); }
+.chat-reply span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.chat-msg.is-flash .chat-bubble, .chat-msg.is-flash .chat-sticker { outline: 2px solid rgb(var(--accent-rgb)); outline-offset: 2px; }
+.chat-replying { margin-bottom: 0.4rem; }
+.chat-replying > i { color: var(--accent-light); }
+@media (hover: none) {
+  /* Màn hình cảm ứng: thanh công cụ chỉ hiện với tin vừa chạm, không chiếm chỗ của các tin khác */
+  .chat-msg:not(.is-active) .chat-tools { display: none; }
+}

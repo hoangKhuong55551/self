@@ -1,0 +1,16 @@
+{% comment %}Ô tìm bài viết và các hashtag đang được dùng nhiều. Variables: trending [(tag, số bài)], query{% endcomment %}
+<div class="card mb-3">
+    <div class="card-header"><i class="bi bi-search me-2 text-primary"></i>Tìm bài viết</div>
+    <div class="card-body">
+        <form method="get" action="{% url 'social:search' %}" role="search" class="d-flex gap-2">
+            <input type="search" name="q" class="form-control form-control-sm" value="{{ query }}" maxlength="100" placeholder="Từ khoá hoặc #hashtag" aria-label="Tìm bài viết">
+            <button class="btn btn-sm btn-primary" aria-label="Tìm"><i class="bi bi-search"></i></button>
+        </form>
+        {% if trending %}
+        <div class="small text-muted mt-3 mb-2">Chủ đề trong 7 ngày qua</div>
+        <div class="tag-cloud">
+            {% for tag, count in trending %}<a href="{% url 'social:search' %}?q=%23{{ tag|urlencode }}" class="hashtag-chip">#{{ tag }} <span>{{ count }}</span></a>{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>

@@ -229,9 +229,10 @@ class MessagingTests(Base):
         self.assertEqual(services.counts(self.binh)['unread'], 0)  # mở ra là đã đọc
 
         self.client.force_login(self.an)
-        self.assertEqual(self.client.get(self.poll_url, {'after': data['message']['id']}).json(),
-                         {'messages': [], 'seen': data['message']['id'], 'has_older': False, 'can_send': True,
-                          'call': None})
+        out = self.client.get(self.poll_url, {'after': data['message']['id']}).json()
+        self.assertTrue(float(out.pop('stamp')) > 0)   # mốc để lần hỏi sau nhận các tin đã đổi
+        self.assertEqual(out, {'messages': [], 'changed': [], 'seen': data['message']['id'], 'has_older': False,
+                               'can_send': True, 'call': None})
 
     def test_message_body_is_escaped(self):
         self.send('<script>alert(1)</script>')

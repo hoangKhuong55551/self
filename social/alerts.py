@@ -3,6 +3,8 @@ Thông báo trong chuông (bên cạnh phần nhắc hạn của core/notificati
 trả lời, chia sẻ bài viết / bình luận của mình, thích trang cá nhân, theo dõi mình, hoặc người mình theo dõi đăng bài.
 Mỗi thông báo là một dòng Notification; câu chữ và đường dẫn dựng ở đây lúc hiển thị.
 """
+from datetime import timedelta
+
 from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
@@ -15,6 +17,9 @@ BELL_LIMIT = 8          # số thông báo trong chuông
 PAGE_LIMIT = 60         # số thông báo trên trang "Tất cả thông báo"
 SCAN_LIMIT = 400        # số dòng mới nhất được đọc để gộp thành cụm
 MAX_FOLLOWERS_NOTIFIED = 500
+# Gỡ rồi bật lại (thích / bỏ thích, theo dõi / bỏ theo dõi, thả / gỡ cảm xúc) trong khoảng này thì
+# thông báo cũ hiện lại, không gửi thông báo đẩy mới: bấm liên tục không làm phiền được người kia.
+RETRACT_COOLDOWN = timedelta(hours=1)
 
 # loại -> (icon, màu, câu sau tên người làm)
 STYLES = {
@@ -27,6 +32,7 @@ STYLES = {
     Kind.PROFILE_LIKE: ('bi-hand-thumbs-up-fill', 'primary', 'đã thích trang cá nhân của bạn'),
     Kind.FOLLOW: ('bi-person-plus-fill', 'primary', 'đã bắt đầu theo dõi bạn'),
     Kind.NEW_POST: ('bi-newspaper', 'success', 'vừa đăng bài viết mới'),
+    Kind.MENTION: ('bi-at', 'primary', 'đã nhắc tới bạn trong một bài viết'),
 }
 # Bấm lại thì gỡ được: mỗi (người làm, đối tượng) chỉ có một thông báo, gỡ thì thông báo cũng mất
 REPEATABLE = (Kind.POST_REACT, Kind.COMMENT_REACT, Kind.PROFILE_LIKE, Kind.FOLLOW)
@@ -35,7 +41,8 @@ REPEATABLE = (Kind.POST_REACT, Kind.COMMENT_REACT, Kind.PROFILE_LIKE, Kind.FOLLO
 def _url(alert):
     if alert.post_id:
         url = reverse('social:post', args=[alert.post_id])
-        return f'{url}#comment-{alert.comment_id}' if alert.comment_id else url
+        # ?c=: trang bài viết tải đủ bình luận để bình luận này (có thể đã cũ) nằm trong trang
+        return f'{url}?c={alert.comment_id}#comment-{alert.comment_id}' if alert.comment_id else url
     return reverse('social:profile', args=[alert.actor.username])
 
 
@@ -50,6 +57,8 @@ def _names(actors):
 def describe(alert, actors=None, unread=None):
     """`alert` là thông báo mới nhất của một cụm; `actors` là mọi người trong cụm đó."""
     icon, tone, phrase = STYLES[alert.kind]
+    if alert.kind == Kind.MENTION and alert.comment_id:
+        phrase = 'đã nhắc tới bạn trong một bình luận'
     actors = actors or [alert.actor]
     return {
         'id': alert.pk, 'icon': icon, 'tone': tone, 'actor': alert.actor, 'count': len(actors),
@@ -65,6 +74,8 @@ def _group_key(alert):
         return (alert.kind,)
     if alert.kind in (Kind.COMMENT_REACT, Kind.COMMENT_SHARE):
         return (alert.kind, alert.comment_id)
+    if alert.kind == Kind.MENTION:
+        return (alert.kind, alert.post_id, alert.comment_id)
     if alert.kind == Kind.NEW_POST:
         return (alert.kind, alert.post_id, alert.actor_id)
     return (alert.kind, alert.post_id)
@@ -78,15 +89,17 @@ def send(recipient, actor, kind, post=None, comment=None, text=''):
     if kind in REPEATABLE:
         alert = Notification.objects.filter(recipient=recipient, actor=actor, kind=kind, post=post,
                                             comment=comment).first()
-        if alert is None:
-            alert = Notification.objects.create(recipient=recipient, actor=actor, kind=kind, post=post,
-                                                comment=comment, text=text)
-        else:
-            # Đổi cảm xúc: sửa thông báo cũ, không báo lại
-            if alert.text != text:
-                alert.text = text
-                alert.save(update_fields=['text'])
-            return alert
+        if alert is not None:
+            fresh = alert.retracted_at is None or timezone.now() - alert.retracted_at < RETRACT_COOLDOWN
+            if fresh:
+                # Đổi cảm xúc, hoặc vừa gỡ đã bật lại: dùng lại thông báo cũ, không báo lại
+                if alert.text != text or alert.retracted_at is not None:
+                    alert.text, alert.retracted_at = text, None
+                    alert.save(update_fields=['text', 'retracted_at'])
+                return alert
+            alert.delete()   # gỡ đã lâu: coi như một lần mới
+        alert = Notification.objects.create(recipient=recipient, actor=actor, kind=kind, post=post,
+                                            comment=comment, text=text)
     else:
         alert = Notification.objects.create(recipient=recipient, actor=actor, kind=kind, post=post,
                                             comment=comment, text=text)
@@ -97,8 +110,12 @@ def send(recipient, actor, kind, post=None, comment=None, text=''):
 
 
 def retract(recipient, actor, kind, post=None, comment=None):
-    """Gỡ cảm xúc / bỏ thích / bỏ theo dõi: thông báo tương ứng cũng biến mất."""
-    Notification.objects.filter(recipient=recipient, actor=actor, kind=kind, post=post, comment=comment).delete()
+    """
+    Gỡ cảm xúc / bỏ thích / bỏ theo dõi: thông báo tương ứng biến mất khỏi chuông. Dòng được giữ lại (đánh
+    dấu đã gỡ) để `send` biết người này vừa gỡ xong; `mark_read` dọn các dòng đã gỡ lâu.
+    """
+    Notification.objects.filter(recipient=recipient, actor=actor, kind=kind, post=post, comment=comment,
+                                retracted_at__isnull=True).update(retracted_at=timezone.now())
 
 
 def forget_between(a, b):
@@ -131,12 +148,29 @@ def forget_hidden_post(post):
     stale.delete()
 
 
+def prune(user):
+    """
+    Gỡ thông báo về những bài `user` không còn mở được (vừa huỷ kết bạn, rời hoặc bị mời khỏi cộng đồng
+    riêng tư...), để chuông không dẫn tới trang 404 và không còn giữ đoạn trích của bài đã kín.
+    """
+    from . import posts
+
+    mine = Notification.objects.filter(recipient=user, post__isnull=False)
+    post_ids = set(mine.values_list('post_id', flat=True))
+    if not post_ids:
+        return 0
+    visible = set(Post.objects.filter(posts.visible_q(user), pk__in=post_ids).values_list('pk', flat=True))
+    return mine.filter(post_id__in=post_ids - visible).delete()[0]
+
+
 def _visible(user):
-    return Notification.objects.filter(recipient=user, actor__is_active=True).select_related('actor__profile')
+    return (Notification.objects.filter(recipient=user, actor__is_active=True, retracted_at__isnull=True)
+            .select_related('actor__profile'))
 
 
 def unread_count(user):
-    return Notification.objects.filter(recipient=user, read_at__isnull=True, actor__is_active=True).count()
+    return Notification.objects.filter(recipient=user, read_at__isnull=True, actor__is_active=True,
+                                       retracted_at__isnull=True).count()
 
 
 def recent(user, limit=BELL_LIMIT):
@@ -151,3 +185,5 @@ def recent(user, limit=BELL_LIMIT):
 
 def mark_read(user):
     Notification.objects.filter(recipient=user, read_at__isnull=True).update(read_at=timezone.now())
+    # Dọn các thông báo đã gỡ từ lâu (không còn cần để chống gửi lại)
+    Notification.objects.filter(recipient=user, retracted_at__lt=timezone.now() - RETRACT_COOLDOWN).delete()

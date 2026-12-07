@@ -123,12 +123,19 @@ class Message(models.Model):
     sticker = models.CharField(max_length=16, blank=True, default='')  # một sticker trong social/stickers.py
     is_system = models.BooleanField(default=False)  # dòng thông báo của nhóm ("A đã thêm B")
     shared_post = models.ForeignKey('Post', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    # Tin này trả lời tin nào (hiện một đoạn trích phía trên)
+    reply_to = models.ForeignKey('self', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
     created_at = models.DateTimeField(auto_now_add=True)
     read_at = models.DateTimeField(null=True, blank=True)  # người nhận đã mở cuộc trò chuyện (chat hai người)
+    # Đã thu hồi: nội dung và file bị xoá hẳn, chỉ còn dòng "Tin nhắn đã thu hồi"
+    deleted_at = models.DateTimeField(null=True, blank=True)
+    # Lần cuối tin đổi sau khi gửi (thu hồi, cảm xúc): trang chat đang mở hỏi theo mốc này để vẽ lại
+    updated_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['id']
-        indexes = [models.Index(fields=['conversation', 'read_at'])]
+        indexes = [models.Index(fields=['conversation', 'read_at']),
+                   models.Index(fields=['conversation', 'updated_at'])]
 
     def __str__(self):
         return f'{self.sender}: {self.body[:40] or self.sticker or self.attachment_name}'
@@ -140,6 +147,21 @@ class Message(models.Model):
     @property
     def is_audio(self):
         return self.attachment_kind == self.Kind.AUDIO
+
+    @property
+    def is_deleted(self):
+        return self.deleted_at is not None
+
+
+class MessageReaction(models.Model):
+    """Cảm xúc về một tin nhắn: mỗi người một cảm xúc cho mỗi tin (cùng bộ cảm xúc với bài viết)."""
+    message = models.ForeignKey(Message, on_delete=models.CASCADE, related_name='reactions')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='message_reactions')
+    kind = models.CharField(max_length=6)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['message', 'user'], name='one_reaction_per_user_per_message')]
 
 
 class Community(models.Model):
@@ -167,9 +189,15 @@ class CommunityMember(models.Model):
         ACTIVE = 'active', 'Thành viên'
         PENDING = 'pending', 'Chờ duyệt'
 
+    class Role(models.TextChoices):
+        MEMBER = 'member', 'Thành viên'
+        MOD = 'mod', 'Quản trị viên'
+
     community = models.ForeignKey(Community, on_delete=models.CASCADE, related_name='memberships')
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='community_memberships')
     status = models.CharField(max_length=8, choices=Status.choices, default=Status.ACTIVE)
+    # Quản trị viên: duyệt người mới, mời thành viên ra, xoá bài và bình luận. Chủ cộng đồng nằm ở Community.owner.
+    role = models.CharField(max_length=6, choices=Role.choices, default=Role.MEMBER)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -179,7 +207,7 @@ class CommunityMember(models.Model):
 
 
 def post_image_path(instance, filename):
-    return f'posts/{instance.author_id}/{uuid.uuid4().hex}.jpg'
+    return f'posts/{instance.post.author_id}/{uuid.uuid4().hex}.jpg'
 
 
 class Post(models.Model):
@@ -192,8 +220,6 @@ class Post(models.Model):
 
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='posts')
     body = models.TextField(max_length=5000, blank=True, default='')
-    # Ảnh nằm ở kho riêng tư vì bài có thể chỉ dành cho bạn bè: trả qua social:post_image sau khi kiểm tra quyền
-    image = models.FileField(storage=private_storage, upload_to=post_image_path, blank=True, default='')
     visibility = models.CharField(max_length=8, choices=Visibility.choices, default=Visibility.FRIENDS)
     # Bài đăng trong một cộng đồng: ai xem được do cộng đồng quyết định, không theo `visibility`
     community = models.ForeignKey(Community, null=True, blank=True, on_delete=models.CASCADE, related_name='posts')
@@ -202,6 +228,7 @@ class Post(models.Model):
     # Lượt chia sẻ một bình luận: `shared` là bài chứa bình luận đó. Xoá bình luận thì lượt chia sẻ cũng mất.
     shared_comment = models.ForeignKey('Comment', null=True, blank=True, on_delete=models.CASCADE, related_name='+')
     created_at = models.DateTimeField(auto_now_add=True)
+    edited_at = models.DateTimeField(null=True, blank=True)  # tác giả đã sửa nội dung sau khi đăng
 
     class Meta:
         ordering = ['-id']
@@ -209,6 +236,29 @@ class Post(models.Model):
 
     def __str__(self):
         return f'{self.author}: {self.body[:40]}'
+
+
+class PostImage(models.Model):
+    """
+    Một ảnh của bài viết (một bài có thể có vài ảnh). Ảnh nằm ở kho riêng tư vì bài có thể chỉ dành cho
+    bạn bè: trả qua social:post_image sau khi kiểm tra quyền.
+    """
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='images')
+    image = models.FileField(storage=private_storage, upload_to=post_image_path)
+    position = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ['position', 'id']
+
+
+class PostTag(models.Model):
+    """Một hashtag trong bài viết (chữ thường, không có dấu #) để tìm bài theo chủ đề."""
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='tags')
+    tag = models.CharField(max_length=50, db_index=True)
+
+    class Meta:
+        ordering = ['id']
+        constraints = [models.UniqueConstraint(fields=['post', 'tag'], name='post_tag_once')]
 
 
 class Reaction(models.Model):
@@ -238,6 +288,7 @@ class Comment(models.Model):
     parent = models.ForeignKey('self', null=True, blank=True, on_delete=models.CASCADE, related_name='replies')
     body = models.TextField(max_length=1000)
     created_at = models.DateTimeField(auto_now_add=True)
+    edited_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['id']
@@ -305,6 +356,7 @@ class Notification(models.Model):
         PROFILE_LIKE = 'profile_like', 'Thích trang cá nhân'
         FOLLOW = 'follow', 'Theo dõi'
         NEW_POST = 'new_post', 'Bài viết mới của người đang theo dõi'
+        MENTION = 'mention', 'Nhắc tới trong bài viết hoặc bình luận'
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='alerts')
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
@@ -314,10 +366,57 @@ class Notification(models.Model):
     text = models.CharField(max_length=140, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
     read_at = models.DateTimeField(null=True, blank=True)
+    # Đã gỡ (bỏ thích, bỏ theo dõi, gỡ cảm xúc): ẩn khỏi chuông nhưng còn giữ dòng một thời gian, để bấm
+    # bật / tắt liên tục không gửi lại thông báo đẩy mỗi lần (xem social/alerts.py)
+    retracted_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ['-id']
         indexes = [models.Index(fields=['recipient', '-id']), models.Index(fields=['recipient', 'read_at'])]
+
+
+class Report(models.Model):
+    """
+    Một báo cáo vi phạm về bài viết, bình luận, người dùng hoặc cộng đồng. Quản trị viên xử lý ở trang admin.
+    `excerpt` chụp lại nội dung lúc báo cáo để vẫn xem được sau khi nội dung gốc bị xoá.
+    """
+
+    class Reason(models.TextChoices):
+        SPAM = 'spam', 'Spam, quảng cáo'
+        HARASSMENT = 'harassment', 'Quấy rối, xúc phạm'
+        HATE = 'hate', 'Ngôn từ thù ghét'
+        NUDITY = 'nudity', 'Nội dung nhạy cảm'
+        VIOLENCE = 'violence', 'Bạo lực, nguy hiểm'
+        FALSE = 'false', 'Thông tin sai sự thật'
+        OTHER = 'other', 'Lý do khác'
+
+    class Status(models.TextChoices):
+        OPEN = 'open', 'Chờ xử lý'
+        RESOLVED = 'resolved', 'Đã xử lý'
+        DISMISSED = 'dismissed', 'Bỏ qua'
+
+    reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reports_made')
+    post = models.ForeignKey(Post, null=True, blank=True, on_delete=models.SET_NULL, related_name='reports')
+    comment = models.ForeignKey(Comment, null=True, blank=True, on_delete=models.SET_NULL, related_name='reports')
+    person = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                               related_name='reports_received')
+    community = models.ForeignKey(Community, null=True, blank=True, on_delete=models.SET_NULL, related_name='reports')
+    target_kind = models.CharField(max_length=9)   # post | comment | person | community
+    reason = models.CharField(max_length=10, choices=Reason.choices)
+    note = models.CharField(max_length=500, blank=True, default='')
+    excerpt = models.CharField(max_length=300, blank=True, default='')
+    status = models.CharField(max_length=9, choices=Status.choices, default=Status.OPEN)
+    created_at = models.DateTimeField(auto_now_add=True)
+    handled_at = models.DateTimeField(null=True, blank=True)
+    handled_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name='+')
+
+    class Meta:
+        ordering = ['-id']
+        indexes = [models.Index(fields=['status', '-id'])]
+
+    def __str__(self):
+        return f'{self.reporter} báo cáo {self.target_kind}: {self.get_reason_display()}'
 
 
 class Call(models.Model):
@@ -356,8 +455,9 @@ class Call(models.Model):
         return self.status in (self.Status.RINGING, self.Status.ACTIVE)
 
 
-@receiver(post_delete, sender=Post)
+@receiver(post_delete, sender=PostImage)
 def delete_post_image(sender, instance, **kwargs):
+    """Xoá bài (hoặc gỡ một ảnh khi sửa bài) thì xoá luôn file ảnh."""
     if instance.image:
         instance.image.storage.delete(instance.image.name)
 

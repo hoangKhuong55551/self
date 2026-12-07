@@ -173,6 +173,20 @@ CRON_SECRET = os.environ.get('DJANGO_CRON_SECRET', '')
 VAPID_PUBLIC_KEY = os.environ.get('DJANGO_VAPID_PUBLIC_KEY', '')
 VAPID_PRIVATE_KEY = os.environ.get('DJANGO_VAPID_PRIVATE_KEY', '')
 VAPID_SUBJECT = os.environ.get('DJANGO_VAPID_SUBJECT', 'mailto:admin@lifeos.local')
+
+# Gọi thoại / video (WebRTC). STUN chỉ giúp hai máy tìm địa chỉ của nhau; khi một bên ở sau NAT chặt
+# (4G, wifi trường / công ty) thì cần thêm máy chủ TURN để chuyển tiếp tiếng và hình.
+# DJANGO_TURN_URLS: danh sách cách nhau bởi dấu phẩy, vd turn:turn.example.com:3478,turns:turn.example.com:5349
+# Tên đăng nhập và mật khẩu TURN được gửi xuống trình duyệt của người đang gọi (WebRTC bắt buộc vậy),
+# nên hãy dùng một tài khoản TURN riêng cho ứng dụng này.
+WEBRTC_ICE_SERVERS = [{'urls': ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}]
+TURN_URLS = [url for url in env_list('DJANGO_TURN_URLS') if url.startswith(('turn:', 'turns:'))]
+if TURN_URLS:
+    WEBRTC_ICE_SERVERS.append({
+        'urls': TURN_URLS,
+        'username': os.environ.get('DJANGO_TURN_USERNAME', ''),
+        'credential': os.environ.get('DJANGO_TURN_CREDENTIAL', ''),
+    })
 # Gửi tóm tắt việc trong ngày lúc mấy giờ (giờ địa phương)
 REMINDER_DIGEST_HOUR = 7
 # Tối Chủ nhật: báo "Tổng kết tuần đã sẵn sàng" kèm nhận xét tự động

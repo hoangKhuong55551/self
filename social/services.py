@@ -9,7 +9,8 @@ from django.urls import reverse
 from django.utils import timezone
 
 from . import stickers
-from .models import Block, Conversation, ConversationMember, Follow, Friendship, Message, ProfileLike
+from .models import (Block, Conversation, ConversationMember, Follow, Friendship, Message, MessageReaction,
+                     ProfileLike, Reaction)
 
 User = get_user_model()
 
@@ -28,6 +29,8 @@ MAX_PENDING_REQUESTS = 50       # số lời mời đang chờ một người đ
 MAX_MESSAGES_PER_MINUTE = 30
 PAGE_SIZE = 50
 SEARCH_LIMIT = 20
+MAX_CHANGED = 100               # số tin vừa đổi (thu hồi, cảm xúc) trả về trong một lần hỏi
+DELETED_TEXT = 'Tin nhắn đã thu hồi'
 
 # Quan hệ của người xem với người kia
 SELF, FRIENDS, OUTGOING, INCOMING, NONE = 'self', 'friends', 'outgoing', 'incoming', 'none'
@@ -239,9 +242,14 @@ def cancel_request(user, other):
 
 def unfriend(user, other):
     """Huỷ kết bạn. Tin nhắn cũ vẫn còn nhưng hai bên không nhắn tiếp được."""
+    from . import alerts
+
     link = friendship_between(user, other)
     if link and link.status == Friendship.Status.ACCEPTED:
         link.delete()
+        # Bài "bạn bè" của nhau giờ không còn xem được: gỡ các thông báo dẫn tới chúng
+        alerts.prune(user)
+        alerts.prune(other)
 
 
 def _relations(viewer, people):
@@ -425,13 +433,15 @@ def conversations_of(user):
                 last_sticker=Subquery(last.values('sticker')[:1]),
                 last_shared=Subquery(last.values('shared_post_id')[:1]),
                 last_system=Subquery(last.values('is_system')[:1]),
+                last_deleted=Subquery(last.values('deleted_at')[:1]),
                 unread=Count('messages', filter=Q(messages__read_at__isnull=True) & ~Q(messages__sender=user)))
             .order_by('-last_message_at'))
     unread_in_groups = None
     out = []
     for row in rows:
         row.last_is_mine = row.last_sender_id == user.pk and not row.last_system
-        row.preview = preview_text(row.last_body, row.last_kind, row.last_name, row.last_sticker, row.last_shared)
+        row.preview = DELETED_TEXT if row.last_deleted else preview_text(
+            row.last_body, row.last_kind, row.last_name, row.last_sticker, row.last_shared)
         if row.is_group:
             if unread_in_groups is None:
                 unread_in_groups = group_unread(user)
@@ -542,6 +552,13 @@ def preview_text(body, kind, name, sticker='', shared=None):
     return '🔗 Đã chia sẻ một bài viết' if shared else ''
 
 
+def _reply_target(conversation, reply_to):
+    """Tin được trả lời: phải nằm trong chính cuộc trò chuyện này. Id lạ hoặc tin hệ thống thì bỏ qua."""
+    if not reply_to or conversation is None or not str(reply_to).isdigit():
+        return None
+    return Message.objects.filter(pk=int(reply_to), conversation=conversation, is_system=False).first()
+
+
 def _prepare(sender, body, upload, voice, duration, sticker, shared_post):
     """Kiểm tra và chuẩn bị nội dung một tin nhắn (dùng chung cho chat hai người và nhóm)."""
     from .stickers import STICKER_SET
@@ -573,11 +590,12 @@ def _prepare(sender, body, upload, voice, duration, sticker, shared_post):
             'filename': filename, 'duration': seconds}
 
 
-def _store(sender, conversation, parts):
+def _store(sender, conversation, parts, reply_to=None):
     """Lưu tin nhắn đã chuẩn bị vào cuộc trò chuyện (gọi bên trong transaction)."""
     content = parts['content']
     message = Message(conversation=conversation, sender=sender, body=parts['body'], sticker=parts['sticker'],
-                      shared_post=parts['shared_post'], attachment_kind=parts['kind'],
+                      shared_post=parts['shared_post'], reply_to=_reply_target(conversation, reply_to),
+                      attachment_kind=parts['kind'],
                       attachment_name=parts['filename'], attachment_size=content.size if content else 0,
                       duration=parts['duration'])
     if content:
@@ -591,7 +609,8 @@ def _preview(parts):
     return preview_text(parts['body'], parts['kind'], parts['filename'], parts['sticker'], parts['shared_post'])[:120]
 
 
-def send_message(sender, recipient, body, upload=None, *, voice=False, duration=0, sticker='', shared_post=None):
+def send_message(sender, recipient, body, upload=None, *, voice=False, duration=0, sticker='', shared_post=None,
+                 reply_to=None):
     if not are_friends(sender, recipient):
         raise SocialError('Chỉ nhắn tin được với bạn bè.')
     parts = _prepare(sender, body, upload, voice, duration, sticker, shared_post)
@@ -599,20 +618,21 @@ def send_message(sender, recipient, body, upload=None, *, voice=False, duration=
         conversation = get_conversation(sender, recipient, create=True)
         # Người nhận đang có tin chưa đọc thì đã được báo rồi: không đẩy thông báo cho từng tin
         already_waiting = conversation.messages.filter(sender=sender, read_at__isnull=True).exists()
-        message = _store(sender, conversation, parts)
+        message = _store(sender, conversation, parts, reply_to)
     if not already_waiting:
         notify(recipient, f'💬 {display_name(sender)}', _preview(parts),
                reverse('social:thread', args=[sender.username]), tag=f'chat-{sender.pk}')
     return message
 
 
-def send_group_message(sender, group, body, upload=None, *, voice=False, duration=0, sticker='', shared_post=None):
+def send_group_message(sender, group, body, upload=None, *, voice=False, duration=0, sticker='', shared_post=None,
+                       reply_to=None):
     if not group.is_group or not is_member(group, sender):
         raise SocialError('Bạn không ở trong nhóm này.')
     parts = _prepare(sender, body, upload, voice, duration, sticker, shared_post)
     with transaction.atomic():
         previous = group.messages.order_by('-id').values_list('id', flat=True).first() or 0
-        message = _store(sender, group, parts)
+        message = _store(sender, group, parts, reply_to)
         ConversationMember.objects.filter(conversation=group, user=sender).update(last_read_id=message.pk)
         # Chỉ báo cho người đã đọc hết tin trước đó: người đang có tin chờ thì đã được báo rồi
         caught_up = list(User.objects.filter(group_memberships__conversation=group, is_active=True,
@@ -644,28 +664,54 @@ def _post_card(post):
     """Thẻ tóm tắt bài viết được gửi kèm tin nhắn."""
     return {
         'url': reverse('social:post', args=[post.pk]), 'author': display_name(post.author),
-        'text': post.body[:160], 'image': reverse('social:post_image', args=[post.pk]) if post.image else '',
+        'text': post.body[:160], 'image': reverse('social:post_image', args=[post.pk]) if post.images.all() else '',
     }
 
 
-def serialize(message, viewer, group=False, visible=None):
-    """`visible`: {id: bài viết} người xem được phép thấy (serialize_many tính sẵn cho cả trang)."""
+def _reply_card(message, original):
+    """Đoạn trích của tin được trả lời, hiện phía trên tin trả lời."""
+    if original is None:
+        return None
+    if original.deleted_at:
+        text = DELETED_TEXT
+    else:
+        text = preview_text(original.body, original.attachment_kind, original.attachment_name, original.sticker,
+                            original.shared_post_id)
+    return {'id': original.pk, 'sender': display_name(original.sender), 'text': text[:120]}
+
+
+def _reaction_summary(by_kind):
+    """[{emoji, n}] nhiều nhất trước, theo thứ tự cố định của bộ cảm xúc khi bằng nhau."""
+    order = list(Reaction.EMOJI)
+    rows = sorted(by_kind.items(), key=lambda kv: (-kv[1], order.index(kv[0]) if kv[0] in order else 99))
+    return [{'emoji': Reaction.EMOJI.get(kind, ''), 'n': n} for kind, n in rows]
+
+
+def serialize(message, viewer, group=False, visible=None, reactions=None):
+    """
+    `visible`: {id: bài viết} người xem được phép thấy; `reactions`: {id tin: ({kind: số}, cảm xúc của người xem)}.
+    serialize_many tính sẵn cả hai cho cả trang; để None thì hàm này tự truy vấn cho riêng tin này.
+    """
     local = timezone.localtime(message.created_at)
-    attachment = None
+    out = {
+        'id': message.pk, 'mine': message.sender_id == viewer.pk and not message.is_system, 'body': message.body,
+        'attachment': None, 'time': local.strftime('%H:%M'), 'day': local.strftime('%d/%m/%Y'),
+        'sticker': message.sticker, 'sticker_url': stickers.image_url(message.sticker),
+        'system': message.is_system, 'post': None, 'sender': '', 'deleted': False, 'reply': None,
+        'reactions': [], 'my_reaction': '',
+    }
+    if group and not out['mine'] and not message.is_system:
+        out['sender'] = display_name(message.sender)
+    if message.deleted_at:
+        # Đã thu hồi: không gửi xuống bất cứ phần nào của nội dung cũ
+        out.update({'deleted': True, 'body': '', 'sticker': '', 'sticker_url': ''})
+        return out
     if message.attachment:
-        attachment = {
+        out['attachment'] = {
             'url': reverse('social:attachment', args=[message.pk]), 'image': message.is_image,
             'audio': message.is_audio, 'duration': message.duration,
             'name': message.attachment_name, 'size': size_label(message.attachment_size),
         }
-    out = {
-        'id': message.pk, 'mine': message.sender_id == viewer.pk and not message.is_system, 'body': message.body,
-        'attachment': attachment, 'time': local.strftime('%H:%M'), 'day': local.strftime('%d/%m/%Y'),
-        'sticker': message.sticker, 'sticker_url': stickers.image_url(message.sticker),
-        'system': message.is_system, 'post': None, 'sender': '',
-    }
-    if group and not out['mine'] and not message.is_system:
-        out['sender'] = display_name(message.sender)
     if message.shared_post_id:
         if visible is None:
             from . import posts
@@ -674,15 +720,115 @@ def serialize(message, viewer, group=False, visible=None):
         else:
             post = visible.get(message.shared_post_id)
         out['post'] = _post_card(post) if post else {'gone': True}
+    if message.reply_to_id:
+        out['reply'] = _reply_card(message, message.reply_to)
+    if reactions is None:
+        reactions = _reactions_for([message.pk], viewer)
+    by_kind, mine = reactions.get(message.pk, ({}, ''))
+    out['reactions'] = _reaction_summary(by_kind)
+    out['my_reaction'] = mine
+    return out
+
+
+def _reactions_for(message_ids, viewer):
+    """{id tin: ({kind: số lượt}, cảm xúc của `viewer` hoặc '')} bằng hai truy vấn cho cả trang."""
+    out = {}
+    if not message_ids:
+        return out
+    for row in (MessageReaction.objects.filter(message_id__in=message_ids).values('message_id', 'kind')
+                .annotate(n=Count('id'))):
+        out.setdefault(row['message_id'], ({}, ''))[0][row['kind']] = row['n']
+    for message_id, kind in (MessageReaction.objects.filter(message_id__in=message_ids, user=viewer)
+                             .values_list('message_id', 'kind')):
+        out[message_id] = (out.get(message_id, ({}, ''))[0], kind)
     return out
 
 
 def serialize_many(messages, viewer, group=False):
     from . import posts
 
-    ids = {m.shared_post_id for m in messages if m.shared_post_id}
+    messages = list(messages)
+    ids = {m.shared_post_id for m in messages if m.shared_post_id and not m.deleted_at}
     visible = {p.pk: p for p in posts.visible_posts(viewer).filter(pk__in=ids)} if ids else {}
-    return [serialize(m, viewer, group, visible) for m in messages]
+    reactions = _reactions_for([m.pk for m in messages], viewer)
+    return [serialize(m, viewer, group, visible, reactions) for m in messages]
+
+
+def history(conversation):
+    """Tin nhắn của một cuộc trò chuyện kèm sẵn người gửi và tin được trả lời (để dựng JSON không truy vấn thêm)."""
+    return conversation.messages.select_related('sender', 'reply_to__sender')
+
+
+def get_message(user, message_id):
+    """Tin nhắn nếu `user` đang ở trong cuộc trò chuyện chứa nó (hai người hoặc nhóm), ngược lại None."""
+    return (Message.objects.select_related('conversation', 'sender', 'reply_to__sender')
+            .filter(Q(conversation__user_low=user) | Q(conversation__user_high=user)
+                    | Q(conversation__members__user=user), pk=message_id).distinct().first())
+
+
+def unsend_message(user, message):
+    """
+    Thu hồi tin mình đã gửi: chữ, sticker, bài chia sẻ và file đính kèm bị xoá hẳn khỏi máy chủ, cả hai
+    bên chỉ còn thấy dòng "Tin nhắn đã thu hồi". Cảm xúc về tin đó cũng bị xoá.
+    """
+    if message.is_system or message.sender_id != user.pk:
+        raise SocialError('Bạn chỉ thu hồi được tin nhắn của mình.')
+    if message.deleted_at:
+        return message
+    now = timezone.now()
+    with transaction.atomic():
+        name = message.attachment.name if message.attachment else ''
+        storage = message.attachment.storage
+        message.body, message.sticker, message.shared_post, message.reply_to = '', '', None, None
+        message.attachment, message.attachment_kind, message.attachment_name = '', '', ''
+        message.attachment_size, message.duration = 0, 0
+        message.deleted_at = message.updated_at = now
+        message.save()
+        MessageReaction.objects.filter(message=message).delete()
+        if name:
+            transaction.on_commit(lambda: _delete_file(storage, name))
+    return message
+
+
+def _delete_file(storage, name):
+    """Xoá file sau khi tin đã được thu hồi. Tin đã mất nội dung rồi nên lỗi xoá file không được làm hỏng yêu cầu."""
+    try:
+        storage.delete(name)
+    except OSError:
+        import logging
+
+        logging.getLogger(__name__).warning('Chưa xoá được file của tin nhắn đã thu hồi: %s', name)
+
+
+def react_message(user, message, kind):
+    """Bấm lại đúng cảm xúc đang chọn (hoặc gửi rỗng) thì gỡ; chọn cảm xúc khác thì đổi. Trả về cảm xúc mới."""
+    if message.is_system or message.deleted_at:
+        raise SocialError('Không bày tỏ cảm xúc được với tin nhắn này.')
+    if not is_member(message.conversation, user):
+        raise SocialError('Bạn không ở trong cuộc trò chuyện này.')
+    current = MessageReaction.objects.filter(message=message, user=user).first()
+    if not kind or (current and current.kind == kind):
+        if current:
+            current.delete()
+        now = ''
+    elif kind not in Reaction.Kind.values:
+        raise SocialError('Cảm xúc không hợp lệ.')
+    else:
+        try:
+            with transaction.atomic():
+                MessageReaction.objects.update_or_create(message=message, user=user, defaults={'kind': kind})
+        except IntegrityError:   # bấm đúp
+            MessageReaction.objects.filter(message=message, user=user).update(kind=kind)
+        now = kind
+    Message.objects.filter(pk=message.pk).update(updated_at=timezone.now())
+    return now
+
+
+def changed_since(conversation, since):
+    """Các tin đã đổi (bị thu hồi, đổi cảm xúc) sau mốc `since`, để trang chat đang mở vẽ lại."""
+    if since is None:
+        return []
+    return list(history(conversation).filter(updated_at__gt=since).order_by('updated_at')[:MAX_CHANGED])
 
 
 # ─── Nhóm chat ───
