@@ -150,6 +150,47 @@ class AchievementTest(TestCase):
         self.assertEqual(new_again, [])
         self.assertTrue(self.user.xp_events.filter(key='achievement:first_task', amount=10).exists())
 
+    def test_definitions_are_consistent(self):
+        from core.achievements import ACHIEVEMENTS, CATEGORIES
+        codes = [a.code for a in ACHIEVEMENTS]
+        self.assertEqual(len(codes), len(set(codes)))
+        self.assertGreaterEqual(len(codes), 100)
+        categories = {c['code'] for c in CATEGORIES}
+        for a in ACHIEVEMENTS:
+            self.assertLessEqual(len(a.code), 50, a.code)       # UserAchievement.code
+            self.assertIn(a.tier, ('bronze', 'silver', 'gold', 'diamond'), a.code)
+            self.assertIn(a.category, categories, a.code)
+            self.assertGreater(a.target, 0, a.code)
+
+    def test_every_counter_runs_and_only_counts_my_data(self):
+        from core.achievements import ACHIEVEMENTS
+        from social.models import Friendship, Post
+        other = User.objects.create_user(username='other', password='password123')
+        third = User.objects.create_user(username='third', password='password123')
+        Friendship.objects.create(requester=other, addressee=third, status='accepted')
+        Post.objects.create(author=other, body='Của người khác')
+        for measure in {a.measure for a in ACHIEVEMENTS}:
+            # Level khởi điểm là 1, mọi con số khác của tài khoản mới đều bằng 0
+            self.assertEqual(measure(self.user), 1 if measure.__name__ == '_level' else 0, measure.__name__)
+        Friendship.objects.create(requester=other, addressee=self.user, status='accepted')
+        Post.objects.create(author=self.user, body='Của mình')
+        by_code = {p['achievement'].code: p for p in self.client.get(reverse('core:achievements')).context['progress']}
+        self.assertTrue(by_code['friend_1']['unlocked_at'])
+        self.assertTrue(by_code['post_1']['unlocked_at'])
+        self.assertIsNone(by_code['friends_5']['unlocked_at'])
+        self.assertEqual(by_code['friends_5']['value'], 1)
+
+    def test_many_new_badges_are_announced_in_one_message(self):
+        Task.objects.bulk_create([Task(goal=self.goal, title=f'T{i}', status='done') for i in range(100)])
+        response = self.client.get(reverse('core:achievements'))
+        toasts = [str(m) for m in response.context['messages']]
+        self.assertEqual(len(toasts), 1)
+        self.assertIn('Mở khoá 4 huy hiệu', toasts[0])
+        self.assertIn('+235 XP', toasts[0])
+        groups = {g['code']: g for g in response.context['groups']}
+        self.assertEqual(groups['discipline']['unlocked'], 4)
+        self.assertEqual(sum(g['total'] for g in groups.values()), response.context['total_count'])
+
     def test_achievements_page_shows_progress(self):
         response = self.client.get(reverse('core:achievements'))
         self.assertEqual(response.status_code, 200)

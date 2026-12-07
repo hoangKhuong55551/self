@@ -48,8 +48,36 @@
     </div>
 
     <div class="col-xl-5">
-        {% for b in tree.branches %}
-        <div class="card mb-3 skill-branch" id="branch-{{ b.code }}" style="--branch: {{ b.color }};">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-signpost-split-fill me-2 text-primary"></i>Các nhánh</span>
+                <span class="small text-muted font-monospace">{{ tree.percent }}%</span>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for b in tree.branches %}
+                <a href="#branch-{{ b.code }}" class="list-group-item list-group-item-action skill-row" style="--branch: {{ b.color }};">
+                    <span class="skill-row-icon"><i class="bi {{ b.icon }}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-flex justify-content-between gap-2">
+                            <span class="small fw-semibold text-white">{{ b.title }}</span>
+                            <span class="small text-muted font-monospace">{{ b.unlocked }}/{{ b.total }}</span>
+                        </span>
+                        <span class="progress mt-1" style="height: 6px;"><span class="progress-bar skill-bar" style="width: {{ b.percent }}%;"></span></span>
+                        <span class="d-block text-dim text-truncate mt-1" style="font-size: 0.74rem;">
+                            {% if b.next %}Kế tiếp: {{ b.next.description }} ({{ b.next.value }}/{{ b.next.target }}){% else %}Đã mở hết nhánh này{% endif %}
+                        </span>
+                    </span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    {% for b in tree.branches %}
+    <div class="col-md-6 col-xl-3">
+        <div class="card h-100 skill-branch" id="branch-{{ b.code }}" style="--branch: {{ b.color }};">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi {{ b.icon }} me-2" style="color: var(--branch);"></i>{{ b.title }}</span>
                 <a href="{% url b.url_name %}" class="small text-muted">{{ b.unlocked }}/{{ b.total }} <i class="bi bi-box-arrow-up-right ms-1"></i></a>
@@ -70,8 +98,8 @@
                 {% endfor %}
             </div>
         </div>
-        {% endfor %}
     </div>
+    {% endfor %}
 </div>
 
 <div class="card mb-3">
