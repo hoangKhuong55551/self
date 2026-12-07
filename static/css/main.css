@@ -1106,6 +1106,10 @@ kbd {
 .badge-card.tier-bronze { --tier: #d97706; --tier-glow: rgba(217, 119, 6, 0.45); }
 .badge-card.tier-silver { --tier: #94a3b8; --tier-glow: rgba(148, 163, 184, 0.5); }
 .badge-card.tier-gold   { --tier: #facc15; --tier-glow: rgba(250, 204, 21, 0.5); }
+.badge-card.tier-diamond { --tier: #22d3ee; --tier-glow: rgba(34, 211, 238, 0.5); }
+
+.badge-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.badge-group { scroll-margin-top: 5rem; }
 
 .badge-card:hover { transform: translateY(-3px); border-color: var(--glass-border-hover); }
 
@@ -2423,6 +2427,7 @@ details.card:not([open]) > summary { border-bottom: 0; }
 .mini-medal.tier-bronze { --tier: #d97706; }
 .mini-medal.tier-silver { --tier: #94a3b8; }
 .mini-medal.tier-gold   { --tier: #facc15; }
+.mini-medal.tier-diamond { --tier: #22d3ee; }
 
 .skill-row { display: flex; align-items: center; gap: 0.8rem; }
 .skill-row-icon, .skill-step {
@@ -2451,9 +2456,9 @@ span.progress { display: flex; }
 }
 .skill-core img { width: 100%; height: 100%; object-fit: cover; }
 .skill-node {
-  width: 5.8%; min-width: 18px; aspect-ratio: 1 / 1; border-radius: 50%; padding: 0;
+  width: 4.8%; min-width: 16px; aspect-ratio: 1 / 1; border-radius: 50%; padding: 0;
   display: flex; align-items: center; justify-content: center;
-  font-size: clamp(0.55rem, 1.7vw, 0.95rem); cursor: pointer;
+  font-size: clamp(0.5rem, 1.45vw, 0.82rem); cursor: pointer;
   color: var(--text-dim); background: var(--menu-solid); border: 1.5px solid var(--glass-border-hover);
   transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }

@@ -8,7 +8,7 @@ from django.urls import reverse
 from django.utils import timezone
 from datetime import date, timedelta
 from .services import global_search, get_week_review
-from .achievements import evaluate_achievements
+from .achievements import evaluate_achievements, group_progress
 from .exports import CSV_EXPORTS, export_csv, export_json
 from .models import XPEvent, WeeklyReflection, UserProfile
 from .forms import RegisterForm, WeeklyReflectionForm, ProfileForm, NotificationForm, StyledPasswordChangeForm
@@ -25,23 +25,36 @@ def dashboard(request):
     return render(request, 'core/dashboard.html', context)
 
 
+MAX_BADGE_TOASTS = 3
+
+
 def _announce_new_achievements(request):
-    _, newly_unlocked = evaluate_achievements(request.user)
-    for ach in newly_unlocked:
-        bonus = f" +{ach.xp} XP" if ach.xp else ""
-        messages.success(request, f"🏅 Mở khoá huy hiệu: {ach.title}!{bonus}")
+    """Mở khoá huy hiệu mới đạt và báo cho người dùng. Trả về tiến độ mọi huy hiệu."""
+    progress, newly_unlocked = evaluate_achievements(request.user)
+    if len(newly_unlocked) > MAX_BADGE_TOASTS:
+        # Mở nhiều huy hiệu một lúc (tài khoản cũ gặp huy hiệu mới): gom lại một dòng cho đỡ ngợp
+        names = ', '.join(a.title for a in newly_unlocked[:MAX_BADGE_TOASTS])
+        xp = sum(a.xp for a in newly_unlocked)
+        bonus = f" +{xp} XP" if xp else ""
+        messages.success(
+            request, f"🏅 Mở khoá {len(newly_unlocked)} huy hiệu: {names} và "
+                     f"{len(newly_unlocked) - MAX_BADGE_TOASTS} huy hiệu khác!{bonus}")
+    else:
+        for ach in newly_unlocked:
+            bonus = f" +{ach.xp} XP" if ach.xp else ""
+            messages.success(request, f"🏅 Mở khoá huy hiệu: {ach.title}!{bonus}")
+    return progress
 
 
 @login_required
 def achievements_view(request):
     """Trang huy hiệu thành tích + lịch sử XP."""
-    progress, newly_unlocked = evaluate_achievements(request.user)
-    for ach in newly_unlocked:
-        messages.success(request, f"🏅 Mở khoá huy hiệu: {ach.title}!")
+    progress = _announce_new_achievements(request)
 
     unlocked_count = sum(1 for p in progress if p['unlocked_at'])
     return render(request, 'core/achievements.html', {
         'progress': progress,
+        'groups': group_progress(progress),
         'unlocked_count': unlocked_count,
         'total_count': len(progress),
         'xp_events': XPEvent.objects.filter(user=request.user).exclude(amount=0)[:30],
@@ -458,9 +471,8 @@ def profile_view(request):
     from .profile import activity_grid, headline_stats, recent_badges
     from .skills import build_tree
 
-    _announce_new_achievements(request)
+    progress = _announce_new_achievements(request)
     user = request.user
-    progress, _ = evaluate_achievements(user)
     return render(request, 'core/profile.html', {
         'stats': headline_stats(user),
         'activity': activity_grid(user, timezone.localdate()),
@@ -474,7 +486,7 @@ def profile_view(request):
 
 @login_required
 def skills_view(request):
-    """Cây kỹ năng: 5 nhánh tính từ dữ liệu thật, kèm các mục tiêu đang theo đuổi."""
+    """Cây kỹ năng: các nhánh tính từ dữ liệu thật, kèm các mục tiêu đang theo đuổi."""
     from productivity.models import Goal
 
     from .skills import build_tree

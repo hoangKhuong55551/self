@@ -1,4 +1,5 @@
 """Trang Cá nhân: tổng quan, cây kỹ năng, cài đặt (hồ sơ, nhắc việc, mật khẩu)."""
+import math
 from datetime import datetime, time, timedelta
 from io import BytesIO
 
@@ -42,28 +43,43 @@ class SkillTreeTests(Base):
 
     def test_empty_account_has_one_open_node_per_branch(self):
         tree = skills.build_tree(self.user)
-        self.assertEqual((tree['unlocked'], tree['total'], tree['percent']), (0, 25, 0))
+        self.assertEqual((tree['unlocked'], tree['total'], tree['percent']), (0, 56, 0))
         for b in tree['branches']:
-            self.assertEqual([n['state'] for n in b['nodes']], ['next'] + ['locked'] * 4, b['code'])
+            self.assertEqual([n['state'] for n in b['nodes']], ['next'] + ['locked'] * 6, b['code'])
 
     def test_path_is_sequential(self):
         # 30 task xong: nút 1 mở, nút 2 (chuỗi 7 ngày) chưa đạt nên nút 3 (25 task) vẫn khoá dù đã đủ số
         self.done_tasks(30)
         b = self.branch('discipline')
-        self.assertEqual([n['state'] for n in b['nodes']], ['unlocked', 'next', 'locked', 'locked', 'locked'])
+        self.assertEqual([n['state'] for n in b['nodes']], ['unlocked', 'next'] + ['locked'] * 5)
         self.assertEqual((b['unlocked'], b['next']['title'], b['nodes'][2]['percent']), (1, 'Một tuần bền bỉ', 100))
 
         self.user.profile.longest_streak = 8
         self.user.profile.save()
         b = self.branch('discipline')
-        self.assertEqual([n['state'] for n in b['nodes']], ['unlocked', 'unlocked', 'unlocked', 'next', 'locked'])
-        self.assertEqual(b['percent'], 60)
+        self.assertEqual([n['state'] for n in b['nodes']], ['unlocked'] * 3 + ['next'] + ['locked'] * 3)
+        self.assertEqual((b['percent'], b['next']['title']), (43, 'Trăm lần như một'))
 
     def test_coordinates_stay_inside_the_square_and_use_dots(self):
         for b in skills.build_tree(self.user)['branches']:
             for value in [b['label_x'], b['label_y']] + [n[k] for n in b['nodes'] for k in ('x', 'y')]:
                 self.assertRegex(value, r'^\d+\.\d\d$')
                 self.assertTrue(0 < float(value) < 100, value)
+
+    def test_nodes_do_not_overlap(self):
+        # Nút rộng 4.8% khung: hai nút bất kỳ phải cách nhau hơn thế, và không đè lên avatar ở tâm
+        points = [(float(n['x']), float(n['y']))
+                  for b in skills.build_tree(self.user)['branches'] for n in b['nodes']]
+        self.assertEqual(len(points), len(set(points)))
+        for i, (x1, y1) in enumerate(points):
+            self.assertGreater(math.hypot(x1 - 50, y1 - 50), 7 + 2.4 + 2)
+            for x2, y2 in points[i + 1:]:
+                self.assertGreater(math.hypot(x1 - x2, y1 - y2), 5.2)
+
+    def test_every_branch_links_to_a_real_page(self):
+        for b in skills.BRANCHES:
+            self.assertTrue(reverse(b.url_name), b.code)
+            self.assertEqual(len(b.nodes), 7, b.code)
 
     def test_only_my_data_counts(self):
         other = User.objects.create_user('binh', password='password123')
@@ -76,7 +92,7 @@ class SkillTreeTests(Base):
         Goal.objects.create(user=self.user, title='Đã xong rồi', status='completed')
         r = self.client.get(reverse('core:skills'))
         self.assertContains(r, 'skill-node is-unlocked', count=1)
-        self.assertContains(r, 'skill-node is-next', count=5)
+        self.assertContains(r, 'skill-node is-next', count=8)
         self.assertContains(r, 'Học Django')
         self.assertNotContains(r, 'Đã xong rồi')
 
