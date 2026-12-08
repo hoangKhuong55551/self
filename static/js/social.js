@@ -36,6 +36,184 @@
     });
   }
 
+  // ── Gợi ý nhắc tên: gõ "@" trong ô soạn bài, sửa bài, lời dẫn chia sẻ, bình luận thì hiện danh sách người ──
+  // Gắn một lần cho cả phiên ở document nên dùng được cho cả thẻ bài vừa được máy chủ dựng lại.
+  if (!window.__lifeMention) {
+    window.__lifeMention = true;
+    const FIELDS = '.composer textarea[name="body"], [data-post-list] form:not(.js-send-form) [name="body"]';
+    // Phía trước @ không được là chữ, số, @ . / (giống MENTION trong social/text.py); sau @ là phần đang gõ
+    const TOKEN = /(?:^|[^\p{L}\p{N}_@./])@([\p{L}\p{N}_.+-]{0,30})$/u;
+    const cache = new Map();
+    let panel = null, field = null, people = [], active = 0, start = 0, timer = 0, ticket = 0;
+
+    const source = () => document.querySelector('script[data-mention-url]')?.dataset.mentionUrl;
+
+    function close() {
+      clearTimeout(timer);
+      ticket++;
+      if (panel) panel.hidden = true;
+      field?.removeAttribute('aria-activedescendant');
+      field = null;
+      people = [];
+    }
+
+    function place() {
+      if (!panel || panel.hidden || !field) return;
+      const box = field.getBoundingClientRect();
+      const view = window.visualViewport;   // trên điện thoại: phần màn hình còn lại phía trên bàn phím ảo
+      const top = view ? view.offsetTop : 0;
+      const height = view ? view.height : window.innerHeight;
+      const width = Math.min(320, window.innerWidth - 16);
+      panel.style.width = width + 'px';
+      panel.style.left = Math.max(8, Math.min(box.left, window.innerWidth - width - 8)) + 'px';
+      const below = top + height - box.bottom - 12;
+      const above = box.top - top - 12;
+      const wanted = Math.min(panel.scrollHeight, 288);
+      if (below >= wanted || below >= above) {
+        panel.style.top = box.bottom + 4 + 'px';
+        panel.style.bottom = 'auto';
+        panel.style.maxHeight = Math.max(96, Math.min(below, 288)) + 'px';
+      } else {
+        panel.style.top = 'auto';
+        panel.style.bottom = window.innerHeight - box.top + 4 + 'px';
+        panel.style.maxHeight = Math.max(96, Math.min(above, 288)) + 'px';
+      }
+    }
+
+    function mark(index) {
+      active = index;
+      [...panel.children].forEach((row, i) => {
+        row.classList.toggle('is-on', i === active);
+        row.setAttribute('aria-selected', String(i === active));
+      });
+      const row = panel.children[active];
+      if (row) { field.setAttribute('aria-activedescendant', row.id); row.scrollIntoView({ block: 'nearest' }); }
+    }
+
+    function pick(person) {
+      const el = field;
+      if (!el || !person) return;
+      const caret = el.selectionStart ?? el.value.length;
+      const after = el.value.slice(caret);
+      const text = '@' + person.username + (after.startsWith(' ') ? '' : ' ');
+      const max = el.maxLength > 0 ? el.maxLength : Infinity;
+      close();
+      if (el.value.length - (caret - start) + text.length > max) return;
+      el.value = el.value.slice(0, start) + text + after;
+      const at = start + text.length + (after.startsWith(' ') ? 1 : 0);
+      el.focus({ preventScroll: true });
+      try { el.setSelectionRange(at, at); } catch (e) { /* ô không hỗ trợ chọn vùng */ }
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function show(list) {
+      people = list;
+      if (!list.length) { if (panel) panel.hidden = true; return; }
+      if (!panel) {
+        panel = document.createElement('div');
+        panel.className = 'mention-panel';
+        panel.id = 'mentionPanel';
+        panel.setAttribute('role', 'listbox');
+        panel.setAttribute('aria-label', 'Gợi ý nhắc tên');
+        // Không để ô nhập mất focus khi chạm / bấm vào một gợi ý (bàn phím ảo không bị thu lại)
+        panel.addEventListener('pointerdown', e => e.preventDefault());
+        panel.addEventListener('mousedown', e => e.preventDefault());
+        panel.addEventListener('click', e => {
+          const row = e.target.closest('[data-index]');
+          if (row) pick(people[Number(row.dataset.index)]);
+        });
+        document.body.append(panel);
+      }
+      panel.replaceChildren(...list.map((person, index) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'mention-item';
+        row.id = 'mentionItem' + index;
+        row.dataset.index = index;
+        row.tabIndex = -1;
+        row.setAttribute('role', 'option');
+        const avatar = document.createElement('span');
+        avatar.className = 'avatar-badge';
+        avatar.setAttribute('aria-hidden', 'true');
+        if (person.avatar) {
+          const img = document.createElement('img');
+          img.src = person.avatar; img.alt = '';
+          avatar.append(img);
+        } else {
+          avatar.textContent = person.username.slice(0, 1).toUpperCase();
+        }
+        const label = document.createElement('span');
+        label.className = 'mention-label';
+        const name = document.createElement('span');
+        name.className = 'mention-name';
+        name.textContent = person.name;
+        const user = document.createElement('span');
+        user.className = 'mention-user';
+        user.textContent = '@' + person.username;
+        label.append(name, user);
+        row.append(avatar, label);
+        return row;
+      }));
+      panel.hidden = false;
+      mark(0);
+      place();
+    }
+
+    async function lookup(el, query) {
+      const url = source();
+      if (!url) return;
+      const mine = ++ticket;
+      try {
+        if (!cache.has(query)) {
+          const res = await fetch(url + '?q=' + encodeURIComponent(query), { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+          if (!res.ok || res.redirected) throw new Error('load');
+          cache.set(query, (await res.json()).people || []);
+          if (cache.size > 60) cache.delete(cache.keys().next().value);
+        }
+        if (mine !== ticket || document.activeElement !== el) return;   // đã gõ tiếp hoặc đã rời ô nhập
+        field = el;
+        show(cache.get(query));
+      } catch (e) { /* mất mạng: không có gợi ý, vẫn gõ @tên bằng tay được */ }
+    }
+
+    function check(el) {
+      const caret = el.selectionStart ?? el.value.length;
+      const found = el.selectionEnd === caret ? TOKEN.exec(el.value.slice(0, caret)) : null;
+      if (!found) { close(); return; }
+      start = caret - found[1].length - 1;
+      field = el;
+      clearTimeout(timer);
+      timer = setTimeout(() => lookup(el, found[1]), cache.has(found[1]) ? 0 : 140);
+    }
+
+    document.addEventListener('input', e => {
+      if (e.target.matches?.(FIELDS)) check(e.target);
+    });
+    // Bấm / chạm để dời con trỏ vào giữa một "@tên" đang gõ dở thì gợi ý lại
+    document.addEventListener('click', e => {
+      if (e.target.closest?.('.mention-panel')) return;
+      if (e.target.matches?.(FIELDS)) check(e.target); else close();
+    });
+    document.addEventListener('focusout', e => { if (e.target === field) close(); });
+    document.addEventListener('keydown', e => {
+      if (e.target !== field || !panel || panel.hidden || !people.length || e.isComposing) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        mark((active + (e.key === 'ArrowDown' ? 1 : people.length - 1)) % people.length);
+      } else if (e.key === 'Enter' || e.key === 'Tab') {
+        e.preventDefault();   // Enter lúc này là chọn người, không phải gửi bình luận
+        pick(people[active]);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      }
+    }, true);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, { passive: true, capture: true });
+    window.visualViewport?.addEventListener('resize', place);
+    window.visualViewport?.addEventListener('scroll', place);
+  }
+
   // Tải trang bài kế tiếp và nối vào danh sách (thay cho việc tải lại cả trang với ?before=)
   async function loadMore(link) {
     const list = link.closest('[data-post-list]');

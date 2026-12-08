@@ -3192,6 +3192,28 @@ details.card:not([open]) > summary { border-bottom: 0; }
 
 /* ─── Mạng xã hội: nhiều ảnh, sửa bài, hashtag, báo cáo, cảm xúc và trả lời tin nhắn ─── */
 .mention, .hashtag { font-weight: 600; text-decoration: none; }
+/* Thẻ bài viết không cắt phần tràn: menu ba chấm mở ra phải hiện trọn và bấm được, kể cả trên bài ngắn */
+.card.post { overflow: visible; }
+.post .dropdown-menu { max-width: calc(100vw - 2rem); max-height: min(70vh, 26rem); overflow-y: auto; overscroll-behavior: contain; }
+.post .dropdown-item { white-space: normal; }
+@media (hover: none), (max-width: 575.98px) {
+  .post .dropdown-item { padding-block: 0.6rem; }   /* màn hình cảm ứng: mỗi mục đủ cao để chạm trúng */
+}
+/* Gợi ý nhắc tên khi gõ "@" (social.js) */
+.mention-panel {
+  position: fixed; z-index: 1080; overflow-y: auto; overscroll-behavior: contain; padding: 0.3rem;
+  border-radius: 0.9rem; background: var(--menu-solid); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-lg);
+}
+.mention-panel[hidden] { display: none; }
+.mention-item {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; min-height: 2.75rem; padding: 0.35rem 0.5rem;
+  border: 0; border-radius: 0.6rem; background: transparent; color: var(--text-main); text-align: left;
+}
+.mention-item:hover, .mention-item.is-on { background: var(--bg-surface-hover); color: var(--text-strong); }
+.mention-item .avatar-badge { width: 32px; height: 32px; font-size: 0.78rem; flex: none; }
+.mention-label { min-width: 0; display: grid; line-height: 1.25; }
+.mention-name { font-size: 0.86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mention-user { font-size: 0.74rem; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mention:hover, .hashtag:hover { text-decoration: underline; }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .hashtag-chip {

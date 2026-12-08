@@ -639,6 +639,33 @@ class CoverTests(Base):
         self.assertEqual(self.client.get(reverse('social:cover')).status_code, 405)
 
 
+class MentionSuggestTests(Base):
+    def names(self, q):
+        out = self.client.get(reverse('social:mention_suggest'), {'q': q}).json()['people']
+        return [row['username'] for row in out]
+
+    def test_friends_first_then_discoverable_people(self):
+        self.assertEqual(set(self.names('')), {'binh', 'chi'})           # chưa gõ gì: chỉ bạn bè
+        self.assertEqual(self.names('bi'), ['binh'])
+        self.assertEqual(self.names('Bình'), ['binh'])                   # tìm theo họ tên
+        self.assertEqual(self.names('du'), ['dung'])                     # người lạ vẫn nhắc được
+        self.assertEqual(self.names('an'), [])                           # không gợi ý chính mình
+        row = self.client.get(reverse('social:mention_suggest'), {'q': 'chi'}).json()['people'][0]
+        self.assertEqual(row, {'username': 'chi', 'name': 'Lê Chi', 'avatar': ''})
+
+    def test_hides_blocked_and_undiscoverable_people(self):
+        from core.models import UserProfile
+        UserProfile.objects.update_or_create(user=self.dung, defaults={'is_discoverable': False})
+        self.assertEqual(self.names('du'), [])
+        services.block(self.an, self.binh)
+        self.assertEqual(self.names('bi'), [])
+
+    def test_needs_login_and_feed_passes_the_url(self):
+        self.assertContains(self.client.get(reverse('social:feed')), reverse('social:mention_suggest'))
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse('social:mention_suggest')).status_code, 302)
+
+
 class PagesTests(Base):
     def test_new_pages_render_and_need_login(self):
         group = services.create_group(self.an, 'Nhóm', [self.binh.pk, self.chi.pk])

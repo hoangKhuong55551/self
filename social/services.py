@@ -312,6 +312,27 @@ def search_people(viewer, query):
     return out
 
 
+def mention_candidates(viewer, query, limit=8):
+    """
+    Người để gợi ý khi đang gõ "@..." trong bài viết, bình luận: bạn bè trước, rồi tới người khác cho phép
+    tìm thấy mình. Chỉ khớp theo tên đăng nhập và họ tên; chưa gõ gì sau @ thì chỉ gợi ý bạn bè.
+    """
+    query = (query or '').strip().lstrip('@')[:50]
+    match = Q()
+    if query:
+        match = Q(username__icontains=query) | Q(first_name__icontains=query) | Q(last_name__icontains=query)
+    hidden = blocked_ids(viewer)
+    out = list(friends_of(viewer).filter(match).exclude(pk__in=hidden)[:limit])
+    if query and len(out) < limit:
+        out += list(User.objects.filter(match, is_active=True, profile__is_discoverable=True)
+                    .exclude(pk=viewer.pk).exclude(pk__in=hidden).exclude(pk__in=[p.pk for p in out])
+                    .select_related('profile').order_by('username')[:limit - len(out)])
+    # Tên bắt đầu bằng chữ đang gõ lên trước; sort ổn định nên bạn bè vẫn đứng trên người lạ
+    needle = query.casefold()
+    out.sort(key=lambda p: not p.username.casefold().startswith(needle))
+    return out
+
+
 def suggestions(user, limit=6):
     """
     Gợi ý kết bạn: bạn chung, cùng trường, cùng nơi sống, chung sở thích. Chỉ dùng những mục

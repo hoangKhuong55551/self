@@ -423,7 +423,9 @@ class MessageActionTests(Upgrade):
         url = reverse('social:attachment', args=[message.pk])
         served = self.client.get(url)
         self.assertEqual(served.status_code, 200)
-        served.close()          # Windows không cho xoá file còn đang mở
+        # Đọc hết nội dung để file được đóng (Windows không cho xoá file còn đang mở). Không gọi thẳng
+        # served.close(): nó phát request_finished, Django đóng luôn kết nối Postgres đang giữ transaction của test.
+        b''.join(served.streaming_content)
         with self.captureOnCommitCallbacks(execute=True):
             self.do(message, 'unsend')
         self.assertFalse(storage.exists(name))

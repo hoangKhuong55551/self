@@ -22,6 +22,7 @@ urlpatterns = [
     path('comments/<int:comment_id>/quote/', views.comment_quote, name='comment_quote'),
     path('alerts/', views.alert_list, name='alerts'),
     path('send-targets/', views.share_targets, name='share_targets'),
+    path('mentions/', views.mention_suggest, name='mention_suggest'),
     path('blocked/', views.blocked, name='blocked'),
     path('communities/', views.community_list, name='communities'),
     path('communities/<int:community_id>/', views.community_detail, name='community'),

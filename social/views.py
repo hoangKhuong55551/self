@@ -312,6 +312,18 @@ def share_targets(request):
 
 
 @login_required
+@require_GET
+def mention_suggest(request):
+    """Gợi ý người để nhắc tên khi đang gõ "@..." (social.js gọi sau mỗi lần gõ)."""
+    people = []
+    for person in services.mention_candidates(request.user, request.GET.get('q', '')):
+        avatar = getattr(person, 'profile', None) and person.profile.avatar
+        people.append({'username': person.username, 'name': services.display_name(person),
+                       'avatar': avatar.url if avatar else ''})
+    return JsonResponse({'people': people})
+
+
+@login_required
 @require_POST
 def comment_react(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
