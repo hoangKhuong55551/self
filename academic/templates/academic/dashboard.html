@@ -120,7 +120,7 @@
                     <small class="text-muted d-block mt-1">{{ s.courses.all|length }} môn học &bull; Năm học: {{ s.year }}</small>
                 </div>
                 {% empty %}
-                <p class="text-muted text-center py-4 small">Chưa có dữ liệu học kỳ nào.</p>
+                {% url 'academic:gpa_tracker' as empty_url %}{% include "partials/empty_state.html" with icon="bi-mortarboard" title="Chưa có học kỳ nào" text="Thêm học kỳ và môn học để theo dõi điểm, GPA từng kỳ." cta_url=empty_url cta_label="Thiết lập học kỳ" compact=True %}
                 {% endfor %}
             </div>
         </div>
@@ -148,7 +148,7 @@
                     </div>
                 </li>
                 {% empty %}
-                <li class="list-group-item text-center text-muted py-4 small">Chưa có ghi chú nào.</li>
+                <li class="list-group-item">{% url 'academic:note_list' as empty_url %}{% include "partials/empty_state.html" with icon="bi-journal-text" title="Chưa có ghi chú nào" text="Ghi lại ý chính sau mỗi buổi học để ôn thi nhanh hơn." cta_url=empty_url cta_label="Viết ghi chú" compact=True %}</li>
                 {% endfor %}
             </ul>
         </div>
@@ -169,7 +169,7 @@
                     <span class="badge bg-dark-subtle border border-dark-subtle text-muted font-monospace">{{ cs.language }}</span>
                 </li>
                 {% empty %}
-                <li class="list-group-item text-center text-muted py-4 small">Chưa có đoạn code nào được lưu.</li>
+                <li class="list-group-item">{% url 'academic:snippet_list' as empty_url %}{% include "partials/empty_state.html" with icon="bi-code-slash" title="Chưa có đoạn code nào" text="Lưu những đoạn code hay dùng để khỏi phải tìm lại." cta_url=empty_url cta_label="Lưu đoạn code" compact=True %}</li>
                 {% endfor %}
             </ul>
         </div>

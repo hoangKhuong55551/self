@@ -35,7 +35,7 @@
         </div>
     </div>
     {% empty %}
-    <p class="text-muted small mb-0 text-center py-4">Sổ đang trống. Câu trả lời sai ở bộ luyện và đề thi sẽ tự vào đây.</p>
+    {% include "partials/empty_state.html" with icon="bi-journal-x" title="Sổ đang trống" text="Câu trả lời sai ở bộ luyện và đề thi sẽ tự vào đây." compact=True %}
     {% endfor %}
 </div></div>
 {% endblock %}

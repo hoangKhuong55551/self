@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import UserProfile, XPEvent, UserAchievement, WeeklyReflection
+from .models import SkillUnlock, UserProfile, XPEvent, UserAchievement, WeeklyReflection
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
@@ -17,6 +17,12 @@ class XPEventAdmin(admin.ModelAdmin):
 
 @admin.register(UserAchievement)
 class UserAchievementAdmin(admin.ModelAdmin):
+    list_display = ('user', 'code', 'unlocked_at')
+    list_filter = ('code',)
+
+
+@admin.register(SkillUnlock)
+class SkillUnlockAdmin(admin.ModelAdmin):
     list_display = ('user', 'code', 'unlocked_at')
     list_filter = ('code',)
 

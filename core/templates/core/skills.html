@@ -14,34 +14,79 @@
                 <span class="small text-muted">Đã mở <strong class="text-white">{{ tree.unlocked }}</strong>/{{ tree.total }} nút</span>
             </div>
             <div class="card-body">
+                <div class="skill-overall" role="progressbar" aria-label="Tiến độ tổng thể" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ tree.percent }}">
+                    <div class="d-flex justify-content-between align-items-end gap-2 mb-1">
+                        <span class="small fw-semibold text-white">Tiến độ tổng thể</span>
+                        <span class="skill-overall-pct font-monospace">{{ tree.percent }}%</span>
+                    </div>
+                    <div class="skill-overall-track"><span style="width: {{ tree.percent }}%;"></span></div>
+                    <div class="d-flex justify-content-between gap-2 mt-1 text-dim" style="font-size: 0.74rem;">
+                        <span>{{ tree.unlocked }}/{{ tree.total }} nút · {{ tree.branches_done }}/{{ tree.branches|length }} nhánh hoàn tất</span>
+                        <span>{% if tree.remaining %}Còn {{ tree.remaining }} nút{% else %}Đã mở toàn bộ cây{% endif %}</span>
+                    </div>
+                </div>
+
+                {% if tree.fresh %}
+                <div class="skill-fresh-banner mt-3" role="status">
+                    <i class="bi bi-stars me-1"></i>Vừa mở khoá <strong>{{ tree.fresh }}</strong> nút mới:
+                    {% for h in history %}{% if h.fresh %}<span class="skill-fresh-chip" style="--branch: {{ h.color }};">{{ h.title }}</span>{% endif %}{% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="skill-toolbar mt-3">
+                    <div class="skill-search">
+                        <i class="bi bi-search"></i>
+                        <input type="search" class="form-control form-control-sm" id="skillSearch" placeholder="Tìm kỹ năng..." autocomplete="off" aria-label="Tìm kỹ năng">
+                        <span class="skill-search-count font-monospace" id="skillSearchCount" aria-live="polite"></span>
+                    </div>
+                    <div class="btn-group btn-group-sm skill-zoom" role="group" aria-label="Phóng to, thu nhỏ cây">
+                        <button type="button" class="btn btn-outline-secondary" id="skillZoomOut" title="Thu nhỏ" aria-label="Thu nhỏ"><i class="bi bi-zoom-out"></i></button>
+                        <button type="button" class="btn btn-outline-secondary font-monospace" id="skillZoomReset" title="Về kích thước gốc">100%</button>
+                        <button type="button" class="btn btn-outline-secondary" id="skillZoomIn" title="Phóng to" aria-label="Phóng to"><i class="bi bi-zoom-in"></i></button>
+                    </div>
+                </div>
+                <div class="skill-filters mt-2" id="skillFilters" role="group" aria-label="Lọc theo nhánh">
+                    <button type="button" class="skill-chip is-active" data-filter="" aria-pressed="true">Tất cả</button>
+                    {% for b in tree.branches %}
+                    <button type="button" class="skill-chip" data-filter="{{ b.code }}" aria-pressed="false" style="--branch: {{ b.color }};"><i class="bi {{ b.icon }}"></i>{{ b.title }}<span class="font-monospace">{{ b.unlocked }}/{{ b.total }}</span></button>
+                    {% endfor %}
+                </div>
+
+                <div class="skill-viewport mt-2" id="skillViewport">
                 <div class="skill-tree" id="skillTree">
                     <svg viewBox="0 0 100 100" aria-hidden="true">
                         {% for b in tree.branches %}{% for n in b.nodes %}
-                        <line x1="{{ n.from_x }}" y1="{{ n.from_y }}" x2="{{ n.x }}" y2="{{ n.y }}" class="{% if n.lit %}is-lit{% endif %}" style="--branch: {{ b.color }};"></line>
+                        <line x1="{{ n.from_x }}" y1="{{ n.from_y }}" x2="{{ n.x }}" y2="{{ n.y }}" class="{% if n.lit %}is-lit{% endif %}{% if n.fresh %} is-fresh{% endif %}" data-b="{{ b.code }}" style="--branch: {{ b.color }};"></line>
                         {% endfor %}{% endfor %}
                     </svg>
                     <div class="skill-core" aria-hidden="true">
                         {% if user.profile.avatar %}<img src="{{ user.profile.avatar.url }}" alt="">{% else %}<span>{{ user.username|slice:":1"|upper }}</span>{% endif %}
                     </div>
                     {% for b in tree.branches %}
+                    {% url b.url_name as branch_url %}
                     {% for n in b.nodes %}
-                    <button type="button" class="skill-node is-{{ n.state }}" style="left: {{ n.x }}%; top: {{ n.y }}%; --branch: {{ b.color }};"
+                    <button type="button" class="skill-node is-{{ n.state }}{% if n.fresh %} is-fresh{% endif %}" style="left: {{ n.x }}%; top: {{ n.y }}%; --branch: {{ b.color }};"
+                            data-code="{{ n.code }}" data-b="{{ b.code }}" data-icon="{{ n.icon }}" data-url="{{ branch_url }}" data-requires="{{ n.requires }}"
+                            data-date="{{ n.unlocked_at|date:'d/m/Y' }}"
                             data-title="{{ n.title }}" data-desc="{{ n.description }}" data-branch="{{ b.title }}" data-state="{{ n.state }}"
                             data-value="{{ n.value }}" data-target="{{ n.target }}" data-unit="{{ n.unit }}" data-percent="{{ n.percent }}"
                             aria-label="{{ b.title }}: {{ n.title }}, {% if n.state == 'unlocked' %}đã mở{% elif n.state == 'next' %}đang chinh phục {{ n.value }}/{{ n.target }}{% else %}còn khoá{% endif %}">
                         <i class="bi {% if n.state == 'locked' %}bi-lock-fill{% else %}{{ n.icon }}{% endif %}"></i>
                     </button>
                     {% endfor %}
-                    <a href="#branch-{{ b.code }}" class="skill-label" style="left: {{ b.label_x }}%; top: {{ b.label_y }}%; --branch: {{ b.color }};">{{ b.title }}</a>
+                    <a href="#branch-{{ b.code }}" class="skill-label" data-b="{{ b.code }}" style="left: {{ b.label_x }}%; top: {{ b.label_y }}%; --branch: {{ b.color }};">{{ b.title }}</a>
                     {% endfor %}
                 </div>
+                </div>
+
+                <div class="skill-legend mt-3" aria-label="Chú thích trạng thái nút">
+                    <span><span class="skill-key is-unlocked"><i class="bi bi-check-lg"></i></span><span><strong>Đã mở</strong><small>Đạt điều kiện, nút sáng màu nhánh</small></span></span>
+                    <span><span class="skill-key is-next"><i class="bi bi-bullseye"></i></span><span><strong>Đang chinh phục</strong><small>Nút kế tiếp của nhánh, viền nét đứt</small></span></span>
+                    <span><span class="skill-key is-locked"><i class="bi bi-lock-fill"></i></span><span><strong>Còn khoá</strong><small>Phải mở nút đứng trước đã</small></span></span>
+                </div>
+
                 <div class="skill-detail mt-3" id="skillDetail" aria-live="polite">
                     <span class="small text-muted"><i class="bi bi-hand-index me-1"></i>Bấm vào một nút để xem điều kiện mở. Nút sau chỉ mở khi nút trước đã mở.</span>
-                </div>
-                <div class="d-flex flex-wrap gap-3 small text-muted mt-3">
-                    <span><span class="skill-dot is-unlocked"></span> Đã mở</span>
-                    <span><span class="skill-dot is-next"></span> Đang chinh phục</span>
-                    <span><span class="skill-dot is-locked"></span> Còn khoá</span>
                 </div>
             </div>
         </div>
@@ -102,7 +147,31 @@
     {% endfor %}
 </div>
 
-<div class="card mb-3">
+<div class="row g-3 mb-3">
+    <div class="col-xl-5">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history me-2 text-primary"></i>Lịch sử mở khoá</span>
+                <span class="small text-muted font-monospace">{{ tree.unlocked }} nút</span>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for h in history %}
+                <button type="button" class="list-group-item list-group-item-action today-row skill-history" data-code="{{ h.code }}" style="--branch: {{ h.color }};">
+                    <span class="skill-step is-unlocked"><i class="bi {{ h.icon }}"></i></span>
+                    <span class="flex-grow-1 min-w-0 text-start">
+                        <span class="d-block small fw-semibold text-white text-truncate">{{ h.title }}{% if h.fresh %}<span class="badge text-bg-warning ms-2">Mới</span>{% endif %}</span>
+                        <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">{{ h.branch }} · {{ h.description }}</span>
+                    </span>
+                    <span class="small text-muted font-monospace text-nowrap" title="{{ h.unlocked_at|date:'H:i d/m/Y' }}">{{ h.unlocked_at|date:"d/m/Y" }}</span>
+                </button>
+                {% empty %}
+                <div class="list-group-item">{% include "partials/empty_state.html" with icon="bi-clock-history" title="Chưa mở nút nào" text="Hoàn thành một nút đang chinh phục (viền nét đứt) để bắt đầu lịch sử." compact=True %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-7">
+<div class="card h-100">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span><i class="bi bi-bullseye me-2 text-success"></i>Nhánh riêng: mục tiêu bạn đang theo đuổi</span>
         <a href="{% url 'productivity:goal_list' %}" class="small">Quản lý mục tiêu <i class="bi bi-arrow-right"></i></a>
@@ -110,7 +179,7 @@
     <div class="card-body">
         <div class="row g-3">
             {% for g in goals %}
-            <div class="col-md-6 col-xl-4">
+            <div class="col-md-6">
                 <div class="d-flex justify-content-between gap-2 small">
                     <span class="fw-semibold text-white text-truncate">{{ g.title }}</span>
                     <span class="text-muted font-monospace">{{ g.progress|floatformat:0 }}%</span>
@@ -123,42 +192,177 @@
         </div>
     </div>
 </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
 (function () {
+    const tree = document.getElementById('skillTree');
+    const viewport = document.getElementById('skillViewport');
     const detail = document.getElementById('skillDetail');
-    const nodes = document.querySelectorAll('.skill-node');
-    const STATE = { unlocked: 'Đã mở', next: 'Đang chinh phục', locked: 'Còn khoá: mở nút trước đó đã' };
+    const nodes = Array.from(tree.querySelectorAll('.skill-node'));
+    const STATE = { unlocked: 'Đã mở', next: 'Đang chinh phục', locked: 'Còn khoá' };
+
+    function el(tag, className, text) {
+        const e = document.createElement(tag);
+        if (className) e.className = className;
+        if (text != null) e.textContent = text;
+        return e;
+    }
+
+    // ─── Bảng chi tiết kỹ năng ───
     function show(node) {
         nodes.forEach(n => n.classList.toggle('is-selected', n === node));
         const d = node.dataset;
         detail.textContent = '';
-        const head = document.createElement('div');
-        head.className = 'd-flex justify-content-between gap-2';
-        const title = document.createElement('strong');
-        title.className = 'text-white';
-        title.textContent = d.branch + ' · ' + d.title;
-        const count = document.createElement('span');
-        count.className = 'small text-muted font-monospace text-nowrap';
-        count.textContent = d.value + '/' + d.target + ' ' + d.unit;
-        head.append(title, count);
-        const desc = document.createElement('div');
-        desc.className = 'small text-muted';
-        desc.textContent = d.desc + ' — ' + STATE[d.state];
-        const bar = document.createElement('div');
-        bar.className = 'progress mt-2';
+        detail.style.setProperty('--branch', getComputedStyle(node).getPropertyValue('--branch'));
+
+        const head = el('div', 'd-flex align-items-center gap-3');
+        const icon = el('span', 'skill-detail-icon is-' + d.state);
+        icon.append(el('i', 'bi ' + (d.state === 'locked' ? 'bi-lock-fill' : d.icon)));
+        const text = el('div', 'flex-grow-1 min-w-0');
+        text.append(el('div', 'fw-semibold text-white', d.title), el('div', 'small text-muted', d.desc));
+        head.append(icon, text, el('span', 'skill-state is-' + d.state, STATE[d.state]));
+
+        const bar = el('div', 'progress mt-3');
         bar.style.height = '6px';
-        const fill = document.createElement('div');
-        fill.className = 'progress-bar';
+        const fill = el('div', 'progress-bar skill-bar');
         fill.style.width = d.percent + '%';
-        fill.style.background = getComputedStyle(node).getPropertyValue('--branch');
         bar.append(fill);
-        detail.append(head, desc, bar);
+
+        const facts = el('div', 'skill-facts mt-2');
+        function fact(label, value) {
+            const row = el('span');
+            row.append(el('small', '', label), el('strong', '', value));
+            facts.append(row);
+        }
+        fact('Nhánh', d.branch);
+        fact('Tiến độ', d.value + '/' + d.target + ' ' + d.unit + ' (' + d.percent + '%)');
+        if (d.state === 'unlocked' && d.date) fact('Mở ngày', d.date);
+        if (d.state === 'locked' && d.requires) fact('Cần mở trước', d.requires);
+        if (d.state === 'next') fact('Còn thiếu', (d.target - d.value) + ' ' + d.unit);
+
+        const link = el('a', 'btn btn-sm btn-outline-primary mt-2');
+        link.href = d.url;
+        link.append(el('i', 'bi bi-box-arrow-up-right me-1'), 'Tới phân hệ ' + d.branch);
+        detail.append(head, bar, facts, link);
     }
     nodes.forEach(n => n.addEventListener('click', () => show(n)));
-    const first = document.querySelector('.skill-node.is-next');
+
+    // ─── Bộ lọc nhánh + tìm kiếm ───
+    const chips = Array.from(document.querySelectorAll('#skillFilters .skill-chip'));
+    const search = document.getElementById('skillSearch');
+    const count = document.getElementById('skillSearchCount');
+    let filter = '';
+    // Bỏ dấu để gõ "ky luat" vẫn ra "Kỷ luật"
+    const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+    const haystack = new Map(nodes.map(n => [n, fold(n.dataset.title + ' ' + n.dataset.desc + ' ' + n.dataset.branch)]));
+
+    function apply() {
+        const q = fold(search.value.trim());
+        let matches = 0;
+        nodes.forEach(n => {
+            const inBranch = !filter || n.dataset.b === filter;
+            const hit = inBranch && (!q || haystack.get(n).includes(q));
+            n.classList.toggle('is-dim', !hit);
+            n.classList.toggle('is-match', !!q && hit);
+            if (q && hit) matches++;
+        });
+        tree.querySelectorAll('line, .skill-label').forEach(e => e.classList.toggle('is-dim', !!filter && e.dataset.b !== filter));
+        count.textContent = q ? matches + ' kết quả' : '';
+    }
+    chips.forEach(chip => chip.addEventListener('click', () => {
+        filter = chip.dataset.filter;
+        chips.forEach(c => { c.classList.toggle('is-active', c === chip); c.setAttribute('aria-pressed', c === chip); });
+        apply();
+    }));
+    search.addEventListener('input', apply);
+    search.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const first = nodes.find(n => n.classList.contains('is-match'));
+        if (first) reveal(first);
+    });
+
+    // ─── Phóng to / thu nhỏ, kéo để di chuyển ───
+    const ZOOM_MIN = 1, ZOOM_MAX = 2.5, ZOOM_STEP = 0.25;
+    const zoomOut = document.getElementById('skillZoomOut');
+    const zoomIn = document.getElementById('skillZoomIn');
+    const zoomReset = document.getElementById('skillZoomReset');
+    let zoom = 1;
+
+    function setZoom(value) {
+        const next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value));
+        // Giữ nguyên điểm đang nằm giữa khung nhìn
+        const cx = (viewport.scrollLeft + viewport.clientWidth / 2) / zoom;
+        const cy = (viewport.scrollTop + viewport.clientHeight / 2) / zoom;
+        zoom = next;
+        tree.style.setProperty('--zoom', zoom);
+        viewport.classList.toggle('is-zoomed', zoom > 1);
+        viewport.scrollLeft = cx * zoom - viewport.clientWidth / 2;
+        viewport.scrollTop = cy * zoom - viewport.clientHeight / 2;
+        zoomReset.textContent = Math.round(zoom * 100) + '%';
+        zoomOut.disabled = zoom <= ZOOM_MIN;
+        zoomIn.disabled = zoom >= ZOOM_MAX;
+    }
+    zoomOut.addEventListener('click', () => setZoom(zoom - ZOOM_STEP));
+    zoomIn.addEventListener('click', () => setZoom(zoom + ZOOM_STEP));
+    zoomReset.addEventListener('click', () => setZoom(1));
+    viewport.addEventListener('wheel', e => {
+        if (!e.ctrlKey) return;      // cuộn thường vẫn cuộn trang
+        e.preventDefault();
+        setZoom(zoom + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
+    }, { passive: false });
+
+    let drag = null;
+    viewport.addEventListener('pointerdown', e => {
+        if (zoom <= 1 || e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { x: e.clientX, y: e.clientY, left: viewport.scrollLeft, top: viewport.scrollTop, moved: false };
+    });
+    viewport.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+        if (!drag.moved) { drag.moved = true; viewport.setPointerCapture(e.pointerId); viewport.classList.add('is-dragging'); }
+        viewport.scrollLeft = drag.left - dx;
+        viewport.scrollTop = drag.top - dy;
+    });
+    function endDrag() {
+        if (drag && drag.moved) {
+            viewport.classList.remove('is-dragging');
+            // Thả chuột sau khi kéo không tính là bấm vào nút
+            const swallow = e => { e.stopPropagation(); e.preventDefault(); };
+            viewport.addEventListener('click', swallow, { capture: true, once: true });
+            setTimeout(() => { viewport.removeEventListener('click', swallow, true); drag = null; }, 0);
+        } else {
+            drag = null;
+        }
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    // Chọn một nút và đưa nó vào giữa khung nhìn (dùng cho tìm kiếm và lịch sử)
+    function reveal(node) {
+        show(node);
+        if (zoom > 1) {
+            viewport.scrollTo({
+                left: node.offsetLeft - viewport.clientWidth / 2,
+                top: node.offsetTop - viewport.clientHeight / 2,
+                behavior: 'smooth',
+            });
+        }
+        viewport.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        node.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('.skill-history').forEach(row => row.addEventListener('click', () => {
+        const node = nodes.find(n => n.dataset.code === row.dataset.code);
+        if (node) reveal(node);
+    }));
+
+    setZoom(1);
+    const first = tree.querySelector('.skill-node.is-fresh') || tree.querySelector('.skill-node.is-next');
     if (first) show(first);
 })();
 </script>

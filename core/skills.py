@@ -1,7 +1,8 @@
 """
 Cây kỹ năng: 8 nhánh mọc ra từ dữ liệu sẵn có của các phân hệ. Mỗi nhánh là một lộ trình,
-nút sau chỉ mở khi nút trước đã mở (dù con số của nó đã đủ). Không lưu gì thêm vào database:
-cây luôn được tính lại từ dữ liệu thật.
+nút sau chỉ mở khi nút trước đã mở (dù con số của nó đã đủ). Trạng thái của cây luôn được
+tính lại từ dữ liệu thật; database chỉ nhớ thời điểm mỗi nút mở lần đầu (SkillUnlock) để có
+hiệu ứng mở khoá và lịch sử mở khoá.
 """
 import math
 from dataclasses import dataclass
@@ -159,6 +160,9 @@ def build_tree(user):
                 state = 'locked'
             x, y = _point(angle, FIRST_RADIUS + position * step, ZIGZAG if position % 2 else -ZIGZAG)
             nodes.append({
+                'code': f'{branch.code}-{position + 1}',
+                # Nút phải mở trước nút này (rỗng với nút đầu nhánh)
+                'requires': branch.nodes[position - 1].title if position else '',
                 'title': node.title, 'description': node.description, 'icon': node.icon, 'unit': node.unit,
                 'target': node.target, 'value': min(value, node.target),
                 'percent': min(round(value / node.target * 100), 100),
@@ -189,4 +193,42 @@ def build_tree(user):
     return {
         'branches': branches, 'unlocked': unlocked_total, 'total': node_total,
         'percent': round(unlocked_total / node_total * 100),
+        'remaining': node_total - unlocked_total,
+        'branches_done': sum(1 for b in branches if b['unlocked'] == b['total']),
     }
+
+
+def record_unlocks(user, tree):
+    """
+    Ghi lại thời điểm mở của những nút vừa mở và gắn vào từng nút của `tree`:
+    'unlocked_at' (None nếu chưa mở) và 'fresh' (True nếu vừa được ghi ở lần gọi này).
+    Trả về số nút mới mở.
+    """
+    from .models import SkillUnlock
+
+    known = dict(SkillUnlock.objects.filter(user=user).values_list('code', 'unlocked_at'))
+    fresh = 0
+    for branch in tree['branches']:
+        for node in branch['nodes']:
+            node['fresh'], node['unlocked_at'] = False, None
+            if node['state'] != 'unlocked':
+                continue
+            if node['code'] not in known:
+                row, created = SkillUnlock.objects.get_or_create(user=user, code=node['code'])
+                known[node['code']] = row.unlocked_at
+                node['fresh'] = created
+                fresh += created
+            node['unlocked_at'] = known[node['code']]
+    tree['fresh'] = fresh
+    return fresh
+
+
+def unlock_history(tree, limit=10):
+    """Các nút đã mở, mới nhất trước. Gọi sau record_unlocks()."""
+    rows = [
+        {**node, 'branch': branch['title'], 'color': branch['color']}
+        for branch in tree['branches'] for node in branch['nodes'] if node.get('unlocked_at')
+    ]
+    # Cùng thời điểm (mở liền một lúc) thì nút sâu hơn trong nhánh đứng trước
+    rows.sort(key=lambda n: (n['unlocked_at'], n['code']), reverse=True)
+    return rows[:limit]

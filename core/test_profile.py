@@ -10,7 +10,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from core import skills
-from core.models import Event, XPEvent
+from core.models import Event, SkillUnlock, XPEvent
 from core.profile import activity_grid
 from core.reminders import due_reminders
 from productivity.models import Goal, Task
@@ -95,6 +95,47 @@ class SkillTreeTests(Base):
         self.assertContains(r, 'skill-node is-next', count=8)
         self.assertContains(r, 'Học Django')
         self.assertNotContains(r, 'Đã xong rồi')
+
+    def test_unlock_is_recorded_once_and_only_fresh_the_first_time(self):
+        self.done_tasks(1)
+        tree = skills.build_tree(self.user)
+        self.assertEqual(skills.record_unlocks(self.user, tree), 1)
+        node = tree['branches'][2]['nodes'][0]
+        self.assertEqual((node['code'], node['fresh']), ('discipline-1', True))
+        self.assertIsNotNone(node['unlocked_at'])
+        self.assertIsNone(tree['branches'][2]['nodes'][1]['unlocked_at'])
+
+        again = skills.build_tree(self.user)
+        self.assertEqual(skills.record_unlocks(self.user, again), 0)
+        self.assertFalse(again['branches'][2]['nodes'][0]['fresh'])
+        self.assertEqual(again['branches'][2]['nodes'][0]['unlocked_at'], node['unlocked_at'])
+        self.assertEqual(SkillUnlock.objects.filter(user=self.user).count(), 1)
+
+    def test_history_lists_unlocked_nodes_newest_first(self):
+        self.done_tasks(1)
+        skills.record_unlocks(self.user, skills.build_tree(self.user))
+        SkillUnlock.objects.filter(user=self.user).update(unlocked_at=timezone.now() - timedelta(days=3))
+        self.user.profile.longest_streak = 8
+        self.user.profile.save()
+        self.done_tasks(30)
+        tree = skills.build_tree(self.user)
+        skills.record_unlocks(self.user, tree)
+        history = skills.unlock_history(tree)
+        self.assertEqual([h['code'] for h in history], ['discipline-3', 'discipline-2', 'discipline-1'])
+        self.assertEqual((history[0]['branch'], history[2]['fresh']), ('Kỷ luật', False))
+        self.assertEqual(len(skills.unlock_history(tree, limit=2)), 2)
+
+    def test_page_animates_a_new_unlock_only_once(self):
+        self.done_tasks(1)
+        r = self.client.get(reverse('core:skills'))
+        self.assertContains(r, 'skill-node is-unlocked is-fresh', count=1)
+        self.assertContains(r, 'skill-fresh-banner')
+        self.assertContains(r, 'Lịch sử mở khoá')
+        self.assertContains(r, 'data-requires="Khởi động"')
+        r = self.client.get(reverse('core:skills'))
+        self.assertNotContains(r, 'is-unlocked is-fresh')
+        self.assertNotContains(r, 'skill-fresh-banner')
+        self.assertContains(r, 'class="skill-chip', count=9)
 
 
 class OverviewTests(Base):

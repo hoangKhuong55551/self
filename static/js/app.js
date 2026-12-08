@@ -30,6 +30,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     syncToggleState();
   };
+  // Menu thu thành dải icon: tên mục hiện khi rê chuột / đọc được bằng trình đọc màn hình
+  sidebar?.querySelectorAll('.sidebar-link').forEach(link => {
+    const label = link.querySelector('span:not(.nav-pill):not(.nav-count)')?.textContent.trim();
+    if (label && !link.title) { link.title = label; link.setAttribute('aria-label', label); }
+  });
   window.LifeOSSidebar = { toggle: toggleSidebar };
   toggleBtn?.addEventListener('click', toggleSidebar);
   desktop.addEventListener?.('change', syncToggleState);

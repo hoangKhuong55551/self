@@ -205,7 +205,7 @@
                     {% endif %}
                 </div>
                 {% empty %}
-                <p class="text-muted text-center my-3 small">Chưa có ngân sách nào được thiết lập cho tháng này.</p>
+                {% url 'finance:budget_list' as empty_url %}{% include "partials/empty_state.html" with icon="bi-pie-chart" title="Chưa có ngân sách tháng này" text="Đặt hạn mức cho từng danh mục để biết còn được tiêu bao nhiêu." cta_url=empty_url cta_label="Đặt ngân sách" compact=True %}
                 {% endfor %}
             </div>
         </div>
@@ -229,7 +229,7 @@
                     {% if s.is_income %}<span class="fw-bold text-success">+{{ s.amount|currency_vn }} đ</span>{% else %}<span class="fw-bold text-danger">-{{ s.amount|currency_vn }} đ</span>{% endif %}
                 </li>
                 {% empty %}
-                <li class="list-group-item text-center text-muted py-3 small">Không có khoản định kỳ nào.</li>
+                <li class="list-group-item">{% url 'finance:subscription_list' as empty_url %}{% include "partials/empty_state.html" with icon="bi-arrow-repeat" title="Không có khoản định kỳ nào" text="Thêm lương, tiền nhà, gói đăng ký để được ghi sổ tự động." cta_url=empty_url cta_label="Thêm khoản định kỳ" compact=True %}</li>
                 {% endfor %}
             </ul>
         </div>
@@ -256,7 +256,7 @@
                     </div>
                 </li>
                 {% empty %}
-                <li class="list-group-item text-center text-muted py-3 small">Wishlist trống.</li>
+                <li class="list-group-item">{% url 'finance:wishlist' as empty_url %}{% include "partials/empty_state.html" with icon="bi-bag-heart" title="Wishlist trống" text="Thêm món đồ muốn mua để lên kế hoạch thay vì mua bốc đồng." cta_url=empty_url cta_label="Thêm món đồ" compact=True %}</li>
                 {% endfor %}
             </ul>
         </div>

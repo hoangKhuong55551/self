@@ -70,7 +70,7 @@
                     {% include "social/partials/friend_buttons.html" with person=link.requester relation='incoming' back=request.get_full_path %}
                 </div>
                 {% empty %}
-                <div class="list-group-item text-center text-muted small py-4">Không có lời mời nào đang chờ.</div>
+                <div class="list-group-item">{% include "partials/empty_state.html" with icon="bi-person-check" title="Không có lời mời nào đang chờ" text="Tìm bạn bè ở ô tìm kiếm phía trên để gửi lời mời." compact=True %}</div>
                 {% endfor %}
             </div>
         </div>

@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 {% empty %}
-                <p class="text-muted text-center py-4 small">Chưa có mục tiêu nào. Hãy thiết lập mục tiêu lớn của bạn!</p>
+                {% url 'productivity:goal_list' as empty_url %}{% include "partials/empty_state.html" with icon="bi-bullseye" title="Chưa có mục tiêu nào" text="Đặt một mục tiêu lớn rồi chia thành các task nhỏ để theo dõi." cta_url=empty_url cta_label="Tạo mục tiêu" compact=True %}
                 {% endfor %}
             </div>
         </div>
@@ -72,7 +72,7 @@
                     <button class="btn btn-sm btn-outline-success" onclick="quickCompleteTask({{ t.pk }})">Xong ✓</button>
                 </div>
                 {% empty %}
-                <div class="list-group-item text-center text-muted py-4 small">Không có việc nào đang dở dang.</div>
+                <div class="list-group-item">{% url 'productivity:kanban_board' as empty_url %}{% include "partials/empty_state.html" with icon="bi-check2-all" title="Không có việc nào đang dở dang" text="Kéo một task sang cột Đang làm để bắt đầu." cta_url=empty_url cta_label="Mở bảng Kanban" cta_icon="bi-kanban" compact=True %}</div>
                 {% endfor %}
             </div>
         </div>
@@ -100,7 +100,7 @@
                     </button>
                 </div>
                 {% empty %}
-                <div class="list-group-item text-center text-muted py-4 small">Chưa thiết lập thói quen nào.</div>
+                <div class="list-group-item">{% url 'productivity:habit_tracker' as empty_url %}{% include "partials/empty_state.html" with icon="bi-calendar2-check" title="Chưa thiết lập thói quen nào" text="Bắt đầu với một thói quen nhỏ, check-in mỗi ngày để giữ chuỗi." cta_url=empty_url cta_label="Tạo thói quen" compact=True %}</div>
                 {% endfor %}
             </div>
         </div>

@@ -33,7 +33,7 @@
                     <a href="{% url 'academic:exam_edit' e.pk %}" class="btn btn-sm btn-outline-secondary" aria-label="Sửa {{ e.title }}"><i class="bi bi-pencil"></i></a>
                 </div>
                 {% empty %}
-                <div class="list-group-item py-4 text-center text-muted small">Chưa có kỳ thi hay deadline nào sắp tới.</div>
+                <div class="list-group-item">{% include "partials/empty_state.html" with icon="bi-calendar-check" title="Chưa có kỳ thi hay deadline nào sắp tới" text="Thêm lịch thi để được nhắc trước và tự tạo việc ôn tập." compact=True %}</div>
                 {% endfor %}
             </div>
         </div>
