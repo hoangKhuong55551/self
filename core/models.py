@@ -141,6 +141,30 @@ class UserAchievement(models.Model):
         return f"{self.user} 🏅 {self.code}"
 
 
+class SkillUnlock(models.Model):
+    """
+    Thời điểm một nút của cây kỹ năng mở lần đầu (mã nút: '<nhánh>-<thứ tự>').
+    Trạng thái nút vẫn tính từ dữ liệu thật trong core/skills.py; bảng này chỉ phục vụ
+    hiệu ứng mở khoá và lịch sử mở khoá.
+    """
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='skill_unlocks'
+    )
+    code = models.CharField(max_length=50)
+    unlocked_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-unlocked_at']
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'code'], name='unique_user_skill_unlock')
+        ]
+
+    def __str__(self):
+        return f"{self.user} 🌱 {self.code}"
+
+
 class WeeklyReflection(models.Model):
     """Suy ngẫm cuối tuần, gắn với ngày thứ Hai đầu tuần."""
 

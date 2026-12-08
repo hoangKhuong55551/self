@@ -489,10 +489,12 @@ def skills_view(request):
     """Cây kỹ năng: các nhánh tính từ dữ liệu thật, kèm các mục tiêu đang theo đuổi."""
     from productivity.models import Goal
 
-    from .skills import build_tree
+    from .skills import build_tree, record_unlocks, unlock_history
 
     goals = Goal.objects.filter(user=request.user, status__in=['not_started', 'in_progress']).order_by('-progress')[:6]
-    return render(request, 'core/skills.html', {'tree': build_tree(request.user), 'goals': goals})
+    tree = build_tree(request.user)
+    record_unlocks(request.user, tree)   # nút vừa mở: ghi thời điểm, trang sẽ chạy hiệu ứng mở khoá
+    return render(request, 'core/skills.html', {'tree': tree, 'history': unlock_history(tree), 'goals': goals})
 
 
 @login_required

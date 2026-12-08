@@ -10,6 +10,48 @@
 </div>
 {% include 'english/partials/nav.html' %}
 
+<section class="focus-hero mb-3" aria-label="Việc nên làm tiếp">
+    <div class="focus-hero-main">
+        <span class="focus-hero-eyebrow"><i class="bi {{ focus.icon }}"></i>Việc nên làm tiếp</span>
+        <h3 class="focus-hero-title">{{ focus.title }}</h3>
+        <p class="focus-hero-text">{{ focus.text }}</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <a href="{{ focus.url }}" class="btn btn-primary px-4">{{ focus.label }} <i class="bi bi-arrow-right ms-1"></i></a>
+            {% if toeic.days_left is not None and toeic.days_left >= 0 %}
+            <span class="focus-hero-note"><i class="bi bi-calendar-event me-1"></i>Còn <strong>{{ toeic.days_left }}</strong> ngày tới ngày thi TOEIC</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="focus-hero-side">
+        <div class="focus-stats">
+            <div class="focus-stat">
+                <span class="focus-stat-value"><i class="bi bi-fire {% if rhythm.streak %}text-warning{% endif %}"></i><span data-count-up>{{ rhythm.streak }}</span></span>
+                <span class="focus-stat-label">ngày học liên tiếp</span>
+                <span class="focus-stat-hint">{% if not rhythm.streak %}Học hôm nay để bắt đầu chuỗi{% elif rhythm.studied_today %}Hôm nay đã giữ chuỗi{% else %}Học hôm nay để giữ chuỗi{% endif %}</span>
+            </div>
+            <div class="focus-stat">
+                <span class="focus-stat-value"><span data-count-up>{{ rhythm.today }}</span></span>
+                <span class="focus-stat-label">từ mới hôm nay</span>
+                <span class="focus-stat-hint">Hôm qua {{ rhythm.yesterday }} từ</span>
+            </div>
+            <div class="focus-stat">
+                <span class="focus-stat-value"><span data-count-up>{{ learned_total }}</span></span>
+                <span class="focus-stat-label">từ đã học</span>
+                <span class="focus-stat-hint">7 ngày qua +{{ rhythm.week_total }}</span>
+            </div>
+        </div>
+        <div class="focus-week" role="img" aria-label="Từ mới 7 ngày gần nhất: {% for d in rhythm.days %}{{ d.label }} {{ d.count }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+            {% for d in rhythm.days %}
+            <div class="focus-day{% if d.is_today %} is-today{% endif %}{% if d.active %} is-active{% endif %}" title="{{ d.date|date:'d/m' }}: {{ d.count }} từ mới{% if d.active and not d.count %} (có ôn tập){% endif %}">
+                <span class="focus-day-count">{% if d.count %}{{ d.count }}{% endif %}</span>
+                <span class="focus-day-bar"><span style="height: {{ d.height }}%;"></span></span>
+                <span class="focus-day-label">{{ d.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
 <div class="row g-3 mb-4">
     <div class="col-md-6">
         <a class="tq-level" href="{% url 'english:esp' %}">

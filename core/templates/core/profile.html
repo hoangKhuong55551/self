@@ -98,7 +98,7 @@
                     </span>
                 </div>
                 {% empty %}
-                <div class="list-group-item text-center text-muted small py-4">Chưa có huy hiệu nào. Hoàn thành task đầu tiên để mở huy hiệu “Khởi động”.</div>
+                <div class="list-group-item">{% url 'productivity:kanban_board' as empty_url %}{% include "partials/empty_state.html" with icon="bi-award" title="Chưa có huy hiệu nào" text="Hoàn thành task đầu tiên để mở huy hiệu “Khởi động”." cta_url=empty_url cta_label="Tới bảng việc" cta_icon="bi-arrow-right" compact=True %}</div>
                 {% endfor %}
             </div>
         </div>
@@ -115,7 +115,7 @@
                     <span class="badge bg-primary-subtle text-primary font-monospace">{% if e.amount > 0 %}+{% endif %}{{ e.amount }} XP</span>
                 </div>
                 {% empty %}
-                <div class="list-group-item text-center text-muted small py-4">Chưa có XP nào được ghi.</div>
+                <div class="list-group-item">{% include "partials/empty_state.html" with icon="bi-lightning-charge" title="Chưa có XP nào được ghi" text="Xong một task, check-in một thói quen hay học một bài đều được cộng XP." compact=True %}</div>
                 {% endfor %}
             </div>
         </div>

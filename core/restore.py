@@ -26,7 +26,8 @@ MAX_OBJECTS = 200_000
 
 # Thứ tự tạo: bảng được trỏ tới đứng trước (khoá ngoại không bắt buộc trỏ ngược thì gắn sau)
 RESTORE_ORDER = [
-    'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.WeeklyReflection', 'core.Event',
+    'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.SkillUnlock', 'core.WeeklyReflection',
+    'core.Event',
     'finance.Wallet', 'finance.Category', 'finance.CategoryRule', 'finance.SavingGoal', 'finance.WishlistItem', 'finance.Subscription',
     'finance.Transaction', 'finance.Transfer', 'finance.Budget', 'finance.Debt', 'finance.DebtPayment',
     'finance.Asset', 'finance.WorkoutLog', 'finance.BodyProfile', 'finance.BodyMeasurement',
@@ -40,7 +41,7 @@ RESTORE_ORDER = [
     'toeic.QuestionProgress', 'toeic.OfficialScore',
     'english.TermProgress', 'english.UnitActivity',
 ]
-GAMIFICATION = {'core.UserProfile', 'core.XPEvent', 'core.UserAchievement'}
+GAMIFICATION = {'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.SkillUnlock'}
 # Chế độ merge: bản ghi trùng "khoá tự nhiên" (ràng buộc duy nhất theo user) là cùng một thứ,
 # nên trỏ vào bản ghi đã có thay vì tạo mới (danh mục mặc định, ví cùng tên, học kỳ cùng năm/kỳ...)
 MERGE_BY = {

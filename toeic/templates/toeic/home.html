@@ -175,7 +175,7 @@
                 {% for a in recent %}
                 {% include 'toeic/partials/attempt_row.html' %}
                 {% empty %}
-                <p class="text-muted small mb-0">Chưa có lần làm bài nào. Bắt đầu với một bài ngữ pháp hoặc một chủ đề từ vựng đầu tiên.</p>
+                {% url 'toeic:grammar' as empty_url %}{% include "partials/empty_state.html" with icon="bi-clipboard-check" title="Chưa có lần làm bài nào" text="Bắt đầu với một bài ngữ pháp hoặc một chủ đề từ vựng đầu tiên." cta_url=empty_url cta_label="Học ngữ pháp" cta_icon="bi-arrow-right" compact=True %}
                 {% endfor %}
             </div>
         </div>

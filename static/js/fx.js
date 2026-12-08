@@ -58,7 +58,7 @@ window.LifeFX = (function () {
 
   function initCountUp() {
     if (still()) return;
-    const els = document.querySelectorAll('.kpi-value:not([data-no-count])');
+    const els = document.querySelectorAll('.kpi-value:not([data-no-count]), [data-count-up]');
     if (!('IntersectionObserver' in window)) return els.forEach(countUp);
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -261,7 +261,10 @@ window.LifeFX = (function () {
   // ───────────── 6. Thanh tiến độ chạy từ 0 khi cuộn tới ─────────────
   function initProgressBars() {
     if (!document.documentElement.classList.contains('fx-ready') || !('IntersectionObserver' in window)) return;
-    const bars = [...document.querySelectorAll('.progress')].filter(p => !p.closest('.xp-meter'));
+    // .progress của Bootstrap và các thanh tự vẽ (một <span> con làm phần đã đạt)
+    const custom = [...document.querySelectorAll('.tq-progress-bar, .skill-overall-track')];
+    custom.forEach(p => p.classList.add('fx-bar'));
+    const bars = [...document.querySelectorAll('.progress')].filter(p => !p.closest('.xp-meter')).concat(custom);
     bars.forEach(p => p.classList.add('fx-bar-wait'));
     const io = new IntersectionObserver(entries => {
       entries.filter(e => e.isIntersecting).forEach((e, i) => {

@@ -137,9 +137,7 @@
                     </form>
                 </div>
                 {% empty %}
-                <div class="list-group-item text-center text-muted small py-5">
-                    Chưa có gì đang theo dõi. Chọn một mục trên kệ và bấm <strong>Bắt đầu</strong> ✨
-                </div>
+                <div class="list-group-item">{% include "partials/empty_state.html" with icon="bi-collection-play" title="Chưa có gì đang theo dõi" text="Chọn một mục trên kệ và bấm Bắt đầu." compact=True %}</div>
                 {% endfor %}
             </div>
         </div>

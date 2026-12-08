@@ -70,7 +70,7 @@
             <span class="badge bg-primary-subtle text-primary font-monospace">+{{ e.amount }} XP</span>
         </div>
         {% empty %}
-        <div class="list-group-item text-center text-muted small py-4">Chưa có XP nào được ghi. Hoàn thành một task hoặc check-in thói quen để bắt đầu!</div>
+        <div class="list-group-item">{% url 'productivity:dashboard' as empty_url %}{% include "partials/empty_state.html" with icon="bi-lightning-charge" title="Chưa có XP nào được ghi" text="Hoàn thành một task hoặc check-in thói quen để bắt đầu!" cta_url=empty_url cta_label="Tới Hiệu suất" cta_icon="bi-arrow-right" compact=True %}</div>
         {% endfor %}
     </div>
 </div>

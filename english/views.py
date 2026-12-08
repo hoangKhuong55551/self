@@ -1,6 +1,9 @@
 import json
+from collections import Counter
+from datetime import datetime, time, timedelta
 
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -9,10 +12,10 @@ from django.views.decorators.http import require_POST
 
 from toeic import content as toeic_content
 from toeic import services as toeic_services
-from toeic.models import LessonProgress, PracticeAttempt, ToeicProfile
+from toeic.models import LessonProgress, PracticeAttempt, ToeicProfile, WordProgress
 
 from . import content, services
-from .models import TermProgress
+from .models import TermProgress, UnitActivity
 
 
 def _payload(request):
@@ -71,12 +74,99 @@ def _esp_summary(overviews):
     }
 
 
+STREAK_WINDOW = 365   # số ngày nhìn lại khi tính chuỗi ngày học
+WEEKDAYS = ('T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN')
+
+
+def _rhythm(user, today):
+    """
+    Nhịp học gộp cả chuyên ngành lẫn TOEIC: số từ mới từng ngày trong 7 ngày gần nhất và chuỗi ngày có học.
+    "Có học" là ngày có từ mới, có lượt ôn gần nhất của một từ, có lần làm bài hoặc có phần bài được cập nhật.
+    """
+    tz = timezone.get_current_timezone()
+    since = timezone.make_aware(datetime.combine(today - timedelta(days=STREAK_WINDOW), time.min), tz)
+
+    def day(stamp):
+        return timezone.localtime(stamp, tz).date()
+
+    new_words, active = Counter(), set()
+    for model in (TermProgress, WordProgress):
+        rows = model.objects.filter(Q(learned_at__gte=since) | Q(last_seen__gte=since), user=user)
+        for learned_at, last_seen in rows.values_list('learned_at', 'last_seen'):
+            if learned_at >= since:
+                new_words[day(learned_at)] += 1
+                active.add(day(learned_at))
+            if last_seen and last_seen >= since:
+                active.add(day(last_seen))
+    active.update(day(t) for t in PracticeAttempt.objects.filter(
+        user=user, created_at__gte=since).values_list('created_at', flat=True))
+    active.update(day(t) for t in UnitActivity.objects.filter(
+        user=user, updated_at__gte=since).values_list('updated_at', flat=True))
+
+    # Chuỗi vẫn còn nếu hôm nay chưa học nhưng hôm qua có học
+    cursor = today if today in active else today - timedelta(days=1)
+    streak = 0
+    while cursor in active:
+        streak += 1
+        cursor -= timedelta(days=1)
+
+    week = [today - timedelta(days=offset) for offset in range(6, -1, -1)]
+    peak = max(new_words[d] for d in week) or 1
+    return {
+        'streak': streak, 'studied_today': today in active,
+        'today': new_words[today], 'yesterday': new_words[today - timedelta(days=1)],
+        'week_total': sum(new_words[d] for d in week),
+        'days': [{
+            'date': d, 'label': WEEKDAYS[d.weekday()], 'count': new_words[d], 'active': d in active,
+            'is_today': d == today,
+            # Cột thấp nhất vẫn nhìn thấy được khi có từ mới
+            'height': max(round(new_words[d] / peak * 100), 8) if new_words[d] else 0,
+        } for d in week],
+    }
+
+
+def _focus(esp, toeic, overviews, rhythm):
+    """Việc nên làm tiếp, theo thứ tự: ôn từ đến hạn → bắt đầu → học tiếp."""
+    due_toeic = toeic['vocab']['due']
+    due = esp['due'] + due_toeic
+    if due:
+        if due_toeic >= esp['due']:
+            url = reverse('toeic:vocab_review') + '?scope=due'
+        else:
+            course = max(overviews, key=lambda o: o['due'])['course']
+            url = reverse('english:review', args=[course['id']]) + '?scope=due'
+        return {
+            'icon': 'bi-arrow-repeat', 'title': f'{due} từ đang chờ ôn lại', 'label': 'Ôn ngay', 'url': url,
+            'text': 'Ôn đúng lúc đến hạn thì từ mới vào trí nhớ dài hạn. Để càng lâu càng phải học lại từ đầu.',
+        }
+    if not (esp['started'] or toeic['started']):
+        return {
+            'icon': 'bi-rocket-takeoff', 'title': 'Bắt đầu với bài đầu tiên', 'label': 'Bắt đầu học',
+            'url': reverse('english:esp'),
+            'text': 'Mỗi bài chuyên ngành có thuật ngữ, trọng tâm ngôn ngữ và một bài đọc. Học xong, từ sẽ tự quay lại để ôn.',
+        }
+    url = reverse('toeic:home') if toeic['started'] else reverse('english:esp')
+    if rhythm['today']:
+        return {
+            'icon': 'bi-check2-circle', 'title': f"Hôm nay đã học {rhythm['today']} từ mới", 'label': 'Học thêm',
+            'url': url, 'text': 'Không còn từ nào đến hạn ôn. Còn sức thì học tiếp, không thì mai quay lại giữ chuỗi.',
+        }
+    return {
+        'icon': 'bi-play-circle', 'title': 'Hôm nay chưa học từ mới', 'label': 'Học tiếp', 'url': url,
+        'text': 'Không còn từ nào đến hạn ôn. Vài từ mới mỗi ngày là đủ để giữ nhịp.',
+    }
+
+
 @login_required
 def home(request):
     today = timezone.localdate()
     overviews = [services.course_overview(request.user, c, today) for c in content.courses()]
+    esp, toeic = _esp_summary(overviews), _toeic_summary(request.user, today)
+    rhythm = _rhythm(request.user, today)
     return render(request, 'english/home.html', {
-        'esp': _esp_summary(overviews), 'overviews': overviews, 'toeic': _toeic_summary(request.user, today),
+        'esp': esp, 'overviews': overviews, 'toeic': toeic,
+        'rhythm': rhythm, 'focus': _focus(esp, toeic, overviews, rhythm),
+        'learned_total': esp['learned'] + toeic['vocab']['learned'],
     })
 
 

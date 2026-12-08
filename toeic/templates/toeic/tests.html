@@ -61,7 +61,7 @@
         {% for a in attempts %}
         {% include 'toeic/partials/attempt_row.html' %}
         {% empty %}
-        <p class="text-muted small mb-0">Bạn chưa làm đề nào. Lần đầu nên chọn chế độ thi thật để biết mình đang ở mức điểm nào.</p>
+        {% include "partials/empty_state.html" with icon="bi-file-earmark-text" title="Bạn chưa làm đề nào" text="Lần đầu nên chọn chế độ thi thật để biết mình đang ở mức điểm nào." compact=True %}
         {% endfor %}
     </div>
 </div>

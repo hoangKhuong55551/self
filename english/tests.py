@@ -80,6 +80,40 @@ class PageTests(Base):
         self.assertContains(response, 'Tiếng Anh theo chuyên ngành')
         self.assertContains(self.client.get(reverse('toeic:home')), reverse('english:home'))
 
+    def test_hub_focus_goes_from_start_to_review_to_continue(self):
+        home = reverse('english:home')
+        context = self.client.get(home).context
+        self.assertEqual((context['focus']['url'], context['rhythm']['streak']), (reverse('english:esp'), 0))
+
+        # Học 3 thuật ngữ hôm qua, đã đến hạn ôn: việc nên làm là ôn, và chuỗi vẫn còn dù hôm nay chưa học
+        ids = [w['id'] for w in self.unit['words'][:3]]
+        services.mark_learned(self.user, ids)
+        yesterday = timezone.now() - timedelta(days=1)
+        TermProgress.objects.filter(user=self.user).update(learned_at=yesterday, due=self.today)
+        response = self.client.get(home)
+        focus, rhythm = response.context['focus'], response.context['rhythm']
+        self.assertEqual(focus['url'], reverse('english:review', args=['it']) + '?scope=due')
+        self.assertIn('3 từ', focus['title'])
+        self.assertEqual((rhythm['streak'], rhythm['today'], rhythm['yesterday'], rhythm['studied_today']),
+                         (1, 0, 3, False))
+        self.assertEqual([d['count'] for d in rhythm['days']], [0, 0, 0, 0, 0, 3, 0])
+        self.assertEqual(response.context['learned_total'], 3)
+        self.assertContains(response, 'focus-hero')
+
+        # Hết từ đến hạn và hôm nay học thêm: chuyển sang "học thêm", chuỗi thành 2 ngày
+        TermProgress.objects.filter(user=self.user).update(due=self.today + timedelta(days=3))
+        services.mark_learned(self.user, [self.unit['words'][3]['id']])
+        TermProgress.objects.filter(user=self.user).update(due=self.today + timedelta(days=3))
+        context = self.client.get(home).context
+        self.assertEqual((context['focus']['url'], context['focus']['label']), (reverse('english:esp'), 'Học thêm'))
+        self.assertEqual((context['rhythm']['streak'], context['rhythm']['today']), (2, 1))
+
+    def test_hub_rhythm_only_counts_my_activity(self):
+        other = User.objects.create_user('binh', password='password123')
+        services.mark_learned(other, [self.unit['words'][0]['id']])
+        rhythm = self.client.get(reverse('english:home')).context['rhythm']
+        self.assertEqual((rhythm['streak'], rhythm['week_total']), (0, 0))
+
     def test_unknown_course_or_unit_is_404(self):
         self.assertEqual(self.client.get(reverse('english:course', args=['law'])).status_code, 404)
         self.assertEqual(self.client.get(reverse('english:unit', args=['it-99'])).status_code, 404)
