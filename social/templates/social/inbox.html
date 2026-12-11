@@ -31,6 +31,9 @@
                 </a>
                 {% endfor %}
             </div>
+            {% if more %}<a href="?before={{ more }}" class="notif-all border-top">Xem cuộc trò chuyện cũ hơn</a>{% endif %}
+            {% elif request.GET.before %}
+            <div class="card-body text-center small text-muted">Không còn cuộc trò chuyện nào cũ hơn. <a href="{% url 'social:inbox' %}">Về đầu hộp thư</a></div>
             {% else %}
             <div class="card-body">
                 {% url 'social:hub' as hub_url %}
@@ -45,7 +48,7 @@
     </div>
 
     <div class="col-xl-4">
-        <details class="card mb-3 group-new"{% if not conversations %} open{% endif %}>
+        <details class="card mb-3 group-new"{% if not conversations and not request.GET.before %} open{% endif %}>
             <summary class="card-header"><i class="bi bi-people-fill me-2 text-primary"></i>Tạo nhóm chat</summary>
             {% if friends|length >= 2 %}
             <form method="post" action="{% url 'social:group_new' %}" class="card-body">

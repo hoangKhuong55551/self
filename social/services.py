@@ -3,14 +3,15 @@ import threading
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.db import IntegrityError, connection, transaction
-from django.db.models import Count, OuterRef, Q, Subquery
+from django.db.models import Count, F, OuterRef, Q, Subquery
 from django.urls import reverse
 from django.utils import timezone
 
 from . import stickers
-from .models import (Block, Conversation, ConversationMember, Follow, Friendship, Message, MessageReaction,
-                     ProfileLike, Reaction)
+from .models import (Block, Conversation, ConversationMember, Follow, FriendDecline, Friendship, Message,
+                     MessageReaction, ProfileLike, Reaction)
 
 User = get_user_model()
 
@@ -25,7 +26,21 @@ MAX_GROUP_TITLE = 80
 # Tin nhắn thoại: đuôi file (theo chữ ký đầu file) -> kiểu nội dung khi phát lại
 AUDIO_TYPES = {'webm': 'audio/webm', 'ogg': 'audio/ogg', 'm4a': 'audio/mp4'}
 IMAGE_MAX_SIDE = 1600
+MAX_IMAGE_PIXELS = 40_000_000   # ảnh lớn hơn thế này bị từ chối trước khi giải nén (tránh ngốn RAM máy chủ)
+# File chạy được trên máy người nhận: không cho gửi qua chat. Mọi loại khác vẫn gửi được vì máy chủ luôn
+# trả file dưới dạng tải về, không bao giờ mở trong trình duyệt (xem views.attachment).
+BLOCKED_FILE_TYPES = frozenset({
+    'exe', 'msi', 'msix', 'bat', 'cmd', 'com', 'scr', 'pif', 'cpl', 'dll', 'sys', 'vbs', 'vbe', 'js', 'jse',
+    'wsf', 'wsh', 'ps1', 'psm1', 'hta', 'lnk', 'reg', 'jar', 'apk', 'app', 'dmg', 'pkg', 'deb', 'rpm', 'sh',
+    'run', 'bin', 'iso', 'img', 'gadget', 'inf', 'scf',
+})
 MAX_PENDING_REQUESTS = 50       # số lời mời đang chờ một người được gửi đi
+# Bị từ chối rồi thì phải chờ chừng này mới mời lại được người đó; thu hồi rồi mời lại cũng chỉ vài lần mỗi ngày
+DECLINE_COOLDOWN = timedelta(days=7)
+MAX_REQUESTS_PER_PAIR_PER_DAY = 3
+ASK_LATER = 'Bạn vừa gửi lời mời cho người này gần đây. Hãy thử lại sau.'
+INBOX_PAGE = 30                 # số cuộc trò chuyện mỗi trang hộp thư
+COUNTS_TTL = 10                 # giây: số trên huy hiệu được nhớ lại chừng này giữa các trang
 MAX_MESSAGES_PER_MINUTE = 30
 PAGE_SIZE = 50
 SEARCH_LIMIT = 20
@@ -125,13 +140,14 @@ def unblock(user, target):
 # ─── Thích và theo dõi trang cá nhân ───
 
 def _set_link(model, kind, user, target, on, mine, error):
-    from . import alerts
+    from . import alerts, limits
 
     if user.pk == target.pk:
         raise SocialError(mine)
     if on:
         if is_blocked(user, target):
             raise SocialError(error)
+        limits.check(user, 'link')
         _, created = model.objects.get_or_create(user=user, target=target)
         if created:
             alerts.send(target, user, kind)
@@ -189,6 +205,8 @@ def outgoing_requests(user):
 
 def send_request(sender, target):
     """Gửi lời mời. Nếu người kia đã mời mình trước thì thành bạn luôn. Trả về quan hệ mới."""
+    from . import limits
+
     if sender.pk == target.pk:
         raise SocialError('Bạn không thể kết bạn với chính mình.')
     if is_blocked(sender, target):
@@ -201,16 +219,25 @@ def send_request(sender, target):
             if link.requester_id == sender.pk:
                 raise SocialError('Bạn đã gửi lời mời cho người này rồi.')
             _accept(link)
+            bump_counts(sender.pk)
             return FRIENDS
         if not is_discoverable(target):
             raise SocialError('Người này không nhận lời mời kết bạn.')
         if outgoing_requests(sender).count() >= MAX_PENDING_REQUESTS:
             raise SocialError('Bạn đang có quá nhiều lời mời chưa được trả lời.')
+        # Cùng một câu cho cả hai trường hợp: người gửi không biết được mình vừa bị từ chối
+        if FriendDecline.objects.filter(requester=sender, addressee=target,
+                                        created_at__gt=timezone.now() - DECLINE_COOLDOWN).exists():
+            raise SocialError(ASK_LATER)
+        limits.check(sender, 'friend')
+        if not limits.allow(f'friend:{sender.pk}:{target.pk}', MAX_REQUESTS_PER_PAIR_PER_DAY, 86400):
+            raise SocialError(ASK_LATER)
         try:
             with transaction.atomic():
                 Friendship.objects.create(requester=sender, addressee=target)
         except IntegrityError:
             raise SocialError('Bạn đã gửi lời mời cho người này rồi.')
+    bump_counts(target.pk)
     notify(target, '👋 Lời mời kết bạn', f'{display_name(sender)} muốn kết bạn với bạn.',
            reverse('social:hub'), tag=f'friend-{sender.pk}')
     return OUTGOING
@@ -229,15 +256,26 @@ def accept_request(user, other):
     if not link:
         raise SocialError('Không còn lời mời nào từ người này.')
     _accept(link)
+    bump_counts(user.pk)
 
 
 def decline_request(user, other):
-    """Từ chối: xoá lời mời, người gửi không được báo."""
-    Friendship.objects.filter(requester=other, addressee=user, status=Friendship.Status.PENDING).delete()
+    """
+    Từ chối: xoá lời mời, người gửi không được báo. Ghi lại lần từ chối để người đó không mời lại ngay được
+    (send_request); người từ chối đổi ý thì vẫn tự gửi lời mời được.
+    """
+    with transaction.atomic():
+        gone, _ = Friendship.objects.filter(requester=other, addressee=user,
+                                            status=Friendship.Status.PENDING).delete()
+        if gone:
+            FriendDecline.objects.update_or_create(requester=other, addressee=user,
+                                                   defaults={'created_at': timezone.now()})
+    bump_counts(user.pk)
 
 
 def cancel_request(user, other):
     Friendship.objects.filter(requester=user, addressee=other, status=Friendship.Status.PENDING).delete()
+    bump_counts(other.pk)
 
 
 def unfriend(user, other):
@@ -427,22 +465,48 @@ def groups_of(user):
 
 def group_unread(user):
     """{id nhóm: số tin chưa đọc}. Nhóm đếm theo mốc đã xem của từng thành viên, không theo read_at."""
-    marks = dict(ConversationMember.objects.filter(user=user).values_list('conversation_id', 'last_read_id'))
-    if not marks:
-        return {}
-    newer = Q()
-    for conversation_id, last in marks.items():
-        newer |= Q(conversation_id=conversation_id, id__gt=last)
-    rows = Message.objects.filter(newer).exclude(sender=user).values('conversation_id').annotate(n=Count('id'))
+    # Hai điều kiện trong cùng một filter() nên cùng nói về một dòng thành viên: dòng của chính `user`
+    rows = (Message.objects.filter(conversation__members__user=user,
+                                   id__gt=F('conversation__members__last_read_id'))
+            .exclude(sender=user).values('conversation_id').annotate(n=Count('id')).order_by())
     return {row['conversation_id']: row['n'] for row in rows}
 
 
-def conversations_of(user):
-    """Hộp thư: cuộc trò chuyện (hai người và nhóm) mới nhất trước, kèm tin cuối và số tin chưa đọc."""
+def inbox_page(user, before=None):
+    """(một trang hộp thư, mốc để tải trang kế hoặc None). `before`: mốc của trang trước trả về."""
+    rows = conversations_of(user, before, INBOX_PAGE + 1)
+    more = len(rows) > INBOX_PAGE
+    rows = rows[:INBOX_PAGE]
+    return rows, (f'{rows[-1].last_message_at.timestamp():.6f}' if more else None)
+
+
+def talked_to(user):
+    """Id những người `user` đã từng nhắn tin riêng (để gợi ý bạn chưa trò chuyện)."""
+    ids = set()
+    for low, high in (Conversation.objects.filter(Q(user_low=user) | Q(user_high=user), is_group=False,
+                                                  last_message_at__isnull=False)
+                      .values_list('user_low_id', 'user_high_id')):
+        ids.add(high if low == user.pk else low)
+    return ids
+
+
+def conversations_of(user, before=None, limit=None):
+    """
+    Hộp thư: cuộc trò chuyện (hai người và nhóm) mới nhất trước, kèm tin cuối và số tin chưa đọc.
+    `before` (giây, dạng chuỗi) và `limit` để tải từng trang; bỏ trống thì lấy tất cả.
+    """
+    from datetime import datetime, timezone as dt_timezone
+
     last = Message.objects.filter(conversation=OuterRef('pk')).order_by('-id')
     groups = ConversationMember.objects.filter(user=user).values('conversation_id')
-    rows = (Conversation.objects.filter(Q(user_low=user) | Q(user_high=user) | Q(pk__in=groups),
+    scope = Conversation.objects.filter(Q(user_low=user) | Q(user_high=user) | Q(pk__in=groups),
                                         last_message_at__isnull=False)
+    if before:
+        try:
+            scope = scope.filter(last_message_at__lt=datetime.fromtimestamp(float(before), tz=dt_timezone.utc))
+        except (TypeError, ValueError, OverflowError, OSError):
+            pass
+    rows = (scope
             .select_related('user_low__profile', 'user_high__profile')
             .annotate(
                 last_body=Subquery(last.values('body')[:1]),
@@ -457,6 +521,8 @@ def conversations_of(user):
                 last_deleted=Subquery(last.values('deleted_at')[:1]),
                 unread=Count('messages', filter=Q(messages__read_at__isnull=True) & ~Q(messages__sender=user)))
             .order_by('-last_message_at'))
+    if limit:
+        rows = rows[:limit]
     unread_in_groups = None
     out = []
     for row in rows:
@@ -511,11 +577,20 @@ def prepare_attachment(upload):
     if upload.size > MAX_IMAGE_BYTES:
         raise SocialError('File lớn quá: ảnh tối đa 8 MB, file khác tối đa 5 MB.')
     name = clean_filename(upload.name)
+    too_big = SocialError('Ảnh có kích thước quá lớn (tối đa 40 megapixel). Hãy thu nhỏ rồi gửi lại.')
     try:
-        image = Image.open(upload)
-        image.load()
-    except Exception:  # không phải ảnh (hoặc ảnh hỏng): gửi như file thường
+        image = Image.open(upload)   # mới đọc phần đầu file: biết kích thước mà chưa giải nén điểm ảnh
+    except Image.DecompressionBombError:
+        raise too_big
+    except Exception:  # không phải ảnh: gửi như file thường
         image = None
+    if image is not None:
+        if image.width * image.height > MAX_IMAGE_PIXELS:
+            raise too_big
+        try:
+            image.load()
+        except Exception:  # ảnh hỏng: gửi như file thường
+            image = None
     if image is not None:
         image = ImageOps.exif_transpose(image)
         if image.mode in ('RGBA', 'LA', 'P'):
@@ -532,6 +607,8 @@ def prepare_attachment(upload):
         return Message.Kind.IMAGE, ContentFile(out.getvalue()), name.rpartition('.')[0] + '.jpg' if '.' in name else name + '.jpg'
     if upload.size > MAX_FILE_BYTES:
         raise SocialError('File tối đa 5 MB.')
+    if name.rpartition('.')[2].lower() in BLOCKED_FILE_TYPES and '.' in name:
+        raise SocialError('Không gửi được file chương trình (.exe, .bat, .apk...). Hãy nén thành .zip nếu cần.')
     upload.seek(0)
     return Message.Kind.FILE, ContentFile(upload.read()), name
 
@@ -640,6 +717,7 @@ def send_message(sender, recipient, body, upload=None, *, voice=False, duration=
         # Người nhận đang có tin chưa đọc thì đã được báo rồi: không đẩy thông báo cho từng tin
         already_waiting = conversation.messages.filter(sender=sender, read_at__isnull=True).exists()
         message = _store(sender, conversation, parts, reply_to)
+    bump_counts(recipient.pk)
     if not already_waiting:
         notify(recipient, f'💬 {display_name(sender)}', _preview(parts),
                reverse('social:thread', args=[sender.username]), tag=f'chat-{sender.pk}')
@@ -658,6 +736,7 @@ def send_group_message(sender, group, body, upload=None, *, voice=False, duratio
         # Chỉ báo cho người đã đọc hết tin trước đó: người đang có tin chờ thì đã được báo rồi
         caught_up = list(User.objects.filter(group_memberships__conversation=group, is_active=True,
                                              group_memberships__last_read_id__gte=previous).exclude(pk=sender.pk))
+    bump_counts(*[member.pk for member in caught_up])
     for member in caught_up:
         notify(member, f'👥 {group.title}', f'{display_name(sender)}: {_preview(parts)}'[:120],
                reverse('social:group', args=[group.pk]), tag=f'group-{group.pk}')
@@ -667,10 +746,14 @@ def send_group_message(sender, group, body, upload=None, *, voice=False, duratio
 def mark_read(conversation, reader):
     if conversation.is_group:
         latest = conversation.messages.order_by('-id').values_list('id', flat=True).first() or 0
-        return (ConversationMember.objects.filter(conversation=conversation, user=reader, last_read_id__lt=latest)
-                .update(last_read_id=latest))
-    return (conversation.messages.filter(read_at__isnull=True).exclude(sender=reader)
-            .update(read_at=timezone.now()))
+        changed = (ConversationMember.objects.filter(conversation=conversation, user=reader, last_read_id__lt=latest)
+                   .update(last_read_id=latest))
+    else:
+        changed = (conversation.messages.filter(read_at__isnull=True).exclude(sender=reader)
+                   .update(read_at=timezone.now()))
+    if changed:
+        bump_counts(reader.pk)
+    return changed
 
 
 def last_seen_id(conversation, user):
@@ -794,6 +877,11 @@ def unsend_message(user, message):
     """
     if message.is_system or message.sender_id != user.pk:
         raise SocialError('Bạn chỉ thu hồi được tin nhắn của mình.')
+    return wipe_message(message)
+
+
+def wipe_message(message):
+    """Xoá hẳn nội dung một tin (người gửi thu hồi, hoặc quản trị viên gỡ tin bị báo cáo)."""
     if message.deleted_at:
         return message
     now = timezone.now()
@@ -823,10 +911,13 @@ def _delete_file(storage, name):
 
 def react_message(user, message, kind):
     """Bấm lại đúng cảm xúc đang chọn (hoặc gửi rỗng) thì gỡ; chọn cảm xúc khác thì đổi. Trả về cảm xúc mới."""
+    from . import limits
+
     if message.is_system or message.deleted_at:
         raise SocialError('Không bày tỏ cảm xúc được với tin nhắn này.')
     if not is_member(message.conversation, user):
         raise SocialError('Bạn không ở trong cuộc trò chuyện này.')
+    limits.check(user, 'react')
     current = MessageReaction.objects.filter(message=message, user=user).first()
     if not kind or (current and current.kind == kind):
         if current:
@@ -877,11 +968,14 @@ def _friends_among(user, user_ids):
 
 
 def create_group(owner, title, user_ids):
+    from . import limits
+
     people = _friends_among(owner, user_ids)
     if len(people) < 2:
         raise SocialError('Chọn ít nhất 2 người bạn để tạo nhóm.')
     if len(people) + 1 > MAX_GROUP_MEMBERS:
         raise SocialError(f'Nhóm tối đa {MAX_GROUP_MEMBERS} người.')
+    limits.check(owner, 'group', 'Bạn tạo nhiều nhóm quá, chờ một lúc rồi tạo tiếp.')
     title = _clean_title(title) or _clean_title(', '.join(display_name(p) for p in [owner, *people]))
     with transaction.atomic():
         group = Conversation.objects.create(is_group=True, title=title, owner=owner)
@@ -956,13 +1050,32 @@ def rename_group(user, group, title):
 
 
 def counts(user):
-    """Số trên huy hiệu ở menu: lời mời đang chờ và tin nhắn chưa đọc."""
-    unread = (Message.objects.filter(Q(conversation__user_low=user) | Q(conversation__user_high=user),
-                                     read_at__isnull=True).exclude(sender=user).count())
-    from . import alerts, arena
+    """
+    Số trên huy hiệu ở menu: lời mời đang chờ, tin nhắn chưa đọc, thông báo, lời mời thử thách.
+    Trang nào cũng cần các số này (và cứ 20 giây lại hỏi một lần) nên kết quả được nhớ COUNTS_TTL giây;
+    việc làm đổi số của một người thì gọi bump_counts để người đó thấy ngay.
+    """
+    key = _counts_key(user.pk)
+    found = cache.get(key)
+    if found is None:
+        from . import alerts, arena
 
-    return {'requests': incoming_requests(user).count(), 'unread': unread + sum(group_unread(user).values()),
-            'alerts': alerts.unread_count(user), 'challenges': arena.pending_invites(user)}
+        unread = (Message.objects.filter(Q(conversation__user_low=user) | Q(conversation__user_high=user),
+                                         read_at__isnull=True).exclude(sender=user).count())
+        found = {'requests': incoming_requests(user).count(), 'unread': unread + sum(group_unread(user).values()),
+                 'alerts': alerts.unread_count(user), 'challenges': arena.pending_invites(user)}
+        cache.set(key, found, COUNTS_TTL)
+    return dict(found)
+
+
+def _counts_key(user_id):
+    return f'social-counts:{user_id}'
+
+
+def bump_counts(*user_ids):
+    """Quên số huy hiệu đang nhớ của những người này: lần hỏi kế tiếp sẽ đếm lại."""
+    if user_ids:
+        cache.delete_many([_counts_key(user_id) for user_id in user_ids])
 
 
 def age_of(birth_date, today=None):

@@ -8,7 +8,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import Count, Q
 from django.utils import timezone
 
-from . import alerts, services, text
+from . import alerts, limits, moderation, services, text
 from .models import (Comment, CommentReaction, CommunityMember, Follow, Message, Notification, Post, PostImage,
                      PostTag, Reaction, SavedPost)
 from .services import SocialError
@@ -22,6 +22,7 @@ MAX_POST_IMAGES = 6
 COMMENTS_PAGE = 20          # số bình luận gốc hiện mỗi lần; "Xem bình luận cũ hơn" tăng thêm chừng này
 MAX_COMMENTS_SHOWN = 1000
 MAX_REPLIES_SHOWN = 500     # tổng số câu trả lời tải cho các bình luận gốc đang hiện
+MAX_MENTIONS = 20           # số người được báo trong một bài / bình luận (nhắc nhiều hơn thì phần sau bị bỏ qua)
 SEARCH_MIN = 2
 HOME, EXPLORE = 'home', 'explore'   # hai tab của bảng tin
 
@@ -92,8 +93,10 @@ def get_visible(viewer, post_id):
     return visible_posts(viewer).filter(pk=post_id).first()
 
 
-def page(queryset, before=None):
-    """(các bài của trang, id để tải trang kế hoặc None)."""
+def page(queryset, before=None, viewer=None):
+    """(các bài của trang, id để tải trang kế hoặc None). Có `viewer` thì bỏ những bài người đó đã ẩn."""
+    if viewer is not None:
+        queryset = queryset.exclude(pk__in=moderation.hidden_posts(viewer))
     if before:
         queryset = queryset.filter(id__lt=before)
     rows = list(queryset.order_by('-id')[:PAGE_SIZE + 1])
@@ -246,7 +249,10 @@ def feed(viewer, before=None, tab=HOME):
                  | (Q(community__isnull=False) & ~Q(community_id__in=joined) & ~Q(author=viewer)))
     else:
         scope = (Q(community__isnull=True) & Q(author_id__in=circle)) | Q(community_id__in=joined)
-    rows, more = page(base_queryset().filter(visible_q(viewer, friends)).filter(scope), before)
+    # Người đã tắt tiếng: bài của họ không lên bảng tin (vẫn xem được ở trang cá nhân của họ)
+    found = (base_queryset().filter(visible_q(viewer, friends)).filter(scope)
+             .exclude(author_id__in=moderation.muted_targets(viewer)))
+    rows, more = page(found, before, viewer)
     return decorate(rows, viewer), more
 
 
@@ -265,7 +271,7 @@ def search(viewer, query, before=None):
         return [], None, query
     else:
         found = visible_posts(viewer).filter(body__icontains=query)
-    rows, more = page(found, before)
+    rows, more = page(found, before, viewer)
     return decorate(rows, viewer), more, query
 
 
@@ -283,7 +289,7 @@ def posts_of(person, viewer, before=None):
 
 
 def community_posts(community, viewer, before=None):
-    rows, more = page(visible_posts(viewer).filter(community=community), before)
+    rows, more = page(visible_posts(viewer).filter(community=community), before, viewer)
     return decorate(rows, viewer), more
 
 
@@ -322,7 +328,7 @@ def _sync_tags(post):
 
 def _notify_mentions(actor, post, body, comment=None, skip_names=(), skip_ids=()):
     """Báo cho những người được @nhắc tên, nếu họ xem được bài. `skip_*`: người đã được báo bằng cách khác."""
-    names = [name for name in text.mentions(body) if name not in skip_names]
+    names = [name for name in text.mentions(body) if name not in skip_names][:MAX_MENTIONS]
     if not names:
         return
     people = (services.User.objects.filter(username__in=names, is_active=True)
@@ -479,6 +485,7 @@ def delete_post(user, post):
 
 
 def react(user, post, kind):
+    limits.check(user, 'react')
     now = _toggle_reaction(Reaction, 'post', post, user, kind)
     if now:
         alerts.send(post.author, user, Notification.Kind.POST_REACT, post=post, text=Reaction.EMOJI[now])
@@ -506,6 +513,7 @@ def _toggle_reaction(model, target_field, target, user, kind):
 
 
 def react_comment(user, comment, kind):
+    limits.check(user, 'react')
     now = _toggle_reaction(CommentReaction, 'comment', comment, user, kind)
     if now:
         alerts.send(comment.author, user, Notification.Kind.COMMENT_REACT, post=comment.post, comment=comment,

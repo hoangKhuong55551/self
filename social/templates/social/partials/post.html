@@ -32,6 +32,14 @@ Mỗi nút là một form POST: có JS thì social.js gửi ngầm và thay cả
                     {% if post.is_mine %}
                     <button type="button" class="dropdown-item" data-edit-toggle><i class="bi bi-pencil-square me-2"></i>Sửa bài viết</button>
                     {% else %}
+                    <form method="post" action="{% url 'social:post_action' post.pk 'hide' %}">
+                        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                        <button class="dropdown-item"><i class="bi bi-eye-slash me-2"></i>Ẩn bài viết này</button>
+                    </form>
+                    <form method="post" action="{% url 'social:friend_action' post.author.username 'mute' %}">
+                        {% csrf_token %}<input type="hidden" name="next" value="{{ back }}">
+                        <button class="dropdown-item"><i class="bi bi-volume-mute me-2"></i>Tắt tiếng {{ post.author.get_full_name|default:post.author.username }}</button>
+                    </form>
                     <button type="button" class="dropdown-item" data-report="post" data-report-id="{{ post.pk }}" data-report-label="bài viết của {{ post.author.get_full_name|default:post.author.username }}"><i class="bi bi-flag me-2"></i>Báo cáo bài viết</button>
                     {% endif %}
                     {% if post.can_delete %}

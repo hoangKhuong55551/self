@@ -31,6 +31,38 @@
   let timer = null;
   let polling = false;
   let lastActivity = Date.now();
+  let lastTyped = 0;              // lần gõ gần nhất: lần hỏi kế tiếp báo cho máy chủ "đang nhập"
+  const TYPING_FOR = 4000;
+  const typingEl = document.getElementById('chatTyping');
+  const presenceEl = document.getElementById('chatPresence');
+
+  // "An đang nhập..." phía trên ô soạn tin (tên do máy chủ gửi, chỉ đặt bằng textContent)
+  function showTyping(names) {
+    if (!typingEl) return;
+    names = names || [];
+    typingEl.hidden = !names.length;
+    if (!names.length) return;
+    const who = names.length > 2 ? `${names[0]}, ${names[1]} và ${names.length - 2} người khác`
+      : names.join(' và ');
+    typingEl.textContent = `${who} đang nhập...`;
+  }
+
+  // Dòng dưới tên người kia: "Đang hoạt động" / "Hoạt động 5 phút trước", hoặc tên đăng nhập khi họ ẩn trạng thái
+  function showPresence(state) {
+    if (!presenceEl) return;
+    presenceEl.textContent = '';
+    if (!state) { presenceEl.textContent = presenceEl.dataset.base || ''; return; }
+    const line = document.createElement('span');
+    if (state.online) {
+      line.className = 'text-success';
+      const dot = document.createElement('i');
+      dot.className = 'bi bi-circle-fill';
+      dot.style.fontSize = '0.5rem';
+      line.append(dot, ' ');
+    }
+    line.append(state.label);
+    presenceEl.append(line);
+  }
 
   const ids = () => [...log.querySelectorAll('.chat-msg[data-id]')].map(el => Number(el.dataset.id));
   const lastId = () => Math.max(0, ...ids());
@@ -204,6 +236,18 @@
     setTimeout(() => row.classList.remove('is-flash'), 1600);
   }
 
+  // Mở hộp thoại báo cáo (social/partials/report_modal.html) cho một tin nhắn của người khác
+  function reportMessage(m) {
+    const modal = document.getElementById('reportModal');
+    if (!modal || !window.bootstrap) return;
+    const form = modal.querySelector('form');
+    form.reset();
+    form.elements.kind.value = 'message';
+    form.elements.target.value = m.id;
+    modal.querySelector('#reportLabel').textContent = 'tin nhắn' + (m.sender ? ' của ' + m.sender : '');
+    window.bootstrap.Modal.getOrCreateInstance(modal).show();
+  }
+
   function bubble(m) {
     const row = document.createElement('div');
     row.dataset.id = m.id;
@@ -282,6 +326,10 @@
         if (window.confirm('Thu hồi tin nhắn này? Nội dung sẽ bị xoá với cả hai bên và không khôi phục được.')) act(m.id, 'unsend');
       });
       tools.append(unsend);
+    } else {
+      const flag = toolButton('bi-flag', 'Báo cáo tin nhắn');
+      flag.addEventListener('click', () => reportMessage(m));
+      tools.append(flag);
     }
     if (m.reactions && m.reactions.length) {
       const chip = document.createElement('button');
@@ -423,7 +471,8 @@
     if (polling || document.hidden) return;
     polling = true;
     try {
-      const res = await fetch(`${data.messages_url}?after=${cursor}&since=${encodeURIComponent(stamp)}`, {
+      const typing = input && input.value.trim() && Date.now() - lastTyped < TYPING_FOR ? '&typing=1' : '';
+      const res = await fetch(`${data.messages_url}?after=${cursor}&since=${encodeURIComponent(stamp)}${typing}`, {
         credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' },
       });
       if (res.status === 404 || res.redirected) { stop(); return; } // mất quyền xem hoặc hết phiên đăng nhập
@@ -437,6 +486,8 @@
       }
       (out.changed || []).forEach(update);
       if (out.stamp) stamp = out.stamp;
+      showTyping(out.typing);
+      if ('presence' in out) showPresence(out.presence);
       if (out.seen !== seen) { seen = out.seen; showSeen(); if (stick) toBottom(); }
       if (!out.can_send && data.can_send) { data.can_send = false; closeChat(); }
       if (out.call) window.LifeCall?.ring(out.call);
@@ -535,6 +586,7 @@
       showSeen();
       toBottom();
       lastActivity = Date.now();
+      lastTyped = 0;   // đã gửi: không còn "đang nhập"
       schedule();
       return true;
     } catch (e) {
@@ -642,7 +694,8 @@
 
   if (form && input) {
     form.addEventListener('submit', e => { e.preventDefault(); send(); });
-    input.addEventListener('input', () => { grow(); updateButtons(); });
+    // Đang gõ: giữ nhịp hỏi nhanh để người kia thấy "đang nhập" kịp lúc
+    input.addEventListener('input', () => { grow(); updateButtons(); lastTyped = lastActivity = Date.now(); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
     });

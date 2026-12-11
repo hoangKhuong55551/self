@@ -195,6 +195,7 @@ def respond(user, challenge, accept):
     member.save(update_fields=['status', 'responded_at'])
     if not accept:
         _forget_invite(challenge, user)
+    services.bump_counts(user.pk)
     return member
 
 
@@ -217,10 +218,14 @@ def delete_challenge(user, challenge):
     challenge.delete()
 
 
-def standings(challenge, viewer, today=None):
-    """Bảng xếp hạng của thử thách: chỉ những người đã tham gia, bỏ người mà `viewer` và họ đã chặn nhau."""
+def standings(challenge, viewer, today=None, hidden=None):
+    """
+    Bảng xếp hạng của thử thách: chỉ những người đã tham gia, bỏ người mà `viewer` và họ đã chặn nhau.
+    `hidden`: id những người đó nếu nơi gọi đã có sẵn (đỡ truy vấn lại cho từng thử thách).
+    """
     today = today or timezone.localdate()
-    hidden = services.blocked_ids(viewer)
+    if hidden is None:
+        hidden = services.blocked_ids(viewer)
     members = list(challenge.members.filter(user__is_active=True).select_related('user__profile'))
     joined = [m.user for m in members if m.status == Status.JOINED and m.user_id not in hidden]
     end = min(challenge.end_date, today)
@@ -258,13 +263,15 @@ def overview(user, today=None):
             invites.append(challenge)
         else:
             active.append(challenge)
-    for challenge in active + ended:
-        board = standings(challenge, user, today)
-        challenge.my_row = next((r for r in board['rows'] if r['is_me']), None)
-        challenge.leader = board['rows'][0] if board['rows'] else None
     active.sort(key=lambda c: c.end_date)
     ended.sort(key=lambda c: c.end_date, reverse=True)
-    return {'invites': invites, 'active': active, 'ended': ended[:5]}
+    ended = ended[:5]
+    # Chỉ tính bảng xếp hạng cho những thử thách thật sự hiện ra
+    for challenge in active + ended:
+        board = standings(challenge, user, today, hidden)
+        challenge.my_row = next((r for r in board['rows'] if r['is_me']), None)
+        challenge.leader = board['rows'][0] if board['rows'] else None
+    return {'invites': invites, 'active': active, 'ended': ended}
 
 
 def pending_invites(user):

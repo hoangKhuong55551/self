@@ -73,7 +73,10 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     # Custom middleware
+    'core.middleware.ContentSecurityPolicyMiddleware',
     'core.middleware.SubscriptionCheckMiddleware',
+    # Mạng xã hội: từ chối thân yêu cầu quá lớn, chặn thao tác ghi của tài khoản đang bị khoá tạm
+    'social.middleware.SocialGuardMiddleware',
     # Đặt cuối để bắt được mọi lần đăng nhập thất bại
     'axes.middleware.AxesMiddleware',
 ]
@@ -192,6 +195,28 @@ REMINDER_DIGEST_HOUR = 7
 # Tối Chủ nhật: báo "Tổng kết tuần đã sẵn sàng" kèm nhận xét tự động
 WEEKLY_REVIEW_HOUR = 20
 REMINDER_MINUTES_BEFORE = 15
+
+# Content-Security-Policy cho các trang HTML (core/middleware.py). Template còn dùng script và style viết
+# thẳng trong trang nên phải có 'unsafe-inline'; chính sách này vẫn chặn script từ máy chủ lạ, plugin,
+# việc nhúng trang vào khung của site khác, thẻ <base> giả và form gửi dữ liệu ra ngoài.
+# Thêm CDN mới vào template thì phải thêm tên miền vào đây.
+# DJANGO_CSP: enforce (mặc định) | report (chỉ cảnh báo ở console, không chặn) | off
+CSP_MODE = os.environ.get('DJANGO_CSP', 'enforce').strip().lower()
+CONTENT_SECURITY_POLICY = '; '.join([
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com",
+    "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https:",
+    "media-src 'self' data: blob:",
+    "connect-src 'self' https://cdn.jsdelivr.net",
+    "worker-src 'self'",
+    "manifest-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+])
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

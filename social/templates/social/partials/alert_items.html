@@ -1,13 +1,16 @@
-{% comment %}Danh sách thông báo (chuông trên topbar và trang Thông báo). Variables: items (social/alerts.py), in_bell{% endcomment %}
+{% comment %}
+Danh sách thông báo (chuông trên topbar và trang Thông báo). Variables: items (social/alerts.py), in_bell.
+Mỗi dòng đi qua social:alert_open: máy chủ đánh dấu đã đọc cụm đó rồi chuyển tới nội dung.
+{% endcomment %}
 {% load core_tags %}
 {% for n in items %}
-<a href="{{ n.url }}" class="notif-item{% if n.unread %} is-unread{% endif %}">
+<a href="{% url 'social:alert_open' n.id %}" class="notif-item{% if n.unread %} is-unread{% endif %}">
     <span class="notif-icon text-{{ n.tone }}"><i class="bi {{ n.icon }}"></i></span>
     <span class="min-w-0 flex-grow-1">
         <span class="d-block small text-white notif-line"><strong>{{ n.name }}</strong> {{ n.phrase }}</span>
         <span class="d-block text-dim text-truncate" style="font-size: 0.72rem;">{% if n.text %}{{ n.text }} &bull; {% endif %}{{ n.created_at|ago }}</span>
     </span>
-    {% if n.unread %}<span class="notif-new" title="Mới"></span>{% endif %}
+    {% if n.unread %}<span class="notif-new" title="Chưa đọc"></span>{% endif %}
 </a>
 {% empty %}
 <div class="notif-empty"><i class="bi bi-bell-slash fs-3 d-block mb-1"></i>Chưa có thông báo nào.</div>

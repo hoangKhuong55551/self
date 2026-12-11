@@ -76,13 +76,18 @@ class AlertTests(Base):
         follow = [item for item in alerts.recent(self.an) if item['phrase'] == follow['phrase']][0]
         self.assertEqual(follow['name'], 'Lê Chi và Trần Bình')
 
-    def test_bell_fragment_marks_alerts_read(self):
+    def test_bell_clears_the_badge_and_a_click_marks_that_alert_read(self):
         posts.react(self.binh, self.item, 'like')
         self.assertEqual(services.counts(self.an)['alerts'], 1)
         response = self.client.get(reverse('social:alerts'), HTTP_X_REQUESTED_WITH='XMLHttpRequest')
         self.assertContains(response, 'đã bày tỏ cảm xúc về bài viết của bạn')
         self.assertContains(response, 'is-unread')
+        # Mở chuông: huy hiệu hết đếm, nhưng thông báo vẫn in đậm cho tới khi được bấm vào
         self.assertEqual(self.client.get(reverse('social:counts')).json()['alerts'], 0)
+        self.assertContains(self.client.get(reverse('social:alerts')), 'is-unread')
+        alert = Notification.objects.get(recipient=self.an)
+        opened = self.client.get(reverse('social:alert_open', args=[alert.pk]))
+        self.assertRedirects(opened, reverse('social:post', args=[self.item.pk]), fetch_redirect_response=False)
         self.assertNotContains(self.client.get(reverse('social:alerts')), 'is-unread')
 
     def test_followers_hear_about_new_posts_they_can_see(self):
