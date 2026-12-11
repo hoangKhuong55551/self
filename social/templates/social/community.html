@@ -60,6 +60,30 @@
             </div>
         </div>
 
+        {% if is_staff and community_reports %}
+        <div class="card mb-3" id="reports">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-flag-fill me-2 text-danger"></i>Báo cáo vi phạm</span>
+                <span class="badge rounded-pill text-bg-danger">{{ community_reports|length }}</span>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for report in community_reports %}
+                <div class="list-group-item">
+                    <div class="small text-white">{% if report.post_id %}Bài viết của {{ report.post.author.get_full_name|default:report.post.author.username }}{% else %}Bình luận của {{ report.comment.author.get_full_name|default:report.comment.author.username }}{% endif %} &bull; <span class="text-warning">{{ report.get_reason_display }}</span></div>
+                    <div class="small text-muted text-break my-1">"{{ report.excerpt|truncatechars:160 }}"</div>
+                    {% if report.note %}<div class="small text-dim text-break mb-1">Ghi chú của người báo: {{ report.note }}</div>{% endif %}
+                    <span class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-sm btn-outline-secondary" href="{% if report.post_id %}{% url 'social:post' report.post_id %}{% else %}{% url 'social:post' report.comment.post_id %}?c={{ report.comment_id }}#comment-{{ report.comment_id }}{% endif %}">Xem</a>
+                        <form method="post" action="{% url 'social:community_action' community.pk 'report-remove' %}" onsubmit="return confirm('Gỡ nội dung này khỏi cộng đồng? Không khôi phục được.');">{% csrf_token %}<input type="hidden" name="report" value="{{ report.pk }}"><button class="btn btn-sm btn-danger">Gỡ nội dung</button></form>
+                        <form method="post" action="{% url 'social:community_action' community.pk 'report-dismiss' %}">{% csrf_token %}<input type="hidden" name="report" value="{{ report.pk }}"><button class="btn btn-sm btn-outline-secondary">Bỏ qua</button></form>
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="card-footer small text-muted">Chỉ chủ cộng đồng và quản trị viên thấy mục này. Bạn không biết ai đã báo cáo.</div>
+        </div>
+        {% endif %}
+
         {% if is_staff and community.is_private %}
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">

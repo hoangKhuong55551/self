@@ -60,9 +60,13 @@
                         <label class="small" for="{{ form.vis_activity.id_for_label }}">Hoạt động, cây kỹ năng, huy hiệu</label>
                         <span class="privacy-pick">{{ form.vis_activity }}</span>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
                         <label class="small" for="{{ form.vis_saved.id_for_label }}">Bài viết đã lưu</label>
                         <span class="privacy-pick">{{ form.vis_saved }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center gap-2">
+                        <label class="small" for="{{ form.vis_online.id_for_label }}">Trạng thái đang hoạt động (chấm xanh, "hoạt động 5 phút trước")</label>
+                        <span class="privacy-pick">{{ form.vis_online }}</span>
                     </div>
                     <p class="small text-muted mt-3 mb-0">"Công khai" nghĩa là mọi người đã đăng nhập Life OS. Quyền của từng bài viết chọn lúc đăng. Tiền bạc, ghi chú, task và lịch không bao giờ hiện cho người khác.</p>
                 </div>

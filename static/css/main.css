@@ -3089,6 +3089,14 @@ a.person-link:hover .fw-semibold { color: var(--accent-light) !important; }
 .chat.is-dropping { outline: 2px dashed rgb(var(--accent-rgb)); outline-offset: -6px; }
 .chat-time { flex: none; font-size: 0.65rem; color: var(--text-dim); padding-bottom: 0.15rem; }
 .chat-seen { align-self: flex-end; font-size: 0.68rem; color: var(--text-dim); margin: -0.1rem 0.2rem 0; }
+.chat-typing { padding: 0.15rem 1.1rem 0.3rem; font-size: 0.74rem; font-style: italic; color: var(--text-dim); }
+.chat-typing[hidden] { display: none; }
+/* Chấm xanh "đang hoạt động" ở góc ảnh đại diện (social/partials/avatar.html) */
+.avatar-wrap { position: relative; display: inline-flex; flex: none; }
+.online-dot {
+  position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%;
+  background: #22c55e; border: 2px solid var(--bg-surface-elevated);
+}
 .chat-empty { margin: auto; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
 .chat-form { display: flex; align-items: flex-end; gap: 0.5rem; padding: 0.75rem 1rem 0.35rem; border-top: 1px solid var(--border-subtle); }
 .chat-form textarea { resize: none; max-height: 140px; border-radius: 1.1rem; }

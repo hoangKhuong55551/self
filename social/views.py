@@ -5,6 +5,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,7 +14,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
-from . import alerts, arena, calls, communities, posts, privacy, reports, services
+from . import alerts, arena, calls, communities, limits, moderation, posts, presence, privacy, reports, services
 from .models import Comment, Message, Post
 from .stickers import STICKERS, image_packs
 from .services import SocialError
@@ -36,16 +37,34 @@ def _back(request, fallback):
     return redirect(fallback)
 
 
+FRIENDS_PER_PAGE = 30
+
+
+def _too_fast(request, action):
+    """True (kèm một dòng báo lỗi) nếu người dùng đang làm `action` quá nhanh."""
+    try:
+        limits.check(request.user, action)
+    except SocialError as error:
+        messages.error(request, str(error))
+        return True
+    return False
+
+
 @login_required
 def hub(request):
-    """Bạn bè: tìm người, lời mời đang chờ và danh sách bạn."""
+    """Bạn bè: tìm người, lời mời đang chờ và danh sách bạn (từng trang)."""
     query = request.GET.get('q', '').strip()
+    results = None
+    if query and not _too_fast(request, 'search'):
+        results = services.search_people(request.user, query)
+    friends = Paginator(services.friends_of(request.user), FRIENDS_PER_PAGE).get_page(request.GET.get('page'))
+    presence.mark(request.user, friends.object_list)
     return render(request, 'social/hub.html', {
         'query': query,
-        'results': services.search_people(request.user, query) if query else None,
+        'results': results,
         'incoming': services.incoming_requests(request.user),
         'outgoing': services.outgoing_requests(request.user),
-        'friends': services.friends_of(request.user),
+        'friends': friends,
         'discoverable': services.is_discoverable(request.user),
         'suggestions': services.suggestions(request.user),
     })
@@ -85,6 +104,13 @@ def friend_action(request, username, action):
             services.set_follow(request.user, person, action == 'follow')
             if action == 'follow':
                 messages.success(request, f'Bạn đang theo dõi {name}. Bạn sẽ được báo khi {name} đăng bài mới.')
+        elif action == 'mute':
+            moderation.mute(request.user, person)
+            messages.info(request, f'Đã tắt tiếng {name}: bài của họ không lên bảng tin của bạn và bạn không nhận '
+                                   'thông báo từ họ. Họ không được báo. Bỏ tắt tiếng ở trang "Người đã chặn".')
+        elif action == 'unmute':
+            moderation.unmute(request.user, person)
+            messages.info(request, f'Đã bỏ tắt tiếng {name}.')
         else:
             raise Http404
     except SocialError as error:
@@ -94,8 +120,21 @@ def friend_action(request, username, action):
 
 @login_required
 def blocked(request):
-    """Danh sách người mình đã chặn, kèm nút bỏ chặn."""
-    return render(request, 'social/blocked.html', {'blocks': services.blocked_people(request.user)})
+    """Người mình đã chặn, người đã tắt tiếng và số bài viết đã ẩn; kèm nút bỏ từng thứ."""
+    return render(request, 'social/blocked.html', {
+        'blocks': services.blocked_people(request.user),
+        'mutes': moderation.muted_people(request.user),
+        'hidden_count': moderation.hidden_count(request.user),
+    })
+
+
+@login_required
+@require_POST
+def unhide_posts(request):
+    """Hiện lại mọi bài viết mình đã ẩn."""
+    count = moderation.unhide_all(request.user)
+    messages.info(request, f'Đã hiện lại {count} bài viết.' if count else 'Bạn chưa ẩn bài viết nào.')
+    return redirect('social:blocked')
 
 
 @login_required
@@ -210,7 +249,11 @@ def feed(request):
 @login_required
 def search(request):
     """Tìm bài viết theo chữ hoặc theo #hashtag, trong những bài mình được xem."""
-    rows, more, query = posts.search(request.user, request.GET.get('q', ''), _before(request))
+    wanted = request.GET.get('q', '')
+    if wanted.strip() and _too_fast(request, 'search'):
+        rows, more, query = [], None, ' '.join(wanted.split())[:100]
+    else:
+        rows, more, query = posts.search(request.user, wanted, _before(request))
     return _post_page(request, 'social/search.html', {
         'posts': rows, 'more': more, 'query': query, 'visibilities': Post.Visibility.choices,
         'reactions': posts.REACTIONS, 'trending': posts.trending_tags(request.user),
@@ -247,8 +290,8 @@ def post_detail(request, post_id):
 @require_POST
 def post_action(request, post_id, action):
     """
-    react | comment | save | share | send | visibility | edit | delete | comments (mở phần bình luận, hoặc
-    tải thêm bình luận cũ với `shown`). Trả về thẻ bài viết mới.
+    react | comment | save | share | send | visibility | edit | delete | hide | comments (mở phần bình luận,
+    hoặc tải thêm bình luận cũ với `shown`). Trả về thẻ bài viết mới.
     """
     post = posts.get_visible(request.user, post_id)
     if post is None:
@@ -284,6 +327,11 @@ def post_action(request, post_id, action):
             posts.edit_post(request.user, post, request.POST.get('body', ''), request.POST.getlist('remove_image'))
             if not fragment:
                 messages.success(request, 'Đã lưu bài viết.')
+        elif action == 'hide':
+            moderation.hide_post(request.user, post)
+            messages.info(request, 'Đã ẩn bài viết khỏi bảng tin của bạn. Hiện lại ở trang "Người đã chặn".')
+            target = request.POST.get('next', '')
+            return redirect('social:feed') if fallback in target else _back(request, reverse('social:feed'))
         elif action == 'delete':
             posts.delete_post(request.user, post)
             messages.info(request, 'Đã xoá bài viết.')
@@ -316,6 +364,10 @@ def share_targets(request):
 def mention_suggest(request):
     """Gợi ý người để nhắc tên khi đang gõ "@..." (social.js gọi sau mỗi lần gõ)."""
     people = []
+    try:
+        limits.check(request.user, 'mention')
+    except SocialError:
+        return JsonResponse({'people': []}, status=429)
     for person in services.mention_candidates(request.user, request.GET.get('q', '')):
         avatar = getattr(person, 'profile', None) and person.profile.avatar
         people.append({'username': person.username, 'name': services.display_name(person),
@@ -362,7 +414,7 @@ def comment_edit(request, comment_id):
 @login_required
 @require_POST
 def report(request):
-    """Báo cáo một bài viết, bình luận, người dùng hoặc cộng đồng cho quản trị viên của trang."""
+    """Báo cáo một bài viết, bình luận, tin nhắn, người dùng hoặc cộng đồng cho quản trị viên của trang."""
     try:
         reports.file(request.user, request.POST.get('kind', ''), request.POST.get('target', ''),
                      request.POST.get('reason', ''), request.POST.get('note', ''))
@@ -397,12 +449,33 @@ def comment_quote(request, comment_id):
 
 @login_required
 def alert_list(request):
-    """Thông báo. Chuông trên topbar tải bản rút gọn mỗi lần mở; mở ra là coi như đã xem."""
-    in_bell = _wants_fragment(request)
-    items = alerts.recent(request.user, alerts.BELL_LIMIT if in_bell else alerts.PAGE_LIMIT)
-    alerts.mark_read(request.user)
+    """
+    Thông báo. Chuông trên topbar tải bản rút gọn mỗi lần mở. Mở ra thì huy hiệu hết đếm, nhưng từng thông
+    báo vẫn in đậm cho tới khi được bấm vào. Trang đầy đủ tải từng trang với ?before=.
+    """
+    in_bell = _wants_fragment(request) and not request.GET.get('before')
+    if in_bell:
+        items, more = alerts.recent(request.user), None
+    else:
+        items, more = alerts.page(request.user, before=_before(request))
+    alerts.mark_seen(request.user)
     return render(request, 'social/partials/alert_items.html' if in_bell else 'social/alerts.html',
-                  {'items': items, 'in_bell': in_bell})
+                  {'items': items, 'in_bell': in_bell, 'more': more})
+
+
+@login_required
+@require_GET
+def alert_open(request, alert_id):
+    """Bấm vào một thông báo: đánh dấu cả cụm của nó là đã đọc rồi mở nội dung được nhắc tới."""
+    url = alerts.open_alert(request.user, alert_id)
+    return redirect(url or reverse('social:alerts'))
+
+
+@login_required
+@require_POST
+def alerts_read(request):
+    alerts.mark_read(request.user)
+    return _back(request, reverse('social:alerts'))
 
 
 @login_required
@@ -541,13 +614,14 @@ def community_detail(request, community_id):
         context['members'] = communities.members(community)[:60]
     if is_staff:
         context['pending'] = communities.pending(community)
+        context['community_reports'] = reports.for_community(community)
     return _post_page(request, 'social/community.html', context)
 
 
 @login_required
 @require_POST
 def community_action(request, community_id, action):
-    """join | leave | approve | decline | remove | promote | demote | edit | delete."""
+    """join | leave | approve | decline | remove | promote | demote | edit | delete | report-remove | report-dismiss."""
     community = _community(community_id)
     here = reverse('social:community', args=[community.pk])
     try:
@@ -574,6 +648,10 @@ def community_action(request, community_id, action):
             name = services.display_name(target)
             messages.success(request, f'{name} đã là quản trị viên.' if action == 'promote'
                              else f'{name} không còn là quản trị viên.')
+        elif action in ('report-remove', 'report-dismiss'):
+            reports.moderate(request.user, community, request.POST.get('report', ''), action == 'report-remove')
+            messages.success(request, 'Đã gỡ nội dung bị báo cáo.' if action == 'report-remove'
+                             else 'Đã bỏ qua báo cáo.')
         elif action == 'edit':
             communities.update(request.user, community, request.POST.get('name', ''),
                                request.POST.get('description', ''), request.POST.get('is_private') == '1')
@@ -631,11 +709,12 @@ def call_action(request, call_id, action):
 
 @login_required
 def inbox(request):
-    conversations = services.conversations_of(request.user)
-    talked_to = {c.partner.pk for c in conversations if c.partner}
+    conversations, more = services.inbox_page(request.user, request.GET.get('before'))
+    presence.mark(request.user, [c.partner for c in conversations])
+    talked_to = services.talked_to(request.user)
     friends = list(services.friends_of(request.user))
     return render(request, 'social/inbox.html', {
-        'conversations': conversations, 'friends': friends,
+        'conversations': conversations, 'more': more, 'friends': friends,
         'fresh_friends': [f for f in friends if f.pk not in talked_to][:12],
         'max_title': services.MAX_GROUP_TITLE,
     })
@@ -678,7 +757,7 @@ def _chat_data(request, conversation, can_send, send_url, messages_url, is_group
         # Thu hồi / cảm xúc: chat.js thay __id__ và __action__ bằng id tin và 'unsend' | 'react'
         'message_url': reverse('social:message_action', args=[0, 'x']).replace('/0/x/', '/__id__/__action__/'),
         'reactions': [{'kind': kind, 'emoji': emoji, 'label': label} for kind, emoji, label in posts.REACTIONS],
-        'stamp': _stamp(), 'ice_servers': settings.WEBRTC_ICE_SERVERS,
+        'stamp': _stamp(), 'ice_servers': settings.WEBRTC_ICE_SERVERS, 'presence': None,
     }
 
 
@@ -696,9 +775,11 @@ def thread(request, username):
         'call_start_url': reverse('social:call_start', args=[person.username]),
         'call_url': reverse('social:call_state', args=[0]).replace('/0/', '/__id__/'),
         'partner_name': services.display_name(person),
+        'presence': presence.of(request.user, person),
     })
     return render(request, 'social/thread.html', {
         'person': person, 'person_profile': getattr(person, 'profile', None), 'can_send': can_send, 'chat': chat,
+        'presence': chat['presence'],
         'blocked': services.relation(request.user, person) == services.BLOCKED,
     })
 
@@ -715,6 +796,7 @@ def _send(request, send, back):
             return JsonResponse({'ok': False, 'error': str(error)}, status=400)
         messages.error(request, str(error))
         return redirect(back)
+    presence.clear_typing(message.conversation, request.user)
     if wants_json:
         return JsonResponse({'ok': True, 'message': services.serialize(
             message, request.user, group=message.conversation.is_group)})
@@ -729,15 +811,19 @@ def thread_send(request, username):
                  reverse('social:thread', args=[person.username]))
 
 
-def _messages(request, conversation, can_send, call=None):
+def _messages(request, conversation, can_send, call=None, partner=None):
     """
     ?after=<id>: tin mới hơn (trang chat hỏi định kỳ), kèm `changed` = các tin đã bị thu hồi / đổi cảm xúc
     kể từ mốc ?since=<stamp của lần hỏi trước>. ?before=<id>: một trang tin cũ hơn.
+    Lần hỏi định kỳ còn mang theo ?typing=1 khi người này đang gõ, và nhận về ai đang gõ (`typing`) cùng
+    trạng thái hoạt động của người kia (`presence`, chỉ chat hai người).
     """
     stamp = _stamp()
+    presence.touch(request.user)
     if not conversation:
         return JsonResponse({'messages': [], 'changed': [], 'seen': 0, 'has_older': False, 'can_send': can_send,
-                             'call': None, 'stamp': stamp})
+                             'call': None, 'stamp': stamp, 'typing': [],
+                             'presence': presence.of(request.user, partner) if partner else None})
 
     def number(name):
         try:
@@ -746,7 +832,7 @@ def _messages(request, conversation, can_send, call=None):
             return None
 
     before, after = number('before'), number('after')
-    has_older, changed = False, []
+    has_older, changed, typing, online = False, [], [], None
     history = services.history(conversation)
     if before is not None:
         rows = list(history.filter(id__lt=before).order_by('-id')[:services.PAGE_SIZE + 1])
@@ -756,12 +842,17 @@ def _messages(request, conversation, can_send, call=None):
         services.mark_read(conversation, request.user)
         rows = list(history.filter(id__gt=after or 0).order_by('id')[:200])
         changed = services.changed_since(conversation, _since(request))
+        if can_send and request.GET.get('typing') == '1':
+            presence.set_typing(conversation, request.user)
+        typing = presence.typing_in(conversation, request.user) if can_send else []
+        online = presence.of(request.user, partner) if partner else None
     group = conversation.is_group
     return JsonResponse({
         'messages': services.serialize_many(rows, request.user, group=group),
         'changed': services.serialize_many(changed, request.user, group=group),
         'seen': services.last_seen_id(conversation, request.user),
         'has_older': has_older, 'can_send': can_send, 'call': call, 'stamp': stamp,
+        'typing': typing, 'presence': online,
     })
 
 
@@ -797,7 +888,8 @@ def message_action(request, message_id, action):
 @require_GET
 def thread_messages(request, username):
     person, conversation, can_send = _thread(request, username)
-    return _messages(request, conversation, can_send, _ringing(request.user, person) if conversation else None)
+    return _messages(request, conversation, can_send, _ringing(request.user, person) if conversation else None,
+                     partner=person)
 
 
 # ─── Nhóm chat ───
@@ -933,6 +1025,8 @@ def attachment(request, message_id):
 @login_required
 @require_GET
 def counts(request):
+    # Trang nào cũng hỏi chỗ này 20 giây một lần khi tab đang mở: dùng luôn để ghi nhận "đang hoạt động"
+    presence.touch(request.user)
     return JsonResponse({**services.counts(request.user), 'call': _ringing(request.user)})
 
 

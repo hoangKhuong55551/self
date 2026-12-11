@@ -15,6 +15,7 @@ SECTIONS = {
     'links': ('Portfolio và liên kết mạng xã hội', PUBLIC),
     'activity': ('Hoạt động, cây kỹ năng, huy hiệu', FRIENDS),
     'saved': ('Bài viết đã lưu', ME),
+    'online': ('Trạng thái đang hoạt động', FRIENDS),
 }
 
 # khoá -> (tên, icon, các tên miền hợp lệ; rỗng = trang bất kỳ). Kiểm tra tên miền để icon

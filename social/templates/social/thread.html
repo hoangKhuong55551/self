@@ -21,7 +21,7 @@
             {% include "social/partials/avatar.html" %}
             <span class="min-w-0">
                 <span class="d-block fw-semibold text-white text-truncate">{{ person.get_full_name|default:person.username }}</span>
-                <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;">@{{ person.username }} &bull; Lv.{{ person_profile.level|default:1 }}</span>
+                <span class="d-block text-dim text-truncate" style="font-size: 0.74rem;" id="chatPresence" data-base="@{{ person.username }} &bull; Lv.{{ person_profile.level|default:1 }}">{% if presence %}<span class="{% if presence.online %}text-success{% endif %}">{% if presence.online %}<i class="bi bi-circle-fill" style="font-size: 0.5rem;"></i> {% endif %}{{ presence.label }}</span>{% else %}@{{ person.username }} &bull; Lv.{{ person_profile.level|default:1 }}{% endif %}</span>
             </span>
         </a>
         {% if can_send %}
@@ -124,6 +124,7 @@
         </noscript>
     </div>
 
+    <div class="chat-typing" id="chatTyping" hidden role="status" aria-live="polite"></div>
     {% if can_send %}
     <div class="chat-attach" id="chatAttach" hidden>
         <i class="bi bi-paperclip"></i>
@@ -151,16 +152,17 @@
         <button type="button" class="icon-btn chat-attach-btn" id="chatMic" title="Gửi tin nhắn thoại" aria-label="Thu và gửi tin nhắn thoại"><i class="bi bi-mic-fill"></i></button>
         <button class="btn btn-primary" id="chatSend" aria-label="Gửi"><i class="bi bi-send-fill"></i></button>
     </form>
-    <div class="chat-hint">Enter để gửi, Shift+Enter để xuống dòng. Dán hoặc kéo thả ảnh vào đây để gửi. Rê chuột (hoặc chạm) vào một tin để trả lời, thả cảm xúc hay thu hồi.</div>
+    <div class="chat-hint">Enter để gửi, Shift+Enter để xuống dòng. Dán hoặc kéo thả ảnh vào đây để gửi. Rê chuột (hoặc chạm) vào một tin để trả lời, thả cảm xúc, thu hồi hay báo cáo.</div>
     {% else %}
     <div class="chat-closed"><i class="bi bi-lock-fill me-1"></i>{% if blocked %}Bạn đã chặn người này nên không nhắn tiếp được.{% else %}Hai bạn không còn là bạn bè nên không nhắn tiếp được.{% endif %} Tin nhắn cũ vẫn được giữ lại.</div>
     {% endif %}
 </div>
 {{ chat|json_script:"chatData" }}
+{% include "social/partials/report_modal.html" %}
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'js/emoji-data.js' %}?v=1.0"></script>
 <script src="{% static 'js/emoji.js' %}?v=1.1"></script>
-<script src="{% static 'js/chat.js' %}?v=3.0"></script>
+<script src="{% static 'js/chat.js' %}?v=3.1"></script>
 {% endblock %}

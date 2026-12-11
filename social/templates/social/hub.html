@@ -37,7 +37,7 @@
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-people-fill me-2 text-success"></i>Bạn bè của tôi</span>
-                <span class="small text-muted">{{ friends|length }} người</span>
+                <span class="small text-muted">{{ friends.paginator.count }} người</span>
             </div>
             {% if friends %}
             <div class="list-group list-group-flush">
@@ -48,6 +48,13 @@
                 </div>
                 {% endfor %}
             </div>
+            {% if friends.has_other_pages %}
+            <div class="card-footer d-flex justify-content-between align-items-center small">
+                {% if friends.has_previous %}<a href="?page={{ friends.previous_page_number }}"><i class="bi bi-chevron-left"></i> Trang trước</a>{% else %}<span></span>{% endif %}
+                <span class="text-muted">Trang {{ friends.number }} / {{ friends.paginator.num_pages }}</span>
+                {% if friends.has_next %}<a href="?page={{ friends.next_page_number }}">Trang sau <i class="bi bi-chevron-right"></i></a>{% else %}<span></span>{% endif %}
+            </div>
+            {% endif %}
             {% else %}
             <div class="card-body">
                 {% include "partials/empty_state.html" with icon="bi-people" title="Chưa có bạn nào" text="Tìm bạn bằng tên đăng nhập ở ô phía trên rồi gửi lời mời kết bạn." %}

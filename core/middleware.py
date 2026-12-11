@@ -38,3 +38,24 @@ class SubscriptionCheckMiddleware:
                         messages.info(request, f"Đã tự động ghi {count} giao dịch định kỳ đến hạn (xem ở Giao dịch).")
 
         return self.get_response(request)
+
+
+class ContentSecurityPolicyMiddleware:
+    """
+    Gắn Content-Security-Policy cho các trang HTML (chính sách ở settings.CONTENT_SECURITY_POLICY).
+    Chỉ gắn cho HTML: file tải về, ảnh, PDF không cần và một số trình xem PDF của trình duyệt bị hỏng vì nó.
+    settings.CSP_MODE: 'enforce' (mặc định) | 'report' (chỉ ghi cảnh báo ở console, không chặn) | 'off'.
+    """
+    def __init__(self, get_response):
+        self.get_response = get_response
+        self.policy = settings.CONTENT_SECURITY_POLICY
+        mode = settings.CSP_MODE
+        self.header = {'enforce': 'Content-Security-Policy',
+                       'report': 'Content-Security-Policy-Report-Only'}.get(mode)
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if (self.header and self.policy and self.header not in response
+                and response.get('Content-Type', '').startswith('text/html')):
+            response[self.header] = self.policy
+        return response

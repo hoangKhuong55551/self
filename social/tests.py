@@ -232,7 +232,9 @@ class MessagingTests(Base):
         out = self.client.get(self.poll_url, {'after': data['message']['id']}).json()
         self.assertTrue(float(out.pop('stamp')) > 0)   # mốc để lần hỏi sau nhận các tin đã đổi
         self.assertEqual(out, {'messages': [], 'changed': [], 'seen': data['message']['id'], 'has_older': False,
-                               'can_send': True, 'call': None})
+                               'can_send': True, 'call': None, 'typing': [],
+                               # Bình vừa mở cuộc trò chuyện nên An (bạn bè) thấy Bình đang hoạt động
+                               'presence': {'online': True, 'label': 'Đang hoạt động'}})
 
     def test_message_body_is_escaped(self):
         self.send('<script>alert(1)</script>')

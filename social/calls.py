@@ -11,7 +11,7 @@ from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 
-from . import services
+from . import limits, services
 from .models import Call, Conversation, Message
 from .services import SocialError
 
@@ -70,6 +70,7 @@ def start(caller, callee, offer, kind=''):
     kind = kind if kind in Call.Kind.values else Call.Kind.VOICE
     if not services.are_friends(caller, callee):
         raise SocialError('Chỉ gọi được cho bạn bè.')
+    limits.check(caller, 'call', 'Bạn gọi nhiều quá, chờ vài phút rồi gọi lại.')
     busy = Call.objects.filter(Q(caller__in=[caller, callee]) | Q(callee__in=[caller, callee]),
                                status__in=[Call.Status.RINGING, Call.Status.ACTIVE])
     for other in busy:

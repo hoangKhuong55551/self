@@ -1,9 +1,12 @@
 """
-Báo cáo vi phạm: người dùng báo một bài viết, bình luận, người dùng hoặc cộng đồng; quản trị viên của
-trang xử lý ở trang admin (social/admin.py). Người bị báo cáo không được biết ai đã báo.
+Báo cáo vi phạm: người dùng báo một bài viết, bình luận, tin nhắn, người dùng hoặc cộng đồng; quản trị
+viên của trang xử lý ở trang admin (social/admin.py). Báo cáo về bài viết / bình luận trong một cộng đồng
+thì chủ và quản trị viên của cộng đồng đó cũng thấy và xử lý được ngay trên trang cộng đồng.
+Người bị báo cáo không được biết ai đã báo.
 """
 from datetime import timedelta
 
+from django.db.models import Q
 from django.utils import timezone
 
 from . import communities, posts, services
@@ -12,7 +15,7 @@ from .services import SocialError
 
 MAX_REPORTS_PER_DAY = 20
 MAX_NOTE = 500
-POST, COMMENT, PERSON, COMMUNITY = 'post', 'comment', 'person', 'community'
+POST, COMMENT, PERSON, COMMUNITY, MESSAGE = 'post', 'comment', 'person', 'community', 'message'
 REASONS = Report.Reason.choices
 
 
@@ -48,6 +51,15 @@ def _target(reporter, kind, key):
         if community is None:
             raise missing
         return 'community', community, community.name
+    if kind == MESSAGE:
+        # Chỉ người trong cuộc trò chuyện mới báo cáo được tin; đoạn trích là thứ duy nhất quản trị viên thấy
+        message = services.get_message(reporter, int(key))
+        if message is None or message.is_system or message.deleted_at:
+            raise missing
+        if message.sender_id == reporter.pk:
+            raise SocialError('Đây là tin nhắn của bạn: bạn có thể thu hồi nó.')
+        return 'message', message, services.preview_text(
+            message.body, message.attachment_kind, message.attachment_name, message.sticker, message.shared_post_id)
     raise SocialError('Không rõ bạn muốn báo cáo gì.')
 
 
@@ -80,15 +92,47 @@ def close(report, staff, status):
 
 def take_down(report, staff):
     """
-    Gỡ nội dung bị báo cáo (bài viết hoặc bình luận) và đóng mọi báo cáo đang mở về nó. Trả về True nếu
-    có thứ gì bị gỡ. Báo cáo về người dùng / cộng đồng không tự xoá gì: quản trị viên xử lý riêng.
+    Gỡ nội dung bị báo cáo (bài viết, bình luận, tin nhắn) và đóng mọi báo cáo đang mở về nó. Trả về True
+    nếu có thứ gì bị gỡ. Báo cáo về người dùng / cộng đồng không tự xoá gì: quản trị viên xử lý riêng.
+    Tin nhắn bị gỡ giống như bị thu hồi: hai bên chỉ còn thấy dòng "Tin nhắn đã thu hồi".
     """
-    target = report.post if report.target_kind == POST else report.comment if report.target_kind == COMMENT else None
+    if report.target_kind not in (POST, COMMENT, MESSAGE):
+        return False
+    target = getattr(report, report.target_kind)
     if target is None:
         return False
-    same = {'post': target} if report.target_kind == POST else {'comment': target}
-    siblings = list(Report.objects.filter(status=Report.Status.OPEN, **same))
-    target.delete()
+    siblings = list(Report.objects.filter(status=Report.Status.OPEN, **{report.target_kind: target}))
+    if report.target_kind == MESSAGE:
+        services.wipe_message(target)
+    else:
+        target.delete()
     for row in {report.pk: report, **{r.pk: r for r in siblings}}.values():
         close(row, staff, Report.Status.RESOLVED)
     return True
+
+
+# ─── Chủ và quản trị viên cộng đồng xử lý báo cáo trong cộng đồng của mình ───
+
+def _in_community(community):
+    return Q(post__community=community) | Q(comment__post__community=community)
+
+
+def for_community(community, limit=30):
+    """Báo cáo đang chờ về bài viết / bình luận trong cộng đồng (không kèm ai đã báo)."""
+    return list(Report.objects.filter(_in_community(community), status=Report.Status.OPEN)
+                .select_related('post__author', 'comment__author').order_by('-id')[:limit])
+
+
+def moderate(user, community, report_id, remove):
+    """Gỡ nội dung bị báo cáo (`remove`) hoặc bỏ qua báo cáo. Chỉ chủ và quản trị viên cộng đồng."""
+    if not communities.can_moderate(community, user):
+        raise SocialError('Chỉ chủ cộng đồng và quản trị viên mới xử lý được báo cáo.')
+    report = (Report.objects.filter(_in_community(community), status=Report.Status.OPEN)
+              .filter(pk=report_id if str(report_id).isdigit() else 0).select_related('post', 'comment').first())
+    if report is None:
+        raise SocialError('Báo cáo này đã được xử lý.')
+    if remove:
+        take_down(report, user)
+    else:
+        close(report, user, Report.Status.DISMISSED)
+    return report

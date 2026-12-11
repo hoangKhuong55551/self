@@ -6,9 +6,18 @@
 {% include "social/partials/nav.html" %}
 <div class="row"><div class="col-xl-8">
     <div class="card">
-        <div class="card-header"><i class="bi bi-bell-fill me-2 text-primary"></i>Thông báo</div>
+        <div class="card-header d-flex justify-content-between align-items-center gap-2">
+            <span><i class="bi bi-bell-fill me-2 text-primary"></i>Thông báo</span>
+            {% if items %}
+            <form method="post" action="{% url 'social:alerts_read' %}">
+                {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-check2-all me-1"></i>Đánh dấu tất cả đã đọc</button>
+            </form>
+            {% endif %}
+        </div>
         <div class="card-body p-2">
             {% include "social/partials/alert_items.html" %}
+            {% if more %}<a href="?before={{ more }}" class="notif-all">Xem thông báo cũ hơn</a>{% endif %}
         </div>
     </div>
 </div></div>

@@ -9,7 +9,7 @@ from django.db import transaction
 from django.db.models import Count, F, Q
 from django.urls import reverse
 
-from . import alerts, services
+from . import alerts, limits, services
 from .models import Community, CommunityMember, Notification
 from .services import SocialError
 
@@ -17,6 +17,7 @@ MAX_NAME = 80
 MAX_DESCRIPTION = 500
 MAX_OWNED = 20
 LIST_LIMIT = 30
+MAX_JOIN_REQUESTS_PER_DAY = 3   # số lần một người xin vào cùng một cộng đồng riêng tư trong một ngày
 
 OWNER, MOD, MEMBER, PENDING, NONE = 'owner', 'mod', 'member', 'pending', 'none'
 INSIDE = (OWNER, MOD, MEMBER)     # các trạng thái là thành viên chính thức
@@ -153,10 +154,19 @@ def delete(user, community):
 def join(user, community):
     """Trả về trạng thái mới: member (vào ngay) hoặc pending (chờ duyệt)."""
     status = CommunityMember.Status.PENDING if community.is_private else ACTIVE
+    row = CommunityMember.objects.filter(community=community, user=user).first()
+    if row is not None:
+        return MEMBER if row.status == ACTIVE else PENDING
+    limits.check(user, 'join')
+    pair = f'{community.pk}:{user.pk}'
+    # Xin vào, rút lại (hoặc bị từ chối), rồi xin lại liên tục: chặn sau vài lần mỗi ngày
+    if status != ACTIVE and not limits.allow(f'join:{pair}', MAX_JOIN_REQUESTS_PER_DAY, 86400):
+        raise SocialError('Bạn đã xin vào cộng đồng này vài lần hôm nay. Hãy thử lại vào ngày mai.')
     row, created = CommunityMember.objects.get_or_create(community=community, user=user, defaults={'status': status})
     if not created:
         return MEMBER if row.status == ACTIVE else PENDING
-    if status != ACTIVE:
+    # Chủ và quản trị viên chỉ nhận một thông báo đẩy mỗi ngày cho mỗi người xin vào
+    if status != ACTIVE and limits.allow(f'join-push:{pair}', 1, 86400):
         for person in staff(community):
             services.notify(person, f'👥 {community.name}',
                             f'{services.display_name(user)} xin tham gia cộng đồng.',

@@ -64,6 +64,56 @@ class Block(models.Model):
         return f'{self.blocker} ⛔ {self.blocked}'
 
 
+class FriendDecline(models.Model):
+    """
+    `addressee` đã từ chối lời mời của `requester`. Dòng này chỉ để chặn gửi lại ngay (social/services.py):
+    người gửi không được báo là mình bị từ chối.
+    """
+    requester = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
+    addressee = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
+    created_at = models.DateTimeField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['requester', 'addressee'], name='friend_decline_once')]
+
+
+class Mute(models.Model):
+    """`user` tắt tiếng `target`: bài của họ không lên bảng tin và họ không tạo được thông báo cho `user`."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='mutes_made')
+    target = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='mutes_received')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-id']
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'target'], name='mute_once'),
+            models.CheckConstraint(condition=~Q(user=F('target')), name='mute_not_self'),
+        ]
+
+
+class Suspension(models.Model):
+    """
+    Tài khoản bị khoá tạm trên mạng xã hội tới `until`: vẫn đăng nhập và đọc được, nhưng không đăng bài,
+    bình luận, nhắn tin hay kết bạn (social/middleware.py). Quản trị viên đặt ở trang admin.
+    """
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='suspension')
+    until = models.DateTimeField()
+    reason = models.CharField(max_length=300, blank=True, default='')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+                                   related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.user} bị khoá tới {self.until:%H:%M %d/%m/%Y}'
+
+
+class Presence(models.Model):
+    """Lần cuối một người mở ứng dụng (cập nhật thưa, xem social/presence.py), để hiện "Đang hoạt động"."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, primary_key=True,
+                                related_name='presence')
+    last_seen = models.DateTimeField()
+
+
 class Conversation(models.Model):
     """
     Cuộc trò chuyện. Hai người: user_low luôn là người có id nhỏ hơn để mỗi cặp chỉ có một dòng.
@@ -135,7 +185,9 @@ class Message(models.Model):
     class Meta:
         ordering = ['id']
         indexes = [models.Index(fields=['conversation', 'read_at']),
-                   models.Index(fields=['conversation', 'updated_at'])]
+                   models.Index(fields=['conversation', 'updated_at']),
+                   # đếm tin vừa gửi của một người (giới hạn tốc độ gửi)
+                   models.Index(fields=['sender', 'created_at'])]
 
     def __str__(self):
         return f'{self.sender}: {self.body[:40] or self.sticker or self.attachment_name}'
@@ -232,7 +284,8 @@ class Post(models.Model):
 
     class Meta:
         ordering = ['-id']
-        indexes = [models.Index(fields=['author', '-id']), models.Index(fields=['visibility', '-id'])]
+        indexes = [models.Index(fields=['author', '-id']), models.Index(fields=['visibility', '-id']),
+                   models.Index(fields=['community', '-id']), models.Index(fields=['author', 'created_at'])]
 
     def __str__(self):
         return f'{self.author}: {self.body[:40]}'
@@ -249,6 +302,16 @@ class PostImage(models.Model):
 
     class Meta:
         ordering = ['position', 'id']
+
+
+class HiddenPost(models.Model):
+    """`user` đã ẩn bài này khỏi bảng tin, trang tìm kiếm và trang cộng đồng của mình."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='hidden_posts')
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'post'], name='hide_post_once')]
 
 
 class PostTag(models.Model):
@@ -292,6 +355,7 @@ class Comment(models.Model):
 
     class Meta:
         ordering = ['id']
+        indexes = [models.Index(fields=['post', 'parent', '-id']), models.Index(fields=['author', 'created_at'])]
 
 
 class CommentReaction(models.Model):
@@ -367,6 +431,8 @@ class Notification(models.Model):
     challenge = models.ForeignKey('social.Challenge', null=True, blank=True, on_delete=models.CASCADE, related_name='+')
     text = models.CharField(max_length=140, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
+    # seen_at: đã mở chuông (huy hiệu hết đếm). read_at: đã bấm vào đúng thông báo này (hết in đậm).
+    seen_at = models.DateTimeField(null=True, blank=True)
     read_at = models.DateTimeField(null=True, blank=True)
     # Đã gỡ (bỏ thích, bỏ theo dõi, gỡ cảm xúc): ẩn khỏi chuông nhưng còn giữ dòng một thời gian, để bấm
     # bật / tắt liên tục không gửi lại thông báo đẩy mỗi lần (xem social/alerts.py)
@@ -374,12 +440,14 @@ class Notification(models.Model):
 
     class Meta:
         ordering = ['-id']
-        indexes = [models.Index(fields=['recipient', '-id']), models.Index(fields=['recipient', 'read_at'])]
+        indexes = [models.Index(fields=['recipient', '-id']), models.Index(fields=['recipient', 'read_at']),
+                   models.Index(fields=['recipient', 'seen_at'])]
 
 
 class Report(models.Model):
     """
-    Một báo cáo vi phạm về bài viết, bình luận, người dùng hoặc cộng đồng. Quản trị viên xử lý ở trang admin.
+    Một báo cáo vi phạm về bài viết, bình luận, tin nhắn, người dùng hoặc cộng đồng. Quản trị viên xử lý ở
+    trang admin; báo cáo về bài / bình luận trong một cộng đồng thì chủ và quản trị viên cộng đồng cũng xử lý được.
     `excerpt` chụp lại nội dung lúc báo cáo để vẫn xem được sau khi nội dung gốc bị xoá.
     """
 
@@ -403,7 +471,8 @@ class Report(models.Model):
     person = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
                                related_name='reports_received')
     community = models.ForeignKey(Community, null=True, blank=True, on_delete=models.SET_NULL, related_name='reports')
-    target_kind = models.CharField(max_length=9)   # post | comment | person | community
+    message = models.ForeignKey(Message, null=True, blank=True, on_delete=models.SET_NULL, related_name='reports')
+    target_kind = models.CharField(max_length=9)   # post | comment | message | person | community
     reason = models.CharField(max_length=10, choices=Reason.choices)
     note = models.CharField(max_length=500, blank=True, default='')
     excerpt = models.CharField(max_length=300, blank=True, default='')
