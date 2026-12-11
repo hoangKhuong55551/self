@@ -11,13 +11,14 @@ Website quản lý cuộc sống cá nhân "tất cả trong một" cho sinh vi�
 
 | Phân hệ | Chức năng chính |
 |---|---|
-| **Tổng quan** (`core`) | Trang "Hôm nay" tự gom việc trong ngày, lịch tháng/tuần/ngày có sự kiện, deadline, kéo thả dời ngày, nhắc nhở và đồng bộ `.ics`, tổng kết tuần, tìm kiếm và thêm nhanh bằng `Ctrl+K`, huy hiệu, sao lưu/khôi phục, thông báo đẩy |
+| **Tổng quan** (`core`) | Trang "Hôm nay" tự gom việc trong ngày, lịch tháng/tuần/ngày có sự kiện, deadline, kéo thả dời ngày, nhắc nhở và đồng bộ `.ics`, tổng kết tuần, tìm kiếm và thêm nhanh bằng `Ctrl+K`, huy hiệu, sao lưu/khôi phục, xuất báo cáo PDF / Excel (báo cáo tài chính, bảng điểm, tổng kết tuần), thông báo đẩy |
 | **Tài chính** (`finance`) | Ví, giao dịch kèm ảnh hoá đơn, nhập CSV, chuyển tiền, ngân sách tháng, khoản định kỳ, quỹ tiết kiệm, wishlist, tài sản, vay/mượn và chia hoá đơn, báo cáo thu chi |
 | **Năng suất** (`productivity`) | Mục tiêu, bảng Kanban kéo thả, ma trận Eisenhower, task lặp lại, thói quen với bản đồ nhiệt, đồng hồ Pomodoro |
-| **Học tập** (`academic`) | Học kỳ, môn học, GPA thang 4, mô phỏng GPA, thời khoá biểu, ghi chú Markdown, kho đoạn code |
+| **Học tập** (`academic`) | Học kỳ, môn học, GPA thang 4, mô phỏng GPA, điểm thành phần có trọng số (tự tính điểm tổng kết và điểm cần đạt ở phần còn lại), điểm danh với cảnh báo vượt số buổi vắng, thời khoá biểu, ghi chú Markdown, kho đoạn code |
 | **Sức khoẻ** (trong `finance`) | Nhật ký vận động, cân nặng, máy tính chỉ số cơ thể (BMI, BMR, TDEE, % mỡ, vòng eo) kèm đánh giá và cảnh báo, tài sản và dụng cụ |
 | **Thư viện** (`library`) | Sách, phim, series, game: trạng thái, tiến độ, đánh giá, mục tiêu đọc theo năm |
-| **Mạng xã hội** (`social`) | Bảng tin với bài viết (chữ, ảnh), 6 cảm xúc (rê chuột hoặc đè giữ nút Thích để chọn), bình luận có trả lời và cảm xúc, lưu, chia sẻ lên trang cá nhân hoặc gửi qua tin nhắn; cộng đồng công khai / riêng tư có bảng tin riêng; kết bạn, gợi ý bạn bè, chặn và danh sách đã chặn; nhắn tin riêng và nhóm chat kèm ảnh, file, tin nhắn thoại, emoji, sticker; gọi thoại, gọi video và chia sẻ màn hình; hồ sơ có tiểu sử, portfolio, liên kết mạng xã hội. Mỗi mục hồ sơ và mỗi bài viết chọn được "chỉ mình tôi / bạn bè / công khai"; dữ liệu riêng (tiền, ghi chú, task) không bao giờ hiện cho người khác |
+| **Mạng xã hội** (`social`) | Bảng tin với bài viết (chữ, ảnh), 6 cảm xúc (rê chuột hoặc đè giữ nút Thích để chọn), bình luận có trả lời và cảm xúc, lưu, chia sẻ lên trang cá nhân hoặc gửi qua tin nhắn; cộng đồng công khai / riêng tư có bảng tin riêng; kết bạn, gợi ý bạn bè, chặn và danh sách đã chặn; nhắn tin riêng và nhóm chat kèm ảnh, file, tin nhắn thoại, emoji, sticker; gọi thoại, gọi video và chia sẻ màn hình; hồ sơ có tiểu sử, portfolio, liên kết mạng xã hội; thi đua: bảng xếp hạng bạn bè theo tuần / tháng (XP, phút tập trung, thói quen, task, từ vựng) và thử thách có thời hạn do mình tạo rồi mời bạn bè. Mỗi mục hồ sơ và mỗi bài viết chọn được "chỉ mình tôi / bạn bè / công khai"; dữ liệu riêng (tiền, ghi chú, task) không bao giờ hiện cho người khác |
+| **Tiếng Anh** (`english`, `toeic`) | Tiếng Anh chuyên ngành CNTT và luyện thi TOEIC: từ vựng theo lịch ôn, ngữ pháp, nghe, đọc, chép chính tả, đề thi thử, luyện phát âm chấm bằng nhận diện giọng nói của trình duyệt (Chrome, Edge) |
 | **Tự động hoá** (`automation`) | 3 nhiệm vụ mỗi ngày sinh từ dữ liệu thật, luật "Nếu… thì…", thói quen tự tick, danh mục tự học, phát hiện khoản lặp lại, task ôn thi tự sinh từ lịch thi, nhận xét tuần tự động |
 
 Ngoài ra web cài được lên điện thoại như một ứng dụng (PWA), có chế độ sáng/tối và giao diện responsive.
@@ -53,18 +54,20 @@ Mở http://127.0.0.1:8000/ để dùng.
 python manage.py test
 ```
 
-Dự án có 345 ca kiểm thử tự động (số dư ví, GPA, phân quyền dữ liệu, task lặp lại, nhập CSV, luật tự động...). Mỗi lần chạy dùng cơ sở dữ liệu tạm, không đụng dữ liệu thật. GitHub Actions chạy lại toàn bộ khi có commit mới, trên cả SQLite và PostgreSQL.
+Dự án có hơn 700 ca kiểm thử tự động (số dư ví, GPA, phân quyền dữ liệu, task lặp lại, nhập CSV, luật tự động...). Mỗi lần chạy dùng cơ sở dữ liệu tạm, không đụng dữ liệu thật. GitHub Actions chạy lại toàn bộ khi có commit mới, trên cả SQLite và PostgreSQL.
 
 ## Cấu trúc thư mục
 
 ```
 config/         Cấu hình dự án, định tuyến gốc
-core/           Tài khoản, dashboard, XP và huy hiệu, tìm kiếm, lịch, sao lưu, thông báo đẩy
+core/           Tài khoản, dashboard, XP và huy hiệu, tìm kiếm, lịch, sao lưu, báo cáo PDF / Excel, thông báo đẩy
 finance/        Phân hệ tài chính
 productivity/   Mục tiêu, task, thói quen, Pomodoro
-academic/       Học kỳ, môn học, thời khoá biểu, ghi chú
+academic/       Học kỳ, môn học, điểm thành phần, điểm danh, thời khoá biểu, ghi chú
+english/        Tiếng Anh chuyên ngành
+toeic/          Luyện thi TOEIC, luyện phát âm
 library/        Thư viện sách, phim, game
-social/         Bảng tin, cộng đồng, kết bạn, chặn, nhắn tin và nhóm chat, gọi thoại / video, hồ sơ và quyền riêng tư
+social/         Bảng tin, cộng đồng, kết bạn, chặn, nhắn tin và nhóm chat, gọi thoại / video, thi đua, hồ sơ và quyền riêng tư
 automation/     Trang Hôm nay, nhiệm vụ ngày, luật Nếu–thì, gợi ý và nhận xét tự động
 templates/      Khung giao diện chung (base.html), Service Worker
 static/         CSS, JavaScript, biểu tượng, manifest

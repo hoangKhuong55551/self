@@ -1,6 +1,6 @@
 from django import forms
 from django.db import models
-from .models import ClassSession, Exam, Semester, Course, Tag, Note, CodeSnippet
+from .models import Absence, ClassSession, Exam, GradeItem, Semester, Course, Tag, Note, CodeSnippet
 
 class SemesterForm(forms.ModelForm):
     class Meta:
@@ -38,10 +38,11 @@ class SemesterForm(forms.ModelForm):
 class CourseForm(forms.ModelForm):
     class Meta:
         model = Course
-        fields = ['semester', 'name', 'code', 'credits', 'grade', 'is_completed']
+        fields = ['semester', 'name', 'code', 'credits', 'grade', 'is_completed', 'absence_limit']
         labels = {
             'semester': 'Thuộc học kỳ', 'name': 'Tên môn học', 'code': 'Mã môn', 'credits': 'Số tín chỉ',
             'grade': 'Điểm (thang 4)', 'is_completed': 'Đã hoàn thành',
+            'absence_limit': 'Số buổi được vắng tối đa (tuỳ chọn)',
         }
         widgets = {
             'semester': forms.Select(attrs={'class': 'form-select'}),
@@ -50,6 +51,7 @@ class CourseForm(forms.ModelForm):
             'credits': forms.NumberInput(attrs={'class': 'form-control', 'min': 1, 'max': 10}),
             'grade': forms.Select(attrs={'class': 'form-select'}),
             'is_completed': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'absence_limit': forms.NumberInput(attrs={'class': 'form-control', 'min': 0, 'max': 60, 'placeholder': 'VD: 3'}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -185,3 +187,48 @@ class ExamForm(forms.ModelForm):
         self.fields['course'].queryset = Course.objects.filter(
             semester__user=user).select_related('semester').order_by('is_completed', '-semester__year', 'name')
         self.fields['course'].label_from_instance = lambda c: f'{c.name} · {c.semester.name}'
+
+
+class GradeItemForm(forms.ModelForm):
+    """Cột điểm thành phần. Môn học lấy từ URL, không nằm trong form."""
+
+    class Meta:
+        model = GradeItem
+        fields = ['name', 'weight', 'score']
+        labels = {'name': 'Tên cột điểm', 'weight': 'Trọng số (%)', 'score': 'Điểm (thang 10, bỏ trống nếu chưa có)'}
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: Giữa kỳ'}),
+            'weight': forms.NumberInput(attrs={'class': 'form-control', 'min': 1, 'max': 100, 'placeholder': '%'}),
+            'score': forms.NumberInput(attrs={'class': 'form-control', 'min': 0, 'max': 10, 'step': '0.01', 'placeholder': 'Chưa có'}),
+        }
+
+    def __init__(self, *args, course=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.course = course or getattr(self.instance, 'course', None)
+
+    def clean_weight(self):
+        weight = self.cleaned_data['weight']
+        if not 1 <= weight <= 100:
+            raise forms.ValidationError('Trọng số nằm trong khoảng 1 đến 100%.')
+        others = sum(i.weight for i in self.course.grade_items.exclude(pk=self.instance.pk)) if self.course else 0
+        if others + weight > 100:
+            raise forms.ValidationError(f'Tổng trọng số vượt 100% (các cột khác đã chiếm {others}%).')
+        return weight
+
+    def clean_score(self):
+        score = self.cleaned_data.get('score')
+        if score is not None and not 0 <= score <= 10:
+            raise forms.ValidationError('Điểm nằm trong khoảng 0 đến 10.')
+        return score
+
+
+class AbsenceForm(forms.ModelForm):
+    class Meta:
+        model = Absence
+        fields = ['date', 'excused', 'note']
+        labels = {'date': 'Ngày vắng', 'excused': 'Có phép (không tính vào giới hạn)', 'note': 'Lý do / ghi chú'}
+        widgets = {
+            'date': forms.DateInput(attrs={'class': 'form-control', 'type': 'date'}, format='%Y-%m-%d'),
+            'excused': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'note': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'VD: Ốm, về quê...'}),
+        }

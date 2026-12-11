@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}Thi đua | Life OS{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+
+<div class="row g-3">
+    <div class="col-xl-7">
+        <div class="card mb-3">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span><i class="bi bi-bar-chart-fill me-2 text-warning"></i>Bảng xếp hạng bạn bè</span>
+                <span class="d-flex flex-wrap gap-1" role="group" aria-label="Kỳ xếp hạng">
+                    {% for code, label in periods %}
+                    <a href="?metric={{ board.metric }}&amp;period={{ code }}" class="btn btn-sm {% if board.period == code %}btn-primary{% else %}btn-outline-secondary{% endif %}"{% if board.period == code %} aria-current="true"{% endif %}>{{ label }}</a>
+                    {% endfor %}
+                </span>
+            </div>
+            <div class="card-body pb-2">
+                <div class="d-flex flex-wrap gap-2" role="group" aria-label="Chỉ số xếp hạng">
+                    {% for code, label, unit, icon in metrics %}
+                    <a href="?metric={{ code }}&amp;period={{ board.period }}" class="btn btn-sm rounded-pill {% if board.metric == code %}btn-primary{% else %}btn-outline-secondary{% endif %}"{% if board.metric == code %} aria-current="true"{% endif %}><i class="bi {{ icon }} me-1"></i>{{ label }}</a>
+                    {% endfor %}
+                </div>
+                <p class="small text-dim mt-2 mb-0">
+                    {% if board.start %}Tính từ {{ board.start|date:"d/m" }} đến {{ board.end|date:"d/m/Y" }}.{% else %}Tính từ trước tới nay.{% endif %}
+                    Bạn đang đứng hạng <strong class="text-white">{{ board.me.rank }}</strong>/{{ board.rows|length }} với {{ board.me.score|currency_vn }} {{ board.unit }}.
+                </p>
+            </div>
+            <div class="list-group list-group-flush">
+                {% for row in board.rows %}
+                {% include "social/partials/rank_row.html" with unit=board.unit %}
+                {% endfor %}
+            </div>
+            {% if board.rows|length == 1 %}
+            <div class="card-body border-top" style="border-color: var(--border-subtle) !important;">
+                {% url 'social:hub' as hub_url %}
+                {% include "partials/empty_state.html" with icon="bi-people" title="Chưa có ai để so tài" text="Kết bạn để thấy nhau trên bảng xếp hạng và rủ nhau vào thử thách." cta_url=hub_url cta_label="Tìm bạn" cta_icon="bi-search" compact=True %}
+            </div>
+            {% endif %}
+            <div class="card-footer small text-dim">
+                <i class="bi bi-shield-lock me-1"></i>Bảng chỉ hiện những người bạn cho phép bạn bè xem mục Hoạt động{% if board.hidden_friends %} ({{ board.hidden_friends }} người bạn đang để kín){% endif %}.
+                {% if board.visible_to_friends %}Bạn bè cũng thấy điểm của bạn ở đây.{% else %}Bạn đang để kín mục Hoạt động nên bạn bè không thấy bạn trên bảng của họ.{% endif %}
+                <a href="{% url 'social:edit_profile' %}">Đổi quyền riêng tư</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        {% if challenges.invites %}
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-envelope-paper-fill me-2 text-danger"></i>Lời mời thử thách</div>
+            <div class="list-group list-group-flush">
+                {% for c in challenges.invites %}
+                <div class="list-group-item">
+                    <a href="{% url 'social:challenge' c.pk %}" class="d-block small fw-semibold text-white text-decoration-none">{{ c.title }}</a>
+                    <span class="d-block text-dim mb-2" style="font-size: 0.76rem;">{{ c.creator.get_full_name|default:c.creator.username }} mời &bull; {{ c.metric_label }} &bull; còn {{ c.days_left|add:1 }} ngày &bull; {{ c.joined_count }} người đã tham gia</span>
+                    <div class="d-flex gap-2">
+                        <form method="post" action="{% url 'social:challenge_action' c.pk 'accept' %}">{% csrf_token %}<button class="btn btn-sm btn-primary"><i class="bi bi-check-lg me-1"></i>Tham gia</button></form>
+                        <form method="post" action="{% url 'social:challenge_action' c.pk 'decline' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Từ chối</button></form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-trophy-fill me-2 text-warning"></i>Thử thách đang chạy</div>
+            <div class="list-group list-group-flush">
+                {% for c in challenges.active %}
+                <a href="{% url 'social:challenge' c.pk %}" class="list-group-item list-group-item-action">
+                    <span class="d-flex justify-content-between gap-2">
+                        <span class="small fw-semibold text-white text-truncate"><i class="bi {{ c.icon }} me-1 text-dim"></i>{{ c.title }}</span>
+                        <span class="small text-nowrap {% if c.days_left <= 1 %}text-warning{% else %}text-dim{% endif %}">{% if c.days_left %}còn {{ c.days_left }} ngày{% else %}hết hôm nay{% endif %}</span>
+                    </span>
+                    <span class="d-block text-dim" style="font-size: 0.76rem;">
+                        {% if c.my_row %}Hạng {{ c.my_row.rank }}/{{ c.joined_count }} &bull; {{ c.my_row.score|currency_vn }} {{ c.unit }}{% endif %}
+                        {% if c.leader and not c.leader.is_me %} &bull; dẫn đầu: {{ c.leader.person.get_full_name|default:c.leader.person.username }} ({{ c.leader.score|currency_vn }}){% endif %}
+                    </span>
+                </a>
+                {% empty %}
+                <div class="list-group-item">{% include "partials/empty_state.html" with icon="bi-trophy" title="Chưa có thử thách nào" text="Tạo một thử thách bên dưới và mời bạn bè cùng thi đua." compact=True %}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card mb-3" id="new-challenge">
+            <div class="card-header"><i class="bi bi-plus-circle me-2 text-success"></i>Tạo thử thách</div>
+            <div class="card-body">
+                {% if friends %}
+                <form method="post" action="{% url 'social:challenge_new' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold" for="challengeTitle">Tên thử thách</label>
+                        <input type="text" name="title" id="challengeTitle" class="form-control" maxlength="80" required placeholder="VD: Tuần này ai học chăm hơn">
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label small fw-semibold" for="challengeMetric">Thi đua theo</label>
+                            <select name="metric" id="challengeMetric" class="form-select">
+                                {% for value, label in metric_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small fw-semibold" for="challengeDays">Trong</label>
+                            <select name="days" id="challengeDays" class="form-select">
+                                {% for d in durations %}<option value="{{ d }}"{% if d == 7 %} selected{% endif %}>{{ d }} ngày</option>{% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <fieldset class="mb-3">
+                        <legend class="form-label small fw-semibold mb-1">Mời bạn bè (tối đa {{ max_invites }} người)</legend>
+                        <div class="challenge-friends">
+                            {% for person in friends %}
+                            <label class="challenge-friend">
+                                <input type="checkbox" class="form-check-input mt-0" name="friends" value="{{ person.pk }}">
+                                {% include "social/partials/avatar.html" %}
+                                <span class="small text-truncate">{{ person.get_full_name|default:person.username }}</span>
+                            </label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+                    <p class="small text-dim mb-3"><i class="bi bi-info-circle me-1"></i>Bắt đầu từ hôm nay. Ai tham gia sẽ cho những người cùng thử thách thấy chỉ số này của mình trong thời gian thử thách.</p>
+                    <button class="btn btn-success w-100"><i class="bi bi-send me-1"></i>Tạo và gửi lời mời</button>
+                </form>
+                {% else %}
+                <p class="text-muted small mb-3">Cần có ít nhất một người bạn để tạo thử thách.</p>
+                <a href="{% url 'social:hub' %}" class="btn btn-sm btn-primary"><i class="bi bi-search me-1"></i>Tìm bạn</a>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if challenges.ended %}
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-flag-fill me-2 text-muted"></i>Vừa kết thúc</div>
+            <div class="list-group list-group-flush">
+                {% for c in challenges.ended %}
+                <a href="{% url 'social:challenge' c.pk %}" class="list-group-item list-group-item-action">
+                    <span class="d-block small text-white text-truncate">{{ c.title }}</span>
+                    <span class="d-block text-dim" style="font-size: 0.76rem;">Kết thúc {{ c.end_date|date:"d/m" }}{% if c.my_row %} &bull; bạn hạng {{ c.my_row.rank }}/{{ c.joined_count }}{% endif %}{% if c.leader and c.leader.score %} &bull; vô địch: {% if c.leader.is_me %}bạn{% else %}{{ c.leader.person.get_full_name|default:c.leader.person.username }}{% endif %}{% endif %}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

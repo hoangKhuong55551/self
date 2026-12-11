@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+
+{% block title %}{{ challenge.title }} | Thi đua{% endblock %}
+
+{% block content %}
+{% include "social/partials/nav.html" %}
+<a href="{% url 'social:arena' %}" class="small text-muted text-decoration-none">&larr; Thi đua</a>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mt-1 mb-3">
+    <div class="min-w-0">
+        <h3 class="fw-bold mb-1"><i class="bi bi-trophy-fill text-warning me-2"></i>{{ challenge.title }}</h3>
+        <p class="text-muted small mb-0">
+            <i class="bi {{ icon }} me-1"></i>{{ metric_label }} &bull; {{ challenge.start_date|date:"d/m" }} – {{ challenge.end_date|date:"d/m/Y" }}
+            &bull; do {% if is_creator %}bạn{% else %}{{ challenge.creator.get_full_name|default:challenge.creator.username }}{% endif %} tạo &bull; {{ joined_count }} người tham gia
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        {% if is_creator %}
+        <form method="post" action="{% url 'social:challenge_action' challenge.pk 'delete' %}" onsubmit="return confirm('Xoá thử thách này với mọi người tham gia?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1"></i>Xoá thử thách</button></form>
+        {% elif not invited %}
+        <form method="post" action="{% url 'social:challenge_action' challenge.pk 'leave' %}" onsubmit="return confirm('Rời thử thách này?')">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary"><i class="bi bi-box-arrow-right me-1"></i>Rời thử thách</button></form>
+        {% endif %}
+    </div>
+</div>
+
+{% if invited %}
+<div class="card">
+    <div class="card-body text-center py-5">
+        <div class="empty-state-icon mx-auto mb-3"><i class="bi bi-envelope-paper-fill"></i></div>
+        <h5 class="fw-bold">{{ challenge.creator.get_full_name|default:challenge.creator.username }} mời bạn thi đua</h5>
+        <p class="text-muted small mx-auto" style="max-width: 32rem;">Nếu tham gia, những người cùng thử thách sẽ thấy chỉ số “{{ metric_label }}” của bạn từ {{ challenge.start_date|date:"d/m" }} đến {{ challenge.end_date|date:"d/m/Y" }}. Bảng xếp hạng chỉ mở sau khi bạn nhận lời.</p>
+        <div class="d-flex justify-content-center gap-2">
+            <form method="post" action="{% url 'social:challenge_action' challenge.pk 'accept' %}">{% csrf_token %}<button class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Tham gia</button></form>
+            <form method="post" action="{% url 'social:challenge_action' challenge.pk 'decline' %}">{% csrf_token %}<button class="btn btn-outline-secondary">Từ chối</button></form>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bar-chart-fill me-2 text-warning"></i>Bảng xếp hạng</span>
+                <span class="small text-muted">{% if board.ended %}Đã kết thúc{% else %}Ngày {{ board.day_number }}/{{ board.total_days }}{% endif %}</span>
+            </div>
+            {% if board.ended %}
+            <div class="card-body pb-0">
+                <div class="alert alert-success small py-2 mb-0">
+                    <i class="bi bi-award-fill me-1"></i>
+                    {% if board.winners %}Vô địch: {% for r in board.winners %}<strong>{% if r.is_me %}bạn{% else %}{{ r.person.get_full_name|default:r.person.username }}{% endif %}</strong>{% if not forloop.last %}, {% endif %}{% endfor %} với {{ board.winners.0.score|currency_vn }} {{ unit }}.
+                    {% else %}Thử thách kết thúc mà chưa ai ghi được điểm.{% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="card-body pb-0">
+                <div class="progress" style="height: 6px;" role="progressbar" aria-label="Thời gian đã trôi qua của thử thách" aria-valuenow="{{ board.time_percent }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ board.time_percent }}%"></div></div>
+                <p class="small text-dim mt-2 mb-0">{% if board.days_left %}Còn {{ board.days_left }} ngày, tính cả hôm nay là {{ board.days_left|add:1 }}.{% else %}Hôm nay là ngày cuối.{% endif %} Điểm cập nhật theo dữ liệu thật mỗi lần mở trang.</p>
+            </div>
+            {% endif %}
+            <div class="list-group list-group-flush mt-3">
+                {% for row in board.rows %}
+                {% include "social/partials/rank_row.html" %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-hourglass-split me-2 text-muted"></i>Chưa trả lời</div>
+            <div class="list-group list-group-flush">
+                {% for person in board.waiting %}
+                <div class="list-group-item person-row">{% include "social/partials/person.html" %}</div>
+                {% empty %}
+                <div class="list-group-item small text-muted">Không còn lời mời nào đang chờ.</div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body small text-muted">
+                <div class="fw-semibold text-white mb-1"><i class="bi bi-info-circle me-1"></i>Cách tính điểm</div>
+                {% if challenge.metric == 'xp' %}Tổng XP bạn kiếm được từ mọi phân hệ trong thời gian thử thách.
+                {% elif challenge.metric == 'focus' %}Tổng số phút của các phiên Pomodoro đã hoàn thành.
+                {% elif challenge.metric == 'habit' %}Số lượt check-in thói quen đã hoàn thành.
+                {% elif challenge.metric == 'task' %}Số task được đánh dấu hoàn thành.
+                {% else %}Số từ vựng TOEIC và thuật ngữ chuyên ngành được đánh dấu đã học.{% endif %}
+                Chỉ tính hoạt động từ {{ challenge.start_date|date:"d/m" }} đến {{ challenge.end_date|date:"d/m/Y" }}.
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

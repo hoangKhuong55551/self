@@ -1,0 +1,16 @@
+{% comment %}
+Khung luyện phát âm dùng chung (TOEIC và tiếng Anh chuyên ngành).
+Variables: submit_url, back_url, back_label, mode ('word' | 'sentence'), items, pass_score
+{% endcomment %}
+<div class="tq-stage is-narrow" data-toeic="speak" data-submit="{{ submit_url }}" data-back="{{ back_url }}" data-mode="{{ mode }}" data-pass="{{ pass_score }}">
+    {% include 'toeic/partials/stage_head.html' with heading='Luyện phát âm' %}
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <a class="btn btn-sm {% if mode == 'word' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?mode=word"><i class="bi bi-fonts me-1"></i>Từng từ</a>
+        <a class="btn btn-sm {% if mode == 'sentence' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?mode=sentence"><i class="bi bi-chat-text me-1"></i>Câu ví dụ</a>
+    </div>
+    <div data-role="body">
+        <noscript><p class="text-warning small">Cần bật JavaScript để luyện phát âm.</p></noscript>
+    </div>
+    <p class="small text-dim mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Điểm cho biết máy nghe ra đúng bao nhiêu phần điều bạn nói, không phải chấm từng âm. Trình duyệt gửi âm thanh tới dịch vụ nhận diện giọng nói của hãng (Google với Chrome, Microsoft với Edge) để chuyển thành chữ; Life OS không lưu bản ghi âm.</p>
+</div>
+{{ items|json_script:'toeicData' }}

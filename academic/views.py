@@ -8,8 +8,8 @@ from django.views.decorators.http import require_POST
 
 from core.editing import edit_page, is_response
 
-from .models import Exam, Semester, Course, Tag, Note, CodeSnippet
-from .forms import ExamForm, SemesterForm, CourseForm, NoteForm, CodeSnippetForm
+from .models import Absence, Exam, GradeItem, Semester, Course, Tag, Note, CodeSnippet
+from .forms import AbsenceForm, ExamForm, GradeItemForm, SemesterForm, CourseForm, NoteForm, CodeSnippetForm
 from .services import gpa_trend, study_time_by_course
 
 
@@ -231,14 +231,14 @@ def course_edit(request, pk):
     course = get_object_or_404(Course, pk=pk, semester__user=request.user)
     result = edit_page(
         request, course, CourseForm, user=request.user,
-        title=f'Sửa môn học: {course.name}', back_url=reverse('academic:gpa_tracker'),
+        title=f'Sửa môn học: {course.name}', back_url=_safe_next(request) or reverse('academic:gpa_tracker'),
         delete_url=reverse('academic:course_delete', args=[pk]),
         delete_warning='Task gắn với môn này vẫn được giữ, chỉ bỏ liên kết môn học.',
     )
     if is_response(result):
         return result
     messages.success(request, f"Đã cập nhật môn {result.name}.")
-    return redirect('academic:gpa_tracker')
+    return redirect(_safe_next(request) or 'academic:gpa_tracker')
 
 
 @login_required
@@ -421,3 +421,150 @@ def exam_delete(request, pk):
     remove_exam(exam)
     messages.success(request, f'Đã xoá {exam.title} cùng các task chuẩn bị chưa làm.')
     return redirect('academic:exam_list')
+
+
+# --- TRANG MÔN HỌC: ĐIỂM THÀNH PHẦN & ĐIỂM DANH ---
+def _safe_next(request):
+    """Đường dẫn quay về (?next=...) nếu nó nằm trong chính trang web này."""
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    target = request.GET.get('next', '')
+    ok = target.startswith('/') and url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()})
+    return target if ok else ''
+
+
+def _own_course(request, pk):
+    return get_object_or_404(Course.objects.select_related('semester'), pk=pk, semester__user=request.user)
+
+
+@login_required
+def course_list(request):
+    """Các môn học theo học kỳ, kèm tiến độ điểm thành phần và số buổi vắng."""
+    from .services_course import absence_summary, grade_summary
+
+    semesters = list(Semester.objects.filter(user=request.user)
+                     .prefetch_related('courses__grade_items', 'courses__absences'))
+    semesters.sort(key=lambda s: not s.is_current)
+    for sem in semesters:
+        sem.course_cards = []
+        for course in sem.courses.all():
+            course.grades = grade_summary(course.grade_items.all())
+            course.attendance = absence_summary(course, course.absences.all())
+            sem.course_cards.append(course)
+    return render(request, 'academic/course_list.html', {'semesters': semesters})
+
+
+def _course_page(request, course, grade_form=None, absence_form=None, status=200):
+    from .services_course import LETTER_SCALE, absence_summary, grade_summary
+    from .services_schedule import sessions_on
+
+    today = timezone.localdate()
+    exams = list(course.exams.filter(date__gte=today)[:5])
+    for e in exams:
+        e.days_left = (e.date - today).days
+    has_class_today = any(s.course_id == course.pk for s in sessions_on(request.user, today))
+    return render(request, 'academic/course_detail.html', {
+        'course': course,
+        'grades': grade_summary(course.grade_items.all()),
+        'attendance': absence_summary(course),
+        'grade_form': grade_form or GradeItemForm(course=course),
+        'absence_form': absence_form or AbsenceForm(initial={'date': today}),
+        'exams': exams,
+        'sessions': course.class_sessions.all(),
+        'has_class_today': has_class_today,
+        'scale': LETTER_SCALE,
+        'today': today,
+    }, status=status)
+
+
+@login_required
+def course_detail(request, pk):
+    return _course_page(request, _own_course(request, pk))
+
+
+@login_required
+@require_POST
+def course_grade_add(request, pk):
+    course = _own_course(request, pk)
+    form = GradeItemForm(request.POST, course=course)
+    if not form.is_valid():
+        return _course_page(request, course, grade_form=form)
+    item = form.save(commit=False)
+    item.course = course
+    item.save()
+    messages.success(request, f'Đã thêm cột điểm {item.name} ({item.weight}%).')
+    return redirect('academic:course_detail', pk=pk)
+
+
+@login_required
+def grade_item_edit(request, pk):
+    item = get_object_or_404(GradeItem.objects.select_related('course'), pk=pk, course__semester__user=request.user)
+    back = reverse('academic:course_detail', args=[item.course_id])
+    result = edit_page(
+        request, item, GradeItemForm, title=f'Sửa cột điểm: {item.name}', back_url=back,
+        delete_url=reverse('academic:grade_item_delete', args=[pk]),
+    )
+    if is_response(result):
+        return result
+    messages.success(request, f'Đã cập nhật cột điểm {result.name}.')
+    return redirect(back)
+
+
+@login_required
+@require_POST
+def grade_item_delete(request, pk):
+    item = get_object_or_404(GradeItem, pk=pk, course__semester__user=request.user)
+    course_id = item.course_id
+    item.delete()
+    messages.success(request, f'Đã xoá cột điểm {item.name}.')
+    return redirect('academic:course_detail', pk=course_id)
+
+
+@login_required
+@require_POST
+def course_apply_grade(request, pk):
+    """Ghi điểm tổng kết (đã quy đổi sang thang 4) vào bảng điểm và đánh dấu môn đã hoàn thành."""
+    from .services_course import grade_summary
+
+    course = _own_course(request, pk)
+    grades = grade_summary(course.grade_items.all())
+    if grades['final'] is None:
+        messages.error(request, 'Cần đủ 100% trọng số và điểm của mọi cột mới tính được điểm tổng kết.')
+    else:
+        course.grade = grades['grade4']
+        course.is_completed = True
+        course.save(update_fields=['grade', 'is_completed'])
+        messages.success(request, f'Đã ghi {grades["letter"]} ({grades["grade4"]}) cho môn {course.name} vào bảng điểm.')
+    return redirect('academic:course_detail', pk=pk)
+
+
+@login_required
+@require_POST
+def course_absence_add(request, pk):
+    course = _own_course(request, pk)
+    form = AbsenceForm(request.POST)
+    if not form.is_valid():
+        return _course_page(request, course, absence_form=form)
+    absence = form.save(commit=False)
+    absence.course = course
+    absence.save()
+    from .services_course import absence_summary
+
+    info = absence_summary(course)
+    if info['state'] == 'over':
+        messages.warning(request, f'Đã ghi buổi vắng. Bạn đã vượt giới hạn {info["limit"]} buổi của môn này.')
+    elif info['state'] == 'limit':
+        messages.warning(request, 'Đã ghi buổi vắng. Bạn đã dùng hết số buổi được vắng của môn này.')
+    else:
+        messages.success(request, f'Đã ghi buổi vắng ngày {absence.date:%d/%m/%Y}.')
+    return redirect('academic:course_detail', pk=pk)
+
+
+@login_required
+@require_POST
+def absence_delete(request, pk):
+    absence = get_object_or_404(Absence, pk=pk, course__semester__user=request.user)
+    course_id = absence.course_id
+    absence.delete()
+    messages.success(request, 'Đã xoá buổi vắng.')
+    return redirect('academic:course_detail', pk=course_id)

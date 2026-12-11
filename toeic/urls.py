@@ -25,6 +25,7 @@ urlpatterns = [
     path('vocab/list/<slug:scope>/', views.vocab_words, name='vocab_words'),
     path('vocab/<slug:topic_id>/', views.vocab_topic, name='vocab_topic'),
     path('vocab/<slug:topic_id>/learn/', views.vocab_learn, name='vocab_learn'),
+    path('vocab/<slug:topic_id>/speak/', views.vocab_speak, name='vocab_speak'),
 
     path('listening/', views.area, {'area': 'listening'}, name='listening'),
     path('reading/', views.area, {'area': 'reading'}, name='reading'),

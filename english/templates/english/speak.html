@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Luyện phát âm: {{ unit.title }} | {{ course.title_vi }}{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+{% url 'english:unit' unit.id as unit_url %}
+{% url 'english:speak' unit.id as submit_url %}
+{% include 'toeic/partials/speak_stage.html' with back_url=unit_url back_label=unit.title %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.6"></script>{% endblock %}

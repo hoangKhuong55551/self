@@ -225,6 +225,22 @@ def learn(request, unit_id):
 
 
 @login_required
+def speak(request, unit_id):
+    """Luyện phát âm thuật ngữ của bài (chấm bằng nhận diện giọng nói của trình duyệt)."""
+    from toeic import services as toeic_services
+    from toeic.views import speak_response
+
+    unit, course = _unit(unit_id)
+    if request.method == 'POST':
+        return speak_response(request, ref=f'esp-{unit_id}', title=unit['title'], words=unit['words'])
+    mode = 'sentence' if request.GET.get('mode') == 'sentence' else 'word'
+    return render(request, 'english/speak.html', {
+        'course': course, 'unit': unit, 'mode': mode,
+        'items': toeic_services.speak_items(unit['words'], mode), 'pass_score': toeic_services.SPEAK_PASS,
+    })
+
+
+@login_required
 def review(request, course_id):
     course = _or_404(content.course(course_id))
     if request.method == 'POST':

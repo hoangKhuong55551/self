@@ -87,7 +87,7 @@ def history(request):
         attempts = attempts.filter(kind__in=['part1', 'part2', 'part3', 'part4', 'dictation'])
     elif kind == 'reading':
         attempts = attempts.filter(kind__in=['part5', 'part6', 'part7'])
-    elif kind in ('test', 'vocab', 'grammar', 'drill', 'skill'):
+    elif kind in ('test', 'vocab', 'grammar', 'drill', 'skill', 'speak'):
         attempts = attempts.filter(kind=kind)
     page = Paginator(attempts, 30).get_page(request.GET.get('page'))
     return render(request, 'toeic/history.html', {'page': page, 'kind': kind})
@@ -262,6 +262,29 @@ def vocab_learn(request, topic_id):
         'topic': topic, 'section': content.SECTIONS[topic['section']],
         'cards': [{k: w[k] for k in ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi')} for w in words],
         'review_url': reverse('toeic:vocab_review') + f'?scope=topic&topic={topic_id}',
+    })
+
+
+def speak_response(request, *, ref, title, words):
+    """POST của trang luyện phát âm (dùng chung cho TOEIC và tiếng Anh chuyên ngành)."""
+    data = _payload(request)
+    attempt = services.save_speaking(request.user, ref, title, [w['id'] for w in words], data.get('results'),
+                                     mode=data.get('mode'), seconds=_seconds(data))
+    if attempt is None:
+        return JsonResponse({'ok': False}, status=400)
+    return JsonResponse({'ok': True, 'passed': attempt.correct, 'total': attempt.total,
+                         'average': attempt.detail['average']})
+
+
+@login_required
+def vocab_speak(request, topic_id):
+    topic = _or_404(content.vocab_topic(topic_id))
+    if request.method == 'POST':
+        return speak_response(request, ref=topic_id, title=topic['title_vi'], words=topic['words'])
+    mode = 'sentence' if request.GET.get('mode') == 'sentence' else 'word'
+    return render(request, 'toeic/speak.html', {
+        'topic': topic, 'section': content.SECTIONS[topic['section']], 'mode': mode,
+        'items': services.speak_items(topic['words'], mode), 'pass_score': services.SPEAK_PASS,
     })
 
 

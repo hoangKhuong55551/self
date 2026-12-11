@@ -6,7 +6,13 @@
 {% include 'academic/partials/nav.html' %}
 <div class="row g-4">
     <div class="col-lg-8">
-        <h3 class="fw-bold mb-3" style="letter-spacing: -0.02em;">Bảng điểm các Học kỳ</h3>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h3 class="fw-bold mb-0" style="letter-spacing: -0.02em;">Bảng điểm các Học kỳ</h3>
+            <span class="d-flex gap-2">
+                <a href="{% url 'core:report_download' 'transcript' 'pdf' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-pdf me-1"></i>PDF</a>
+                <a href="{% url 'core:report_download' 'transcript' 'xlsx' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-xlsx me-1"></i>Excel</a>
+            </span>
+        </div>
         {% for s in semesters %}
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
@@ -35,7 +41,7 @@
                         {% for c in s.courses.all %}
                         <tr>
                             <td><code class="text-muted">{{ c.code|default:"--" }}</code></td>
-                            <td><strong class="text-white">{{ c.name }}</strong></td>
+                            <td><a href="{% url 'academic:course_detail' c.pk %}" class="text-decoration-none"><strong class="text-white">{{ c.name }}</strong></a></td>
                             <td class="text-center">{{ c.credits }}</td>
                             <td class="text-center fw-bold {% if c.grade and c.grade >= 3.5 %}text-success{% elif c.grade and c.grade < 2.0 %}text-danger{% else %}text-white{% endif %}">
                                 {{ c.get_grade_display|default:"Chưa có" }}

@@ -83,7 +83,7 @@ class PracticeAttempt(models.Model):
         ('part5', 'Part 5 · Hoàn thành câu'), ('part6', 'Part 6 · Hoàn thành đoạn văn'),
         ('part7', 'Part 7 · Đọc hiểu'), ('dictation', 'Chép chính tả'),
         ('vocab', 'Ôn từ vựng'), ('grammar', 'Bài tập ngữ pháp'), ('test', 'Đề thi thử'),
-        ('drill', 'Luyện điểm yếu / câu sai'), ('skill', 'Luyện chuyên sâu'),
+        ('drill', 'Luyện điểm yếu / câu sai'), ('skill', 'Luyện chuyên sâu'), ('speak', 'Luyện phát âm'),
     ]
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='toeic_attempts')
     kind = models.CharField(max_length=12, choices=KINDS)

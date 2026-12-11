@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Luyện phát âm: {{ topic.title_vi }} | TOEIC{% endblock %}
+
+{% block content %}
+{% include 'toeic/partials/nav.html' %}
+{% url 'toeic:vocab_topic' topic.id as topic_url %}
+{% url 'toeic:vocab_speak' topic.id as submit_url %}
+{% include 'toeic/partials/speak_stage.html' with back_url=topic_url back_label=topic.title_vi %}
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.6"></script>{% endblock %}

@@ -357,12 +357,14 @@ class Notification(models.Model):
         FOLLOW = 'follow', 'Theo dõi'
         NEW_POST = 'new_post', 'Bài viết mới của người đang theo dõi'
         MENTION = 'mention', 'Nhắc tới trong bài viết hoặc bình luận'
+        CHALLENGE = 'challenge', 'Mời tham gia thử thách'
 
     recipient = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='alerts')
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='+')
     kind = models.CharField(max_length=14, choices=Kind.choices)
     post = models.ForeignKey(Post, null=True, blank=True, on_delete=models.CASCADE, related_name='+')
     comment = models.ForeignKey(Comment, null=True, blank=True, on_delete=models.CASCADE, related_name='+')
+    challenge = models.ForeignKey('social.Challenge', null=True, blank=True, on_delete=models.CASCADE, related_name='+')
     text = models.CharField(max_length=140, blank=True, default='')
     created_at = models.DateTimeField(auto_now_add=True)
     read_at = models.DateTimeField(null=True, blank=True)
@@ -467,3 +469,52 @@ def delete_attachment_file(sender, instance, **kwargs):
     """Xoá tin nhắn (kể cả khi xoá tài khoản) thì xoá luôn file đính kèm."""
     if instance.attachment:
         instance.attachment.storage.delete(instance.attachment.name)
+
+
+class Challenge(models.Model):
+    """
+    Thử thách thi đua giữa bạn bè trong một khoảng ngày, theo một chỉ số (XP, phút tập trung, thói quen...).
+    Điểm không lưu ở đây: bảng xếp hạng tính từ dữ liệu thật của từng người lúc xem (social/arena.py).
+    """
+
+    class Metric(models.TextChoices):
+        XP = 'xp', 'XP kiếm được'
+        FOCUS = 'focus', 'Phút tập trung (Pomodoro)'
+        HABIT = 'habit', 'Lượt check-in thói quen'
+        TASK = 'task', 'Task hoàn thành'
+        WORDS = 'words', 'Từ vựng tiếng Anh đã học'
+
+    creator = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='challenges_created')
+    title = models.CharField(max_length=80)
+    metric = models.CharField(max_length=6, choices=Metric.choices, default=Metric.XP)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-end_date', '-id']
+
+    def __str__(self):
+        return f'{self.title} ({self.start_date:%d/%m} – {self.end_date:%d/%m/%Y})'
+
+
+class ChallengeMember(models.Model):
+    """Một người trong thử thách: được mời, đã tham gia, hoặc đã từ chối / rời đi."""
+
+    class Status(models.TextChoices):
+        INVITED = 'invited', 'Được mời'
+        JOINED = 'joined', 'Đã tham gia'
+        DECLINED = 'declined', 'Đã từ chối'
+
+    challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='members')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='challenge_memberships')
+    status = models.CharField(max_length=8, choices=Status.choices, default=Status.INVITED)
+    created_at = models.DateTimeField(auto_now_add=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['challenge', 'user'], name='unique_challenge_member')]
+        indexes = [models.Index(fields=['user', 'status'])]
+
+    def __str__(self):
+        return f'{self.user} · {self.challenge.title} ({self.get_status_display()})'
