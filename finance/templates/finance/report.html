@@ -10,7 +10,9 @@
         <h3 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Báo cáo tài chính</h3>
         <p class="text-muted small mb-0">Cả năm theo từng tháng, và chi tiêu theo danh mục của tháng đã chọn.</p>
     </div>
-    <form method="get" class="d-flex gap-2">
+    <form method="get" class="d-flex flex-wrap gap-2">
+        <a href="{% url 'core:report_download' 'finance' 'pdf' %}?year={{ year }}&amp;month={{ month }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-pdf me-1"></i>PDF</a>
+        <a href="{% url 'core:report_download' 'finance' 'xlsx' %}?year={{ year }}&amp;month={{ month }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-filetype-xlsx me-1"></i>Excel</a>
         <select name="year" class="form-select form-select-sm" style="min-width: 7.5rem;" aria-label="Năm" onchange="this.form.submit()">
             {% for y in years %}<option value="{{ y }}" {% if y == year %}selected{% endif %}>Năm {{ y }}</option>{% endfor %}
         </select>

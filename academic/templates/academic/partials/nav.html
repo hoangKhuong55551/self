@@ -3,6 +3,7 @@
     <div class="shelf-tabs">
         <a href="{% url 'academic:dashboard' %}" class="shelf-tab {% if current == 'dashboard' %}active{% endif %}"><i class="bi bi-grid me-1"></i>Tổng quan</a>
         <a href="{% url 'academic:gpa_tracker' %}" class="shelf-tab {% if current == 'gpa_tracker' %}active{% endif %}"><i class="bi bi-mortarboard me-1"></i>Bảng điểm</a>
+        <a href="{% url 'academic:course_list' %}" class="shelf-tab {% if current == 'course_list' or current == 'course_detail' %}active{% endif %}"><i class="bi bi-journal-check me-1"></i>Môn học</a>
         <a href="{% url 'academic:exam_list' %}" class="shelf-tab {% if current == 'exam_list' %}active{% endif %}"><i class="bi bi-calendar-event me-1"></i>Lịch thi</a>
         <a href="{% url 'academic:schedule' %}" class="shelf-tab {% if current == 'schedule' %}active{% endif %}"><i class="bi bi-calendar-week me-1"></i>Thời khoá biểu</a>
         <a href="{% url 'academic:gpa_simulator' %}" class="shelf-tab {% if current == 'gpa_simulator' %}active{% endif %}"><i class="bi bi-calculator me-1"></i>Mô phỏng GPA</a>

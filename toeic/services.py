@@ -17,7 +17,8 @@ BOX_DAYS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
 MASTERED_BOX = 4
 HARD_CLEAR_STREAK = 3
 QUIZ_SIZE = 20
-XP = {'lesson': 20, 'topic': 15, 'set': 15, 'dictation': 10, 'test': 60, 'skill': 15}
+XP = {'lesson': 20, 'topic': 15, 'set': 15, 'dictation': 10, 'test': 60, 'skill': 15, 'speak': 10}
+SPEAK_PASS = 80   # điểm phát âm (0-100) từ mức này trở lên tính là đạt
 WRONG_BOX_DROP = 2       # trả lời sai một từ: lùi 2 hộp thay vì về thẳng hộp 1
 DUE_BACKLOG = 80         # số từ đến hạn từ mức này trở lên thì tạm ngừng giao từ mới
 
@@ -472,6 +473,44 @@ def save_dictation_attempt(user, lesson, typed, seconds=0):
         detail={'typed': [str(t)[:300] for t in typed[:len(lesson['items'])]], 'perfect': perfect,
                 'sentences': len(lesson['items'])})
     user.profile.award_xp_once(f'toeic:dictation:{lesson["id"]}', XP['dictation'], f'TOEIC: {attempt.title}')
+    return attempt
+
+
+# ── Luyện phát âm ─────────────────────────────────────────
+
+def speak_items(words, mode):
+    """Dữ liệu cho trang luyện phát âm: đọc từng từ, hoặc đọc câu ví dụ của từ."""
+    keys = ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi')
+    return [{k: w.get(k, '') for k in keys} for w in words if mode != 'sentence' or w.get('ex')]
+
+
+def save_speaking(user, ref, title, valid_ids, results, mode='word', seconds=0):
+    """
+    Lưu một buổi luyện phát âm. Điểm từng mục do trình duyệt chấm (nhận diện giọng nói so với từ mẫu),
+    máy chủ chỉ nhận mã từ hợp lệ, mỗi từ một lần, điểm trong khoảng 0-100.
+    Trả về lần làm bài, hoặc None nếu không có mục nào hợp lệ.
+    """
+    valid, scores = set(valid_ids), {}
+    for row in results if isinstance(results, list) else []:
+        if not isinstance(row, dict) or str(row.get('id')) not in valid:
+            continue
+        try:
+            score = int(row.get('score'))
+        except (TypeError, ValueError):
+            continue
+        scores[str(row['id'])] = min(max(score, 0), 100)
+    if not scores:
+        return None
+    mode = 'sentence' if mode == 'sentence' else 'word'
+    passed = sum(1 for s in scores.values() if s >= SPEAK_PASS)
+    label = 'câu ví dụ' if mode == 'sentence' else 'từ'
+    attempt = PracticeAttempt.objects.create(
+        user=user, kind='speak', ref=ref[:40], title=f'Phát âm {label} · {title}'[:120],
+        correct=passed, total=len(scores), seconds=min(max(seconds, 0), 86400),
+        detail={'mode': mode, 'average': round(sum(scores.values()) / len(scores)), 'scores': scores})
+    # Thưởng XP một lần cho mỗi bài và mỗi kiểu luyện, khi đã nói ít nhất nửa số mục
+    if len(scores) * 2 >= len(valid):
+        user.profile.award_xp_once(f'toeic:speak:{ref}:{mode}', XP['speak'], f'Luyện phát âm: {title}')
     return attempt
 
 

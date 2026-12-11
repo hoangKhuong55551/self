@@ -12,6 +12,7 @@ urlpatterns = [
 
     path('unit/<slug:unit_id>/', views.unit, name='unit'),
     path('unit/<slug:unit_id>/learn/', views.learn, name='learn'),
+    path('unit/<slug:unit_id>/speak/', views.speak, name='speak'),
     path('unit/<slug:unit_id>/focus/', views.focus, name='focus'),
     path('unit/<slug:unit_id>/focus/practice/', views.practice, {'kind': 'focus'}, name='focus_practice'),
     path('unit/<slug:unit_id>/reading/', views.practice, {'kind': 'reading'}, name='reading'),

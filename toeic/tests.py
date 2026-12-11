@@ -741,3 +741,68 @@ class RoadmapTests(Base):
         self.assertContains(full, 'Tuần thi')
         ToeicProfile.objects.filter(user=self.user).update(exam_date=None)
         self.assertContains(self.client.get(reverse('toeic:roadmap')), 'lộ trình mẫu 12 tuần')
+
+
+class SpeakingPracticeTest(TestCase):
+    """Luyện phát âm: trang dựng được, kết quả được làm sạch trước khi lưu, XP chỉ cộng một lần."""
+
+    def setUp(self):
+        self.user = User.objects.create_user('speaker', password='password123')
+        self.client.force_login(self.user)
+        self.topic = content.vocab_topics()[0]
+        self.url = reverse('toeic:vocab_speak', args=[self.topic['id']])
+        self.ids = [w['id'] for w in self.topic['words']]
+
+    def _post(self, results, mode='word'):
+        return self.client.post(self.url, json.dumps({'mode': mode, 'results': results, 'seconds': 30}),
+                                content_type='application/json')
+
+    def test_page_lists_words_and_sentence_mode(self):
+        response = self.client.get(self.url)
+        self.assertContains(response, 'data-toeic="speak"')
+        self.assertEqual(len(response.context['items']), len(self.ids))
+        response = self.client.get(self.url, {'mode': 'sentence'})
+        self.assertEqual(response.context['mode'], 'sentence')
+        self.assertTrue(all(i['ex'] for i in response.context['items']))
+
+    def test_results_are_sanitised_and_saved(self):
+        response = self._post([
+            {'id': self.ids[0], 'score': 95}, {'id': self.ids[1], 'score': 40},
+            {'id': self.ids[1], 'score': 85},                 # trùng mã: lấy lần sau
+            {'id': 'khong-co', 'score': 100}, {'id': self.ids[2], 'score': 999}, {'id': self.ids[3], 'score': 'abc'},
+            'rac',
+        ])
+        self.assertEqual(response.json(), {'ok': True, 'passed': 3, 'total': 3, 'average': 93})
+        attempt = PracticeAttempt.objects.get(user=self.user, kind='speak')
+        self.assertEqual((attempt.correct, attempt.total, attempt.ref), (3, 3, self.topic['id']))
+        self.assertEqual(attempt.detail['scores'][self.ids[2]], 100)
+
+    def test_empty_or_invalid_results_are_rejected(self):
+        self.assertEqual(self._post([]).status_code, 400)
+        self.assertEqual(self._post('x').status_code, 400)
+        self.assertEqual(self._post([{'id': 'la', 'score': 90}]).status_code, 400)
+        self.assertFalse(PracticeAttempt.objects.exists())
+
+    def test_xp_once_per_topic_and_mode_after_half_the_items(self):
+        key = f'toeic:speak:{self.topic["id"]}:word'
+        self._post([{'id': self.ids[0], 'score': 90}])
+        self.assertFalse(self.user.xp_events.filter(key=key).exists())      # mới nói 1 từ
+        full = [{'id': i, 'score': 90} for i in self.ids]
+        self._post(full)
+        self._post(full)
+        self.assertEqual(self.user.xp_events.filter(key=key).count(), 1)
+        self._post(full, mode='sentence')
+        self.assertTrue(self.user.xp_events.filter(key=f'toeic:speak:{self.topic["id"]}:sentence').exists())
+
+    def test_history_filter_and_english_unit_page(self):
+        self._post([{'id': i, 'score': 90} for i in self.ids])
+        response = self.client.get(reverse('toeic:history'), {'kind': 'speak'})
+        self.assertContains(response, 'Phát âm từ')
+        from english import content as english_content
+        unit = english_content.course('it')['units'][0]
+        url = reverse('english:speak', args=[unit['id']])
+        self.assertContains(self.client.get(url), 'data-toeic="speak"')
+        response = self.client.post(url, json.dumps({'results': [{'id': unit['words'][0]['id'], 'score': 88}]}),
+                                    content_type='application/json')
+        self.assertTrue(response.json()['ok'])
+        self.assertTrue(PracticeAttempt.objects.filter(ref=f'esp-{unit["id"]}'[:40], kind='speak').exists())

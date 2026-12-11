@@ -15,6 +15,7 @@
     <div class="d-flex flex-wrap gap-2">
         <a class="btn btn-primary" href="{% url 'toeic:vocab_learn' topic.id %}"><i class="bi bi-collection me-1"></i>{% if learned >= words|length %}Xem lại thẻ từ{% elif learned %}Học tiếp từ chưa học{% else %}Học từ mới{% endif %}</a>
         <a class="btn btn-outline-primary" href="{% url 'toeic:vocab_review' %}?scope=topic&topic={{ topic.id }}"><i class="bi bi-arrow-repeat me-1"></i>Ôn tập chủ đề này</a>
+        <a class="btn btn-outline-primary" href="{% url 'toeic:vocab_speak' topic.id %}"><i class="bi bi-mic me-1"></i>Luyện phát âm</a>
     </div>
 </div>
 
@@ -33,4 +34,4 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.4"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.6"></script>{% endblock %}

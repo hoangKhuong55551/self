@@ -89,6 +89,8 @@ class Course(models.Model):
         help_text="Thang điểm 4"
     )
     is_completed = models.BooleanField(default=False)
+    # Số buổi được vắng tối đa trước khi bị cấm thi (tuỳ chọn); dùng để cảnh báo ở trang môn học
+    absence_limit = models.PositiveSmallIntegerField(null=True, blank=True)
 
     class Meta:
         ordering = ['name']
@@ -266,3 +268,31 @@ class Exam(models.Model):
     @property
     def is_exam(self):
         return self.kind == self.Kind.EXAM
+
+
+class GradeItem(models.Model):
+    """Một cột điểm thành phần của môn (chuyên cần, giữa kỳ, cuối kỳ...), thang 10, có trọng số %."""
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='grade_items')
+    name = models.CharField(max_length=100, help_text="VD: Chuyên cần, Giữa kỳ, Cuối kỳ")
+    weight = models.PositiveSmallIntegerField(help_text="Trọng số, tính theo %")
+    score = models.DecimalField(max_digits=4, decimal_places=2, null=True, blank=True, help_text="Thang 10; bỏ trống nếu chưa có điểm")
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return f'{self.name} ({self.weight}%) · {self.course.name}'
+
+
+class Absence(models.Model):
+    """Một buổi vắng học của môn. Vắng có phép vẫn được ghi lại nhưng không tính vào giới hạn."""
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='absences')
+    date = models.DateField()
+    excused = models.BooleanField(default=False)
+    note = models.CharField(max_length=120, blank=True, default='')
+
+    class Meta:
+        ordering = ['-date', '-id']
+
+    def __str__(self):
+        return f'Vắng {self.course.name} ({self.date:%d/%m/%Y})'

@@ -33,12 +33,15 @@ STYLES = {
     Kind.FOLLOW: ('bi-person-plus-fill', 'primary', 'đã bắt đầu theo dõi bạn'),
     Kind.NEW_POST: ('bi-newspaper', 'success', 'vừa đăng bài viết mới'),
     Kind.MENTION: ('bi-at', 'primary', 'đã nhắc tới bạn trong một bài viết'),
+    Kind.CHALLENGE: ('bi-trophy-fill', 'warning', 'mời bạn tham gia một thử thách'),
 }
 # Bấm lại thì gỡ được: mỗi (người làm, đối tượng) chỉ có một thông báo, gỡ thì thông báo cũng mất
 REPEATABLE = (Kind.POST_REACT, Kind.COMMENT_REACT, Kind.PROFILE_LIKE, Kind.FOLLOW)
 
 
 def _url(alert):
+    if alert.challenge_id:
+        return reverse('social:challenge', args=[alert.challenge_id])
     if alert.post_id:
         url = reverse('social:post', args=[alert.post_id])
         # ?c=: trang bài viết tải đủ bình luận để bình luận này (có thể đã cũ) nằm trong trang
@@ -72,6 +75,8 @@ def _group_key(alert):
     """Thông báo cùng loại về cùng một thứ gộp làm một: "An, Bình và 3 người khác đã thích trang cá nhân của bạn"."""
     if alert.kind in (Kind.PROFILE_LIKE, Kind.FOLLOW):
         return (alert.kind,)
+    if alert.kind == Kind.CHALLENGE:
+        return (alert.kind, alert.challenge_id)
     if alert.kind in (Kind.COMMENT_REACT, Kind.COMMENT_SHARE):
         return (alert.kind, alert.comment_id)
     if alert.kind == Kind.MENTION:
@@ -81,7 +86,7 @@ def _group_key(alert):
     return (alert.kind, alert.post_id)
 
 
-def send(recipient, actor, kind, post=None, comment=None, text=''):
+def send(recipient, actor, kind, post=None, comment=None, text='', challenge=None):
     """Ghi một thông báo cho `recipient` và gửi push. Không báo cho chính mình hay giữa hai người đã chặn nhau."""
     if recipient.pk == actor.pk or not recipient.is_active or services.is_blocked(recipient, actor):
         return None
@@ -102,10 +107,10 @@ def send(recipient, actor, kind, post=None, comment=None, text=''):
                                             comment=comment, text=text)
     else:
         alert = Notification.objects.create(recipient=recipient, actor=actor, kind=kind, post=post,
-                                            comment=comment, text=text)
+                                            comment=comment, challenge=challenge, text=text)
     item = describe(alert)
-    services.notify(recipient, f'{item["name"]} {item["phrase"]}', text, item['url'],
-                    tag=f'post-{post.pk}' if post else f'profile-{actor.pk}')
+    tag = f'post-{post.pk}' if post else f'challenge-{challenge.pk}' if challenge else f'profile-{actor.pk}'
+    services.notify(recipient, f'{item["name"]} {item["phrase"]}', text, item['url'], tag=tag)
     return alert
 
 

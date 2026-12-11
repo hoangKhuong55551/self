@@ -41,6 +41,8 @@ USER_OWNED_MODELS = [
     ('academic.Course', 'semester__user'),
     ('academic.ClassSession', 'course__semester__user'),
     ('academic.Exam', 'course__semester__user'),
+    ('academic.GradeItem', 'course__semester__user'),
+    ('academic.Absence', 'course__semester__user'),
     ('academic.Tag', 'user'),
     ('academic.Note', 'user'),
     ('academic.CodeSnippet', 'user'),

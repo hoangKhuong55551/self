@@ -107,7 +107,14 @@ def export_page(request):
     """Trang sao lưu: tải JSON đầy đủ hoặc CSV từng phân hệ."""
     return render(request, 'core/export.html', {
         'csv_exports': [(key, label, icon) for key, (label, icon, _) in CSV_EXPORTS.items()],
+        'reports': [(key, label, icon, text) for key, (label, icon, _, text) in _report_kinds().items()],
     })
+
+
+def _report_kinds():
+    from .reports import REPORTS
+
+    return REPORTS
 
 
 @login_required
@@ -119,8 +126,28 @@ def export_download(request, kind):
         return response
     if kind not in CSV_EXPORTS:
         raise Http404
+    if request.GET.get('format') == 'xlsx':
+        from . import reports
+
+        label, _, rows = CSV_EXPORTS[kind]
+        response = HttpResponse(reports.table_xlsx(label, *rows(request.user)), content_type=reports.FORMATS['xlsx'][0])
+        response['Content-Disposition'] = f'attachment; filename="lifeos-{kind}-{stamp}.xlsx"'
+        return response
     response = HttpResponse(export_csv(request.user, kind), content_type='text/csv; charset=utf-8')
     response['Content-Disposition'] = f'attachment; filename="lifeos-{kind}-{stamp}.csv"'
+    return response
+
+
+@login_required
+def report_download(request, kind, fmt):
+    """Báo cáo PDF / Excel (core/reports.py). Tham số lọc (năm, tháng, tuần) lấy từ query string."""
+    from . import reports
+
+    if kind not in reports.REPORTS or fmt not in reports.FORMATS:
+        raise Http404
+    filename, content_type, content = reports.build(request.user, kind, fmt, request.GET)
+    response = HttpResponse(content, content_type=content_type)
+    response['Content-Disposition'] = f'attachment; filename="{filename}"'
     return response
 
 

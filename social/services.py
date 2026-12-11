@@ -959,10 +959,10 @@ def counts(user):
     """Số trên huy hiệu ở menu: lời mời đang chờ và tin nhắn chưa đọc."""
     unread = (Message.objects.filter(Q(conversation__user_low=user) | Q(conversation__user_high=user),
                                      read_at__isnull=True).exclude(sender=user).count())
-    from . import alerts
+    from . import alerts, arena
 
     return {'requests': incoming_requests(user).count(), 'unread': unread + sum(group_unread(user).values()),
-            'alerts': alerts.unread_count(user)}
+            'alerts': alerts.unread_count(user), 'challenges': arena.pending_invites(user)}
 
 
 def age_of(birth_date, today=None):

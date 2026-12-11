@@ -28,5 +28,6 @@ urlpatterns = [
     path('push/unsubscribe/', views.push_unsubscribe, name='push_unsubscribe'),
     path('push/test/', views.push_test, name='push_test'),
     path('offline/', views.offline_page, name='offline'),
+    path('report/<slug:kind>/<slug:fmt>/', views.report_download, name='report_download'),
     path('export/<str:kind>/', views.export_download, name='export_download'),
 ]

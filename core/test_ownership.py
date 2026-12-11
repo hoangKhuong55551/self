@@ -11,7 +11,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import URLPattern, URLResolver, get_resolver, reverse
 
-from academic.models import ClassSession, CodeSnippet, Course, Exam, Note, Semester
+from academic.models import Absence, ClassSession, CodeSnippet, Course, Exam, GradeItem, Note, Semester
 from automation.models import AutomationRule
 from core.models import Event
 from finance.models import (
@@ -68,6 +68,8 @@ def make_objects(user):
         'core:event': Event.objects.create(user=user, title='Sự kiện A', date=date(2099, 1, 1)),
         'finance:body_measurement': BodyMeasurement.objects.create(user=user, weight_kg=Decimal('60')),
         'academic:exam': Exam.objects.create(course=course, title='Thi A', date=date(2099, 1, 1)),
+        'academic:grade_item': GradeItem.objects.create(course=course, name='Giữa kỳ', weight=30, score=Decimal('8')),
+        'academic:absence': Absence.objects.create(course=course, date=date(2026, 1, 5)),
         'automation:rule': AutomationRule.objects.create(user=user, trigger='task_done', action='award_xp', xp=5),
         'automation:keyword': CategoryRule.objects.create(user=user, keyword='highland', category=category),
         'automation:task': Task.objects.create(goal=goal, title='Task A4', due_date=date(2020, 1, 1)),

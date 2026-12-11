@@ -1,4 +1,4 @@
-/* Life OS · Luyện thi TOEIC: giọng đọc, bài tập ngữ pháp, thẻ từ, ôn từ, luyện Part, chép chính tả, đề thi. */
+/* Life OS · Luyện thi TOEIC: giọng đọc, bài tập ngữ pháp, thẻ từ, ôn từ, luyện Part, chép chính tả, luyện phát âm, đề thi. */
 (function () {
   'use strict';
 
@@ -843,6 +843,143 @@
     body.innerHTML = `<div class="tq-intro text-center"><p class="text-muted">Nghe từng câu, gõ lại, rồi so với đáp án từng từ một. Nghe bao nhiêu lần cũng được.</p><button type="button" class="btn btn-primary px-4" data-act="begin"><i class="bi bi-play-fill me-1"></i>Bắt đầu</button></div>`;
   }
 
+  // ── Luyện phát âm (nhận diện giọng nói của trình duyệt) ─────
+  function editDistance(a, b) {
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const row = [i];
+      for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = row;
+    }
+    return prev[b.length];
+  }
+  // So điều máy nghe được (nhiều phương án) với mẫu, lấy phương án khớp nhất. Trả về {score 0-100, heard, hit}
+  function speakScore(target, heard, sentence) {
+    const goal = norm(target);
+    let best = null;
+    heard.forEach(text => {
+      const said = norm(text);
+      let score, hit = null;
+      if (sentence) {
+        const d = diffWords(target, text);
+        hit = d.hit;
+        score = d.total ? Math.round(d.correct / d.total * 100) : 0;
+      } else if (said === goal || (' ' + said + ' ').includes(' ' + goal + ' ')) score = 100;
+      else score = Math.max(0, Math.round((1 - editDistance(goal, said) / Math.max(goal.length, said.length, 1)) * 100));
+      if (!best || score > best.score) best = { score, heard: text, hit };
+    });
+    return best || { score: 0, heard: '', hit: null };
+  }
+  function initSpeak(root) {
+    const all = readData('toeicData') || [], body = root.querySelector('[data-role="body"]'), bar = root.querySelector('[data-role="progress"]');
+    const sentence = root.dataset.mode === 'sentence', pass = Number(root.dataset.pass) || 80;
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const ERRORS = {
+      'not-allowed': 'Trình duyệt chưa được phép dùng micro. Bấm biểu tượng ổ khoá cạnh thanh địa chỉ để cho phép rồi thử lại.',
+      'service-not-allowed': 'Trình duyệt chặn nhận diện giọng nói trên trang này.',
+      'audio-capture': 'Không tìm thấy micro. Kiểm tra micro đã cắm và đang bật.',
+      'no-speech': 'Chưa nghe thấy gì. Bấm nút micro rồi nói to, rõ hơn một chút.',
+      'network': 'Nhận diện giọng nói cần kết nối mạng. Kiểm tra mạng rồi thử lại.',
+    };
+    let items = all, state, recognizer = null;
+    const started = Date.now();
+    const text = item => sentence ? item.ex : item.w;
+    const tone = score => score >= pass ? 'is-good' : score >= 50 ? 'is-mid' : 'is-low';
+    function reset(list) { items = list; state = { index: 0, listening: false, error: '', results: {} }; }
+    function stopListening() { if (recognizer) { try { recognizer.abort(); } catch (e) { /* đã dừng */ } recognizer = null; } state.listening = false; }
+    function model() { stopListening(); render(); speech.speak([{ s: 'W', text: text(items[state.index]) }]); }
+    function listen() {
+      if (!Recognition) return;
+      if (state.listening) { stopListening(); render(); return; }
+      speech.stop();
+      const item = items[state.index], rec = new Recognition();
+      rec.lang = 'en-US'; rec.interimResults = false; rec.continuous = false; rec.maxAlternatives = 5;
+      rec.onresult = e => {
+        const heard = [...e.results[0]].map(a => a.transcript).filter(Boolean);
+        const now = speakScore(text(item), heard, sentence), old = state.results[item.id];
+        state.results[item.id] = { ...now, best: Math.max(now.score, old ? old.best : 0), tries: (old ? old.tries : 0) + 1 };
+        state.error = '';
+      };
+      rec.onerror = e => { if (e.error !== 'aborted') state.error = ERRORS[e.error] || 'Không nhận diện được, thử lại nhé.'; };
+      rec.onend = () => { if (recognizer === rec) { recognizer = null; state.listening = false; render(); } };
+      recognizer = rec; state.listening = true; state.error = '';
+      try { rec.start(); } catch (e) { recognizer = null; state.listening = false; state.error = 'Không bật được micro, thử lại nhé.'; }
+      render();
+    }
+    function feedback(item) {
+      const r = state.results[item.id];
+      if (state.error) return `<div class="tq-explain is-bad"><i class="bi bi-exclamation-circle me-1"></i>${esc(state.error)}</div>`;
+      if (!r) return '';
+      const words = sentence && r.hit ? `<div class="tq-diff mt-1">${item.ex.split(/\s+/).map((w, k) => `<span class="${r.hit[k] ? 'is-hit' : 'is-miss'}">${esc(w)}</span>`).join(' ')}</div>` : '';
+      const verdict = r.score >= pass ? '<i class="bi bi-check-circle-fill me-1"></i>Rõ ràng' : r.score >= 50 ? 'Gần đúng, thử lại lần nữa' : 'Máy chưa nghe ra, nghe mẫu rồi nói lại';
+      return `<div class="tq-explain ${r.score >= pass ? 'is-ok' : 'is-bad'}" aria-live="polite">
+          <div class="d-flex justify-content-between align-items-center gap-2"><span class="fw-semibold">${verdict}</span><span class="tq-speak-score ${tone(r.score)}">${r.score}</span></div>
+          <div class="small mt-1">Máy nghe được: <strong>${esc(r.heard) || '(không rõ)'}</strong></div>${words}
+          ${r.tries > 1 ? `<div class="small text-dim mt-1">Điểm cao nhất sau ${r.tries} lần: ${r.best}</div>` : ''}</div>`;
+    }
+    function render() {
+      const item = items[state.index], last = state.index === items.length - 1;
+      bar.style.width = (Object.keys(state.results).length / items.length * 100) + '%';
+      root.querySelector('[data-role="count"]').textContent = `${state.index + 1}/${items.length}`;
+      const notice = Recognition ? '' : '<div class="alert alert-warning small py-2"><i class="bi bi-mic-mute me-1"></i>Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Hãy mở bằng Chrome hoặc Edge để được chấm điểm; ở đây bạn vẫn nghe mẫu và nói theo được.</div>';
+      body.innerHTML = `${notice}<div class="tq-card tq-speak-card"><div class="tq-card-face">
+            <span class="tq-card-pos">${esc(item.pos)}</span>
+            ${sentence ? `<div class="tq-speak-sentence">${esc(item.ex)}</div><p class="tq-card-exvi">${esc(item.ex_vi)}</p><p class="small text-dim mb-0">${esc(item.w)}: ${esc(item.vi)}</p>`
+              : `<div class="tq-card-word">${esc(item.w)}</div><div class="tq-card-ipa">${esc(item.ipa)}</div><div class="tq-card-vi mt-2">${esc(item.vi)}</div>`}
+          </div></div>
+        ${feedback(item)}
+        <div class="tq-actions">
+          <button type="button" class="btn btn-outline-secondary" data-act="prev" ${state.index ? '' : 'disabled'} aria-label="Mục trước"><i class="bi bi-arrow-left"></i></button>
+          <button type="button" class="btn btn-outline-secondary" data-act="model" ${speech.ok ? '' : 'disabled'}><i class="bi bi-volume-up me-1"></i>Nghe mẫu</button>
+          <button type="button" class="btn ${state.listening ? 'btn-danger tq-mic-live' : 'btn-primary'} px-3" data-act="listen" ${Recognition ? '' : 'disabled'} aria-pressed="${state.listening}"><i class="bi ${state.listening ? 'bi-stop-fill' : 'bi-mic-fill'} me-1"></i>${state.listening ? 'Đang nghe…' : 'Nói'}</button>
+          <button type="button" class="btn btn-outline-primary" data-act="next">${last ? 'Kết thúc' : 'Tiếp'} <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>`;
+    }
+    function go(i) { stopListening(); speech.stop(); state.index = i; state.error = ''; render(); }
+    function summary(saved) {
+      const done = items.filter(i => state.results[i.id]), weak = done.filter(i => state.results[i.id].best < pass);
+      const average = done.length ? Math.round(done.reduce((sum, i) => sum + state.results[i.id].best, 0) / done.length) : 0;
+      root.querySelector('[data-role="count"]').textContent = '';
+      bar.style.width = '100%';
+      const back = `<a class="btn btn-outline-secondary" href="${esc(root.dataset.back)}">Quay lại</a>`;
+      if (!done.length) {
+        body.innerHTML = `<div class="tq-result"><h4 class="fw-bold mb-1">Chưa có lượt nói nào</h4><p class="text-muted mb-3">Bấm nút Nói ở mỗi mục để được chấm điểm.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">${back}<button type="button" class="btn btn-primary" data-act="again">Luyện lại</button></div></div>`;
+        return;
+      }
+      body.innerHTML = `<div class="tq-result"><div class="tq-result-score ${tone(average)}">${average}</div>
+          <h4 class="fw-bold mb-1">Đạt ${done.length - weak.length}/${done.length} mục</h4>
+          <p class="text-muted mb-3">Điểm trung bình ${average}/100, mức đạt là ${pass}.${saved ? '' : ' Kết quả chưa lưu được vào lịch sử.'}</p>
+          ${weak.length ? `<div class="text-start mb-3"><div class="small fw-semibold mb-1">Nên luyện lại</div>${weak.map(i => `<div class="tq-speak-row"><span class="min-w-0 text-truncate">${esc(text(i))}</span><span class="tq-speak-score ${tone(state.results[i.id].best)}">${state.results[i.id].best}</span></div>`).join('')}</div>` : ''}
+          <div class="d-flex flex-wrap justify-content-center gap-2">${back}
+            ${weak.length ? '<button type="button" class="btn btn-primary" data-act="weak"><i class="bi bi-arrow-repeat me-1"></i>Luyện lại mục chưa đạt</button>' : '<button type="button" class="btn btn-primary" data-act="again">Luyện lại từ đầu</button>'}</div></div>`;
+      state.weak = weak;
+    }
+    function finish() {
+      stopListening(); speech.stop();
+      const results = items.filter(i => state.results[i.id]).map(i => ({ id: i.id, score: state.results[i.id].best }));
+      if (!results.length) { summary(true); return; }
+      body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu kết quả…</div>';
+      post(root.dataset.submit, { mode: root.dataset.mode, results, seconds: Math.round((Date.now() - started) / 1000) })
+        .then(d => summary(!!d.ok)).catch(() => summary(false));
+    }
+    root.addEventListener('click', e => {
+      const t = e.target.closest('[data-act]');
+      if (!t || !root.contains(t)) return;
+      const act = t.dataset.act;
+      if (act === 'model') model();
+      else if (act === 'listen') listen();
+      else if (act === 'prev') go(state.index - 1);
+      else if (act === 'next') { if (state.index === items.length - 1) finish(); else go(state.index + 1); }
+      else if (act === 'again') { reset(all); render(); }
+      else if (act === 'weak') { reset(state.weak); render(); }
+    });
+    cleanups.push(() => { stopListening(); speech.stop(); });
+    if (!all.length) { body.innerHTML = '<p class="text-muted text-center py-4">Bài này chưa có mục nào để luyện ở chế độ này.</p>'; return; }
+    reset(all);
+    render();
+  }
+
   // ── Nút lẻ: gắn sao, nghe từ ───────────────────────────────
   function initMisc() {
     const onClick = e => {
@@ -920,7 +1057,7 @@
   }
 
   function boot() {
-    const inits = { player: initPlayer, test: initTest, grammar: initGrammar, cards: initCards, quiz: initQuiz, dictation: initDictation };
+    const inits = { player: initPlayer, test: initTest, grammar: initGrammar, cards: initCards, quiz: initQuiz, dictation: initDictation, speak: initSpeak };
     const roots = [...document.querySelectorAll('[data-toeic]')];
     roots.forEach(root => { const fn = inits[root.dataset.toeic]; if (fn) fn(root); });
     initMisc();

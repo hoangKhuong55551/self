@@ -1,0 +1,13 @@
+{% comment %}Một hàng của bảng xếp hạng. Variables: row (social/arena.py), unit{% endcomment %}
+{% load core_tags %}
+<div class="list-group-item rank-row{% if row.is_me %} is-me{% endif %}">
+    <span class="rank-no{% if row.rank <= 3 and row.score %} is-top-{{ row.rank }}{% endif %}" aria-label="Hạng {{ row.rank }}">{{ row.rank }}</span>
+    <a href="{% url 'social:profile' row.person.username %}" class="person-link flex-grow-1 min-w-0">
+        {% include "social/partials/avatar.html" with person=row.person %}
+        <span class="min-w-0 flex-grow-1">
+            <span class="d-block small fw-semibold text-white text-truncate">{{ row.person.get_full_name|default:row.person.username }}{% if row.is_me %} <span class="text-dim fw-normal">(bạn)</span>{% endif %}</span>
+            <span class="rank-bar" aria-hidden="true"><span style="width: {{ row.percent }}%"></span></span>
+        </span>
+    </a>
+    <span class="rank-score">{{ row.score|currency_vn }} <small>{{ unit }}</small></span>
+</div>

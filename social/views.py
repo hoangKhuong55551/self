@@ -13,7 +13,7 @@ from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
 
-from . import alerts, calls, communities, posts, privacy, reports, services
+from . import alerts, arena, calls, communities, posts, privacy, reports, services
 from .models import Comment, Message, Post
 from .stickers import STICKERS, image_packs
 from .services import SocialError
@@ -934,3 +934,84 @@ def attachment(request, message_id):
 @require_GET
 def counts(request):
     return JsonResponse({**services.counts(request.user), 'call': _ringing(request.user)})
+
+
+# ─── Thi đua: bảng xếp hạng bạn bè và thử thách ───
+
+@login_required
+def arena_home(request):
+    metric = request.GET.get('metric', arena.Metric.XP)
+    period = request.GET.get('period', 'week')
+    board = arena.leaderboard(request.user, metric, period)
+    return render(request, 'social/arena.html', {
+        'board': board,
+        'metrics': [(code, *info) for code, info in arena.METRICS.items()],
+        'periods': arena.PERIODS.items(),
+        'challenges': arena.overview(request.user),
+        'friends': services.friends_of(request.user),
+        'metric_choices': arena.Metric.choices,
+        'durations': arena.DURATIONS,
+        'max_invites': arena.MAX_INVITES,
+    })
+
+
+@login_required
+@require_POST
+def challenge_new(request):
+    try:
+        challenge = arena.create_challenge(
+            request.user, request.POST.get('title'), request.POST.get('metric'), request.POST.get('days'),
+            request.POST.getlist('friends'))
+    except SocialError as error:
+        messages.error(request, str(error))
+        return redirect(reverse('social:arena') + '#new-challenge')
+    messages.success(request, f'Đã tạo thử thách "{challenge.title}" và gửi lời mời.')
+    return redirect('social:challenge', challenge_id=challenge.pk)
+
+
+def _challenge(request, challenge_id):
+    challenge, member = arena.get_challenge(request.user, challenge_id)
+    if challenge is None:
+        raise Http404
+    return challenge, member
+
+
+@login_required
+def challenge_detail(request, challenge_id):
+    challenge, member = _challenge(request, challenge_id)
+    label, unit, icon = arena.METRICS[challenge.metric]
+    invited = member.status == arena.Status.INVITED
+    return render(request, 'social/challenge.html', {
+        'challenge': challenge, 'member': member, 'invited': invited,
+        'metric_label': challenge.get_metric_display(), 'unit': unit, 'icon': icon,
+        # Chưa nhận lời thì chưa được xem số liệu của người khác
+        'board': None if invited else arena.standings(challenge, request.user),
+        'joined_count': challenge.members.filter(status=arena.Status.JOINED).count(),
+        'is_creator': challenge.creator_id == request.user.pk,
+    })
+
+
+@login_required
+@require_POST
+def challenge_action(request, challenge_id, action):
+    challenge, _ = _challenge(request, challenge_id)
+    try:
+        if action == 'accept':
+            arena.respond(request.user, challenge, True)
+            messages.success(request, f'Bạn đã tham gia "{challenge.title}". Cố lên!')
+            return redirect('social:challenge', challenge_id=challenge.pk)
+        if action == 'decline':
+            arena.respond(request.user, challenge, False)
+            messages.info(request, 'Đã từ chối lời mời.')
+        elif action == 'leave':
+            arena.leave(request.user, challenge)
+            messages.info(request, f'Bạn đã rời "{challenge.title}".')
+        elif action == 'delete':
+            arena.delete_challenge(request.user, challenge)
+            messages.info(request, f'Đã xoá thử thách "{challenge.title}".')
+        else:
+            raise Http404
+    except SocialError as error:
+        messages.error(request, str(error))
+        return redirect('social:challenge', challenge_id=challenge.pk)
+    return redirect('social:arena')
