@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import PasswordChangeForm, UserCreationForm
+from django.contrib.auth.forms import PasswordChangeForm, PasswordResetForm, SetPasswordForm, UserCreationForm
 
 from .models import Event, UserProfile, WeeklyReflection
 
@@ -197,3 +197,43 @@ class StyledPasswordChangeForm(PasswordChangeForm):
             field.widget.attrs['class'] = 'form-control'
         # Form nằm giữa trang cài đặt: không tự nhảy con trỏ (và cuộn trang) xuống ô mật khẩu
         self.fields['old_password'].widget.attrs.pop('autofocus', None)
+
+
+# ─── Quên mật khẩu, xoá tài khoản ───
+
+class StyledPasswordResetForm(PasswordResetForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['email'].label = 'Email đã đăng ký'
+        self.fields['email'].widget.attrs.update({'class': 'form-control', 'placeholder': 'ban@example.com', 'autofocus': True})
+
+
+class StyledSetPasswordForm(SetPasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['class'] = 'form-control'
+
+
+class DeleteAccountForm(forms.Form):
+    """Xác nhận xoá tài khoản: gõ lại tên đăng nhập và mật khẩu hiện tại."""
+    username = forms.CharField(label='Gõ lại tên đăng nhập của bạn', widget=forms.TextInput(
+        attrs={'class': 'form-control', 'autocomplete': 'off', 'autocapitalize': 'none', 'spellcheck': 'false'}))
+    password = forms.CharField(label='Mật khẩu hiện tại', strip=False, widget=forms.PasswordInput(
+        attrs={'class': 'form-control', 'autocomplete': 'current-password'}))
+
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+
+    def clean_username(self):
+        username = self.cleaned_data['username'].strip()
+        if username != self.user.get_username():
+            raise forms.ValidationError('Tên đăng nhập không khớp.')
+        return username
+
+    def clean_password(self):
+        password = self.cleaned_data['password']
+        if not self.user.check_password(password):
+            raise forms.ValidationError('Mật khẩu không đúng.')
+        return password

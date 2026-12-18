@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import views, views_auth
 
 app_name = 'core'
 
@@ -11,6 +11,7 @@ urlpatterns = [
     path('me/', views.profile_view, name='profile'),
     path('me/skills/', views.skills_view, name='skills'),
     path('me/settings/', views.settings_view, name='settings'),
+    path('me/delete/', views_auth.account_delete, name='account_delete'),
     path('achievements/', views.achievements_view, name='achievements'),
     path('review/', views.weekly_review, name='weekly_review'),
     path('calendar/', views.calendar_view, name='calendar'),

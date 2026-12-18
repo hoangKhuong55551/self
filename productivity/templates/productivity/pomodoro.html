@@ -1,69 +1,156 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Đồng hồ Pomodoro | Life OS{% endblock %}
 
+{% block extra_css %}
+<style>
+.pomo-ring { position: relative; width: min(280px, 72vw); aspect-ratio: 1; margin: 0 auto; }
+.pomo-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.pomo-ring circle { fill: none; stroke-width: 8; }
+.pomo-ring .track { stroke: rgba(var(--accent-rgb), 0.14); }
+.pomo-ring .bar { stroke: var(--accent-primary); stroke-linecap: round; transition: stroke-dashoffset .3s linear, stroke .3s; }
+.pomo-break .pomo-ring .bar { stroke: var(--accent-emerald); }
+.pomo-break .pomo-ring .track { stroke: var(--accent-emerald-soft); }
+.pomo-ring-body { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pomo-time { font-size: clamp(2.6rem, 11vw, 4rem); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 1px; line-height: 1; }
+.pomo-dots { display: flex; gap: 6px; justify-content: center; }
+.pomo-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(var(--accent-rgb), 0.18); }
+.pomo-dots span.on { background: var(--accent-primary); }
+.pomo-bars { display: flex; align-items: flex-end; gap: 8px; height: 110px; }
+.pomo-bars .col-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.pomo-bars .bar { width: 100%; max-width: 34px; border-radius: 6px 6px 2px 2px; background: rgba(var(--accent-rgb), 0.35); min-height: 2px; }
+.pomo-bars .is-today .bar { background: var(--accent-primary); }
+.pomo-bars .val { font-size: .68rem; }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-lg-7 col-md-9">
-        <div class="card p-4 p-md-5 text-center mb-4">
-            <h4 class="fw-bold mb-3 text-white" style="letter-spacing: -0.02em;">Phiên Tập Trung Pomodoro</h4>
+<div class="row g-3" id="pomodoroPage"
+     data-save-url="{% url 'productivity:save_pomodoro_session' %}"
+     data-csrf="{{ csrf_token }}"
+     data-min="{{ min_minutes }}" data-max="{{ max_minutes }}">
+    <div class="col-lg-7">
+        <div class="card p-4 p-md-5 text-center h-100" id="pomoCard">
+            <div class="d-flex justify-content-center align-items-center gap-2 mb-3">
+                <span class="badge bg-primary-subtle text-primary px-3 py-2" id="pomoMode"><i class="bi bi-bullseye me-1"></i>Tập trung</span>
+                <div class="pomo-dots" id="pomoDots" title="Sau 4 phiên tập trung là một lần nghỉ dài" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
 
             <div class="mb-4 text-start">
-                <label class="form-label small text-muted">Chọn công việc bạn muốn tập trung làm:</label>
+                <label class="form-label small text-muted" for="taskSelect">Công việc cho phiên này</label>
                 <select id="taskSelect" class="form-select form-select-lg">
-                    <option value="">-- Chọn công việc trong mục tiêu --</option>
+                    <option value="">-- Chọn công việc --</option>
                     {% for t in tasks %}
-                    <option value="{{ t.pk }}">{{ t.title }} (Mục tiêu: {{ t.goal.title }})</option>
+                    <option value="{{ t.pk }}" {% if t.pk == selected_task %}selected{% endif %}>{{ t.title }} · {{ t.done_pomodoros }}/{{ t.estimated_pomodoros }} 🍅 ({{ t.goal.title }})</option>
                     {% endfor %}
                 </select>
+                {% if not tasks %}
+                <div class="form-text">Chưa có công việc nào đang mở. <a href="{% url 'productivity:kanban_board' %}">Tạo task ở bảng Kanban</a> rồi quay lại.</div>
+                {% endif %}
             </div>
 
-            <!-- Đồng hồ hiển thị thời gian -->
-            <div class="display-1 fw-bold my-4 font-monospace text-white" id="timerDisplay" style="letter-spacing: 2px;">25:00</div>
-
-            <!-- Nút điều khiển -->
-            <div class="d-flex justify-content-center gap-3 mb-4">
-                <button id="startBtn" class="btn btn-danger btn-lg px-4" onclick="startTimer()">
-                    <i class="bi bi-play-fill me-1"></i> Bắt đầu
-                </button>
-                <button id="pauseBtn" class="btn btn-outline-secondary btn-lg px-4" onclick="pauseTimer()" disabled>
-                    <i class="bi bi-pause-fill me-1"></i> Tạm dừng
-                </button>
-                <button id="resetBtn" class="btn btn-outline-secondary btn-lg px-4" onclick="resetTimer()">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i> Đặt lại
-                </button>
+            <div class="pomo-ring mb-4">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="track" cx="60" cy="60" r="54"></circle>
+                    <circle class="bar" id="pomoBar" cx="60" cy="60" r="54"></circle>
+                </svg>
+                <div class="pomo-ring-body">
+                    <div class="pomo-time text-white" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+                    <div class="small text-muted mt-2" id="pomoHint">Sẵn sàng</div>
+                </div>
             </div>
 
-            <div class="btn-group mb-4">
-                <button class="btn btn-outline-secondary btn-sm" onclick="setDuration(25)">25 Phút (Chuẩn)</button>
-                <button class="btn btn-outline-secondary btn-sm" onclick="setDuration(15)">15 Phút</button>
-                <button class="btn btn-outline-secondary btn-sm" onclick="setDuration(5)">5 Phút (Nghỉ)</button>
+            <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                <button type="button" id="startBtn" class="btn btn-primary btn-lg px-4"><i class="bi bi-play-fill me-1"></i><span>Bắt đầu</span></button>
+                <button type="button" id="resetBtn" class="btn btn-outline-secondary btn-lg px-4"><i class="bi bi-arrow-counterclockwise me-1"></i>Đặt lại</button>
+                <button type="button" id="skipBtn" class="btn btn-outline-secondary btn-lg px-4" hidden><i class="bi bi-skip-forward-fill me-1"></i>Bỏ qua nghỉ</button>
             </div>
 
-            <div class="p-3 rounded text-start" style="background: rgba(var(--accent-rgb), 0.08); border: 1px solid var(--border-focus);">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-clock-history text-primary fs-5"></i>
-                    <span class="small text-muted">
-                        Kỹ thuật Pomodoro giúp duy trì trạng thái tập trung sâu và tự động ghi nhận số giờ thực tế cho từng công việc.
-                    </span>
+            <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 mb-3" id="pomoPresets">
+                <div class="btn-group" role="group" aria-label="Độ dài phiên tập trung">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-minutes="15">15 phút</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-minutes="25">25 phút</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-minutes="50">50 phút</button>
+                </div>
+                <div class="input-group input-group-sm" style="width: 9.5rem;">
+                    <input type="number" class="form-control" id="customMinutes" min="{{ min_minutes }}" max="{{ max_minutes }}" placeholder="Tự chọn" aria-label="Số phút tự chọn">
+                    <span class="input-group-text">phút</span>
+                </div>
+            </div>
+
+            <div class="alert alert-warning py-2 small text-start" id="pomoPending" hidden>
+                <span id="pomoPendingText"></span>
+                <button type="button" class="btn btn-sm btn-warning ms-2" id="pomoRetry">Lưu lại</button>
+                <button type="button" class="btn btn-sm btn-link text-muted" id="pomoDiscard">Bỏ</button>
+            </div>
+
+            <p class="small text-muted mb-0">
+                Nghỉ 5 phút sau mỗi phiên, nghỉ 15 phút sau 4 phiên. Đồng hồ vẫn chạy đúng khi bạn chuyển tab hoặc tải lại trang.
+                Phím <kbd>Space</kbd> để bắt đầu / tạm dừng.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-lg-5" id="focusSide">
+        <div class="row g-3 mb-3">
+            <div class="col-4">
+                <div class="card p-3 text-center h-100">
+                    <div class="fs-3 fw-bold text-white">{{ stats.today_minutes }}</div>
+                    <div class="small text-muted">phút hôm nay</div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card p-3 text-center h-100">
+                    <div class="fs-3 fw-bold text-white">{{ stats.today_sessions }}</div>
+                    <div class="small text-muted">phiên hôm nay</div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card p-3 text-center h-100">
+                    <div class="fs-3 fw-bold text-white">{{ stats.streak }}{% if stats.streak_capped %}+{% endif %}</div>
+                    <div class="small text-muted">ngày liên tiếp</div>
                 </div>
             </div>
         </div>
 
-        <!-- Lịch sử các phiên gần đây -->
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-bar-chart-fill me-2 text-primary"></i>7 ngày gần nhất</span>
+                <span class="small text-muted">{{ stats.week_hours_label }} · {{ stats.week_sessions }} phiên</span>
+            </div>
+            <div class="card-body">
+                <div class="pomo-bars" role="img" aria-label="Số phút tập trung 7 ngày gần nhất: {% for d in stats.days %}{{ d.label }} {{ d.minutes }} phút{% if not forloop.last %}, {% endif %}{% endfor %}">
+                    {% for d in stats.days %}
+                    <div class="col-bar {% if d.is_today %}is-today{% endif %}" title="{{ d.date|date:'d/m' }}: {{ d.minutes }} phút, {{ d.sessions }} phiên">
+                        <span class="val text-muted">{% if d.minutes %}{{ d.minutes }}{% endif %}</span>
+                        <div class="bar" style="height: {{ d.height }}%;"></div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="d-flex gap-2 mt-1">
+                    {% for d in stats.days %}
+                    <span class="flex-fill text-center small {% if d.is_today %}text-white fw-semibold{% else %}text-muted{% endif %}" style="font-size: .7rem;">{{ d.label }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-clock-history me-2 text-primary"></i>Lịch sử tập trung gần đây</span>
+                <span><i class="bi bi-clock-history me-2 text-primary"></i>Phiên gần đây</span>
                 <span class="badge bg-dark-subtle text-muted">{{ recent_sessions|length }} phiên</span>
             </div>
             <ul class="list-group list-group-flush">
                 {% for s in recent_sessions %}
-                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
-                    <div>
+                <li class="list-group-item d-flex justify-content-between align-items-center gap-2 py-2">
+                    <div class="text-truncate">
                         <strong class="text-white">{{ s.task.title }}</strong>
                         <small class="text-muted d-block">{{ s.start_time|date:"d/m/Y H:i" }}</small>
                     </div>
-                    <span class="badge bg-success-subtle text-success">+{{ s.duration_minutes }} phút hoàn thành</span>
+                    <span class="badge bg-success-subtle text-success text-nowrap">+{{ s.duration_minutes }} phút</span>
                 </li>
                 {% empty %}
                 <li class="list-group-item">{% include "partials/empty_state.html" with icon="bi-stopwatch" title="Chưa có phiên Pomodoro nào" text="Chọn một task rồi bấm bắt đầu: 25 phút tập trung, 5 phút nghỉ." compact=True %}</li>
@@ -75,87 +162,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
-let totalSeconds = 25 * 60;
-let remainingSeconds = totalSeconds;
-let timerInterval = null;
-
-function updateDisplay() {
-    const mins = Math.floor(remainingSeconds / 60);
-    const secs = remainingSeconds % 60;
-    document.getElementById('timerDisplay').innerText = 
-        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-}
-
-function setDuration(mins) {
-    pauseTimer();
-    totalSeconds = mins * 60;
-    remainingSeconds = totalSeconds;
-    updateDisplay();
-}
-
-function startTimer() {
-    const taskId = document.getElementById('taskSelect').value;
-    if (!taskId) {
-        alert("Vui lòng chọn một công việc trước khi bắt đầu!");
-        return;
-    }
-
-    if (timerInterval) return;
-
-    document.getElementById('startBtn').disabled = true;
-    document.getElementById('pauseBtn').disabled = false;
-
-    timerInterval = setInterval(() => {
-        if (remainingSeconds > 0) {
-            remainingSeconds--;
-            updateDisplay();
-        } else {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            document.getElementById('startBtn').disabled = false;
-            document.getElementById('pauseBtn').disabled = true;
-            finishSession(taskId);
-        }
-    }, 1000);
-}
-
-function pauseTimer() {
-    if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
-    document.getElementById('startBtn').disabled = false;
-    document.getElementById('pauseBtn').disabled = true;
-}
-
-function resetTimer() {
-    pauseTimer();
-    remainingSeconds = totalSeconds;
-    updateDisplay();
-}
-
-function finishSession(taskId) {
-    const durationMins = Math.round(totalSeconds / 60);
-    const formData = new FormData();
-    formData.append('task_id', taskId);
-    formData.append('duration_minutes', durationMins);
-    formData.append('note', 'Hoàn thành phiên Pomodoro');
-
-    fetch('/productivity/pomodoro/save/', {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': '{{ csrf_token }}'
-        },
-        body: formData
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.success) {
-            alert(`🎉 Chúc mừng! Bạn đã hoàn thành phiên tập trung ${durationMins} phút.`);
-            location.reload();
-        }
-    });
-}
-</script>
+<script src="{% static 'js/pomodoro.js' %}?v=1.0"></script>
 {% endblock %}
