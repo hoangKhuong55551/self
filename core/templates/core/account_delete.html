@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Xoá tài khoản | Life OS{% endblock %}
+
+{% block content %}
+{% include "core/partials/profile_nav.html" %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card p-4" style="border-color: var(--accent-rose);">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0 text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Xoá tài khoản</h5>
+                <a href="{% url 'core:settings' %}" class="btn btn-sm btn-link text-muted text-decoration-none p-0">&larr; Quay lại</a>
+            </div>
+
+            {% if blocked %}
+            <div class="alert alert-warning small mb-0">
+                Đây là tài khoản quản trị nên không xoá được ở đây (tránh lỡ tay làm mất quyền quản trị của cả hệ thống).
+                Nếu thật sự muốn xoá, hãy xoá tài khoản này trong trang admin bằng một tài khoản quản trị khác.
+            </div>
+            {% else %}
+            <p class="mb-2">Thao tác này <strong class="text-danger">không hoàn tác được</strong>. Những thứ sau sẽ bị xoá hẳn:</p>
+            <ul class="small text-muted">
+                <li>Toàn bộ dữ liệu cá nhân: ví và giao dịch, mục tiêu, task, thói quen, điểm số, ghi chú, thư viện, tiến độ tiếng Anh, XP và huy hiệu.</li>
+                <li>Bài viết, bình luận, cảm xúc, danh sách bạn bè và mọi tin nhắn bạn đã gửi. Cuộc trò chuyện riêng với bạn cũng biến mất ở phía người kia.</li>
+                <li>Ảnh và file bạn đã tải lên.</li>
+            </ul>
+            <p class="small text-muted">
+                Cộng đồng và nhóm chat bạn đang làm chủ được trao lại cho thành viên khác; không còn ai thì bị xoá.
+            </p>
+            <div class="alert alert-info small py-2">
+                <i class="bi bi-cloud-arrow-down me-1"></i>Muốn giữ lại dữ liệu? <a href="{% url 'core:export' %}" class="alert-link">Tải bản sao lưu</a> trước khi xoá.
+            </div>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger small py-2">{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div>
+                {% endif %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ form.username.id_for_label }}">Gõ lại tên đăng nhập <strong class="text-white font-monospace">{{ user.username }}</strong> để xác nhận</label>
+                    {{ form.username }}
+                    {% for e in form.username.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                    {{ form.password }}
+                    {% for e in form.password.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger flex-grow-1 py-2"><i class="bi bi-trash me-1"></i>Xoá vĩnh viễn tài khoản của tôi</button>
+                    <a href="{% url 'core:settings' %}" class="btn btn-outline-secondary py-2">Huỷ</a>
+                </div>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

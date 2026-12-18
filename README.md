@@ -11,9 +11,9 @@ Website quản lý cuộc sống cá nhân "tất cả trong một" cho sinh vi�
 
 | Phân hệ | Chức năng chính |
 |---|---|
-| **Tổng quan** (`core`) | Trang "Hôm nay" tự gom việc trong ngày, lịch tháng/tuần/ngày có sự kiện, deadline, kéo thả dời ngày, nhắc nhở và đồng bộ `.ics`, tổng kết tuần, tìm kiếm và thêm nhanh bằng `Ctrl+K`, huy hiệu, sao lưu/khôi phục, xuất báo cáo PDF / Excel (báo cáo tài chính, bảng điểm, tổng kết tuần), thông báo đẩy |
+| **Tổng quan** (`core`) | Trang "Hôm nay" tự gom việc trong ngày, lịch tháng/tuần/ngày có sự kiện, deadline, kéo thả dời ngày, nhắc nhở và đồng bộ `.ics`, tổng kết tuần, tìm kiếm và thêm nhanh bằng `Ctrl+K`, huy hiệu, sao lưu/khôi phục, quên mật khẩu (đặt lại qua email), tự xoá tài khoản, xuất báo cáo PDF / Excel (báo cáo tài chính, bảng điểm, tổng kết tuần), thông báo đẩy |
 | **Tài chính** (`finance`) | Ví, giao dịch kèm ảnh hoá đơn, nhập CSV, chuyển tiền, ngân sách tháng, khoản định kỳ, quỹ tiết kiệm, wishlist, tài sản, vay/mượn và chia hoá đơn, báo cáo thu chi |
-| **Năng suất** (`productivity`) | Mục tiêu, bảng Kanban kéo thả, ma trận Eisenhower, task lặp lại, thói quen với bản đồ nhiệt, đồng hồ Pomodoro |
+| **Năng suất** (`productivity`) | Mục tiêu, bảng Kanban kéo thả, ma trận Eisenhower, task lặp lại, thói quen với bản đồ nhiệt, đồng hồ Pomodoro (tự chuyển tập trung / nghỉ, chạy đúng cả khi đổi tab hay tải lại trang, thống kê 7 ngày và chuỗi ngày, server kiểm tra để không ghi khống số phút) |
 | **Học tập** (`academic`) | Học kỳ, môn học, GPA thang 4, mô phỏng GPA, điểm thành phần có trọng số (tự tính điểm tổng kết và điểm cần đạt ở phần còn lại), điểm danh với cảnh báo vượt số buổi vắng, thời khoá biểu, ghi chú Markdown, kho đoạn code |
 | **Sức khoẻ** (trong `finance`) | Nhật ký vận động, cân nặng, máy tính chỉ số cơ thể (BMI, BMR, TDEE, % mỡ, vòng eo) kèm đánh giá và cảnh báo, tài sản và dụng cụ |
 | **Thư viện** (`library`) | Sách, phim, series, game: trạng thái, tiến độ, đánh giá, mục tiêu đọc theo năm |
@@ -54,7 +54,7 @@ Mở http://127.0.0.1:8000/ để dùng.
 python manage.py test
 ```
 
-Dự án có hơn 700 ca kiểm thử tự động (số dư ví, GPA, phân quyền dữ liệu, task lặp lại, nhập CSV, luật tự động...). Mỗi lần chạy dùng cơ sở dữ liệu tạm, không đụng dữ liệu thật. GitHub Actions chạy lại toàn bộ khi có commit mới, trên cả SQLite và PostgreSQL.
+Dự án có hơn 800 ca kiểm thử tự động (số dư ví, GPA, phân quyền dữ liệu, task lặp lại, nhập CSV, luật tự động...). Mỗi lần chạy dùng cơ sở dữ liệu tạm, không đụng dữ liệu thật. GitHub Actions chạy lại toàn bộ khi có commit mới, trên cả SQLite và PostgreSQL.
 
 ## Cấu trúc thư mục
 

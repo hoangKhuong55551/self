@@ -10,7 +10,8 @@ def user_profile_context(request):
 
 def site_settings(request):
     from django.conf import settings
-    return {'allow_registration': settings.ALLOW_REGISTRATION}
+    return {'allow_registration': settings.ALLOW_REGISTRATION,
+            'password_reset_enabled': settings.PASSWORD_RESET_ENABLED}
 
 
 def notifications_context(request):

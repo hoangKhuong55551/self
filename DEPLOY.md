@@ -58,6 +58,21 @@ Admin chỉ thấy đoạn trích của nội dung bị báo cáo, không duyệ
 
 Mặc định cuộc gọi chỉ dùng STUN, nên hai máy ở sau mạng 4G hoặc tường lửa chặt có thể không nối được. Muốn chắc chắn thì thuê hoặc tự dựng một máy chủ TURN (ví dụ coturn), rồi thêm trên Render ba biến `DJANGO_TURN_URLS` (ví dụ `turn:turn.example.com:3478`, nhiều địa chỉ cách nhau bởi dấu phẩy), `DJANGO_TURN_USERNAME`, `DJANGO_TURN_CREDENTIAL`. Không đặt thì app chạy như cũ.
 
+### Bật "Quên mật khẩu" (gửi email)
+
+Mặc định bản online không gửi được email nên link "Quên mật khẩu" ở trang đăng nhập bị ẩn. Muốn bật, đăng ký một dịch vụ gửi email có SMTP (Brevo, Mailgun, hoặc Gmail với mật khẩu ứng dụng), rồi thêm trên Render:
+
+| Biến | Giá trị |
+|---|---|
+| `DJANGO_EMAIL_HOST` | Máy chủ SMTP, vd `smtp-relay.brevo.com` |
+| `DJANGO_EMAIL_PORT` | `587` (mặc định), `465` nếu nhà cung cấp dùng SSL |
+| `DJANGO_EMAIL_USER`, `DJANGO_EMAIL_PASSWORD` | Tài khoản SMTP |
+| `DJANGO_EMAIL_FROM` | Địa chỉ người gửi đã xác minh với nhà cung cấp, vd `Life OS <no-reply@tenmien.com>` |
+
+Lưu xong, Render deploy lại và link "Quên mật khẩu" hiện ra. Hãy tự thử một lần bằng email của bạn: nếu không nhận được thư, xem log của web trên Render (dòng `Failed to send password reset email`). Một số gói hosting miễn phí chặn cổng SMTP 25 / 465 / 587; khi đó thử cổng `2525` nếu nhà cung cấp email có hỗ trợ.
+
+Link trong email dùng được 2 giờ, mỗi email nhận tối đa 3 thư mỗi giờ.
+
 ## 3. Chuyển dữ liệu từ máy lên
 
 1. Trên máy (`127.0.0.1:8000`): vào **Sao lưu → Tải file JSON**.

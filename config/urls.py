@@ -6,10 +6,20 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
-from core import views_deploy
+from django.views.generic import RedirectView
+
+from core import views_auth, views_deploy
 
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
+    # Quên mật khẩu: trang riêng của Life OS, đặt trước để thay các trang mặc định của Django
+    path('accounts/password_reset/', views_auth.PasswordResetRequestView.as_view(), name='password_reset'),
+    path('accounts/password_reset/done/', views_auth.PasswordResetDoneView.as_view(), name='password_reset_done'),
+    path('accounts/reset/<uidb64>/<token>/', views_auth.PasswordResetConfirmView.as_view(),
+         name='password_reset_confirm'),
+    path('accounts/reset/done/', views_auth.PasswordResetCompleteView.as_view(), name='password_reset_complete'),
+    # Đổi mật khẩu nằm trong trang Cài đặt
+    path('accounts/password_change/', RedirectView.as_view(url='/me/settings/#password'), name='password_change'),
     path('accounts/', include('django.contrib.auth.urls')),
     path('', include('core.urls', namespace='core')),
     path('finance/', include('finance.urls', namespace='finance')),

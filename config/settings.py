@@ -246,6 +246,26 @@ ALLOW_REGISTRATION = env_bool('DJANGO_ALLOW_REGISTRATION', True)
 # Đường dẫn trang admin — nên đổi sang chuỗi khó đoán khi deploy
 ADMIN_URL = os.environ.get('DJANGO_ADMIN_URL', 'admin/').strip('/') + '/'
 
+# Email (dùng cho "Quên mật khẩu"). Đặt DJANGO_EMAIL_HOST cùng tài khoản SMTP thì luồng đặt lại mật khẩu
+# được bật; không đặt thì khi DEBUG email in ra cửa sổ dòng lệnh, còn khi chạy thật link "Quên mật khẩu"
+# bị ẩn hẳn (thà không có còn hơn hứa gửi một email không bao giờ tới).
+EMAIL_HOST = os.environ.get('DJANGO_EMAIL_HOST', '').strip()
+if EMAIL_HOST:
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_PORT = int(os.environ.get('DJANGO_EMAIL_PORT', '587'))
+    EMAIL_HOST_USER = os.environ.get('DJANGO_EMAIL_USER', '')
+    EMAIL_HOST_PASSWORD = os.environ.get('DJANGO_EMAIL_PASSWORD', '')
+    # Cổng 465 dùng SSL ngay từ đầu; các cổng khác (587, 2525) nâng cấp bằng STARTTLS
+    EMAIL_USE_SSL = EMAIL_PORT == 465
+    EMAIL_USE_TLS = not EMAIL_USE_SSL and env_bool('DJANGO_EMAIL_USE_TLS', True)
+    EMAIL_TIMEOUT = 10
+else:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = os.environ.get('DJANGO_EMAIL_FROM', '').strip() or 'Life OS <no-reply@localhost>'
+PASSWORD_RESET_ENABLED = bool(EMAIL_HOST) or DEBUG or TESTING
+# Link đặt lại mật khẩu hết hạn sau 2 giờ (mặc định của Django là 3 ngày)
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 2
+
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'

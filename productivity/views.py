@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.http import JsonResponse
 from django.urls import reverse
 from django.utils import timezone
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.views.decorators.http import require_POST
 from datetime import timedelta
 import json
@@ -356,15 +356,32 @@ def toggle_habit_today(request, pk):
 # --- POMODORO TIMER ---
 @login_required
 def pomodoro_timer(request):
-    """Giao diện đồng hồ Pomodoro gắn với từng Task."""
-    active_tasks = Task.objects.filter(goal__user=request.user).exclude(status='done')
+    """Đồng hồ Pomodoro gắn với từng task, kèm thống kê tập trung và lịch sử gần đây."""
+    from . import focus
+
+    active_tasks = list(
+        Task.objects.filter(goal__user=request.user).exclude(status='done')
+        .select_related('goal')
+        .annotate(done_pomodoros=Count('pomodoro_sessions', filter=Q(pomodoro_sessions__completed=True)))
+        .order_by('due_date', '-created_at')
+    )
     recent_sessions = PomodoroSession.objects.filter(
         task__goal__user=request.user, completed=True
     ).select_related('task').order_by('-start_time')[:10]
 
+    # Mở từ thẻ task (…/pomodoro/?task=12): chọn sẵn task đó
+    selected = request.GET.get('task', '')
+    selected_task = int(selected) if selected.isdigit() else None
+    if selected_task not in {t.pk for t in active_tasks}:
+        selected_task = None
+
     context = {
         'tasks': active_tasks,
+        'selected_task': selected_task,
         'recent_sessions': recent_sessions,
+        'stats': focus.focus_stats(request.user, timezone.localdate()),
+        'min_minutes': focus.MIN_MINUTES,
+        'max_minutes': focus.MAX_MINUTES,
     }
     return render(request, 'productivity/pomodoro.html', context)
 
@@ -372,31 +389,27 @@ def pomodoro_timer(request):
 @login_required
 @require_POST
 def save_pomodoro_session(request):
-    """Lưu kết quả phiên Pomodoro vừa hoàn thành."""
-    task_id = request.POST.get('task_id')
-    duration = int(request.POST.get('duration_minutes', 25))
-    note = request.POST.get('note', '')
+    """Lưu phiên Pomodoro vừa hoàn thành. Số phút và thời điểm được kiểm tra ở productivity/focus.py."""
+    from . import focus
 
+    task_id = request.POST.get('task_id', '')
+    if not str(task_id).isdigit():
+        return JsonResponse({'success': False, 'error': 'Hãy chọn một công việc.'}, status=400)
     task = get_object_or_404(Task, pk=task_id, goal__user=request.user)
 
-    now = timezone.now()
-    session = PomodoroSession.objects.create(
-        task=task,
-        start_time=now - timedelta(minutes=duration),
-        end_time=now,
-        duration_minutes=duration,
-        completed=True,
-        note=note
-    )
+    try:
+        minutes = focus.parse_minutes(request.POST.get('duration_minutes', 25))
+        session, xp = focus.record_session(request.user, task, minutes, request.POST.get('note', ''))
+    except focus.FocusError as exc:
+        return JsonResponse({'success': False, 'error': str(exc)}, status=400)
 
-    # Thưởng 15 XP khi hoàn thành 1 pomodoro
-    request.user.profile.award_xp_once(
-        f'pomodoro:{session.pk}', 15, f'Pomodoro: {task.title}'
-    )
-
+    stats = focus.focus_stats(request.user, timezone.localdate())
     return JsonResponse({
         'success': True,
         'session_id': session.pk,
+        'xp_awarded': xp,
         'task_actual_pomodoros': task.actual_pomodoros,
         'user_xp': request.user.profile.xp,
+        'today_sessions': stats['today_sessions'],
+        'today_minutes': stats['today_minutes'],
     })
