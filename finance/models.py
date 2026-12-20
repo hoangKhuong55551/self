@@ -35,6 +35,9 @@ def private_storage():
     if settings.FILE_STORAGE == 'db':
         from core.storage import DatabaseStorage
         return DatabaseStorage(private=True)
+    if settings.FILE_STORAGE == 's3':
+        from core.object_storage import ObjectStorage
+        return ObjectStorage(private=True)
     return PrivateStorage()
 
 

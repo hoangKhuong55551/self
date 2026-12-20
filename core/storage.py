@@ -1,9 +1,14 @@
 """
-Lưu file (ảnh) ngay trong database — dùng khi chạy trên host không có ổ đĩa lâu dài
-(Render gói miễn phí xoá sạch ổ đĩa mỗi lần deploy). Bật bằng DJANGO_FILE_STORAGE=db.
+Hai nơi lưu file tải lên cho host không có ổ đĩa lâu dài (Render gói miễn phí xoá sạch ổ đĩa mỗi lần deploy):
 
-Ảnh trong app đều nhỏ (hoá đơn đã thu về ≤1600px, avatar, bìa sách...), nên để trong
-Postgres là đủ cho một người dùng và không cần thêm dịch vụ lưu trữ nào.
+- DatabaseStorage (DJANGO_FILE_STORAGE=db): để ngay trong database. Không cần thêm dịch vụ nào, hợp khi chỉ
+  có vài người dùng và ảnh nhỏ (hoá đơn đã thu về ≤1600px, avatar, bìa sách...).
+- ObjectStorage trong core/object_storage.py (DJANGO_FILE_STORAGE=s3): để trong một bucket S3 (Cloudflare R2, Supabase Storage, Backblaze B2,
+  AWS S3...). Dùng khi có mạng xã hội với ảnh, file và tin nhắn thoại của nhiều người: database miễn phí chỉ
+  vài trăm MB, đầy là cả web ngừng ghi được.
+
+Cả hai giữ cùng một tên file, nên chuyển từ db sang s3 chỉ cần chép nội dung (lệnh move_files_to_object_storage),
+không phải sửa dòng nào trong database.
 """
 import mimetypes
 import posixpath

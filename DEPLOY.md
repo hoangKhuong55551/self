@@ -73,6 +73,37 @@ Lưu xong, Render deploy lại và link "Quên mật khẩu" hiện ra. Hãy t�
 
 Link trong email dùng được 2 giờ, mỗi email nhận tối đa 3 thư mỗi giờ.
 
+### Chuyển file sang bucket S3
+
+Mặc định (`DJANGO_FILE_STORAGE=db`) ảnh và file tải lên nằm ngay trong database. Cách này không cần thêm dịch vụ nào nhưng database miễn phí của Neon chỉ có 0,5 GB: khi nhiều người dùng mạng xã hội (ảnh bài viết, file và tin nhắn thoại trong chat) thì nên chuyển file sang một bucket S3. Cloudflare R2 cho 10 GB miễn phí; Supabase Storage, Backblaze B2 hay AWS S3 cũng dùng được.
+
+1. Tạo một bucket **riêng tư** (không bật truy cập công khai) và một cặp khoá có quyền đọc, ghi trong bucket đó. Trình duyệt không bao giờ nối thẳng tới bucket: web đọc file ra rồi mới trả về, nên luật "ai được xem gì" giữ nguyên.
+2. Trên Render → **Environment**, điền `DJANGO_S3_BUCKET`, `DJANGO_S3_ENDPOINT_URL`, `DJANGO_S3_ACCESS_KEY_ID`, `DJANGO_S3_SECRET_ACCESS_KEY` (và `DJANGO_S3_REGION` nếu không phải R2). **Chưa đổi** `DJANGO_FILE_STORAGE`. Điền các biến này vào `.env` trên máy nữa.
+3. Trên máy (đang dùng chung database với Render, xem mục bên dưới), chép file sang bucket. Lệnh chỉ đọc database, chạy lại bao nhiêu lần cũng được:
+
+   ```bash
+   python manage.py move_files_to_object_storage --dry-run   # xem sẽ chép bao nhiêu
+   python manage.py move_files_to_object_storage
+   ```
+4. Đổi `DJANGO_FILE_STORAGE=s3` trên Render (và trong `.env`), chờ deploy xong, mở web kiểm tra ảnh đại diện, ảnh bài viết và hoá đơn vẫn hiện.
+5. Chép nốt file phát sinh trong lúc chuyển rồi xoá bản trong database để lấy lại dung lượng:
+
+   ```bash
+   python manage.py move_files_to_object_storage --delete
+   ```
+
+   Lệnh chỉ xoá một file khỏi database sau khi đã thấy đúng file đó, đúng kích thước, nằm trong bucket; và từ chối `--delete` khi web còn chạy ở chế độ `db`.
+
+Muốn quay lại thì đổi `DJANGO_FILE_STORAGE=db` trước khi chạy bước 5; sau bước 5 thì file chỉ còn trong bucket.
+
+### Bật trợ lý AI
+
+Đặt `ANTHROPIC_API_KEY` (tạo ở https://platform.claude.com, tính tiền theo lượng dùng) thì hiện hai nút: **Đọc hoá đơn bằng AI** ở form giao dịch và **Viết nhận xét** ở trang Tổng kết tuần. Bỏ trống thì cả hai nút ẩn đi, phần còn lại của web không đổi.
+
+- Chỉ khi người dùng bấm nút mới có dữ liệu gửi tới Claude: tấm ảnh hoá đơn vừa chọn (đã bỏ EXIF), hoặc số liệu tổng hợp của một tuần. Tên, email, ghi chú giao dịch và nội dung task không được gửi.
+- `DJANGO_AI_DAILY_LIMIT` (mặc định 30) là số lần mỗi tài khoản được gọi AI trong một ngày, để một người không tiêu hết tiền API. Nên đặt thêm hạn mức chi tiêu cho khoá trong Console của Anthropic.
+- `DJANGO_AI_MODEL` mặc định là `claude-opus-5-5`. Hai việc này khá nhẹ; nếu muốn rẻ hơn có thể thử `claude-haiku-5-5` rồi so chất lượng đọc hoá đơn.
+
 ## 3. Chuyển dữ liệu từ máy lên
 
 1. Trên máy (`127.0.0.1:8000`): vào **Sao lưu → Tải file JSON**.

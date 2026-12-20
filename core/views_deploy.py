@@ -1,6 +1,10 @@
-"""View phục vụ bản chạy online: ảnh lưu trong database và đường link cho máy hẹn giờ (cron)."""
+"""View phục vụ bản chạy online: ảnh lưu trong database hoặc bucket S3, và đường link cho máy hẹn giờ (cron)."""
+import mimetypes
+
 from django.conf import settings
-from django.http import Http404, HttpResponse, JsonResponse
+from django.core.exceptions import SuspiciousOperation
+from django.core.files.storage import storages
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.utils.crypto import constant_time_compare
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
@@ -16,6 +20,22 @@ def db_media(request, name):
     if row is None:
         raise Http404
     response = HttpResponse(bytes(row.content), content_type=row.content_type)
+    response['Cache-Control'] = 'public, max-age=86400'
+    response['X-Content-Type-Options'] = 'nosniff'
+    return response
+
+
+@require_GET
+def s3_media(request, name):
+    """
+    Ảnh công khai (avatar, bìa sách...) khi DJANGO_FILE_STORAGE=s3. Kho mặc định chỉ đọc trong thư mục public/
+    của bucket nên file riêng tư (private/...) không thể lọt ra đường này, kể cả khi tên có '../'.
+    """
+    try:
+        handle = storages['default'].open(name, 'rb')
+    except (FileNotFoundError, SuspiciousOperation):
+        raise Http404
+    response = FileResponse(handle, content_type=mimetypes.guess_type(name)[0] or 'application/octet-stream')
     response['Cache-Control'] = 'public, max-age=86400'
     response['X-Content-Type-Options'] = 'nosniff'
     return response

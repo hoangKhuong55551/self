@@ -18,7 +18,8 @@ jobs:
           python-version: "3.13"
           cache: pip
       # tblib: không có nó thì test chạy song song không in được traceback khi một test hỏng
-      - run: pip install -r requirements.txt ruff tblib
+      # moto: bucket S3 giả trong bộ nhớ cho test lưu file (core/test_object_storage.py)
+      - run: pip install -r requirements.txt ruff tblib "moto[s3]"
       - name: Lint
         run: ruff check .
       - name: Missing migrations

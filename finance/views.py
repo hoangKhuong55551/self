@@ -1,7 +1,8 @@
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction as db_transaction
 from django.utils import timezone
@@ -11,6 +12,7 @@ from django.views.decorators.http import require_POST
 from datetime import timedelta
 from decimal import Decimal
 
+from core import ai
 from core.editing import edit_page, is_response
 from core.templatetags.core_tags import currency_vn
 from core.notifications import invalidate_notifications
@@ -23,7 +25,7 @@ from .forms import (
     WalletForm, WalletEditForm, TransactionForm, BudgetForm, SubscriptionForm, WishlistItemForm,
     CategoryForm, TransferForm, SavingGoalForm, SavingGoalAdjustForm, TransactionFilterForm,
     TransactionImportForm, AssetForm, WorkoutLogForm, DebtForm, DebtPaymentForm, SplitBillForm,
-    BodyEntryForm,
+    BodyEntryForm, process_receipt,
 )
 from .categorize import learn as learn_category
 from .services import (
@@ -253,7 +255,32 @@ def transaction_list(request):
         'filter_query': query.urlencode(),
         'filtered_income': totals['income'] or Decimal('0'),
         'filtered_expense': totals['expense'] or Decimal('0'),
+        'ai_enabled': ai.is_enabled(),
     })
+
+
+@login_required
+@require_POST
+def receipt_scan(request):
+    """
+    Nút "Đọc hoá đơn bằng AI" ở form giao dịch: nhận ảnh, trả về các trường đã đọc được để điền vào form.
+    Không lưu gì cả: người dùng xem lại rồi mới bấm "Lưu giao dịch" (ảnh vẫn nằm trong ô chọn file).
+    """
+    if not ai.is_enabled():
+        raise Http404
+    upload = request.FILES.get('receipt')
+    if upload is None:
+        return JsonResponse({'error': 'Hãy chọn ảnh hoá đơn trước.'}, status=400)
+    try:
+        image = process_receipt(upload)   # kiểm tra đúng là ảnh, thu nhỏ, bỏ EXIF (vị trí GPS...)
+    except ValidationError as error:
+        return JsonResponse({'error': ' '.join(error.messages)}, status=400)
+    categories = list(Category.objects.filter(user=request.user).values_list('pk', 'name', 'type'))
+    try:
+        fields = ai.read_receipt(request.user, image.read(), categories)
+    except ai.AIError as error:
+        return JsonResponse({'error': str(error)}, status=422)
+    return JsonResponse({'fields': fields})
 
 
 @login_required

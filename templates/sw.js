@@ -1,6 +1,10 @@
 /* Life OS service worker: network-first, cache chỉ dùng khi mất mạng. */
 {% url 'admin:index' as admin_url %}const ADMIN_PREFIX = '{{ admin_url|escapejs }}';
-const CACHE = 'lifeos-v4';
+{% url 'login' as login_url %}const LOGIN_PATH = '{{ login_url|escapejs }}';
+// Hai kho riêng: file tĩnh giống nhau với mọi người, còn PAGES chứa trang của người đang đăng nhập
+// (số dư, ghi chú, tin nhắn...) nên phải xoá được riêng khi người đó đăng xuất.
+const CACHE = 'lifeos-static-v5';
+const PAGES = 'lifeos-pages-v5';
 const OFFLINE_URL = '/offline/';
 const PRECACHE = [OFFLINE_URL, '/static/icons/icon-192.png'];
 
@@ -13,7 +17,7 @@ self.addEventListener('activate', event => {
     // Navigation preload: gửi request trang song song lúc service worker khởi động
     (self.registration.navigationPreload ? self.registration.navigationPreload.enable() : Promise.resolve())
       .then(() => caches.keys())
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== PAGES).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -46,6 +50,10 @@ self.addEventListener('notificationclick', event => {
   }));
 });
 
+// Trang đăng nhập được mở = không còn ai đăng nhập trên máy này (vừa đăng xuất, hết phiên, xoá tài khoản):
+// bỏ hết các trang đã lưu để người dùng máy sau đó không mở lại được dữ liệu của người trước khi mất mạng.
+const forgetPages = () => caches.delete(PAGES);
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -68,17 +76,25 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  const network = request.mode === 'navigate'
+  const isPage = request.mode === 'navigate';
+  const network = isPage
     ? Promise.resolve(event.preloadResponse).then(r => r || fetch(request))
     : fetch(request);
 
   event.respondWith(
     network
       .then(response => {
+        // Máy chủ đưa về trang đăng nhập (mở thẳng, hoặc bị chuyển hướng tới vì đã hết phiên)
+        const loggedOut = isPage && (url.pathname === LOGIN_PATH ||
+          (response.redirected && new URL(response.url).pathname === LOGIN_PATH));
+        if (loggedOut) {
+          event.waitUntil(forgetPages());
+          return response;
+        }
         // Lưu bản mới nhất của trang và static để dùng khi offline
-        if (response.ok && (request.mode === 'navigate' || url.pathname.startsWith('/static/'))) {
+        if (response.ok && (isPage || url.pathname.startsWith('/static/'))) {
           const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(request, copy));
+          event.waitUntil(caches.open(isPage ? PAGES : CACHE).then(cache => cache.put(request, copy)));
         }
         return response;
       })

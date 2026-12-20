@@ -288,3 +288,33 @@ def get_week_review(user, week_start):
         'xp_week': xp_week,
         'badges': badges,
     }
+
+
+
+def week_facts(user, week_start):
+    """
+    Số liệu một tuần ở dạng gọn để đưa cho AI viết nhận xét (core/ai.py): tuần đang xem, tuần liền trước và
+    các nhận xét theo luật. Chỉ có con số và tên danh mục / môn học; không có tên người, ghi chú hay tên task.
+    """
+    from automation.insights import week_insights
+
+    def numbers(start):
+        r = get_week_review(user, start)
+        return {
+            'thu': int(r['income']), 'chi': int(r['expense']), 'ty_le_tiet_kiem_pct': r['savings_rate'],
+            'chi_nhieu_nhat': [{'danh_muc': row['category__name'] or 'Chưa phân loại', 'so_tien': int(row['total'])}
+                               for row in r['top_expenses']],
+            'task_hoan_thanh': r['tasks_done'].count(),
+            'phien_tap_trung': r['focus_sessions'], 'gio_tap_trung': r['focus_hours'],
+            'ty_le_giu_thoi_quen_pct': r['habit_rate'], 'luot_tick_thoi_quen': r['checkins'],
+            'mon_hoc_da_hoc': [{'mon': c.name, 'phut': c.focus_minutes} for c in r['study_courses'][:5]],
+            'ghi_chu_moi': r['notes_written'], 'sach_phim_game_xong': r['media_done'].count(),
+            'xp': r['xp_week'], 'huy_hieu_moi': len(r['badges']),
+        }
+
+    return {
+        'tuan': f'{week_start.isoformat()} đến {(week_start + timedelta(days=6)).isoformat()}',
+        'tuan_nay': numbers(week_start),
+        'tuan_truoc': numbers(week_start - timedelta(days=7)),
+        'nhan_xet_theo_luat': [n['text'] for n in week_insights(user, week_start)],
+    }

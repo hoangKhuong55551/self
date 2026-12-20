@@ -105,10 +105,63 @@
                     {% for e in field.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
                 </div>
                 {% endfor %}
+                {% if ai_enabled %}
+                <!-- Đọc hoá đơn bằng AI: điền sẵn form, người dùng xem lại rồi mới lưu (finance.views.receipt_scan) -->
+                <div class="mb-3">
+                    <button type="button" class="btn btn-outline-primary w-100" id="receiptScan" data-url="{% url 'finance:receipt_scan' %}">
+                        <i class="bi bi-magic me-1"></i>Đọc hoá đơn bằng AI
+                    </button>
+                    <div class="small mt-2 text-muted" id="receiptScanStatus" role="status" aria-live="polite">Chọn ảnh hoá đơn ở trên rồi bấm nút: ảnh được gửi tới Claude (Anthropic) để đọc số tiền, ngày và nơi mua.</div>
+                </div>
+                {% endif %}
                 <button type="submit" class="btn btn-primary w-100 py-2">Lưu giao dịch</button>
             </form>
             <p class="small text-muted mt-3 mb-0">Thiếu danh mục? <a href="{% url 'finance:category_list' %}">Quản lý danh mục</a></p>
         </div>
     </div>
 </div>
+{% if ai_enabled %}
+<script>
+(function () {
+  const button = document.getElementById('receiptScan');
+  const status = document.getElementById('receiptScanStatus');
+  if (!button) return;
+  const form = button.closest('form');
+  const say = (text, tone) => { status.textContent = text; status.className = 'small mt-2 text-' + tone; };
+
+  button.addEventListener('click', async () => {
+    const file = form.elements.receipt.files[0];
+    if (!file) { say('Hãy chọn ảnh hoá đơn ở ô phía trên trước.', 'warning'); form.elements.receipt.focus(); return; }
+    const body = new FormData();
+    body.append('receipt', file);
+    button.disabled = true;
+    say('Đang đọc hoá đơn, chờ vài giây...', 'muted');
+    try {
+      const res = await fetch(button.dataset.url, {
+        method: 'POST', body, credentials: 'same-origin',
+        headers: { 'X-CSRFToken': form.elements.csrfmiddlewaretoken.value, 'Accept': 'application/json' },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.fields) { say(data.error || 'Không đọc được hoá đơn. Thử lại sau.', 'danger'); return; }
+      const filled = [];
+      // Đổi loại giao dịch trước: danh mục phải khớp loại thì form mới nhận
+      for (const [name, label] of [['transaction_type', 'loại'], ['amount', 'số tiền'], ['date', 'ngày'],
+                                   ['category', 'danh mục'], ['note', 'ghi chú']]) {
+        const value = data.fields[name], input = form.elements[name];
+        if (value === null || value === undefined || value === '' || !input) continue;
+        input.value = value;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        filled.push(label);
+      }
+      say(filled.length ? 'Đã điền ' + filled.join(', ') + '. Kiểm tra lại rồi bấm Lưu giao dịch.'
+                        : 'AI không đọc được thông tin nào từ ảnh này.', filled.length ? 'success' : 'warning');
+    } catch (e) {
+      say('Mất kết nối. Thử lại sau.', 'danger');
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+{% endif %}
 {% endblock %}

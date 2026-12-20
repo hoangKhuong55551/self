@@ -158,13 +158,26 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # File riêng tư (ảnh hoá đơn): không phục vụ qua URL tĩnh, chỉ qua view có kiểm tra quyền
 PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
 
-# Nơi lưu ảnh tải lên: 'filesystem' (thư mục media/) hoặc 'db' (trong database, cho host
-# không có ổ đĩa lâu dài như Render miễn phí). Xem core/storage.py
+# Nơi lưu file tải lên: 'filesystem' (thư mục media/), 'db' (trong database) hoặc 's3' (bucket S3: Cloudflare R2,
+# Supabase Storage...). Hai cách sau dành cho host không có ổ đĩa lâu dài như Render miễn phí. Xem core/storage.py
 # Test luôn dùng thư mục tạm, không phụ thuộc .env
 FILE_STORAGE = 'filesystem' if TESTING else os.environ.get('DJANGO_FILE_STORAGE', 'filesystem').strip().lower()
+if FILE_STORAGE not in ('filesystem', 'db', 's3'):
+    raise ImproperlyConfigured("DJANGO_FILE_STORAGE phải là 'filesystem', 'db' hoặc 's3'.")
+# Bucket S3. Đặt đủ các biến này trước rồi mới đổi DJANGO_FILE_STORAGE=s3 (lệnh move_files_to_object_storage
+# chép file đang nằm trong database sang bucket khi web vẫn còn chạy ở chế độ db).
+S3_BUCKET = os.environ.get('DJANGO_S3_BUCKET', '').strip()
+S3_ENDPOINT_URL = os.environ.get('DJANGO_S3_ENDPOINT_URL', '').strip()   # bỏ trống = AWS S3
+S3_ACCESS_KEY_ID = os.environ.get('DJANGO_S3_ACCESS_KEY_ID', '').strip()
+S3_SECRET_ACCESS_KEY = os.environ.get('DJANGO_S3_SECRET_ACCESS_KEY', '').strip()
+S3_REGION = os.environ.get('DJANGO_S3_REGION', '').strip() or 'auto'      # R2 dùng 'auto'
+S3_CONFIGURED = bool(S3_BUCKET and S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY)
+if FILE_STORAGE == 's3' and not S3_CONFIGURED:
+    raise ImproperlyConfigured(
+        'DJANGO_FILE_STORAGE=s3 cần DJANGO_S3_BUCKET, DJANGO_S3_ACCESS_KEY_ID và DJANGO_S3_SECRET_ACCESS_KEY.')
 STORAGES = {
-    'default': {'BACKEND': 'core.storage.DatabaseStorage' if FILE_STORAGE == 'db'
-                else 'django.core.files.storage.FileSystemStorage'},
+    'default': {'BACKEND': {'db': 'core.storage.DatabaseStorage', 's3': 'core.object_storage.ObjectStorage'}.get(
+        FILE_STORAGE, 'django.core.files.storage.FileSystemStorage')},
     'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage' if not DEBUG
                     else 'django.contrib.staticfiles.storage.StaticFilesStorage'},
 }
@@ -190,6 +203,14 @@ if TURN_URLS:
         'username': os.environ.get('DJANGO_TURN_USERNAME', ''),
         'credential': os.environ.get('DJANGO_TURN_CREDENTIAL', ''),
     })
+# Trợ lý AI (core/ai.py): đọc ảnh hoá đơn và viết nhận xét tuần bằng Claude. Bỏ trống ANTHROPIC_API_KEY = ẩn
+# hẳn các nút AI. Test không bao giờ gọi API thật.
+AI_API_KEY = os.environ.get('ANTHROPIC_API_KEY', '').strip()
+AI_ENABLED = bool(AI_API_KEY) and not TESTING
+AI_MODEL = os.environ.get('DJANGO_AI_MODEL', '').strip() or 'claude-opus-5-5'
+# Số lần gọi AI tối đa mỗi người mỗi ngày (chặn việc một tài khoản tiêu hết tiền API)
+AI_DAILY_LIMIT = int(os.environ.get('DJANGO_AI_DAILY_LIMIT', '30'))
+
 # Gửi tóm tắt việc trong ngày lúc mấy giờ (giờ địa phương)
 REMINDER_DIGEST_HOUR = 7
 # Tối Chủ nhật: báo "Tổng kết tuần đã sẵn sàng" kèm nhận xét tự động

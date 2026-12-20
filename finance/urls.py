@@ -17,6 +17,7 @@ urlpatterns = [
 
     path('transactions/', views.transaction_list, name='transaction_list'),
     path('transactions/import/', views.transaction_import, name='transaction_import'),
+    path('transactions/scan-receipt/', views.receipt_scan, name='receipt_scan'),
     path('transactions/<int:pk>/edit/', views.transaction_edit, name='transaction_edit'),
     path('transactions/<int:pk>/receipt/', views.transaction_receipt, name='transaction_receipt'),
     path('transactions/<int:pk>/delete/', views.transaction_delete, name='transaction_delete'),

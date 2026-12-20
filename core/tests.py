@@ -328,6 +328,9 @@ class PWATest(TestCase):
         self.assertEqual(sw.status_code, 200)
         self.assertEqual(sw['Content-Type'], 'application/javascript')
         self.assertContains(sw, "OFFLINE_URL = '/offline/'")
+        # Trang riêng của người dùng nằm ở kho riêng, bị xoá khi trang đăng nhập được mở (đăng xuất, hết phiên)
+        self.assertContains(sw, "LOGIN_PATH = '/accounts/login/'")
+        self.assertContains(sw, 'caches.delete(PAGES)')
         self.assertEqual(client.get(reverse('core:offline')).status_code, 200)
 
 

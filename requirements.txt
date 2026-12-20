@@ -11,6 +11,11 @@ pywebpush>=2.0,<3
 # Xuất báo cáo PDF (font tiếng Việt trong core/fonts) và Excel
 fpdf2>=2.8,<3
 openpyxl>=3.1,<4
+# Lưu file tải lên trong bucket S3 (Cloudflare R2, Supabase Storage...) khi DJANGO_FILE_STORAGE=s3
+django-storages>=1.14,<2
+boto3>=1.35,<2
+# Trợ lý AI: đọc ảnh hoá đơn, viết nhận xét tuần (core/ai.py)
+anthropic>=2.23,<3
 # Deploy (Render + Neon Postgres)
 gunicorn>=23,<24
 whitenoise>=6.7,<7

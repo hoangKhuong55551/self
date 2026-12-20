@@ -36,6 +36,9 @@ urlpatterns = [
 if settings.FILE_STORAGE == 'db':
     # Ảnh lưu trong database (host không có ổ đĩa lâu dài)
     urlpatterns += [path(settings.MEDIA_URL.lstrip('/') + '<path:name>', views_deploy.db_media, name='db_media')]
+elif settings.FILE_STORAGE == 's3':
+    # Ảnh lưu trong bucket S3: bucket đóng kín, web đứng giữa đọc ra rồi trả cho trình duyệt
+    urlpatterns += [path(settings.MEDIA_URL.lstrip('/') + '<path:name>', views_deploy.s3_media, name='s3_media')]
 elif settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
