@@ -7,10 +7,11 @@ from django.http import JsonResponse, HttpResponse, Http404
 from django.urls import reverse
 from django.utils import timezone
 from datetime import date, timedelta
-from .services import global_search, get_week_review
+from . import ai
+from .services import global_search, get_week_review, week_facts
 from .achievements import evaluate_achievements, group_progress
 from .exports import CSV_EXPORTS, export_csv, export_json
-from .models import XPEvent, WeeklyReflection, UserProfile
+from .models import XPEvent, WeeklyAISummary, WeeklyReflection, UserProfile
 from .forms import RegisterForm, WeeklyReflectionForm, ProfileForm, NotificationForm, StyledPasswordChangeForm
 
 @login_required
@@ -78,6 +79,15 @@ def weekly_review(request):
     week_start = min(week_start, this_monday)
 
     reflection = WeeklyReflection.objects.filter(user=request.user, week_start=week_start).first()
+    if request.method == 'POST' and 'ai_summary' in request.POST:
+        # Nút "Viết nhận xét bằng AI": gửi số liệu tổng hợp của tuần cho Claude, lưu lại kết quả
+        try:
+            text = ai.write_week_summary(request.user, week_facts(request.user, week_start))
+        except ai.AIError as error:
+            messages.error(request, str(error))
+        else:
+            WeeklyAISummary.objects.update_or_create(user=request.user, week_start=week_start, defaults={'text': text})
+        return redirect(f"{request.path}?week={week_start.isoformat()}#ai-summary")
     if request.method == 'POST':
         form = WeeklyReflectionForm(request.POST, instance=reflection)
         if form.is_valid():
@@ -95,6 +105,8 @@ def weekly_review(request):
     context = get_week_review(request.user, week_start)
     context.update({
         'insights': week_insights(request.user, week_start),
+        'ai_enabled': ai.is_enabled(),
+        'ai_summary': WeeklyAISummary.objects.filter(user=request.user, week_start=week_start).first(),
         'form': form,
         'prev_week': week_start - timedelta(days=7),
         'next_week': week_start + timedelta(days=7) if week_start < this_monday else None,

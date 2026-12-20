@@ -197,6 +197,20 @@ class WeeklyReflection(models.Model):
         return f"{self.user} – tuần {self.week_start:%d/%m/%Y}"
 
 
+class WeeklyAISummary(models.Model):
+    """Nhận xét tuần do AI viết (core/ai.py). Lưu lại để mở trang không phải gọi (và trả tiền) API lần nữa."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='weekly_ai_summaries')
+    week_start = models.DateField()
+    text = models.TextField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['user', 'week_start'], name='unique_weekly_ai_summary')]
+
+    def __str__(self):
+        return f"{self.user} – AI tuần {self.week_start:%d/%m/%Y}"
+
+
 class PushSubscription(models.Model):
     """Một trình duyệt/thiết bị đã bật nhận thông báo đẩy (Web Push)."""
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='push_subscriptions')

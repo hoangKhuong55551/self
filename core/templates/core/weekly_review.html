@@ -80,6 +80,31 @@
 </div>
 {% endif %}
 
+{% if ai_enabled or ai_summary %}
+<!-- Nhận xét do AI viết từ số liệu tổng hợp của tuần (core/ai.py). Chỉ chạy khi người dùng bấm nút. -->
+<div class="card mb-4" id="ai-summary">
+    <div class="card-header d-flex justify-content-between align-items-center gap-2 flex-wrap">
+        <span><i class="bi bi-stars me-2 text-warning"></i>Nhận xét của AI</span>
+        {% if ai_enabled %}
+        <form method="post" class="m-0">
+            {% csrf_token %}
+            <button type="submit" name="ai_summary" value="1" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-magic me-1"></i>{% if ai_summary %}Viết lại{% else %}Viết nhận xét{% endif %}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        {% if ai_summary %}
+        <div class="small text-white">{{ ai_summary.text|linebreaks }}</div>
+        <div class="small text-muted">Viết lúc {{ ai_summary.updated_at|date:"H:i d/m/Y" }}. AI có thể nhầm, hãy đối chiếu với số liệu bên dưới.</div>
+        {% else %}
+        <p class="small text-muted mb-0">Bấm "Viết nhận xét" để AI đọc số liệu tuần này và viết vài dòng nhận xét. Chỉ các con số tổng hợp (tổng thu chi theo danh mục, số task, giờ tập trung, thói quen, môn học) được gửi tới Claude của Anthropic; tên bạn, ghi chú và nội dung task thì không.</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
 <div class="row g-3 mb-4">
     <!-- Task đã xong -->
     <div class="col-lg-6">
