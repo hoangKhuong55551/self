@@ -4,10 +4,8 @@ Reusable Kanban task card partial.
 Variables: task, show_start (bool)
 {% endcomment %}
 {% with task as t %}
-<div class="kanban-card card mb-2 p-3 {% if t.status == 'done' %}opacity-75{% endif %}"
-     data-task-id="{{ t.pk }}"
-     style="{% if t.status == 'in_progress' %}border-left: 3px solid var(--accent-primary) !important;{% endif %}
-            {% if t.status == 'done' %}border-left: 3px solid var(--accent-emerald) !important;{% endif %}">
+<div class="kanban-card card mb-2 p-3"
+     data-task-id="{{ t.pk }}">
 
     <!-- Top row: quadrant badge + pomodoro counter -->
     <div class="d-flex justify-content-between align-items-start mb-1">

@@ -3,8 +3,8 @@
 {% url 'login' as login_url %}const LOGIN_PATH = '{{ login_url|escapejs }}';
 // Hai kho riêng: file tĩnh giống nhau với mọi người, còn PAGES chứa trang của người đang đăng nhập
 // (số dư, ghi chú, tin nhắn...) nên phải xoá được riêng khi người đó đăng xuất.
-const CACHE = 'lifeos-static-v5';
-const PAGES = 'lifeos-pages-v5';
+const CACHE = 'lifeos-static-v6';
+const PAGES = 'lifeos-pages-v6';
 const OFFLINE_URL = '/offline/';
 const PRECACHE = [OFFLINE_URL, '/static/icons/icon-192.png'];
 

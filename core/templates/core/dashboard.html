@@ -5,9 +5,10 @@
 
 {% block content %}
 <!-- Lời chào + tóm tắt một dòng -->
-<section class="today-hero mb-4">
+<section class="today-hero mb-4 {% if greeting == 'Chào buổi tối' %}is-night{% elif greeting == 'Chào buổi trưa' %}is-noon{% elif greeting == 'Chào buổi chiều' %}is-afternoon{% else %}is-morning{% endif %}">
+    {% include 'partials/sky_scene.html' %}
     <div class="min-w-0">
-        <h2 class="fw-bold mb-1">{{ greeting }}, {{ user.first_name|default:user.username }} <span aria-hidden="true">{% if greeting == 'Chào buổi tối' %}🌙{% else %}☀️{% endif %}</span></h2>
+        <h2 class="fw-bold mb-1">{{ greeting }}, {{ user.first_name|default:user.username }}</h2>
         <p class="today-tagline mb-2">{{ tagline }}</p>
         <p class="text-muted mb-0 small">
             {{ today|date:"l, d/m/Y" }}
@@ -359,9 +360,9 @@
                     {% endfor %}
                 </ul>
                 {% endif %}
-                <div class="d-flex justify-content-between small mt-3 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
-                    <span class="text-muted">Đã chi hôm nay <strong class="{% if spent_today %}text-white{% else %}text-muted{% endif %}">{{ spent_today|currency_vn }} đ</strong></span>
-                    <span class="text-muted">Tổng số dư <strong class="text-white">{{ total_balance|currency_vn }} đ</strong></span>
+                <div class="d-flex flex-wrap justify-content-between gap-1 small mt-3 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+                    <span class="text-muted">Đã chi hôm nay <strong class="text-nowrap {% if spent_today %}text-white{% else %}text-muted{% endif %}">{{ spent_today|currency_vn }} đ</strong></span>
+                    <span class="text-muted">Tổng số dư <strong class="text-nowrap text-white">{{ total_balance|currency_vn }} đ</strong></span>
                 </div>
             </div>
             {% if bills or budget_alerts or debts_due %}
@@ -370,7 +371,7 @@
                 <a href="{% url 'finance:subscription_list' %}" class="list-group-item today-row text-decoration-none">
                     <span class="text-info"><i class="bi bi-arrow-repeat"></i></span>
                     <span class="flex-grow-1 min-w-0 small text-white text-truncate">{{ b.name }} <span class="text-dim">{% if b.days_left == 0 %}hôm nay{% elif b.days_left == 1 %}ngày mai{% else %}{{ b.days_left }} ngày nữa{% endif %}</span></span>
-                    <span class="small fw-semibold {% if b.is_income %}text-success{% else %}text-danger{% endif %}">{% if b.is_income %}+{% else %}-{% endif %}{{ b.amount|currency_vn }} đ</span>
+                    <span class="small fw-semibold text-nowrap {% if b.is_income %}text-success{% else %}text-danger{% endif %}">{% if b.is_income %}+{% else %}-{% endif %}{{ b.amount|currency_vn }} đ</span>
                 </a>
                 {% endfor %}
                 {% for b in budget_alerts %}
