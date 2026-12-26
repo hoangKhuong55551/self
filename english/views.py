@@ -2,10 +2,11 @@ import json
 from collections import Counter
 from datetime import datetime, time, timedelta
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import Http404, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -14,8 +15,12 @@ from toeic import content as toeic_content
 from toeic import services as toeic_services
 from toeic.models import LessonProgress, PracticeAttempt, ToeicProfile, WordProgress
 
-from . import content, services
-from .models import TermProgress, UnitActivity
+from core.editing import edit_page, is_response
+from core.profile import build_grid
+
+from . import content, review as review_all_service, services
+from .forms import CustomWordForm
+from .models import CustomWord, TermProgress, UnitActivity
 
 
 def _payload(request):
@@ -74,8 +79,13 @@ def _esp_summary(overviews):
     }
 
 
-STREAK_WINDOW = 365   # số ngày nhìn lại khi tính chuỗi ngày học
+HEATMAP_WEEKS = 53                  # bản đồ nhiệt: khoảng một năm
+STREAK_WINDOW = HEATMAP_WEEKS * 7   # số ngày nhìn lại khi tính chuỗi ngày học và vẽ bản đồ nhiệt
 WEEKDAYS = ('T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN')
+
+
+def _heat_level(count):
+    return 0 if not count else 1 if count < 5 else 2 if count < 15 else 3 if count < 30 else 4
 
 
 def _rhythm(user, today):
@@ -89,19 +99,21 @@ def _rhythm(user, today):
     def day(stamp):
         return timezone.localtime(stamp, tz).date()
 
-    new_words, active = Counter(), set()
-    for model in (TermProgress, WordProgress):
+    # activity: số việc mỗi ngày (từ mới + từ ôn lần gần nhất + lần làm bài) cho bản đồ nhiệt cả năm
+    new_words, active, activity = Counter(), set(), Counter()
+    for model in (TermProgress, WordProgress, CustomWord):
         rows = model.objects.filter(Q(learned_at__gte=since) | Q(last_seen__gte=since), user=user)
         for learned_at, last_seen in rows.values_list('learned_at', 'last_seen'):
             if learned_at >= since:
                 new_words[day(learned_at)] += 1
-                active.add(day(learned_at))
+                activity[day(learned_at)] += 1
             if last_seen and last_seen >= since:
-                active.add(day(last_seen))
-    active.update(day(t) for t in PracticeAttempt.objects.filter(
-        user=user, created_at__gte=since).values_list('created_at', flat=True))
-    active.update(day(t) for t in UnitActivity.objects.filter(
-        user=user, updated_at__gte=since).values_list('updated_at', flat=True))
+                activity[day(last_seen)] += 1
+    for stamp in PracticeAttempt.objects.filter(user=user, created_at__gte=since).values_list('created_at', flat=True):
+        activity[day(stamp)] += 1
+    for stamp in UnitActivity.objects.filter(user=user, updated_at__gte=since).values_list('updated_at', flat=True):
+        activity[day(stamp)] += 1
+    active.update(activity)
 
     # Chuỗi vẫn còn nếu hôm nay chưa học nhưng hôm qua có học
     cursor = today if today in active else today - timedelta(days=1)
@@ -112,7 +124,13 @@ def _rhythm(user, today):
 
     week = [today - timedelta(days=offset) for offset in range(6, -1, -1)]
     peak = max(new_words[d] for d in week) or 1
+    goal = review_all_service.daily_goal(user)
+    columns, month_labels = build_grid(activity, today, HEATMAP_WEEKS, _heat_level)
     return {
+        'goal': goal, 'goal_percent': min(round(new_words[today] / goal * 100), 100) if goal else 0,
+        'goal_days': sum(1 for d in week if new_words[d] >= goal),
+        'heatmap': {'columns': columns, 'month_labels': month_labels},
+        'active_days_year': sum(1 for d in active if (today - d).days < HEATMAP_WEEKS * 7),
         'streak': streak, 'studied_today': today in active,
         'today': new_words[today], 'yesterday': new_words[today - timedelta(days=1)],
         'week_total': sum(new_words[d] for d in week),
@@ -125,21 +143,16 @@ def _rhythm(user, today):
     }
 
 
-def _focus(esp, toeic, overviews, rhythm):
+def _focus(esp, toeic, due_counts, rhythm):
     """Việc nên làm tiếp, theo thứ tự: ôn từ đến hạn → bắt đầu → học tiếp."""
-    due_toeic = toeic['vocab']['due']
-    due = esp['due'] + due_toeic
+    due = due_counts['total']
     if due:
-        if due_toeic >= esp['due']:
-            url = reverse('toeic:vocab_review') + '?scope=due'
-        else:
-            course = max(overviews, key=lambda o: o['due'])['course']
-            url = reverse('english:review', args=[course['id']]) + '?scope=due'
+        url = reverse('english:review_all') + '?scope=due'
         return {
             'icon': 'bi-arrow-repeat', 'title': f'{due} từ đang chờ ôn lại', 'label': 'Ôn ngay', 'url': url,
             'text': 'Ôn đúng lúc đến hạn thì từ mới vào trí nhớ dài hạn. Để càng lâu càng phải học lại từ đầu.',
         }
-    if not (esp['started'] or toeic['started']):
+    if not (esp['started'] or toeic['started'] or due_counts['mine']):
         return {
             'icon': 'bi-rocket-takeoff', 'title': 'Bắt đầu với bài đầu tiên', 'label': 'Bắt đầu học',
             'url': reverse('english:esp'),
@@ -163,10 +176,12 @@ def home(request):
     overviews = [services.course_overview(request.user, c, today) for c in content.courses()]
     esp, toeic = _esp_summary(overviews), _toeic_summary(request.user, today)
     rhythm = _rhythm(request.user, today)
+    due = review_all_service.due_counts(request.user, today)
     return render(request, 'english/home.html', {
         'esp': esp, 'overviews': overviews, 'toeic': toeic,
-        'rhythm': rhythm, 'focus': _focus(esp, toeic, overviews, rhythm),
-        'learned_total': esp['learned'] + toeic['vocab']['learned'],
+        'rhythm': rhythm, 'focus': _focus(esp, toeic, due, rhythm), 'due': due,
+        'learned_total': esp['learned'] + toeic['vocab']['learned'] + CustomWord.objects.filter(user=request.user).count(),
+        'my_words': CustomWord.objects.filter(user=request.user).count(),
     })
 
 
@@ -219,7 +234,7 @@ def learn(request, unit_id):
     words = [w for w in unit['words'] if not only_new or w['id'] not in known]
     return render(request, 'english/learn.html', {
         'course': course, 'unit': unit,
-        'cards': [{k: w[k] for k in ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi')} for w in words],
+        'cards': [{k: w[k] for k in ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi', 'clip', 'ex_clip')} for w in words],
         'review_url': reverse('english:review', args=[course['id']]) + f'?scope=unit&unit={unit_id}',
     })
 
@@ -337,3 +352,94 @@ def word_star(request):
     progress.starred = not progress.starred
     progress.save(update_fields=['starred'])
     return JsonResponse({'ok': True, 'starred': progress.starred})
+
+
+# ── Ôn chung mọi từ và "Từ của tôi" ───────────────────────
+
+@login_required
+def review_all(request):
+    """Một lượt ôn trộn thuật ngữ chuyên ngành, từ TOEIC và từ tự thêm."""
+    if request.method == 'POST':
+        results = _payload(request).get('results')
+        if not isinstance(results, list):
+            return JsonResponse({'ok': False}, status=400)
+        correct, total = review_all_service.save_results(request.user, [r for r in results if isinstance(r, dict)])
+        return JsonResponse({'ok': True, 'correct': correct, 'total': total})
+    scope = request.GET.get('scope')
+    if scope not in review_all_service.SCOPES:
+        scope = 'due'
+    try:
+        size = min(max(int(request.GET.get('size', toeic_services.QUIZ_SIZE)), 5), 60)
+    except ValueError:
+        size = toeic_services.QUIZ_SIZE
+    return render(request, 'english/review_all.html', {
+        'scope': scope, 'title': review_all_service.SCOPES[scope], 'scopes': review_all_service.SCOPES,
+        'counts': review_all_service.due_counts(request.user),
+        'questions': review_all_service.build_quiz(request.user, scope, size),
+    })
+
+
+@login_required
+def my_words(request):
+    form = CustomWordForm(request.POST or None, user=request.user)
+    if request.method == 'POST' and form.is_valid():
+        word = review_all_service.add_custom_word(request.user, form)
+        messages.success(request, f'Đã thêm "{word.w}". Từ này sẽ quay lại để ôn từ ngày mai.')
+        return redirect('english:my_words')
+    words = CustomWord.objects.filter(user=request.user)
+    query = request.GET.get('q', '').strip()
+    if query:
+        words = words.filter(Q(w__icontains=query) | Q(vi__icontains=query))
+    today = timezone.localdate()
+    return render(request, 'english/my_words.html', {
+        'form': form, 'words': words, 'query': query, 'today': today,
+        'total': CustomWord.objects.filter(user=request.user).count(),
+        'due': CustomWord.objects.filter(user=request.user, due__lte=today).count(),
+    })
+
+
+@login_required
+def my_word_edit(request, pk):
+    word = get_object_or_404(CustomWord, pk=pk, user=request.user)
+    result = edit_page(
+        request, word, CustomWordForm, user=request.user, nav='english/partials/nav.html',
+        title=f'Sửa từ: {word.w}', back_url=reverse('english:my_words'),
+        delete_url=reverse('english:my_word_delete', args=[pk]),
+        delete_warning='Xoá từ này sẽ xoá luôn lịch ôn và số lần đúng/sai của nó.',
+    )
+    if is_response(result):
+        return result
+    messages.success(request, f'Đã cập nhật "{result.w}".')
+    return redirect('english:my_words')
+
+
+@login_required
+@require_POST
+def my_word_delete(request, pk):
+    word = get_object_or_404(CustomWord, pk=pk, user=request.user)
+    word.delete()
+    messages.success(request, f'Đã xoá "{word.w}".')
+    return redirect('english:my_words')
+
+
+@login_required
+@require_POST
+def my_word_star(request, pk):
+    word = get_object_or_404(CustomWord, pk=pk, user=request.user)
+    word.starred = not word.starred
+    word.save(update_fields=['starred'])
+    return redirect(reverse('english:my_words') + f'#word-{pk}')
+
+
+@login_required
+@require_POST
+def set_goal(request):
+    """Mục tiêu số từ mới mỗi ngày, dùng chung cho chuyên ngành, TOEIC và từ tự thêm (lưu trong ToeicProfile)."""
+    try:
+        goal = min(max(int(request.POST.get('daily_new_words', '')), 5), 60)
+    except ValueError:
+        messages.error(request, 'Mục tiêu phải là một số từ 5 đến 60.')
+        return redirect('english:home')
+    ToeicProfile.objects.update_or_create(user=request.user, defaults={'daily_new_words': goal})
+    messages.success(request, f'Mục tiêu mới: {goal} từ mỗi ngày.')
+    return redirect('english:home')

@@ -5,6 +5,7 @@ from datetime import timedelta
 from django.db.models import Count, Q, Sum
 from django.utils import timezone
 
+from automation.events import english_studied
 from toeic.services import BOX_DAYS, HARD_CLEAR_STREAK, MASTERED_BOX, QUIZ_SIZE, WRONG_BOX_DROP, grade_exercise
 
 from . import content
@@ -38,6 +39,8 @@ def mark_learned(user, word_ids):
         unit = content.unit(word['unit_id'])
         fresh.append(TermProgress(user=user, course=unit['course'], unit_id=unit['id'], word_id=word_id, due=tomorrow))
     TermProgress.objects.bulk_create(fresh)
+    if fresh:
+        english_studied(user)
     for unit_id in {p.unit_id for p in fresh}:
         unit = content.unit(unit_id)
         if TermProgress.objects.filter(user=user, unit_id=unit_id).count() >= len(unit['words']):
@@ -51,15 +54,11 @@ def unmark_learned(user, word_id):
     return TermProgress.objects.filter(user=user, word_id=word_id).delete()[0]
 
 
-def record_answer(user, word_id, is_correct, today=None):
-    """Cập nhật một từ sau khi ôn. Sai → lùi hộp và vào mục Dễ quên."""
-    word = content.word_index().get(word_id)
-    if word is None:
-        return None
-    today = today or timezone.localdate()
-    unit = content.unit(word['unit_id'])
-    progress, _ = TermProgress.objects.get_or_create(
-        user=user, word_id=word_id, defaults={'course': unit['course'], 'unit_id': unit['id'], 'due': today})
+def schedule(progress, is_correct, today):
+    """
+    Lịch Leitner dùng chung cho mọi loại từ (TermProgress, CustomWord): đúng → lên một hộp, sai → lùi hộp và vào
+    mục Dễ quên. Đặt ngày ôn kế tiếp rồi lưu.
+    """
     if is_correct:
         progress.correct += 1
         progress.streak += 1
@@ -75,6 +74,18 @@ def record_answer(user, word_id, is_correct, today=None):
     progress.last_seen = timezone.now()
     progress.save()
     return progress
+
+
+def record_answer(user, word_id, is_correct, today=None):
+    """Cập nhật một thuật ngữ sau khi ôn."""
+    word = content.word_index().get(word_id)
+    if word is None:
+        return None
+    today = today or timezone.localdate()
+    unit = content.unit(word['unit_id'])
+    progress, _ = TermProgress.objects.get_or_create(
+        user=user, word_id=word_id, defaults={'course': unit['course'], 'unit_id': unit['id'], 'due': today})
+    return schedule(progress, is_correct, today)
 
 
 def build_quiz(user, course, scope='due', unit_ids=(), size=QUIZ_SIZE):
@@ -100,7 +111,7 @@ def build_quiz(user, course, scope='due', unit_ids=(), size=QUIZ_SIZE):
         words = [index[i] for i in mine.values_list('word_id', flat=True) if i in index]
     words = words[:size]
     random.shuffle(words)
-    keys = ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi', 'cloze')
+    keys = ('id', 'w', 'pos', 'ipa', 'vi', 'ex', 'ex_vi', 'cloze', 'clip')
     return [{k: word[k] for k in keys} for word in words]
 
 
@@ -114,6 +125,8 @@ def save_quiz_result(user, results):
         if record_answer(user, word_id, bool(row.get('ok'))) is not None:
             seen.add(word_id)
             correct += bool(row.get('ok'))
+    if seen:
+        english_studied(user)
     return correct, len(seen)
 
 

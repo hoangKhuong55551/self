@@ -215,6 +215,7 @@ class Habit(models.Model):
         READING = 'reading', 'Khi tôi cập nhật tiến độ sách / phim / game'
         TASK = 'task', 'Khi tôi hoàn thành một task'
         NOTE = 'note', 'Khi tôi viết một ghi chú'
+        ENGLISH = 'english', 'Khi tôi học hoặc ôn tiếng Anh'
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,

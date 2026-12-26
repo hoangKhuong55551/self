@@ -83,10 +83,21 @@ def _notes(user, quest, day):
     return Note.objects.filter(user=user, created_at__date=day).count()
 
 
+def _english_reviewed(user, quest, day):
+    from english.review import words_on
+    return words_on(user, day, 'last_seen')
+
+
+def _english_new(user, quest, day):
+    from english.review import words_on
+    return words_on(user, day, 'learned_at')
+
+
 MEASURES = {
     'tasks_done': _tasks_done, 'course_task': _tasks_done, 'clear_overdue': _tasks_done,
     'habits': _habits, 'pomodoro': _pomodoros, 'log_money': _transactions, 'spend_under': _spend_under,
     'reading': _reading, 'workout': _workout, 'note': _notes,
+    'english_review': _english_reviewed, 'english_new': _english_new,
 }
 
 
@@ -150,6 +161,20 @@ def _candidates(user, day):
     if Note.objects.filter(user=user).exists():
         out.append(('life', dict(code='note', icon='bi-journal-text', target=1,
                                  url=reverse('academic:note_list'), title='Viết 1 ghi chú mới')))
+
+    # Tiếng Anh: còn từ đến hạn thì ôn trước, hết rồi mới giao học từ mới (chỉ khi đã từng học)
+    from english.review import daily_goal, due_counts, has_started
+    if has_started(user):
+        due_words = due_counts(user, day)['total']
+        if due_words:
+            n = min(due_words, 20)
+            out.append(('english', dict(code='english_review', icon='bi-arrow-repeat', target=n,
+                                        url=reverse('english:review_all') + '?scope=due',
+                                        title=f'Ôn {n} từ tiếng Anh đến hạn')))
+        else:
+            n = min(daily_goal(user), 10)
+            out.append(('english', dict(code='english_new', icon='bi-translate', target=n,
+                                        url=reverse('english:home'), title=f'Học {n} từ tiếng Anh mới')))
     return out
 
 

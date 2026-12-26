@@ -20,13 +20,13 @@ _state = threading.local()
 # Sự kiện -> Habit.auto_source
 HABIT_SOURCES = {
     'transaction': 'transaction', 'workout': 'workout', 'pomodoro': 'pomodoro',
-    'media_progress': 'reading', 'task_done': 'task', 'note': 'note',
+    'media_progress': 'reading', 'task_done': 'task', 'note': 'note', 'english_study': 'english',
 }
 # Sự kiện -> AutomationRule.trigger
 RULE_TRIGGERS = {
     'income': 'income_received', 'expense': 'expense_over', 'task_done': 'task_done',
     'media_done': 'media_done', 'pomodoro': 'pomodoro_done', 'workout': 'workout_logged',
-    'habit_checkin': 'habit_streak',
+    'habit_checkin': 'habit_streak', 'english_study': 'english_study',
 }
 MAX_DEPTH = 2  # tick thói quen tự động được phép kích hoạt tiếp luật "chuỗi ngày", không sâu hơn
 
@@ -66,6 +66,16 @@ def emit(user, event, key, day=None, **context):
         logger.exception('Lỗi khi xử lý sự kiện tự động %s (%s)', event, key)
     finally:
         _state.depth = depth
+
+
+def english_studied(user, day=None):
+    """
+    Một lượt học tiếng Anh: học từ mới, ôn từ, làm bài tập / bài đọc / đề TOEIC.
+    Khoá theo ngày nên luật "Khi tôi học tiếng Anh" chạy tối đa một lần mỗi ngày (không cày XP được bằng cách
+    ôn đi ôn lại), còn thói quen gắn với việc học tiếng Anh thì được tick ngay lượt đầu tiên.
+    """
+    day = day or timezone.localdate()
+    emit(user, 'english_study', f'english:{day.isoformat()}', day=day, name='Học tiếng Anh')
 
 
 def auto_tick_habits(user, source, today):

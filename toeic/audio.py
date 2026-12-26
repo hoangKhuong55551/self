@@ -120,3 +120,25 @@ def dictation_clip(text, index=0):
     voices = cast('dictation:' + text)
     speaker = 'M' if index % 2 else 'W'
     return _clip(speaker, voices[speaker], re.sub(r'\s+', ' ', text).strip(), 0)
+
+
+# ── Tiếng Anh chuyên ngành (english/content): thuật ngữ, câu ví dụ, bài đọc ──
+# Thuật ngữ đọc bằng giọng nữ, câu ví dụ bằng giọng nam (khớp với nút "Nghe" và "Nghe câu ví dụ" ở thẻ từ).
+TERM_VOICE = 'en-US-JennyNeural'
+EXAMPLE_VOICE = 'en-US-GuyNeural'
+
+
+def term_clips(word):
+    """File của một thuật ngữ và câu ví dụ của nó: (clip từ, clip câu ví dụ hoặc None)."""
+    term = _clip('W', TERM_VOICE, re.sub(r'\s+', ' ', word['w']).strip(), 0)
+    example = word.get('ex', '').strip()
+    return term, (_clip('M', EXAMPLE_VOICE, re.sub(r'\s+', ' ', example), 0) if example else None)
+
+
+def passage_lines(key, paragraphs):
+    """Bài đọc: từng câu, một giọng đọc cố định theo `key`; nghỉ dài hơn giữa các đoạn."""
+    voice = cast('passage:' + key)['W']
+    lines = []
+    for paragraph in paragraphs:
+        lines += _spoken('W', voice, paragraph, 700)
+    return lines

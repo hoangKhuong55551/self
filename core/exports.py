@@ -57,6 +57,7 @@ USER_OWNED_MODELS = [
     ('toeic.OfficialScore', 'user'),
     ('english.TermProgress', 'user'),
     ('english.UnitActivity', 'user'),
+    ('english.CustomWord', 'user'),
 ]
 
 

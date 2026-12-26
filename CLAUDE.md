@@ -1,0 +1,53 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Life OS: a Django 5.2 (Python 3.13) personal-life web app for students (finance, tasks/habits, grades, library, social network, IT English/TOEIC). It uses server-rendered templates with Bootstrap 5 and Chart.js, and ships as a PWA. Production runs on Render (free plan, `render.yaml`, `build.sh`) with Neon Postgres; see `DEPLOY.md`. The UI text, comments, docstrings and commit messages are all in **Vietnamese**, so write new ones in Vietnamese too. Commits use the `feat: …` / `fix(social): …` style.
+
+## Commands
+
+```bash
+pip install -r requirements.txt            # CI also installs: ruff tblib "moto[s3]"
+python manage.py runserver
+python manage.py test --parallel auto      # full suite (800+ tests); always uses a throwaway DB
+python manage.py test finance              # one app
+python manage.py test core.test_ownership  # one module
+python manage.py test finance.tests.SomeTestCase.test_method   # one test
+ruff check .                               # lint: only E9 + pyflakes (F), line length 120
+python manage.py makemigrations --check --dry-run   # CI fails on missing migrations
+python english/validate.py                 # validate IT-English JSON content
+python toeic/validate.py                   # validate TOEIC JSON content
+python manage.py seed_data                 # dev sample user student / admin123
+```
+
+CI (`.github/workflows/ci.yml`) runs lint, the migration check and tests on SQLite, then runs the tests again on Postgres 17. To test against Postgres locally, set `TEST_DATABASE_URL` (and `DJANGO_DB_SSL=False`).
+
+**Database safety:** the local `.env` may set `DATABASE_URL` to the real production database. `manage.py test` ignores it, because settings switch to `TEST_DATABASE_URL` or SQLite when `TESTING` is set. But `migrate`, `runserver` and `shell` **use the real database**. For manual runs, set `DATABASE_URL=sqlite:///<scratch path>` and `DJANGO_DB_SSL=false` first.
+
+## Architecture
+
+Apps: `core` (accounts, profile/XP, dashboard, calendar, backup/restore, PDF/Excel reports, push, file storage, AI), `finance` (also holds the health/body features), `productivity`, `academic`, `library`, `automation`, `english`, `toeic`, `social`. Each app has the usual Django files plus `services.py` for shared business logic. Larger apps split services into topic modules (`academic/services_*.py`, `social/posts.py`, `social/privacy.py`, `productivity/focus.py`, …).
+
+Cross-cutting patterns that span several files:
+
+- **Per-user data isolation.** Every user-owned model has a `user` FK, directly or through a parent such as `Task.goal.user`. Views fetch with `get_object_or_404(Model, pk=pk, user=request.user)`. `core/test_ownership.py` walks **every URL with a `<pk>`** in the urlconf and checks that another user gets no access. When you add a model with pk routes, add a sample object to `make_objects()` there.
+- **Backup/restore registry.** `core/exports.py:USER_OWNED_MODELS` decides what goes into the JSON backup. `core/restore.py:RESTORE_ORDER` sets the order of FK-safe re-creation. New user-owned models must be added to both, and no test enforces this. Restore uses `bulk_create`, so signals (XP, automation) intentionally do not fire.
+- **XP / gamification.** XP is granted with `UserProfile.award_xp_once(key, amount)` (`core/models.py`). `XPEvent` has a unique `(user, key)`, with keys like `task:12`, so awards are idempotent. Never call `add_xp` directly for a repeatable action. Badges are in `core/achievements.py` and the skill tree is in `core/skills.py`.
+- **Automation event hub.** App `signals.py` files react to saves. `automation/signals.py` turns model saves into named events through `automation/events.emit(user, event, key, ...)`. `emit` then auto-ticks habits and runs the user's "if…then" rules (`automation/engine.py`). Use `events.muted()` around code that creates data on its own, so it does not set off chain reactions. `bulk_create` imports never trigger events.
+- **File storage** is switched by `DJANGO_FILE_STORAGE`: `filesystem`, `db` (`core/storage.DatabaseStorage`, a `StoredFile` model) or `s3` (`core/object_storage.py`). In `db`/`s3` mode, media is served through permission-checked views in `core/views_deploy.py` (see the tail of `config/urls.py`). Private files such as receipts live under `PRIVATE_MEDIA_ROOT` and are only served by views that check ownership. Tests always use `filesystem`, and S3 tests use `moto`.
+- **AI** (`core/ai.py`): Claude reads receipts and writes the weekly review. It only runs when `ANTHROPIC_API_KEY` is set (`settings.AI_ENABLED`, always False in tests) and only when the user clicks. There is a per-user daily limit, and every failure becomes `AIError` with a Vietnamese message.
+- **Cron:** there is no worker. GitHub Actions (`cron.yml`) POSTs hourly to `/cron/<DJANGO_CRON_SECRET>/` (`core/views_deploy.cron_run`), which charges due subscriptions and sends push reminders. `SubscriptionCheckMiddleware` can also charge on request.
+- **Social privacy:** profile sections and posts each have a visibility level (`me` / `friends` / `public`), defined in `social/privacy.py`. Private-module data (money, notes, tasks) must never show up on social pages. `social/middleware.SocialGuardMiddleware` caps request body size and blocks writes from temporarily locked accounts. Rate limits are in `social/limits.py`.
+- **Content-as-data:** English and TOEIC lessons, vocabulary and questions are JSON files under `english/content/` and `toeic/content/`. The database stores only learner progress. Format rules (Vietnamese explanations, 0-based `answer`, `explain` must not mention option letters, never rename a published word `w`) are in each `content/README.md`.
+- **English review across sources:** `english/review.py` mixes ESP terms (`TermProgress`), TOEIC words (`WordProgress`) and user-added `CustomWord`s (quiz id `my:<pk>`) in one Leitner quiz and routes each answer back to its own module. `due_counts()` / `today_summary()` there feed the morning digest, the Today card and daily quests. Any English study calls `automation.events.english_studied()` (keyed per day), which drives the `english` habit source and the `english_study` rule trigger.
+- **Recorded audio:** `python manage.py toeic_audio` (needs `edge-tts` and network) generates hashed MP3s into `static/toeic/audio/` for TOEIC listening/dictation and ESP terms, examples and readings. `toeic.js` plays a clip when `src` is set and a `[data-audio]` element gives the folder; otherwise it falls back to browser speech. `--prune` deletes clips no longer referenced, so new clip kinds must be added to `wanted()`.
+- **Shared edit page:** `core/editing.edit_page()` together with `templates/form_page.html` is the generic edit/delete view that all apps use.
+
+## Frontend gotchas
+
+- `templates/base.html` loads static assets with a manual cache-busting query (`main.css?v=8.5`, `app.js?v=4.7`, …). Bump the version when you change those files.
+- `templates/sw.js` is a template-rendered service worker. It keeps two caches: static, and per-user `PAGES`, which is cleared on logout. Bump the cache names (`lifeos-*-vN`) when the caching logic changes.
+- A strict CSP is enforced (`core/middleware.ContentSecurityPolicyMiddleware`). If you add a new CDN or external origin, add it to `CONTENT_SECURITY_POLICY` in `config/settings.py`, or it gets blocked.
+- Settings that change by environment are all env-driven through `.env` (see `.env.example` for every variable).

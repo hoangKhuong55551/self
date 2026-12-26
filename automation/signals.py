@@ -9,11 +9,13 @@ from django.dispatch import receiver
 from django.utils import timezone
 
 from academic.models import Note
+from english.models import UnitActivity
 from finance.models import Transaction, WorkoutLog
 from library.models import MediaItem
 from productivity.models import HabitLog, PomodoroSession, Task
+from toeic.models import PracticeAttempt
 
-from .events import emit
+from .events import emit, english_studied
 
 # Giao dịch ghi lùi ngày quá xa (nhập bù sổ sách cũ) không kích hoạt luật
 RULE_MAX_AGE_DAYS = 7
@@ -84,3 +86,16 @@ def on_habit_log(sender, instance, created, **kwargs):
         habit = instance.habit
         emit(habit.user, 'habit_checkin', f'habit:{habit.pk}:{instance.date}',
              name=habit.name, streak=habit.current_streak)
+
+
+# Học tiếng Anh: mọi lần làm bài TOEIC (kể cả ôn từ) tạo một PracticeAttempt, bài tập và bài đọc chuyên ngành
+# lưu vào UnitActivity. Học từ mới (bulk_create) gọi english_studied() thẳng trong services.
+@receiver(post_save, sender=PracticeAttempt, dispatch_uid='automation-toeic-attempt')
+def on_toeic_attempt(sender, instance, created, **kwargs):
+    if created:
+        english_studied(instance.user, timezone.localtime(instance.created_at).date())
+
+
+@receiver(post_save, sender=UnitActivity, dispatch_uid='automation-english-activity')
+def on_english_activity(sender, instance, **kwargs):
+    english_studied(instance.user)

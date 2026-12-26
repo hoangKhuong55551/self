@@ -10,6 +10,12 @@
     <div class="col-lg-6">
         <article class="tq-doc en-passage">
             <header><span class="tq-doc-kind">Bài đọc</span><span class="tq-doc-title">{{ unit.reading.title }}</span><span class="small text-dim ms-auto">{{ unit.reading.size }} từ</span></header>
+            <div class="tq-audio mb-2" data-lines>
+                <button type="button" class="btn btn-primary btn-sm" data-act="play-lines"><i class="bi bi-play-fill me-1"></i>Nghe bài đọc</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-act="shadow-lines" title="Mỗi câu xong thì dừng một lúc để bạn đọc theo"><i class="bi bi-mic me-1"></i>Đọc theo</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-act="stop-lines" aria-label="Dừng"><i class="bi bi-stop-fill"></i></button>
+                {% for line in unit.reading.lines %}<span hidden data-say="{{ line.text }}" data-clip="{{ line.src }}" data-voice="{{ line.s }}" data-gap="{{ line.gap }}"></span>{% endfor %}
+            </div>
             <div class="tq-doc-text">{% for p in unit.reading.paragraphs %}<p>{{ p }}</p>{% endfor %}</div>
         </article>
     </div>
@@ -31,4 +37,4 @@
 {{ exercises|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.6"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}

@@ -30,9 +30,10 @@
                 <span class="focus-stat-hint">{% if not rhythm.streak %}Học hôm nay để bắt đầu chuỗi{% elif rhythm.studied_today %}Hôm nay đã giữ chuỗi{% else %}Học hôm nay để giữ chuỗi{% endif %}</span>
             </div>
             <div class="focus-stat">
-                <span class="focus-stat-value"><span data-count-up>{{ rhythm.today }}</span></span>
+                <span class="focus-stat-value"><span data-count-up>{{ rhythm.today }}</span><small class="text-dim fs-6">/{{ rhythm.goal }}</small></span>
                 <span class="focus-stat-label">từ mới hôm nay</span>
-                <span class="focus-stat-hint">Hôm qua {{ rhythm.yesterday }} từ</span>
+                <span class="tq-progress-bar is-thin my-1" role="progressbar" aria-label="Tiến độ mục tiêu hôm nay" aria-valuenow="{{ rhythm.goal_percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ rhythm.goal_percent|css_pct }}%"></span></span>
+                <span class="focus-stat-hint">{% if rhythm.today >= rhythm.goal %}Đã đạt mục tiêu hôm nay{% else %}Hôm qua {{ rhythm.yesterday }} từ{% endif %} · <a href="#english-goal" class="text-dim" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="english-goal">đổi mục tiêu</a></span>
             </div>
             <div class="focus-stat">
                 <span class="focus-stat-value"><span data-count-up>{{ learned_total }}</span></span>
@@ -40,6 +41,14 @@
                 <span class="focus-stat-hint">7 ngày qua +{{ rhythm.week_total }}</span>
             </div>
         </div>
+        <form method="post" action="{% url 'english:set_goal' %}" class="collapse mb-2" id="english-goal">
+            {% csrf_token %}
+            <label class="small text-dim mb-1" for="goal-input">Số từ mới mỗi ngày (chuyên ngành, TOEIC và từ của tôi cộng chung)</label>
+            <div class="input-group input-group-sm">
+                <input type="number" min="5" max="60" name="daily_new_words" id="goal-input" value="{{ rhythm.goal }}" class="form-control">
+                <button type="submit" class="btn btn-primary">Lưu</button>
+            </div>
+        </form>
         <div class="focus-week" role="img" aria-label="Từ mới 7 ngày gần nhất: {% for d in rhythm.days %}{{ d.label }} {{ d.count }}{% if not forloop.last %}, {% endif %}{% endfor %}">
             {% for d in rhythm.days %}
             <div class="focus-day{% if d.is_today %} is-today{% endif %}{% if d.active %} is-active{% endif %}" title="{{ d.date|date:'d/m' }}: {{ d.count }} từ mới{% if d.active and not d.count %} (có ôn tập){% endif %}">
@@ -87,6 +96,39 @@
                 <span class="tq-level-go">{% if toeic.started %}Học tiếp{% else %}Bắt đầu{% endif %} <i class="bi bi-arrow-right"></i></span>
             </span>
         </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <a class="tq-level is-warning" href="{% url 'english:review_all' %}?scope=due">
+            <span class="tq-level-top">
+                <span class="tq-level-step"><b><i class="bi bi-arrow-repeat"></i></b>Ôn chung</span>
+                {% if due.total %}<span class="tq-level-flag">{{ due.total }} từ đến hạn</span>{% endif %}
+            </span>
+            <span class="tq-level-name">Ôn tất cả từ đến hạn</span>
+            <span class="tq-level-meta">Trộn thuật ngữ chuyên ngành ({{ due.esp }}), từ TOEIC ({{ due.toeic }}) và từ của tôi ({{ due.mine }}) trong một lượt</span>
+            <span class="tq-level-foot"><span>{% if due.total %}Ưu tiên từ quá hạn lâu nhất{% else %}Hôm nay đã ôn hết{% endif %}</span><span class="tq-level-go">Ôn ngay <i class="bi bi-arrow-right"></i></span></span>
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a class="tq-level" href="{% url 'english:my_words' %}">
+            <span class="tq-level-top"><span class="tq-level-step"><b><i class="bi bi-bookmark-star"></i></b>Từ của tôi</span></span>
+            <span class="tq-level-name">{% if my_words %}{{ my_words }} từ tự thêm{% else %}Thêm từ của riêng bạn{% endif %}</span>
+            <span class="tq-level-meta">Từ gặp trong tài liệu, bài giảng, phim… cũng được hẹn ngày ôn như thuật ngữ có sẵn</span>
+            <span class="tq-level-foot"><span>{% if due.mine %}{{ due.mine }} từ đến hạn{% else %}&nbsp;{% endif %}</span><span class="tq-level-go">{% if my_words %}Xem danh sách{% else %}Thêm từ{% endif %} <i class="bi bi-arrow-right"></i></span></span>
+        </a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span><i class="bi bi-grid-3x3-gap-fill me-2 text-success"></i>Một năm học tiếng Anh</span>
+        <span class="small text-muted">{{ rhythm.active_days_year }} ngày có học · tuần này đạt mục tiêu {{ rhythm.goal_days }}/7 ngày</span>
+    </div>
+    <div class="card-body">
+        {% include 'partials/heatmap.html' with grid=rhythm.heatmap suffix=' lượt học' %}
+        <p class="small text-muted mt-3 mb-0">Mỗi ô là một ngày, càng đậm càng học nhiều: tính từ mới, từ vừa ôn và số bài đã làm (chuyên ngành lẫn TOEIC).</p>
     </div>
 </div>
 

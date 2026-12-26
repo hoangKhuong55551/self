@@ -86,7 +86,9 @@
     speech.load();
     window.speechSynthesis.onvoiceschanged = () => speech.load();
   }
-  const sayWord = text => speech.speak([{ s: 'W', text }]);
+  // Có file MP3 thu sẵn (`src`) thì phát file, không thì đọc bằng giọng của trình duyệt
+  const sayWord = (text, src) => sound.play([{ s: 'W', text, src: src || '', gap: 0 }]);
+  const sayExample = (text, src) => sound.play([{ s: 'M', text, src: src || '', gap: 0 }]);
 
   // ── Phát âm thanh: file MP3 thu sẵn nếu có đủ, không thì giọng đọc của trình duyệt ──
   // lines: [{s, text, gap, src}]; opts: {rate, shadow: chừa khoảng lặng sau mỗi câu để nói theo}
@@ -552,15 +554,15 @@
           </div></div>
         <div class="tq-actions">
           <button type="button" class="btn btn-outline-secondary" data-act="prev" ${state.index ? '' : 'disabled'}><i class="bi bi-arrow-left"></i></button>
-          <button type="button" class="btn btn-outline-secondary" data-act="say" ${speech.ok ? '' : 'disabled'}><i class="bi bi-volume-up me-1"></i>Nghe</button>
-          <button type="button" class="btn btn-outline-secondary" data-act="say-ex" ${speech.ok ? '' : 'disabled'} title="Nghe câu ví dụ"><i class="bi bi-chat-text"></i></button>
+          <button type="button" class="btn btn-outline-secondary" data-act="say" ${sound.ok ? '' : 'disabled'}><i class="bi bi-volume-up me-1"></i>Nghe</button>
+          <button type="button" class="btn btn-outline-secondary" data-act="say-ex" ${sound.ok && c.ex ? '' : 'disabled'} title="Nghe câu ví dụ"><i class="bi bi-chat-text"></i></button>
           <button type="button" class="btn btn-primary px-4" data-act="next">${state.flipped ? (state.index === cards.length - 1 ? 'Học xong' : 'Từ tiếp') : 'Lật thẻ'} <i class="bi bi-arrow-right ms-1"></i></button>
         </div>
         <label class="small text-dim d-flex justify-content-center align-items-center gap-2 mt-3"><input type="checkbox" data-act="auto" ${state.auto ? 'checked' : ''}> Tự đọc từ khi sang thẻ mới</label>`;
     }
-    function go(i) { state.index = i; state.flipped = false; render(); if (state.auto) sayWord(cards[i].w); }
+    function go(i) { state.index = i; state.flipped = false; render(); if (state.auto) sayWord(cards[i].w, cards[i].clip); }
     function finish() {
-      speech.stop();
+      sound.stop();
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu…</div>';
       post(root.dataset.submit, { ids: cards.map(c => c.id) }).then(d => {
         if (!d.ok) throw new Error();
@@ -583,8 +585,8 @@
       if (act === 'flip') { state.flipped = !state.flipped; render(); }
       else if (act === 'next') next();
       else if (act === 'prev') go(state.index - 1);
-      else if (act === 'say') sayWord(cards[state.index].w);
-      else if (act === 'say-ex') speech.speak([{ s: 'M', text: cards[state.index].ex }]);
+      else if (act === 'say') sayWord(cards[state.index].w, cards[state.index].clip);
+      else if (act === 'say-ex') sayExample(cards[state.index].ex, cards[state.index].ex_clip);
       else if (act === 'auto') { state.auto = t.checked; store.set('toeic-autospeak', state.auto); }
     });
     const onKey = e => {
@@ -618,7 +620,7 @@
     function wordCard(w, ok, note) {
       return `<div class="tq-explain ${ok ? 'is-ok' : 'is-bad'}"><div class="fw-semibold mb-1">${ok ? '<i class="bi bi-check-circle-fill me-1"></i>Chính xác' : '<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng · từ này được đưa vào mục Dễ quên'}</div>
         ${note ? `<div class="mb-1">${note}</div>` : ''}
-        <div><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)} <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-act="say" ${speech.ok ? '' : 'hidden'}><i class="bi bi-volume-up"></i></button></div>
+        <div><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)} <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-act="say" ${sound.ok ? '' : 'hidden'}><i class="bi bi-volume-up"></i></button></div>
         <div class="small mt-1">${esc(w.ex)}</div><div class="small text-dim">${esc(w.ex_vi)}</div></div>`;
     }
     const nextButton = () => `<div class="tq-actions justify-content-end"><button type="button" class="btn btn-primary px-4" data-act="next">${index + 1 < steps.length ? 'Tiếp theo' : 'Xem tổng kết'} <i class="bi bi-arrow-right ms-1"></i></button></div>`;
@@ -701,7 +703,7 @@
       if (!ok) { bad.add(s.w.id); s.placed = s.letters.map((ch, i) => i); s.tiles = s.letters.slice(); }
       s.result = { ok };
       render();
-      if (speech.ok) sayWord(s.w.w);
+      if (sound.ok) sayWord(s.w.w, s.w.clip);
     }
     function placeTile(i) {
       const s = step, at = s.placed.indexOf(null);
@@ -729,11 +731,11 @@
       if (!ok) bad.add(s.w.id);
       s.result = { ok, given };
       render();
-      if (speech.ok) sayWord(s.w.w);
+      if (sound.ok) sayWord(s.w.w, s.w.clip);
     }
 
     function finish() {
-      speech.stop();
+      sound.stop();
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu kết quả…</div>';
       const wrongWords = words.filter(w => bad.has(w.id));
       post(root.dataset.submit, { results: words.map(w => ({ id: w.id, ok: !bad.has(w.id) })) }).then(d => {
@@ -760,7 +762,7 @@
       if (!btn || !root.contains(btn) || !step) return;
       const act = btn.dataset.act;
       if (act === 'next') advance();
-      else if (act === 'say') sayWord(step.w.w);
+      else if (act === 'say') sayWord(step.w.w, step.w.clip);
       else if (btn.dataset.side) pickMatch(btn.dataset.side, btn.dataset.id);
       else if (btn.dataset.tile != null) placeTile(Number(btn.dataset.tile));
       else if (btn.dataset.slot != null) { step.placed[Number(btn.dataset.slot)] = null; render(); }

@@ -2,11 +2,11 @@
     {% for item in words %}
     <div class="tq-word {% if item.progress.hard %}is-hard{% endif %}" data-word-row>
         <input type="checkbox" class="form-check-input tq-learn" data-learn-word="{{ item.word.id }}" data-url="{% url 'english:word_learned' %}" {% if item.progress %}checked{% endif %} title="Đánh dấu đã học xong từ này" aria-label="Đã học xong từ {{ item.word.w }}">
-        <button type="button" class="tq-word-say" data-say="{{ item.word.w }}" title="Nghe phát âm" aria-label="Nghe phát âm"><i class="bi bi-volume-up"></i></button>
+        <button type="button" class="tq-word-say" data-say="{{ item.word.w }}" data-clip="{{ item.word.clip }}" title="Nghe phát âm" aria-label="Nghe phát âm"><i class="bi bi-volume-up"></i></button>
         <div class="flex-grow-1 min-w-0">
             <div><strong>{{ item.word.w }}</strong> <span class="tq-pos">{{ item.word.pos }}</span> <span class="text-dim small">{{ item.word.ipa }}</span></div>
             <div>{{ item.word.vi }}</div>
-            <div class="small text-muted mt-1">{{ item.word.ex }}</div>
+            <div class="small text-muted mt-1">{{ item.word.ex }}{% if item.word.ex %} <button type="button" class="btn btn-link btn-sm p-0 align-baseline text-dim" data-say="{{ item.word.ex }}" data-clip="{{ item.word.ex_clip }}" data-voice="M" title="Nghe câu ví dụ" aria-label="Nghe câu ví dụ"><i class="bi bi-volume-down"></i></button>{% endif %}</div>
             <div class="small text-dim">{{ item.word.ex_vi }}</div>
         </div>
         <div class="text-end small text-nowrap">
