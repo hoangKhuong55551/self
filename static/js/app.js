@@ -93,10 +93,11 @@ document.addEventListener('DOMContentLoaded', function () {
       themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#070b1a' : '#eef1fb');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#08192a' : '#9fd7f9');
     if (window.Chart) {
-      Chart.defaults.color = theme === 'dark' ? '#a5b0c6' : '#4b5675';
-      Chart.defaults.borderColor = theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.08)';
+      Chart.defaults.font.family = "'Be Vietnam Pro', system-ui, sans-serif";
+      Chart.defaults.color = theme === 'dark' ? '#afc6d9' : '#3b566e';
+      Chart.defaults.borderColor = theme === 'dark' ? 'rgba(159,215,249,0.1)' : 'rgba(11,60,96,0.09)';
       Object.values(Chart.instances || {}).forEach(function (c) { c.update(); });
     }
   }

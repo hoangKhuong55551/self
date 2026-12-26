@@ -129,7 +129,7 @@
             </div>
             <div class="list-group list-group-flush">
                 {% for n in b.nodes %}
-                <div class="list-group-item today-row {% if n.state == 'locked' %}opacity-50{% endif %}">
+                <div class="list-group-item today-row {% if n.state == 'locked' %}opacity-75{% endif %}">
                     <span class="skill-step is-{{ n.state }}"><i class="bi {% if n.state == 'unlocked' %}bi-check-lg{% elif n.state == 'locked' %}bi-lock-fill{% else %}{{ n.icon }}{% endif %}"></i></span>
                     <span class="flex-grow-1 min-w-0">
                         <span class="d-block small fw-semibold text-white">{{ n.title }}</span>

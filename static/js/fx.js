@@ -74,7 +74,7 @@ window.LifeFX = (function () {
   }
 
   // ───────────────────────── 3. Confetti ─────────────────────────
-  const COLORS = ['#818cf8', '#c084fc', '#f472b6', '#fbbf24', '#34d399', '#38bdf8'];
+  const COLORS = ['#9fd7f9', '#2f8fc9', '#ffffff', '#ffc83d', '#34d399', '#ff9db0'];
   let canvas, ctx, particles = [], running = false;
 
   function ensureCanvas() {
@@ -177,7 +177,7 @@ window.LifeFX = (function () {
     const banner = document.createElement('div');
     banner.className = 'fx-levelup';
     banner.setAttribute('role', 'status');
-    banner.innerHTML = '<div class="fx-levelup-card"><div class="fx-levelup-icon">⚔️</div><div><div class="fx-levelup-title"></div><div class="fx-levelup-sub">Hồi 10 HP. Tiếp tục phát huy!</div></div></div>';
+    banner.innerHTML = '<div class="fx-levelup-card"><div class="fx-levelup-icon"><i class="bi bi-star-fill"></i></div><div><div class="fx-levelup-title"></div><div class="fx-levelup-sub">Hồi 10 HP. Tiếp tục phát huy!</div></div></div>';
     banner.querySelector('.fx-levelup-title').textContent = 'Lên cấp ' + level + '!';
     document.body.appendChild(banner);
     confetti(innerWidth / 2, innerHeight * 0.35, 160);
