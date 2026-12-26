@@ -1,17 +1,43 @@
+{% comment %}
+Thanh menu TOEIC: 6 nhóm chính. Mỗi nhóm có nhiều trang thì hiện thêm một hàng mục con,
+nhưng chỉ ở các trang đầu nhóm (không hiện trong lúc học / làm bài cho đỡ rối).
+{% endcomment %}
 {% with current=request.resolver_match.url_name %}
-<nav class="finance-subnav mb-4" aria-label="Luyện thi TOEIC">
+{% if current == 'home' or current == 'roadmap' %}{% firstof 'overview' as group %}
+{% elif 'grammar' in current or 'skill' in current %}{% firstof 'grammar' as group %}
+{% elif 'vocab' in current or current == 'word_star' %}{% firstof 'vocab' as group %}
+{% elif current == 'tests' or current == 'test_take' or current == 'test_mix' %}{% firstof 'tests' as group %}
+{% elif current == 'insights' or current == 'notebook' or current == 'drill' or current == 'history' or current == 'attempt' %}{% firstof 'progress' as group %}
+{% elif current == 'listening' or current == 'reading' or current == 'dictation' or area %}{% firstof 'skills4' as group %}
+{% endif %}
+{% if current == 'home' or current == 'roadmap' or current == 'grammar' or current == 'skills' or current == 'listening' or current == 'reading' or current == 'insights' or current == 'notebook' or current == 'history' %}{% firstof 1 as subrow %}{% endif %}
+<nav class="finance-subnav {% if subrow %}mb-3{% else %}mb-4{% endif %}" aria-label="Luyện thi TOEIC">
     <div class="shelf-tabs">
         <a href="{% url 'english:home' %}" class="shelf-tab" title="Về trang Học tiếng Anh"><i class="bi bi-arrow-left me-1"></i>Học tiếng Anh</a>
-        <a href="{% url 'toeic:home' %}" class="shelf-tab {% if current == 'home' %}active{% endif %}"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
-        <a href="{% url 'toeic:roadmap' %}" class="shelf-tab {% if current == 'roadmap' %}active{% endif %}"><i class="bi bi-signpost-2 me-1"></i>Lộ trình</a>
-        <a href="{% url 'toeic:grammar' %}" class="shelf-tab {% if 'grammar' in current %}active{% endif %}"><i class="bi bi-journal-text me-1"></i>Ngữ pháp</a>
-        <a href="{% url 'toeic:vocab' %}" class="shelf-tab {% if 'vocab' in current or current == 'word_star' %}active{% endif %}"><i class="bi bi-translate me-1"></i>Từ vựng</a>
-        <a href="{% url 'toeic:listening' %}" class="shelf-tab {% if current == 'listening' or current == 'dictation' or area == 'listening' %}active{% endif %}"><i class="bi bi-headphones me-1"></i>Nghe</a>
-        <a href="{% url 'toeic:reading' %}" class="shelf-tab {% if current == 'reading' or area == 'reading' %}active{% endif %}"><i class="bi bi-book me-1"></i>Đọc</a>
-        <a href="{% url 'toeic:skills' %}" class="shelf-tab {% if 'skill' in current %}active{% endif %}"><i class="bi bi-puzzle me-1"></i>Chuyên sâu</a>
-        <a href="{% url 'toeic:tests' %}" class="shelf-tab {% if current == 'tests' or current == 'test_take' %}active{% endif %}"><i class="bi bi-clipboard-check me-1"></i>Luyện đề</a>
-        <a href="{% url 'toeic:insights' %}" class="shelf-tab {% if current == 'insights' or current == 'notebook' or current == 'drill' %}active{% endif %}"><i class="bi bi-crosshair me-1"></i>Điểm yếu</a>
-        <a href="{% url 'toeic:history' %}" class="shelf-tab {% if current == 'history' %}active{% endif %}"><i class="bi bi-clock-history me-1"></i>Lịch sử</a>
+        <a href="{% url 'toeic:home' %}" class="shelf-tab {% if group == 'overview' %}active{% endif %}"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
+        <a href="{% url 'toeic:grammar' %}" class="shelf-tab {% if group == 'grammar' %}active{% endif %}"><i class="bi bi-journal-text me-1"></i>Ngữ pháp</a>
+        <a href="{% url 'toeic:vocab' %}" class="shelf-tab {% if group == 'vocab' %}active{% endif %}"><i class="bi bi-translate me-1"></i>Từ vựng</a>
+        <a href="{% url 'toeic:listening' %}" class="shelf-tab {% if group == 'skills4' %}active{% endif %}"><i class="bi bi-headphones me-1"></i>Nghe &amp; Đọc</a>
+        <a href="{% url 'toeic:tests' %}" class="shelf-tab {% if group == 'tests' %}active{% endif %}"><i class="bi bi-clipboard-check me-1"></i>Luyện đề</a>
+        <a href="{% url 'toeic:insights' %}" class="shelf-tab {% if group == 'progress' %}active{% endif %}"><i class="bi bi-graph-up-arrow me-1"></i>Tiến độ</a>
     </div>
 </nav>
+{% if subrow %}
+<div class="shelf-tabs mb-4" aria-label="Mục con">
+    {% if group == 'overview' %}
+    <a href="{% url 'toeic:home' %}" class="shelf-tab {% if current == 'home' %}active{% endif %}"><i class="bi bi-speedometer2 me-1"></i>Tổng quan</a>
+    <a href="{% url 'toeic:roadmap' %}" class="shelf-tab {% if current == 'roadmap' %}active{% endif %}"><i class="bi bi-signpost-2 me-1"></i>Lộ trình</a>
+    {% elif group == 'grammar' %}
+    <a href="{% url 'toeic:grammar' %}" class="shelf-tab {% if current == 'grammar' %}active{% endif %}"><i class="bi bi-journal-text me-1"></i>Bài ngữ pháp</a>
+    <a href="{% url 'toeic:skills' %}" class="shelf-tab {% if current == 'skills' %}active{% endif %}"><i class="bi bi-puzzle me-1"></i>Chuyên sâu</a>
+    {% elif group == 'skills4' %}
+    <a href="{% url 'toeic:listening' %}" class="shelf-tab {% if current == 'listening' %}active{% endif %}"><i class="bi bi-headphones me-1"></i>Nghe · Part 1–4</a>
+    <a href="{% url 'toeic:reading' %}" class="shelf-tab {% if current == 'reading' %}active{% endif %}"><i class="bi bi-book me-1"></i>Đọc · Part 5–7</a>
+    {% elif group == 'progress' %}
+    <a href="{% url 'toeic:insights' %}" class="shelf-tab {% if current == 'insights' %}active{% endif %}"><i class="bi bi-crosshair me-1"></i>Điểm yếu</a>
+    <a href="{% url 'toeic:notebook' %}" class="shelf-tab {% if current == 'notebook' %}active{% endif %}"><i class="bi bi-journal-x me-1"></i>Sổ câu sai</a>
+    <a href="{% url 'toeic:history' %}" class="shelf-tab {% if current == 'history' %}active{% endif %}"><i class="bi bi-clock-history me-1"></i>Lịch sử</a>
+    {% endif %}
+</div>
+{% endif %}
 {% endwith %}
