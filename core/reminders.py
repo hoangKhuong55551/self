@@ -3,7 +3,7 @@ Nhắc việc qua thông báo đẩy. Chạy định kỳ bằng: python manage.
 
   - Task có giờ hạn: nhắc trước REMINDER_MINUTES_BEFORE phút (không nhắc nếu đã trễ quá 2 giờ).
   - Tóm tắt buổi sáng (từ REMINDER_DIGEST_HOUR giờ): task hạn hôm nay / quá hạn, buổi học hôm nay,
-    khoản định kỳ ngày mai, hẹn trả nợ hôm nay. Không có gì thì không gửi.
+    khoản định kỳ ngày mai, hẹn trả nợ hôm nay, số từ tiếng Anh đến hạn ôn. Không có gì thì không gửi.
 Mỗi lời nhắc có khoá riêng (ReminderLog): chạy lại bao nhiêu lần cũng không gửi trùng.
 """
 from datetime import datetime, time, timedelta
@@ -85,13 +85,20 @@ def due_reminders(user, now):
         for d in Debt.objects.filter(user=user, due_date=today)[:3]:
             if not d.is_settled:
                 lines.append(f'Hẹn trả hôm nay: {d.title} còn {currency_vn(d.remaining)} đ')
+        from english.review import due_counts
+        words_due = due_counts(user, today)['total']
+        if words_due:
+            lines.append(f'📚 {words_due} từ tiếng Anh đang chờ ôn')
         if lines:
+            # Chỉ có từ cần ôn thì bấm vào mở thẳng bài ôn; có việc khác thì mở trang Hôm nay
+            url = (reverse('english:review_all') + '?scope=due' if words_due and len(lines) == 1
+                   else reverse('core:dashboard'))
             # Có việc thật mới gửi; khi đó kèm luôn nhiệm vụ ngày để mở app là biết làm gì trước
             from automation.quests import ensure_quests
             quests = ensure_quests(user, today)
             if quests:
                 lines.append('🎯 ' + ' · '.join(q.title for q in quests))
-            out.append((f'digest:{today}', '☀️ Hôm nay của bạn', '\n'.join(lines), reverse('core:dashboard')))
+            out.append((f'digest:{today}', '☀️ Hôm nay của bạn', '\n'.join(lines), url))
 
     if want_weekly and local.weekday() == 6 and local.hour >= settings.WEEKLY_REVIEW_HOUR:
         from automation.insights import week_insights

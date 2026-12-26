@@ -32,15 +32,12 @@ def headline_stats(user):
     ]
 
 
-def activity_grid(user, today, weeks=ACTIVITY_WEEKS):
-    """Lưới kiểu GitHub: mỗi ô một ngày, đậm dần theo XP kiếm được trong ngày."""
+def build_grid(values, today, weeks, level):
+    """
+    Lưới kiểu GitHub dùng chung: `values` = {ngày: số}, `level(số)` → 0..4 (độ đậm của ô).
+    Trả về (các cột tuần, nhãn tháng phía trên); ô của ngày chưa tới là None.
+    """
     start = today - timedelta(days=today.weekday() + 7 * (weeks - 1))
-    tz = timezone.get_current_timezone()
-    rows = (XPEvent.objects.filter(user=user, amount__gt=0, created_at__date__gte=start - timedelta(days=1))
-            .annotate(day=TruncDate('created_at', tzinfo=tz)).values('day')
-            .annotate(xp=Sum('amount'), n=Count('id')).order_by())
-    by_day = {r['day']: r['xp'] for r in rows if r['day'] and r['day'] >= start}
-
     columns, month_labels, last_month = [], [], None
     for w in range(weeks):
         week_start = start + timedelta(weeks=w)
@@ -50,14 +47,26 @@ def activity_grid(user, today, weeks=ACTIVITY_WEEKS):
             if day > today:
                 cells.append(None)
                 continue
-            xp = by_day.get(day, 0)
-            level = 0 if not xp else 1 if xp < 15 else 2 if xp < 40 else 3 if xp < 80 else 4
-            cells.append({'date': day, 'xp': xp, 'level': level})
+            value = values.get(day, 0)
+            cells.append({'date': day, 'value': value, 'xp': value, 'level': level(value)})
         columns.append(cells)
         month_labels.append(f'T{week_start.month}' if week_start.month != last_month else '')
         last_month = week_start.month
     if any(month_labels[1:3]):
         month_labels[0] = ''
+    return columns, month_labels
+
+
+def activity_grid(user, today, weeks=ACTIVITY_WEEKS):
+    """Lưới kiểu GitHub: mỗi ô một ngày, đậm dần theo XP kiếm được trong ngày."""
+    start = today - timedelta(days=today.weekday() + 7 * (weeks - 1))
+    tz = timezone.get_current_timezone()
+    rows = (XPEvent.objects.filter(user=user, amount__gt=0, created_at__date__gte=start - timedelta(days=1))
+            .annotate(day=TruncDate('created_at', tzinfo=tz)).values('day')
+            .annotate(xp=Sum('amount'), n=Count('id')).order_by())
+    by_day = {r['day']: r['xp'] for r in rows if r['day'] and r['day'] >= start}
+    columns, month_labels = build_grid(
+        by_day, today, weeks, lambda xp: 0 if not xp else 1 if xp < 15 else 2 if xp < 40 else 3 if xp < 80 else 4)
 
     current = 0
     day = today if by_day.get(today) else today - timedelta(days=1)

@@ -148,6 +148,35 @@
     </div>
 
     <div class="col-xl-5">
+        {% if history %}
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-graph-up-arrow me-2 text-primary"></i>Diễn biến điểm</h5>
+                <span class="small text-dim">{% if history.calibrated %}đã hiệu chỉnh theo đề chính thức{% else %}điểm ước tính{% endif %}</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-3 mb-2 small">
+                    <span>Gần nhất <strong class="text-white fs-5">{{ history.latest.score }}</strong> <span class="text-dim">({{ history.latest.date|date:'d/m' }})</span></span>
+                    {% if history.first %}<span class="text-dim">Lần đầu {{ history.first.score }}</span>{% endif %}
+                    {% if history.gap is not None %}<span class="{% if history.gap <= 0 %}text-success{% else %}text-warning{% endif %}">{% if history.gap <= 0 %}<i class="bi bi-check2-circle me-1"></i>Đã đạt mục tiêu {{ history.target }}{% else %}<i class="bi bi-flag me-1"></i>Còn {{ history.gap }} điểm tới mục tiêu {{ history.target }}{% endif %}</span>{% endif %}
+                    {% if history.exam_date %}<span class="text-dim"><i class="bi bi-calendar-event me-1"></i>Còn {{ days_left }} ngày tới ngày thi</span>{% endif %}
+                </div>
+                <div style="position: relative; height: 220px;">
+                    <canvas id="scoreChart" role="img" aria-label="Biểu đồ điểm TOEIC theo thời gian, xem bảng số liệu bên dưới"></canvas>
+                </div>
+                <details class="mt-2 small">
+                    <summary class="text-dim">Bảng số liệu</summary>
+                    <table class="table table-sm mb-0 mt-2">
+                        <thead><tr><th>Ngày</th><th>Bài</th><th class="text-end">Điểm</th></tr></thead>
+                        <tbody>
+                            {% for p in history.mocks %}<tr><td>{{ p.date|date:'d/m/Y' }}</td><td>{{ p.title|default:'Thi thử' }}</td><td class="text-end">{{ p.score }}</td></tr>{% endfor %}
+                            {% for p in history.officials %}<tr><td>{{ p.date|date:'d/m/Y' }}</td><td>{{ p.title }} (chính thức)</td><td class="text-end">{{ p.score }}</td></tr>{% endfor %}
+                        </tbody>
+                    </table>
+                </details>
+            </div>
+        </div>
+        {% endif %}
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="bi bi-activity me-2 text-success"></i>7 ngày qua</h5>
@@ -181,4 +210,47 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+{% if score_chart %}
+{{ score_chart|json_script:'scoreData' }}
+<script>
+(function () {
+    function draw() {
+        const canvas = document.getElementById('scoreChart'), data = JSON.parse(document.getElementById('scoreData').textContent);
+        if (!canvas || !window.Chart) return;
+        const datasets = [{
+            label: 'Thi thử trong app', data: data.mocks, borderColor: '#38bdf8', backgroundColor: '#38bdf8',
+            spanGaps: true, tension: 0.25, borderWidth: 2, pointRadius: 4, pointHoverRadius: 6,
+        }];
+        if (data.officials.some(v => v !== null)) datasets.push({
+            label: 'Đề chính thức', data: data.officials, borderColor: '#f59e0b', backgroundColor: '#f59e0b',
+            showLine: false, pointRadius: 6, pointHoverRadius: 8, pointStyle: 'rectRot',
+        });
+        if (data.target) datasets.push({
+            label: 'Mục tiêu', data: data.labels.map(() => data.target), borderColor: '#10b981', borderDash: [6, 4],
+            borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0,
+        });
+        new Chart(canvas, {
+            type: 'line',
+            data: { labels: data.labels, datasets },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: { filter: item => item.parsed.y !== null, callbacks: { label: c => c.dataset.label + ': ' + c.parsed.y } },
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 5, font: { size: 11 } } },
+                    y: { suggestedMin: 0, suggestedMax: 990, ticks: { font: { size: 11 }, stepSize: 200, callback: v => v } },
+                },
+            },
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', draw); else draw();
+})();
+</script>
+{% endif %}
 {% endblock %}

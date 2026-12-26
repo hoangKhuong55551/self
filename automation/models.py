@@ -52,6 +52,7 @@ class AutomationRule(models.Model):
         POMODORO = 'pomodoro_done', 'Xong một phiên Pomodoro'
         WORKOUT = 'workout_logged', 'Ghi một buổi vận động'
         STREAK = 'habit_streak', 'Một thói quen đạt chuỗi ngày'
+        ENGLISH = 'english_study', 'Học tiếng Anh trong ngày (lần đầu mỗi ngày)'
 
     class Action(models.TextChoices):
         SAVE = 'save_percent', 'Trích % vào quỹ tiết kiệm'
@@ -106,7 +107,7 @@ class AutomationRule(models.Model):
             return f'một thói quen đạt chuỗi {int(self.threshold or 0)} ngày'
         return {
             t.TASK_DONE: 'hoàn thành một task', t.POMODORO: 'xong một phiên Pomodoro',
-            t.WORKOUT: 'ghi một buổi vận động',
+            t.WORKOUT: 'ghi một buổi vận động', t.ENGLISH: 'học tiếng Anh lần đầu trong ngày',
         }.get(self.trigger, self.get_trigger_display())
 
     @property

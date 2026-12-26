@@ -55,3 +55,41 @@ class UnitActivity(models.Model):
     @property
     def best_percent(self):
         return round(self.best_correct / self.total * 100) if self.total else 0
+
+
+class CustomWord(models.Model):
+    """
+    Từ người học tự thêm (gặp trong tài liệu, bài giảng...). Ôn theo cùng lịch Leitner với thuật ngữ có sẵn;
+    trong bài ôn tập mã của từ là "my:<pk>".
+    """
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='english_custom_words')
+    w = models.CharField('Từ / cụm từ', max_length=80)
+    pos = models.CharField('Từ loại', max_length=10, blank=True, default='')
+    ipa = models.CharField('Phiên âm', max_length=80, blank=True, default='')
+    vi = models.CharField('Nghĩa tiếng Việt', max_length=200)
+    ex = models.CharField('Câu ví dụ', max_length=300, blank=True, default='',
+                          help_text='Nên chứa chính từ này: bài ôn sẽ đục lỗ từ đó ra để bạn điền.')
+    ex_vi = models.CharField('Nghĩa câu ví dụ', max_length=300, blank=True, default='')
+    box = models.PositiveSmallIntegerField(default=1)
+    due = models.DateField(default=timezone.localdate)
+    correct = models.PositiveIntegerField(default=0)
+    wrong = models.PositiveIntegerField(default=0)
+    streak = models.PositiveSmallIntegerField(default=0)
+    hard = models.BooleanField('Dễ quên', default=False)
+    starred = models.BooleanField(default=False)
+    learned_at = models.DateTimeField(default=timezone.now)
+    last_seen = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-learned_at']
+        constraints = [models.UniqueConstraint(fields=['user', 'w'], name='english_custom_word_once')]
+        indexes = [models.Index(fields=['user', 'due'])]
+        verbose_name = 'Từ của tôi'
+        verbose_name_plural = 'Từ của tôi'
+
+    def __str__(self):
+        return f'{self.user} · {self.w}'
+
+    @property
+    def quiz_id(self):
+        return f'my:{self.pk}'

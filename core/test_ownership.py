@@ -14,6 +14,7 @@ from django.urls import URLPattern, URLResolver, get_resolver, reverse
 from academic.models import Absence, ClassSession, CodeSnippet, Course, Exam, GradeItem, Note, Semester
 from automation.models import AutomationRule
 from core.models import Event
+from english.models import CustomWord
 from finance.models import (
     Asset, BodyMeasurement, Budget, Category, CategoryRule, Debt, DebtPayment, SavingGoal, Subscription, Transaction, Transfer, Wallet, WishlistItem,
     WorkoutLog,
@@ -74,6 +75,7 @@ def make_objects(user):
         'automation:keyword': CategoryRule.objects.create(user=user, keyword='highland', category=category),
         'automation:task': Task.objects.create(goal=goal, title='Task A4', due_date=date(2020, 1, 1)),
         'toeic:attempt': PracticeAttempt.objects.create(user=user, kind='part5', ref='r5-01', correct=1, total=2),
+        'english:my_word': CustomWord.objects.create(user=user, w='secret', vi='bí mật'),
     }
 
 

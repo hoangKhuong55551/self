@@ -70,7 +70,9 @@ def home(request):
     summary = services.home_summary(request.user, today)
     plan = services.daily_plan(request.user, profile, today)
     days_left = plan['days_left']
+    history = services.score_history(request.user, profile, today)
     return render(request, 'toeic/home.html', {
+        'history': history, 'score_chart': services.score_chart(history) if history else None,
         'profile': profile, 'summary': summary, 'plan': plan, 'todo': plan['tasks'], 'days_left': days_left,
         'offsets': services.calibration(request.user),
         'levels': summary['levels'], 'target_level': _target_level(profile.target_score),

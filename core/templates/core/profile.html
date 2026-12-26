@@ -25,31 +25,7 @@
                 <span class="small text-muted">{{ activity.active_days }} ngày có hoạt động &bull; +{{ activity.total_xp }} XP</span>
             </div>
             <div class="card-body">
-                <div class="heatmap-scroll">
-                    <div class="heatmap">
-                        <div class="heatmap-days">
-                            <span></span><span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span>
-                        </div>
-                        <div class="heatmap-body">
-                            <div class="heatmap-months">
-                                {% for label in activity.month_labels %}<span>{{ label }}</span>{% endfor %}
-                            </div>
-                            <div class="heatmap-grid">
-                                {% for column in activity.columns %}
-                                <div class="heatmap-col">
-                                    {% for cell in column %}
-                                    {% if cell %}
-                                    <span class="heatmap-cell lvl-{{ cell.level }}" title="{{ cell.date|date:'d/m/Y' }}: +{{ cell.xp }} XP"></span>
-                                    {% else %}
-                                    <span class="heatmap-cell is-future"></span>
-                                    {% endif %}
-                                    {% endfor %}
-                                </div>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {% include 'partials/heatmap.html' with grid=activity prefix='+' suffix=' XP' %}
                 <p class="small text-muted mt-3 mb-0">
                     {% if activity.current_streak %}Bạn đang có chuỗi <strong class="text-white">{{ activity.current_streak }} ngày</strong> liên tiếp kiếm được XP.
                     {% else %}Mỗi ô là một ngày, càng đậm càng nhiều XP. Hoàn thành một việc hôm nay để bắt đầu chuỗi mới.{% endif %}

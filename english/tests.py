@@ -92,7 +92,7 @@ class PageTests(Base):
         TermProgress.objects.filter(user=self.user).update(learned_at=yesterday, due=self.today)
         response = self.client.get(home)
         focus, rhythm = response.context['focus'], response.context['rhythm']
-        self.assertEqual(focus['url'], reverse('english:review', args=['it']) + '?scope=due')
+        self.assertEqual(focus['url'], reverse('english:review_all') + '?scope=due')
         self.assertIn('3 từ', focus['title'])
         self.assertEqual((rhythm['streak'], rhythm['today'], rhythm['yesterday'], rhythm['studied_today']),
                          (1, 0, 3, False))

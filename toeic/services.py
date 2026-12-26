@@ -179,6 +179,9 @@ def mark_learned(user, word_ids):
     fresh = [WordProgress(user=user, word_id=wid, topic_id=index[wid]['topic_id'], due=today + timedelta(days=1))
              for wid in dict.fromkeys(word_ids) if wid in index and wid not in known]
     WordProgress.objects.bulk_create(fresh)
+    if fresh:
+        from automation.events import english_studied
+        english_studied(user)
     for topic_id in {p.topic_id for p in fresh}:
         topic = content.vocab_topic(topic_id)
         if WordProgress.objects.filter(user=user, topic_id=topic_id).count() >= len(topic['words']):
@@ -875,3 +878,48 @@ def home_summary(user, today=None):
             'best_test': max((a for a in tests if a.detail.get('section', 'full') == 'full'),
                              key=lambda a: a.score or 0, default=None),
             'days': days, 'week_questions': sum(by_day.values()), 'streak': streak}
+
+
+# ── Diễn biến điểm theo thời gian ─────────────────────────
+
+def score_history(user, profile=None, today=None):
+    """
+    Điểm ước tính của các đề thi thử đủ 200 câu (cộng hiệu chỉnh nếu có đề chính thức) và điểm các đề chính thức,
+    xếp theo ngày, kèm điểm mục tiêu và ngày thi để vẽ biểu đồ. None khi chưa có điểm nào.
+    """
+    today = today or timezone.localdate()
+    offsets = calibration(user)
+    mocks = []
+    for attempt in PracticeAttempt.objects.filter(user=user, kind='test', score__isnull=False).order_by('created_at'):
+        if attempt.detail.get('section', 'full') != 'full':
+            continue
+        fixed = calibrated(attempt.detail.get('areas'), offsets)
+        mocks.append({'date': timezone.localtime(attempt.created_at).date(),
+                      'score': fixed['total'] if fixed else attempt.score, 'title': attempt.title})
+    officials = [{'date': o.date, 'score': o.total, 'title': o.note or 'Đề chính thức'}
+                 for o in OfficialScore.objects.filter(user=user).order_by('date', 'id')]
+    if not (mocks or officials):
+        return None
+    exam_date = profile.exam_date if profile and profile.exam_date and profile.exam_date >= today else None
+    latest = max(mocks + officials, key=lambda p: p['date'])
+    target = profile.target_score if profile else None
+    return {
+        'mocks': mocks, 'officials': officials, 'calibrated': bool(offsets),
+        'target': target, 'exam_date': exam_date, 'latest': latest,
+        'gap': target - latest['score'] if target else None,
+        'first': (mocks + officials)[0] if len(mocks + officials) > 1 else None,
+    }
+
+
+def score_chart(history):
+    """Dữ liệu cho Chart.js: một trục ngày chung (thêm ngày thi ở cuối nếu có), giá trị null ở ngày không có điểm."""
+    days = sorted({p['date'] for p in history['mocks'] + history['officials']}
+                  | ({history['exam_date']} if history['exam_date'] else set()))
+    mocks = {p['date']: p['score'] for p in history['mocks']}
+    officials = {p['date']: p['score'] for p in history['officials']}
+    return {
+        'labels': [('Thi ' if d == history['exam_date'] else '') + d.strftime('%d/%m') for d in days],
+        'mocks': [mocks.get(d) for d in days],
+        'officials': [officials.get(d) for d in days],
+        'target': history['target'],
+    }

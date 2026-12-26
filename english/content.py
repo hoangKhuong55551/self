@@ -3,6 +3,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from toeic import audio
 from toeic.content import make_cloze, slugify
 
 ROOT = Path(__file__).resolve().parent / 'content'
@@ -25,7 +26,12 @@ def courses():
                 word['id'] = f"{unit['id']}:{slugify(word['w'])}"[:120]
                 word['unit_id'] = unit['id']
                 word['cloze'] = make_cloze(word['w'], word['ex'])
+                # Tên file MP3 thu sẵn (rỗng = chưa sinh, trình duyệt tự đọc bằng giọng máy)
+                term, example = audio.term_clips(word)
+                word['clip'], word['ex_clip'] = term['src'], example['src'] if example else ''
             unit['reading']['paragraphs'] = [p.strip() for p in unit['reading']['text'].split('\n\n') if p.strip()]
+            unit['reading']['lines'] = [{'s': c['s'], 'text': c['text'], 'gap': c['gap'], 'src': c['src']}
+                                        for c in audio.passage_lines(unit['id'], unit['reading']['paragraphs'])]
             unit['reading']['size'] = len(unit['reading']['text'].split())
         course['units'] = tuple(units)
         course['word_count'] = sum(len(u['words']) for u in units)

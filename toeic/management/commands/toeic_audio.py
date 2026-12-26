@@ -1,4 +1,5 @@
-"""Sinh file MP3 cho phần nghe bằng giọng neural nhiều accent (Mỹ, Anh, Úc, Canada).
+"""Sinh file MP3 cho phần nghe bằng giọng neural nhiều accent (Mỹ, Anh, Úc, Canada), cùng thuật ngữ, câu ví dụ
+và bài đọc của tiếng Anh chuyên ngành.
 
     pip install edge-tts
     python manage.py toeic_audio            # sinh các câu còn thiếu
@@ -27,6 +28,16 @@ def wanted():
         for i, item in enumerate(lesson['items']):
             clip = audio.dictation_clip(item['text'], i)
             clips[clip['file']] = (clip['voice'], clip['text'])
+    # Tiếng Anh chuyên ngành: thuật ngữ, câu ví dụ và bài đọc của từng bài
+    from english import content as esp
+    for course in esp.courses():
+        for unit in course['units']:
+            for word in unit['words']:
+                for clip in audio.term_clips(word):
+                    if clip:
+                        clips[clip['file']] = (clip['voice'], clip['text'])
+            for clip in audio.passage_lines(unit['id'], unit['reading']['paragraphs']):
+                clips[clip['file']] = (clip['voice'], clip['text'])
     return clips
 
 

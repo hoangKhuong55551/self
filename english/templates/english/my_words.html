@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Từ của tôi | Học tiếng Anh{% endblock %}
+
+{% block content %}
+{% include 'english/partials/nav.html' %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <h2 class="fw-bold mb-1">Từ của tôi</h2>
+        <p class="text-muted small mb-0">Từ bạn gặp trong tài liệu, bài giảng, phim… Thêm vào đây thì từ sẽ tự quay lại để ôn như thuật ngữ trong bài.</p>
+    </div>
+    {% if total %}
+    <div class="d-flex gap-2">
+        <a href="{% url 'english:review_all' %}?scope=mine" class="btn btn-outline-secondary"><i class="bi bi-collection me-1"></i>Ôn tất cả {{ total }} từ</a>
+        {% if due %}<a href="{% url 'english:review_all' %}?scope=due" class="btn btn-primary"><i class="bi bi-arrow-repeat me-1"></i>{{ due }} từ đến hạn</a>{% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header"><i class="bi bi-plus-circle me-2 text-primary"></i>Thêm từ</div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-2">
+                        <label class="form-label small mb-1" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+                        {{ field }}
+                        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                        {% for error in field.errors %}<div class="small text-danger">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary w-100 mt-2"><i class="bi bi-plus-lg me-1"></i>Thêm vào lịch ôn</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span><i class="bi bi-bookmark-star me-2 text-warning"></i>{{ total }} từ</span>
+                {% if total %}
+                <form method="get" class="d-flex gap-1" role="search">
+                    <input type="search" name="q" value="{{ query }}" class="form-control form-control-sm" placeholder="Tìm từ hoặc nghĩa" aria-label="Tìm từ">
+                    <button class="btn btn-sm btn-outline-secondary" type="submit" aria-label="Tìm"><i class="bi bi-search"></i></button>
+                </form>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                {% if words %}
+                <div class="tq-words">
+                    {% for word in words %}
+                    <div class="tq-word {% if word.hard %}is-hard{% endif %}" id="word-{{ word.pk }}">
+                        <button type="button" class="tq-word-say" data-say="{{ word.w }}" title="Nghe phát âm" aria-label="Nghe phát âm"><i class="bi bi-volume-up"></i></button>
+                        <div class="flex-grow-1 min-w-0">
+                            <div><strong>{{ word.w }}</strong>{% if word.pos %} <span class="tq-pos">{{ word.pos }}</span>{% endif %} <span class="text-dim small">{{ word.ipa }}</span></div>
+                            <div>{{ word.vi }}</div>
+                            {% if word.ex %}<div class="small text-muted mt-1">{{ word.ex }}</div>{% endif %}
+                            {% if word.ex_vi %}<div class="small text-dim">{{ word.ex_vi }}</div>{% endif %}
+                        </div>
+                        <div class="text-end small text-nowrap">
+                            <div>{% if word.hard %}<span class="badge text-bg-danger">Dễ quên</span>{% elif word.box >= 4 %}<span class="badge text-bg-success">Đã thuộc</span>{% elif word.due <= today %}<span class="badge text-bg-warning">Đến hạn ôn</span>{% else %}<span class="badge text-bg-primary">Ôn ngày {{ word.due|date:'d/m' }}</span>{% endif %}</div>
+                            <div class="text-dim mt-1"><span class="text-success">{{ word.correct }} đúng</span> · <span class="text-danger">{{ word.wrong }} sai</span></div>
+                            <div class="d-flex justify-content-end gap-1 mt-1">
+                                <form method="post" action="{% url 'english:my_word_star' word.pk %}">{% csrf_token %}
+                                    <button type="submit" class="tq-star {% if word.starred %}is-on{% endif %}" title="Gắn sao" aria-label="Gắn sao"><i class="bi {% if word.starred %}bi-star-fill{% else %}bi-star{% endif %}"></i></button>
+                                </form>
+                                <a href="{% url 'english:my_word_edit' word.pk %}" class="btn btn-sm btn-link p-0 text-dim" title="Sửa" aria-label="Sửa {{ word.w }}"><i class="bi bi-pencil"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif query %}
+                <p class="text-muted mb-0">Không có từ nào khớp "{{ query }}".</p>
+                {% else %}
+                {% include 'partials/empty_state.html' with icon='bi-bookmark-plus' title='Chưa có từ nào' text='Gặp từ mới khi đọc tài liệu? Thêm ở ô bên cạnh để ôn lại đúng lúc sắp quên.' %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}
