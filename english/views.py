@@ -170,6 +170,35 @@ def _focus(esp, toeic, due_counts, rhythm):
     }
 
 
+PATH_COLUMNS = 5   # số trạm mỗi hàng của đường bay trên màn hình rộng
+
+
+def _flight_path(overviews):
+    """
+    Lộ trình bài học của ngành đang học, xếp thành đường bay lượn qua lại từng hàng.
+    `link` là hướng của đoạn nối từ trạm trước; `near` là các trạm quanh bài hiện tại (điện thoại chỉ hiện nhóm này).
+    """
+    if not overviews:
+        return None
+    o = next((o for o in overviews if o['started'] and o['next']), overviews[0])
+    upcoming = o['next']
+    here = o['units'].index(upcoming) if upcoming else len(o['units']) - 1
+    stops = []
+    for i, item in enumerate(o['units']):
+        row, at = divmod(i, PATH_COLUMNS)
+        back = row % 2
+        link = ('start' if not i else 'turn-left' if back == 0 else 'turn-right') if at == 0 else 'left' if back else 'right'
+        stops.append({'item': item, 'row': row + 1, 'col': PATH_COLUMNS - at if back else at + 1, 'link': link,
+                      'current': item is upcoming, 'reached': i <= here, 'near': here - 1 <= i <= here + 3})
+    path = {'o': o, 'stops': stops}
+    if upcoming:
+        step, order = services.next_step(upcoming), upcoming['unit']['order']
+        name, label = {'words': ('english:learn', 'Học thuật ngữ'), 'focus': ('english:focus', 'Học trọng tâm'),
+                       'reading': ('english:reading', 'Làm bài đọc')}[step]
+        path.update(next_url=reverse(name, args=[upcoming['unit']['id']]), next_label=f'{label} bài {order}')
+    return path
+
+
 @login_required
 def home(request):
     today = timezone.localdate()
@@ -178,7 +207,7 @@ def home(request):
     rhythm = _rhythm(request.user, today)
     due = review_all_service.due_counts(request.user, today)
     return render(request, 'english/home.html', {
-        'esp': esp, 'overviews': overviews, 'toeic': toeic,
+        'path': _flight_path(overviews), 'toeic': toeic,
         'rhythm': rhythm, 'focus': _focus(esp, toeic, due, rhythm), 'due': due,
         'learned_total': esp['learned'] + toeic['vocab']['learned'] + CustomWord.objects.filter(user=request.user).count(),
         'my_words': CustomWord.objects.filter(user=request.user).count(),
@@ -263,7 +292,7 @@ def review(request, course_id):
         if not isinstance(results, list):
             return JsonResponse({'ok': False}, status=400)
         correct, total = services.save_quiz_result(request.user, [r for r in results if isinstance(r, dict)])
-        return JsonResponse({'ok': True, 'correct': correct, 'total': total})
+        return JsonResponse(toeic_services.review_response(request.user, correct, total))
     scope = request.GET.get('scope')
     if scope not in services.REVIEW_SCOPES:
         scope = 'due'
@@ -364,7 +393,7 @@ def review_all(request):
         if not isinstance(results, list):
             return JsonResponse({'ok': False}, status=400)
         correct, total = review_all_service.save_results(request.user, [r for r in results if isinstance(r, dict)])
-        return JsonResponse({'ok': True, 'correct': correct, 'total': total})
+        return JsonResponse(toeic_services.review_response(request.user, correct, total))
     scope = request.GET.get('scope')
     if scope not in review_all_service.SCOPES:
         scope = 'due'

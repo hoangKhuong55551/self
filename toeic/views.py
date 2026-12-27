@@ -297,7 +297,7 @@ def vocab_review(request):
         if not isinstance(results, list):
             return JsonResponse({'ok': False}, status=400)
         correct, total = services.save_quiz_result(request.user, [r for r in results if isinstance(r, dict)])
-        return JsonResponse({'ok': True, 'correct': correct, 'total': total})
+        return JsonResponse(services.review_response(request.user, correct, total))
     if 'scope' not in request.GET:                        # chưa chọn gì: trang chọn phạm vi ôn tập
         return render(request, 'toeic/vocab_review_setup.html', {'stats': services.vocab_stats(request.user)})
     scope = request.GET.get('scope')

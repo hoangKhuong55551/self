@@ -89,7 +89,7 @@ def record_answer(user, word_id, is_correct, today=None):
 
 
 def build_quiz(user, course, scope='due', unit_ids=(), size=QUIZ_SIZE):
-    """Các từ cần ôn của một ngành. Trình duyệt kiểm tra mỗi từ bằng 3 dạng: nối nghĩa, xếp chữ cái, điền chỗ trống."""
+    """Các từ cần ôn của một ngành. Trình duyệt cho nối nghĩa, rồi hỏi mỗi từ thêm một dạng: nghe, xếp chữ cái hoặc điền chỗ trống."""
     index = content.word_index()
     own = [u['id'] for u in course['units']]
     unit_ids = [u for u in unit_ids if u in own]

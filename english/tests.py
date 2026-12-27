@@ -160,7 +160,7 @@ class VocabTests(Base):
         services.mark_learned(self.user, [good, bad])
         response = self.post_json(reverse('english:review', args=['it']),
                                   {'results': [{'id': good, 'ok': True}, {'id': bad, 'ok': False}, {'id': 'x', 'ok': True}]})
-        self.assertEqual(response.json(), {'ok': True, 'correct': 1, 'total': 2})
+        self.assertEqual(response.json(), {'ok': True, 'correct': 1, 'total': 2, 'xp_gained': 10})
         right, wrong = TermProgress.objects.get(word_id=good), TermProgress.objects.get(word_id=bad)
         self.assertEqual((right.box, right.due, right.hard), (2, self.today + timedelta(days=3), False))
         self.assertEqual((wrong.box, wrong.due, wrong.hard), (1, self.today + timedelta(days=1), True))

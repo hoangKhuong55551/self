@@ -33,7 +33,7 @@
                 <span class="focus-stat-value"><span data-count-up>{{ rhythm.today }}</span><small class="text-dim fs-6">/{{ rhythm.goal }}</small></span>
                 <span class="focus-stat-label">từ mới hôm nay</span>
                 <span class="tq-progress-bar is-thin my-1" role="progressbar" aria-label="Tiến độ mục tiêu hôm nay" aria-valuenow="{{ rhythm.goal_percent }}" aria-valuemin="0" aria-valuemax="100"><span style="width: {{ rhythm.goal_percent|css_pct }}%"></span></span>
-                <span class="focus-stat-hint">{% if rhythm.today >= rhythm.goal %}Đã đạt mục tiêu hôm nay{% else %}Hôm qua {{ rhythm.yesterday }} từ{% endif %} · <a href="#english-goal" class="text-dim" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="english-goal">đổi mục tiêu</a></span>
+                <span class="focus-stat-hint"><span class="focus-stat-note">{% if rhythm.today >= rhythm.goal %}Đã đạt mục tiêu hôm nay{% else %}Hôm qua {{ rhythm.yesterday }} từ{% endif %} · </span><a href="#english-goal" class="text-dim" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="english-goal">đổi mục tiêu</a></span>
             </div>
             <div class="focus-stat">
                 <span class="focus-stat-value"><span data-count-up>{{ learned_total }}</span></span>
@@ -61,27 +61,13 @@
     </div>
 </section>
 
+{% if path %}{% include 'english/partials/flight_path.html' %}{% endif %}
+
 <div class="row g-3 mb-4">
-    <div class="col-md-6">
-        <a class="tq-level" href="{% url 'english:esp' %}">
-            <span class="tq-level-top">
-                <span class="tq-level-step"><b><i class="bi bi-briefcase"></i></b>Mục 1</span>
-                {% if esp.due %}<span class="tq-level-flag"><i class="bi bi-arrow-repeat me-1"></i>{{ esp.due }} từ đến hạn</span>{% endif %}
-            </span>
-            <span class="tq-level-band">Chuyên ngành</span>
-            <span class="tq-level-name">Tiếng Anh theo chuyên ngành</span>
-            <span class="tq-level-meta">{% for o in overviews %}{{ o.course.short }}{% if not forloop.last %}, {% endif %}{% endfor %} · {{ esp.units }} bài · {{ esp.words }} thuật ngữ</span>
-            <span class="tq-progress-bar"><span style="width: {{ esp.percent|css_pct }}%"></span></span>
-            <span class="tq-level-foot">
-                <span>Xong {{ esp.units_done }}/{{ esp.units }} bài · đã học {{ esp.learned }}/{{ esp.words }} từ</span>
-                <span class="tq-level-go">{% if esp.started %}Học tiếp{% else %}Bắt đầu{% endif %} <i class="bi bi-arrow-right"></i></span>
-            </span>
-        </a>
-    </div>
-    <div class="col-md-6">
+    <div class="col-md-6 col-xl-4">
         <a class="tq-level is-success" href="{% url 'toeic:home' %}">
             <span class="tq-level-top">
-                <span class="tq-level-step"><b><i class="bi bi-award"></i></b>Mục 2</span>
+                <span class="tq-level-step"><b><i class="bi bi-award"></i></b>Chứng chỉ</span>
                 {% if toeic.vocab.due %}<span class="tq-level-flag"><i class="bi bi-arrow-repeat me-1"></i>{{ toeic.vocab.due }} từ đến hạn</span>{% endif %}
             </span>
             <span class="tq-level-band">TOEIC</span>
@@ -97,21 +83,19 @@
             </span>
         </a>
     </div>
-</div>
-
-<div class="row g-3 mb-4">
-    <div class="col-md-6">
-        <a class="tq-level is-warning" href="{% url 'english:review_all' %}?scope=due">
+    <div class="col-md-6 col-xl-4">
+        <div class="tq-level is-warning">
             <span class="tq-level-top">
                 <span class="tq-level-step"><b><i class="bi bi-arrow-repeat"></i></b>Ôn chung</span>
                 {% if due.total %}<span class="tq-level-flag">{{ due.total }} từ đến hạn</span>{% endif %}
             </span>
             <span class="tq-level-name">Ôn tất cả từ đến hạn</span>
-            <span class="tq-level-meta">Trộn thuật ngữ chuyên ngành ({{ due.esp }}), từ TOEIC ({{ due.toeic }}) và từ của tôi ({{ due.mine }}) trong một lượt</span>
-            <span class="tq-level-foot"><span>{% if due.total %}Ưu tiên từ quá hạn lâu nhất{% else %}Hôm nay đã ôn hết{% endif %}</span><span class="tq-level-go">Ôn ngay <i class="bi bi-arrow-right"></i></span></span>
-        </a>
+            <span class="tq-level-meta">{% if due.total %}{{ due.esp }} thuật ngữ, {{ due.toeic }} từ TOEIC, {{ due.mine }} từ của tôi{% else %}Hôm nay không còn từ nào đến hạn{% endif %}</span>
+            <span class="tq-level-meta"><a href="{% url 'english:review_all' %}?scope=hard">Từ dễ quên</a>, <a href="{% url 'english:review_all' %}?scope=starred">từ gắn sao</a>, <a href="{% url 'english:review_all' %}?scope=mine">từ của tôi</a></span>
+            <span class="tq-level-foot mt-auto"><span></span><a class="tq-level-go text-decoration-none" href="{% url 'english:review_all' %}?scope=due">Ôn ngay <i class="bi bi-arrow-right"></i></a></span>
+        </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-6 col-xl-4">
         <a class="tq-level" href="{% url 'english:my_words' %}">
             <span class="tq-level-top"><span class="tq-level-step"><b><i class="bi bi-bookmark-star"></i></b>Từ của tôi</span></span>
             <span class="tq-level-name">{% if my_words %}{{ my_words }} từ tự thêm{% else %}Thêm từ của riêng bạn{% endif %}</span>
@@ -131,8 +115,4 @@
         <p class="small text-muted mt-3 mb-0">Mỗi ô là một ngày, càng đậm càng học nhiều: tính từ mới, từ vừa ôn và số bài đã làm (chuyên ngành lẫn TOEIC).</p>
     </div>
 </div>
-
-<h5 class="fw-bold mb-1"><i class="bi bi-briefcase me-2 text-primary"></i>Chuyên ngành đang có</h5>
-<p class="text-muted small mb-3">Mỗi chuyên ngành gồm các bài có thuật ngữ, trọng tâm ngôn ngữ và bài đọc.</p>
-{% include 'english/partials/course_cards.html' %}
 {% endblock %}

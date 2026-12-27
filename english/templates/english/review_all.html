@@ -6,16 +6,15 @@
 {% block content %}
 {% include 'english/partials/nav.html' %}
 {% url 'english:review_all' as review_url %}
-<div class="tq-stage is-narrow" data-toeic="quiz" data-submit="{{ review_url }}" data-home="{% url 'english:home' %}" data-home-label="Về trang Học tiếng Anh" data-hard="{{ review_url }}?scope=hard">
+<div class="tq-stage is-narrow" data-toeic="quiz"{% if questions %} data-focus{% endif %} data-submit="{{ review_url }}" data-home="{% url 'english:home' %}" data-home-label="Về trang Học tiếng Anh" data-hard="{{ review_url }}?scope=hard">
     {% url 'english:home' as home_url %}
     {% include 'toeic/partials/stage_head.html' with heading=title back_url=home_url back_label='Học tiếng Anh' %}
+    {% if not questions %}
     <div class="shelf-tabs mb-3" aria-label="Phạm vi ôn tập">
         {% for key, label in scopes.items %}
-        <a href="{{ review_url }}?scope={{ key }}" class="shelf-tab {% if key == scope %}active{% endif %}">{{ label }}{% if key == 'due' and counts.total %} <span class="badge text-bg-warning ms-1">{{ counts.total }}</span>{% endif %}</a>
+        <a href="{{ review_url }}?scope={{ key }}" class="shelf-tab {% if key == scope %}active{% endif %}">{{ label }}{% if key == 'due' and counts.total %} ({{ counts.total }}){% endif %}</a>
         {% endfor %}
     </div>
-    {% if scope == 'due' and counts.total %}
-    <p class="small text-dim mb-2">Đến hạn: {{ counts.esp }} thuật ngữ chuyên ngành · {{ counts.toeic }} từ TOEIC · {{ counts.mine }} từ của tôi.{% if counts.total > questions|length %} Lượt này ôn {{ questions|length }} từ quá hạn lâu nhất.{% endif %}</p>
     {% endif %}
     <div class="card"><div class="card-body" data-role="body">
         {% if not questions %}
@@ -35,4 +34,4 @@
 {{ questions|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}

@@ -12,13 +12,14 @@ from django.urls import reverse
 from django.utils import timezone
 
 from automation.models import AutomationRule, DailyQuest, RuleRun
+from core.models import XPEvent
 from core.reminders import due_reminders
 from productivity.models import Habit, HabitLog
 from toeic import audio
 from toeic import content as toeic_content
 from toeic.models import OfficialScore, PracticeAttempt, ToeicProfile, WordProgress
 
-from . import content, review
+from . import content, review, services
 from .models import CustomWord, TermProgress
 
 User = get_user_model()
@@ -72,7 +73,7 @@ class ReviewAllTests(Base):
             {'id': f'my:{mine.pk}', 'ok': False},          # lần trả lời thứ hai của cùng từ: bỏ qua
             {'id': 'unknown:word', 'ok': True},
         ]})
-        self.assertEqual(response.json(), {'ok': True, 'correct': 2, 'total': 3})
+        self.assertEqual(response.json(), {'ok': True, 'correct': 2, 'total': 3, 'xp_gained': 10})
         self.assertEqual(TermProgress.objects.get(user=self.user).box, 2)
         self.assertTrue(WordProgress.objects.get(user=self.user).hard)
         mine.refresh_from_db()
@@ -269,3 +270,43 @@ class ScoreChartTests(Base):
         response = self.client.get(reverse('toeic:home'))
         self.assertContains(response, 'Diễn biến điểm')
         self.assertContains(response, 'scoreChart')
+
+
+class StudySessionTests(Base):
+    def test_daily_review_reward_is_given_once_and_shared_by_every_review_page(self):
+        ids = [w['id'] for w in self.unit['words'][:2]]
+        services.mark_learned(self.user, ids)
+        payload = {'results': [{'id': ids[0], 'ok': True}]}
+        first = self.post_json(reverse('english:review', args=['it']), payload).json()
+        again = self.post_json(reverse('english:review_all'), payload).json()
+        self.assertEqual((first['xp_gained'], again['xp_gained']), (10, 0))
+        self.assertEqual(XPEvent.objects.filter(user=self.user, key__startswith='english:review:').count(), 1)
+
+    def test_empty_review_gives_no_reward(self):
+        data = self.post_json(reverse('toeic:vocab_review'), {'results': []}).json()
+        self.assertEqual((data['total'], data['xp_gained']), (0, 0))
+
+    def test_flight_path_starts_at_first_unit_then_moves_on(self):
+        path = self.client.get(reverse('english:home')).context['path']
+        self.assertEqual([s['current'] for s in path['stops'][:2]], [True, False])
+        self.assertEqual([(s['row'], s['col'], s['link']) for s in path['stops'][4:7]],
+                         [(1, 5, 'right'), (2, 5, 'turn-right'), (2, 4, 'left')])
+        services.mark_learned(self.user, [w['id'] for w in self.unit['words']])
+        path = self.client.get(reverse('english:home')).context['path']
+        self.assertEqual(path['next_url'], reverse('english:focus', args=[self.unit['id']]))
+
+    def test_flight_path_when_every_unit_is_done(self):
+        for unit in content.course('it')['units']:
+            services.mark_learned(self.user, [w['id'] for w in unit['words']])
+            for kind in ('focus', 'reading'):
+                services.save_activity(self.user, unit, kind, [])
+        path = self.client.get(reverse('english:home')).context['path']
+        self.assertNotIn('next_url', path)
+        self.assertTrue(all(s['reached'] and not s['current'] for s in path['stops']))
+
+    def test_focus_mode_only_when_there_are_words(self):
+        url = reverse('english:review_all')
+        self.assertNotContains(self.client.get(url), ' data-focus')
+        services.mark_learned(self.user, [self.unit['words'][0]['id']])
+        TermProgress.objects.filter(user=self.user).update(due=timezone.localdate())
+        self.assertContains(self.client.get(url), ' data-focus')

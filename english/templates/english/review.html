@@ -6,7 +6,7 @@
 {% block content %}
 {% include 'english/partials/nav.html' %}
 {% url 'english:review' course.id as review_url %}
-<div class="tq-stage is-narrow" data-toeic="quiz" data-submit="{{ review_url }}" data-home="{{ back_url }}" data-home-label="Về {{ back_label }}" data-hard="{{ review_url }}?scope=hard">
+<div class="tq-stage is-narrow" data-toeic="quiz"{% if questions %} data-focus{% endif %} data-submit="{{ review_url }}" data-home="{{ back_url }}" data-home-label="Về {{ back_label }}" data-hard="{{ review_url }}?scope=hard">
     {% include 'toeic/partials/stage_head.html' with heading=title %}
     <div class="card"><div class="card-body" data-role="body">
         {% if not questions %}
@@ -27,4 +27,4 @@
 {{ questions|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}
