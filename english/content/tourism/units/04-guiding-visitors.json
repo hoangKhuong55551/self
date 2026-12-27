@@ -1,0 +1,77 @@
+{
+  "id": "tourism-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "Guiding Visitors",
+  "title_vi": "Hướng dẫn khách tham quan",
+  "summary": "Bài này học từ vựng cho người dẫn đoàn: di tích, vé vào cửa, điểm hẹn, thuyết minh. Trọng tâm là mệnh đề quan hệ, cách gọn nhất để giới thiệu một nơi, một người hay một hiện vật.",
+  "words": [
+    {"w": "tour guide", "pos": "n", "ipa": "/ˈtʊə ɡaɪd/", "vi": "hướng dẫn viên du lịch", "ex": "Our tour guide knew the name of every street in the old town.", "ex_vi": "Hướng dẫn viên của chúng tôi biết tên mọi con phố trong khu phố cổ."},
+    {"w": "guided tour", "pos": "n", "ipa": "/ˌɡaɪdɪd ˈtʊə/", "vi": "chuyến tham quan có hướng dẫn", "ex": "The guided tour of the palace takes about ninety minutes.", "ex_vi": "Chuyến tham quan cung điện có hướng dẫn kéo dài khoảng chín mươi phút."},
+    {"w": "landmark", "pos": "n", "ipa": "/ˈlændmɑːk/", "vi": "địa danh, công trình biểu tượng", "ex": "The old clock tower is the best-known landmark in the city.", "ex_vi": "Tháp đồng hồ cổ là công trình biểu tượng nổi tiếng nhất thành phố."},
+    {"w": "heritage site", "pos": "n", "ipa": "/ˈherɪtɪdʒ saɪt/", "vi": "di sản, khu di sản", "ex": "Ha Long Bay is a World Heritage Site.", "ex_vi": "Vịnh Hạ Long là một Di sản Thế giới."},
+    {"w": "pagoda", "pos": "n", "ipa": "/pəˈɡəʊdə/", "vi": "chùa", "ex": "Visitors take off their shoes before they enter the pagoda.", "ex_vi": "Du khách cởi giày trước khi vào chùa."},
+    {"w": "citadel", "pos": "n", "ipa": "/ˈsɪtədəl/", "vi": "thành cổ, kinh thành", "ex": "The citadel in Hue is surrounded by thick walls and water.", "ex_vi": "Kinh thành Huế được bao quanh bởi tường dày và hào nước."},
+    {"w": "dynasty", "pos": "n", "ipa": "/ˈdɪnəsti/", "vi": "triều đại", "ex": "The Nguyen dynasty ended in 1945.", "ex_vi": "Triều Nguyễn chấm dứt năm 1945."},
+    {"w": "monument", "pos": "n", "ipa": "/ˈmɒnjumənt/", "vi": "tượng đài, công trình tưởng niệm", "ex": "The monument in the square honours the city's first doctor.", "ex_vi": "Tượng đài ở quảng trường tôn vinh vị bác sĩ đầu tiên của thành phố."},
+    {"w": "exhibit", "pos": "n", "ipa": "/ɪɡˈzɪbɪt/", "vi": "hiện vật trưng bày", "ex": "Please do not touch the exhibits in this room.", "ex_vi": "Vui lòng không chạm vào hiện vật trong phòng này."},
+    {"w": "admission fee", "pos": "n", "ipa": "/ədˈmɪʃn fiː/", "vi": "phí tham quan, tiền vé vào cửa", "ex": "The admission fee is lower for students and older people.", "ex_vi": "Phí tham quan thấp hơn cho học sinh, sinh viên và người lớn tuổi."},
+    {"w": "opening hours", "pos": "n", "ipa": "/ˈəʊpənɪŋ ˌaʊəz/", "vi": "giờ mở cửa", "ex": "Check the opening hours, because many museums close on Mondays.", "ex_vi": "Hãy xem giờ mở cửa vì nhiều bảo tàng nghỉ thứ Hai."},
+    {"w": "meeting point", "pos": "n", "ipa": "/ˈmiːtɪŋ pɔɪnt/", "vi": "điểm hẹn, điểm tập trung", "ex": "If you get lost, go back to the meeting point near the gate.", "ex_vi": "Nếu bị lạc, hãy quay lại điểm tập trung gần cổng."},
+    {"w": "headcount", "pos": "n", "ipa": "/ˈhedkaʊnt/", "vi": "việc đếm số người, điểm quân số", "ex": "The guide does a headcount every time the bus stops.", "ex_vi": "Hướng dẫn viên đếm lại số khách mỗi lần xe dừng."},
+    {"w": "dress code", "pos": "n", "ipa": "/ˈdres kəʊd/", "vi": "quy định về trang phục", "ex": "The temple has a strict dress code, so shorts are not allowed.", "ex_vi": "Đền có quy định trang phục nghiêm nên không được mặc quần ngắn."},
+    {"w": "commentary", "pos": "n", "ipa": "/ˈkɒməntri/", "vi": "bài thuyết minh, lời thuyết minh", "ex": "The boat trip includes a commentary in English and French.", "ex_vi": "Chuyến đi thuyền có thuyết minh bằng tiếng Anh và tiếng Pháp."},
+    {"w": "souvenir", "pos": "n", "ipa": "/ˌsuːvəˈnɪə/", "vi": "quà lưu niệm", "ex": "She bought a silk lantern as a souvenir of Hoi An.", "ex_vi": "Cô ấy mua một chiếc đèn lồng lụa làm quà lưu niệm Hội An."},
+    {"w": "craft village", "pos": "n", "ipa": "/ˈkrɑːft ˌvɪlɪdʒ/", "vi": "làng nghề", "ex": "In this craft village, families have made paper for centuries.", "ex_vi": "Ở làng nghề này, các gia đình đã làm giấy từ hàng thế kỷ nay."},
+    {"w": "scenic", "pos": "adj", "ipa": "/ˈsiːnɪk/", "vi": "có phong cảnh đẹp", "ex": "The bus takes the scenic road along the coast.", "ex_vi": "Xe đi theo con đường ven biển có phong cảnh đẹp."}
+  ],
+  "focus": {
+    "title": "Mệnh đề quan hệ",
+    "summary": "Mệnh đề quan hệ gắn thêm thông tin vào ngay sau một danh từ, nhờ đó người hướng dẫn giới thiệu được nơi chốn, con người và lịch sử trong một câu trôi chảy.",
+    "sections": [
+      {"heading": "Chọn which, who, where hay whose", "body": [
+        {"t": "p", "text": "Nhìn danh từ đứng trước và vai trò của từ cần điền trong mệnh đề phía sau."},
+        {"t": "table", "head": ["Từ", "Thay cho", "Ví dụ"], "rows": [
+          ["who / that", "người", "The king **who** built this gate was very young."],
+          ["which / that", "vật, địa điểm (làm chủ ngữ hoặc tân ngữ)", "This is a bell **which** weighs two tons."],
+          ["where", "nơi chốn (= ở đó), theo sau là S + V", "This is the room **where** the queen slept."],
+          ["whose + danh từ", "sở hữu (của người đó, của nơi đó)", "He was a poet **whose** house is now a museum."]
+        ]},
+        {"t": "tip", "text": "Phân biệt **which** và **where** với địa điểm: sau nó là động từ thì dùng **which** (*a town which has two markets*), sau nó là một câu đủ chủ ngữ và nghĩa là 'ở đó' thì dùng **where** (*a town where people make silk*)."}
+      ]},
+      {"heading": "Có dấu phẩy hay không", "body": [
+        {"t": "p", "text": "**Không có dấu phẩy**: thông tin cần thiết để biết đang nói đến ai, cái nào. **Có dấu phẩy**: thông tin thêm vào, bỏ đi thì câu vẫn rõ."},
+        {"t": "example", "en": "The bridge **which crosses the lake** is closed today.", "vi": "Cây cầu bắc qua hồ hôm nay đóng cửa.", "note": "cần thiết: phân biệt với cầu khác"},
+        {"t": "example", "en": "The main gate, **which was repaired last year**, opens at seven.", "vi": "Cổng chính, được sửa năm ngoái, mở lúc bảy giờ.", "note": "thông tin thêm"},
+        {"t": "p", "text": "Trong mệnh đề có dấu phẩy, **không dùng that**. Khi đại từ làm tân ngữ trong mệnh đề không có dấu phẩy thì có thể bỏ nó: *the temple (which) we visited*."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Đại từ quan hệ đã thay cho danh từ, đừng nhắc lại bằng *it, he, there*. Sai: *the pagoda which we visited it*. Đúng: the pagoda **which we visited**."},
+        {"t": "list", "items": ["**whose** (của ai) khác **who's** (= who is).", "Sau **whose** là danh từ không có mạo từ: whose **house**, không phải *whose the house*.", "Không dùng *what* làm đại từ quan hệ: the thing **that** I like, không phải *the thing what I like*."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The pagoda ___ stands on that hill is more than four hundred years old.", "options": ["who", "where", "whose", "which"], "answer": 3, "explain": "Ngôi chùa là vật và làm chủ ngữ của *stands* → **which**. *where* phải có chủ ngữ theo sau, còn ở đây theo sau là động từ."},
+      {"type": "mcq", "q": "This is the square ___ the night market takes place.", "options": ["which", "where", "who", "whose"], "answer": 1, "explain": "Theo sau là câu đủ chủ ngữ và động từ (*the night market takes place*), nghĩa là 'ở đó' → **where**."},
+      {"type": "mcq", "q": "In this room you can see the work of an artist ___ paintings are known all over Asia.", "options": ["whose", "who", "who's", "which"], "answer": 0, "explain": "Tranh **của** người họa sĩ đó → **whose + danh từ**. *who's* là viết tắt của *who is*."},
+      {"type": "mcq", "q": "The people ___ live in this craft village still make pots by hand.", "options": ["which", "whose", "who", "where"], "answer": 2, "explain": "*The people* là người và làm chủ ngữ của *live* → **who**."},
+      {"type": "fill", "q": "The east tower, ___ was built in 1820, is now a small museum.", "answers": ["which"], "explain": "Tòa tháp là vật; mệnh đề nằm giữa hai dấu phẩy nên chỉ dùng **which**, không dùng *that*."},
+      {"type": "fill", "q": "The woman ___ sells tickets at the gate speaks three languages.", "answers": ["who", "that"], "explain": "*The woman* là người, làm chủ ngữ của *sells*, mệnh đề không có dấu phẩy → **who** (hoặc *that*)."},
+      {"type": "fill", "q": "Next we will visit the workshop ___ these lanterns are made.", "answers": ["where", "in which"], "explain": "Đèn lồng được làm **ở xưởng đó** → **where** (= *in which*)."},
+      {"type": "error", "parts": ["The museum", "which we visited it", "yesterday", "has a room of royal costumes."], "answer": 1, "fix": "which we visited", "explain": "**which** đã thay cho *the museum* nên thừa *it* → which we visited."},
+      {"type": "error", "parts": ["The king", "who tomb you can see", "over there", "ruled for thirty years."], "answer": 1, "fix": "whose tomb you can see", "explain": "Lăng mộ **của** vị vua, sau chỗ này là danh từ *tomb* → **whose** tomb."},
+      {"type": "order", "words": ["where", "this", "born", "the", "is", "poet", "house", "was", "the"], "answers": ["This is the house where the poet was born."], "explain": "Câu chính *This is the house* + **where** + câu đủ chủ ngữ và động từ *the poet was born*."}
+    ]
+  },
+  "reading": {
+    "title": "A morning with Mr Lam's group",
+    "text": "Mr Lam holds up a small green flag. It is ten past seven, and twenty-two visitors are standing at the meeting point beside the south gate of the old citadel. He does a quick headcount, checks that everybody has water, and begins.\n\n'Good morning. The wall which you can see behind me is almost two hundred years old,' he says. He does not say much more than that. In his first year as a tour guide, he learned long lists of dates and repeated all of them. People looked at their phones. Now he gives them one number and one story at each stop.\n\nThe story at the south gate is about a cook whose soup saved his life. The king wanted to send him away for being late, but changed his mind after dinner. Nobody can prove that it is true, and Mr Lam always says so. Visitors laugh, and they remember the gate.\n\nHe also plans the route with care. The courtyard, which has no trees, is very hot by ten o'clock, so the group goes there first. The small museum, where there is air conditioning, comes last. On the way they pass a pagoda. The dress code there is simple: shoulders and knees must be covered. Mr Lam mentioned it in a message the evening before, but he still carries four light scarves in his bag.\n\nThe most difficult moment is usually the souvenir shop. Five minutes easily become twenty. His answer is to tell people exactly when the bus leaves and to stand outside, where everyone can see the green flag.\n\nAt half past eleven he counts again. Twenty-two. A visitor who has said nothing all morning comes up to him and asks, 'What kind of soup was it?'",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["The history of a royal family.", "Rules for visiting a pagoda.", "How an experienced guide runs a tour.", "Why visitors dislike museums."], "answer": 2, "tag": "gist", "explain": "Cả bài tả cách Mr Lam dẫn đoàn: đếm khách, kể chuyện, sắp xếp lộ trình, xử lý lúc mua sắm. Chùa và bảo tàng chỉ là các điểm dừng."},
+      {"type": "mcq", "q": "What has Mr Lam changed since his first year?", "options": ["He gives fewer facts and tells stories.", "He takes smaller groups.", "He starts the tour later in the day.", "He no longer visits the citadel."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: trước đây anh học thuộc và đọc lại *long lists of dates*, còn giờ *he gives them one number and one story at each stop*."},
+      {"type": "mcq", "q": "What does Mr Lam tell visitors about the story of the cook?", "options": ["It is written in the museum.", "He invented it himself.", "It happened two hundred years ago.", "It may not be true."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: *Nobody can prove that it is true, and Mr Lam always says so*."},
+      {"type": "mcq", "q": "Why does the group go to the courtyard first?", "options": ["It closes at ten o'clock.", "It gets too hot later in the morning.", "It is next to the souvenir shop.", "It is free before eight o'clock."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: *The courtyard, which has no trees, is very hot by ten o'clock, so the group goes there first*."},
+      {"type": "mcq", "q": "Why does Mr Lam probably carry four scarves?", "options": ["He sells them as souvenirs.", "He uses them as flags.", "The museum is cold.", "Some visitors forget about the dress code."], "answer": 3, "tag": "inference", "explain": "Chùa yêu cầu *shoulders and knees must be covered*. Anh đã nhắn trước nhưng vẫn mang khăn, nên có thể suy ra luôn có khách quên."}
+    ]
+  }
+}

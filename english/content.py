@@ -17,7 +17,7 @@ def _read(path):
 def courses():
     """Các chuyên ngành, mỗi ngành kèm danh sách bài đã xếp theo thứ tự."""
     result = []
-    for folder in sorted(p for p in ROOT.iterdir() if (p / 'course.json').exists()):
+    for folder in (p for p in ROOT.iterdir() if (p / 'course.json').exists()):
         course = _read(folder / 'course.json')
         units = sorted((_read(p) for p in (folder / 'units').glob('*.json')), key=lambda u: u['order'])
         for unit in units:
@@ -36,7 +36,7 @@ def courses():
         course['units'] = tuple(units)
         course['word_count'] = sum(len(u['words']) for u in units)
         result.append(course)
-    return tuple(result)
+    return tuple(sorted(result, key=lambda c: c['order']))
 
 
 def course(course_id):

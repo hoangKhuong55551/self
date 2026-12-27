@@ -1,0 +1,84 @@
+{
+  "id": "engineering-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Electricity and Electronics",
+  "title_vi": "Điện và điện tử",
+  "summary": "Từ ổ điện 220 volt đến bảng mạch nhỏ trong củ sạc điện thoại. Bài này học thuật ngữ điện, điện tử cơ bản và cách đọc, viết số đo, đơn vị, công thức bằng tiếng Anh.",
+  "words": [
+    {"w": "voltage", "pos": "n", "ipa": "/ˈvəʊltɪdʒ/", "vi": "điện áp, hiệu điện thế", "ex": "Check the voltage before you connect the machine.", "ex_vi": "Hãy kiểm tra điện áp trước khi đấu nối máy."},
+    {"w": "current", "pos": "n", "ipa": "/ˈkʌrənt/", "vi": "dòng điện; cường độ dòng điện", "ex": "A current of 10 amps flows through the heater.", "ex_vi": "Dòng điện 10 ampe chạy qua máy sưởi."},
+    {"w": "resistance", "pos": "n", "ipa": "/rɪˈzɪstəns/", "vi": "điện trở (đại lượng)", "ex": "A long thin wire has a higher resistance than a short thick one.", "ex_vi": "Dây dài và mảnh có điện trở lớn hơn dây ngắn và to."},
+    {"w": "resistor", "pos": "n", "ipa": "/rɪˈzɪstə/", "vi": "điện trở (linh kiện)", "ex": "A resistor protects the small lamp from too much current.", "ex_vi": "Một điện trở bảo vệ chiếc đèn nhỏ khỏi dòng điện quá lớn."},
+    {"w": "capacitor", "pos": "n", "ipa": "/kəˈpæsɪtə/", "vi": "tụ điện", "ex": "The capacitor stores a small amount of electrical energy.", "ex_vi": "Tụ điện tích trữ một lượng nhỏ năng lượng điện."},
+    {"w": "diode", "pos": "n", "ipa": "/ˈdaɪəʊd/", "vi": "đi-ốt", "ex": "A diode lets electricity flow in only one direction.", "ex_vi": "Đi-ốt chỉ cho dòng điện chạy theo một chiều."},
+    {"w": "transistor", "pos": "n", "ipa": "/trænˈzɪstə/", "vi": "tranzito, bóng bán dẫn", "ex": "In this circuit the transistor works as a very fast switch.", "ex_vi": "Trong mạch này, tranzito hoạt động như một công tắc rất nhanh."},
+    {"w": "semiconductor", "pos": "n", "ipa": "/ˌsemikənˈdʌktə/", "vi": "chất bán dẫn", "ex": "Silicon is the most widely used semiconductor in electronics.", "ex_vi": "Silic là chất bán dẫn được dùng rộng rãi nhất trong ngành điện tử."},
+    {"w": "conductor", "pos": "n", "ipa": "/kənˈdʌktə/", "vi": "vật dẫn điện, chất dẫn điện", "ex": "Copper is a good conductor, so it is used in most cables.", "ex_vi": "Đồng là chất dẫn điện tốt nên được dùng trong hầu hết dây cáp."},
+    {"w": "insulator", "pos": "n", "ipa": "/ˈɪnsjuleɪtə/", "vi": "chất cách điện, vật cách điện", "ex": "Rubber is an insulator, so it is safe to use around wires.", "ex_vi": "Cao su là chất cách điện nên bọc quanh dây điện rất an toàn."},
+    {"w": "direct current", "pos": "n", "ipa": "/dəˌrekt ˈkʌrənt/", "vi": "dòng điện một chiều (DC)", "ex": "Batteries supply direct current.", "ex_vi": "Pin và ắc quy cung cấp dòng điện một chiều."},
+    {"w": "alternating current", "pos": "n", "ipa": "/ˌɔːltəneɪtɪŋ ˈkʌrənt/", "vi": "dòng điện xoay chiều (AC)", "ex": "The sockets in our homes supply alternating current.", "ex_vi": "Ổ điện trong nhà chúng ta cung cấp dòng điện xoay chiều."},
+    {"w": "frequency", "pos": "n", "ipa": "/ˈfriːkwənsi/", "vi": "tần số", "ex": "The mains supply in Vietnam has a frequency of 50 hertz.", "ex_vi": "Điện lưới ở Việt Nam có tần số 50 héc."},
+    {"w": "transformer", "pos": "n", "ipa": "/trænsˈfɔːmə/", "vi": "máy biến áp", "ex": "The transformer at the end of the street reduces the voltage for our homes.", "ex_vi": "Máy biến áp ở cuối phố hạ điện áp xuống mức dùng cho các hộ gia đình."},
+    {"w": "circuit breaker", "pos": "n", "ipa": "/ˈsɜːkɪt breɪkə/", "vi": "cầu dao tự động, aptomat", "ex": "The circuit breaker cuts off the power when the current is too high.", "ex_vi": "Aptomat ngắt điện khi dòng điện quá lớn."},
+    {"w": "short circuit", "pos": "n", "ipa": "/ˌʃɔːt ˈsɜːkɪt/", "vi": "sự ngắn mạch, chập điện", "ex": "Water inside the plug caused a short circuit.", "ex_vi": "Nước lọt vào phích cắm đã gây chập điện."},
+    {"w": "printed circuit board", "pos": "n", "ipa": "/ˌprɪntɪd ˈsɜːkɪt bɔːd/", "vi": "bảng mạch in (PCB)", "ex": "All the components are soldered onto a printed circuit board.", "ex_vi": "Tất cả linh kiện được hàn lên một bảng mạch in."},
+    {"w": "multimeter", "pos": "n", "ipa": "/ˈmʌltimiːtə/", "vi": "đồng hồ vạn năng", "ex": "The electrician tested the socket with a multimeter.", "ex_vi": "Thợ điện kiểm tra ổ cắm bằng đồng hồ vạn năng."}
+  ],
+  "focus": {
+    "title": "Số đo, đơn vị và công thức",
+    "summary": "Tài liệu kỹ thuật đầy số đo. Phần này học cách ghép số với đơn vị (a 12-volt battery), nói giá trị và tốc độ (a current of 2 amps, at a rate of) và đọc công thức (is proportional to, times).",
+    "sections": [
+      {"heading": "Số + đơn vị đứng trước danh từ", "body": [
+        {"t": "formula", "text": "a / an + số-đơn vị (số ít) + danh từ"},
+        {"t": "p", "text": "Khi số đo đứng **trước danh từ** như một tính từ, đơn vị ở **số ít** và nối với số bằng dấu gạch nối. Khi số đo đứng sau động từ thì đơn vị có số nhiều bình thường."},
+        {"t": "example", "en": "a **12-volt** battery · a **two-metre** cable · a **60-watt** lamp", "vi": "ắc quy 12 volt · dây cáp dài hai mét · bóng đèn 60 oát"},
+        {"t": "example", "en": "The cable is **two metres** long.", "vi": "Dây cáp dài hai mét."},
+        {"t": "warn", "text": "Sai: *a 12-volts battery*. Đúng: a **12-volt** battery. Nếu viết bằng ký hiệu thì để cách, không gạch nối: *a 12 V battery*."}
+      ]},
+      {"heading": "Nói giá trị và tốc độ", "body": [
+        {"t": "table", "head": ["Mẫu", "Ví dụ", "Nghĩa"], "rows": [
+          ["a + đại lượng + of + số đo", "a current **of** 2 amps", "dòng điện 2 ampe"],
+          ["at a rate of + số đo", "**at a rate of** 5 litres per minute", "với tốc độ 5 lít mỗi phút"],
+          ["at + số đo", "The motor runs **at** 230 volts.", "động cơ chạy ở điện áp 230 volt"],
+          ["số lần + as ... as", "**three times as** long **as**", "dài gấp ba lần"]
+        ]},
+        {"t": "tip", "text": "**Per** đọc cho dấu gạch chéo trong đơn vị: *m/s* là *metres per second*, *km/h* là *kilometres per hour*. Gấp đôi nói là **twice as ... as**."}
+      ]},
+      {"heading": "Đọc công thức và quan hệ tỉ lệ", "body": [
+        {"t": "table", "head": ["Ký hiệu", "Cách đọc"], "rows": [
+          ["V = I × R", "Voltage **equals** current **times** resistance."],
+          ["I = V / R", "Current is voltage **divided by** resistance."],
+          ["P = V × I", "Power **is equal to** voltage **multiplied by** current."],
+          ["I²", "I **squared**"]
+        ]},
+        {"t": "example", "en": "Current **is directly proportional to** voltage if the resistance stays the same.", "vi": "Cường độ dòng điện tỉ lệ thuận với điện áp nếu điện trở không đổi."},
+        {"t": "example", "en": "At a fixed voltage, current **is inversely proportional to** resistance.", "vi": "Ở điện áp cố định, cường độ dòng điện tỉ lệ nghịch với điện trở."},
+        {"t": "warn", "text": "Tiếng Việt nói *tỉ lệ với, bằng với* nên dễ dùng nhầm **with**. Tiếng Anh dùng **to**: proportional **to**, equal **to**."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The smoke alarm is powered by a ___ battery.", "options": ["nine-volts", "nine-volt", "nine volts'", "nine of volt"], "answer": 1, "explain": "Số đo đứng trước danh từ như một tính từ nên đơn vị ở số ít, có gạch nối → **nine-volt**."},
+      {"type": "mcq", "q": "The cooling pump moves water at a rate ___ 40 litres per minute.", "options": ["in", "by", "with", "of"], "answer": 3, "explain": "Cụm cố định **at a rate of** + số đo → **of**."},
+      {"type": "mcq", "q": "If the resistance does not change, the current is directly proportional ___ the voltage.", "options": ["to", "with", "of", "by"], "answer": 0, "explain": "Tỉ lệ thuận với là **directly proportional to**. *with* là lỗi dịch từng chữ từ tiếng Việt."},
+      {"type": "mcq", "q": "The old motor uses 900 watts and the new one uses 300 watts, so the old one uses ___ power as the new one.", "options": ["three times more", "as three times much", "three times as much", "three time as much"], "answer": 2, "explain": "900 gấp ba lần 300. Vì phía sau có **as the new one** nên dùng **three times as much** ... as. *three times more* phải đi với *than*."},
+      {"type": "fill", "q": "We need a ___ (ten / metre) extension lead to reach the far wall.", "answers": ["ten-metre", "10-metre", "ten-meter", "10-meter"], "explain": "Số đo đứng trước *extension lead* nên đơn vị ở số ít và có gạch nối → **ten-metre**."},
+      {"type": "fill", "q": "Voltage equals current times resistance. If a current of 2 amps flows through a 10-ohm resistor, the voltage across it is ___ volts.", "answers": ["20", "twenty"], "explain": "V = I × R = 2 × 10 = **20** volt."},
+      {"type": "fill", "q": "The resistance of a wire is inversely ___ (proportion) to its cross-sectional area.", "answers": ["proportional"], "explain": "Sau *is* cần tính từ: **inversely proportional to** nghĩa là tỉ lệ nghịch với. Dây càng to thì điện trở càng nhỏ."},
+      {"type": "error", "parts": ["The workshop", "uses a", "400-volts supply", "for its larger machines."], "answer": 2, "fix": "400-volt supply", "explain": "Số đo đứng trước danh từ *supply* nên đơn vị không thêm s → 400-volt supply."},
+      {"type": "error", "parts": ["Electrical power is equal", "with voltage", "multiplied", "by current."], "answer": 1, "fix": "to voltage", "explain": "Bằng là **equal to**, không dùng *with*."},
+      {"type": "order", "words": ["resistance", "this", "ohms", "a", "has", "50", "resistor", "of"], "answers": ["This resistor has a resistance of 50 ohms."], "explain": "Nêu giá trị: **a + đại lượng + of + số đo** → a resistance of 50 ohms."}
+    ]
+  },
+  "reading": {
+    "title": "Inside a phone charger",
+    "text": "A phone charger looks simple: a small plastic box with a plug on one side and a cable on the other. Open it, and you will find one of the cleverest circuits in your home. (Please do not open your own. Some parts can hold a dangerous voltage even after the charger is unplugged.)\n\nThe charger has two problems to solve. The socket on the wall supplies alternating current at about 220 volts, but the electronics in a phone need direct current at a much lower voltage. A basic charger has an output of 5 volts.\n\nThe work is done in several steps on a printed circuit board. First, four diodes turn the alternating current into direct current. The result is not smooth, so a capacitor stores energy and fills in the gaps. Next, a transistor switches the current on and off at a very high frequency, often more than 50,000 times per second. These fast pulses go into a tiny transformer, which reduces the voltage. Finally, another diode and another capacitor produce a steady supply for the phone.\n\nWhy is the switching so fast? The size of a transformer depends on frequency. At the 50 hertz of the mains supply, a transformer for the same job would be many times heavier. This is why chargers from the 1990s were large, warm and heavy, while modern ones fit in a pocket.\n\nThe numbers printed on the box are easy to understand. Power is equal to voltage times current, so a 5-volt charger that supplies a current of 2 amps has a power of 10 watts. A 20-watt charger can fill a battery faster, but only if the phone is designed to accept that much power. The phone, not the charger, decides how much current it takes.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main purpose of the text?", "options": ["To explain how a phone charger works.", "To advertise a new type of charger.", "To teach readers how to repair a charger.", "To compare different phone batteries."], "answer": 0, "tag": "gist", "explain": "Bài giải thích từng bước mạch trong củ sạc biến điện 220 volt xoay chiều thành điện một chiều cho điện thoại; tác giả còn khuyên không nên tự mở củ sạc."},
+      {"type": "mcq", "q": "Why does the writer tell readers not to open their own charger?", "options": ["The company will not replace it.", "The parts are too small to see.", "It can still be dangerous after it is unplugged.", "The plastic box cannot be closed again."], "answer": 2, "tag": "detail", "explain": "Đoạn 1: Some parts can hold a dangerous voltage even after the charger is unplugged."},
+      {"type": "mcq", "q": "What does the first capacitor do?", "options": ["It reduces the voltage to 5 volts.", "It switches the current on and off.", "It changes direct current into alternating current.", "It helps to make the direct current smoother."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: The result is not smooth, so a capacitor stores energy and fills in the gaps. Đóng ngắt dòng điện là việc của tranzito, hạ áp là việc của máy biến áp."},
+      {"type": "mcq", "q": "Why can modern chargers be so small?", "options": ["They use a lower mains voltage.", "They work at a very high frequency, so the transformer can be tiny.", "They do not need a transformer.", "They supply less power than older ones."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: The size of a transformer depends on frequency; ở tần số 50 héc, máy biến áp cho cùng công việc sẽ nặng hơn nhiều lần."},
+      {"type": "mcq", "q": "What will probably happen if a phone designed for 10 watts is connected to a 20-watt charger?", "options": ["The battery will explode.", "It will charge twice as fast.", "The charger will stop working.", "It will take no more than about 10 watts."], "answer": 3, "tag": "inference", "explain": "Đoạn cuối: The phone, not the charger, decides how much current it takes, nên điện thoại chỉ nhận mức công suất nó được thiết kế để nhận."}
+    ]
+  }
+}

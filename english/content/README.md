@@ -13,10 +13,17 @@ Information Technology* (Glendinning & McEwan). Sách chỉ dùng để chọn c
 từng bài: **nghĩa tiếng Việt, câu ví dụ, phần giải thích, bài đọc và câu hỏi đều là bản soạn mới**, không chép
 câu, đoạn văn hay bài tập của sách. File PDF của sách không đưa lên repo.
 
+## Các ngành khác
+
+`business`, `finance`, `medicine`, `engineering`, `construction`, `tourism`, `law`: mỗi ngành 4 bài nền tảng, tự chọn
+chủ đề, không đi theo giáo trình nào và cũng là bản soạn mới. Thêm bài thì sửa số bài trong `intro` của `course.json`.
+
 ## `course.json`
 
+`order` là thứ tự ngành trong danh sách; ngành đầu tiên là ngành gợi ý cho người chưa học ngành nào.
+
 ```json
-{"id": "it", "title": "English for Information Technology", "title_vi": "Tiếng Anh chuyên ngành CNTT",
+{"id": "it", "order": 1, "title": "English for Information Technology", "title_vi": "Tiếng Anh chuyên ngành CNTT",
  "short": "CNTT", "icon": "bi-cpu", "intro": "Một câu giới thiệu.", "book": "tuỳ chọn: giáo trình đi theo"}
 ```
 

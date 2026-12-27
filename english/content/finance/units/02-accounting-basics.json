@@ -1,0 +1,85 @@
+{
+  "id": "finance-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Accounting Basics",
+  "title_vi": "Kế toán căn bản",
+  "summary": "Tài sản, nợ phải trả, doanh thu, chi phí: bài này học những thuật ngữ cốt lõi để đọc một bộ báo cáo tài chính đơn giản, và cách dùng amount of, number of, much, many với danh từ đếm được và không đếm được.",
+  "words": [
+    {"w": "asset", "pos": "n", "ipa": "/ˈæset/", "vi": "tài sản", "ex": "The factory building is the company's most valuable asset.", "ex_vi": "Nhà xưởng là tài sản giá trị nhất của công ty."},
+    {"w": "liability", "pos": "n", "ipa": "/ˌlaɪəˈbɪləti/", "vi": "nợ phải trả", "ex": "A bank loan is a liability because it must be paid back.", "ex_vi": "Khoản vay ngân hàng là nợ phải trả vì phải hoàn lại."},
+    {"w": "equity", "pos": "n", "ipa": "/ˈekwəti/", "vi": "vốn chủ sở hữu", "ex": "The owners' equity grew because they left the profit in the business.", "ex_vi": "Vốn chủ sở hữu tăng vì các chủ sở hữu giữ lại lợi nhuận trong doanh nghiệp."},
+    {"w": "revenue", "pos": "n", "ipa": "/ˈrevənjuː/", "vi": "doanh thu", "ex": "Most of the hotel's revenue comes from summer visitors.", "ex_vi": "Phần lớn doanh thu của khách sạn đến từ khách du lịch mùa hè."},
+    {"w": "expense", "pos": "n", "ipa": "/ɪkˈspens/", "vi": "chi phí", "ex": "Rent is the shop's biggest monthly expense.", "ex_vi": "Tiền thuê mặt bằng là chi phí hằng tháng lớn nhất của cửa hàng."},
+    {"w": "profit", "pos": "n", "ipa": "/ˈprɒfɪt/", "vi": "lợi nhuận, lãi", "ex": "The café made a small profit in its second year.", "ex_vi": "Quán cà phê có lãi chút ít trong năm thứ hai."},
+    {"w": "invoice", "pos": "n", "ipa": "/ˈɪnvɔɪs/", "vi": "hoá đơn", "ex": "Please send the invoice to our accounts department.", "ex_vi": "Vui lòng gửi hoá đơn tới phòng kế toán của chúng tôi."},
+    {"w": "ledger", "pos": "n", "ipa": "/ˈledʒə/", "vi": "sổ cái", "ex": "Every sale is entered in the ledger on the same day.", "ex_vi": "Mọi khoản bán hàng đều được ghi vào sổ cái ngay trong ngày."},
+    {"w": "double-entry bookkeeping", "pos": "n", "ipa": "/ˌdʌbl ˌentri ˈbʊkkiːpɪŋ/", "vi": "ghi sổ kép, kế toán kép", "ex": "In double-entry bookkeeping, each transaction affects at least two accounts.", "ex_vi": "Trong ghi sổ kép, mỗi giao dịch ảnh hưởng đến ít nhất hai tài khoản."},
+    {"w": "debit", "pos": "n", "ipa": "/ˈdebɪt/", "vi": "bút toán ghi nợ, bên nợ", "ex": "A debit on the left must match a credit on the right.", "ex_vi": "Một bút toán ghi nợ ở bên trái phải khớp với một bút toán ghi có ở bên phải."},
+    {"w": "credit", "pos": "n", "ipa": "/ˈkredɪt/", "vi": "bút toán ghi có, bên có", "ex": "The trainee entered the sale as a credit in the revenue account.", "ex_vi": "Bạn thực tập ghi khoản bán hàng vào bên có của tài khoản doanh thu."},
+    {"w": "balance sheet", "pos": "n", "ipa": "/ˈbæləns ʃiːt/", "vi": "bảng cân đối kế toán", "ex": "The balance sheet shows what the company owns and owes on one date.", "ex_vi": "Bảng cân đối kế toán cho biết công ty có gì và nợ gì tại một thời điểm."},
+    {"w": "income statement", "pos": "n", "ipa": "/ˈɪnkʌm ˌsteɪtmənt/", "vi": "báo cáo kết quả hoạt động kinh doanh", "ex": "According to the income statement, sales rose but costs rose faster.", "ex_vi": "Theo báo cáo kết quả hoạt động kinh doanh, doanh số tăng nhưng chi phí còn tăng nhanh hơn."},
+    {"w": "cash flow", "pos": "n", "ipa": "/ˈkæʃ fləʊ/", "vi": "dòng tiền", "ex": "Late payments from customers can seriously damage your cash flow.", "ex_vi": "Khách hàng trả chậm có thể ảnh hưởng nghiêm trọng đến dòng tiền của bạn."},
+    {"w": "depreciation", "pos": "n", "ipa": "/dɪˌpriːʃiˈeɪʃn/", "vi": "khấu hao", "ex": "The depreciation on the delivery van is forty million dong a year.", "ex_vi": "Khấu hao xe tải giao hàng là bốn mươi triệu đồng mỗi năm."},
+    {"w": "accounts receivable", "pos": "n", "ipa": "/əˌkaʊnts rɪˈsiːvəbl/", "vi": "các khoản phải thu", "ex": "The accounts receivable include two large bills that customers have not paid.", "ex_vi": "Các khoản phải thu gồm hai hoá đơn lớn mà khách hàng chưa thanh toán."},
+    {"w": "accounts payable", "pos": "n", "ipa": "/əˌkaʊnts ˈpeɪəbl/", "vi": "các khoản phải trả", "ex": "Money that we owe our suppliers is recorded under accounts payable.", "ex_vi": "Số tiền chúng ta nợ nhà cung cấp được ghi vào các khoản phải trả."},
+    {"w": "audit", "pos": "n", "ipa": "/ˈɔːdɪt/", "vi": "cuộc kiểm toán", "ex": "The annual audit found no serious mistakes in the accounts.", "ex_vi": "Cuộc kiểm toán hằng năm không phát hiện sai sót nghiêm trọng nào trong sổ sách."}
+  ],
+  "focus": {
+    "title": "Danh từ đếm được, không đếm được và lượng từ",
+    "summary": "Kế toán nói về số lượng cả ngày: bao nhiêu hoá đơn, bao nhiêu tiền. Danh từ đếm được đi với many, few, number of; danh từ không đếm được đi với much, little, amount of.",
+    "sections": [
+      {"heading": "Phân biệt hai loại danh từ", "body": [
+        {"t": "p", "text": "**Danh từ đếm được** có số ít, số nhiều và đứng được sau con số: *one invoice, two invoices*. **Danh từ không đếm được** không có dạng số nhiều, không đi với *a/an* và luôn dùng động từ số ít."},
+        {"t": "table", "head": ["Đếm được", "Không đếm được"], "rows": [
+          ["invoice, receipt, payment", "money, cash, income"],
+          ["machine, computer, desk", "equipment, machinery, furniture"],
+          ["report, document, fact", "information, evidence, advice"],
+          ["employee, customer, job", "work, help, experience"]
+        ]},
+        {"t": "example", "en": "The **equipment** in the workshop **is** ten years old.", "vi": "Thiết bị trong xưởng đã mười năm tuổi.", "note": "equipment không đếm được → is"},
+        {"t": "tip", "text": "Muốn đếm danh từ không đếm được, hãy thêm một danh từ chỉ đơn vị: **a piece of** advice, two **pieces of** equipment, a **sum of** money."}
+      ]},
+      {"heading": "Lượng từ đi với từng loại", "body": [
+        {"t": "table", "head": ["Ý nghĩa", "Đếm được (số nhiều)", "Không đếm được"], "rows": [
+          ["hỏi bao nhiêu", "**how many** invoices", "**how much** money"],
+          ["số lượng, lượng", "the **number of** payments", "the **amount of** cash"],
+          ["không nhiều", "**not many** customers", "**not much** profit"],
+          ["rất ít (gần như không đủ)", "**few** receipts", "**little** time"],
+          ["một ít (có, dù không nhiều)", "**a few** receipts", "**a little** time"],
+          ["ít hơn", "**fewer** errors", "**less** paper"]
+        ]},
+        {"t": "p", "text": "**Some, any, a lot of, enough** dùng được với cả hai loại. Trong câu khẳng định thông thường, *a lot of* tự nhiên hơn *much*."},
+        {"t": "example", "en": "We have **a lot of** cash in the bank but **not many** new orders.", "vi": "Chúng ta có nhiều tiền mặt trong ngân hàng nhưng không có nhiều đơn hàng mới."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Không thêm *-s* vào danh từ không đếm được. Sai: *informations, equipments, advices.* Đúng: **information, equipment, advice**."},
+        {"t": "warn", "text": "Đừng dùng *amount of* với danh từ đếm được. Sai: *a large amount of invoices*. Đúng: a large **number of** invoices."},
+        {"t": "list", "items": ["**The number of** + danh từ số nhiều + động từ **số ít**: The number of invoices **is** rising.", "**A number of** (một số, nhiều) + danh từ số nhiều + động từ **số nhiều**: A number of invoices **are** missing."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The auditors did not find ___ evidence of fraud.", "options": ["many", "much", "a few", "several"], "answer": 1, "explain": "*Evidence* không đếm được → **much**. Ba từ còn lại chỉ đi với danh từ đếm được số nhiều."},
+      {"type": "mcq", "q": "The ___ of invoices waiting for approval has dropped from 40 to 12.", "options": ["amount", "much", "many", "number"], "answer": 3, "explain": "*Invoices* đếm được → the **number** of invoices, động từ số ít *has*. *amount* đi với danh từ không đếm được như *money*."},
+      {"type": "mcq", "q": "The company bought ___ for its new workshop last year.", "options": ["an equipment", "many equipments", "some equipment", "few equipment"], "answer": 2, "explain": "*Equipment* không đếm được: không có *an*, không thêm *-s*, không đi với *few* → **some equipment**."},
+      {"type": "mcq", "q": "There is very ___ cash in the till, so we cannot give customers any change.", "options": ["little", "few", "many", "a few"], "answer": 0, "explain": "*Cash* không đếm được và ý câu là gần như không đủ → **little**. *few, many, a few* đi với danh từ đếm được."},
+      {"type": "fill", "q": "How ___ (much / many) receipts did the sales team hand in last week?", "answers": ["many"], "explain": "*Receipts* là danh từ đếm được số nhiều → how **many**."},
+      {"type": "fill", "q": "The total ___ (amount / number) of money owed to suppliers is ninety million dong.", "answers": ["amount"], "explain": "*Money* không đếm được → the total **amount** of money."},
+      {"type": "fill", "q": "The number of late payments ___ (have) fallen since January.", "answers": ["has"], "explain": "Chủ ngữ là **the number of** + danh từ số nhiều nên động từ chia số ít → **has** fallen."},
+      {"type": "error", "parts": ["Our accountant gave us", "some useful advices", "about", "the tax return."], "answer": 1, "fix": "some useful advice", "explain": "*Advice* không đếm được nên không có dạng *advices* → some useful **advice**."},
+      {"type": "error", "parts": ["A large amount of", "documents", "were missing", "from the audit file."], "answer": 0, "fix": "A large number of", "explain": "*Documents* đếm được số nhiều → A large **number of** documents; động từ *were* đã đúng."},
+      {"type": "order", "words": ["much", "account", "is", "money", "the", "there", "in", "not"], "answers": ["There is not much money in the account."], "explain": "Cấu trúc **There is not much** + danh từ không đếm được (*money*) + cụm chỉ nơi chốn *in the account*."}
+    ]
+  },
+  "reading": {
+    "title": "Where did the profit go?",
+    "text": "Ms Hanh opened a small bakery called Golden Crust last January. She put in 20 million dong of her own savings, borrowed 130 million from a bank, and spent all of it on ovens and other equipment. Twelve months later, her accountant, Mr Duy, sat down with her to look at the first set of accounts.\n\nThey began with the income statement. Revenue for the year was 900 million dong, and total expenses, including wages, rent, flour and interest, were 840 million. That left a profit of 60 million before tax. Ms Hanh was pleased but puzzled. \"If I made 60 million,\" she asked, \"why is there only 30 million in the bank?\"\n\nMr Duy explained that profit and cash are not the same thing. During the year she had repaid 70 million of the loan. That money left her account, but repaying a loan is not an expense, so it does not reduce profit. On the other hand, the expenses included 30 million of depreciation. The equipment had cost 150 million and should last five years, so one fifth of the cost was recorded in the first year, although all the cash had already been paid in January.\n\nThen he showed her the balance sheet. The bakery's assets were the equipment, now worth 120 million, the 30 million in cash, and 10 million that two cafés still owed her. Its liabilities were the remaining 60 million of the loan and 20 million in unpaid bills from suppliers. The difference, 80 million, was her equity: the 20 million she had put in and the 60 million of profit.\n\n\"So the business is healthy,\" said Ms Hanh. \"Yes,\" said Mr Duy, \"but watch your cash flow. A small number of late payments can cause a great deal of trouble.\"",
+    "questions": [
+      {"type": "mcq", "q": "What does Ms Hanh learn from the meeting?", "options": ["Her bakery lost money in its first year.", "A business's profit can be different from the cash it has.", "Her accountant made a mistake in the accounts.", "She should borrow more money from the bank."], "answer": 1, "tag": "gist", "explain": "Cả buổi trao đổi trả lời câu hỏi vì sao lãi 60 triệu mà chỉ có 30 triệu trong ngân hàng; Mr Duy giải thích rằng profit and cash are not the same thing."},
+      {"type": "mcq", "q": "Why did repaying the loan not reduce the profit?", "options": ["Because the bank paid the interest.", "Because the money came from her own savings.", "Because the loan was repaid after the end of the year.", "Because repaying a loan is not an expense."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: repaying a loan is not an expense, so it does not reduce profit. Tiền trả gốc làm giảm tiền mặt và giảm nợ, không đi qua báo cáo kết quả kinh doanh."},
+      {"type": "mcq", "q": "How was the 30 million dong of depreciation calculated?", "options": ["The cost of the equipment was divided by five years.", "The loan was divided by the number of months.", "The profit was divided by two.", "The equipment was sold for a lower price."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: The equipment had cost 150 million and should last five years, so one fifth of the cost was recorded in the first year; 150 chia 5 bằng 30."},
+      {"type": "mcq", "q": "Which item is part of the bakery's accounts receivable?", "options": ["The 20 million in bills from suppliers.", "The remaining 60 million of the loan.", "The 10 million that two cafés still owe.", "The 30 million in the bank."], "answer": 2, "tag": "vocabulary", "explain": "*Accounts receivable* là tiền khách hàng còn nợ doanh nghiệp, ứng với 10 million that two cafés still owed her. Hoá đơn chưa trả cho nhà cung cấp là khoản phải trả."},
+      {"type": "mcq", "q": "What might cause a problem for the bakery next year?", "options": ["Customers who do not pay on time.", "Having too much equity.", "Paying back the loan too slowly.", "Recording depreciation on the ovens."], "answer": 0, "tag": "inference", "explain": "Lời dặn cuối bài: watch your cash flow. A small number of late payments can cause a great deal of trouble, tức là khách trả chậm có thể khiến tiệm thiếu tiền mặt."}
+    ]
+  }
+}

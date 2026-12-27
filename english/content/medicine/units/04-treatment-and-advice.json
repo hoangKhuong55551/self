@@ -1,0 +1,79 @@
+{
+  "id": "medicine-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "Treatment and Advice",
+  "title_vi": "Điều trị và dặn dò người bệnh",
+  "summary": "Điều trị chỉ hiệu quả khi người bệnh hiểu mình cần làm gì sau khi về nhà. Bài này học từ vựng về thuốc, vết thương, hồi phục và cách dặn dò bằng should, had better, câu mệnh lệnh, avoid + V-ing. Các ví dụ chỉ để học ngôn ngữ, không thay cho chỉ định của bác sĩ.",
+  "words": [
+    {"w": "treatment", "pos": "n", "ipa": "/ˈtriːtmənt/", "vi": "điều trị, phương pháp điều trị", "ex": "The treatment worked well, and she went back to school.", "ex_vi": "Việc điều trị có kết quả tốt và cô bé đã đi học trở lại."},
+    {"w": "prescription", "pos": "n", "ipa": "/prɪˈskrɪpʃn/", "vi": "đơn thuốc", "ex": "You can't buy this medicine without a prescription.", "ex_vi": "Bạn không thể mua thuốc này nếu không có đơn thuốc."},
+    {"w": "tablet", "pos": "n", "ipa": "/ˈtæblət/", "vi": "viên thuốc nén", "ex": "Swallow the tablet with a glass of water.", "ex_vi": "Hãy nuốt viên thuốc với một cốc nước."},
+    {"w": "dose", "pos": "n", "ipa": "/dəʊs/", "vi": "liều thuốc", "ex": "Never change the dose without talking to your doctor.", "ex_vi": "Đừng bao giờ tự thay đổi liều khi chưa trao đổi với bác sĩ."},
+    {"w": "antibiotic", "pos": "n", "ipa": "/ˌæntibaɪˈɒtɪk/", "vi": "thuốc kháng sinh", "ex": "An antibiotic does not work against a cold.", "ex_vi": "Thuốc kháng sinh không có tác dụng với cảm lạnh."},
+    {"w": "painkiller", "pos": "n", "ipa": "/ˈpeɪnkɪlə/", "vi": "thuốc giảm đau", "ex": "The nurse asked if he needed a painkiller after the operation.", "ex_vi": "Điều dưỡng hỏi anh ấy có cần thuốc giảm đau sau ca mổ không."},
+    {"w": "side effect", "pos": "n", "ipa": "/ˈsaɪd ɪˌfekt/", "vi": "tác dụng phụ", "ex": "Feeling sleepy is a common side effect of this medicine.", "ex_vi": "Buồn ngủ là tác dụng phụ thường gặp của thuốc này."},
+    {"w": "injection", "pos": "n", "ipa": "/ɪnˈdʒekʃn/", "vi": "mũi tiêm, việc tiêm", "ex": "The little boy closed his eyes during the injection.", "ex_vi": "Cậu bé nhắm mắt lại trong lúc tiêm."},
+    {"w": "surgery", "pos": "n", "ipa": "/ˈsɜːdʒəri/", "vi": "phẫu thuật", "ex": "My uncle had surgery on his shoulder last month.", "ex_vi": "Tháng trước chú tôi phẫu thuật vai."},
+    {"w": "wound", "pos": "n", "ipa": "/wuːnd/", "vi": "vết thương, vết mổ", "ex": "Wash your hands before you touch the wound.", "ex_vi": "Hãy rửa tay trước khi chạm vào vết thương."},
+    {"w": "dressing", "pos": "n", "ipa": "/ˈdresɪŋ/", "vi": "băng gạc che vết thương", "ex": "The nurse put a clean dressing on the cut.", "ex_vi": "Điều dưỡng đắp băng gạc sạch lên vết cắt."},
+    {"w": "stitch", "pos": "n", "ipa": "/stɪtʃ/", "vi": "mũi khâu", "ex": "The cut on her chin needed five stitches.", "ex_vi": "Vết rách ở cằm cô ấy phải khâu năm mũi."},
+    {"w": "bandage", "pos": "n", "ipa": "/ˈbændɪdʒ/", "vi": "băng cuộn, băng quấn", "ex": "The bandage around his knee was too tight.", "ex_vi": "Băng quấn quanh đầu gối anh ấy chặt quá."},
+    {"w": "crutch", "pos": "n", "ipa": "/krʌtʃ/", "vi": "nạng", "ex": "He walked on crutches for six weeks after the accident.", "ex_vi": "Anh ấy phải đi nạng sáu tuần sau tai nạn."},
+    {"w": "recovery", "pos": "n", "ipa": "/rɪˈkʌvəri/", "vi": "sự hồi phục", "ex": "Good sleep is important for your recovery.", "ex_vi": "Ngủ đủ giấc rất quan trọng cho sự hồi phục của bạn."},
+    {"w": "complication", "pos": "n", "ipa": "/ˌkɒmplɪˈkeɪʃn/", "vi": "biến chứng", "ex": "The operation went well, without a single complication.", "ex_vi": "Ca mổ diễn ra tốt đẹp, không có biến chứng nào."},
+    {"w": "follow-up", "pos": "n", "ipa": "/ˈfɒləʊ ʌp/", "vi": "việc theo dõi, tái khám sau điều trị", "ex": "Please come back for a follow-up in two weeks.", "ex_vi": "Mời bạn quay lại tái khám sau hai tuần."},
+    {"w": "leaflet", "pos": "n", "ipa": "/ˈliːflət/", "vi": "tờ hướng dẫn (sử dụng thuốc)", "ex": "Read the leaflet in the box before you take the medicine.", "ex_vi": "Hãy đọc tờ hướng dẫn trong hộp trước khi dùng thuốc."}
+  ],
+  "focus": {
+    "title": "Dặn dò và lời khuyên",
+    "summary": "Should cho lời khuyên chung, had better khi không làm theo sẽ có hậu quả, mệnh lệnh cho chỉ dẫn ngắn gọn và avoid + V-ing cho điều cần tránh.",
+    "sections": [
+      {"heading": "Should và had better", "body": [
+        {"t": "formula", "text": "S + should (not) + V   ·   S + had better (not) + V"},
+        {"t": "p", "text": "**Should** nêu điều nên làm. **Had better** (viết tắt *'d better*) mạnh hơn: khuyên cho một tình huống cụ thể và ngầm ý nếu không làm sẽ có chuyện không hay."},
+        {"t": "example", "en": "You **should drink** plenty of water in hot weather.", "vi": "Trời nóng bạn nên uống nhiều nước."},
+        {"t": "example", "en": "That wound looks infected. You**'d better see** a doctor today.", "vi": "Vết thương trông có vẻ nhiễm trùng. Bạn nên đi khám ngay hôm nay."},
+        {"t": "warn", "text": "Phủ định của *had better* là **had better not + V**, *not* đứng sau *better*. Sai: *You hadn't better drive.* Đúng: You **had better not drive**."}
+      ]},
+      {"heading": "Câu mệnh lệnh", "body": [
+        {"t": "formula", "text": "V ...!   ·   Don't + V ...!   ·   Always / Never + V ..."},
+        {"t": "p", "text": "Chỉ dẫn trên tờ hướng dẫn hoặc lời dặn từng bước thường dùng câu mệnh lệnh vì ngắn và rõ. Khi nói trực tiếp, thêm **please** hoặc nêu lý do để nhẹ nhàng hơn."},
+        {"t": "example", "en": "**Keep** the dressing dry. **Don't remove** it yourself.", "vi": "Giữ băng gạc khô. Đừng tự tháo ra."},
+        {"t": "example", "en": "Please **call** us if you have any questions.", "vi": "Nếu có thắc mắc, vui lòng gọi cho chúng tôi."}
+      ]},
+      {"heading": "Avoid và các mẫu hay đi kèm", "body": [
+        {"t": "table", "head": ["Mẫu", "Nghĩa", "Ví dụ"], "rows": [
+          ["avoid + V-ing / danh từ", "tránh", "**Avoid lifting** heavy bags."],
+          ["try to + V", "cố gắng", "**Try to rest** in the afternoon."],
+          ["make sure (that) + mệnh đề", "nhớ, bảo đảm", "**Make sure** you finish the course of treatment."],
+          ["if + hiện tại đơn, mệnh lệnh", "nếu... thì hãy", "**If** the pain **gets** worse, **call** us."]
+        ]},
+        {"t": "tip", "text": "Sau **avoid** không bao giờ dùng *to + V*. Có thể thay bằng **try not to + V**: *Avoid standing for long* = *Try not to stand for long*."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "This medicine can make you sleepy. You ___ drive after taking it.", "options": ["hadn't better", "had better not to", "had better not", "had not better to"], "answer": 2, "explain": "Phủ định đúng là **had better not + V nguyên mẫu**: *not* đứng sau *better* và không có *to* trước *drive*."},
+      {"type": "mcq", "q": "Avoid ___ heavy boxes until the wound has healed.", "options": ["lifting", "to lift", "lift", "lifted"], "answer": 0, "explain": "Sau **avoid** động từ ở dạng V-ing → **lifting**."},
+      {"type": "mcq", "q": "___ the treatment early just because you feel better. Talk to your doctor first.", "options": ["Not stop", "Don't stop", "No stopping of", "Doesn't stop"], "answer": 1, "explain": "Câu mệnh lệnh phủ định bắt đầu bằng **Don't + V nguyên mẫu**, dùng cho mọi người nghe nên không có *doesn't*."},
+      {"type": "mcq", "q": "You ___ the leaflet carefully before you open the box.", "options": ["should to read", "should reading", "should reads", "should read"], "answer": 3, "explain": "Sau **should** là động từ nguyên mẫu, không *to*, không thêm -s hay -ing → **should read**."},
+      {"type": "fill", "q": "Use your crutches and avoid ___ (put) weight on the injured foot.", "answers": ["putting"], "explain": "**avoid + V-ing**; *put* gấp đôi phụ âm cuối → **putting**."},
+      {"type": "fill", "q": "The cut is very deep. You'd better ___ (go) to the emergency department now.", "answers": ["go"], "explain": "*You'd better* = you had better, theo sau là động từ nguyên mẫu không *to* → **go**."},
+      {"type": "fill", "q": "Patients ___ (should / not / share) their medicines with other people.", "answers": ["should not share", "shouldn't share"], "explain": "Khuyên không nên làm: **should not + V nguyên mẫu** → should not share."},
+      {"type": "error", "parts": ["Keep the bandage clean", "and avoid to get", "it wet", "when you have a shower."], "answer": 1, "fix": "and avoid getting", "explain": "Sau **avoid** phải là V-ing → avoid getting it wet."},
+      {"type": "error", "parts": ["If you notice", "a side effect,", "you should to tell", "your doctor or pharmacist."], "answer": 2, "fix": "you should tell", "explain": "**Should** đi với động từ nguyên mẫu không *to* → you should tell."},
+      {"type": "order", "words": ["today", "a", "had", "doctor", "you", "see", "better"], "answers": ["You had better see a doctor today.", "Today you had better see a doctor."], "explain": "Lời khuyên mạnh: **S + had better + V nguyên mẫu** → You had better see a doctor, thêm *today* ở cuối hoặc đầu câu."}
+    ]
+  },
+  "reading": {
+    "title": "Going home with stitches",
+    "text": "Yesterday Ms Trâm cut her hand badly on a broken glass. A doctor at Greenhill Clinic cleaned the wound and closed it with six stitches. Before she left, a nurse called Phúc sat down with her for a few minutes and gave her a sheet of advice.\n\n\"The first two days are the most important,\" said Phúc. \"Keep the dressing clean and dry, and try to rest your hand. You should wear a plastic glove when you have a shower, and you had better ask someone else to do the washing-up this week.\" Ms Trâm laughed and said that her brother would not be happy.\n\nPhúc then explained which changes were normal. A little pain and some light swelling are common at first. \"But don't wait if the wound becomes more painful, red or hot, if you see yellow liquid, or if you have a fever,\" he said. \"These can be signs of infection. Call us or come back the same day.\"\n\nThe doctor had also given her a prescription. Phúc did not simply repeat the instructions on the box. He asked if she had any allergies or took other medicines, and he told her to speak to the pharmacist if anything was unclear. \"Please don't take tablets that were given to someone else,\" he added, \"even if their problem looks the same.\"\n\nFinally, Phúc asked Ms Trâm to repeat the main points in her own words. She was surprised, but he does this with every patient. People are often nervous in a clinic, he says, and they forget half of what they hear. When they explain the plan themselves, he can correct small mistakes at once.\n\nMs Trâm went home with the sheet, a telephone number and an appointment to have the stitches taken out. The sheet is now on her fridge, next to a new list of jobs for her brother.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How a broken glass is repaired.", "Why clinics are often too busy.", "How to put stitches in a wound.", "How a nurse gives clear advice to a patient."], "answer": 3, "tag": "gist", "explain": "Phần lớn bài kể Phúc dặn dò Ms Trâm trước khi về và cách anh kiểm tra xem cô đã hiểu chưa."},
+      {"type": "mcq", "q": "What should Ms Trâm do when she has a shower?", "options": ["Wear a plastic glove.", "Take off the dressing.", "Use very hot water.", "Ask the nurse to help."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: You should wear a plastic glove when you have a shower."},
+      {"type": "mcq", "q": "According to Phúc, what is normal at first?", "options": ["Yellow liquid from the wound.", "A fever.", "A little pain and some light swelling.", "A wound that becomes red and hot."], "answer": 2, "tag": "detail", "explain": "Đoạn 3: A little pain and some light swelling are common at first. Các dấu hiệu còn lại có thể là nhiễm trùng, cần gọi hoặc quay lại ngay."},
+      {"type": "mcq", "q": "Why does Phúc ask patients to repeat the main points?", "options": ["He has forgotten the instructions.", "He wants to check that they have understood.", "He is teaching them English.", "He needs to write a report."], "answer": 1, "tag": "inference", "explain": "Đoạn 5: When they explain the plan themselves, he can correct small mistakes at once, tức là anh kiểm tra xem họ đã hiểu đúng chưa."},
+      {"type": "mcq", "q": "What can we guess about Ms Trâm's brother?", "options": ["He is a nurse at the clinic.", "He broke the glass.", "He will do more housework for a while.", "He drove her to the clinic."], "answer": 2, "tag": "inference", "explain": "Phúc khuyên nhờ người khác rửa bát, và cuối bài có a new list of jobs for her brother, nên có thể đoán anh/em trai cô sẽ phải làm thêm việc nhà."}
+    ]
+  }
+}

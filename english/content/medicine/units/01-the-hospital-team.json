@@ -1,0 +1,80 @@
+{
+  "id": "medicine-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "The Hospital Team",
+  "title_vi": "Đội ngũ trong bệnh viện",
+  "summary": "Một người bệnh nằm viện được rất nhiều người chăm sóc, từ bác sĩ, điều dưỡng đến kỹ thuật viên và nhân viên vận chuyển. Bài này học tên các vị trí đó và cách mô tả công việc hằng ngày bằng hiện tại đơn, trạng từ tần suất, be responsible for và be in charge of.",
+  "words": [
+    {"w": "ward", "pos": "n", "ipa": "/wɔːd/", "vi": "khoa, khu buồng bệnh nội trú", "ex": "There are twenty-four beds on the children's ward.", "ex_vi": "Khoa nhi có hai mươi tư giường bệnh."},
+    {"w": "consultant", "pos": "n", "ipa": "/kənˈsʌltənt/", "vi": "bác sĩ chuyên khoa cấp cao (ở Anh)", "ex": "The consultant makes the final decision about the operation.", "ex_vi": "Bác sĩ chuyên khoa cấp cao đưa ra quyết định cuối cùng về ca mổ."},
+    {"w": "surgeon", "pos": "n", "ipa": "/ˈsɜːdʒən/", "vi": "bác sĩ phẫu thuật", "ex": "The surgeon explained the operation to the family.", "ex_vi": "Bác sĩ phẫu thuật giải thích ca mổ cho gia đình."},
+    {"w": "nurse", "pos": "n", "ipa": "/nɜːs/", "vi": "điều dưỡng, y tá", "ex": "A nurse checks his temperature every four hours.", "ex_vi": "Điều dưỡng đo nhiệt độ cho ông ấy bốn tiếng một lần."},
+    {"w": "midwife", "pos": "n", "ipa": "/ˈmɪdwaɪf/", "vi": "hộ sinh, nữ hộ sinh", "ex": "The midwife stayed with her until the baby was born.", "ex_vi": "Hộ sinh ở bên cô ấy cho đến khi em bé chào đời."},
+    {"w": "general practitioner", "pos": "n", "ipa": "/ˌdʒenrəl prækˈtɪʃənə/", "vi": "bác sĩ đa khoa, bác sĩ gia đình (viết tắt: GP)", "ex": "Her general practitioner has known the family for ten years.", "ex_vi": "Bác sĩ gia đình của cô ấy đã quen biết cả nhà mười năm nay."},
+    {"w": "pharmacist", "pos": "n", "ipa": "/ˈfɑːməsɪst/", "vi": "dược sĩ", "ex": "Ask the pharmacist if you can take these two medicines together.", "ex_vi": "Hãy hỏi dược sĩ xem bạn có dùng chung hai loại thuốc này được không."},
+    {"w": "physiotherapist", "pos": "n", "ipa": "/ˌfɪziəʊˈθerəpɪst/", "vi": "chuyên viên vật lý trị liệu", "ex": "The physiotherapist teaches him exercises for his knee.", "ex_vi": "Chuyên viên vật lý trị liệu hướng dẫn anh ấy các bài tập cho đầu gối."},
+    {"w": "radiographer", "pos": "n", "ipa": "/ˌreɪdiˈɒɡrəfə/", "vi": "kỹ thuật viên chẩn đoán hình ảnh", "ex": "The radiographer asked me to stand still for a few seconds.", "ex_vi": "Kỹ thuật viên chẩn đoán hình ảnh yêu cầu tôi đứng yên vài giây."},
+    {"w": "anaesthetist", "pos": "n", "ipa": "/əˈniːsθətɪst/", "vi": "bác sĩ gây mê", "ex": "The anaesthetist watches the patient's breathing during the operation.", "ex_vi": "Bác sĩ gây mê theo dõi nhịp thở của người bệnh trong suốt ca mổ."},
+    {"w": "porter", "pos": "n", "ipa": "/ˈpɔːtə/", "vi": "nhân viên vận chuyển người bệnh", "ex": "A porter pushed her wheelchair to the X-ray department.", "ex_vi": "Nhân viên vận chuyển đẩy xe lăn đưa bà ấy đến khoa X-quang."},
+    {"w": "shift", "pos": "n", "ipa": "/ʃɪft/", "vi": "ca trực, ca làm việc", "ex": "Her shift starts at seven in the evening.", "ex_vi": "Ca trực của cô ấy bắt đầu lúc bảy giờ tối."},
+    {"w": "on call", "pos": "phr", "ipa": "/ˌɒn ˈkɔːl/", "vi": "đang trực, sẵn sàng có mặt khi được gọi", "ex": "Dr Vinh is on call tonight, so he keeps his phone beside him.", "ex_vi": "Tối nay bác sĩ Vinh trực nên luôn để điện thoại bên mình."},
+    {"w": "ward round", "pos": "n", "ipa": "/ˈwɔːd raʊnd/", "vi": "buổi đi buồng (thăm khám người bệnh nội trú)", "ex": "The doctors discuss each patient during the morning ward round.", "ex_vi": "Các bác sĩ trao đổi về từng người bệnh trong buổi đi buồng sáng."},
+    {"w": "handover", "pos": "n", "ipa": "/ˈhændəʊvə/", "vi": "buổi bàn giao ca", "ex": "At the handover, the night staff report any problems to the day staff.", "ex_vi": "Trong buổi bàn giao ca, nhân viên ca đêm báo lại mọi vấn đề cho nhân viên ca ngày."},
+    {"w": "outpatient", "pos": "n", "ipa": "/ˈaʊtpeɪʃnt/", "vi": "người bệnh ngoại trú", "ex": "He is an outpatient, so he goes home after each visit.", "ex_vi": "Anh ấy là người bệnh ngoại trú nên về nhà sau mỗi lần khám."},
+    {"w": "discharge", "pos": "v", "ipa": "/dɪsˈtʃɑːdʒ/", "vi": "cho xuất viện", "ex": "The hospital discharged my grandmother on Friday morning.", "ex_vi": "Bệnh viện cho bà tôi xuất viện vào sáng thứ Sáu."},
+    {"w": "refer", "pos": "v", "ipa": "/rɪˈfɜː/", "vi": "chuyển (người bệnh) tới bác sĩ chuyên khoa", "ex": "My family doctor referred me to a skin specialist.", "ex_vi": "Bác sĩ gia đình chuyển tôi tới một bác sĩ chuyên khoa da liễu."}
+  ],
+  "focus": {
+    "title": "Hiện tại đơn, trạng từ tần suất và cách mô tả nhiệm vụ",
+    "summary": "Để nói ai làm gì trong bệnh viện, ta dùng hiện tại đơn cho việc thường xuyên, thêm trạng từ tần suất và các cụm be responsible for, be in charge of.",
+    "sections": [
+      {"heading": "Hiện tại đơn cho công việc thường ngày", "body": [
+        {"t": "formula", "text": "I / you / we / they + V   ·   he / she / it + V-s/es"},
+        {"t": "p", "text": "Dùng hiện tại đơn để nói về **nhiệm vụ, thói quen và lịch làm việc cố định**. Câu phủ định và câu hỏi mượn *do / does*, khi đó động từ chính trở về nguyên mẫu."},
+        {"t": "table", "head": ["Dạng", "Mẫu", "Ví dụ"], "rows": [
+          ["Khẳng định", "S + V / V-s", "The pharmacist **checks** every prescription."],
+          ["Phủ định", "S + don't / doesn't + V", "A porter **doesn't give** medicines."],
+          ["Câu hỏi", "Do / Does + S + V?", "**Does** the surgeon **work** at weekends?"],
+          ["Câu hỏi Wh-", "Wh- + do / does + S + V?", "What **does** a midwife **do**?"]
+        ]},
+        {"t": "example", "en": "She **works** on the children's ward. She **is working** a night shift this week.", "vi": "Cô ấy làm ở khoa nhi. Tuần này cô ấy đang làm ca đêm.", "note": "việc cố định dùng hiện tại đơn, việc tạm thời dùng hiện tại tiếp diễn"}
+      ]},
+      {"heading": "Trạng từ tần suất", "body": [
+        {"t": "p", "text": "Xếp từ nhiều đến ít: **always, usually, often, sometimes, rarely, never**. Trạng từ đứng **trước động từ thường** nhưng **sau động từ be**."},
+        {"t": "example", "en": "Nurses **usually write** their notes at the end of the shift.", "vi": "Điều dưỡng thường ghi hồ sơ vào cuối ca."},
+        {"t": "example", "en": "The emergency department **is always** open.", "vi": "Khoa cấp cứu luôn mở cửa."},
+        {"t": "p", "text": "Các cụm dài như *every morning, twice a day, once a week* thường đứng cuối câu hoặc đầu câu."},
+        {"t": "warn", "text": "**Never** và **rarely** đã mang nghĩa phủ định nên không đi với *not*. Sai: *He doesn't never work at night.* Đúng: He **never works** at night."}
+      ]},
+      {"heading": "Nói về trách nhiệm", "body": [
+        {"t": "formula", "text": "be responsible for / be in charge of + danh từ / V-ing"},
+        {"t": "list", "items": ["**be responsible for**: chịu trách nhiệm về một việc. *Nurses are responsible for giving medicines on time.*", "**be in charge of**: phụ trách, đứng đầu một nhóm hay một khu vực. *Ms Hoa is in charge of the ward at night.*", "**look after / care for**: chăm sóc. *She looks after six patients.*"]},
+        {"t": "tip", "text": "Sau giới từ *for* và *of*, động từ luôn ở dạng **V-ing**: responsible for **checking**, in charge of **training**."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The senior nurse ___ the medicine cupboard at the start of every shift.", "options": ["check", "checking", "are checking", "checks"], "answer": 3, "explain": "Việc lặp lại **every shift** → hiện tại đơn. Chủ ngữ *the senior nurse* là số ít nên động từ thêm -s: **checks**."},
+      {"type": "mcq", "q": "The chief pharmacist is responsible ___ ordering medicines for the whole hospital.", "options": ["of", "for", "with", "at"], "answer": 1, "explain": "Cụm cố định là **be responsible for** + V-ing. *of* đi với *in charge*, không đi với *responsible*."},
+      {"type": "mcq", "q": "Ms Mai arrives early every day. She ___ late for the handover.", "options": ["is never", "does never", "never be", "are never"], "answer": 0, "explain": "Tính từ *late* cần động từ be, và trạng từ tần suất đứng **sau be** → **is never**. Chủ ngữ *she* không đi với *are*."},
+      {"type": "mcq", "q": "___ the physiotherapist ___ patients on Saturdays?", "options": ["Do / see", "Does / sees", "Does / see", "Is / see"], "answer": 2, "explain": "Câu hỏi hiện tại đơn với chủ ngữ số ít: **Does + S + V nguyên mẫu**. Đã có *does* thì động từ không thêm -s nữa."},
+      {"type": "fill", "q": "A radiographer ___ (take) X-rays and other images of the body.", "answers": ["takes"], "explain": "Mô tả nhiệm vụ cố định của một nghề, chủ ngữ số ít → **takes**."},
+      {"type": "fill", "q": "The clinic ___ (not / accept) new patients on Sundays.", "answers": ["does not accept", "doesn't accept"], "explain": "Phủ định của hiện tại đơn với chủ ngữ số ít: **does not + V** → does not accept."},
+      {"type": "fill", "q": "Mr Bình is in charge of ___ (train) the new porters.", "answers": ["training"], "explain": "Sau giới từ **of** động từ phải ở dạng V-ing → **training**."},
+      {"type": "error", "parts": ["The surgeon", "visits usually", "her patients", "the day before their operations."], "answer": 1, "fix": "usually visits", "explain": "Trạng từ tần suất đứng **trước** động từ thường → usually visits."},
+      {"type": "error", "parts": ["Two nurses", "on the night shift", "is responsible for", "all twenty-four patients."], "answer": 2, "fix": "are responsible for", "explain": "Chủ ngữ chính là **two nurses** (số nhiều), không phải *shift* → are responsible for."},
+      {"type": "order", "words": ["on", "always", "weekends", "she", "call", "is", "at"], "answers": ["She is always on call at weekends.", "At weekends she is always on call."], "explain": "*Always* đứng sau động từ be: **She is always on call**; cụm chỉ thời gian *at weekends* đứng cuối hoặc đầu câu."}
+    ]
+  },
+  "reading": {
+    "title": "Seven o'clock on Ward 5",
+    "text": "The day on Ward 5 of Lakeside Hospital always begins with a handover. At seven o'clock the night nurses sit down with the day team and talk about each patient: who slept well, who was in pain, and who needs a test this morning. It usually takes twenty minutes. Nobody likes to hurry, because a small detail can be important.\n\nMs Ngân is in charge of the ward during the day. She does not look after every patient herself. Instead, she decides which nurse cares for which beds, and she is responsible for solving problems when the ward is short of staff.\n\nAt half past eight the ward round starts. The consultant, Dr Harris, goes from bed to bed with two younger doctors, a nurse and a pharmacist. Dr Harris often asks the patients to describe their problems in their own words. The pharmacist rarely speaks during the visit, but she checks every medicine on the list and tells the doctors if two of them do not go well together.\n\nOther members of the team come and go all day. A physiotherapist helps people to walk again after surgery. Porters take patients to the X-ray department and bring them back. They are not medical staff, but they are often the first people to notice that someone is nervous, and a friendly chat in the lift sometimes helps.\n\nIn the afternoon Ms Ngân prepares for the patients who are going home. The doctors decide when a person is ready to leave, but she makes sure that everyone has their medicines and knows whom to call if there is a problem. At seven in the evening the night team arrives, the chairs come out again, and the next handover begins.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How different staff work together on a hospital ward.", "Why the hospital needs more doctors.", "How to become a senior nurse.", "What patients think of hospital food."], "answer": 0, "tag": "gist", "explain": "Bài kể một ngày ở khoa, từ bàn giao ca, đi buồng đến chuẩn bị xuất viện, và nêu việc của từng người trong nhóm."},
+      {"type": "mcq", "q": "What is one of Ms Ngân's duties?", "options": ["She takes patients to the X-ray department.", "She chooses new medicines for the patients.", "She looks after every patient herself.", "She decides which nurse cares for which beds."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: she decides which nurse cares for which beds. Cũng đoạn này nói cô không tự chăm sóc mọi người bệnh."},
+      {"type": "mcq", "q": "What does the pharmacist do during the ward round?", "options": ["She asks patients to describe their problems.", "She checks every medicine on the list.", "She helps patients to walk.", "She writes the plan for the night team."], "answer": 1, "tag": "detail", "explain": "Đoạn 3: she checks every medicine on the list. Người hỏi người bệnh về vấn đề của họ là bác sĩ Harris."},
+      {"type": "mcq", "q": "The phrase \"short of staff\" in paragraph 2 is closest in meaning to", "options": ["having many new workers", "having staff who work short days", "not having enough workers", "waiting for the staff to finish"], "answer": 2, "tag": "vocabulary", "explain": "*Be short of* something nghĩa là thiếu thứ đó, nên *short of staff* là thiếu nhân lực."},
+      {"type": "mcq", "q": "What does the writer suggest about porters?", "options": ["They should not talk to patients.", "They can make patients feel calmer.", "They need more medical training.", "They work only in the morning."], "answer": 1, "tag": "inference", "explain": "Đoạn 4: họ thường là người đầu tiên nhận ra ai đó đang lo lắng, và a friendly chat in the lift sometimes helps, tức là giúp người bệnh bớt lo."}
+    ]
+  }
+}

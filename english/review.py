@@ -173,12 +173,8 @@ def today_summary(user, today=None):
 
     today = today or timezone.localdate()
     counts = due_counts(user, today)
-    esp_next = None
-    for course in content.courses():
-        overview = services.course_overview(user, course, today)
-        if overview['started'] and overview['next']:
-            esp_next = {'unit': overview['next']['unit'], 'step': services.next_step(overview['next'])}
-            break
+    current = services.current_overview(user, [services.course_overview(user, c, today) for c in content.courses()])
+    esp_next = {'unit': current['next']['unit'], 'step': services.next_step(current['next'])} if current else None
     toeic_started = any(m.objects.filter(user=user).exists() for m in (WordProgress, LessonProgress, PracticeAttempt))
     toeic_lesson = toeic_services.next_lesson(user) if toeic_started else None
     goal = daily_goal(user)

@@ -1,0 +1,75 @@
+{
+  "id": "construction-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "On the Building Site",
+  "title_vi": "Trên công trường",
+  "summary": "Con người, máy móc, an toàn và giấy tờ hằng ngày trên công trường. Bài này học báo cáo tiến độ: việc gì vừa xong, việc gì đã xong và việc gì vẫn chưa.",
+  "words": [
+    {"w": "contractor", "pos": "n", "ipa": "/kənˈtræktə/", "vi": "nhà thầu", "ex": "The contractor has promised to finish the school by August.", "ex_vi": "Nhà thầu đã hứa hoàn thành ngôi trường trước tháng Tám."},
+    {"w": "subcontractor", "pos": "n", "ipa": "/ˌsʌbkənˈtræktə/", "vi": "nhà thầu phụ", "ex": "A subcontractor is doing all the electrical work.", "ex_vi": "Một nhà thầu phụ đang làm toàn bộ phần điện."},
+    {"w": "site manager", "pos": "n", "ipa": "/ˈsaɪt ˌmænɪdʒə/", "vi": "chỉ huy trưởng công trường", "ex": "Visitors must report to the site manager first.", "ex_vi": "Khách đến phải báo với chỉ huy trưởng công trường trước."},
+    {"w": "scaffolding", "pos": "n", "ipa": "/ˈskæfəldɪŋ/", "vi": "giàn giáo", "ex": "The scaffolding is checked every week and after strong winds.", "ex_vi": "Giàn giáo được kiểm tra hằng tuần và sau những đợt gió mạnh."},
+    {"w": "tower crane", "pos": "n", "ipa": "/ˈtaʊə kreɪn/", "vi": "cần trục tháp, cẩu tháp", "ex": "The tower crane lifts steel beams to the top floors.", "ex_vi": "Cẩu tháp nâng dầm thép lên các tầng trên cùng."},
+    {"w": "excavator", "pos": "n", "ipa": "/ˈekskəveɪtə/", "vi": "máy đào, máy xúc", "ex": "An excavator is digging the hole for the basement.", "ex_vi": "Một chiếc máy đào đang đào hố làm tầng hầm."},
+    {"w": "hard hat", "pos": "n", "ipa": "/ˈhɑːd hæt/", "vi": "mũ bảo hộ", "ex": "Everyone on the site must wear a hard hat.", "ex_vi": "Mọi người trên công trường đều phải đội mũ bảo hộ."},
+    {"w": "safety harness", "pos": "n", "ipa": "/ˈseɪfti ˌhɑːnɪs/", "vi": "dây đai an toàn (toàn thân)", "ex": "He fastened his safety harness before he climbed onto the roof.", "ex_vi": "Anh ấy cài dây đai an toàn trước khi trèo lên mái."},
+    {"w": "toolbox talk", "pos": "n", "ipa": "/ˈtuːlbɒks tɔːk/", "vi": "buổi phổ biến an toàn ngắn đầu ca", "ex": "This morning's toolbox talk was about working at height.", "ex_vi": "Buổi phổ biến an toàn đầu ca sáng nay nói về làm việc trên cao."},
+    {"w": "site diary", "pos": "n", "ipa": "/ˈsaɪt ˌdaɪəri/", "vi": "nhật ký thi công, nhật ký công trường", "ex": "She writes the weather and the number of workers in the site diary.", "ex_vi": "Cô ấy ghi thời tiết và số công nhân vào nhật ký thi công."},
+    {"w": "schedule", "pos": "n", "ipa": "/ˈʃedjuːl/", "vi": "tiến độ, lịch thi công", "ex": "The project is two weeks behind schedule because of the rain.", "ex_vi": "Dự án chậm tiến độ hai tuần vì mưa."},
+    {"w": "milestone", "pos": "n", "ipa": "/ˈmaɪlstəʊn/", "vi": "mốc tiến độ quan trọng", "ex": "Finishing the roof is an important milestone for the team.", "ex_vi": "Hoàn thành phần mái là một mốc quan trọng với cả đội."},
+    {"w": "delay", "pos": "n", "ipa": "/dɪˈleɪ/", "vi": "sự chậm trễ", "ex": "Late deliveries caused a delay of ten days.", "ex_vi": "Giao hàng muộn gây chậm trễ mười ngày."},
+    {"w": "backfill", "pos": "v", "ipa": "/ˈbækfɪl/", "vi": "lấp đất (hố móng, rãnh)", "ex": "The trench was backfilled after the pipes had been tested.", "ex_vi": "Rãnh được lấp đất lại sau khi các đường ống đã được thử."},
+    {"w": "inspection", "pos": "n", "ipa": "/ɪnˈspekʃn/", "vi": "việc kiểm tra, nghiệm thu", "ex": "The wall cannot be closed before the inspection of the pipes.", "ex_vi": "Chưa được bịt tường trước khi nghiệm thu đường ống."},
+    {"w": "defect", "pos": "n", "ipa": "/ˈdiːfekt/", "vi": "khiếm khuyết, lỗi thi công", "ex": "The contractor must repair every defect on the list.", "ex_vi": "Nhà thầu phải sửa mọi khiếm khuyết trong danh sách."},
+    {"w": "handover", "pos": "n", "ipa": "/ˈhændəʊvə/", "vi": "bàn giao (công trình)", "ex": "The client will receive the keys at the handover.", "ex_vi": "Chủ đầu tư sẽ nhận chìa khóa vào buổi bàn giao."},
+    {"w": "building permit", "pos": "n", "ipa": "/ˈbɪldɪŋ ˌpɜːmɪt/", "vi": "giấy phép xây dựng", "ex": "Work cannot start without a building permit.", "ex_vi": "Không có giấy phép xây dựng thì chưa được khởi công."}
+  ],
+  "focus": {
+    "title": "Báo cáo tiến độ bằng thì hiện tại hoàn thành",
+    "summary": "Báo cáo công trường cần nói rõ tính đến lúc này việc gì đã xong và việc gì chưa. Hiện tại hoàn thành cùng just, already, yet làm đúng việc đó; dạng bị động dùng khi không cần nói ai làm.",
+    "sections": [
+      {"heading": "Hiện tại hoàn thành với just, already, yet", "body": [
+        {"t": "formula", "text": "S + have / has + V3"},
+        {"t": "p", "text": "Dùng khi **kết quả còn quan trọng ở hiện tại** và không nêu thời điểm cụ thể trong quá khứ."},
+        {"t": "example", "en": "We **have finished** the foundations, so the walls can start.", "vi": "Chúng tôi đã làm xong móng nên có thể bắt đầu xây tường."},
+        {"t": "table", "head": ["Từ", "Ý nghĩa", "Vị trí", "Ví dụ"], "rows": [["just", "vừa mới", "giữa have/has và V3", "The crane **has just arrived**."], ["already", "đã xong, thường sớm hơn dự kiến", "giữa have/has và V3 (có thể ở cuối câu)", "We **have already ordered** the doors."], ["yet", "chưa / đã … chưa", "cuối câu phủ định, câu hỏi", "They **haven't painted** the hall **yet**."]]}
+      ]},
+      {"heading": "Bị động hoàn thành", "body": [
+        {"t": "formula", "text": "S + have / has + been + V3"},
+        {"t": "p", "text": "Trong báo cáo, công việc quan trọng hơn người làm, nên chủ ngữ thường là hạng mục: tường, mái, đường ống."},
+        {"t": "example", "en": "The roof **has been completed**.", "vi": "Phần mái đã được hoàn thành."},
+        {"t": "example", "en": "The windows **have not been delivered** yet.", "vi": "Cửa sổ vẫn chưa được giao."},
+        {"t": "table", "head": ["Tình trạng", "Mẫu", "Ví dụ"], "rows": [["Đã xong", "has / have been + V3", "The walls **have been painted**."], ["Đang làm", "is / are being + V3", "The walls **are being painted**."], ["Chưa làm", "has / have not been + V3 + yet", "The walls **have not been painted yet**."]]},
+        {"t": "tip", "text": "Một báo cáo tiến độ gọn thường đi theo ba bước trong bảng trên: việc đã xong, việc đang làm, việc chưa làm và lý do."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Có thời điểm quá khứ rõ ràng (*yesterday, last week, on Monday*) thì dùng **quá khứ đơn**. Sai: *We have poured the slab yesterday.* Đúng: We **poured** the slab yesterday."},
+        {"t": "list", "items": ["Đừng nhầm **been** với **being**: has **been** repaired là đã sửa xong, is **being** repaired là đang sửa.", "Đừng bỏ been trong câu bị động. Sai: *The bricks have delivered.* Đúng: The bricks have **been** delivered.", "Không dùng already ở cuối câu phủ định để nói *chưa*, hãy dùng **yet**."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "We ___ the ground-floor slab, so the bricklayers can start tomorrow.", "options": ["have poured", "has poured", "have been poured", "are poured"], "answer": 0, "explain": "*We* là người thực hiện nên dùng chủ động; kết quả còn ảnh hưởng tới ngày mai → **have poured**."},
+      {"type": "mcq", "q": "The scaffolding ___, and it is now safe to use.", "options": ["has inspected", "has been inspected", "have been inspected", "has being inspected"], "answer": 1, "explain": "Giàn giáo là thứ **được kiểm tra** và *scaffolding* không đếm được → **has been inspected**. Sau has phải là *been*, không phải *being*."},
+      {"type": "mcq", "q": "The windows haven't been delivered ___; they should arrive on Friday.", "options": ["already", "just", "yet", "ever"], "answer": 2, "explain": "Câu phủ định với nghĩa *vẫn chưa*, từ nằm cuối mệnh đề → **yet**."},
+      {"type": "mcq", "q": "The mobile crane ___. It came through the gate two minutes ago.", "options": ["has yet arrived", "just has arrived", "yet has arrived", "has just arrived"], "answer": 3, "explain": "Mới hai phút trước nên dùng **just**, đặt giữa has và V3 → **has just arrived**."},
+      {"type": "fill", "q": "The electrician ___ (already / finish) the wiring on the second floor, so the walls can be closed today.", "answers": ["has already finished"], "explain": "**already** đứng giữa has và V3 → **has already finished**."},
+      {"type": "fill", "q": "All the old pipes ___ (remove), so the trench is empty now.", "answers": ["have been removed"], "explain": "Ống là thứ được dỡ bỏ, chủ ngữ số nhiều, kết quả thấy ở hiện tại → **have been removed**."},
+      {"type": "fill", "q": "The site manager ___ (not / sign) the delivery note yet.", "answers": ["has not signed", "hasn't signed"], "explain": "Có **yet** và chủ ngữ là người ký → phủ định chủ động của hiện tại hoàn thành: **has not signed**."},
+      {"type": "error", "parts": ["Two brick walls", "have been build", "since Monday,", "but the roof has not been started."], "answer": 1, "fix": "have been built", "explain": "Bị động hoàn thành là **have been + V3**. V3 của build là **built**."},
+      {"type": "error", "parts": ["The lift", "has not been", "installed in the east block", "already."], "answer": 3, "fix": "yet", "explain": "Cuối câu phủ định, nghĩa *vẫn chưa* phải dùng **yet**, không dùng *already*."},
+      {"type": "order", "words": ["just", "the", "been", "tiles", "delivered", "have", "roof"], "answers": ["The roof tiles have just been delivered."], "explain": "Chủ ngữ *The roof tiles* + **have + just + been + V3**: just đứng ngay sau have."}
+    ]
+  },
+  "reading": {
+    "title": "Progress report: Week 22",
+    "text": "To: Helen Marsh, Brightwater Housing\nFrom: Tomas Varga, site manager\nSubject: Alder Court apartments, progress at the end of Week 22\n\nDear Helen,\n\nHere is a summary of the work so far. In general, the news is good. The concrete frame of Block A has been completed, which was our biggest milestone this spring, and the tower crane has already been moved to Block B. The brickwork on the ground floor has just been finished, and the scaffolding has been raised to the second floor.\n\nIn Block B, the foundations have been inspected and approved. The trenches around them have been backfilled, and the first columns are being poured this week.\n\nThere is one delay. The windows for Block A have not been delivered yet. The supplier has had a problem at the factory and has given us a new date, 14 June, which is nine days later than planned. We have closed the openings with plastic sheets, so the plasterers can continue inside. If the new date is kept, the handover on 30 September will not be affected.\n\nOn safety, there have been no accidents since my last report. On Tuesday, however, I stopped two workers from a roofing subcontractor who were not wearing safety harnesses. They were sent home for the day, and I used the next morning's toolbox talk to remind everyone of the rules for working at height. The details have been recorded in the site diary.\n\nFinally, I need one decision from you. We have not ordered the kitchen tiles yet, because the colour you chose is no longer made. I have sent three similar samples to your office. Please let me know your choice by Friday, as delivery takes six weeks and the tilers are booked for the end of July.\n\nKind regards,\nTomas",
+    "questions": [
+      {"type": "mcq", "q": "What is the main purpose of the message?", "options": ["To ask for more money.", "To apologise for an accident.", "To describe progress on a building project.", "To invite Helen to visit the site."], "answer": 2, "tag": "gist", "explain": "Ngay đầu thư Tomas viết *Here is a summary of the work so far*, rồi lần lượt nói về hai khối nhà, chỗ chậm trễ, an toàn và một việc cần quyết định."},
+      {"type": "mcq", "q": "What is happening in Block B this week?", "options": ["The first columns are being poured.", "The windows are being fitted.", "The foundations are being dug.", "The brickwork is being finished."], "answer": 0, "tag": "detail", "explain": "Đoạn về khối B: *the first columns are being poured this week*. Móng đã được nghiệm thu xong, còn phần xây gạch là của khối A."},
+      {"type": "mcq", "q": "Why can the plasterers continue working in Block A?", "options": ["The windows arrived early.", "They have moved to Block B.", "The scaffolding has been removed.", "The window openings have been covered."], "answer": 3, "tag": "detail", "explain": "*We have closed the openings with plastic sheets, so the plasterers can continue inside*: các ô cửa đã được che tạm trong lúc chờ cửa sổ."},
+      {"type": "mcq", "q": "What did Tomas do about the two roofing workers?", "options": ["He gave them new harnesses.", "He sent them home for the day.", "He reported them to the police.", "He moved them to Block B."], "answer": 1, "tag": "detail", "explain": "*They were sent home for the day*, sau đó anh nhắc lại quy định trong buổi phổ biến an toàn sáng hôm sau."},
+      {"type": "mcq", "q": "What will probably happen if Helen does not reply by Friday?", "options": ["The crane will be moved back to Block A.", "The windows will be cancelled.", "The tiles may not arrive in time for the tilers.", "The building permit will be lost."], "answer": 2, "tag": "inference", "explain": "Tomas cần câu trả lời sớm vì *delivery takes six weeks and the tilers are booked for the end of July*, nên trả lời muộn thì gạch có thể về không kịp."}
+    ]
+  }
+}

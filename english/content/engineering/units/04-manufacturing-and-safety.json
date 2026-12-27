@@ -1,0 +1,78 @@
+{
+  "id": "engineering-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "Manufacturing and Safety",
+  "title_vi": "Sản xuất và an toàn lao động",
+  "summary": "Từ phôi trên máy tiện đến sản phẩm qua kiểm tra chất lượng, và những quy định giúp người thợ về nhà lành lặn. Bài này học thuật ngữ sản xuất, an toàn và cách viết quy định với must, must not, don't have to, should be.",
+  "words": [
+    {"w": "assembly line", "pos": "n", "ipa": "/əˈsembli laɪn/", "vi": "dây chuyền lắp ráp", "ex": "Each worker on the assembly line fits one part.", "ex_vi": "Mỗi công nhân trên dây chuyền lắp ráp lắp một chi tiết."},
+    {"w": "workpiece", "pos": "n", "ipa": "/ˈwɜːkpiːs/", "vi": "phôi, chi tiết đang gia công", "ex": "Make sure the workpiece is held firmly before you start drilling.", "ex_vi": "Hãy chắc chắn phôi đã được kẹp chặt trước khi bắt đầu khoan."},
+    {"w": "lathe", "pos": "n", "ipa": "/leɪð/", "vi": "máy tiện", "ex": "The metal bar is turned on a lathe to make it perfectly round.", "ex_vi": "Thanh kim loại được tiện trên máy tiện để tròn đều."},
+    {"w": "milling machine", "pos": "n", "ipa": "/ˈmɪlɪŋ məˌʃiːn/", "vi": "máy phay", "ex": "The milling machine cuts a flat surface on the block.", "ex_vi": "Máy phay cắt một mặt phẳng trên khối kim loại."},
+    {"w": "weld", "pos": "v", "ipa": "/weld/", "vi": "hàn (kim loại)", "ex": "Robots weld the steel panels of the car body.", "ex_vi": "Rô-bốt hàn các tấm thép của thân xe."},
+    {"w": "casting", "pos": "n", "ipa": "/ˈkɑːstɪŋ/", "vi": "sự đúc; vật đúc", "ex": "Casting is a cheap way to make parts with complicated shapes.", "ex_vi": "Đúc là cách rẻ để làm ra các chi tiết có hình dạng phức tạp."},
+    {"w": "injection moulding", "pos": "n", "ipa": "/ɪnˈdʒekʃn ˌməʊldɪŋ/", "vi": "ép phun (nhựa)", "ex": "Most plastic bottle caps are produced by injection moulding.", "ex_vi": "Hầu hết nắp chai nhựa được sản xuất bằng phương pháp ép phun."},
+    {"w": "tolerance", "pos": "n", "ipa": "/ˈtɒlərəns/", "vi": "dung sai", "ex": "The shaft must be made to a tolerance of 0.02 millimetres.", "ex_vi": "Trục phải được gia công với dung sai 0,02 mi-li-mét."},
+    {"w": "defect", "pos": "n", "ipa": "/ˈdiːfekt/", "vi": "lỗi, khuyết tật (của sản phẩm)", "ex": "A small defect in the metal can cause a serious failure.", "ex_vi": "Một khuyết tật nhỏ trong kim loại có thể gây hỏng hóc nghiêm trọng."},
+    {"w": "quality control", "pos": "n", "ipa": "/ˈkwɒləti kənˌtrəʊl/", "vi": "kiểm soát chất lượng (QC)", "ex": "Quality control rejected twenty parts from yesterday's batch.", "ex_vi": "Bộ phận kiểm soát chất lượng đã loại hai mươi chi tiết trong lô hàng hôm qua."},
+    {"w": "inspect", "pos": "v", "ipa": "/ɪnˈspekt/", "vi": "kiểm tra (kỹ lưỡng)", "ex": "Engineers inspect the crane every six months.", "ex_vi": "Các kỹ sư kiểm tra cần cẩu sáu tháng một lần."},
+    {"w": "maintenance", "pos": "n", "ipa": "/ˈmeɪntənəns/", "vi": "bảo trì, bảo dưỡng", "ex": "The press is closed for maintenance until Thursday.", "ex_vi": "Máy ép ngừng hoạt động để bảo trì đến thứ Năm."},
+    {"w": "hazard", "pos": "n", "ipa": "/ˈhæzəd/", "vi": "mối nguy hiểm", "ex": "Oil on the floor is a serious hazard.", "ex_vi": "Dầu đổ trên sàn là một mối nguy hiểm nghiêm trọng."},
+    {"w": "risk assessment", "pos": "n", "ipa": "/ˈrɪsk əˌsesmənt/", "vi": "đánh giá rủi ro", "ex": "We carried out a risk assessment before we installed the new robot.", "ex_vi": "Chúng tôi đã tiến hành đánh giá rủi ro trước khi lắp rô-bốt mới."},
+    {"w": "personal protective equipment", "pos": "n", "ipa": "/ˌpɜːsənl prəˌtektɪv ɪˈkwɪpmənt/", "vi": "phương tiện bảo vệ cá nhân (PPE)", "ex": "Helmets and gloves are examples of personal protective equipment.", "ex_vi": "Mũ bảo hộ và găng tay là ví dụ về phương tiện bảo vệ cá nhân."},
+    {"w": "machine guard", "pos": "n", "ipa": "/məˈʃiːn ɡɑːd/", "vi": "tấm che, bộ phận che chắn máy", "ex": "The machine guard keeps the operator's hands away from the blade.", "ex_vi": "Tấm che máy giữ cho tay người vận hành không chạm vào lưỡi cắt."},
+    {"w": "emergency stop", "pos": "n", "ipa": "/ɪˌmɜːdʒənsi ˈstɒp/", "vi": "nút dừng khẩn cấp", "ex": "Press the red emergency stop if someone is in danger.", "ex_vi": "Hãy nhấn nút dừng khẩn cấp màu đỏ nếu có người gặp nguy hiểm."},
+    {"w": "lockout", "pos": "n", "ipa": "/ˈlɒkaʊt/", "vi": "khóa cách ly nguồn năng lượng (khi sửa máy)", "ex": "A lockout prevents anyone from starting the machine during repairs.", "ex_vi": "Việc khóa cách ly nguồn ngăn không cho ai khởi động máy trong lúc sửa chữa."}
+  ],
+  "focus": {
+    "title": "Must, must not, don't have to và should be + V3 trong quy định an toàn",
+    "summary": "Quy định an toàn phải rõ ràng: việc nào bắt buộc, việc nào cấm, việc nào không cần làm và việc nào nên làm. Nhầm must not với don't have to có thể gây hiểu sai nguy hiểm.",
+    "sections": [
+      {"heading": "Bốn mức độ", "body": [
+        {"t": "table", "head": ["Mẫu", "Ý nghĩa", "Ví dụ"], "rows": [
+          ["must + V", "bắt buộc", "You **must wear** safety glasses."],
+          ["must not + V", "cấm", "You **must not touch** the blade."],
+          ["don't have to + V", "không bắt buộc, không cần", "You **don't have to wear** a helmet in the canteen."],
+          ["should + V", "nên, khuyến nghị", "You **should report** any strange noise."]
+        ]},
+        {"t": "p", "text": "Sau **must** và **should** là động từ nguyên mẫu **không có to**, giống nhau với mọi chủ ngữ."},
+        {"t": "warn", "text": "**Must not** và **don't have to** không cùng nghĩa. *You must not open the door* = cấm mở cửa. *You don't have to open the door* = không cần mở, mở cũng được."}
+      ]},
+      {"heading": "Dạng bị động trong quy định", "body": [
+        {"t": "formula", "text": "S + must / must not / should + be + V3"},
+        {"t": "p", "text": "Biển báo và quy trình thường nói về **đồ vật và việc cần làm**, không nêu người làm, nên dùng bị động."},
+        {"t": "example", "en": "Gloves **must be worn** in this area.", "vi": "Phải đeo găng tay trong khu vực này."},
+        {"t": "example", "en": "Damaged tools **should be reported** to the supervisor.", "vi": "Dụng cụ hỏng nên được báo cho người giám sát."},
+        {"t": "example", "en": "The guard **must not be removed** while the machine is running.", "vi": "Không được tháo tấm che khi máy đang chạy."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "list", "items": ["Thừa **to**: *must to wear* → **must wear**.", "Quên **be**: *Tools should cleaned* → Tools **should be cleaned**.", "Quên V3: *must be check* → **must be checked**.", "Chủ ngữ số ít dùng **doesn't have to**: The operator **doesn't have to** sign the form."]},
+        {"t": "tip", "text": "Khi viết quy định, hãy tự hỏi: không làm việc này thì có nguy hiểm hay vi phạm không? Nếu có, dùng **must**; nếu chỉ là lời khuyên, dùng **should**."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Visitors ___ enter the welding area alone; it is strictly forbidden.", "options": ["must not", "don't have to", "must", "should"], "answer": 0, "explain": "*Strictly forbidden* nghĩa là bị cấm → **must not**. *don't have to* chỉ có nghĩa là không cần."},
+      {"type": "mcq", "q": "You ___ wear ear protection in the office. It is only required on the factory floor.", "options": ["must not", "must", "don't have to", "should"], "answer": 2, "explain": "Đồ bảo vệ tai chỉ bắt buộc ở xưởng, nên trong văn phòng là **không cần** → **don't have to**. *must not* sẽ thành cấm đeo, sai ý."},
+      {"type": "mcq", "q": "Damaged cables ___ immediately.", "options": ["should replace", "should be replace", "should replaced", "should be replaced"], "answer": 3, "explain": "Dây cáp là thứ được thay → bị động **should be + V3** → **should be replaced**."},
+      {"type": "mcq", "q": "Long hair ___ back before anyone uses the lathe.", "options": ["must tie", "must be tied", "must be tying", "must to be tied"], "answer": 1, "explain": "Tóc được buộc lại → **must be tied**. Sau *must* không có *to*."},
+      {"type": "fill", "q": "Safety glasses must ___ (wear) at all times in the workshop.", "answers": ["be worn"], "explain": "Kính được người ta đeo → bị động **must be + V3**; V3 của wear là **worn**."},
+      {"type": "fill", "q": "The machine should ___ (switch) off before it is cleaned.", "answers": ["be switched"], "explain": "Máy được tắt đi → **should be switched** off."},
+      {"type": "fill", "q": "You must not ___ (remove) the guard while the blade is turning.", "answers": ["remove"], "explain": "Chủ ngữ *You* thực hiện hành động nên dùng chủ động: **must not + V nguyên mẫu** → **remove**."},
+      {"type": "error", "parts": ["All operators", "must to wear", "strong boots", "on the factory floor."], "answer": 1, "fix": "must wear", "explain": "Sau **must** là động từ nguyên mẫu không có *to* → must wear."},
+      {"type": "error", "parts": ["Faulty tools", "should be labelled", "and must not", "be use until they are repaired."], "answer": 3, "fix": "be used until they are repaired", "explain": "Bị động **must not be + V3** → be **used**."},
+      {"type": "order", "words": ["every", "be", "guard", "before", "the", "checked", "shift", "must"], "answers": ["The guard must be checked before every shift.", "Before every shift the guard must be checked."], "explain": "Chủ ngữ *The guard* + **must be checked** + cụm thời gian *before every shift* (có thể đưa lên đầu câu)."}
+    ]
+  },
+  "reading": {
+    "title": "First day on the factory floor",
+    "text": "Welcome to Hanover Pump Works. Before you start work today, please read this page carefully. Your team leader will ask you some questions about it at ten o'clock.\n\nWe make parts for water pumps. Metal castings arrive at the north door. They are cut to size on lathes and milling machines, inspected by quality control, and then sent to the assembly line. Many of our parts have a tolerance of only 0.05 millimetres, so accuracy matters. Safety matters more.\n\nPersonal protective equipment must be worn everywhere inside the yellow lines. This means safety glasses, boots and ear protection. You do not have to wear them in the canteen or the offices. Gloves are a special case. They should be worn when you carry castings, because the edges are sharp. However, they must not be worn near a lathe or any other machine that rotates. A glove can be caught and pull your hand in.\n\nEvery machine has a guard and a red emergency stop. Find the emergency stop before you touch anything else. If a guard is missing or broken, the machine must not be used, even for one minute. Tell your team leader, who will call the maintenance team. Do not try to repair it yourself. Only trained technicians may do repairs, and they must complete a lockout first. If you see a padlock on a power switch, someone may be working inside the machine. Nobody except the owner of that padlock is allowed to remove it.\n\nFinally, please speak up. Last year a new employee noticed oil on the floor on his second day and reported it. The oil came from a pipe that was about to break. You do not have to be an expert to see a hazard. No one here will ever be blamed for stopping a machine to ask a question.",
+    "questions": [
+      {"type": "mcq", "q": "Who is this text written for?", "options": ["Customers who buy water pumps.", "Technicians who repair machines.", "People who are starting work at the factory.", "Inspectors from the government."], "answer": 2, "tag": "gist", "explain": "Tiêu đề là First day on the factory floor và câu mở đầu viết Before you start work today, nên bài dành cho nhân viên mới."},
+      {"type": "mcq", "q": "When must gloves NOT be worn?", "options": ["When working near a lathe.", "When carrying castings.", "When walking inside the yellow lines.", "When entering by the north door."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: they must not be worn near a lathe or any other machine that rotates, vì găng có thể bị cuốn và kéo tay vào. Khi mang vật đúc thì lại nên đeo."},
+      {"type": "mcq", "q": "What should a new worker do if a guard is broken?", "options": ["Repair it quickly.", "Tell the team leader.", "Use the machine for a short time only.", "Put a padlock on the switch."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: Tell your team leader, who will call the maintenance team. Bài cấm dùng máy dù chỉ một phút và cấm tự sửa."},
+      {"type": "mcq", "q": "What does a padlock on a power switch mean?", "options": ["The machine is too old to use.", "The machine is ready to start.", "The guard is missing.", "Someone may be working inside the machine."], "answer": 3, "tag": "detail", "explain": "Đoạn 4: If you see a padlock on a power switch, someone may be working inside the machine."},
+      {"type": "mcq", "q": "Why does the writer mention the new employee who saw oil?", "options": ["To show that new workers often make mistakes.", "To explain how pipes are repaired.", "To show that even beginners can help to prevent accidents.", "To warn workers not to stop machines."], "answer": 2, "tag": "inference", "explain": "Người mới báo vết dầu và nhờ đó phát hiện ống sắp vỡ; ngay sau đó bài viết You do not have to be an expert to see a hazard, tức là ai cũng có thể góp phần ngăn tai nạn."}
+    ]
+  }
+}

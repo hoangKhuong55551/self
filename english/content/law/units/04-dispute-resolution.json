@@ -1,0 +1,87 @@
+{
+  "id": "law-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "Dispute Resolution",
+  "title_vi": "Giải quyết tranh chấp",
+  "summary": "Không phải tranh chấp nào cũng ra tòa. Bài này học từ vựng về thương lượng, hòa giải, trọng tài và tố tụng, đồng thời luyện chuyển qua lại giữa từ pháp lý trang trọng và từ thường ngày.",
+  "words": [
+    {"w": "dispute", "pos": "n", "ipa": "/dɪˈspjuːt/", "vi": "tranh chấp", "ex": "The dispute began when the second payment did not arrive.", "ex_vi": "Tranh chấp bắt đầu khi khoản thanh toán thứ hai không đến."},
+    {"w": "negotiation", "pos": "n", "ipa": "/nɪˌɡəʊʃiˈeɪʃn/", "vi": "thương lượng, đàm phán", "ex": "After a week of negotiation, the two firms agreed on a new date.", "ex_vi": "Sau một tuần thương lượng, hai công ty thống nhất ngày mới."},
+    {"w": "mediation", "pos": "n", "ipa": "/ˌmiːdiˈeɪʃn/", "vi": "hòa giải (có hòa giải viên trung lập giúp các bên tự thỏa thuận)", "ex": "Mediation is usually cheaper and faster than going to court.", "ex_vi": "Hòa giải thường rẻ và nhanh hơn ra tòa."},
+    {"w": "mediator", "pos": "n", "ipa": "/ˈmiːdieɪtə/", "vi": "hòa giải viên", "ex": "The mediator spoke to each side in a separate room.", "ex_vi": "Hòa giải viên nói chuyện với từng bên trong phòng riêng."},
+    {"w": "conciliation", "pos": "n", "ipa": "/kənˌsɪliˈeɪʃn/", "vi": "hòa giải (người thứ ba thường chủ động đề xuất giải pháp)", "ex": "The workers and the factory tried conciliation before the strike.", "ex_vi": "Công nhân và nhà máy đã thử hòa giải trước khi đình công."},
+    {"w": "arbitration", "pos": "n", "ipa": "/ˌɑːbɪˈtreɪʃn/", "vi": "(tố tụng) trọng tài", "ex": "The contract says that all claims must go to arbitration.", "ex_vi": "Hợp đồng quy định mọi khiếu nại phải được đưa ra trọng tài."},
+    {"w": "arbitrator", "pos": "n", "ipa": "/ˈɑːbɪtreɪtə/", "vi": "trọng tài viên", "ex": "Each side chose one arbitrator with experience in shipping.", "ex_vi": "Mỗi bên chọn một trọng tài viên có kinh nghiệm về vận tải biển."},
+    {"w": "tribunal", "pos": "n", "ipa": "/traɪˈbjuːnl/", "vi": "hội đồng trọng tài; cơ quan tài phán", "ex": "The tribunal asked both companies to send their documents by May.", "ex_vi": "Hội đồng trọng tài yêu cầu cả hai công ty gửi tài liệu trước tháng Năm."},
+    {"w": "litigation", "pos": "n", "ipa": "/ˌlɪtɪˈɡeɪʃn/", "vi": "việc kiện tụng, tố tụng tại tòa án", "ex": "Litigation can take years and cost more than the claim itself.", "ex_vi": "Kiện tụng có thể kéo dài nhiều năm và tốn hơn cả khoản yêu cầu."},
+    {"w": "claimant", "pos": "n", "ipa": "/ˈkleɪmənt/", "vi": "nguyên đơn (trong trọng tài và tại tòa án Anh)", "ex": "The claimant says that the machines never worked properly.", "ex_vi": "Nguyên đơn nói rằng các máy móc chưa bao giờ hoạt động đúng cách."},
+    {"w": "respondent", "pos": "n", "ipa": "/rɪˈspɒndənt/", "vi": "bị đơn (trong trọng tài)", "ex": "The respondent has thirty days to answer the claim.", "ex_vi": "Bị đơn có ba mươi ngày để trả lời đơn khởi kiện."},
+    {"w": "hearing", "pos": "n", "ipa": "/ˈhɪərɪŋ/", "vi": "phiên họp giải quyết tranh chấp, phiên điều trần", "ex": "The hearing was held online because the parties live far apart.", "ex_vi": "Phiên họp được tổ chức trực tuyến vì các bên ở xa nhau."},
+    {"w": "impartial", "pos": "adj", "ipa": "/ɪmˈpɑːʃl/", "vi": "vô tư, khách quan", "ex": "She is a friend of the owner, so she cannot be impartial.", "ex_vi": "Bà ấy là bạn của chủ công ty nên không thể vô tư, khách quan."},
+    {"w": "award", "pos": "n", "ipa": "/əˈwɔːd/", "vi": "phán quyết trọng tài", "ex": "The final award was sent to both parties in writing.", "ex_vi": "Phán quyết trọng tài cuối cùng được gửi bằng văn bản cho cả hai bên."},
+    {"w": "binding", "pos": "adj", "ipa": "/ˈbaɪndɪŋ/", "vi": "có giá trị ràng buộc", "ex": "The decision is binding, so both sides must follow it.", "ex_vi": "Quyết định có giá trị ràng buộc nên cả hai bên phải tuân theo."},
+    {"w": "enforce", "pos": "v", "ipa": "/ɪnˈfɔːs/", "vi": "cưỡng chế thi hành, thực thi", "ex": "He asked a local court to enforce the decision.", "ex_vi": "Ông ấy yêu cầu tòa án địa phương cưỡng chế thi hành quyết định."},
+    {"w": "settlement", "pos": "n", "ipa": "/ˈsetlmənt/", "vi": "thỏa thuận giải quyết tranh chấp", "ex": "The families reached a settlement the day before the trial.", "ex_vi": "Hai gia đình đạt được thỏa thuận giải quyết tranh chấp một ngày trước phiên tòa."},
+    {"w": "governing law", "pos": "n", "ipa": "/ˌɡʌvənɪŋ ˈlɔː/", "vi": "luật áp dụng, luật điều chỉnh (hợp đồng)", "ex": "The parties could not agree on the governing law of the contract.", "ex_vi": "Các bên không thống nhất được luật áp dụng cho hợp đồng."}
+  ],
+  "focus": {
+    "title": "Từ pháp lý trang trọng và từ thường",
+    "summary": "Văn bản pháp lý hay dùng terminate thay cho end, prior to thay cho before và những từ như hereby, therein. Bạn cần hiểu chúng khi đọc và biết khi nào nên viết bằng từ thường.",
+    "sections": [
+      {"heading": "Các cặp trang trọng – thông thường", "body": [
+        {"t": "table", "head": ["Trang trọng", "Thông thường", "Nghĩa"], "rows": [
+          ["terminate", "end", "chấm dứt"],
+          ["commence", "start, begin", "bắt đầu"],
+          ["notify", "tell, inform", "thông báo cho"],
+          ["prior to", "before", "trước, trước khi"],
+          ["subsequent to", "after", "sau, sau khi"],
+          ["in accordance with", "as … says, following", "theo, phù hợp với"]
+        ]},
+        {"t": "example", "en": "Either party may **terminate** this agreement. = Either side can **end** this agreement.", "vi": "Mỗi bên đều có thể chấm dứt thỏa thuận này."},
+        {"t": "p", "text": "**Prior to** và **subsequent to** là giới từ, nên theo sau là danh từ hoặc **V-ing**. **Before** và **after** đi được với cả mệnh đề."},
+        {"t": "example", "en": "**prior to the hearing** / **prior to signing** / **before the hearing began**", "vi": "trước phiên họp / trước khi ký / trước khi phiên họp bắt đầu"}
+      ]},
+      {"heading": "Nhóm here- và there-", "body": [
+        {"t": "p", "text": "**Here-** chỉ chính văn bản đang đọc. **There-** chỉ thứ vừa được nhắc tới, thường là một văn bản khác."},
+        {"t": "table", "head": ["Từ", "Nghĩa đen", "Cách hiểu"], "rows": [
+          ["**hereby**", "by this document", "bằng văn bản này, theo đây"],
+          ["**herein**", "in this document", "trong văn bản này"],
+          ["**therein**", "in that document", "trong văn bản, tài liệu đó"],
+          ["**thereof**", "of that", "của cái đó"]
+        ]},
+        {"t": "example", "en": "We **hereby confirm** the terms of the settlement.", "vi": "Bằng văn bản này, chúng tôi xác nhận các điều khoản của thỏa thuận giải quyết tranh chấp."},
+        {"t": "example", "en": "The tribunal read the report and the figures **therein**.", "vi": "Hội đồng trọng tài đọc báo cáo và các số liệu trong đó."},
+        {"t": "tip", "text": "**Hereby** đi với động từ ở hiện tại đơn mà chính lời viết ra đã thực hiện hành động: *hereby agree, hereby confirm, hereby appoint*."}
+      ]},
+      {"heading": "Khi nào nên viết từ thường, thuật ngữ khác nhau ra sao", "body": [
+        {"t": "p", "text": "Từ trang trọng không làm văn bản có giá trị pháp lý hơn. Trong email cho khách hàng, hãy ưu tiên *before, end, tell, start*. Chỉ giữ từ chuyên môn không có từ thường tương đương, như *arbitration* hay *award*."},
+        {"t": "warn", "text": "Đừng thay một nửa cấu trúc. Sai: *prior to the hearing began*. Đúng: **before** the hearing began, hoặc prior to **the hearing**."},
+        {"t": "list", "items": ["Trong trọng tài, hai bên là **claimant** và **respondent**. Tại tòa án ở Mỹ thường gọi là *plaintiff* và *defendant*.", "Quyết định của trọng tài là **award**; quyết định của tòa án là *judgment*.", "**Mediation** và **conciliation** có nơi được phân biệt, có nơi dùng thay cho nhau, nên cần xem định nghĩa trong luật hay quy tắc liên quan.", "Giai đoạn các bên yêu cầu nhau cung cấp tài liệu (*discovery*, ở Anh là *disclosure*) là nét điển hình của tố tụng thông luật; ở các nước dân luật, việc này thường hẹp hơn nhiều và do thẩm phán kiểm soát."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Which formal verb can replace \"end\" in \"Either side can end the agreement\"?", "options": ["commence", "notify", "terminate", "enforce"], "answer": 2, "explain": "Từ trang trọng của *end* là **terminate** (chấm dứt). *Commence* lại là bắt đầu, *notify* là thông báo, *enforce* là thi hành."},
+      {"type": "mcq", "q": "The parties shall try mediation ___ starting court proceedings.", "options": ["prior", "prior to", "before to", "previously"], "answer": 1, "explain": "**Prior to** + V-ing nghĩa là trước khi làm gì. *Prior* thiếu *to*, *before* không đi với *to*, còn *previously* là trạng từ nên không nối được với *starting*."},
+      {"type": "mcq", "q": "We ___ confirm that we accept the terms of the settlement.", "options": ["therein", "thereof", "hereto", "hereby"], "answer": 3, "explain": "Chính văn bản này thực hiện việc xác nhận → **hereby** confirm. *Therein* nghĩa là trong văn bản đó, *thereof* là của cái đó, *hereto* là kèm theo hoặc thuộc về văn bản này."},
+      {"type": "mcq", "q": "The arbitrator read the expert's report and checked the figures contained ___.", "options": ["therein", "hereby", "thereof", "prior to"], "answer": 0, "explain": "Số liệu nằm **trong bản báo cáo đó** → contained **therein**. *Thereof* nghĩa là của cái đó nên không đi sau *contained*."},
+      {"type": "fill", "q": "Before ___ (sign) the settlement, both sides spoke to their lawyers.", "answers": ["signing", "they signed"], "explain": "Sau *before* với cùng chủ ngữ, dùng V-ing → **signing**. Nếu thay bằng *prior to* thì vẫn là *signing*."},
+      {"type": "fill", "q": "The hearing will ___ at 9 a.m. (động từ trang trọng thay cho 'start', bắt đầu bằng chữ c)", "answers": ["commence"], "explain": "Từ trang trọng của *start* là **commence**; sau *will* dùng nguyên mẫu."},
+      {"type": "fill", "q": "The claimant shall ___ the respondent of the claim in writing. (động từ trang trọng thay cho 'tell', bắt đầu bằng chữ n)", "answers": ["notify"], "explain": "**Notify** somebody **of** something: thông báo cho ai về việc gì."},
+      {"type": "error", "parts": ["The arbitrator", "read all the documents", "prior to the hearing began", "and made careful notes."], "answer": 2, "fix": "before the hearing began", "explain": "**Prior to** không đi với mệnh đề. Có chủ ngữ và động từ *the hearing began* thì phải dùng **before**."},
+      {"type": "error", "parts": ["The parties", "hereby are agreeing", "to settle the dispute", "by arbitration."], "answer": 1, "fix": "hereby agree", "explain": "**Hereby** đi với hiện tại đơn, vì chính văn bản thực hiện hành động → hereby **agree**."},
+      {"type": "order", "words": ["to", "negotiate", "parties", "commencing", "shall", "prior", "the", "arbitration"], "answers": ["The parties shall negotiate prior to commencing arbitration.", "Prior to commencing arbitration, the parties shall negotiate."], "explain": "**Prior to** + V-ing: *prior to commencing arbitration*, nghĩa là trước khi bắt đầu tố tụng trọng tài."}
+    ]
+  },
+  "reading": {
+    "title": "A question about chairs",
+    "text": "In March, Lotus Harbour Furniture shipped 600 wooden chairs to Nordbay Stores, a chain of shops in another country. Nordbay said that 140 of the chairs had cracked legs and refused to pay. Lotus Harbour answered that the chairs had left the factory in perfect condition.\n\nNordbay's first letter was short and very formal: \"We hereby notify you that the goods do not conform to the contract. Should we fail to reach a settlement within 30 days, we shall act in accordance with clause 18 and the procedure set out therein.\" The sales manager at Lotus Harbour read it twice and then called Ms Ito, the company's lawyer.\n\nMs Ito put it into ordinary English. \"They are telling us officially that the chairs are not what they ordered. If we can't agree in a month, they will follow the steps in clause 18.\"\n\nClause 18 had two steps. First, the parties had to try mediation. Only after that could either side take the dispute to arbitration, where the award would be final and binding. Litigation was not part of the plan. Neither company wanted to fight in the courts of the other's country, and both preferred a private hearing that would keep their business out of the news.\n\nDirect negotiation failed, but the mediator needed only one day. She had no power to decide who was right. Instead, she spoke to each side separately and asked what they really wanted. Nordbay needed good chairs before the summer sales; Lotus Harbour wanted to keep an important customer. By six o'clock they had signed a settlement. Lotus Harbour would replace the damaged chairs, and Nordbay would pay for the rest at once.\n\n\"The letter sounded like war,\" the sales manager said later. \"In the end it was just a question about chairs.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How wooden chairs are made and shipped.", "How a business dispute was settled without going to court.", "Why formal letters are illegal.", "How a company won an arbitration case."], "answer": 1, "tag": "gist", "explain": "Bài kể tranh chấp về lô ghế và kết thúc bằng thỏa thuận đạt được qua hòa giải. Vụ việc chưa đi tới trọng tài hay tòa án."},
+      {"type": "mcq", "q": "Why did Nordbay refuse to pay?", "options": ["Some of the chairs were damaged.", "The chairs arrived after the summer sales.", "The price had been increased.", "It had received only 140 chairs."], "answer": 0, "tag": "detail", "explain": "Đoạn 1: Nordbay said that 140 of the chairs had cracked legs and refused to pay. Con số 140 là số ghế bị nứt chân, không phải số ghế nhận được."},
+      {"type": "mcq", "q": "In paragraph 2, \"therein\" refers to something that is", "options": ["in the letter", "in the factory", "in the settlement", "in clause 18"], "answer": 3, "tag": "vocabulary", "explain": "**Therein** chỉ thứ vừa nhắc tới: clause 18 and the procedure set out therein, tức là thủ tục nêu trong điều khoản 18. Nếu muốn nói trong chính lá thư thì dùng *herein*."},
+      {"type": "mcq", "q": "Why had the companies chosen arbitration instead of litigation?", "options": ["Arbitration is always free.", "Their lawyers did not know the courts.", "They wanted privacy and did not want to use foreign courts.", "They wanted a decision that was not binding."], "answer": 2, "tag": "detail", "explain": "Đoạn 4: Neither company wanted to fight in the courts of the other's country, and both preferred a private hearing. Phán quyết trọng tài lại có giá trị ràng buộc: final and binding."},
+      {"type": "mcq", "q": "What made the mediation successful?", "options": ["The mediator decided that Nordbay was right.", "The sales manager wrote a more formal letter.", "The mediator found out what each side really needed.", "Lotus Harbour proved that the chairs were perfect."], "answer": 2, "tag": "inference", "explain": "Đoạn 5: she spoke to each side separately and asked what they really wanted. Bà không có quyền phân xử: She had no power to decide who was right."}
+    ]
+  }
+}

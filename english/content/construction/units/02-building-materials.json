@@ -1,0 +1,74 @@
+{
+  "id": "construction-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Building Materials",
+  "title_vi": "Vật liệu xây dựng",
+  "summary": "Bê tông, gỗ, thép, kính và các tính chất của chúng. Bài này học gọi tên vật liệu và xếp đúng trật tự các từ trong những cụm dài như a reinforced concrete beam.",
+  "words": [
+    {"w": "concrete", "pos": "n", "ipa": "/ˈkɒŋkriːt/", "vi": "bê tông", "ex": "Concrete is poured while it is still wet and soft.", "ex_vi": "Bê tông được đổ khi còn ướt và mềm."},
+    {"w": "cement", "pos": "n", "ipa": "/sɪˈment/", "vi": "xi măng", "ex": "Keep the bags of cement in a dry place.", "ex_vi": "Hãy để các bao xi măng ở nơi khô ráo."},
+    {"w": "aggregate", "pos": "n", "ipa": "/ˈæɡrɪɡət/", "vi": "cốt liệu (cát, đá, sỏi)", "ex": "Sand and gravel are the most common types of aggregate.", "ex_vi": "Cát và sỏi là những loại cốt liệu phổ biến nhất."},
+    {"w": "mortar", "pos": "n", "ipa": "/ˈmɔːtə/", "vi": "vữa", "ex": "The bricklayer spread a layer of mortar on the wall.", "ex_vi": "Người thợ xây trải một lớp vữa lên tường."},
+    {"w": "admixture", "pos": "n", "ipa": "/ədˈmɪkstʃə/", "vi": "phụ gia (bê tông)", "ex": "This admixture makes the concrete set more slowly in hot weather.", "ex_vi": "Phụ gia này làm bê tông đông kết chậm hơn khi trời nóng."},
+    {"w": "brick", "pos": "n", "ipa": "/brɪk/", "vi": "gạch (xây)", "ex": "The old factory was built of red brick.", "ex_vi": "Nhà máy cũ được xây bằng gạch đỏ."},
+    {"w": "timber", "pos": "n", "ipa": "/ˈtɪmbə/", "vi": "gỗ xây dựng", "ex": "The roof frame is made of timber from local forests.", "ex_vi": "Khung mái làm bằng gỗ từ các khu rừng trong vùng."},
+    {"w": "plywood", "pos": "n", "ipa": "/ˈplaɪwʊd/", "vi": "gỗ dán, ván ép nhiều lớp", "ex": "Sheets of plywood were used to cover the floor.", "ex_vi": "Các tấm gỗ dán được dùng để phủ sàn."},
+    {"w": "plasterboard", "pos": "n", "ipa": "/ˈplɑːstəbɔːd/", "vi": "tấm thạch cao", "ex": "The ceiling is made of plasterboard fixed to a metal frame.", "ex_vi": "Trần làm bằng tấm thạch cao gắn vào khung kim loại."},
+    {"w": "stainless steel", "pos": "n", "ipa": "/ˌsteɪnləs ˈstiːl/", "vi": "thép không gỉ, inox", "ex": "The handrails are made of stainless steel.", "ex_vi": "Tay vịn làm bằng thép không gỉ."},
+    {"w": "ceramic tile", "pos": "n", "ipa": "/səˌræmɪk ˈtaɪl/", "vi": "gạch ceramic, gạch men", "ex": "White ceramic tiles cover the bathroom walls.", "ex_vi": "Gạch men trắng ốp kín các bức tường phòng tắm."},
+    {"w": "glazing", "pos": "n", "ipa": "/ˈɡleɪzɪŋ/", "vi": "phần kính, hệ kính (cửa, mặt dựng)", "ex": "Double glazing keeps the rooms warm and quiet.", "ex_vi": "Kính hai lớp giữ cho phòng ấm và yên tĩnh."},
+    {"w": "insulation", "pos": "n", "ipa": "/ˌɪnsjuˈleɪʃn/", "vi": "vật liệu cách nhiệt, lớp cách nhiệt", "ex": "There is no insulation in the roof, so the top floor gets very hot.", "ex_vi": "Mái không có lớp cách nhiệt nên tầng trên cùng rất nóng."},
+    {"w": "waterproof membrane", "pos": "n", "ipa": "/ˌwɔːtəpruːf ˈmembreɪn/", "vi": "màng chống thấm", "ex": "A waterproof membrane protects the basement walls from groundwater.", "ex_vi": "Một lớp màng chống thấm bảo vệ tường tầng hầm khỏi nước ngầm."},
+    {"w": "compressive strength", "pos": "n", "ipa": "/kəmˌpresɪv ˈstreŋθ/", "vi": "cường độ chịu nén", "ex": "The laboratory tests the compressive strength of each concrete sample.", "ex_vi": "Phòng thí nghiệm kiểm tra cường độ chịu nén của từng mẫu bê tông."},
+    {"w": "tensile strength", "pos": "n", "ipa": "/ˈtensaɪl streŋθ/", "vi": "cường độ chịu kéo", "ex": "Steel has a much higher tensile strength than concrete.", "ex_vi": "Thép có cường độ chịu kéo cao hơn bê tông rất nhiều."},
+    {"w": "corrosion", "pos": "n", "ipa": "/kəˈrəʊʒn/", "vi": "sự ăn mòn", "ex": "Salt from the sea causes corrosion in steel parts.", "ex_vi": "Muối biển gây ăn mòn các chi tiết bằng thép."},
+    {"w": "durable", "pos": "adj", "ipa": "/ˈdjʊərəbl/", "vi": "bền, lâu hỏng", "ex": "Stone is expensive, but it is a very durable material.", "ex_vi": "Đá đắt tiền nhưng là vật liệu rất bền."}
+  ],
+  "focus": {
+    "title": "Trật tự tính từ và danh từ ghép",
+    "summary": "Tên vật liệu và cấu kiện trong tiếng Anh thường là một chuỗi từ dài. Từ chính nằm ở cuối, các từ đứng trước theo một trật tự gần như cố định.",
+    "sections": [
+      {"heading": "Trật tự tính từ", "body": [
+        {"t": "formula", "text": "ý kiến + kích cỡ + tuổi + hình dạng + màu + nguồn gốc + vật liệu + danh từ"},
+        {"t": "table", "head": ["Loại", "Từ thường gặp"], "rows": [["Ý kiến", "beautiful, strong, cheap"], ["Kích cỡ", "large, long, thin, high"], ["Tuổi", "new, old, modern"], ["Hình dạng", "round, square, flat"], ["Màu", "grey, white, red"], ["Nguồn gốc", "Italian, local"], ["Vật liệu", "steel, wooden, concrete, ceramic"]]},
+        {"t": "example", "en": "a **large round steel** tank", "vi": "một bể thép tròn lớn", "note": "kích cỡ → hình dạng → vật liệu"},
+        {"t": "example", "en": "**beautiful old wooden** doors", "vi": "những cánh cửa gỗ cũ rất đẹp", "note": "ý kiến → tuổi → vật liệu"},
+        {"t": "tip", "text": "Từ chỉ **vật liệu** luôn đứng gần danh từ chính nhất. Thực tế hiếm khi dùng quá ba tính từ liền nhau."}
+      ]},
+      {"heading": "Danh từ ghép", "body": [
+        {"t": "p", "text": "Hai hay nhiều danh từ có thể ghép lại. **Danh từ cuối là vật được nói đến**, các từ trước cho biết vật liệu, loại hoặc công dụng. Khi dịch sang tiếng Việt, hãy đọc từ phải sang trái."},
+        {"t": "example", "en": "a **concrete beam**", "vi": "một cây dầm bê tông", "note": "beam là từ chính"},
+        {"t": "example", "en": "a **reinforced concrete beam**", "vi": "một cây dầm bê tông cốt thép", "note": "reinforced bổ nghĩa cho concrete, cả cụm bổ nghĩa cho beam"},
+        {"t": "table", "head": ["Cụm từ", "Diễn giải", "Nghĩa"], "rows": [["a roof tile", "a tile for a roof", "viên ngói lợp"], ["a brick wall", "a wall made of brick", "bức tường gạch"], ["a steel door frame", "a door frame made of steel", "khung cửa bằng thép"], ["floor insulation", "insulation for a floor", "lớp cách nhiệt sàn"]]}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Danh từ đứng trước thường ở **số ít**, chỉ danh từ cuối thêm -s. Sai: *two doors frames.* Đúng: two **door frames**."},
+        {"t": "list", "items": ["Đừng xếp theo trật tự tiếng Việt. Sai: *a beam steel*. Đúng: a **steel beam**.", "Dùng V3 chứ không dùng V-ing khi vật liệu đã được xử lý: **reinforced** concrete, **laminated** glass, **galvanised** steel."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The roof of the sports hall is supported by ___.", "options": ["steel long beams", "long steel beams", "long beams steel", "steel beams long"], "answer": 1, "explain": "Kích cỡ đứng trước vật liệu, và danh từ chính *beams* ở cuối → **long steel beams**."},
+      {"type": "mcq", "q": "The owners want to keep the ___ in the entrance hall.", "options": ["wooden beautiful old doors", "old wooden beautiful doors", "beautiful old wooden doors", "wooden old beautiful doors"], "answer": 2, "explain": "Trật tự là ý kiến (*beautiful*) → tuổi (*old*) → vật liệu (*wooden*) → danh từ."},
+      {"type": "mcq", "q": "The garden is separated from the road by ___.", "options": ["a wall brick", "a brick's wall", "a bricks wall", "a brick wall"], "answer": 3, "explain": "Danh từ chỉ vật liệu đứng trước, ở số ít, không có sở hữu cách → **a brick wall**."},
+      {"type": "mcq", "q": "The columns are made of ___, which is concrete with steel bars inside it.", "options": ["reinforced concrete", "reinforcing concrete", "concrete reinforced", "reinforce concrete"], "answer": 0, "explain": "Bê tông **được** gia cường bằng thép nên dùng V3 đứng trước danh từ → **reinforced concrete** (bê tông cốt thép)."},
+      {"type": "fill", "q": "We need two hundred ___ (roof / tile) for the new garage.", "answers": ["roof tiles", "roofing tiles"], "explain": "Danh từ chính là *tile*, đứng cuối và thêm -s; *roof* giữ số ít → **roof tiles**."},
+      {"type": "fill", "q": "The kitchen floor is covered with ___ (grey / square) ceramic tiles.", "answers": ["square grey"], "explain": "Hình dạng đứng trước màu sắc, rồi mới tới vật liệu → **square grey** ceramic tiles."},
+      {"type": "fill", "q": "There is a ___ (stone / high) wall around the old garden.", "answers": ["high stone"], "explain": "Kích cỡ (*high*) đứng trước vật liệu (*stone*) → a **high stone** wall."},
+      {"type": "error", "parts": ["The carpenter repaired", "three windows frames", "on the first floor", "last week."], "answer": 1, "fix": "three window frames", "explain": "Trong danh từ ghép, từ đứng trước ở số ít, chỉ từ chính ở cuối có -s: **window frames**."},
+      {"type": "error", "parts": ["The new footbridge has", "two slim columns", "and a", "concrete long deck."], "answer": 3, "fix": "long concrete deck", "explain": "Từ chỉ vật liệu phải đứng sát danh từ chính, sau từ chỉ kích cỡ: **long concrete deck**."},
+      {"type": "order", "words": ["round", "installed", "tank", "a", "they", "steel", "large"], "answers": ["They installed a large round steel tank."], "explain": "Chủ ngữ + động từ + **a** + kích cỡ (*large*) + hình dạng (*round*) + vật liệu (*steel*) + danh từ (*tank*)."}
+    ]
+  },
+  "reading": {
+    "title": "Materials for a building beside the sea",
+    "text": "Port Mallow is a small fishing town where the wind carries salt all year round. When the town decided to build a new rescue boat station on the harbour, the first question was not how it should look, but what it should be made of.\n\nThe main frame is reinforced concrete. Concrete has high compressive strength, but it is weak when it is pulled or bent, so steel bars are placed inside it to provide tensile strength. Near the sea this creates a danger. If salt water reaches the bars, corrosion begins, the rusting steel takes up more space, and the concrete around it cracks. For this reason the engineers used a dense concrete mix and increased the layer of concrete that covers the bars.\n\nSmall parts needed care too. In the old station, ordinary steel bolts had to be replaced every few years. In the new one, all the outside bolts and handrails are stainless steel. They cost about four times as much, but they should last far longer.\n\nThe outside walls are covered with local timber boards. Some people in the town were surprised, because they thought wood would be the first thing to fail. In fact, a durable type of timber can perform well beside the sea if air can move behind the boards and dry them after rain. Behind this air gap there is a waterproof membrane, and behind the membrane a thick layer of insulation keeps the crew room warm.\n\nThe large boat hall is different. It is not heated, so no insulation was needed there, and the money that was saved paid for better glazing in the control room. From there, the crew can now watch the harbour through wide windows that stay clear even on the coldest nights.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How a rescue boat is repaired.", "Why the town lost its old harbour.", "How timber is cut in local forests.", "How materials were chosen for a building near the sea."], "answer": 3, "tag": "gist", "explain": "Đoạn 1 nêu câu hỏi *what it should be made of*, các đoạn sau lần lượt nói về bê tông, bu lông, gỗ, lớp cách nhiệt và kính của trạm cứu hộ."},
+      {"type": "mcq", "q": "Why are steel bars placed inside the concrete?", "options": ["To give it tensile strength.", "To make it dry faster.", "To keep salt water out.", "To make it lighter."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: *steel bars are placed inside it to provide tensile strength*. Việc ngăn nước muối là nhờ bê tông đặc và lớp bê tông bảo vệ dày hơn."},
+      {"type": "mcq", "q": "What does the text say about the stainless steel bolts?", "options": ["They were taken from the old station.", "They are cheaper than ordinary bolts.", "They cost more but should last longer.", "They must be replaced every few years."], "answer": 2, "tag": "detail", "explain": "Đoạn 3: *They cost about four times as much, but they should last far longer*. Loại phải thay vài năm một lần là bu lông thép thường ở trạm cũ."},
+      {"type": "mcq", "q": "What helps the timber boards to stay in good condition?", "options": ["A thick coat of paint.", "Air that moves behind them.", "Heating in the boat hall.", "Steel bars inside the wood."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: gỗ bền tốt *if air can move behind the boards and dry them after rain*."},
+      {"type": "mcq", "q": "What can be inferred about the control room?", "options": ["It has no windows.", "It is inside the boat hall.", "Its windows are better than first planned.", "It is colder than the boat hall."], "answer": 2, "tag": "inference", "explain": "Đoạn cuối: tiền tiết kiệm từ lớp cách nhiệt *paid for better glazing in the control room*, tức là phần kính được nâng cấp nhờ khoản dư ra."}
+    ]
+  }
+}

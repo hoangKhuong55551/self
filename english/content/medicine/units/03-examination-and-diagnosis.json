@@ -1,0 +1,77 @@
+{
+  "id": "medicine-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Examination and Diagnosis",
+  "title_vi": "Khám và chẩn đoán",
+  "summary": "Từ dấu hiệu sinh tồn đến phim chụp, mỗi kết quả giúp bác sĩ tiến gần hơn tới chẩn đoán. Bài này học từ vựng về khám, xét nghiệm và cách nói mức độ chắc chắn với must, may, might, could, can't be.",
+  "words": [
+    {"w": "physical examination", "pos": "n", "ipa": "/ˌfɪzɪkl ɪɡˌzæmɪˈneɪʃn/", "vi": "khám thực thể, khám lâm sàng", "ex": "The doctor did a physical examination before ordering any tests.", "ex_vi": "Bác sĩ khám thực thể trước khi chỉ định xét nghiệm."},
+    {"w": "diagnosis", "pos": "n", "ipa": "/ˌdaɪəɡˈnəʊsɪs/", "vi": "chẩn đoán", "ex": "We need one more test to confirm the diagnosis.", "ex_vi": "Chúng tôi cần thêm một xét nghiệm nữa để khẳng định chẩn đoán."},
+    {"w": "vital signs", "pos": "n", "ipa": "/ˌvaɪtl ˈsaɪnz/", "vi": "dấu hiệu sinh tồn", "ex": "The nurse writes down the patient's vital signs every hour.", "ex_vi": "Điều dưỡng ghi lại dấu hiệu sinh tồn của người bệnh mỗi giờ."},
+    {"w": "blood pressure", "pos": "n", "ipa": "/ˈblʌd ˌpreʃə/", "vi": "huyết áp", "ex": "Sit quietly for a few minutes before we measure your blood pressure.", "ex_vi": "Bạn ngồi yên vài phút rồi chúng tôi đo huyết áp nhé."},
+    {"w": "pulse", "pos": "n", "ipa": "/pʌls/", "vi": "mạch", "ex": "She put two fingers on his wrist and felt his pulse.", "ex_vi": "Cô ấy đặt hai ngón tay lên cổ tay anh để bắt mạch."},
+    {"w": "stethoscope", "pos": "n", "ipa": "/ˈsteθəskəʊp/", "vi": "ống nghe", "ex": "Dr Lam listened to my lungs with a stethoscope.", "ex_vi": "Bác sĩ Lam nghe phổi cho tôi bằng ống nghe."},
+    {"w": "blood test", "pos": "n", "ipa": "/ˈblʌd test/", "vi": "xét nghiệm máu", "ex": "The blood test showed that she had too little iron.", "ex_vi": "Xét nghiệm máu cho thấy cô ấy thiếu sắt."},
+    {"w": "sample", "pos": "n", "ipa": "/ˈsɑːmpl/", "vi": "mẫu bệnh phẩm", "ex": "Write the patient's name on the sample before you send it to the lab.", "ex_vi": "Hãy ghi tên người bệnh lên mẫu bệnh phẩm trước khi gửi tới phòng xét nghiệm."},
+    {"w": "X-ray", "pos": "n", "ipa": "/ˈeks reɪ/", "vi": "X-quang, phim X-quang", "ex": "The X-ray shows a small crack in the bone.", "ex_vi": "Phim X-quang cho thấy một vết nứt nhỏ ở xương."},
+    {"w": "ultrasound", "pos": "n", "ipa": "/ˈʌltrəsaʊnd/", "vi": "siêu âm", "ex": "They saw the baby for the first time on the ultrasound.", "ex_vi": "Họ nhìn thấy em bé lần đầu tiên khi siêu âm."},
+    {"w": "CT scan", "pos": "n", "ipa": "/ˌsiː ˈtiː skæn/", "vi": "chụp cắt lớp vi tính (CT)", "ex": "After the accident he had a CT scan of his head.", "ex_vi": "Sau tai nạn, anh ấy được chụp CT sọ não."},
+    {"w": "ECG", "pos": "n", "ipa": "/ˌiː siː ˈdʒiː/", "vi": "điện tâm đồ", "ex": "An ECG records the electrical activity of the heart.", "ex_vi": "Điện tâm đồ ghi lại hoạt động điện của tim."},
+    {"w": "fracture", "pos": "n", "ipa": "/ˈfræktʃə/", "vi": "gãy xương", "ex": "A wrist fracture is common when people fall on their hands.", "ex_vi": "Gãy xương cổ tay rất hay gặp khi người ta ngã chống tay."},
+    {"w": "infection", "pos": "n", "ipa": "/ɪnˈfekʃn/", "vi": "nhiễm trùng", "ex": "Washing your hands helps to prevent infection.", "ex_vi": "Rửa tay giúp phòng ngừa nhiễm trùng."},
+    {"w": "appendicitis", "pos": "n", "ipa": "/əˌpendəˈsaɪtɪs/", "vi": "viêm ruột thừa", "ex": "He went to hospital with appendicitis and had an operation that night.", "ex_vi": "Anh ấy nhập viện vì viêm ruột thừa và được mổ ngay đêm đó."},
+    {"w": "pneumonia", "pos": "n", "ipa": "/njuːˈməʊniə/", "vi": "viêm phổi", "ex": "Pneumonia can be serious for very young and very old people.", "ex_vi": "Viêm phổi có thể nguy hiểm với trẻ nhỏ và người cao tuổi."},
+    {"w": "abnormal", "pos": "adj", "ipa": "/æbˈnɔːml/", "vi": "bất thường", "ex": "An abnormal result does not always mean that you are ill.", "ex_vi": "Kết quả bất thường không phải lúc nào cũng có nghĩa là bạn bị bệnh."},
+    {"w": "rule out", "pos": "v", "ipa": "/ˌruːl ˈaʊt/", "vi": "loại trừ (khả năng mắc một bệnh)", "ex": "The doctor ordered a scan to rule out a more serious problem.", "ex_vi": "Bác sĩ chỉ định chụp chiếu để loại trừ một vấn đề nghiêm trọng hơn."}
+  ],
+  "focus": {
+    "title": "Mức độ chắc chắn: must, may, might, could, can't be",
+    "summary": "Khi chưa có kết luận cuối cùng, bác sĩ phải nói rõ mình chắc đến đâu. Động từ khuyết thiếu giúp phân biệt gần như chắc chắn, có thể và không thể.",
+    "sections": [
+      {"heading": "Thang mức độ", "body": [
+        {"t": "formula", "text": "S + must / may / might / could / can't + V nguyên mẫu"},
+        {"t": "table", "head": ["Mức độ", "Động từ", "Ví dụ"], "rows": [
+          ["Gần như chắc chắn đúng", "must", "You have walked all day. You **must be** tired."],
+          ["Có thể đúng", "may / might / could", "It **may be** a simple infection."],
+          ["Có thể không đúng", "may not / might not", "The test **might not show** the problem yet."],
+          ["Gần như chắc chắn không", "can't / cannot", "This **can't be** her file. The date of birth is wrong."]
+        ]},
+        {"t": "p", "text": "**May, might** và **could** gần như nhau khi nói về khả năng. *Might* và *could* nghe dè dặt hơn một chút."},
+        {"t": "tip", "text": "Khi đã có bằng chứng rõ ràng, dùng luôn **is / isn't**: *The X-ray shows a break. It **is** a fracture.* **Must** dành cho suy luận có căn cứ, chưa phải khẳng định."}
+      ]},
+      {"heading": "Nêu căn cứ và cách nói thận trọng", "body": [
+        {"t": "p", "text": "Người bệnh cần biết vì sao bác sĩ nghĩ như vậy và bước tiếp theo là gì. Hãy nối phần suy luận với căn cứ bằng **because, so, but**."},
+        {"t": "example", "en": "It **could be** pneumonia, **so** we would like to do a chest X-ray.", "vi": "Có thể là viêm phổi nên chúng tôi muốn chụp X-quang ngực."},
+        {"t": "example", "en": "It **might be** a muscle strain, **but** we need to rule out a fracture.", "vi": "Có thể chỉ là căng cơ, nhưng chúng tôi cần loại trừ gãy xương."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Trái nghĩa của **must be** khi suy luận là **can't be**, không phải *mustn't be*. *Mustn't* nghĩa là cấm: You **mustn't** smoke here."},
+        {"t": "list", "items": ["Sau động từ khuyết thiếu là V nguyên mẫu, không có *to* và không thêm -s: it **might come** back.", "**may be** (động từ) viết rời; **maybe** (trạng từ) viết liền và thường đứng đầu câu: *It **may be** an allergy. / **Maybe** it is an allergy.*", "Không dùng *can* để đoán về một ca cụ thể: nói *It **could** be a virus*, không nói *It can be a virus*."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "This ___ Mr Dũng's X-ray: he hurt his arm, and this picture shows a foot.", "options": ["must be", "can't be", "may be", "mustn't be"], "answer": 1, "explain": "Phim chụp bàn chân trong khi ông ấy đau tay, nên gần như chắc chắn không phải → **can't be**. *mustn't be* mang nghĩa cấm, không dùng để suy luận."},
+      {"type": "mcq", "q": "The result ___ a mistake in the lab, but we won't know until we repeat the test.", "options": ["can't be", "maybe", "must be", "may be"], "answer": 3, "explain": "*We won't know until...* cho thấy mới là khả năng → **may be**. *maybe* là trạng từ, không làm động từ của câu; *must be* quá chắc chắn so với vế sau."},
+      {"type": "mcq", "q": "The doctor isn't sure yet. The pain ___ from a problem in the back.", "options": ["might come", "might comes", "might to come", "might coming"], "answer": 0, "explain": "Sau **might** là động từ nguyên mẫu không *to* → **might come**."},
+      {"type": "mcq", "q": "Nurse Hà has worked for sixteen hours without a break. She ___ exhausted.", "options": ["can't be", "mustn't be", "must be", "must being"], "answer": 2, "explain": "Có căn cứ mạnh là làm liền mười sáu tiếng → suy luận gần như chắc chắn: **must be**. *Must* đi với động từ nguyên mẫu, không đi với *being*."},
+      {"type": "fill", "q": "The thermometer shows 20°C for a patient who is awake and talking. It ___ (must / can't) be broken.", "answers": ["must"], "explain": "Một người tỉnh táo nói chuyện không thể có thân nhiệt 20°C, nên gần như chắc chắn nhiệt kế hỏng → **must**."},
+      {"type": "fill", "q": "Your results ___ (may / be) ready this afternoon, but the lab is very busy, so I can't promise.", "answers": ["may be"], "explain": "Mới là khả năng → **may + be**, viết rời thành hai từ."},
+      {"type": "fill", "q": "This sample ___ (can't / belong) to Ms Yến. She hasn't given one yet.", "answers": ["can't belong", "cannot belong", "can not belong"], "explain": "Cô ấy chưa hề lấy mẫu nên chắc chắn không phải của cô ấy → **can't + V nguyên mẫu**."},
+      {"type": "error", "parts": ["The pain in his side", "might to be", "a sign of appendicitis,", "so he needs an ultrasound."], "answer": 1, "fix": "might be", "explain": "Sau động từ khuyết thiếu **might** không có *to* → might be."},
+      {"type": "error", "parts": ["This mustn't be", "my blood test", "because the name on the label", "is not mine."], "answer": 0, "fix": "This can't be", "explain": "Suy luận rằng điều gì đó chắc chắn không đúng thì dùng **can't be**; *mustn't* nghĩa là không được phép."},
+      {"type": "order", "words": ["need", "patient", "an", "not", "the", "operation", "may"], "answers": ["The patient may not need an operation."], "explain": "Phủ định của khả năng: **S + may not + V nguyên mẫu** → The patient may not need, rồi đến tân ngữ *an operation*."}
+    ]
+  },
+  "reading": {
+    "title": "A pain that moved",
+    "text": "Nam, a twenty-year-old student, arrives at the emergency department at ten in the evening. His stomach has been hurting since the morning. At first he thought it must be the seafood he ate the night before. By the afternoon, however, the pain had moved from the middle of his stomach to the lower right side, and now it hurts to walk.\n\nA nurse takes his vital signs. His blood pressure is normal, but he has a slight fever and his pulse is fast. Then Dr Quyên does a physical examination. When she presses gently on the lower right side, Nam pulls away.\n\n\"It could be appendicitis,\" she tells him. \"The way the pain moved is typical. But several other problems can look similar, so I don't want to guess. It might be a stomach infection, or it may be a small stone in the urinary system.\"\n\nShe sends blood and urine samples to the lab and asks Nam not to eat or drink for the moment, in case he needs an operation. An hour later the results are back. His white blood cell count is high, which suggests that his body is fighting something, but it does not say what or where. There is no blood in the urine, so a stone is less likely.\n\nThe ultrasound gives a clearer picture. The appendix is swollen and wider than normal. Dr Quyên calls the surgeon, who looks at the images, examines Nam again and agrees with the diagnosis.\n\nNam is surprised. \"So it can't be the seafood?\" he asks. Dr Quyên smiles. \"No, the seafood is innocent. You were right to come tonight, though. With this kind of pain, it is not a good idea to wait and see.\"",
+    "questions": [
+      {"type": "mcq", "q": "What does the text mainly describe?", "options": ["How doctors reach a diagnosis step by step.", "Why seafood is dangerous.", "How surgeons remove an appendix.", "Why students often feel ill."], "answer": 0, "tag": "gist", "explain": "Bài đi lần lượt từ hỏi bệnh, dấu hiệu sinh tồn, khám, xét nghiệm đến siêu âm rồi mới kết luận; không mô tả ca mổ."},
+      {"type": "mcq", "q": "What did Nam believe at first?", "options": ["He had hurt himself while walking.", "He had a stone in his urinary system.", "The seafood had caused the pain.", "He needed an operation."], "answer": 2, "tag": "detail", "explain": "Đoạn 1: At first he thought it must be the seafood he ate the night before."},
+      {"type": "mcq", "q": "Why does Dr Quyên ask Nam not to eat or drink?", "options": ["Because he has a fever.", "Because the seafood was bad.", "Because the lab is closed.", "Because he may need an operation."], "answer": 3, "tag": "detail", "explain": "Đoạn 4: asks Nam not to eat or drink for the moment, in case he needs an operation."},
+      {"type": "mcq", "q": "What do the blood results show?", "options": ["Exactly where the problem is.", "That his body is probably fighting something.", "That he has a stone.", "That everything is normal."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: His white blood cell count is high, which suggests that his body is fighting something. Kết quả không cho biết vị trí hay nguyên nhân."},
+      {"type": "mcq", "q": "What does Dr Quyên mean by \"the seafood is innocent\"?", "options": ["The seafood was very fresh.", "Nam should eat more seafood.", "The seafood did not cause the problem.", "Nobody else ate the seafood."], "answer": 2, "tag": "vocabulary", "explain": "*Innocent* vốn là vô tội; ở đây bác sĩ nói đùa rằng hải sản không phải là nguyên nhân gây đau."}
+    ]
+  }
+}

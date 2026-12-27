@@ -173,14 +173,14 @@ def _focus(esp, toeic, due_counts, rhythm):
 PATH_COLUMNS = 5   # số trạm mỗi hàng của đường bay trên màn hình rộng
 
 
-def _flight_path(overviews):
+def _flight_path(user, overviews):
     """
     Lộ trình bài học của ngành đang học, xếp thành đường bay lượn qua lại từng hàng.
     `link` là hướng của đoạn nối từ trạm trước; `near` là các trạm quanh bài hiện tại (điện thoại chỉ hiện nhóm này).
     """
     if not overviews:
         return None
-    o = next((o for o in overviews if o['started'] and o['next']), overviews[0])
+    o = services.current_overview(user, overviews) or overviews[0]
     upcoming = o['next']
     here = o['units'].index(upcoming) if upcoming else len(o['units']) - 1
     stops = []
@@ -207,7 +207,7 @@ def home(request):
     rhythm = _rhythm(request.user, today)
     due = review_all_service.due_counts(request.user, today)
     return render(request, 'english/home.html', {
-        'path': _flight_path(overviews), 'toeic': toeic,
+        'path': _flight_path(request.user, overviews), 'toeic': toeic,
         'rhythm': rhythm, 'focus': _focus(esp, toeic, due, rhythm), 'due': due,
         'learned_total': esp['learned'] + toeic['vocab']['learned'] + CustomWord.objects.filter(user=request.user).count(),
         'my_words': CustomWord.objects.filter(user=request.user).count(),

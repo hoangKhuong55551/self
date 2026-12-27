@@ -1,0 +1,77 @@
+{
+  "id": "tourism-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Booking a Trip",
+  "title_vi": "Đặt tour và chuyến đi",
+  "summary": "Từ lúc khách hỏi tour đến lúc cầm thẻ lên máy bay có rất nhiều thứ phải chốt. Bài này học từ vựng về vé, tour, tiền cọc và cách nói về tương lai cho kế hoạch, lịch hẹn, lịch trình và lời hứa.",
+  "words": [
+    {"w": "itinerary", "pos": "n", "ipa": "/aɪˈtɪnərəri/", "vi": "lịch trình chuyến đi", "ex": "The itinerary includes two nights in Hoi An and one night in Hue.", "ex_vi": "Lịch trình gồm hai đêm ở Hội An và một đêm ở Huế."},
+    {"w": "package tour", "pos": "n", "ipa": "/ˈpækɪdʒ tʊə/", "vi": "tour trọn gói", "ex": "Their package tour covers flights, hotels and most meals.", "ex_vi": "Tour trọn gói của họ bao gồm vé máy bay, khách sạn và hầu hết các bữa ăn."},
+    {"w": "tour operator", "pos": "n", "ipa": "/ˈtʊər ˌɒpəreɪtə/", "vi": "công ty lữ hành (đơn vị tổ chức tour)", "ex": "The tour operator hires its own buses and guides.", "ex_vi": "Công ty lữ hành tự thuê xe và hướng dẫn viên."},
+    {"w": "travel agent", "pos": "n", "ipa": "/ˈtrævl ˌeɪdʒənt/", "vi": "nhân viên đại lý du lịch, đại lý du lịch", "ex": "Our travel agent found a cheaper flight on the same day.", "ex_vi": "Nhân viên đại lý du lịch đã tìm cho chúng tôi một chuyến bay rẻ hơn trong cùng ngày."},
+    {"w": "fare", "pos": "n", "ipa": "/feə/", "vi": "giá vé (tàu, xe, máy bay)", "ex": "The fare is lower if you travel in the middle of the week.", "ex_vi": "Giá vé thấp hơn nếu bạn đi vào giữa tuần."},
+    {"w": "return ticket", "pos": "n", "ipa": "/rɪˌtɜːn ˈtɪkɪt/", "vi": "vé khứ hồi", "ex": "A return ticket often costs less than two single tickets.", "ex_vi": "Một vé khứ hồi thường rẻ hơn hai vé một chiều."},
+    {"w": "departure", "pos": "n", "ipa": "/dɪˈpɑːtʃə/", "vi": "sự khởi hành, giờ khởi hành", "ex": "Please arrive at the airport two hours before departure.", "ex_vi": "Vui lòng có mặt ở sân bay hai tiếng trước giờ khởi hành."},
+    {"w": "stopover", "pos": "n", "ipa": "/ˈstɒpəʊvə/", "vi": "chặng dừng chân giữa hành trình", "ex": "We had a two-day stopover in Bangkok on the way to London.", "ex_vi": "Chúng tôi dừng chân hai ngày ở Bangkok trên đường tới London."},
+    {"w": "baggage allowance", "pos": "n", "ipa": "/ˈbæɡɪdʒ əˌlaʊəns/", "vi": "hạn mức hành lý (miễn cước)", "ex": "The baggage allowance on this flight is twenty kilos per person.", "ex_vi": "Hạn mức hành lý của chuyến bay này là hai mươi cân mỗi người."},
+    {"w": "boarding pass", "pos": "n", "ipa": "/ˈbɔːdɪŋ pɑːs/", "vi": "thẻ lên máy bay", "ex": "You can save your boarding pass on your phone.", "ex_vi": "Bạn có thể lưu thẻ lên máy bay trong điện thoại."},
+    {"w": "peak season", "pos": "n", "ipa": "/ˈpiːk ˌsiːzn/", "vi": "mùa cao điểm", "ex": "Hotels near the beach are always full in peak season.", "ex_vi": "Các khách sạn gần biển luôn kín phòng vào mùa cao điểm."},
+    {"w": "low season", "pos": "n", "ipa": "/ˈləʊ ˌsiːzn/", "vi": "mùa thấp điểm", "ex": "Many resorts offer discounts during the low season.", "ex_vi": "Nhiều khu nghỉ dưỡng giảm giá trong mùa thấp điểm."},
+    {"w": "deposit", "pos": "n", "ipa": "/dɪˈpɒzɪt/", "vi": "tiền đặt cọc", "ex": "You need to pay a deposit of thirty per cent today.", "ex_vi": "Anh chị cần trả tiền đặt cọc ba mươi phần trăm trong hôm nay."},
+    {"w": "travel insurance", "pos": "n", "ipa": "/ˈtrævl ɪnˌʃʊərəns/", "vi": "bảo hiểm du lịch", "ex": "His travel insurance paid for the hospital visit.", "ex_vi": "Bảo hiểm du lịch của anh ấy đã chi trả lần đi viện đó."},
+    {"w": "visa", "pos": "n", "ipa": "/ˈviːzə/", "vi": "thị thực", "ex": "It took two weeks to get a visa for the trip to Japan.", "ex_vi": "Mất hai tuần mới xin được thị thực cho chuyến đi Nhật."},
+    {"w": "confirm", "pos": "v", "ipa": "/kənˈfɜːm/", "vi": "xác nhận", "ex": "The airline confirmed our seats by email this morning.", "ex_vi": "Hãng hàng không đã xác nhận chỗ của chúng tôi qua email sáng nay."},
+    {"w": "cancellation fee", "pos": "n", "ipa": "/ˌkænsəˈleɪʃn fiː/", "vi": "phí hủy (tour, vé, phòng)", "ex": "There is no cancellation fee if you tell us a month in advance.", "ex_vi": "Quý khách không mất phí hủy nếu báo trước cho chúng tôi một tháng."},
+    {"w": "availability", "pos": "n", "ipa": "/əˌveɪləˈbɪləti/", "vi": "tình trạng còn chỗ, còn phòng", "ex": "Let me check the availability of rooms for that weekend.", "ex_vi": "Để tôi kiểm tra tình trạng phòng trống cuối tuần đó."}
+  ],
+  "focus": {
+    "title": "Nói về tương lai",
+    "summary": "Tiếng Anh không có một thì tương lai duy nhất: cách nói thay đổi tùy đó là lịch trình cố định, việc đã hẹn, dự định hay quyết định vừa nảy ra.",
+    "sections": [
+      {"heading": "Bốn cách nói thường gặp", "body": [
+        {"t": "p", "text": "Trước khi chọn dạng động từ, hãy tự hỏi: việc này do **lịch chạy tàu xe** quy định, đã **sắp xếp với người khác**, mới là **dự định**, hay vừa **quyết định lúc nói**?"},
+        {"t": "table", "head": ["Tình huống", "Dạng dùng", "Ví dụ"], "rows": [
+          ["Lịch trình, giờ tàu xe", "Hiện tại đơn", "The flight **leaves** at 9.20 tomorrow."],
+          ["Đã hẹn, đã sắp xếp", "am / is / are + V-ing", "We **are meeting** the guide at noon."],
+          ["Dự định có từ trước", "be going to + V", "They **are going to visit** Sa Pa this winter."],
+          ["Quyết định lúc nói, lời hứa", "will + V", "I**'ll check** that for you now."]
+        ]}
+      ]},
+      {"heading": "Dự đoán: will hay be going to", "body": [
+        {"t": "p", "text": "Dùng **be going to** khi có dấu hiệu nhìn thấy ngay lúc này. Dùng **will** khi dự đoán theo ý kiến riêng, thường đi với *I think, probably, I'm sure*."},
+        {"t": "example", "en": "Look at those clouds. It **is going to rain**.", "vi": "Nhìn mây kìa. Trời sắp mưa rồi.", "note": "có dấu hiệu trước mắt"},
+        {"t": "example", "en": "I think prices **will go up** in peak season.", "vi": "Tôi nghĩ giá sẽ tăng vào mùa cao điểm.", "note": "ý kiến của người nói"},
+        {"t": "tip", "text": "Khi phục vụ khách, đề nghị giúp hay nhận lời thì dùng **I'll**: *I'll print the tickets for you.*"}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "formula", "text": "when / as soon as / before / after / if + hiện tại đơn, S + will + V"},
+        {"t": "warn", "text": "Không dùng *will* ngay sau **when, as soon as, before, after, if** khi nói về tương lai. Sai: *as soon as you will pay*. Đúng: as soon as you **pay**."},
+        {"t": "list", "items": ["Sau **will** là động từ nguyên mẫu: will **send**, không phải *will sends* hay *will sending*.", "Sau **be going to** cũng là nguyên mẫu: is going to **visit**.", "Hiện tại tiếp diễn chỉ mang nghĩa tương lai khi có mốc thời gian hoặc ngữ cảnh rõ: We are flying **on Monday**."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "According to the timetable, the last ferry to the island ___ at 17.30 tomorrow.", "options": ["left", "has left", "leaves", "leaving"], "answer": 2, "explain": "Giờ chạy theo lịch cố định dùng **hiện tại đơn** dù nói về ngày mai. *left* và *has left* nói về quá khứ, trái với *tomorrow*; *leaving* thiếu động từ be."},
+      {"type": "mcq", "q": "'I can't open the file with my itinerary.' 'Don't worry, I ___ it again in a moment.'", "options": ["sent", "will send", "send", "have sent"], "answer": 1, "explain": "Người nói vừa quyết định giúp khách ngay lúc trò chuyện → **will + V**. *send* ở hiện tại đơn chỉ thói quen hoặc lịch cố định, còn hai dạng kia chỉ việc đã xảy ra."},
+      {"type": "mcq", "q": "Look at that queue at the check-in desk! We ___ our flight.", "options": ["are going to miss", "miss", "missed", "have missed"], "answer": 0, "explain": "Hàng người dài là dấu hiệu nhìn thấy ngay lúc này nên dự đoán bằng **be going to**. Chuyến bay chưa cất cánh nên không dùng *missed* hay *have missed*."},
+      {"type": "mcq", "q": "We will send your tickets as soon as we ___ your deposit.", "options": ["will receive", "are going to receive", "received", "receive"], "answer": 3, "explain": "Sau **as soon as** nói về tương lai phải dùng hiện tại đơn → **receive**. *will* chỉ xuất hiện ở mệnh đề chính."},
+      {"type": "fill", "q": "I ___ (meet, hiện tại tiếp diễn) a client from Nha Trang at ten tomorrow. It's in my diary.", "answers": ["am meeting", "'m meeting"], "explain": "Cuộc hẹn đã ghi vào sổ là việc đã sắp xếp → **am meeting**."},
+      {"type": "fill", "q": "I promise we ___ (not / charge) you a cancellation fee this time.", "answers": ["will not charge", "won't charge"], "explain": "Lời hứa dùng **will**; dạng phủ định là **will not / won't + V**."},
+      {"type": "fill", "q": "When the group ___ (arrive) at the airport tomorrow, our driver will be there.", "answers": ["arrives"], "explain": "Sau **when** nói về tương lai dùng hiện tại đơn, *the group* đi với động từ số ít → **arrives**."},
+      {"type": "error", "parts": ["As soon as", "the airline will confirm", "the seats,", "we will email you."], "answer": 1, "fix": "the airline confirms", "explain": "Mệnh đề bắt đầu bằng **as soon as** không dùng *will*, phải dùng hiện tại đơn → the airline **confirms**."},
+      {"type": "error", "parts": ["Mr Bao is going", "to visiting", "the Mekong Delta", "with his parents in January."], "answer": 1, "fix": "to visit", "explain": "Cấu trúc là **be going to + động từ nguyên mẫu** → is going to **visit**."},
+      {"type": "order", "words": ["Singapore", "are", "next", "to", "they", "Friday", "flying"], "answers": ["They are flying to Singapore next Friday.", "Next Friday they are flying to Singapore."], "explain": "Chuyến bay đã đặt là việc đã sắp xếp → **are flying**, sau đó là nơi đến *to Singapore*; mốc *next Friday* đứng cuối hoặc đầu câu."}
+    ]
+  },
+  "reading": {
+    "title": "Six people, one booking",
+    "text": "On Monday morning Mr Hai walked into Blue Lotus Travel with a simple request. He wanted to take his family to the coast in July. There were six travellers: two grandparents, two parents and two children.\n\nMs Trang, the travel agent, asked about dates and money before she opened her computer. July is peak season, she explained, and the fare on a Friday evening flight can be almost double the price of a flight on Tuesday morning. Mr Hai was free all month, so they chose a Tuesday.\n\nNext they compared two choices. A package tour included flights, hotel, meals and a guide, but the itinerary was busy, with an early start every day. The other choice was to book only the flights and the hotel. Mr Hai thought of his parents, who get tired easily, and took the second one.\n\nMs Trang checked the availability of rooms and found two next to each other on the ground floor. 'I'll hold them until five o'clock,' she said. To keep the rooms after that, Mr Hai had to pay a deposit of thirty per cent. The rest was due two weeks before departure.\n\nThen she went through the conditions slowly. Guests who cancel more than fourteen days before the trip get the deposit back. After that, there is a cancellation fee of fifty per cent. She also reminded him that the baggage allowance on the cheapest tickets was only seven kilos of hand luggage, and he decided to add one large suitcase for the whole family.\n\nMr Hai paid at four o'clock. That evening he received an email with six names, two flight numbers and one address. His mother read it twice and asked only one question: 'Are we going to have a sea view?'",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why flights are often late in July.", "A family's holiday by the sea.", "How a family trip is planned and booked.", "A complaint about a travel company."], "answer": 2, "tag": "gist", "explain": "Bài kể từng bước ở đại lý: chọn ngày, chọn hình thức, giữ phòng, đặt cọc, nghe điều kiện. Chuyến đi chưa diễn ra nên bài không kể về kỳ nghỉ."},
+      {"type": "mcq", "q": "Why did they choose to fly on a Tuesday?", "options": ["It was cheaper than a Friday evening.", "The hotel was full on other days.", "Mr Hai had to work on Friday.", "There were no flights at the weekend."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: *the fare on a Friday evening flight can be almost double the price of a flight on Tuesday morning*. Mr Hai rảnh cả tháng nên lý do không phải là công việc."},
+      {"type": "mcq", "q": "Why did Mr Hai not take the package tour?", "options": ["It did not include meals.", "It was too tiring for his parents.", "It had no guide.", "It was already fully booked."], "answer": 1, "tag": "inference", "explain": "Đoạn 3 nói tour có lịch dày và ngày nào cũng khởi hành sớm, còn bố mẹ anh thì *get tired easily*. Tour có bao gồm cả bữa ăn lẫn hướng dẫn viên."},
+      {"type": "mcq", "q": "What happens if Mr Hai cancels three weeks before the trip?", "options": ["He pays a fee of thirty per cent.", "He pays a fee of fifty per cent.", "He must choose another date.", "He gets his deposit back."], "answer": 3, "tag": "detail", "explain": "Đoạn 5: *Guests who cancel more than fourteen days before the trip get the deposit back*. Ba tuần là 21 ngày, vẫn trong hạn được hoàn cọc."},
+      {"type": "mcq", "q": "In paragraph 4, the word 'hold' is closest in meaning to", "options": ["clean", "keep", "pay for", "carry"], "answer": 1, "tag": "vocabulary", "explain": "Ms Trang giữ hai phòng cho khách đến năm giờ; câu sau dùng lại ý này bằng *To keep the rooms after that*, nên **hold** ở đây nghĩa là giữ chỗ."}
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "engineering-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Machines and Mechanisms",
+  "title_vi": "Máy móc và cơ cấu",
+  "summary": "Bánh răng, trục, ổ trục, ly hợp: mỗi chi tiết trong máy có một nhiệm vụ. Bài này học tên các chi tiết máy thường gặp và cách nói chúng dùng để làm gì, lắp vào nhằm mục đích gì.",
+  "words": [
+    {"w": "gear", "pos": "n", "ipa": "/ɡɪə/", "vi": "bánh răng", "ex": "The small gear turns faster than the large one.", "ex_vi": "Bánh răng nhỏ quay nhanh hơn bánh răng lớn."},
+    {"w": "shaft", "pos": "n", "ipa": "/ʃɑːft/", "vi": "trục (truyền động)", "ex": "The motor turns a steel shaft connected to the fan.", "ex_vi": "Động cơ làm quay một trục thép nối với quạt."},
+    {"w": "bearing", "pos": "n", "ipa": "/ˈbeərɪŋ/", "vi": "ổ trục, ổ bi (bạc đạn)", "ex": "A worn bearing often makes a loud grinding noise.", "ex_vi": "Ổ bi bị mòn thường phát ra tiếng rít to."},
+    {"w": "pulley", "pos": "n", "ipa": "/ˈpʊli/", "vi": "puli, ròng rọc", "ex": "The rope runs over a pulley at the top of the crane.", "ex_vi": "Dây cáp chạy qua một puli ở đỉnh cần cẩu."},
+    {"w": "lever", "pos": "n", "ipa": "/ˈliːvə/", "vi": "đòn bẩy, cần gạt", "ex": "Pull the lever down to start the press.", "ex_vi": "Kéo cần gạt xuống để khởi động máy ép."},
+    {"w": "piston", "pos": "n", "ipa": "/ˈpɪstən/", "vi": "pít-tông", "ex": "Hot gas pushes the piston down inside the cylinder.", "ex_vi": "Khí nóng đẩy pít-tông đi xuống trong xi lanh."},
+    {"w": "crankshaft", "pos": "n", "ipa": "/ˈkræŋkʃɑːft/", "vi": "trục khuỷu", "ex": "The crankshaft changes the up-and-down movement of the pistons into rotation.", "ex_vi": "Trục khuỷu biến chuyển động lên xuống của các pít-tông thành chuyển động quay."},
+    {"w": "spring", "pos": "n", "ipa": "/sprɪŋ/", "vi": "lò xo", "ex": "A strong spring closes the door automatically.", "ex_vi": "Một lò xo khỏe tự động đóng cửa lại."},
+    {"w": "valve", "pos": "n", "ipa": "/vælv/", "vi": "van; xu-páp (trong động cơ)", "ex": "Close the main valve before you repair the pipe.", "ex_vi": "Hãy đóng van chính trước khi sửa ống."},
+    {"w": "clutch", "pos": "n", "ipa": "/klʌtʃ/", "vi": "ly hợp, bộ côn", "ex": "Press the clutch before you change gear.", "ex_vi": "Đạp côn trước khi sang số."},
+    {"w": "coupling", "pos": "n", "ipa": "/ˈkʌplɪŋ/", "vi": "khớp nối trục", "ex": "A flexible coupling joins the motor to the pump.", "ex_vi": "Một khớp nối mềm nối động cơ với máy bơm."},
+    {"w": "gearbox", "pos": "n", "ipa": "/ˈɡɪəbɒks/", "vi": "hộp số, hộp giảm tốc", "ex": "The gearbox reduces the speed of the motor from 1,500 to 100 revolutions per minute.", "ex_vi": "Hộp giảm tốc hạ tốc độ của động cơ từ 1.500 xuống còn 100 vòng một phút."},
+    {"w": "conveyor belt", "pos": "n", "ipa": "/kənˈveɪə belt/", "vi": "băng tải", "ex": "Boxes travel to the loading area on a conveyor belt.", "ex_vi": "Các thùng hàng được đưa tới khu bốc xếp trên băng tải."},
+    {"w": "torque", "pos": "n", "ipa": "/tɔːk/", "vi": "mô-men xoắn", "ex": "Electric motors can produce high torque even at low speed.", "ex_vi": "Động cơ điện có thể tạo ra mô-men xoắn lớn ngay cả ở tốc độ thấp."},
+    {"w": "friction", "pos": "n", "ipa": "/ˈfrɪkʃn/", "vi": "ma sát", "ex": "Friction between the moving parts produces heat.", "ex_vi": "Ma sát giữa các bộ phận chuyển động sinh ra nhiệt."},
+    {"w": "lubricant", "pos": "n", "ipa": "/ˈluːbrɪkənt/", "vi": "chất bôi trơn", "ex": "The chain needs a new layer of lubricant every month.", "ex_vi": "Dây xích cần được tra một lớp chất bôi trơn mới mỗi tháng."},
+    {"w": "rotate", "pos": "v", "ipa": "/rəʊˈteɪt/", "vi": "quay, xoay", "ex": "The blades rotate at a constant speed.", "ex_vi": "Các cánh quạt quay với tốc độ không đổi."},
+    {"w": "hydraulic", "pos": "adj", "ipa": "/haɪˈdrɔːlɪk/", "vi": "(thuộc) thủy lực", "ex": "The mechanic raised the truck with a hydraulic jack.", "ex_vi": "Thợ máy nâng chiếc xe tải lên bằng kích thủy lực."}
+  ],
+  "focus": {
+    "title": "Diễn đạt chức năng và mục đích",
+    "summary": "Khi giới thiệu một chi tiết máy, ta nói nó dùng để làm gì (used for V-ing, used to V) và người ta làm một việc nhằm mục đích gì (in order to, so that).",
+    "sections": [
+      {"heading": "Nói chức năng: used for V-ing, used to V", "body": [
+        {"t": "formula", "text": "S + is / are used + for + V-ing   =   S + is / are used + to + V"},
+        {"t": "p", "text": "Hai cấu trúc có nghĩa gần như nhau. Sau giới từ **for** dùng **V-ing** hoặc danh từ; sau **to** dùng **động từ nguyên mẫu**."},
+        {"t": "example", "en": "A pulley **is used for lifting** loads.", "vi": "Puli được dùng để nâng vật nặng."},
+        {"t": "example", "en": "Valves **are used to control** the flow of oil.", "vi": "Van được dùng để điều khiển dòng dầu."},
+        {"t": "tip", "text": "Có thể nói ngắn hơn bằng thì hiện tại đơn: *A valve **controls** the flow of oil.*"}
+      ]},
+      {"heading": "Nói mục đích: in order to, so that", "body": [
+        {"t": "table", "head": ["Mẫu", "Theo sau là", "Ví dụ"], "rows": [
+          ["to / in order to", "V nguyên mẫu", "We stopped the motor **in order to change** the belt."],
+          ["in order not to", "V nguyên mẫu", "Turn it slowly **in order not to damage** the thread."],
+          ["so that", "S + V", "Grease the shaft **so that it turns** smoothly."]
+        ]},
+        {"t": "p", "text": "Dùng **so that** khi mục đích có chủ ngữ riêng. Trong mệnh đề sau *so that* hay có **can, will** hoặc thì hiện tại đơn; nếu câu ở quá khứ thì dùng **could, would**."},
+        {"t": "example", "en": "The guard is transparent **so that** the operator **can see** the gears.", "vi": "Tấm che trong suốt để người vận hành nhìn thấy các bánh răng."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Không dùng **for + động từ nguyên mẫu** để nói mục đích. Sai: *We use oil for reduce friction.* Đúng: We use oil **to reduce** friction."},
+        {"t": "list", "items": ["**So that** đi với cả mệnh đề, không đi với *to V*: so that the belt **does not slip**.", "**be used to V** (được dùng để làm gì) khác **used to V** (trước đây từng làm gì) và khác **be used to V-ing** (quen với việc gì)."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "A spring can be used for ___ energy and releasing it later.", "options": ["store", "stored", "storing", "to store"], "answer": 2, "explain": "Sau giới từ **for** dùng V-ing → **storing**, song song với *releasing*."},
+      {"type": "mcq", "q": "The shaft is covered with grease ___ it turns smoothly.", "options": ["in order to", "so that", "for", "because of"], "answer": 1, "explain": "Phía sau là mệnh đề đầy đủ *it turns smoothly* chỉ mục đích → **so that**. *in order to* chỉ đi với động từ nguyên mẫu."},
+      {"type": "mcq", "q": "The technician stopped the motor ___ replace the worn belt.", "options": ["in order to", "so that", "for", "because"], "answer": 0, "explain": "Phía sau là động từ nguyên mẫu *replace* → **in order to**. *so that* và *because* cần một mệnh đề có chủ ngữ."},
+      {"type": "mcq", "q": "A clutch is used ___ the engine from the gearbox while the driver changes gear.", "options": ["for disconnect", "to disconnecting", "disconnecting", "to disconnect"], "answer": 3, "explain": "Nói chức năng: **be used to + V nguyên mẫu** → **to disconnect**. Nếu dùng *for* thì phải là *for disconnecting*."},
+      {"type": "fill", "q": "Pulleys are used for ___ (lift) heavy loads with less effort.", "answers": ["lifting"], "explain": "Sau **for** dùng V-ing → **lifting**."},
+      {"type": "fill", "q": "This valve is used to ___ (control) the flow of oil to the cylinder.", "answers": ["control"], "explain": "**be used to** chỉ chức năng, theo sau là động từ nguyên mẫu → **control**."},
+      {"type": "fill", "q": "The gear teeth are hardened so that they ___ (not / wear) out too quickly.", "answers": ["do not wear", "don't wear", "will not wear", "won't wear"], "explain": "Sau **so that** là mệnh đề có động từ chia theo chủ ngữ *they* → **do not wear** (hoặc *will not wear*)."},
+      {"type": "error", "parts": ["Lubricant is added", "in order to", "reducing wear", "on the gear teeth."], "answer": 2, "fix": "reduce wear", "explain": "Sau **in order to** dùng động từ nguyên mẫu → reduce wear."},
+      {"type": "error", "parts": ["The cover", "is kept closed so that to", "keep dust away", "from the gearbox."], "answer": 1, "fix": "is kept closed in order to", "explain": "**So that** không đi với *to V*. Phía sau là động từ nguyên mẫu *keep* nên dùng **in order to** (hoặc chỉ cần **to**)."},
+      {"type": "order", "words": ["lift", "a", "to", "loads", "is", "heavy", "lever", "used"], "answers": ["A lever is used to lift heavy loads."], "explain": "Chủ ngữ *A lever* + **is used to** + động từ nguyên mẫu *lift* + tân ngữ *heavy loads*."}
+    ]
+  },
+  "reading": {
+    "title": "The noise in line three",
+    "text": "At ten past two in the morning, conveyor belt number three stopped at the Northgate parcel centre. Within minutes, hundreds of boxes were waiting on the floor. The night engineer, Hieu Tran, took his toolbox and went to look.\n\nThe machine is not complicated. An electric motor turns at about 1,500 revolutions per minute, which is much too fast for moving parcels. A gearbox is therefore used to reduce the speed and increase the torque. A flexible coupling joins the gearbox to a long steel shaft. At the end of the line, this shaft turns a large pulley, and the pulley pulls the belt. The shaft is held at each end by a bearing so that it can rotate with very little friction.\n\nHieu first switched off the power in order to work safely. Then he tried to turn the shaft by hand. It hardly moved. The motor and the gearbox were fine, but one of the bearings was dry and very hot. There was no lubricant left in it, and the steel balls inside were badly worn. When the shaft became too difficult to turn, an electronic sensor had stopped the motor so that it would not burn out.\n\nChanging the bearing took forty minutes. By half past three the belt was running again, and the parcels left only a little late.\n\nThe next day Hieu wrote a short report. Two workers told him that they had heard a strange noise from line three for almost a week, but nobody had reported it. The company now has a simple rule: if a machine sounds different, tell the maintenance team at once. A small sensor is also used for measuring the temperature of each bearing. A new bearing costs very little. An hour without a conveyor costs far more.",
+    "questions": [
+      {"type": "mcq", "q": "Why is a gearbox needed in this machine?", "options": ["To hold the shaft at each end.", "To stop the motor in an emergency.", "To measure the weight of parcels.", "To lower the speed and increase the torque."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: A gearbox is therefore used to reduce the speed and increase the torque. Việc đỡ trục là của ổ trục."},
+      {"type": "mcq", "q": "What caused the conveyor to stop?", "options": ["The belt was broken.", "A bearing without lubricant made the shaft hard to turn.", "The motor had burned out.", "Too many boxes were on the floor."], "answer": 1, "tag": "detail", "explain": "Đoạn 3: There was no lubricant left in it; khi trục quá khó quay, cảm biến đã dừng động cơ. Động cơ và hộp giảm tốc vẫn tốt."},
+      {"type": "mcq", "q": "What did Hieu do first when he reached the machine?", "options": ["He switched off the power.", "He changed the bearing.", "He wrote a report.", "He turned the shaft by hand."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: Hieu first switched off the power in order to work safely, sau đó mới thử quay trục bằng tay."},
+      {"type": "mcq", "q": "The word \"worn\" in paragraph 3 is closest in meaning to", "options": ["dressed in special clothes", "cooled by water", "damaged by long use", "joined together"], "answer": 2, "tag": "vocabulary", "explain": "Các viên bi thép trong ổ trục chạy khô lâu ngày nên *badly worn* nghĩa là bị mòn hỏng do sử dụng nhiều."},
+      {"type": "mcq", "q": "What can be understood from the last paragraph?", "options": ["The problem might have been avoided if the noise had been reported.", "New bearings are too expensive for the company.", "The two workers repaired the machine themselves.", "The company will replace all its conveyors."], "answer": 0, "tag": "inference", "explain": "Công nhân đã nghe tiếng lạ gần một tuần nhưng nobody had reported it, và công ty đặt ra quy định báo ngay; suy ra nếu báo sớm thì có thể đã tránh được sự cố."}
+    ]
+  }
+}

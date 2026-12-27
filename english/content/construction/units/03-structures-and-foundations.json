@@ -1,0 +1,72 @@
+{
+  "id": "construction-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Structures and Foundations",
+  "title_vi": "Kết cấu và nền móng",
+  "summary": "Tải trọng đi từ mái qua dầm, cột xuống móng rồi truyền vào đất. Bài này học tên các cấu kiện và cách nêu yêu cầu kỹ thuật bằng câu bị động với must, should, can.",
+  "words": [
+    {"w": "foundation", "pos": "n", "ipa": "/faʊnˈdeɪʃn/", "vi": "móng, nền móng", "ex": "The foundations of the house are two metres deep.", "ex_vi": "Móng của ngôi nhà sâu hai mét."},
+    {"w": "pile", "pos": "n", "ipa": "/paɪl/", "vi": "cọc (móng)", "ex": "Each pile goes down twenty metres to the hard rock.", "ex_vi": "Mỗi cây cọc ăn sâu hai mươi mét xuống tới tầng đá cứng."},
+    {"w": "pile cap", "pos": "n", "ipa": "/ˈpaɪl kæp/", "vi": "đài cọc", "ex": "The pile cap joins four piles and supports one column.", "ex_vi": "Đài cọc liên kết bốn cây cọc và đỡ một cột."},
+    {"w": "raft foundation", "pos": "n", "ipa": "/ˈrɑːft faʊnˌdeɪʃn/", "vi": "móng bè", "ex": "A raft foundation spreads the weight over the whole area of the building.", "ex_vi": "Móng bè phân bố trọng lượng ra toàn bộ diện tích tòa nhà."},
+    {"w": "column", "pos": "n", "ipa": "/ˈkɒləm/", "vi": "cột", "ex": "The columns are six metres apart.", "ex_vi": "Các cột cách nhau sáu mét."},
+    {"w": "beam", "pos": "n", "ipa": "/biːm/", "vi": "dầm", "ex": "A steel beam was placed above the wide opening.", "ex_vi": "Một dầm thép được đặt phía trên ô mở rộng."},
+    {"w": "slab", "pos": "n", "ipa": "/slæb/", "vi": "bản sàn, tấm sàn bê tông", "ex": "The concrete slab is 150 millimetres thick.", "ex_vi": "Bản sàn bê tông dày 150 milimét."},
+    {"w": "load-bearing wall", "pos": "n", "ipa": "/ˌləʊd beərɪŋ ˈwɔːl/", "vi": "tường chịu lực", "ex": "You cannot remove a load-bearing wall without adding another support.", "ex_vi": "Không thể dỡ tường chịu lực nếu không thêm một kết cấu đỡ khác."},
+    {"w": "retaining wall", "pos": "n", "ipa": "/rɪˈteɪnɪŋ wɔːl/", "vi": "tường chắn đất", "ex": "A retaining wall holds back the soil behind the car park.", "ex_vi": "Một bức tường chắn giữ khối đất phía sau bãi đỗ xe."},
+    {"w": "span", "pos": "n", "ipa": "/spæn/", "vi": "nhịp, khẩu độ", "ex": "The bridge has a span of forty metres between its two supports.", "ex_vi": "Cây cầu có nhịp bốn mươi mét giữa hai gối đỡ."},
+    {"w": "dead load", "pos": "n", "ipa": "/ˈded ləʊd/", "vi": "tĩnh tải", "ex": "The weight of the floors and walls is part of the dead load.", "ex_vi": "Trọng lượng sàn và tường là một phần của tĩnh tải."},
+    {"w": "live load", "pos": "n", "ipa": "/ˈlaɪv ləʊd/", "vi": "hoạt tải", "ex": "People and furniture are examples of live load.", "ex_vi": "Người và đồ đạc là ví dụ về hoạt tải."},
+    {"w": "reinforcement", "pos": "n", "ipa": "/ˌriːɪnˈfɔːsmənt/", "vi": "cốt thép", "ex": "The engineer checked the reinforcement before the concrete arrived.", "ex_vi": "Kỹ sư đã kiểm tra cốt thép trước khi bê tông được chở tới."},
+    {"w": "formwork", "pos": "n", "ipa": "/ˈfɔːmwɜːk/", "vi": "ván khuôn, cốp pha", "ex": "The formwork gives the wet concrete its shape.", "ex_vi": "Ván khuôn tạo hình cho bê tông còn ướt."},
+    {"w": "bending moment", "pos": "n", "ipa": "/ˈbendɪŋ ˌməʊmənt/", "vi": "mô men uốn", "ex": "The bending moment is greatest in the middle of this beam.", "ex_vi": "Mô men uốn lớn nhất ở giữa cây dầm này."},
+    {"w": "settlement", "pos": "n", "ipa": "/ˈsetlmənt/", "vi": "độ lún, sự lún", "ex": "Uneven settlement can cause cracks in the walls.", "ex_vi": "Lún không đều có thể gây nứt tường."},
+    {"w": "bearing capacity", "pos": "n", "ipa": "/ˈbeərɪŋ kəˌpæsəti/", "vi": "sức chịu tải (của đất nền)", "ex": "Soft clay has a low bearing capacity.", "ex_vi": "Đất sét mềm có sức chịu tải thấp."},
+    {"w": "cure", "pos": "v", "ipa": "/kjʊə/", "vi": "bảo dưỡng (bê tông); đông cứng dần", "ex": "The slab was cured under wet sheets for seven days.", "ex_vi": "Bản sàn được bảo dưỡng dưới lớp bạt ẩm trong bảy ngày."}
+  ],
+  "focus": {
+    "title": "Bị động với động từ khuyết thiếu",
+    "summary": "Yêu cầu kỹ thuật hiếm khi nói ai phải làm, mà nói việc gì phải, nên hoặc có thể được làm. Vì vậy tiêu chuẩn và chỉ dẫn thi công đầy những câu như must be poured, can be supported.",
+    "sections": [
+      {"heading": "Cấu tạo", "body": [
+        {"t": "formula", "text": "S + must / should / can / may … + be + V3"},
+        {"t": "p", "text": "Sau động từ khuyết thiếu, **be** luôn giữ nguyên, không đổi theo chủ ngữ. Phần đổi duy nhất là V3 của động từ chính."},
+        {"t": "example", "en": "The workers **must pour** the concrete today. → The concrete **must be poured** today.", "vi": "Công nhân phải đổ bê tông hôm nay. → Bê tông phải được đổ hôm nay."},
+        {"t": "table", "head": ["Dạng", "Mẫu", "Ví dụ"], "rows": [["Khẳng định", "modal + be + V3", "The load **can be supported** by two columns."], ["Phủ định", "modal + not + be + V3", "The props **must not be removed** yet."], ["Câu hỏi", "Modal + S + be + V3?", "**Can** the wall **be moved**?"], ["Câu hỏi Wh-", "Wh- + modal + S + be + V3?", "When **should** the slab **be tested**?"]]}
+      ]},
+      {"heading": "Chọn động từ khuyết thiếu", "body": [
+        {"t": "table", "head": ["Từ", "Ý nghĩa", "Ví dụ"], "rows": [["must / have to", "bắt buộc", "The steel **must be checked** before pouring."], ["must not", "cấm", "Water **must not be added** on site."], ["should", "nên, khuyến nghị", "The surface **should be kept** wet."], ["can", "có khả năng, có thể", "Soft soil **can be improved**."], ["cannot", "không thể", "This wall **cannot be removed**."], ["may", "có thể, được phép", "Smaller piles **may be used** here."]]},
+        {"t": "warn", "text": "**must not** nghĩa là cấm, còn **do not have to** nghĩa là không cần thiết. The slab *must not be loaded* khác hẳn The slab *does not have to be loaded*."},
+        {"t": "tip", "text": "Trong tiêu chuẩn kỹ thuật bạn còn gặp **shall be + V3**, mang nghĩa bắt buộc như must."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Đừng bỏ **be** và đừng để động từ chính ở nguyên mẫu. Sai: *must poured, must be pour.* Đúng: **must be poured**."},
+        {"t": "list", "items": ["Không thêm **to** sau must, can, should: must **be** built. Riêng have to thì có to: has **to be** built.", "V3 bất quy tắc hay gặp: build → **built**, hold → **held**, take → **taken**, lay → **laid**, drive → **driven**."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The foundations ___ on firm ground.", "options": ["must built", "must be built", "must be build", "must to be built"], "answer": 1, "explain": "Mẫu là **must + be + V3**. V3 của build là *built*, và sau must không có *to*."},
+      {"type": "mcq", "q": "Heavy machines ___ on the new slab until the engineer gives permission.", "options": ["must not place", "must not be place", "not must be placed", "must not be placed"], "answer": 3, "explain": "Máy móc là thứ **được đặt** lên sàn nên dùng bị động; *not* đứng ngay sau must: **must not be placed**."},
+      {"type": "mcq", "q": "How ___ the weight of the roof ___?", "options": ["can / be supported", "can / support", "can / supported", "can be / support"], "answer": 0, "explain": "Câu hỏi: **Wh- + modal + S + be + V3**. Trọng lượng mái là thứ được đỡ → **can … be supported**."},
+      {"type": "mcq", "q": "The soil near the surface is weak, so piles ___ to carry the load to stronger ground below.", "options": ["cannot be used", "can use", "can be used", "can be using"], "answer": 2, "explain": "Đất mặt yếu thì cọc là giải pháp, và cọc là thứ được dùng → **can be used**. *cannot be used* trái nghĩa với *so* trong câu."},
+      {"type": "fill", "q": "Soil samples must ___ (take) before the design begins.", "answers": ["be taken"], "explain": "Sau must trong câu bị động: **be + V3**. V3 của take là **taken**."},
+      {"type": "fill", "q": "The load can ___ (carry) by two columns instead of four.", "answers": ["be carried"], "explain": "Có **by two columns** chỉ tác nhân → bị động: **be carried**."},
+      {"type": "fill", "q": "Fresh concrete should ___ (protect) from strong sun and wind.", "answers": ["be protected"], "explain": "Bê tông tươi là thứ cần **được bảo vệ** → should **be protected**."},
+      {"type": "error", "parts": ["The steel bars", "must be hold", "in the correct position", "while the concrete is poured."], "answer": 1, "fix": "must be held", "explain": "Sau **must be** phải là V3. V3 của hold là **held**."},
+      {"type": "error", "parts": ["Before work starts,", "the position of each pile", "should be mark", "on the ground."], "answer": 2, "fix": "should be marked", "explain": "Bị động với should: **should be + V3** → should be **marked**."},
+      {"type": "order", "words": ["engineer", "be", "cracks", "to", "must", "the", "reported"], "answers": ["Cracks must be reported to the engineer."], "explain": "Chủ ngữ *Cracks* + **must be reported** + *to the engineer* (báo cho ai)."}
+    ]
+  },
+  "reading": {
+    "title": "Fourteen metres of soft clay",
+    "text": "When Mirela Health bought a cheap piece of land beside the river, the reason for the low price was not visible. It was under the grass. Tests showed fourteen metres of soft clay, and only below that a layer of dense sand.\n\nThe company wanted a five-storey clinic. In any building, the loads must be carried safely down to the ground. The slabs pass their load to the beams, the beams to the columns, and the columns to the foundations. The dead load, which is the weight of the structure itself, never changes. The live load, such as patients, beds and equipment, changes every hour. Both must be included in the calculations.\n\nThe engineer, Petra Lindqvist, first considered a raft foundation, because it spreads the load over a large area. However, the bearing capacity of the clay was too low. Her calculations showed that the settlement would be too large, and that one side might sink more than the other. Uneven movement of this kind is dangerous, since walls can be cracked and lifts can be stopped by it.\n\nShe chose piles instead. Sixty holes were drilled through the clay and into the sand, each eighteen metres deep. Reinforcement was lowered into every hole, and then concrete was poured. The piles were joined in groups by pile caps, and one column stands on each cap.\n\nThe upper floors followed a strict rule. After a slab was poured, it had to be cured with water for seven days, and the formwork could not be removed until samples of the concrete had reached the required strength. In a cold week in January this took longer than expected, and the contractor was not pleased. Petra did not change her mind. \"A schedule can be repaired,\" she told him. \"A slab that has fallen cannot.\"",
+    "questions": [
+      {"type": "mcq", "q": "Why was the land cheap?", "options": ["It was far from the city.", "The soil under it was weak.", "It was too small for a clinic.", "There was an old building on it."], "answer": 1, "tag": "detail", "explain": "Đoạn 1: nguyên nhân giá thấp *was under the grass*, và kết quả khảo sát cho thấy *fourteen metres of soft clay*, tức là đất yếu."},
+      {"type": "mcq", "q": "According to the text, which of these is part of the live load?", "options": ["The concrete slabs.", "The columns.", "The foundations.", "The hospital beds."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: *The live load, such as patients, beds and equipment, changes every hour*. Sàn, cột và móng là trọng lượng của chính kết cấu nên thuộc tĩnh tải."},
+      {"type": "mcq", "q": "Why did Petra decide against a raft foundation?", "options": ["The building would sink too much.", "The holes would be too deep.", "The concrete was too expensive.", "The river was too close."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: *the settlement would be too large*, lại còn có nguy cơ một bên lún nhiều hơn bên kia."},
+      {"type": "mcq", "q": "How far do the piles go into the sand?", "options": ["Eighteen metres.", "Fourteen metres.", "About four metres.", "They do not reach it."], "answer": 2, "tag": "inference", "explain": "Cọc sâu 18 mét (*each eighteen metres deep*), lớp sét dày 14 mét (*fourteen metres of soft clay*), nên phần nằm trong cát khoảng 4 mét."},
+      {"type": "mcq", "q": "What does Petra mean in the last paragraph?", "options": ["The slab has already fallen.", "Safety is more important than finishing on time.", "The contractor should repair the slab.", "The schedule has a mistake in it."], "answer": 1, "tag": "inference", "explain": "*A schedule can be repaired* nghĩa là chậm tiến độ còn bù lại được, còn sàn sập thì không cứu được. Vì thế Petra không cho tháo ván khuôn sớm."}
+    ]
+  }
+}
