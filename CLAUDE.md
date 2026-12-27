@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Life OS: a Django 5.2 (Python 3.13) personal-life web app for students (finance, tasks/habits, grades, library, social network, IT English/TOEIC). It uses server-rendered templates with Bootstrap 5 and Chart.js, and ships as a PWA. Production runs on Render (free plan, `render.yaml`, `build.sh`) with Neon Postgres; see `DEPLOY.md`. The UI text, comments, docstrings and commit messages are all in **Vietnamese**, so write new ones in Vietnamese too. Commits use the `feat: …` / `fix(social): …` style.
 
+**Keep this file current:** with every change, check whether it makes anything here wrong or adds a command, app, cross-cutting pattern, environment rule or gotcha worth knowing. If so, update this file in the same commit. Skip details that are easy to read from the code.
+
 ## Commands
 
 ```bash
@@ -43,7 +45,7 @@ Cross-cutting patterns that span several files:
 - **Content-as-data:** English and TOEIC lessons, vocabulary and questions are JSON files under `english/content/` and `toeic/content/`. The database stores only learner progress. Format rules (Vietnamese explanations, 0-based `answer`, `explain` must not mention option letters, never rename a published word `w`) are in each `content/README.md`.
 - **English review across sources:** `english/review.py` mixes ESP terms (`TermProgress`), TOEIC words (`WordProgress`) and user-added `CustomWord`s (quiz id `my:<pk>`) in one Leitner quiz and routes each answer back to its own module. `due_counts()` / `today_summary()` there feed the morning digest, the Today card and daily quests. Any English study calls `automation.events.english_studied()` (keyed per day), which drives the `english` habit source and the `english_study` rule trigger.
 - **Recorded audio:** `python manage.py toeic_audio` (needs `edge-tts` and network) generates hashed MP3s into `static/toeic/audio/` for TOEIC listening/dictation and ESP terms, examples and readings. `toeic.js` plays a clip when `src` is set and a `[data-audio]` element gives the folder; otherwise it falls back to browser speech. `--prune` deletes clips no longer referenced, so new clip kinds must be added to `wanted()`.
-- **Shared edit page:** `core/editing.edit_page()` together with `templates/form_page.html` is the generic edit/delete view that all apps use.
+- **Shared edit page:** `core/editing.edit_page()` together with `templates/form_page.html` is the generic edit/delete view. Use it for new edit pages (`library`, `social` and `toeic` do not use it).
 
 ## Frontend gotchas
 
