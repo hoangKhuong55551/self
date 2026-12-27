@@ -6,11 +6,11 @@
 {% block content %}
 {% include 'english/partials/nav.html' %}
 {% url 'english:unit' unit.id as unit_url %}
-<div class="tq-stage is-narrow" data-toeic="cards" data-submit="{% url 'english:learn' unit.id %}" data-topic="{{ unit_url }}" data-topic-label="Về bài học" data-review="{{ review_url }}">
+<div class="tq-stage is-narrow" data-toeic="cards" data-focus data-submit="{% url 'english:learn' unit.id %}" data-topic="{{ unit_url }}" data-topic-label="Về bài học" data-review="{{ review_url }}">
     {% include 'toeic/partials/stage_head.html' with back_url=unit_url back_label=unit.title heading='Học thuật ngữ' %}
     <div data-role="body"></div>
 </div>
 {{ cards|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}

@@ -20,8 +20,8 @@
   const norm = s => String(s || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^\p{L}\p{N}'\- ]+/gu, ' ').replace(/\s+/g, ' ').trim();
   const readData = id => { const n = document.getElementById(id); return n ? JSON.parse(n.textContent) : null; };
   const csrf = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
-  const post = (url, data) => fetch(url, {
-    method: 'POST', credentials: 'same-origin',
+  const post = (url, data, keepalive) => fetch(url, {
+    method: 'POST', credentials: 'same-origin', keepalive: !!keepalive,
     headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf(), 'X-Requested-With': 'XMLHttpRequest' },
     body: JSON.stringify(data),
   }).then(r => r.json());
@@ -536,94 +536,177 @@
     enter(0);
   }
 
+  // ── Gửi phần đã làm khi người học rời trang giữa chừng ─────
+  function saveOnLeave(root, send) {
+    root.querySelector('.tq-stage-head a').addEventListener('click', send);
+    window.addEventListener('pagehide', send);
+    cleanups.push(() => { window.removeEventListener('pagehide', send); send(); });
+  }
+
   // ── Thẻ từ (học từ mới) ────────────────────────────────────
+  // Hàng đợi: "Chưa nhớ" đưa thẻ quay lại sau vài thẻ, "Đã nhớ" thì bỏ khỏi hàng. Học xong khi hàng đợi trống.
+  const AGAIN_GAP = 3;
   function initCards(root) {
     const cards = readData('toeicData'), body = root.querySelector('[data-role="body"]'), bar = root.querySelector('[data-role="progress"]');
-    const state = { index: 0, flipped: false, auto: store.get('toeic-autospeak') !== false };
     if (!cards.length) return;
+    const queue = cards.slice(), known = new Set(), again = new Set(), sent = new Set();
+    let flipped = false, saving = false, auto = store.get('toeic-autospeak') !== false;
+    const unsent = () => [...known].filter(id => !sent.has(id));
+    function progress() {
+      bar.style.width = (known.size / cards.length * 100) + '%';
+      root.querySelector('[data-role="count"]').textContent = `Đã nhớ ${known.size}/${cards.length}`;
+    }
+    const actions = () => flipped
+      ? `<button type="button" class="btn btn-outline-secondary" data-act="again">Chưa nhớ</button>
+         <button type="button" class="btn btn-primary" data-act="known">Đã nhớ</button>`
+      : '<button type="button" class="btn btn-primary" data-act="flip">Lật thẻ</button>';
     function render() {
-      const c = cards[state.index];
-      bar.style.width = ((state.index + 1) / cards.length * 100) + '%';
-      root.querySelector('[data-role="count"]').textContent = `${state.index + 1}/${cards.length}`;
-      body.innerHTML = `<div class="tq-card ${state.flipped ? 'is-flipped' : ''}" data-act="flip" tabindex="0" role="button" aria-label="Lật thẻ">
-          <div class="tq-card-face">
+      const c = queue[0];
+      progress();
+      body.innerHTML = `<div class="tq-card" data-act="flip" tabindex="0" role="button"><div class="tq-card-inner">
+          <div class="tq-card-side is-front">
             <span class="tq-card-pos">${esc(c.pos)}</span>
             <div class="tq-card-word">${esc(c.w)}</div>
             <div class="tq-card-ipa">${esc(c.ipa)}</div>
-            ${state.flipped ? `<hr><div class="tq-card-vi">${esc(c.vi)}</div><p class="tq-card-ex">${esc(c.ex)}</p><p class="tq-card-exvi">${esc(c.ex_vi)}</p>` : '<p class="small text-dim mt-4 mb-0">Thử nhớ nghĩa rồi bấm để lật thẻ</p>'}
-          </div></div>
-        <div class="tq-actions">
-          <button type="button" class="btn btn-outline-secondary" data-act="prev" ${state.index ? '' : 'disabled'}><i class="bi bi-arrow-left"></i></button>
-          <button type="button" class="btn btn-outline-secondary" data-act="say" ${sound.ok ? '' : 'disabled'}><i class="bi bi-volume-up me-1"></i>Nghe</button>
-          <button type="button" class="btn btn-outline-secondary" data-act="say-ex" ${sound.ok && c.ex ? '' : 'disabled'} title="Nghe câu ví dụ"><i class="bi bi-chat-text"></i></button>
-          <button type="button" class="btn btn-primary px-4" data-act="next">${state.flipped ? (state.index === cards.length - 1 ? 'Học xong' : 'Từ tiếp') : 'Lật thẻ'} <i class="bi bi-arrow-right ms-1"></i></button>
+            <p class="small text-dim mt-4 mb-0">${again.has(c.id) ? 'Gặp lại từ này. Bạn nhớ nghĩa chưa?' : 'Thử nhớ nghĩa rồi lật thẻ'}</p>
+          </div>
+          <div class="tq-card-side is-back">
+            <div class="tq-card-word is-small">${esc(c.w)}</div>
+            <div class="tq-card-vi">${esc(c.vi)}</div>
+            <p class="tq-card-ex">${esc(c.ex)}</p><p class="tq-card-exvi">${esc(c.ex_vi)}</p>
+          </div></div></div>
+        <div class="tq-card-tools">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-act="say" ${sound.ok ? '' : 'disabled'}><i class="bi bi-volume-up me-1"></i>Nghe từ</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-act="say-ex" ${sound.ok && c.ex ? '' : 'disabled'}><i class="bi bi-chat-text me-1"></i>Nghe câu</button>
+          <label class="small text-dim"><input type="checkbox" data-act="auto" ${auto ? 'checked' : ''}> Tự đọc</label>
         </div>
-        <label class="small text-dim d-flex justify-content-center align-items-center gap-2 mt-3"><input type="checkbox" data-act="auto" ${state.auto ? 'checked' : ''}> Tự đọc từ khi sang thẻ mới</label>`;
+        <div class="tq-actions is-dock" data-role="actions"></div>`;
+      paint();
     }
-    function go(i) { state.index = i; state.flipped = false; render(); if (state.auto) sayWord(cards[i].w, cards[i].clip); }
+    // Chỉ đổi lớp và hai nút, không vẽ lại thẻ, để hiệu ứng lật chạy được
+    function paint() {
+      const card = body.querySelector('.tq-card');
+      card.classList.toggle('is-flipped', flipped);
+      card.querySelector('.is-front').setAttribute('aria-hidden', flipped);
+      card.querySelector('.is-back').setAttribute('aria-hidden', !flipped);
+      body.querySelector('[data-role="actions"]').innerHTML = actions();
+    }
+    const say = () => sayWord(queue[0].w, queue[0].clip);
+    function flip() { flipped = !flipped; paint(); }
+    function answer(ok) {
+      if (!flipped || saving) return;
+      const c = queue.shift();
+      if (ok) known.add(c.id);
+      else { again.add(c.id); queue.splice(AGAIN_GAP, 0, c); }
+      flipped = false;
+      if (!queue.length) { finish(); return; }
+      render();
+      body.querySelector('.tq-card').focus({ preventScroll: true });
+      if (auto) say();
+    }
     function finish() {
       sound.stop();
+      saving = true;
+      progress();
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu…</div>';
-      post(root.dataset.submit, { ids: cards.map(c => c.id) }).then(d => {
+      const ids = cards.map(c => c.id);
+      post(root.dataset.submit, { ids }).then(d => {
         if (!d.ok) throw new Error();
+        ids.forEach(id => sent.add(id));
+        const hard = cards.filter(c => again.has(c.id));
         body.innerHTML = `<div class="tq-result"><div class="tq-result-score is-good"><i class="bi bi-check2"></i></div>
-          <h4 class="fw-bold mb-1">Đã học ${cards.length} từ</h4>
-          <p class="text-muted mb-3">${d.added ? `${d.added} từ mới được thêm vào lịch ôn. ` : ''}Ôn ngay bây giờ để nhớ lâu hơn.</p>
+          <h4 class="fw-bold mb-1">Đã nhớ ${cards.length} từ</h4>
+          <p class="text-muted mb-3">${d.added ? 'Các từ mới sẽ quay lại để ôn từ ngày mai. ' : ''}Ôn ngay một lượt để nhớ lâu hơn.</p>
+          ${hard.length ? `<div class="text-start mb-3"><div class="small fw-semibold mb-1">Từ phải xem lại hơn một lần:</div>${hard.map(wrongRow).join('')}</div>` : ''}
           <div class="d-flex flex-wrap justify-content-center gap-2">
             <a class="btn btn-outline-secondary" href="${esc(root.dataset.topic)}">${esc(root.dataset.topicLabel || 'Về chủ đề')}</a>
-            <a class="btn btn-primary" href="${esc(root.dataset.review)}">Ôn tập ngay <i class="bi bi-arrow-right ms-1"></i></a></div></div>`;
-      }).catch(() => { toast('Không lưu được, thử lại nhé.', 'danger'); render(); });
-    }
-    function next() {
-      if (!state.flipped) { state.flipped = true; render(); return; }
-      if (state.index === cards.length - 1) finish(); else go(state.index + 1);
+            <a class="btn btn-primary" href="${esc(root.dataset.review)}">Ôn các từ này</a></div></div>`;
+      }).catch(() => {
+        body.innerHTML = '<div class="text-center py-5"><p class="text-muted">Chưa lưu được kết quả. Kiểm tra mạng rồi lưu lại.</p><button type="button" class="btn btn-primary" data-act="save">Lưu lại</button></div>';
+      });
     }
     root.addEventListener('click', e => {
       const t = e.target.closest('[data-act]');
       if (!t || !root.contains(t)) return;
       const act = t.dataset.act;
-      if (act === 'flip') { state.flipped = !state.flipped; render(); }
-      else if (act === 'next') next();
-      else if (act === 'prev') go(state.index - 1);
-      else if (act === 'say') sayWord(cards[state.index].w, cards[state.index].clip);
-      else if (act === 'say-ex') sayExample(cards[state.index].ex, cards[state.index].ex_clip);
-      else if (act === 'auto') { state.auto = t.checked; store.set('toeic-autospeak', state.auto); }
+      if (act === 'flip') flip();
+      else if (act === 'known') answer(true);
+      else if (act === 'again') answer(false);
+      else if (act === 'save') finish();
+      else if (act === 'say') say();
+      else if (act === 'say-ex') sayExample(queue[0].ex, queue[0].ex_clip);
+      else if (act === 'auto') { auto = t.checked; store.set('toeic-autospeak', auto); }
     });
     const onKey = e => {
-      if (!root.isConnected || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !body.querySelector('.tq-card')) return;
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); next(); }
-      else if (e.key === 'ArrowRight') next();
-      else if (e.key === 'ArrowLeft' && state.index) go(state.index - 1);
+      if (!root.isConnected || e.ctrlKey || e.metaKey || e.altKey || !body.querySelector('.tq-card')) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      const press = e.key === ' ' || e.key === 'Enter';
+      if (press && e.target.closest('button, a')) return;   // để nút đang được chọn tự xử lý
+      if (press || e.key === 'ArrowRight') { e.preventDefault(); if (flipped) answer(true); else flip(); }
+      else if (e.key === 'ArrowLeft' && flipped) { e.preventDefault(); answer(false); }
     };
     document.addEventListener('keydown', onKey);
     cleanups.push(() => document.removeEventListener('keydown', onKey));
+    saveOnLeave(root, () => {
+      const ids = unsent();
+      if (!ids.length) return;
+      ids.forEach(id => sent.add(id));
+      post(root.dataset.submit, { ids }, true).catch(() => { /* đã rời trang */ });
+    });
     render();
   }
+
+  const wrongRow = w => `<div class="tq-wrong-word"><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)}</div>`;
 
   // ── Ôn từ vựng ─────────────────────────────────────────────
   function initQuiz(root) {
     const words = readData('toeicData'), body = root.querySelector('[data-role="body"]'), bar = root.querySelector('[data-role="progress"]');
     if (!words || !words.length) return;
-    const bad = new Set(), steps = [];
-    // Chia thành các nhóm tối đa 5 từ; mỗi nhóm: nối nghĩa → sắp xếp chữ cái → điền chỗ trống
+    const bad = new Set(), graded = new Set(), sent = new Set(), retries = {}, steps = [];
+    const canHear = w => speech.ok || !!(w.clip && sound.base());
+    const others = w => words.filter((o, i) => norm(o.vi) !== norm(w.vi) && words.findIndex(x => norm(x.vi) === norm(o.vi)) === i);
+    let index = -1, step = null, turn = 0, quiet = false, combo = 0, best = 0;
+    const started = Date.now();
+    // Mỗi từ làm một dạng tự nhớ lại, xoay vòng để không đoán trước được; `avoid` để lần hỏi lại khác dạng vừa sai
+    function produce(w, avoid) {
+      const kinds = ['scramble'];
+      if (!quiet && canHear(w) && others(w).length >= 2) kinds.unshift('listen');
+      if (w.cloze) kinds.push('cloze');
+      const pool = kinds.length > 1 ? kinds.filter(k => k !== avoid) : kinds;
+      return { kind: pool[turn++ % pool.length], w, retry: !!avoid };
+    }
+    // Nhóm tối đa 5 từ: nối nghĩa cả nhóm, rồi mỗi từ một câu tự nhớ lại
     const groups = Math.ceil(words.length / 5), per = Math.ceil(words.length / groups);
     for (let i = 0; i < words.length; i += per) {
       const batch = words.slice(i, i + per);
       if (batch.length > 1) steps.push({ kind: 'match', words: batch });
-      batch.forEach(w => steps.push({ kind: 'scramble', w }));
-      batch.forEach(w => { if (w.cloze) steps.push({ kind: 'cloze', w }); });
+      batch.forEach(w => steps.push(produce(w)));
     }
-    let index = -1, step = null;
     const isLetter = ch => /[a-z]/i.test(ch);
-    const prompts = { match: 'Nối nghĩa tiếng Việt với từ tiếng Anh', scramble: 'Sắp xếp các chữ cái thành từ đúng', cloze: 'Điền từ còn thiếu vào chỗ trống' };
+    const prompts = { match: 'Nối nghĩa tiếng Việt với từ tiếng Anh', listen: 'Nghe và chọn nghĩa đúng', scramble: 'Sắp xếp các chữ cái thành từ đúng', cloze: 'Điền từ còn thiếu vào chỗ trống' };
+    const comboChip = root.querySelector('[data-role="combo"]');
+
+    // Ghi kết quả một câu tự nhớ lại. Điểm của từ chỉ tính lần đầu; từ sai được hỏi lại tối đa 2 lần ở cuối lượt.
+    function settle(ok, given) {
+      const s = step, id = s.w.id;
+      if (!ok) bad.add(id);
+      graded.add(id);
+      combo = ok ? combo + 1 : 0;
+      best = Math.max(best, combo);
+      s.again = !ok && (retries[id] || 0) < 2;
+      if (s.again) { retries[id] = (retries[id] || 0) + 1; steps.push(produce(s.w, s.kind)); }
+      s.result = { ok, given };
+      render();
+      if (s.kind !== 'listen') sayWord(s.w.w, s.w.clip);
+    }
 
     function wordCard(w, ok, note) {
-      return `<div class="tq-explain ${ok ? 'is-ok' : 'is-bad'}"><div class="fw-semibold mb-1">${ok ? '<i class="bi bi-check-circle-fill me-1"></i>Chính xác' : '<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng · từ này được đưa vào mục Dễ quên'}</div>
+      return `<div class="tq-explain ${ok ? 'is-ok' : 'is-bad'}"><div class="fw-semibold mb-1">${ok ? '<i class="bi bi-check-circle-fill me-1"></i>Chính xác' : '<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng' + (step.again ? ', sẽ hỏi lại ở cuối lượt' : '')}</div>
         ${note ? `<div class="mb-1">${note}</div>` : ''}
         <div><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)} <button type="button" class="btn btn-sm btn-link p-0 ms-1" data-act="say" ${sound.ok ? '' : 'hidden'}><i class="bi bi-volume-up"></i></button></div>
         <div class="small mt-1">${esc(w.ex)}</div><div class="small text-dim">${esc(w.ex_vi)}</div></div>`;
     }
-    const nextButton = () => `<div class="tq-actions justify-content-end"><button type="button" class="btn btn-primary px-4" data-act="next">${index + 1 < steps.length ? 'Tiếp theo' : 'Xem tổng kết'} <i class="bi bi-arrow-right ms-1"></i></button></div>`;
+    const nextButton = () => `<div class="tq-actions is-dock"><button type="button" class="btn btn-primary" data-act="next">${index + 1 < steps.length ? 'Tiếp theo' : 'Xem tổng kết'}</button></div>`;
 
     function renderMatch() {
       const s = step, all = s.done.size === s.words.length;
@@ -638,6 +721,16 @@
         <div class="tq-match"><div class="tq-match-col">${s.words.map(w => item(w, 'vi')).join('')}</div><div class="tq-match-col">${s.right.map(w => item(w, 'en')).join('')}</div></div>
         ${all ? `<div class="tq-explain is-ok"><i class="bi bi-check-circle-fill me-1"></i>Đã nối xong ${s.words.length} cặp${s.errors ? ` · nối nhầm ${s.errors} lần` : ', không nhầm lần nào'}.</div>${nextButton()}` : ''}`;
     }
+    function renderListen() {
+      const s = step, r = s.result;
+      return `<div class="text-center mb-4"><button type="button" class="btn btn-primary rounded-circle tq-listen-btn" data-act="say" aria-label="Nghe lại"><i class="bi bi-volume-up-fill"></i></button>
+          <div class="small text-dim mt-2">Bấm để nghe lại</div></div>
+        <div class="tq-options">${s.choices.map((c, i) => {
+          const cls = !r ? '' : c.id === s.w.id ? 'is-correct' : c.id === r.given ? 'is-wrong' : '';
+          return `<button type="button" class="tq-option ${cls}" data-choice="${esc(c.id)}" ${r ? 'disabled' : ''}><span class="tq-letter">${i + 1}</span><span>${esc(c.vi)}</span></button>`;
+        }).join('')}</div>
+        ${r ? wordCard(s.w, r.ok) + nextButton() : '<div class="tq-actions justify-content-center"><button type="button" class="btn btn-link btn-sm" data-act="quiet">Không tiện nghe lúc này</button></div>'}`;
+    }
     function renderScramble() {
       const s = step, w = s.w;
       let slot = 0;
@@ -649,7 +742,7 @@
       const tiles = s.tiles.map((ch, i) => `<button type="button" class="tq-tile" data-tile="${i}" ${s.result || s.placed.includes(i) ? 'disabled' : ''}>${esc(ch)}</button>`).join('');
       return `<div class="tq-quiz-word is-vi">${esc(w.vi)}</div><p class="small text-dim mb-3">(${esc(w.pos)}) · bấm các chữ cái theo đúng thứ tự, hoặc gõ bằng bàn phím</p>
         <div class="tq-slots">${slots}</div><div class="tq-tiles">${tiles}</div>
-        ${s.result ? wordCard(w, s.result.ok) + nextButton() : '<div class="tq-actions"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-outline-secondary" data-act="clear">Xoá hết</button></div>'}`;
+        ${s.result ? wordCard(w, s.result.ok) + nextButton() : '<div class="tq-actions is-dock"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-outline-secondary" data-act="clear">Xoá hết</button></div>'}`;
     }
     function renderCloze() {
       const s = step, w = s.w, c = w.cloze, r = s.result;
@@ -657,13 +750,16 @@
       return `<div class="tq-cloze">${esc(c.before)}${input}${esc(c.after)}</div>
         <p class="small text-dim mb-0">Gợi ý nghĩa: <strong>${esc(w.vi)}</strong> (${esc(w.pos)})</p>
         ${s.hint ? '<p class="small text-warning mt-2 mb-0"><i class="bi bi-lightbulb me-1"></i>Đúng từ rồi, nhưng cần đổi dạng của từ cho hợp với câu. Thử lại nhé.</p>' : ''}
-        ${r ? wordCard(w, r.ok, r.ok ? '' : `Đáp án: <strong>${esc(c.answer)}</strong>`) + nextButton() : '<div class="tq-actions"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-primary px-4" data-act="check">Kiểm tra</button></div>'}`;
+        ${r ? wordCard(w, r.ok, r.ok ? '' : `Đáp án: <strong>${esc(c.answer)}</strong>`) + nextButton() : '<div class="tq-actions is-dock"><button type="button" class="btn btn-outline-secondary" data-act="giveup">Không nhớ</button><button type="button" class="btn btn-primary" data-act="check">Kiểm tra</button></div>'}`;
     }
     function render() {
       bar.style.width = (index / steps.length * 100) + '%';
-      root.querySelector('[data-role="count"]').textContent = `Bước ${index + 1}/${steps.length} · ${words.length} từ`;
-      const html = step.kind === 'match' ? renderMatch() : step.kind === 'scramble' ? renderScramble() : renderCloze();
-      body.innerHTML = `<div class="tq-kind">${prompts[step.kind]}</div>${html}`;
+      root.querySelector('[data-role="count"]').textContent = `Câu ${index + 1}/${steps.length}`;
+      comboChip.hidden = combo < 2;
+      comboChip.textContent = `${combo} câu đúng liền`;
+      comboChip.classList.toggle('is-peak', combo > 0 && combo % 5 === 0);
+      const html = step.kind === 'match' ? renderMatch() : step.kind === 'listen' ? renderListen() : step.kind === 'scramble' ? renderScramble() : renderCloze();
+      body.innerHTML = `<div class="tq-kind">${step.retry ? 'Hỏi lại từ sai: ' + prompts[step.kind].toLowerCase() : prompts[step.kind]}</div>${html}`;
       const input = body.querySelector('[data-role="text"]'), next = body.querySelector('[data-act="next"]');
       if (next) next.focus();
       else if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
@@ -673,6 +769,7 @@
       step = steps[index];
       if (!step) { finish(); return; }
       if (step.kind === 'match') Object.assign(step, { right: shuffle(step.words), pick: {}, done: new Set(), errors: 0, flash: null });
+      else if (step.kind === 'listen') Object.assign(step, { result: null, choices: shuffle([step.w, ...shuffle(others(step.w)).slice(0, 3)]) });
       else if (step.kind === 'scramble') {
         const pattern = step.w.w.split(''), letters = pattern.filter(isLetter);
         let tiles = shuffle(letters);
@@ -680,6 +777,7 @@
         Object.assign(step, { pattern, letters, tiles, placed: new Array(letters.length).fill(null), result: null });
       } else Object.assign(step, { result: null, hint: false, draft: '' });
       render();
+      if (step.kind === 'listen') sayWord(step.w.w, step.w.clip);
     }
 
     function pickMatch(side, id) {
@@ -691,6 +789,7 @@
         else {
           bad.add(s.pick.vi); bad.add(s.pick.en);
           s.errors++;
+          combo = 0;
           s.flash = { vi: s.pick.vi, en: s.pick.en };
           s.pick = {};
           setTimeout(() => { if (step === s) { s.flash = null; render(); } }, 650);
@@ -700,10 +799,8 @@
     }
     function finishScramble(ok) {
       const s = step;
-      if (!ok) { bad.add(s.w.id); s.placed = s.letters.map((ch, i) => i); s.tiles = s.letters.slice(); }
-      s.result = { ok };
-      render();
-      if (sound.ok) sayWord(s.w.w, s.w.clip);
+      if (!ok) { s.placed = s.letters.map((ch, i) => i); s.tiles = s.letters.slice(); }
+      settle(ok);
     }
     function placeTile(i) {
       const s = step, at = s.placed.indexOf(null);
@@ -728,41 +825,57 @@
       if (s.result || (!gaveUp && !typed)) return;
       const ok = typed === target;
       if (!ok && !gaveUp && !s.hint && typed === norm(s.w.w)) { s.hint = true; s.draft = given; render(); return; }
-      if (!ok) bad.add(s.w.id);
-      s.result = { ok, given };
-      render();
-      if (sound.ok) sayWord(s.w.w, s.w.clip);
+      settle(ok, given);
     }
 
+    const pending = () => words.filter(w => graded.has(w.id) && !sent.has(w.id)).map(w => ({ id: w.id, ok: !bad.has(w.id) }));
     function finish() {
       sound.stop();
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang lưu kết quả…</div>';
-      const wrongWords = words.filter(w => bad.has(w.id));
-      post(root.dataset.submit, { results: words.map(w => ({ id: w.id, ok: !bad.has(w.id) })) }).then(d => {
+      const results = pending();
+      (results.length ? post(root.dataset.submit, { results }) : Promise.resolve({ ok: true })).then(d => {
         if (!d.ok) throw new Error();
-        const pct = d.total ? Math.round(d.correct / d.total * 100) : 0;
-        bar.style.width = '100%';
-        root.querySelector('[data-role="count"]').textContent = `${words.length} từ`;
-        body.innerHTML = `<div class="tq-result">
+        results.forEach(r => sent.add(r.id));
+        summary(d.xp_gained || 0);
+      }).catch(() => {
+        body.innerHTML = '<div class="text-center py-5"><p class="text-muted">Chưa lưu được kết quả. Kiểm tra mạng rồi lưu lại.</p><button type="button" class="btn btn-primary" data-act="save">Lưu lại</button></div>';
+      });
+    }
+    function summary(xp) {
+      const wrong = words.filter(w => bad.has(w.id)), right = words.length - wrong.length, pct = Math.round(right / words.length * 100);
+      bar.style.width = '100%';
+      comboChip.hidden = true;
+      root.querySelector('[data-role="count"]').textContent = '';
+      body.innerHTML = `<div class="tq-result">
           <div class="tq-result-score ${pct >= 80 ? 'is-good' : pct >= 50 ? 'is-mid' : 'is-low'}">${pct}%</div>
-          <h4 class="fw-bold mb-1">Đúng ${d.correct} từ · Sai ${d.total - d.correct} từ</h4>
-          <div class="tq-split mb-3"><span class="is-ok" style="width:${pct}%"></span><span class="is-bad" style="width:${100 - pct}%"></span></div>
-          <p class="text-muted small mb-3">Một từ được tính đúng khi bạn làm đúng cả 3 dạng bài của từ đó. Đúng ${pct}% · sai ${100 - pct}% trong ${d.total} từ.</p>
-          ${wrongWords.length ? `<div class="text-start mb-3"><div class="small fw-semibold mb-1">Đã đưa vào mục Dễ quên:</div>${wrongWords.map(w => `<div class="tq-wrong-word"><strong>${esc(w.w)}</strong> <span class="text-dim">${esc(w.ipa)}</span> — ${esc(w.vi)}</div>`).join('')}</div>` : '<p class="small text-success">Không sai từ nào.</p>'}
+          <h4 class="fw-bold mb-1">Nhớ ${right}/${words.length} từ ngay lần đầu</h4>
+          <p class="text-muted mb-3">${right ? 'Từ đã nhớ sẽ lâu hơn mới hỏi lại.' : 'Các từ này sẽ sớm quay lại để bạn ôn thêm.'}</p>
+          <dl class="tq-tally"><div><dt>Đúng liền dài nhất</dt><dd>${best} câu</dd></div><div><dt>Thời gian</dt><dd>${mmss((Date.now() - started) / 1000)}</dd></div>${xp ? `<div class="is-xp"><dt>Thưởng ôn từ hôm nay</dt><dd>+${xp} XP</dd></div>` : ''}</dl>
+          ${wrong.length ? `<div class="text-start mb-3"><div class="small fw-semibold mb-1">Đã đưa vào mục Dễ quên:</div>${wrong.map(wrongRow).join('')}</div>` : ''}
           <div class="d-flex flex-wrap justify-content-center gap-2">
             <a class="btn btn-outline-secondary" href="${esc(root.dataset.home)}">${esc(root.dataset.homeLabel || 'Về trang từ vựng')}</a>
             ${root.dataset.setup ? `<a class="btn btn-outline-secondary" href="${esc(root.dataset.setup)}">Chọn phần khác</a>` : ''}
-            ${wrongWords.length ? `<a class="btn btn-outline-danger" href="${esc(root.dataset.hard)}">Ôn từ dễ quên</a>` : ''}
+            ${wrong.length ? `<a class="btn btn-outline-danger" href="${esc(root.dataset.hard)}">Ôn từ dễ quên</a>` : ''}
             <a class="btn btn-primary" href="${esc(location.href)}">Ôn lượt nữa</a></div></div>`;
-      }).catch(() => toast('Không lưu được kết quả, thử lại nhé.', 'danger'));
+      if (pct >= 80 && window.LifeFX) window.LifeFX.confetti();
     }
 
     root.addEventListener('click', e => {
       const btn = e.target.closest('button');
-      if (!btn || !root.contains(btn) || !step) return;
+      if (!btn || !root.contains(btn)) return;
       const act = btn.dataset.act;
+      if (act === 'save') { finish(); return; }
+      if (!step) return;
       if (act === 'next') advance();
       else if (act === 'say') sayWord(step.w.w, step.w.clip);
+      else if (act === 'quiet') {
+        quiet = true;
+        for (let i = index; i < steps.length; i++) if (steps[i].kind === 'listen') steps[i] = { ...produce(steps[i].w), retry: steps[i].retry };
+        sound.stop();
+        index--;
+        advance();
+      }
+      else if (btn.dataset.choice) settle(btn.dataset.choice === step.w.id, btn.dataset.choice);
       else if (btn.dataset.side) pickMatch(btn.dataset.side, btn.dataset.id);
       else if (btn.dataset.tile != null) placeTile(Number(btn.dataset.tile));
       else if (btn.dataset.slot != null) { step.placed[Number(btn.dataset.slot)] = null; render(); }
@@ -773,10 +886,17 @@
     const onKey = e => {
       if (!step || !root.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
       if (step.kind === 'cloze' && e.key === 'Enter' && e.target.dataset && e.target.dataset.role === 'text' && !step.result) { e.preventDefault(); checkCloze(e.target.value, false); }
+      else if (step.kind === 'listen' && !step.result && /^[1-4]$/.test(e.key)) { const c = step.choices[e.key - 1]; if (c) { e.preventDefault(); settle(c.id === step.w.id, c.id); } }
       else if (step.kind === 'scramble' && !step.result && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Backspace' || /^[a-z]$/i.test(e.key))) { e.preventDefault(); typeLetter(e.key); }
     };
     document.addEventListener('keydown', onKey);
     cleanups.push(() => document.removeEventListener('keydown', onKey));
+    saveOnLeave(root, () => {
+      const results = pending();
+      if (!results.length) return;
+      results.forEach(r => sent.add(r.id));
+      post(root.dataset.submit, { results }, true).catch(() => { /* đã rời trang */ });
+    });
     advance();
   }
 

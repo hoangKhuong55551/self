@@ -17,7 +17,7 @@ BOX_DAYS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
 MASTERED_BOX = 4
 HARD_CLEAR_STREAK = 3
 QUIZ_SIZE = 20
-XP = {'lesson': 20, 'topic': 15, 'set': 15, 'dictation': 10, 'test': 60, 'skill': 15, 'speak': 10}
+XP = {'lesson': 20, 'topic': 15, 'set': 15, 'dictation': 10, 'test': 60, 'skill': 15, 'speak': 10, 'review': 10}
 SPEAK_PASS = 80   # điểm phát âm (0-100) từ mức này trở lên tính là đạt
 WRONG_BOX_DROP = 2       # trả lời sai một từ: lùi 2 hộp thay vì về thẳng hộp 1
 DUE_BACKLOG = 80         # số từ đến hạn từ mức này trở lên thì tạm ngừng giao từ mới
@@ -244,8 +244,8 @@ def _quiz_words(user, scope, topic_ids, section):
 
 
 def build_quiz(user, scope='due', topic_id='', section='', size=QUIZ_SIZE, topics=()):
-    """Các từ cần ôn. Mỗi từ được kiểm tra bằng 3 dạng ở phía trình duyệt: nối nghĩa, sắp xếp chữ cái,
-    điền vào chỗ trống (`cloze` là None nếu câu ví dụ không tách được chỗ trống)."""
+    """Các từ cần ôn. Trình duyệt cho nối nghĩa, rồi hỏi mỗi từ thêm một dạng: nghe, xếp chữ cái
+    hoặc điền vào chỗ trống (`cloze` là None nếu câu ví dụ không tách được chỗ trống)."""
     topic_ids = list(dict.fromkeys(t for t in [topic_id, *topics] if t))
     words = _quiz_words(user, scope, topic_ids, section)[:size]
     random.shuffle(words)
@@ -267,6 +267,13 @@ def save_quiz_result(user, results):
     if total:
         PracticeAttempt.objects.create(user=user, kind='vocab', title='Ôn từ vựng', correct=correct, total=total)
     return correct, total
+
+
+def review_response(user, correct, total):
+    """Dữ liệu trả về sau một lượt ôn từ (dùng chung cho TOEIC, chuyên ngành và ôn chung). Thưởng XP một lần mỗi ngày."""
+    day = timezone.localdate().isoformat()
+    rewarded = total and user.profile.award_xp_once(f'english:review:{day}', XP['review'], 'Ôn từ vựng tiếng Anh')
+    return {'ok': True, 'correct': correct, 'total': total, 'xp_gained': XP['review'] if rewarded else 0}
 
 
 def vocab_stats(user, today=None):

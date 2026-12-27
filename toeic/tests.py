@@ -180,7 +180,7 @@ class VocabTests(Base):
 
         r = self.post_json(reverse('toeic:vocab_review'), {'results': [
             {'id': self.ids[0], 'ok': True}, {'id': self.ids[1], 'ok': False}, {'id': self.ids[1], 'ok': True}]})
-        self.assertEqual(r.json(), {'ok': True, 'correct': 1, 'total': 2})                  # chỉ tính lần đầu
+        self.assertEqual(r.json(), {'ok': True, 'correct': 1, 'total': 2, 'xp_gained': 10})                  # chỉ tính lần đầu
         good, bad = (WordProgress.objects.get(user=self.user, word_id=i) for i in self.ids[:2])
         self.assertEqual((good.box, good.correct, good.hard, good.due), (2, 1, False, self.today + timedelta(days=3)))
         self.assertEqual((bad.box, bad.wrong, bad.hard, bad.streak), (1, 1, True, 0))

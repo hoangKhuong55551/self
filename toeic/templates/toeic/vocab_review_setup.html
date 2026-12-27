@@ -8,7 +8,7 @@
 <a href="{% url 'toeic:vocab' %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Từ vựng</a>
 <div class="mt-2 mb-3">
     <h2 class="fw-bold mb-1">Ôn tập từ vựng</h2>
-    <p class="text-muted mb-0 small">Chọn loại từ và chủ đề muốn ôn. Mỗi từ được kiểm tra bằng 3 dạng: nối nghĩa Việt – Anh, sắp xếp lại chữ cái, điền vào chỗ trống trong câu.</p>
+    <p class="text-muted mb-0 small">Chọn loại từ và chủ đề muốn ôn. Mỗi từ được nối nghĩa rồi hỏi thêm một dạng: nghe, xếp chữ cái hoặc điền vào câu. Từ sai được hỏi lại ở cuối lượt.</p>
 </div>
 
 <form method="get" action="{% url 'toeic:vocab_review' %}" data-review-setup>
@@ -66,4 +66,4 @@
 </form>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}

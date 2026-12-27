@@ -6,7 +6,7 @@
 {% block content %}
 {% include 'toeic/partials/nav.html' %}
 {% url 'toeic:vocab' as vocab_url %}
-<div class="tq-stage is-narrow" data-toeic="quiz" data-submit="{% url 'toeic:vocab_review' %}" data-home="{{ vocab_url }}" data-hard="{% url 'toeic:vocab_review' %}?scope=hard" data-setup="{% url 'toeic:vocab_review' %}">
+<div class="tq-stage is-narrow" data-toeic="quiz"{% if questions %} data-focus{% endif %} data-submit="{% url 'toeic:vocab_review' %}" data-home="{{ vocab_url }}" data-hard="{% url 'toeic:vocab_review' %}?scope=hard" data-setup="{% url 'toeic:vocab_review' %}">
     {% include 'toeic/partials/stage_head.html' with back_url=vocab_url back_label='Từ vựng' heading=title %}
     <div class="card"><div class="card-body" data-role="body">
         {% if not questions %}
@@ -27,4 +27,4 @@
 {{ questions|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.7"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}

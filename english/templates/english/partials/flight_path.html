@@ -1,0 +1,24 @@
+{% load core_tags %}
+<section class="card fp mb-4" aria-labelledby="fpTitle"><div class="card-body">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+        <div class="min-w-0">
+            <h4 class="fw-bold mb-1" id="fpTitle">Tiếng Anh theo chuyên ngành: {{ path.o.course.short }}</h4>
+            <p class="small text-muted mb-0">Đã xong {{ path.o.done }}/{{ path.o.unit_count }} bài, học {{ path.o.learned }}/{{ path.o.words }} thuật ngữ. <a href="{% url 'english:esp' %}">Xem các chuyên ngành</a></p>
+        </div>
+        {% if path.next_url %}<a class="btn btn-primary flex-shrink-0" href="{{ path.next_url }}">{{ path.next_label }}</a>{% endif %}
+    </div>
+    <ol class="fp-stops">
+        {% for s in path.stops %}
+        <li class="fp-stop is-{{ s.link }}{% if s.item.done %} is-done{% endif %}{% if s.current %} is-current{% endif %}{% if s.reached %} is-reached{% endif %}{% if not s.near %} is-far{% endif %}" style="--row: {{ s.row }}; --col: {{ s.col }}">
+            <a href="{% url 'english:unit' s.item.unit.id %}"{% if s.current %} aria-current="step"{% endif %}>
+                <span class="fp-ring{% if s.item.steps.0 %} has-words{% endif %}{% if s.item.steps.1 %} has-focus{% endif %}{% if s.item.steps.2 %} has-reading{% endif %}" aria-hidden="true"><span>{% if s.current %}<i class="bi bi-airplane-fill"></i>{% elif s.item.done %}<i class="bi bi-check-lg"></i>{% else %}{{ s.item.unit.order }}{% endif %}</span></span>
+                <span class="fp-text">
+                    <span class="fp-name"><span class="visually-hidden">Bài {{ s.item.unit.order }}: </span>{{ s.item.unit.title }}</span>
+                    <span class="fp-sub">{% if s.current %}Bài {{ s.item.unit.order }}, xong {{ s.item.steps_done }}/3 phần{% else %}{{ s.item.unit.title_vi }}{% endif %}</span>
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ol>
+    <p class="small text-muted mt-3 mb-0">Vòng quanh mỗi bài có 3 đoạn: thuật ngữ, trọng tâm ngôn ngữ, bài đọc. <a class="d-lg-none" href="{% url 'english:course' path.o.course.id %}">Xem cả {{ path.o.unit_count }} bài</a></p>
+</div></section>
