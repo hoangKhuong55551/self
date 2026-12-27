@@ -2828,7 +2828,7 @@ a.tq-stat.is-link:hover { border-color: var(--glass-border-hover, rgba(var(--acc
 .tq-level .tq-progress-bar { margin-top: auto; }
 .tq-level .tq-progress-bar > span { background: var(--lv); }
 .tq-level-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted); }
-.tq-level-go { font-weight: 700; color: var(--lv); }
+.tq-level-go { white-space: nowrap; font-weight: 700; color: var(--lv); }
 .tq-level-go i { display: inline-block; transition: transform 0.2s; }
 .tq-level:hover .tq-level-go i { transform: translateX(3px); }
 .tq-pick-details > summary { cursor: pointer; }
