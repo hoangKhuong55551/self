@@ -1,0 +1,9 @@
+{
+  "id": "medicine",
+  "order": 4,
+  "title": "English for Medicine and Healthcare",
+  "title_vi": "Tiếng Anh y khoa và chăm sóc sức khỏe",
+  "short": "Y khoa",
+  "icon": "bi-heart-pulse",
+  "intro": "4 bài nền tảng về bệnh viện, triệu chứng, chẩn đoán, điều trị và dặn dò người bệnh: thuật ngữ, trọng tâm ngôn ngữ và bài đọc chuyên ngành."
+}

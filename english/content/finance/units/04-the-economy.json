@@ -1,0 +1,79 @@
+{
+  "id": "finance-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "The Economy",
+  "title_vi": "Nền kinh tế",
+  "summary": "Lạm phát, tăng trưởng, thất nghiệp, chính sách tiền tệ: bài này học từ vựng để đọc tin kinh tế vĩ mô và các từ nối chỉ nguyên nhân, kết quả, tương phản giúp giải thích vì sao số liệu thay đổi.",
+  "words": [
+    {"w": "inflation", "pos": "n", "ipa": "/ɪnˈfleɪʃn/", "vi": "lạm phát", "ex": "Inflation was so high that shops changed their prices every week.", "ex_vi": "Lạm phát cao đến mức các cửa hàng đổi giá mỗi tuần."},
+    {"w": "GDP", "pos": "n", "ipa": "/ˌdʒiː diː ˈpiː/", "vi": "tổng sản phẩm quốc nội", "ex": "Tourism makes up almost a tenth of the country's GDP.", "ex_vi": "Du lịch chiếm gần một phần mười GDP của đất nước."},
+    {"w": "economic growth", "pos": "n", "ipa": "/ˌiːkəˌnɒmɪk ˈɡrəʊθ/", "vi": "tăng trưởng kinh tế", "ex": "New roads and ports helped to speed up economic growth.", "ex_vi": "Đường sá và cảng biển mới góp phần đẩy nhanh tăng trưởng kinh tế."},
+    {"w": "recession", "pos": "n", "ipa": "/rɪˈseʃn/", "vi": "suy thoái kinh tế", "ex": "Many small restaurants closed during the recession.", "ex_vi": "Nhiều nhà hàng nhỏ đóng cửa trong thời kỳ suy thoái."},
+    {"w": "unemployment", "pos": "n", "ipa": "/ˌʌnɪmˈplɔɪmənt/", "vi": "tình trạng thất nghiệp", "ex": "Unemployment among young people is higher in the north.", "ex_vi": "Tình trạng thất nghiệp ở người trẻ cao hơn tại miền Bắc."},
+    {"w": "central bank", "pos": "n", "ipa": "/ˌsentrəl ˈbæŋk/", "vi": "ngân hàng trung ương", "ex": "The central bank is responsible for keeping prices stable.", "ex_vi": "Ngân hàng trung ương chịu trách nhiệm giữ giá cả ổn định."},
+    {"w": "monetary policy", "pos": "n", "ipa": "/ˌmʌnɪtri ˈpɒləsi/", "vi": "chính sách tiền tệ", "ex": "Changing interest rates is the main tool of monetary policy.", "ex_vi": "Thay đổi lãi suất là công cụ chính của chính sách tiền tệ."},
+    {"w": "fiscal policy", "pos": "n", "ipa": "/ˌfɪskl ˈpɒləsi/", "vi": "chính sách tài khoá", "ex": "Fiscal policy is about how a government taxes and spends.", "ex_vi": "Chính sách tài khoá liên quan đến việc chính phủ thu thuế và chi tiêu thế nào."},
+    {"w": "budget deficit", "pos": "n", "ipa": "/ˈbʌdʒɪt ˌdefɪsɪt/", "vi": "thâm hụt ngân sách, bội chi ngân sách", "ex": "The budget deficit grew because tax income was lower than expected.", "ex_vi": "Thâm hụt ngân sách tăng vì thu thuế thấp hơn dự kiến."},
+    {"w": "public debt", "pos": "n", "ipa": "/ˌpʌblɪk ˈdet/", "vi": "nợ công", "ex": "The government wants to reduce its public debt within ten years.", "ex_vi": "Chính phủ muốn giảm nợ công trong vòng mười năm."},
+    {"w": "consumer price index", "pos": "n", "ipa": "/kənˌsjuːmə ˈpraɪs ˌɪndeks/", "vi": "chỉ số giá tiêu dùng (CPI)", "ex": "The consumer price index measures the cost of things families usually buy.", "ex_vi": "Chỉ số giá tiêu dùng đo giá của những thứ các gia đình thường mua."},
+    {"w": "purchasing power", "pos": "n", "ipa": "/ˈpɜːtʃəsɪŋ ˌpaʊə/", "vi": "sức mua", "ex": "If wages do not rise with prices, workers lose purchasing power.", "ex_vi": "Nếu lương không tăng theo giá cả, sức mua của người lao động sẽ giảm."},
+    {"w": "supply", "pos": "n", "ipa": "/səˈplaɪ/", "vi": "nguồn cung, cung", "ex": "A good harvest increased the supply of rice.", "ex_vi": "Vụ mùa bội thu làm tăng nguồn cung gạo."},
+    {"w": "demand", "pos": "n", "ipa": "/dɪˈmɑːnd/", "vi": "nhu cầu, cầu", "ex": "Demand for electric motorbikes is growing in large cities.", "ex_vi": "Nhu cầu về xe máy điện đang tăng ở các thành phố lớn."},
+    {"w": "export", "pos": "n", "ipa": "/ˈekspɔːt/", "vi": "hàng xuất khẩu, việc xuất khẩu", "ex": "Coffee is one of the region's most important exports.", "ex_vi": "Cà phê là một trong những mặt hàng xuất khẩu quan trọng nhất của vùng."},
+    {"w": "tariff", "pos": "n", "ipa": "/ˈtærɪf/", "vi": "thuế quan", "ex": "The new tariff makes imported steel more expensive.", "ex_vi": "Mức thuế quan mới khiến thép nhập khẩu đắt hơn."},
+    {"w": "subsidy", "pos": "n", "ipa": "/ˈsʌbsədi/", "vi": "khoản trợ cấp, trợ giá", "ex": "Farmers receive a subsidy for every hectare of wheat.", "ex_vi": "Nông dân được nhận trợ cấp cho mỗi héc-ta lúa mì."},
+    {"w": "trade surplus", "pos": "n", "ipa": "/ˈtreɪd ˌsɜːpləs/", "vi": "thặng dư thương mại, xuất siêu", "ex": "The country has a trade surplus because it sells more than it buys.", "ex_vi": "Nước này có thặng dư thương mại vì bán ra nhiều hơn mua vào."}
+  ],
+  "focus": {
+    "title": "Từ nối chỉ nguyên nhân, kết quả và tương phản",
+    "summary": "Tin kinh tế không chỉ nêu con số mà còn giải thích vì sao. Chọn đúng từ nối phụ thuộc vào hai điều: quan hệ giữa hai ý, và phía sau từ nối là một cụm danh từ hay một mệnh đề.",
+    "sections": [
+      {"heading": "Nguyên nhân", "body": [
+        {"t": "formula", "text": "due to / because of + cụm danh từ  |  because + S + V"},
+        {"t": "example", "en": "Food prices rose **due to** a poor harvest.", "vi": "Giá thực phẩm tăng do mất mùa.", "note": "a poor harvest là cụm danh từ"},
+        {"t": "example", "en": "Food prices rose **because** the harvest was poor.", "vi": "Giá thực phẩm tăng vì vụ mùa kém.", "note": "the harvest was poor là mệnh đề"}
+      ]},
+      {"heading": "Kết quả", "body": [
+        {"t": "formula", "text": "Câu 1. As a result, / Therefore, + câu 2"},
+        {"t": "p", "text": "**As a result** và **therefore** thường mở đầu câu mới, theo sau là dấu phẩy. **So** nối hai mệnh đề trong cùng một câu."},
+        {"t": "example", "en": "Interest rates went up. **As a result**, fewer people bought houses.", "vi": "Lãi suất tăng. Kết quả là ít người mua nhà hơn."},
+        {"t": "example", "en": "Wages were low, **so** many workers moved to the city.", "vi": "Lương thấp nên nhiều người lao động chuyển lên thành phố."},
+        {"t": "p", "text": "**As a result of** + cụm danh từ lại chỉ **nguyên nhân**: *As a result of the strike, exports fell.*"}
+      ]},
+      {"heading": "Tương phản và lỗi hay gặp", "body": [
+        {"t": "table", "head": ["Từ nối", "Theo sau là", "Ví dụ"], "rows": [
+          ["although / even though", "S + V", "**Although** taxes fell, people did not spend more."],
+          ["despite / in spite of", "cụm danh từ hoặc V-ing", "**Despite** lower taxes, people did not spend more."],
+          ["however", "dấu phẩy + câu mới", "Taxes fell. **However**, people did not spend more."]
+        ]},
+        {"t": "warn", "text": "Không có *despite of*. Chỉ có **despite** hoặc **in spite of**."},
+        {"t": "warn", "text": "Tiếng Việt nói \"tuy… nhưng…\", tiếng Anh chỉ dùng một trong hai. Sai: *Although prices rose, but sales grew.* Đúng: **Although** prices rose, sales grew."},
+        {"t": "tip", "text": "Nhìn ngay phía sau chỗ trống: có động từ đã chia thì chọn *because, although*; chỉ có cụm danh từ thì chọn *due to, despite*."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "___ higher fuel prices, transport costs rose in the first quarter.", "options": ["Due to", "Because", "Although", "As a result"], "answer": 0, "explain": "*Higher fuel prices* là cụm danh từ và là nguyên nhân khiến chi phí tăng → **Due to**. *Because* và *Although* cần mệnh đề có động từ; *As a result* chỉ kết quả."},
+      {"type": "mcq", "q": "___ the central bank cut interest rates, companies did not borrow more.", "options": ["Despite", "Due to", "Although", "However"], "answer": 2, "explain": "Hai ý trái với mong đợi, và phía sau là mệnh đề (*the central bank cut…*) → **Although**. *Despite* và *Due to* đi với cụm danh từ; *However* không nối hai mệnh đề theo cách này."},
+      {"type": "mcq", "q": "Demand for rice increased around the world. ___, farmers earned more that year.", "options": ["Despite", "Although", "Because of", "As a result"], "answer": 3, "explain": "Câu thứ hai là kết quả của câu thứ nhất và sau chỗ trống có dấu phẩy → **As a result**."},
+      {"type": "mcq", "q": "___ the recession, the company opened three new branches.", "options": ["Although", "Despite", "Therefore", "Because"], "answer": 1, "explain": "*The recession* là cụm danh từ, còn việc mở thêm chi nhánh trái với dự đoán → **Despite**. *Although* và *Because* phải đi với mệnh đề."},
+      {"type": "fill", "q": "Despite ___ (cut) taxes twice, the government did not manage to increase consumer spending.", "answers": ["cutting", "having cut"], "explain": "Sau **despite** dùng cụm danh từ hoặc V-ing → **cutting**. *Having cut* cũng đúng, nhấn mạnh việc giảm thuế đã xảy ra trước."},
+      {"type": "fill", "q": "___ (although / despite) inflation is low, many families still find it hard to save.", "answers": ["Although"], "explain": "Phía sau là mệnh đề có động từ *is* → **Although**. *Despite* chỉ đi với cụm danh từ hoặc V-ing."},
+      {"type": "fill", "q": "Exports fell ___ (because / because of) the new tariff on seafood.", "answers": ["because of"], "explain": "*The new tariff on seafood* là cụm danh từ, không có động từ → **because of**."},
+      {"type": "error", "parts": ["Despite of", "the high inflation,", "the demand for travel", "remained strong."], "answer": 0, "fix": "Despite", "explain": "**Despite** đi thẳng với cụm danh từ, không có *of*. Nếu muốn dùng *of* thì phải viết in spite of."},
+      {"type": "error", "parts": ["Food prices rose quickly.", "As result,", "many families spent less", "on clothes and travel."], "answer": 1, "fix": "As a result,", "explain": "Cụm cố định là **as a result**, không được bỏ mạo từ *a*."},
+      {"type": "order", "words": ["high", "grew", "the", "inflation", "despite", "economy"], "answers": ["The economy grew despite high inflation.", "Despite high inflation, the economy grew."], "explain": "**Despite** + cụm danh từ *high inflation*; mệnh đề chính là *the economy grew*. Cụm với despite có thể đứng đầu hoặc cuối câu."}
+    ]
+  },
+  "reading": {
+    "title": "The price of a loaf of bread",
+    "text": "Two years ago, a loaf of bread in the small country of Valmora cost two crowns. Last spring it cost three. Economists enjoy arguing, but in this case most of them agree about what happened.\n\nThe story began with the weather. Due to a long drought, the wheat harvest was a third smaller than usual. Supply fell, but people still needed to eat, so demand hardly changed. As a result, flour became much more expensive. At the same time, the price of imported oil went up, and bakers had to pay more for transport and heating.\n\nSoon the problem spread beyond bread. The consumer price index rose by 9 per cent in twelve months. Although wages also increased, they went up by only 4 per cent, and ordinary families lost purchasing power. Workers asked for higher pay, and companies raised prices again to cover the cost.\n\nThe central bank decided to act. It raised its main interest rate from 3 to 6 per cent. Because loans became more expensive, families delayed buying cars and houses, and companies postponed new projects. Demand cooled. This was not painless: economic growth slowed almost to zero, and unemployment rose slightly.\n\nThe government, meanwhile, used fiscal policy. Instead of a general subsidy on bread, which would also help the rich, it paid a small monthly sum to the poorest families. Despite the extra cost, the budget deficit stayed under control because some road projects were moved to the following year.\n\nBy this autumn, inflation was down to 3 per cent. However, bread still costs three crowns, and many people in Valmora feel that they have been tricked. They have not. Lower inflation does not mean that prices fall. It means only that they are rising more slowly.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to bake bread at a lower cost.", "Why farmers in Valmora stopped growing wheat.", "What caused inflation in one country and how it was reduced.", "Why the central bank should not change interest rates."], "answer": 2, "tag": "gist", "explain": "Bài đi từ nguyên nhân (hạn hán, giá dầu), tới việc giá cả tăng, rồi các biện pháp của ngân hàng trung ương và chính phủ, cuối cùng là lạm phát hạ xuống 3 per cent."},
+      {"type": "mcq", "q": "Why did families lose purchasing power?", "options": ["Their wages were cut by 4 per cent.", "Prices increased faster than wages.", "They had to pay higher taxes.", "They bought too many cars and houses."], "answer": 1, "tag": "detail", "explain": "Đoạn 3: giá tăng 9 per cent trong khi lương went up by only 4 per cent. Lương vẫn tăng chứ không bị cắt, chỉ là tăng chậm hơn giá."},
+      {"type": "mcq", "q": "Why did the government not choose a general subsidy on bread?", "options": ["It would also help people who did not need it.", "It was against the law in Valmora.", "Bakers refused to accept it.", "The central bank had already paid for it."], "answer": 0, "tag": "detail", "explain": "Đoạn 5: a general subsidy on bread, which would also help the rich, nên chính phủ chỉ hỗ trợ các gia đình nghèo nhất."},
+      {"type": "mcq", "q": "The word \"cooled\" in paragraph 4 is closest in meaning to", "options": ["froze completely", "became popular", "moved abroad", "became weaker"], "answer": 3, "tag": "vocabulary", "explain": "Các gia đình hoãn mua xe, mua nhà, công ty hoãn dự án, nên *Demand cooled* nghĩa là nhu cầu yếu đi, không phải dừng hẳn."},
+      {"type": "mcq", "q": "If inflation in Valmora stays at 3 per cent, what will probably happen to prices in general next year?", "options": ["They will return to the level of two years ago.", "They will stay exactly the same.", "They will rise, but more slowly than before.", "They will fall by 3 per cent."], "answer": 2, "tag": "inference", "explain": "Kết bài: Lower inflation does not mean that prices fall. It means only that they are rising more slowly. Lạm phát 3 per cent vẫn là giá tăng."}
+    ]
+  }
+}

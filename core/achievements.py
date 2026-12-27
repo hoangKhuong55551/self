@@ -339,7 +339,7 @@ _GROUPS = [
           _grammar_done),
         A('grammar_20', 'Chuyên gia ngữ pháp', 'Hoàn thành 20 bài ngữ pháp', 'bi-diagram-3-fill', 'gold', 20, 180,
           _grammar_done),
-        A('it_english_10', 'IT English', 'Hoàn thành 10 phần bài học tiếng Anh chuyên ngành', 'bi-pc-display',
+        A('it_english_10', 'Vững chuyên ngành', 'Hoàn thành 10 phần bài học tiếng Anh chuyên ngành', 'bi-pc-display',
           'silver', 10, 80, _unit_parts_done),
         A('practice_10', 'Chăm luyện đề', 'Làm 10 lượt luyện tập TOEIC', 'bi-pencil-square', 'bronze', 10, 30,
           _practice_sessions),

@@ -1,0 +1,81 @@
+{
+  "id": "law-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Legal Systems and Courts",
+  "title_vi": "Hệ thống pháp luật và tòa án",
+  "summary": "Bài này học từ vựng về hai truyền thống pháp luật lớn, những người có mặt trong phòng xử án và các bước của một vụ án, cùng những động từ pháp lý luôn đi với một giới từ cố định.",
+  "words": [
+    {"w": "common law", "pos": "n", "ipa": "/ˌkɒmən ˈlɔː/", "vi": "thông luật (hệ thống coi án lệ là nguồn luật quan trọng)", "ex": "In a common law system, lawyers spend a lot of time reading old cases.", "ex_vi": "Trong hệ thống thông luật, luật sư dành nhiều thời gian đọc các vụ án cũ."},
+    {"w": "civil law", "pos": "n", "ipa": "/ˌsɪvl ˈlɔː/", "vi": "dân luật (hệ thống dựa trên bộ luật thành văn); cũng có nghĩa là luật dân sự, phân biệt với luật hình sự", "ex": "Judges in civil law countries usually start from the articles of a code.", "ex_vi": "Thẩm phán ở các nước theo dân luật thường bắt đầu từ các điều của bộ luật."},
+    {"w": "statute", "pos": "n", "ipa": "/ˈstætʃuːt/", "vi": "đạo luật, luật thành văn", "ex": "Parliament passed a new statute on data protection last year.", "ex_vi": "Năm ngoái quốc hội đã thông qua một đạo luật mới về bảo vệ dữ liệu."},
+    {"w": "precedent", "pos": "n", "ipa": "/ˈpresɪdənt/", "vi": "tiền lệ, án lệ", "ex": "The lawyer found a precedent from 1998 with almost the same facts.", "ex_vi": "Luật sư tìm được một án lệ năm 1998 có tình tiết gần như giống hệt."},
+    {"w": "jurisdiction", "pos": "n", "ipa": "/ˌdʒʊərɪsˈdɪkʃn/", "vi": "thẩm quyền xét xử; khu vực tài phán", "ex": "The court has no jurisdiction over a company in another country.", "ex_vi": "Tòa án không có thẩm quyền xét xử đối với một công ty ở nước khác."},
+    {"w": "supreme court", "pos": "n", "ipa": "/suːˌpriːm ˈkɔːt/", "vi": "tòa án tối cao", "ex": "The case went all the way to the supreme court.", "ex_vi": "Vụ án đi lên tận tòa án tối cao."},
+    {"w": "lawsuit", "pos": "n", "ipa": "/ˈlɔːsuːt/", "vi": "vụ kiện (dân sự)", "ex": "A former employee has started a lawsuit against the factory.", "ex_vi": "Một nhân viên cũ đã khởi kiện nhà máy."},
+    {"w": "plaintiff", "pos": "n", "ipa": "/ˈpleɪntɪf/", "vi": "nguyên đơn (trong vụ án dân sự)", "ex": "The plaintiff asked the court for the cost of the repairs.", "ex_vi": "Nguyên đơn yêu cầu tòa buộc bên kia trả chi phí sửa chữa."},
+    {"w": "defendant", "pos": "n", "ipa": "/dɪˈfendənt/", "vi": "bị đơn (vụ dân sự); bị cáo (vụ hình sự)", "ex": "The defendant said that she had never signed the letter.", "ex_vi": "Bị đơn nói rằng bà chưa bao giờ ký vào lá thư đó."},
+    {"w": "prosecutor", "pos": "n", "ipa": "/ˈprɒsɪkjuːtə/", "vi": "công tố viên (ở Việt Nam, vai trò này do kiểm sát viên đảm nhiệm)", "ex": "The prosecutor showed the court a video from the security camera.", "ex_vi": "Công tố viên cho tòa xem đoạn video từ camera an ninh."},
+    {"w": "jury", "pos": "n", "ipa": "/ˈdʒʊəri/", "vi": "bồi thẩm đoàn", "ex": "The jury listened to both sides for five days.", "ex_vi": "Bồi thẩm đoàn nghe cả hai bên trình bày trong năm ngày."},
+    {"w": "witness", "pos": "n", "ipa": "/ˈwɪtnəs/", "vi": "nhân chứng, người làm chứng", "ex": "The only witness was a taxi driver who had stopped at the lights.", "ex_vi": "Nhân chứng duy nhất là một tài xế taxi dừng ở đèn đỏ."},
+    {"w": "evidence", "pos": "n", "ipa": "/ˈevɪdəns/", "vi": "chứng cứ", "ex": "There was not enough evidence to prove that he was at the scene.", "ex_vi": "Không có đủ chứng cứ để chứng minh anh ta có mặt tại hiện trường."},
+    {"w": "trial", "pos": "n", "ipa": "/ˈtraɪəl/", "vi": "phiên tòa xét xử, quá trình xét xử", "ex": "The trial will begin in October and may last two weeks.", "ex_vi": "Phiên tòa sẽ bắt đầu vào tháng Mười và có thể kéo dài hai tuần."},
+    {"w": "charge", "pos": "v", "ipa": "/tʃɑːdʒ/", "vi": "buộc tội, truy tố", "ex": "The police charged two men with theft on Friday night.", "ex_vi": "Tối thứ Sáu, cảnh sát buộc tội hai người đàn ông về hành vi trộm cắp."},
+    {"w": "verdict", "pos": "n", "ipa": "/ˈvɜːdɪkt/", "vi": "phán quyết có tội hay không có tội, kết luận của bồi thẩm đoàn", "ex": "Everyone stood up when the verdict was read out.", "ex_vi": "Mọi người đứng dậy khi phán quyết được đọc lên."},
+    {"w": "sentence", "pos": "n", "ipa": "/ˈsentəns/", "vi": "mức án, hình phạt do tòa tuyên", "ex": "He received a sentence of two years in prison.", "ex_vi": "Anh ta nhận mức án hai năm tù."},
+    {"w": "appeal", "pos": "v", "ipa": "/əˈpiːl/", "vi": "kháng cáo", "ex": "The company plans to appeal against the decision.", "ex_vi": "Công ty dự định kháng cáo quyết định đó."}
+  ],
+  "focus": {
+    "title": "Động từ + giới từ trong tiếng Anh pháp lý",
+    "summary": "Nhiều động từ pháp lý chỉ đi với một giới từ cố định: charge with, accuse of, sue for, appeal against, comply with. Dùng sai giới từ là lỗi dễ bị nhận ra nhất trong văn bản pháp lý.",
+    "sections": [
+      {"heading": "Các cặp cần thuộc", "body": [
+        {"t": "p", "text": "Giới từ do động từ quyết định, không suy ra được từ tiếng Việt. Hãy học cả cụm như một từ."},
+        {"t": "table", "head": ["Cụm", "Nghĩa", "Ví dụ"], "rows": [
+          ["charge sb **with** sth", "buộc tội ai về tội gì", "She was charged **with** fraud."],
+          ["accuse sb **of** sth", "cáo buộc ai làm gì", "They accused him **of** lying."],
+          ["convict sb **of** sth", "kết án ai về tội gì", "He was convicted **of** theft."],
+          ["sentence sb **to** sth", "tuyên phạt ai mức án gì", "He was sentenced **to** two years in prison."],
+          ["sue sb **for** sth", "kiện ai vì điều gì, hoặc để đòi gì", "The tenant sued the landlord **for** damages."],
+          ["appeal **against** sth", "kháng cáo quyết định nào", "They appealed **against** the judgment."],
+          ["comply **with** sth", "tuân thủ điều gì", "All shops must comply **with** the order."]
+        ]}
+      ]},
+      {"heading": "Trật tự từ và câu bị động", "body": [
+        {"t": "formula", "text": "charge / accuse / convict / sue + người + giới từ + tội danh, lý do"},
+        {"t": "p", "text": "Tân ngữ chỉ người hoặc tổ chức đứng ngay sau động từ. Khi chuyển sang bị động, giới từ vẫn giữ nguyên và đứng sau V3."},
+        {"t": "example", "en": "The police **charged** the driver **with** dangerous driving. → The driver **was charged with** dangerous driving.", "vi": "Cảnh sát buộc tội tài xế lái xe nguy hiểm. → Tài xế bị buộc tội lái xe nguy hiểm."},
+        {"t": "p", "text": "Sau giới từ là danh từ hoặc **V-ing**, không dùng *to* + động từ."},
+        {"t": "example", "en": "The manager was accused **of hiding** the documents.", "vi": "Người quản lý bị cáo buộc che giấu tài liệu."},
+        {"t": "tip", "text": "**Appeal** có hai giới từ với hai vai trò: appeal **against** a decision (kháng cáo quyết định) và appeal **to** a higher court (kháng cáo lên tòa cấp trên)."}
+      ]},
+      {"heading": "Lỗi hay gặp và khác biệt thuật ngữ", "body": [
+        {"t": "warn", "text": "Đừng lẫn **charge with** và **accuse of**. *Accuse* là cáo buộc, ai cũng có thể làm; *charge* là buộc tội chính thức của cơ quan có thẩm quyền."},
+        {"t": "list", "items": ["Sai: *comply to the rules*. Đúng: comply **with** the rules.", "Tiếng Anh Mỹ thường bỏ giới từ: *appeal the decision*. Tiếng Anh Anh thường dùng *appeal **against** the decision*.", "Người khởi kiện là **plaintiff** ở Mỹ và nhiều nước, nhưng tòa án ở Anh và xứ Wales nay gọi là **claimant**.", "**Precedent** nói chung có tính bắt buộc với tòa cấp dưới trong thông luật; ở các nước dân luật, án lệ theo truyền thống chỉ để tham khảo, tuy nhiều nước đã trao cho nó vai trò lớn hơn.", "**Jury** gắn chủ yếu với các nước thông luật. Hội thẩm nhân dân ở Việt Nam cùng xét xử với thẩm phán nên không gọi là *jury*; thường dịch là *people's assessors*."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The manager was charged ___ fraud after the police examined the accounts.", "options": ["of", "for", "with", "by"], "answer": 2, "explain": "Buộc tội ai về tội gì là charge somebody **with** something. Ở câu bị động, giới từ *with* vẫn giữ nguyên trước tội danh *fraud*."},
+      {"type": "mcq", "q": "The company has decided to appeal ___ the court's decision.", "options": ["against", "with", "by", "into"], "answer": 0, "explain": "Kháng cáo một quyết định là appeal **against** a decision. Các giới từ còn lại không đi với *appeal* theo nghĩa này."},
+      {"type": "mcq", "q": "A passenger is suing the airline ___ the loss of her luggage.", "options": ["of", "to", "with", "for"], "answer": 3, "explain": "Kiện ai vì điều gì là sue somebody **for** something. Phần sau *for* là lý do kiện: hành lý bị mất."},
+      {"type": "mcq", "q": "The former accountant ___ stealing money from her employer.", "options": ["was charged of", "was accused of", "was accused for", "was charged for"], "answer": 1, "explain": "*Accuse* đi với **of** + V-ing nên **was accused of** stealing là đúng. *Charge* phải đi với *with*, vì vậy cả hai dạng có *charged* ở đây đều sai."},
+      {"type": "fill", "q": "All restaurants must comply ___ the new hygiene rules.", "answers": ["with"], "explain": "Tuân thủ điều gì là comply **with** something."},
+      {"type": "fill", "q": "Last Monday the defendant ___ (sentence) to three years in prison.", "answers": ["was sentenced"], "explain": "Bị cáo là người bị tuyên án nên dùng bị động; *last Monday* đòi hỏi quá khứ đơn → **was sentenced** to."},
+      {"type": "fill", "q": "The court found him guilty, so he was convicted ___ theft.", "answers": ["of"], "explain": "Kết án ai về tội gì là convict somebody **of** something."},
+      {"type": "error", "parts": ["The owner of the café", "was accused", "for breaking", "the food safety rules."], "answer": 2, "fix": "of breaking", "explain": "*Accuse* đi với **of**, sau đó là V-ing → was accused **of breaking**."},
+      {"type": "error", "parts": ["The two shops", "did not comply to", "the court order", "and had to pay a fine."], "answer": 1, "fix": "did not comply with", "explain": "*Comply* luôn đi với **with**, không đi với *to*."},
+      {"type": "order", "words": ["for", "tenant", "the", "damages", "sued", "landlord", "the"], "answers": ["The tenant sued the landlord for damages.", "The landlord sued the tenant for damages."], "explain": "Mẫu câu: bên kiện + **sued** + bên bị kiện + **for** + điều muốn đòi."}
+    ]
+  },
+  "reading": {
+    "title": "One accident, two courtrooms",
+    "text": "Linh Dao and Tom Barker met at an international summer school for law students. For homework, they had to imagine the same case in two invented countries. A cyclist, Ms Reed, is knocked down by a delivery van and breaks her arm. She sues the delivery company for the cost of her treatment and for her lost wages.\n\nLinh's country, Norland, follows the common law tradition. The lawyers for the two sides do most of the talking. They call witnesses, question them and try to show that the other side's story is weak. The judge listens, keeps the trial fair and then makes a decision. Statutes are important in Norland, but the judge must also look at earlier cases. When a higher court has already decided a similar question, the lower court has to follow that precedent.\n\nTom's country, Estaria, belongs to the civil law tradition. Its main rules are set out in a code, a long and carefully ordered statute. The judge begins with the articles of the code and plays a more active part in the case. Much of the evidence is collected in writing, and the judge asks many of the questions. Earlier decisions are read with respect, but lower courts do not have to follow them.\n\nThe students noticed that the two results were almost the same. In both countries the company had to pay, because its driver had not complied with the traffic rules. In both countries it could also appeal against the decision to a higher court.\n\nTheir teacher, Dr Osei, was pleased but gave them a warning. These are only models, and real countries mix them. Many civil law countries now pay close attention to the decisions of their highest courts, while much of the law in common law countries is found in statutes. \"Learn the patterns,\" said Dr Osei, \"and then check the law of the country you are working in.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to claim money after a road accident.", "How two legal traditions would deal with the same case.", "Why one legal system is fairer than the other.", "How students are chosen for a summer school."], "answer": 1, "tag": "gist", "explain": "Hai sinh viên đặt cùng một vụ tai nạn vào hai nước tưởng tượng, một theo thông luật, một theo dân luật, rồi so sánh. Bài không kết luận hệ thống nào công bằng hơn."},
+      {"type": "mcq", "q": "Why does Ms Reed sue the delivery company?", "options": ["Because her bicycle was stolen.", "Because the company did not pay her salary.", "Because a parcel arrived late.", "Because she was injured by its van."], "answer": 3, "tag": "detail", "explain": "Đoạn 1: A cyclist, Ms Reed, is knocked down by a delivery van and breaks her arm. Tiền lương bị mất là hậu quả của tai nạn, không phải khoản công ty này nợ cô."},
+      {"type": "mcq", "q": "What must a lower court in Norland do?", "options": ["Follow a higher court's decision on a similar question.", "Collect all the evidence in writing.", "Ask the jury to write a new statute.", "Ignore statutes when there is a precedent."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: When a higher court has already decided a similar question, the lower court has to follow that precedent. Thu thập chứng cứ bằng văn bản là đặc điểm của Estaria."},
+      {"type": "mcq", "q": "How is the judge in Estaria different from the judge in Norland?", "options": ["The judge in Estaria never reads earlier decisions.", "The judge in Estaria works without any written rules.", "The judge in Estaria takes a more active part in the case.", "The judge in Estaria only listens to the lawyers."], "answer": 2, "tag": "detail", "explain": "Đoạn 3: The judge begins with the articles of the code and plays a more active part in the case. Các phán quyết trước vẫn được đọc: Earlier decisions are read with respect."},
+      {"type": "mcq", "q": "What does Dr Osei want the students to understand?", "options": ["Statutes do not exist in common law countries.", "The two models never influence each other.", "All countries will soon have the same law.", "Real legal systems do not fit the models exactly."], "answer": 3, "tag": "inference", "explain": "Đoạn cuối: These are only models, and real countries mix them. Vì thế người học phải kiểm tra luật của chính nước mình đang làm việc."}
+    ]
+  }
+}

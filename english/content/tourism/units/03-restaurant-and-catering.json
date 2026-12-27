@@ -1,0 +1,76 @@
+{
+  "id": "tourism-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Restaurant and Catering",
+  "title_vi": "Nhà hàng và dịch vụ tiệc",
+  "summary": "Bài này học từ vựng về thực đơn, bàn ăn, tiệc và yêu cầu ăn uống của khách, cùng cách dùng a/an/the, some, any, a few, a little khi nói về món ăn và nguyên liệu.",
+  "words": [
+    {"w": "starter", "pos": "n", "ipa": "/ˈstɑːtə/", "vi": "món khai vị", "ex": "I'll have the pumpkin soup as a starter.", "ex_vi": "Tôi gọi súp bí đỏ làm món khai vị."},
+    {"w": "main course", "pos": "n", "ipa": "/ˌmeɪn ˈkɔːs/", "vi": "món chính", "ex": "The main course is grilled fish with lemon sauce.", "ex_vi": "Món chính là cá nướng sốt chanh."},
+    {"w": "side dish", "pos": "n", "ipa": "/ˈsaɪd dɪʃ/", "vi": "món ăn kèm", "ex": "Each steak comes with one side dish, such as chips or salad.", "ex_vi": "Mỗi phần bít tết kèm một món phụ như khoai tây chiên hoặc xa lát."},
+    {"w": "set menu", "pos": "n", "ipa": "/ˌset ˈmenjuː/", "vi": "thực đơn cố định, set menu", "ex": "The set menu has three courses for one fixed price.", "ex_vi": "Set menu gồm ba món với một mức giá cố định."},
+    {"w": "buffet", "pos": "n", "ipa": "/ˈbʊfeɪ/", "vi": "tiệc tự chọn, tiệc buffet", "ex": "Breakfast is a buffet, so please help yourself.", "ex_vi": "Bữa sáng là buffet, mời quý khách tự chọn món."},
+    {"w": "banquet", "pos": "n", "ipa": "/ˈbæŋkwɪt/", "vi": "tiệc lớn, yến tiệc", "ex": "The company held a banquet for three hundred guests.", "ex_vi": "Công ty tổ chức một bữa tiệc lớn cho ba trăm khách."},
+    {"w": "caterer", "pos": "n", "ipa": "/ˈkeɪtərə/", "vi": "đơn vị cung cấp dịch vụ tiệc", "ex": "The caterer will bring the food, the plates and the staff.", "ex_vi": "Đơn vị làm tiệc sẽ mang đồ ăn, bát đĩa và nhân viên tới."},
+    {"w": "ingredient", "pos": "n", "ipa": "/ɪnˈɡriːdiənt/", "vi": "nguyên liệu, thành phần (món ăn)", "ex": "Fish sauce is a key ingredient in many Vietnamese dishes.", "ex_vi": "Nước mắm là nguyên liệu chính trong nhiều món Việt."},
+    {"w": "allergy", "pos": "n", "ipa": "/ˈælədʒi/", "vi": "chứng dị ứng", "ex": "Please tell the waiter if you have a food allergy.", "ex_vi": "Vui lòng báo phục vụ nếu quý khách bị dị ứng thực phẩm."},
+    {"w": "dietary requirement", "pos": "n", "ipa": "/ˌdaɪətəri rɪˈkwaɪəmənt/", "vi": "yêu cầu ăn uống riêng (ăn chay, kiêng, dị ứng...)", "ex": "Do any of your guests have special dietary requirements?", "ex_vi": "Trong số khách của anh có ai có yêu cầu ăn uống riêng không?"},
+    {"w": "portion", "pos": "n", "ipa": "/ˈpɔːʃn/", "vi": "suất ăn, khẩu phần", "ex": "The portions are large, so one dish is enough for two.", "ex_vi": "Suất ăn khá nhiều nên một món đủ cho hai người."},
+    {"w": "cutlery", "pos": "n", "ipa": "/ˈkʌtləri/", "vi": "bộ dao, nĩa, thìa", "ex": "Put the clean cutlery on the left of each plate.", "ex_vi": "Đặt bộ dao nĩa sạch ở bên trái mỗi đĩa."},
+    {"w": "napkin", "pos": "n", "ipa": "/ˈnæpkɪn/", "vi": "khăn ăn", "ex": "She folded each napkin into the shape of a flower.", "ex_vi": "Cô ấy gấp từng chiếc khăn ăn thành hình bông hoa."},
+    {"w": "head chef", "pos": "n", "ipa": "/ˌhed ˈʃef/", "vi": "bếp trưởng", "ex": "The head chef tastes every new dish before it goes on the menu.", "ex_vi": "Bếp trưởng nếm từng món mới trước khi đưa vào thực đơn."},
+    {"w": "serve", "pos": "v", "ipa": "/sɜːv/", "vi": "phục vụ, dọn món", "ex": "Lunch is served between half past eleven and two.", "ex_vi": "Bữa trưa được phục vụ từ mười một rưỡi đến hai giờ."},
+    {"w": "garnish", "pos": "v", "ipa": "/ˈɡɑːnɪʃ/", "vi": "trang trí món ăn", "ex": "Garnish the soup with fresh herbs just before you bring it out.", "ex_vi": "Trang trí súp bằng rau thơm tươi ngay trước khi mang ra."},
+    {"w": "beverage", "pos": "n", "ipa": "/ˈbevərɪdʒ/", "vi": "đồ uống", "ex": "Beverages are not included in the price of the meal.", "ex_vi": "Giá bữa ăn chưa bao gồm đồ uống."},
+    {"w": "gratuity", "pos": "n", "ipa": "/ɡrəˈtjuːəti/", "vi": "tiền boa, tiền tip (cách nói trang trọng)", "ex": "A gratuity of ten per cent is added for large groups.", "ex_vi": "Nhóm đông sẽ được tính thêm mười phần trăm tiền tip."}
+  ],
+  "focus": {
+    "title": "Mạo từ và lượng từ với đồ ăn",
+    "summary": "Muốn nói đúng về đồ ăn, trước hết phải biết danh từ đó đếm được hay không: an egg nhưng some rice, a few eggs nhưng a little rice.",
+    "sections": [
+      {"heading": "a / an, the và some", "body": [
+        {"t": "p", "text": "Dùng **a / an** với danh từ đếm được số ít, nhắc đến lần đầu. Dùng **some** với danh từ số nhiều hoặc không đếm được. Khi người nghe đã biết đang nói đến thứ nào thì dùng **the**."},
+        {"t": "example", "en": "I ordered **a** salad and **some** bread. **The** salad was fresh, but **the** bread was cold.", "vi": "Tôi gọi một đĩa xa lát và ít bánh mì. Xa lát thì tươi nhưng bánh mì lại nguội.", "note": "lần đầu: a, some; nhắc lại: the"},
+        {"t": "tip", "text": "Chọn **a** hay **an** theo **âm** đứng ngay sau: **an** omelette, **an** hour, nhưng **a** uniform."}
+      ]},
+      {"heading": "some, any, a few, a little", "body": [
+        {"t": "table", "head": ["Từ", "Đi với", "Ví dụ"], "rows": [
+          ["some", "số nhiều / không đếm được, câu khẳng định, lời mời", "Would you like **some** tea?"],
+          ["any", "số nhiều / không đếm được, câu phủ định và câu hỏi", "We don't have **any** crab today."],
+          ["a few", "danh từ đếm được số nhiều", "Add **a few** mushrooms."],
+          ["a little", "danh từ không đếm được", "Add **a little** salt."]
+        ]},
+        {"t": "p", "text": "**a few / a little** nghĩa là 'một ít, vẫn đủ dùng'. Bỏ *a* đi thì nghĩa thành 'rất ít, gần như không có'."},
+        {"t": "example", "en": "There is **little** milk left. We need to buy more.", "vi": "Sữa gần hết rồi. Mình phải mua thêm."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Danh từ không đếm được không đi với *a / an, many, a few* và không thêm *-s*. Sai: *a few rices*. Đúng: **a little** rice, **a bowl of** rice."},
+        {"t": "list", "items": ["Thường không đếm được: rice, bread, butter, meat, water, sugar, cutlery, food.", "Muốn đếm thì thêm đơn vị: **a slice of** bread, **two glasses of** water, **a piece of** meat.", "**much** đi với danh từ không đếm được, **many** đi với danh từ số nhiều; **a lot of** dùng được cho cả hai."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Could we have ___ water for the table, please?", "options": ["a few", "many", "an", "some"], "answer": 3, "explain": "*Water* không đếm được nên không đi với *a few, many* hay *an*. Khi xin một thứ gì đó, dùng **some** cả trong câu hỏi."},
+      {"type": "mcq", "q": "There aren't ___ clean glasses left on the trolley.", "options": ["any", "much", "a little", "an"], "answer": 0, "explain": "Câu phủ định với danh từ số nhiều *glasses* → **any**. *much* và *a little* chỉ đi với danh từ không đếm được, *an* chỉ đi với số ít."},
+      {"type": "mcq", "q": "We have only ___ rice left, so please cook more before the next group arrives.", "options": ["a few", "many", "a little", "a"], "answer": 2, "explain": "*Rice* không đếm được → **a little**. *a few* và *many* cần danh từ số nhiều; *a* cần danh từ đếm được số ít."},
+      {"type": "mcq", "q": "I'd like ___ omelette and a glass of orange juice, please.", "options": ["a", "an", "any", "many"], "answer": 1, "explain": "*Omelette* ở đây là một phần, đếm được số ít, bắt đầu bằng nguyên âm /ɒ/ → **an**."},
+      {"type": "fill", "q": "We ordered a soup and a salad. ___ (a / the) soup was excellent, but the salad was too salty.", "answers": ["The"], "explain": "Món súp đã được nhắc ở câu trước nên người nghe biết là món nào → **the**."},
+      {"type": "fill", "q": "The dessert doesn't contain ___ (some / any) nuts, so it is safe for table six.", "answers": ["any"], "explain": "Câu phủ định (*doesn't contain*) → **any**."},
+      {"type": "fill", "q": "Add a ___ (few / little) olive oil just before you serve the fish.", "answers": ["little"], "explain": "*Olive oil* không đếm được → **a little** olive oil."},
+      {"type": "error", "parts": ["For the sauce", "we need", "a few butter", "and some fresh herbs."], "answer": 2, "fix": "a little butter", "explain": "*Butter* không đếm được nên không đi với *a few* → **a little butter** (hoặc *some butter*)."},
+      {"type": "error", "parts": ["The caterer", "has prepared", "too much sandwiches", "for a small meeting."], "answer": 2, "fix": "too many sandwiches", "explain": "*Sandwiches* là danh từ đếm được số nhiều → **too many**, không phải *too much*."},
+      {"type": "order", "words": ["soup", "there", "in", "a", "pot", "left", "is", "the", "little"], "answers": ["There is a little soup left in the pot.", "In the pot there is a little soup left."], "explain": "**There is** + **a little soup** (không đếm được) + *left* + nơi chốn *in the pot*."}
+    ]
+  },
+  "reading": {
+    "title": "Dinner for one hundred and twenty",
+    "text": "At three o'clock on Saturday afternoon the kitchen of Golden Rice Catering is loud and hot. In four hours, one hundred and twenty people will sit down to a company banquet in a hall on the other side of the city. Ms Dung, the head chef, reads the order aloud for the last time.\n\nThe client has chosen a set menu: a small starter of fresh spring rolls, a main course of roast duck with two side dishes, and a fruit dessert. A buffet would be easier for the kitchen, but the client wants everybody to eat at the same time, before the speeches begin.\n\nOne page of the order is printed on yellow paper. It lists the guests with dietary requirements. Eleven people do not eat meat, and two have an allergy to peanuts. For them, even a little peanut oil could be dangerous. Their food is cooked first, at a separate table, with clean pans and knives. Each plate is then covered and marked with the guest's name and table number.\n\nMs Dung never cooks exactly one hundred and twenty portions. She always prepares a few more, because a waiter may drop a plate or a guest may bring a friend. If any food is left at the end, the staff eat it together.\n\nAt five the van is loaded. The hall provides tables and chairs, but the caterer brings the rest: plates, glasses, cutlery and napkins. The last box holds some fresh herbs in a little water. They are used to garnish the duck, and they go on the plates only at the last minute, because they lose their colour quickly.\n\nThe first plates leave the hall kitchen at seven. By half past, Ms Dung finally has time to drink some tea.",
+    "questions": [
+      {"type": "mcq", "q": "What does the text describe?", "options": ["The opening of a new restaurant.", "How a catering team prepares a large dinner.", "How to cook roast duck at home.", "A problem between a chef and a client."], "answer": 1, "tag": "gist", "explain": "Bài theo chân đội làm tiệc từ ba giờ chiều đến lúc ra món: đọc đơn, nấu suất riêng, chất xe, trang trí và phục vụ."},
+      {"type": "mcq", "q": "Why did the client not choose a buffet?", "options": ["It was more difficult for the kitchen.", "The hall was too small.", "It was too expensive.", "The guests should all eat at the same time."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: *the client wants everybody to eat at the same time, before the speeches begin*. Với bếp thì buffet còn dễ hơn."},
+      {"type": "mcq", "q": "Why is some food cooked at a separate table?", "options": ["To keep it safe for guests who cannot eat certain things.", "To keep it hot until seven o'clock.", "To make it look more attractive.", "To give the staff their dinner early."], "answer": 0, "tag": "inference", "explain": "Đoạn 3 nói về khách không ăn thịt và khách dị ứng, với họ *even a little peanut oil could be dangerous*, nên phải nấu riêng với chảo và dao sạch."},
+      {"type": "mcq", "q": "What does the hall provide?", "options": ["Plates and glasses", "Cutlery and napkins", "Tables and chairs", "Waiters and cooks"], "answer": 2, "tag": "detail", "explain": "Đoạn 5: *The hall provides tables and chairs, but the caterer brings the rest*."},
+      {"type": "mcq", "q": "Why are the herbs put on the plates at the last minute?", "options": ["They are very expensive.", "They do not stay green and fresh-looking for long.", "Some guests are allergic to them.", "The client brings them to the hall."], "answer": 1, "tag": "detail", "explain": "Đoạn 5: *they lose their colour quickly*, tức là để lâu sẽ mất màu đẹp."}
+    ]
+  }
+}

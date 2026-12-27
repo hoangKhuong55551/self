@@ -1,0 +1,81 @@
+{
+  "id": "engineering-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Materials and Their Properties",
+  "title_vi": "Vật liệu và tính chất của vật liệu",
+  "summary": "Vì sao khung xe làm bằng thép còn dao phẫu thuật làm bằng thép không gỉ? Bài này học tên các vật liệu kỹ thuật, từ chỉ tính chất của chúng và cách nói một vật liệu quá giòn, đủ bền hay được làm từ gì.",
+  "words": [
+    {"w": "alloy", "pos": "n", "ipa": "/ˈælɔɪ/", "vi": "hợp kim", "ex": "Brass is an alloy of copper and zinc.", "ex_vi": "Đồng thau là hợp kim của đồng và kẽm."},
+    {"w": "stainless steel", "pos": "n", "ipa": "/ˌsteɪnləs ˈstiːl/", "vi": "thép không gỉ (inox)", "ex": "The milk tanks are made of stainless steel because it is easy to clean.", "ex_vi": "Các bồn chứa sữa làm bằng thép không gỉ vì dễ vệ sinh."},
+    {"w": "cast iron", "pos": "n", "ipa": "/ˌkɑːst ˈaɪən/", "vi": "gang", "ex": "The heavy base of the machine is made of cast iron.", "ex_vi": "Phần đế nặng của máy được làm bằng gang."},
+    {"w": "aluminium", "pos": "n", "ipa": "/ˌæləˈmɪniəm/", "vi": "nhôm", "ex": "Aluminium is much lighter than steel, so it is widely used in aircraft.", "ex_vi": "Nhôm nhẹ hơn thép nhiều nên được dùng rộng rãi trong máy bay."},
+    {"w": "polymer", "pos": "n", "ipa": "/ˈpɒlɪmə/", "vi": "polyme", "ex": "Nylon is a polymer that is often used for small gears.", "ex_vi": "Nylon là một loại polyme thường được dùng làm bánh răng nhỏ."},
+    {"w": "ceramic", "pos": "n", "ipa": "/səˈræmɪk/", "vi": "gốm, vật liệu gốm", "ex": "The cutting tool has a ceramic tip that stays hard at high temperatures.", "ex_vi": "Dụng cụ cắt có mũi bằng gốm, vẫn giữ được độ cứng ở nhiệt độ cao."},
+    {"w": "composite", "pos": "n", "ipa": "/ˈkɒmpəzɪt/", "vi": "vật liệu composite", "ex": "Fibreglass is a composite of glass fibres and plastic resin.", "ex_vi": "Sợi thủy tinh (fibreglass) là vật liệu composite gồm sợi thủy tinh và nhựa nền."},
+    {"w": "carbon fibre", "pos": "n", "ipa": "/ˌkɑːbən ˈfaɪbə/", "vi": "sợi carbon", "ex": "Racing teams use carbon fibre to make their cars lighter.", "ex_vi": "Các đội đua dùng sợi carbon để xe nhẹ hơn."},
+    {"w": "tensile strength", "pos": "n", "ipa": "/ˈtensaɪl streŋθ/", "vi": "độ bền kéo", "ex": "Lifting cables need a high tensile strength.", "ex_vi": "Cáp nâng hạ cần có độ bền kéo cao."},
+    {"w": "density", "pos": "n", "ipa": "/ˈdensəti/", "vi": "khối lượng riêng", "ex": "Lead has a higher density than iron.", "ex_vi": "Chì có khối lượng riêng lớn hơn sắt."},
+    {"w": "hardness", "pos": "n", "ipa": "/ˈhɑːdnəs/", "vi": "độ cứng", "ex": "The laboratory tests the hardness of each steel sample.", "ex_vi": "Phòng thí nghiệm kiểm tra độ cứng của từng mẫu thép."},
+    {"w": "toughness", "pos": "n", "ipa": "/ˈtʌfnəs/", "vi": "độ dai (khả năng chịu va đập mà không nứt gãy)", "ex": "Hammer heads need toughness as well as hardness.", "ex_vi": "Đầu búa cần có độ dai chứ không chỉ độ cứng."},
+    {"w": "brittle", "pos": "adj", "ipa": "/ˈbrɪtl/", "vi": "giòn, dễ gãy vỡ", "ex": "Some plastics become brittle in very cold weather.", "ex_vi": "Một số loại nhựa trở nên giòn khi trời rất lạnh."},
+    {"w": "ductile", "pos": "adj", "ipa": "/ˈdʌktaɪl/", "vi": "dẻo, dễ kéo thành sợi", "ex": "Copper is so ductile that it can be drawn into very thin wire.", "ex_vi": "Đồng dẻo đến mức có thể kéo thành sợi rất mảnh."},
+    {"w": "heat-resistant", "pos": "adj", "ipa": "/ˈhiːt rɪzɪstənt/", "vi": "chịu nhiệt", "ex": "Workers near the furnace wear heat-resistant gloves.", "ex_vi": "Công nhân làm gần lò nung đeo găng tay chịu nhiệt."},
+    {"w": "durable", "pos": "adj", "ipa": "/ˈdjʊərəbl/", "vi": "bền, dùng được lâu", "ex": "The new floor covering is durable and does not wear out easily.", "ex_vi": "Lớp phủ sàn mới rất bền và không dễ bị mòn."},
+    {"w": "corrosion", "pos": "n", "ipa": "/kəˈrəʊʒn/", "vi": "sự ăn mòn", "ex": "A layer of zinc protects the steel against corrosion.", "ex_vi": "Một lớp kẽm bảo vệ thép khỏi bị ăn mòn."},
+    {"w": "thermal conductivity", "pos": "n", "ipa": "/ˌθɜːml ˌkɒndʌkˈtɪvəti/", "vi": "độ dẫn nhiệt", "ex": "Copper pans heat up quickly because of their high thermal conductivity.", "ex_vi": "Chảo đồng nóng lên nhanh nhờ độ dẫn nhiệt cao."}
+  ],
+  "focus": {
+    "title": "Mô tả vật liệu: be made of / from, tính từ, too và enough",
+    "summary": "Để giải thích vì sao chọn một vật liệu, ta nói vật được làm bằng gì, vật liệu có tính chất gì, và tính chất đó quá mức hay đủ mức cho công việc.",
+    "sections": [
+      {"heading": "Be made of và be made from", "body": [
+        {"t": "formula", "text": "S + am / is / are + made + of / from + vật liệu"},
+        {"t": "p", "text": "Dùng **made of** khi vẫn nhận ra được vật liệu trong sản phẩm. Dùng **made from** khi nguyên liệu ban đầu đã bị biến đổi, không còn nhận ra."},
+        {"t": "example", "en": "The bridge **is made of** steel.", "vi": "Cây cầu làm bằng thép.", "note": "nhìn vào vẫn thấy thép"},
+        {"t": "example", "en": "Plastic **is made from** oil.", "vi": "Nhựa được làm từ dầu mỏ.", "note": "dầu mỏ đã biến đổi hoàn toàn"},
+        {"t": "tip", "text": "Trong thực tế người bản ngữ đôi khi dùng *made from* cho cả hai trường hợp, nhưng *made of* thì không dùng cho nguyên liệu đã biến đổi."}
+      ]},
+      {"heading": "Tính từ và danh từ chỉ tính chất", "body": [
+        {"t": "p", "text": "Có hai cách nêu tính chất: **be + tính từ** hoặc **have + (a) + tính từ + danh từ**."},
+        {"t": "table", "head": ["Tính từ", "Danh từ", "Ví dụ"], "rows": [
+          ["hard", "hardness", "Diamond **is** very **hard**."],
+          ["tough", "toughness", "This steel **has good toughness**."],
+          ["strong", "strength", "The cable **has a high tensile strength**."],
+          ["dense", "density", "Aluminium **has a low density**."]
+        ]},
+        {"t": "example", "en": "Glass **is hard** but **brittle**.", "vi": "Thủy tinh cứng nhưng giòn."}
+      ]},
+      {"heading": "Too và enough", "body": [
+        {"t": "formula", "text": "too + tính từ + (for sth) + to V   |   tính từ + enough + (for sth) + to V"},
+        {"t": "p", "text": "**Too** nghĩa là *quá mức nên không được*; **enough** nghĩa là *đủ để được*. Chú ý vị trí: *too* đứng trước tính từ, *enough* đứng **sau** tính từ."},
+        {"t": "example", "en": "Cast iron is **too brittle to** bend.", "vi": "Gang quá giòn nên không uốn được."},
+        {"t": "example", "en": "The plate is **thick enough to** carry the load.", "vi": "Tấm thép đủ dày để chịu tải."},
+        {"t": "warn", "text": "Sai: *enough strong, too weak for hold*. Đúng: **strong enough**, too weak **to hold**. Riêng với danh từ thì *enough* đứng trước: **enough strength**."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The frame of this window is made ___ aluminium, so it is very light.", "options": ["by", "of", "to", "at"], "answer": 1, "explain": "Khung cửa vẫn nhìn ra là nhôm → **made of**. *by* chỉ người hay cách làm ra sản phẩm, không chỉ vật liệu."},
+      {"type": "mcq", "q": "Glass is made ___ sand, soda ash and limestone, which are melted together in a furnace.", "options": ["into", "by", "from", "at"], "answer": 2, "explain": "Cát, soda và đá vôi đã nóng chảy, không còn nhận ra trong thủy tinh → **made from**. *made into* có nghĩa ngược lại: được làm thành."},
+      {"type": "mcq", "q": "Pure gold is ___ to be used for gear wheels; the teeth would quickly bend.", "options": ["too soft", "enough soft", "soft enough", "very soft enough"], "answer": 0, "explain": "Răng sẽ bị cong nên vàng nguyên chất **quá mềm** để làm bánh răng → **too soft to be used**. *soft enough* lại có nghĩa là mềm vừa đủ để dùng được, trái với vế sau."},
+      {"type": "mcq", "q": "This cable is ___ to lift a two-tonne load; it was tested safely with four tonnes.", "options": ["too strong", "enough strong", "strength enough", "strong enough"], "answer": 3, "explain": "Cáp đã chịu được bốn tấn nên **đủ bền** để nâng hai tấn. *enough* đứng sau tính từ → **strong enough**."},
+      {"type": "fill", "q": "The casing of this drill is ___ (make) of a tough polymer, not metal.", "answers": ["made"], "explain": "Cấu trúc **be made of** dùng V3 của make → **made**."},
+      {"type": "fill", "q": "Ceramic is hard, but it is too ___ (brittleness) to bend.", "answers": ["brittle"], "explain": "Sau **too** cần tính từ. Danh từ *brittleness* đổi thành tính từ **brittle**."},
+      {"type": "fill", "q": "The tank wall is not ___ (thick) to hold this pressure, so we need a heavier plate.", "answers": ["thick enough"], "explain": "Thành bồn không đủ dày: tính từ + **enough** + to V → **thick enough**."},
+      {"type": "error", "parts": ["The plastic hook", "is too weak", "for hold", "a heavy motor."], "answer": 2, "fix": "to hold", "explain": "Sau **too + tính từ** dùng **to + động từ nguyên mẫu** → to hold."},
+      {"type": "error", "parts": ["Copper is", "enough ductile", "to be pulled", "into thin wire."], "answer": 1, "fix": "ductile enough", "explain": "**Enough** đứng sau tính từ → ductile enough."},
+      {"type": "order", "words": ["enough", "this", "to", "light", "alloy", "in", "is", "aircraft", "use"], "answers": ["This alloy is light enough to use in aircraft."], "explain": "Chủ ngữ *This alloy* + **is** + tính từ + **enough** + **to use** + nơi dùng."}
+    ]
+  },
+  "reading": {
+    "title": "The right frame for a delivery bike",
+    "text": "Two Rivers Cycles is a small company that builds bicycles for city delivery riders. Last spring its engineers had to choose a material for a new frame. The bike would carry up to forty kilos of parcels, stand outside in the rain and cost as little as possible.\n\nThe first material they looked at was carbon fibre. In fact, a carbon frame is made of a composite: thin fibres held together by a polymer. It is very light and has a high tensile strength. However, a sharp knock can damage it on the inside, where the rider cannot see the problem. Delivery bikes fall over almost every day, so the team decided that carbon was too risky. It was also too expensive.\n\nNext they tested aluminium. Its density is only about a third of that of steel, and it does not rust. But aluminium is also less stiff than steel, so the tubes had to be wider and thicker. The sample frame was light enough to lift with one hand. Unfortunately, after months of heavy loads, small cracks appeared near the joints, and repairing them needed special equipment.\n\nIn the end, the company chose a steel alloy. The steel frame weighs a kilo more than the aluminium one, but it is tough and durable. When it is hit, it usually bends a little instead of breaking, and almost any workshop can repair it. The only weak point was corrosion. The engineers solved this with a layer of zinc under the paint.\n\nThe riders were not sure about the extra weight at first. Six months later, not one frame has been replaced. As the chief engineer, Ms Lan Dao, likes to say, there is no perfect material, only the right material for the job.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How steel tubes are produced.", "Why delivery riders prefer light bicycles.", "How to repair a damaged bicycle.", "How a company chose a material for a bicycle frame."], "answer": 3, "tag": "gist", "explain": "Bài lần lượt xét sợi carbon, nhôm rồi thép và giải thích vì sao công ty chọn thép cho khung xe mới."},
+      {"type": "mcq", "q": "Why did the team think carbon fibre was risky?", "options": ["It is heavier than steel.", "Damage inside it may not be visible.", "It rusts quickly in the rain.", "Its tensile strength is low."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: a sharp knock can damage it on the inside, where the rider cannot see the problem. Bài còn nói vật liệu này rất nhẹ và có độ bền kéo cao."},
+      {"type": "mcq", "q": "What happened to the aluminium sample frame?", "options": ["Small cracks appeared near the joints.", "It became rusty.", "It was too heavy to lift.", "It was stolen from the workshop."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: after months of heavy loads, small cracks appeared near the joints. Nhôm không bị gỉ và khung mẫu đủ nhẹ để nhấc bằng một tay."},
+      {"type": "mcq", "q": "How is the steel frame protected against corrosion?", "options": ["It is kept indoors.", "It is covered with polymer.", "There is a layer of zinc under the paint.", "The tubes are made wider and thicker."], "answer": 2, "tag": "detail", "explain": "Đoạn 4: The engineers solved this with a layer of zinc under the paint."},
+      {"type": "mcq", "q": "What does Ms Lan Dao mean by her comment at the end?", "options": ["Steel is better than every other material.", "Engineers should always choose the lightest material.", "The best choice depends on how the product will be used.", "Perfect materials will be invented soon."], "answer": 2, "tag": "inference", "explain": "Câu there is no perfect material, only the right material for the job cho thấy lựa chọn tốt nhất tùy vào mục đích sử dụng."}
+    ]
+  }
+}

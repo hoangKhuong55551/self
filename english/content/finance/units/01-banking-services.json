@@ -1,0 +1,79 @@
+{
+  "id": "finance-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Banking Services",
+  "title_vi": "Dịch vụ ngân hàng",
+  "summary": "Mở tài khoản, gửi tiết kiệm, vay vốn: việc nào cũng đi kèm một trang điều khoản. Bài này học từ vựng về các dịch vụ ngân hàng và dùng câu điều kiện loại 0, loại 1 để đọc hiểu những điều khoản đó.",
+  "words": [
+    {"w": "savings account", "pos": "n", "ipa": "/ˈseɪvɪŋz əˌkaʊnt/", "vi": "tài khoản tiết kiệm", "ex": "She puts part of her salary into a savings account every month.", "ex_vi": "Tháng nào cô ấy cũng gửi một phần lương vào tài khoản tiết kiệm."},
+    {"w": "current account", "pos": "n", "ipa": "/ˈkʌrənt əˌkaʊnt/", "vi": "tài khoản thanh toán, tài khoản vãng lai", "ex": "My salary is paid straight into my current account.", "ex_vi": "Lương của tôi được trả thẳng vào tài khoản thanh toán."},
+    {"w": "deposit", "pos": "v", "ipa": "/dɪˈpɒzɪt/", "vi": "gửi tiền, nộp tiền vào tài khoản", "ex": "The shop owner deposits the day's cash before the bank closes.", "ex_vi": "Chủ cửa hàng nộp tiền mặt thu trong ngày vào tài khoản trước khi ngân hàng đóng cửa."},
+    {"w": "withdraw", "pos": "v", "ipa": "/wɪðˈdrɔː/", "vi": "rút tiền", "ex": "You can withdraw up to five million dong at one time.", "ex_vi": "Bạn có thể rút tối đa năm triệu đồng mỗi lần."},
+    {"w": "balance", "pos": "n", "ipa": "/ˈbæləns/", "vi": "số dư", "ex": "He checked his balance on the app before paying the rent.", "ex_vi": "Anh ấy kiểm tra số dư trên ứng dụng trước khi trả tiền nhà."},
+    {"w": "overdraft", "pos": "n", "ipa": "/ˈəʊvədrɑːft/", "vi": "thấu chi", "ex": "The company used its overdraft to pay staff until the customer paid.", "ex_vi": "Công ty dùng hạn mức thấu chi để trả lương cho đến khi khách hàng thanh toán."},
+    {"w": "loan", "pos": "n", "ipa": "/ləʊn/", "vi": "khoản vay", "ex": "They took out a loan to buy a delivery van.", "ex_vi": "Họ vay một khoản để mua xe tải giao hàng."},
+    {"w": "mortgage", "pos": "n", "ipa": "/ˈmɔːɡɪdʒ/", "vi": "khoản vay thế chấp mua nhà", "ex": "The couple will finish paying their mortgage in twenty years.", "ex_vi": "Hai vợ chồng sẽ trả xong khoản vay thế chấp mua nhà sau hai mươi năm nữa."},
+    {"w": "interest rate", "pos": "n", "ipa": "/ˈɪntrəst reɪt/", "vi": "lãi suất", "ex": "The interest rate on this account is five per cent a year.", "ex_vi": "Lãi suất của tài khoản này là năm phần trăm một năm."},
+    {"w": "collateral", "pos": "n", "ipa": "/kəˈlætərəl/", "vi": "tài sản bảo đảm", "ex": "He offered his house as collateral for the business loan.", "ex_vi": "Anh ấy dùng căn nhà làm tài sản bảo đảm cho khoản vay kinh doanh."},
+    {"w": "borrower", "pos": "n", "ipa": "/ˈbɒrəʊə/", "vi": "người đi vay, bên vay", "ex": "The borrower must show proof of a regular income.", "ex_vi": "Bên vay phải chứng minh có thu nhập đều đặn."},
+    {"w": "repay", "pos": "v", "ipa": "/rɪˈpeɪ/", "vi": "hoàn trả, trả nợ", "ex": "She plans to repay the money within three years.", "ex_vi": "Cô ấy dự định trả hết số tiền trong vòng ba năm."},
+    {"w": "instalment", "pos": "n", "ipa": "/ɪnˈstɔːlmənt/", "vi": "khoản trả góp mỗi kỳ", "ex": "The first instalment is due on the fifth of June.", "ex_vi": "Khoản trả góp đầu tiên đến hạn vào ngày mùng năm tháng Sáu."},
+    {"w": "direct debit", "pos": "n", "ipa": "/dəˌrekt ˈdebɪt/", "vi": "trích nợ tự động", "ex": "I pay my electricity bill by direct debit, so I never forget it.", "ex_vi": "Tôi trả tiền điện bằng trích nợ tự động nên không bao giờ quên."},
+    {"w": "bank statement", "pos": "n", "ipa": "/ˈbæŋk ˌsteɪtmənt/", "vi": "sao kê ngân hàng", "ex": "The bank statement lists every payment made in March.", "ex_vi": "Bản sao kê ngân hàng liệt kê mọi khoản thanh toán trong tháng Ba."},
+    {"w": "fixed-term deposit", "pos": "n", "ipa": "/ˌfɪkst tɜːm dɪˈpɒzɪt/", "vi": "tiền gửi có kỳ hạn", "ex": "A fixed-term deposit usually pays more than an ordinary account.", "ex_vi": "Tiền gửi có kỳ hạn thường được trả lãi cao hơn tài khoản thông thường."},
+    {"w": "default", "pos": "v", "ipa": "/dɪˈfɔːlt/", "vi": "vỡ nợ, không trả được nợ đúng cam kết", "ex": "The bank may sell the house if the owner defaults on the debt.", "ex_vi": "Ngân hàng có thể bán căn nhà nếu chủ nhà không trả được nợ."},
+    {"w": "credit score", "pos": "n", "ipa": "/ˈkredɪt skɔː/", "vi": "điểm tín dụng", "ex": "Paying your bills on time helps to improve your credit score.", "ex_vi": "Thanh toán hoá đơn đúng hạn giúp cải thiện điểm tín dụng của bạn."}
+  ],
+  "focus": {
+    "title": "Câu điều kiện loại 0 và loại 1",
+    "summary": "Điều khoản ngân hàng luôn có dạng \"nếu khách hàng làm việc này thì sẽ có kết quả kia\". Loại 0 nêu quy định chung, loại 1 nói về một tình huống cụ thể có thể xảy ra trong tương lai.",
+    "sections": [
+      {"heading": "Loại 0: quy định luôn đúng", "body": [
+        {"t": "formula", "text": "If + S + V (hiện tại đơn), S + V (hiện tại đơn)"},
+        {"t": "p", "text": "Dùng khi kết quả **lần nào cũng xảy ra**: quy định, biểu phí, cách hệ thống vận hành. Có thể thay *if* bằng *when* mà nghĩa gần như không đổi."},
+        {"t": "example", "en": "If the balance **falls** below zero, the bank **charges** a daily fee.", "vi": "Nếu số dư xuống dưới 0, ngân hàng thu phí theo ngày.", "note": "quy định áp dụng cho mọi khách hàng"},
+        {"t": "p", "text": "Mệnh đề *if* đứng trước thì có dấu phẩy; đứng sau thì không cần: *The bank charges a daily fee if the balance falls below zero.*"}
+      ]},
+      {"heading": "Loại 1: một tình huống có thể xảy ra", "body": [
+        {"t": "formula", "text": "If + S + V (hiện tại đơn), S + will / can / may / must + V"},
+        {"t": "p", "text": "Dùng khi nói về **một trường hợp cụ thể** ở tương lai: lời hứa, lời cảnh báo, kết quả dự đoán. Mệnh đề chính cũng có thể là câu mệnh lệnh."},
+        {"t": "example", "en": "If you **miss** the payment on Friday, we **will add** a late fee.", "vi": "Nếu bạn lỡ hạn thanh toán thứ Sáu này, chúng tôi sẽ tính thêm phí trả chậm."},
+        {"t": "example", "en": "If your card **is** stolen, **call** us immediately.", "vi": "Nếu thẻ bị mất cắp, hãy gọi cho chúng tôi ngay.", "note": "mệnh đề chính là câu mệnh lệnh"},
+        {"t": "table", "head": ["Loại", "Mệnh đề if", "Mệnh đề chính", "Dùng để"], "rows": [
+          ["0", "hiện tại đơn", "hiện tại đơn", "nêu quy định, điều luôn đúng"],
+          ["1", "hiện tại đơn", "will / can / may / must + V, hoặc mệnh lệnh", "nói về một khả năng cụ thể ở tương lai"]
+        ]}
+      ]},
+      {"heading": "Unless, provided that và lỗi hay gặp", "body": [
+        {"t": "list", "items": ["**unless** = *if … not* (trừ khi): We cannot open the account **unless** you show your ID card.", "**provided that** / **as long as** (với điều kiện là): There is no fee **provided that** you keep the minimum balance."]},
+        {"t": "warn", "text": "Không dùng *will* chỉ tương lai trong mệnh đề *if*. Sai: *If you will pay late, …* Đúng: If you **pay** late, …"},
+        {"t": "warn", "text": "*Unless* đã mang nghĩa phủ định, nên không thêm *not* để diễn đạt cùng ý đó. Sai: *Unless you don't pay, we will close the account.* Đúng: Unless you **pay**, we will close the account."},
+        {"t": "tip", "text": "Đọc hợp đồng, hãy tìm các từ **if, unless, provided that** trước: phí phạt và quyền lợi thường nằm ngay sau chúng."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "If the balance ___ below zero, the bank charges a daily fee.", "options": ["falls", "will fall", "fell", "falling"], "answer": 0, "explain": "Đây là quy định chung (loại 0), mệnh đề chính dùng hiện tại đơn *charges* nên mệnh đề *if* cũng dùng hiện tại đơn: **falls**. *will fall* sai vì không dùng *will* chỉ tương lai sau *if*."},
+      {"type": "mcq", "q": "If you miss the payment due next Friday, the bank ___ a late fee to your account.", "options": ["added", "has added", "will add", "would add"], "answer": 2, "explain": "Tình huống cụ thể ở tương lai (*next Friday*), mệnh đề *if* dùng hiện tại đơn *miss* → loại 1: **will add**. *would add* chỉ đi với *if* + quá khứ đơn."},
+      {"type": "mcq", "q": "Without a signature there is no loan: the bank does not release the money ___ the borrower signs the contract.", "options": ["if", "as long as", "provided that", "unless"], "answer": 3, "explain": "Không ký thì không được giải ngân, tức là ngân hàng không chuyển tiền **trừ khi** người vay ký → **unless**. Ba từ còn lại khiến câu có nghĩa ngược: ký rồi lại không được nhận tiền."},
+      {"type": "mcq", "q": "The basic account is free for careful savers: ___ you keep at least five million dong in it, there is no monthly fee.", "options": ["unless", "provided that", "despite", "in order to"], "answer": 1, "explain": "Giữ đủ năm triệu đồng là điều kiện để được miễn phí → **provided that** (với điều kiện là). *unless* cho nghĩa ngược; *despite* và *in order to* không đứng trước mệnh đề có chủ ngữ."},
+      {"type": "fill", "q": "If she ___ (not / repay) the loan by next month, the bank will contact her.", "answers": ["does not repay", "doesn't repay"], "explain": "Mệnh đề *if* của loại 1 dùng hiện tại đơn; chủ ngữ *she* nên phủ định là **does not repay**."},
+      {"type": "fill", "q": "If Mr Nam opens an account tomorrow, he ___ (receive) a free debit card next week.", "answers": ["will receive"], "explain": "Kết quả của một tình huống cụ thể trong tương lai (*next week*) → **will receive**."},
+      {"type": "fill", "q": "You will not get a good interest rate unless your credit score ___ (be) high.", "answers": ["is"], "explain": "Sau *unless* cũng dùng hiện tại đơn như sau *if*. *Your credit score* là số ít → **is**."},
+      {"type": "error", "parts": ["If your card is stolen,", "you must to call", "the bank", "immediately."], "answer": 1, "fix": "you must call", "explain": "Sau động từ khuyết thiếu **must** là động từ nguyên mẫu không *to* → you must call."},
+      {"type": "error", "parts": ["We will", "approve the mortgage", "if your documents", "will be complete."], "answer": 3, "fix": "are complete.", "explain": "Trong mệnh đề *if* của loại 1 dùng hiện tại đơn, không dùng *will* → if your documents **are** complete."},
+      {"type": "order", "words": ["late", "will", "if", "a", "pay", "the", "you", "charge", "bank", "fee"], "answers": ["The bank will charge a fee if you pay late.", "If you pay late, the bank will charge a fee."], "explain": "Mệnh đề *if* dùng hiện tại đơn (*you pay late*), mệnh đề chính dùng **will charge**. Hai mệnh đề có thể đổi chỗ cho nhau."}
+    ]
+  },
+  "reading": {
+    "title": "Read this before you sign",
+    "text": "Minh has just found his first full-time job, and he wants two things from Lotus River Bank: a safe place for his savings and a loan for a motorbike. The adviser at the branch, Ms Hoa, gives him a leaflet and explains the main points.\n\nFirst, the savings. An ordinary savings account pays 0.5 per cent a year, and Minh can withdraw his money at any time. A twelve-month fixed-term deposit pays 5 per cent. However, if a customer takes the money out before the twelve months are over, the bank pays only 0.5 per cent for the whole period. \"If you think you will need the money soon,\" says Ms Hoa, \"don't lock it away.\"\n\nThen, the loan. Minh wants to borrow 30 million dong and repay it in twenty-four monthly instalments. The motorbike itself will be the collateral. If he defaults on the loan, the bank can take the motorbike and sell it. If an instalment arrives more than five days late, the bank charges a fee of 200,000 dong and reports the delay to the credit agency. A few late payments are enough to damage a borrower's credit score.\n\nMinh asks if he can pay the loan off early. Ms Hoa turns to the last page. There is no charge for early repayment, provided that he has already paid at least twelve instalments. Before that, the charge is 2 per cent of the money he still owes.\n\nFinally, she recommends a direct debit from his current account on the sixth of each month, because his salary is paid in on the fifth. \"The system does the work,\" she says, \"but it can only take money that is there. Unless your balance is high enough on the day, the payment will fail.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the main purpose of Ms Hoa's conversation with Minh?", "options": ["To offer him a job at the bank.", "To explain the conditions of the bank's products.", "To persuade him to buy a cheaper motorbike.", "To complain about his late payments."], "answer": 1, "tag": "gist", "explain": "Ms Hoa đưa tờ thông tin và explains the main points: lãi tiền gửi, phí trả chậm, trả nợ trước hạn, trích nợ tự động. Minh chưa vay nên chưa thể trả chậm."},
+      {"type": "mcq", "q": "What happens if Minh closes a twelve-month fixed-term deposit after six months?", "options": ["He pays a fee of 200,000 dong.", "He loses part of the money he put in.", "He still receives 5 per cent a year.", "He receives only 0.5 per cent for the whole period."], "answer": 3, "tag": "detail", "explain": "Đoạn 2: if a customer takes the money out before the twelve months are over, the bank pays only 0.5 per cent for the whole period. Mức 200,000 đồng là phí trả góp chậm."},
+      {"type": "mcq", "q": "When can Minh pay off the loan early without a charge?", "options": ["After he has paid at least twelve instalments.", "Within five days of signing the contract.", "Only after twenty-four months.", "At any time, if he pays in cash."], "answer": 0, "tag": "detail", "explain": "Đoạn 4: There is no charge for early repayment, provided that he has already paid at least twelve instalments."},
+      {"type": "mcq", "q": "The word \"collateral\" in paragraph 3 refers to something that", "options": ["the bank gives to new customers.", "makes the monthly payment smaller.", "the bank can sell if the loan is not repaid.", "protects the motorbike against accidents."], "answer": 2, "tag": "vocabulary", "explain": "Ngay sau đó bài viết: If he defaults on the loan, the bank can take the motorbike and sell it. Đó chính là vai trò của tài sản bảo đảm."},
+      {"type": "mcq", "q": "Why does Ms Hoa probably suggest the sixth of each month for the direct debit?", "options": ["The bank is closed on other days.", "There will normally be enough money in the account then.", "The fee is lower on that day.", "The credit agency checks accounts on that day."], "answer": 1, "tag": "inference", "explain": "Lương của Minh được trả vào ngày mùng năm (his salary is paid in on the fifth), nên ngày hôm sau tài khoản thường đủ tiền để hệ thống trích."}
+    ]
+  }
+}

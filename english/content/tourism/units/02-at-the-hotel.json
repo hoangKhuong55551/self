@@ -1,0 +1,80 @@
+{
+  "id": "tourism-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "At the Hotel",
+  "title_vi": "Ở khách sạn",
+  "summary": "Bài này theo chân khách từ quầy lễ tân lên phòng rồi đến lúc trả phòng: các loại phòng, bộ phận, dịch vụ. Trọng tâm là câu hỏi gián tiếp và lời yêu cầu lịch sự, thứ nhân viên khách sạn dùng cả ngày.",
+  "words": [
+    {"w": "front desk", "pos": "n", "ipa": "/ˌfrʌnt ˈdesk/", "vi": "quầy lễ tân", "ex": "Please leave your key at the front desk when you go out.", "ex_vi": "Quý khách vui lòng gửi chìa khóa ở quầy lễ tân khi ra ngoài."},
+    {"w": "twin room", "pos": "n", "ipa": "/ˌtwɪn ˈruːm/", "vi": "phòng hai giường đơn", "ex": "The two colleagues shared a twin room on the third floor.", "ex_vi": "Hai đồng nghiệp ở chung một phòng hai giường đơn trên tầng ba."},
+    {"w": "double room", "pos": "n", "ipa": "/ˌdʌbl ˈruːm/", "vi": "phòng đôi (một giường lớn)", "ex": "We would like a double room with a balcony, please.", "ex_vi": "Chúng tôi muốn một phòng đôi có ban công."},
+    {"w": "suite", "pos": "n", "ipa": "/swiːt/", "vi": "phòng suite, phòng hạng sang có phòng khách riêng", "ex": "The suite has a living room and a view of the river.", "ex_vi": "Phòng suite có phòng khách và nhìn ra sông."},
+    {"w": "vacancy", "pos": "n", "ipa": "/ˈveɪkənsi/", "vi": "phòng còn trống", "ex": "I'm sorry, we have no vacancies until Sunday.", "ex_vi": "Rất tiếc, khách sạn chúng tôi hết phòng trống đến Chủ nhật."},
+    {"w": "check in", "pos": "v", "ipa": "/ˌtʃek ˈɪn/", "vi": "nhận phòng, làm thủ tục nhận phòng", "ex": "Guests can check in from two o'clock in the afternoon.", "ex_vi": "Khách có thể nhận phòng từ hai giờ chiều."},
+    {"w": "check out", "pos": "v", "ipa": "/ˌtʃek ˈaʊt/", "vi": "trả phòng", "ex": "They checked out early to catch the first train.", "ex_vi": "Họ trả phòng sớm để kịp chuyến tàu đầu tiên."},
+    {"w": "key card", "pos": "n", "ipa": "/ˈkiː kɑːd/", "vi": "thẻ khóa phòng, thẻ từ mở cửa", "ex": "My key card stopped working, so I could not open the door.", "ex_vi": "Thẻ khóa phòng của tôi bị hỏng nên tôi không mở được cửa."},
+    {"w": "housekeeping", "pos": "n", "ipa": "/ˈhaʊskiːpɪŋ/", "vi": "bộ phận buồng phòng", "ex": "I will ask housekeeping to bring you two clean towels.", "ex_vi": "Tôi sẽ nhờ bộ phận buồng phòng mang cho quý khách hai khăn sạch."},
+    {"w": "concierge", "pos": "n", "ipa": "/ˈkɒnsieəʒ/", "vi": "nhân viên hỗ trợ khách (đặt xe, đặt bàn, chỉ dẫn)", "ex": "The concierge booked a taxi and a table for us.", "ex_vi": "Nhân viên concierge đã đặt taxi và đặt bàn cho chúng tôi."},
+    {"w": "porter", "pos": "n", "ipa": "/ˈpɔːtə/", "vi": "nhân viên hành lý", "ex": "A porter carried our suitcases up to the room.", "ex_vi": "Một nhân viên hành lý xách va li lên phòng cho chúng tôi."},
+    {"w": "room service", "pos": "n", "ipa": "/ˈruːm ˌsɜːvɪs/", "vi": "dịch vụ phục vụ tại phòng", "ex": "She was too tired to go out, so she ordered room service.", "ex_vi": "Cô ấy mệt quá không muốn ra ngoài nên gọi đồ ăn lên phòng."},
+    {"w": "amenity", "pos": "n", "ipa": "/əˈmiːnəti/", "vi": "tiện nghi, tiện ích", "ex": "The hotel's amenities include a gym, a pool and free parking.", "ex_vi": "Tiện ích của khách sạn gồm phòng tập, hồ bơi và chỗ đỗ xe miễn phí."},
+    {"w": "room rate", "pos": "n", "ipa": "/ˈruːm reɪt/", "vi": "giá phòng", "ex": "The room rate includes breakfast for two people.", "ex_vi": "Giá phòng đã bao gồm bữa sáng cho hai người."},
+    {"w": "wake-up call", "pos": "n", "ipa": "/ˈweɪk ʌp kɔːl/", "vi": "cuộc gọi báo thức", "ex": "He asked for a wake-up call at half past five.", "ex_vi": "Anh ấy yêu cầu gọi báo thức lúc năm rưỡi."},
+    {"w": "registration form", "pos": "n", "ipa": "/ˌredʒɪˈstreɪʃn fɔːm/", "vi": "phiếu đăng ký lưu trú", "ex": "Please write your passport number on the registration form.", "ex_vi": "Quý khách vui lòng ghi số hộ chiếu vào phiếu đăng ký."},
+    {"w": "overbook", "pos": "v", "ipa": "/ˌəʊvəˈbʊk/", "vi": "nhận đặt quá số phòng (hoặc chỗ) hiện có", "ex": "The hotel was overbooked, so two guests were moved to another one.", "ex_vi": "Khách sạn nhận đặt quá số phòng nên hai khách phải chuyển sang nơi khác."},
+    {"w": "complimentary", "pos": "adj", "ipa": "/ˌkɒmplɪˈmentri/", "vi": "miễn phí (tặng kèm cho khách)", "ex": "There are two bottles of complimentary water in your room.", "ex_vi": "Trong phòng có hai chai nước miễn phí."}
+  ],
+  "focus": {
+    "title": "Câu hỏi gián tiếp và yêu cầu lịch sự",
+    "summary": "Hỏi thẳng 'Where is the lift?' không sai, nhưng ở khách sạn người ta thường mở đầu bằng 'Could you tell me...' hay 'Would you mind...' cho mềm hơn, và khi đó trật tự từ thay đổi.",
+    "sections": [
+      {"heading": "Câu hỏi gián tiếp", "body": [
+        {"t": "formula", "text": "Could you tell me / Do you know + từ để hỏi + S + V?"},
+        {"t": "p", "text": "Phần sau cụm mở đầu theo **trật tự câu kể**: chủ ngữ đứng trước động từ, không mượn *do / does / did*."},
+        {"t": "table", "head": ["Hỏi trực tiếp", "Hỏi gián tiếp"], "rows": [
+          ["Where **is the gym**?", "Could you tell me where **the gym is**?"],
+          ["When **does the bar close**?", "Do you know when **the bar closes**?"],
+          ["**Is** breakfast included?", "I'd like to know **if** breakfast **is** included."]
+        ]},
+        {"t": "tip", "text": "Câu hỏi có/không không có từ để hỏi, nên dùng **if** hoặc **whether** để nối."}
+      ]},
+      {"heading": "Yêu cầu lịch sự", "body": [
+        {"t": "table", "head": ["Mẫu câu", "Theo sau là", "Ví dụ"], "rows": [
+          ["Could you...?", "V nguyên mẫu", "Could you **sign** here, please?"],
+          ["Would you mind...?", "V-ing", "Would you mind **waiting** a moment?"],
+          ["I wonder if you could...", "V nguyên mẫu", "I wonder if you could **call** me a taxi."]
+        ]},
+        {"t": "example", "en": "Would you mind **filling in** this form? – **Not at all.**", "vi": "Phiền anh điền giúp mẫu này được không ạ? – Được chứ.", "note": "Not at all = tôi không phiền"},
+        {"t": "p", "text": "**Would you mind** hỏi đúng nghĩa là 'anh có phiền không', nên muốn đồng ý thì trả lời ở dạng phủ định: *Not at all, Of course not, No problem*."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Đừng giữ trật tự câu hỏi sau cụm mở đầu. Sai: *Could you tell me where is the lift?* Đúng: Could you tell me where **the lift is**?"},
+        {"t": "list", "items": ["Bỏ *does / did* thì động từ phải tự chia: when **does** it open → when it **opens**.", "Sau **Would you mind** không dùng *to V*: Would you mind **closing** the door?", "Muốn nhờ người ta đừng làm gì: Would you mind **not smoking** here?"]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Could you tell me what time ___?", "options": ["does breakfast start", "breakfast starts", "starts breakfast", "breakfast does starts"], "answer": 1, "explain": "Câu hỏi gián tiếp theo trật tự câu kể **S + V** và không mượn *does* → **breakfast starts**."},
+      {"type": "mcq", "q": "Would you mind ___ the registration form, please?", "options": ["to sign", "sign", "signed", "signing"], "answer": 3, "explain": "Sau **Would you mind** là **V-ing** → **signing**."},
+      {"type": "mcq", "q": "I'd like to know ___ the room has a sea view or not.", "options": ["whether", "that", "what", "does"], "answer": 0, "explain": "Đây là câu hỏi có/không được chuyển sang gián tiếp, lại có **or not** → **whether**. *that* dùng để nêu một sự thật, không dùng để hỏi."},
+      {"type": "mcq", "q": "'Would you mind turning down the music?' '___ I'll do it right away.'", "options": ["Yes, I mind.", "You're welcome.", "Not at all.", "No, I couldn't."], "answer": 2, "explain": "Người đáp đồng ý làm ngay nên phải nói mình không phiền: **Not at all**. *Yes, I mind* là từ chối, còn *You're welcome* dùng để đáp lời cảm ơn."},
+      {"type": "fill", "q": "Could you tell me where the lift ___ (be)?", "answers": ["is"], "explain": "Trật tự câu kể: chủ ngữ *the lift* đứng trước, động từ **is** đứng sau."},
+      {"type": "fill", "q": "Would you mind ___ (wait) in the lobby for a few minutes?", "answers": ["waiting"], "explain": "**Would you mind + V-ing** → waiting."},
+      {"type": "fill", "q": "Do you know if the room rate ___ (include) breakfast?", "answers": ["includes"], "explain": "Câu trực tiếp là *Does the room rate include breakfast?* Khi chuyển sang gián tiếp thì bỏ *does* nên động từ phải tự chia theo chủ ngữ số ít → **includes**."},
+      {"type": "error", "parts": ["Could you tell me", "how much does it cost", "to keep the room", "until three o'clock?"], "answer": 1, "fix": "how much it costs", "explain": "Sau *Could you tell me* dùng trật tự câu kể, bỏ *does* và chia động từ → how much **it costs**."},
+      {"type": "error", "parts": ["Would you mind", "to leave", "your passport here", "for ten minutes?"], "answer": 1, "fix": "leaving", "explain": "Sau **Would you mind** là V-ing, không phải *to V* → **leaving**."},
+      {"type": "order", "words": ["where", "you", "is", "do", "pool", "know", "the"], "answers": ["Do you know where the pool is?"], "explain": "Cụm mở đầu **Do you know** + từ để hỏi **where** + chủ ngữ **the pool** + động từ **is** ở cuối."}
+    ]
+  },
+  "reading": {
+    "title": "Two bookings for room 305",
+    "text": "It was nearly midnight when Ms Oanh saw a problem on her screen. She was working alone at the front desk of the Riverside Garden Hotel, and the last two guests of the day had just walked in together. They did not know each other, but both had a booking for a double room, and only room 305 was free.\n\nThe hotel was overbooked. This happens more often than guests think. Some people book and never arrive, so many hotels accept a few more bookings than they have rooms. Usually the numbers work out. That night, everybody came.\n\nMs Oanh asked the first guest to fill in a registration form and gave him his key card. Then she turned to the second guest, Mrs Palmer, who had been travelling for fourteen hours. 'I'm very sorry,' she said. 'We don't have a room for you tonight, and that is our mistake. Would you mind sitting down for five minutes while I find you one?'\n\nShe brought a cup of tea and phoned a hotel of the same standard two streets away. It had one vacancy, a suite. The suite cost more, but Riverside Garden paid the whole bill, as well as the taxi. The night porter went with Mrs Palmer and carried her bags.\n\nBefore she left, Mrs Palmer asked, 'Could you tell me if I can come back here tomorrow?' Ms Oanh had already kept a room for her, with complimentary breakfast for the rest of her stay.\n\nA week later the hotel received an online review with four stars out of five. 'They made a mistake,' it said, 'but nobody made excuses. The young woman at the desk told me the truth and solved the problem in ten minutes. I will stay here again.'",
+    "questions": [
+      {"type": "mcq", "q": "What is the main point of the story?", "options": ["Large hotels are better than small ones.", "Guests should always arrive before midnight.", "Online reviews are often unfair.", "Honest, quick service can save a bad situation."], "answer": 3, "tag": "gist", "explain": "Khách sạn mắc lỗi nhưng nhân viên nhận lỗi và xử lý nhanh, nên bà Palmer vẫn chấm bốn sao và muốn quay lại."},
+      {"type": "mcq", "q": "Why do many hotels accept more bookings than they have rooms?", "options": ["Some guests book but do not come.", "Their computers often make mistakes.", "Guests like to share rooms.", "Other hotels send them guests."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: *Some people book and never arrive, so many hotels accept a few more bookings than they have rooms*."},
+      {"type": "mcq", "q": "Who paid for Mrs Palmer's suite?", "options": ["Mrs Palmer", "The other guest", "The Riverside Garden Hotel", "The hotel two streets away"], "answer": 2, "tag": "detail", "explain": "Đoạn 4: *Riverside Garden paid the whole bill, as well as the taxi*."},
+      {"type": "mcq", "q": "What can we understand about Mrs Palmer's plans?", "options": ["She was leaving the city the next morning.", "She was staying for more than one night.", "She was visiting the other guest.", "She was travelling with her family."], "answer": 1, "tag": "inference", "explain": "Bà hỏi có thể quay lại vào hôm sau không, và khách sạn tặng bữa sáng *for the rest of her stay*, nên bà ở nhiều hơn một đêm."},
+      {"type": "mcq", "q": "In the last paragraph, 'nobody made excuses' means that the staff", "options": ["did not try to avoid the blame", "did not say sorry", "did not speak to her", "did not know what to do"], "answer": 0, "tag": "vocabulary", "explain": "**make excuses** là viện cớ để chối lỗi. Ms Oanh nói thẳng *that is our mistake*, tức là nhận lỗi chứ không viện cớ."}
+    ]
+  }
+}

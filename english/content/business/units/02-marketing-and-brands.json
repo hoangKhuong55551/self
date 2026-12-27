@@ -1,0 +1,82 @@
+{
+  "id": "business-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Marketing and Brands",
+  "title_vi": "Marketing và thương hiệu",
+  "summary": "Vì sao khách chọn thương hiệu này mà không chọn thương hiệu kia? Bài này học từ vựng về nghiên cứu thị trường, định vị, quảng cáo và dùng so sánh hơn, so sánh nhất kèm mức độ để đối chiếu sản phẩm.",
+  "words": [
+    {"w": "brand", "pos": "n", "ipa": "/brænd/", "vi": "thương hiệu", "ex": "Many shoppers choose a brand they already know.", "ex_vi": "Nhiều người mua chọn thương hiệu mà họ đã biết."},
+    {"w": "brand awareness", "pos": "n", "ipa": "/ˈbrænd əˌweənəs/", "vi": "độ nhận biết thương hiệu", "ex": "The bus posters increased brand awareness among students.", "ex_vi": "Áp phích trên xe buýt đã làm tăng độ nhận biết thương hiệu trong giới sinh viên."},
+    {"w": "brand loyalty", "pos": "n", "ipa": "/ˌbrænd ˈlɔɪəlti/", "vi": "lòng trung thành với thương hiệu", "ex": "Brand loyalty is strong when customers trust the quality.", "ex_vi": "Lòng trung thành với thương hiệu cao khi khách hàng tin tưởng chất lượng."},
+    {"w": "slogan", "pos": "n", "ipa": "/ˈsləʊɡən/", "vi": "khẩu hiệu quảng cáo", "ex": "A good slogan is short and easy to remember.", "ex_vi": "Một khẩu hiệu hay thì ngắn gọn và dễ nhớ."},
+    {"w": "packaging", "pos": "n", "ipa": "/ˈpækɪdʒɪŋ/", "vi": "bao bì", "ex": "The new packaging uses less plastic than the old box.", "ex_vi": "Bao bì mới dùng ít nhựa hơn chiếc hộp cũ."},
+    {"w": "market research", "pos": "n", "ipa": "/ˌmɑːkɪt rɪˈsɜːtʃ/", "vi": "nghiên cứu thị trường", "ex": "Market research showed that parents wanted smaller bottles.", "ex_vi": "Nghiên cứu thị trường cho thấy phụ huynh muốn loại chai nhỏ hơn."},
+    {"w": "market share", "pos": "n", "ipa": "/ˌmɑːkɪt ˈʃeə/", "vi": "thị phần", "ex": "The company's market share rose from eight to twelve per cent.", "ex_vi": "Thị phần của công ty tăng từ tám lên mười hai phần trăm."},
+    {"w": "market segment", "pos": "n", "ipa": "/ˌmɑːkɪt ˈseɡmənt/", "vi": "phân khúc thị trường", "ex": "Office workers are the most profitable market segment for this café.", "ex_vi": "Dân văn phòng là phân khúc thị trường sinh lời nhất của quán cà phê này."},
+    {"w": "target market", "pos": "n", "ipa": "/ˌtɑːɡɪt ˈmɑːkɪt/", "vi": "thị trường mục tiêu", "ex": "The target market for these bags is young working women.", "ex_vi": "Thị trường mục tiêu của dòng túi này là phụ nữ trẻ đã đi làm."},
+    {"w": "positioning", "pos": "n", "ipa": "/pəˈzɪʃənɪŋ/", "vi": "định vị (thương hiệu, sản phẩm)", "ex": "The low price does not match the brand's positioning as a luxury product.", "ex_vi": "Mức giá thấp không khớp với định vị sản phẩm xa xỉ của thương hiệu."},
+    {"w": "unique selling point", "pos": "n", "ipa": "/juˌniːk ˈselɪŋ pɔɪnt/", "vi": "điểm bán hàng độc nhất (USP)", "ex": "The ten-year guarantee is our unique selling point.", "ex_vi": "Chế độ bảo hành mười năm là điểm bán hàng độc nhất của chúng tôi."},
+    {"w": "competitor", "pos": "n", "ipa": "/kəmˈpetɪtə/", "vi": "đối thủ cạnh tranh", "ex": "Our main competitor has just cut its prices.", "ex_vi": "Đối thủ cạnh tranh chính của chúng tôi vừa giảm giá."},
+    {"w": "launch", "pos": "v", "ipa": "/lɔːntʃ/", "vi": "tung ra thị trường, ra mắt", "ex": "They launched the new shampoo just before the Tet holiday.", "ex_vi": "Họ tung ra loại dầu gội mới ngay trước dịp Tết."},
+    {"w": "advertising campaign", "pos": "n", "ipa": "/ˈædvətaɪzɪŋ kæmˌpeɪn/", "vi": "chiến dịch quảng cáo", "ex": "The advertising campaign ran on television and online for six weeks.", "ex_vi": "Chiến dịch quảng cáo chạy trên truyền hình và trên mạng trong sáu tuần."},
+    {"w": "sponsorship", "pos": "n", "ipa": "/ˈspɒnsəʃɪp/", "vi": "sự tài trợ, hoạt động tài trợ", "ex": "The sponsorship of a local football team made the bank popular.", "ex_vi": "Việc tài trợ cho một đội bóng địa phương đã giúp ngân hàng được yêu mến."},
+    {"w": "word of mouth", "pos": "phr", "ipa": "/ˌwɜːd əv ˈmaʊθ/", "vi": "truyền miệng, marketing truyền miệng", "ex": "Most of our new customers come to us by word of mouth.", "ex_vi": "Phần lớn khách hàng mới biết đến chúng tôi qua truyền miệng."},
+    {"w": "sales promotion", "pos": "n", "ipa": "/ˈseɪlz prəˌməʊʃn/", "vi": "khuyến mại, xúc tiến bán hàng", "ex": "During the sales promotion, customers got a free cup with every packet.", "ex_vi": "Trong đợt khuyến mại, khách được tặng một chiếc cốc khi mua mỗi gói."},
+    {"w": "premium", "pos": "adj", "ipa": "/ˈpriːmiəm/", "vi": "cao cấp", "ex": "Some buyers are happy to pay more for a premium product.", "ex_vi": "Một số người mua sẵn sàng trả thêm tiền cho sản phẩm cao cấp."}
+  ],
+  "focus": {
+    "title": "So sánh hơn, so sánh nhất và mức độ",
+    "summary": "Muốn thuyết phục, người làm marketing không chỉ nói sản phẩm tốt hơn mà còn phải nói hơn bao nhiêu: hơn một chút (slightly), hơn nhiều (much, far) hay vượt xa tất cả (by far).",
+    "sections": [
+      {"heading": "Cấu tạo", "body": [
+        {"t": "table", "head": ["Loại tính từ", "So sánh hơn", "So sánh nhất"], "rows": [
+          ["Một âm tiết: cheap", "**cheaper** than", "**the cheapest**"],
+          ["Tận cùng bằng -y: easy", "**easier** than", "**the easiest**"],
+          ["Từ dài: popular", "**more popular** than", "**the most popular**"],
+          ["Bất quy tắc: good / bad", "**better** / **worse** than", "**the best** / **the worst**"]
+        ]},
+        {"t": "example", "en": "Our bottle is **lighter than** the glass one.", "vi": "Chai của chúng tôi nhẹ hơn chai thủy tinh."},
+        {"t": "example", "en": "It is **the most trusted** brand in the country.", "vi": "Đó là thương hiệu được tin cậy nhất cả nước."},
+        {"t": "p", "text": "So sánh bằng dùng **as + tính từ nguyên dạng + as**; phủ định là **not as … as**: Our budget is **not as big as** theirs."}
+      ]},
+      {"heading": "Thêm mức độ", "body": [
+        {"t": "formula", "text": "slightly / a little / much / far / a lot + so sánh hơn   |   by far + so sánh nhất"},
+        {"t": "table", "head": ["Mức độ", "Từ dùng", "Ví dụ"], "rows": [
+          ["Chênh ít", "slightly, a little, a bit", "Sales are **slightly higher** than last month."],
+          ["Chênh nhiều", "much, far, a lot", "Online ads are **much cheaper** than TV ads."],
+          ["Đã vậy còn hơn nữa", "even", "The second campaign was **even better**."],
+          ["Vượt xa tất cả", "by far", "It is **by far the biggest** brand in Asia."]
+        ]},
+        {"t": "tip", "text": "Có số liệu thì nói luôn con số: Our price is **10 per cent lower** than the market average."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Không dùng **very** trước so sánh hơn. Sai: *very cheaper*. Đúng: **much cheaper**. Cũng không dùng hai dấu hiệu so sánh cùng lúc. Sai: *more cheaper*."},
+        {"t": "list", "items": ["Sau **one of the + so sánh nhất** là danh từ **số nhiều**: one of the strongest **brands**.", "So sánh nhất cần **the** hoặc tính từ sở hữu: **the** best slogan, **our** best slogan.", "So sánh hơn đi với **than**, không đi với *as* hay *that*."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The new packaging is ___ to recycle than the old plastic box.", "options": ["easy", "easiest", "easier", "more easy"], "answer": 2, "explain": "Có **than** nên cần so sánh hơn. *easy* tận cùng bằng -y → **easier**, không dùng *more easy*."},
+      {"type": "mcq", "q": "This is ___ memorable slogan of the three we tested.", "options": ["by far the most", "much more", "slightly more", "very most"], "answer": 0, "explain": "**of the three** là dấu hiệu so sánh nhất: cần **the most**, và **by far** nhấn mạnh mức độ vượt trội. *much more* và *slightly more* là so sánh hơn."},
+      {"type": "mcq", "q": "The standard version costs 88,000 dong and the premium one costs 90,000, so the premium one is only ___ more expensive.", "options": ["far", "much", "by far", "slightly"], "answer": 3, "explain": "Chênh nhau chỉ 2.000 đồng và có **only** → **slightly** (một chút). *far* và *much* chỉ mức chênh lớn."},
+      {"type": "mcq", "q": "Our market share is not ___ that of our main competitor.", "options": ["as larger as", "as large as", "so large than", "larger as"], "answer": 1, "explain": "So sánh không bằng: **not as + tính từ nguyên dạng + as** → **as large as**."},
+      {"type": "fill", "q": "A television advertisement is far ___ (expensive) than a post on social media.", "answers": ["more expensive"], "explain": "Có **than**, tính từ dài → **more expensive**; *far* đứng trước để chỉ mức chênh lớn."},
+      {"type": "fill", "q": "It was ___ (good) launch in the company's history: no other product has ever sold so quickly.", "answers": ["the best"], "explain": "Không sản phẩm nào từng bán nhanh bằng → so sánh nhất. *good* bất quy tắc: **the best**."},
+      {"type": "fill", "q": "Last year's sales were bad, but this year's figures are even ___ (bad).", "answers": ["worse"], "explain": "**even** đứng trước so sánh hơn; *bad* bất quy tắc → **worse**."},
+      {"type": "error", "parts": ["The new campaign", "was much more cheaper", "than the one", "we ran last year."], "answer": 1, "fix": "was much cheaper", "explain": "*cheap* là tính từ ngắn, đã có **-er** thì không thêm *more*. **much** được giữ lại để chỉ mức độ."},
+      {"type": "error", "parts": ["Brand loyalty is", "slightly higher", "as it was", "before the campaign."], "answer": 2, "fix": "than it was", "explain": "*slightly higher* là so sánh hơn nên đi với **than**, không đi với *as*."},
+      {"type": "order", "words": ["far", "brand", "it", "our", "by", "popular", "is", "most"], "answers": ["It is by far our most popular brand."], "explain": "**by far** đứng trước so sánh nhất; tính từ sở hữu *our* thay cho *the* → by far our most popular brand."}
+    ]
+  },
+  "reading": {
+    "title": "A better toothpaste, or a better story?",
+    "text": "When Minh An Care launched its herbal toothpaste, the managers were confident. In laboratory tests it cleaned teeth slightly better than the leading brand, and it was much cheaper. Six months later, its market share was still below one per cent.\n\nThe company paid for some market research to find out why. Researchers talked to 600 shoppers in four cities, and the answers were surprising. Few people had noticed the price. Many had seen the product on the shelf but thought it was a medicine, because the packaging was white with small green letters. Worse, those who did look at the price believed that such a cheap toothpaste could not be good.\n\nThe marketing team decided to change the positioning, not the product. First, they chose a clearer target market: parents with young children. Next, they found their unique selling point. Parents were worried about children swallowing toothpaste, and this one contained no artificial colours or sweeteners. The new box was bright yellow, with a smiling tooth and a simple slogan: \"Nothing to hide.\" The price went up by 15 per cent, although it remained lower than the price of the most famous brands.\n\nThe advertising campaign was not as big as those of its competitors. Instead of television, Minh An Care gave free samples to nursery schools and asked dentists to talk to families there. Word of mouth did the rest. By the end of the second year, market share had reached six per cent, and parents of small children were by far the largest group of buyers.\n\nThe toothpaste in the yellow box is exactly the same as the one in the white box. \"We didn't make a better product,\" says the marketing manager. \"We told a much better story, and it was a true one.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the main point of the text?", "options": ["Cheap products always sell better.", "Television is the best place to advertise.", "Clearer positioning helped an unchanged product sell better.", "Herbal toothpaste is healthier than other types."], "answer": 2, "tag": "gist", "explain": "Công ty giữ nguyên sản phẩm, chỉ đổi định vị, bao bì, khẩu hiệu và thị phần tăng từ dưới một lên sáu phần trăm."},
+      {"type": "mcq", "q": "Why did many shoppers think the product was a medicine?", "options": ["It was sold only in chemists' shops.", "Its packaging was white with small green letters.", "Dentists gave it to their patients.", "It had an unpleasant taste."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: thought it was a medicine, because the packaging was white with small green letters."},
+      {"type": "mcq", "q": "What happened to the price?", "options": ["It rose but was still lower than that of the most famous brands.", "It stayed exactly the same.", "It fell by 15 per cent.", "It became higher than that of the most famous brands."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: The price went up by 15 per cent, although it remained lower than the price of the most famous brands."},
+      {"type": "mcq", "q": "The word \"samples\" in paragraph 4 is closest in meaning to", "options": ["questions used in a survey", "lessons for young children", "posters for a classroom wall", "small amounts given to people to try"], "answer": 3, "tag": "vocabulary", "explain": "**free samples** là hàng mẫu tặng miễn phí để dùng thử, ở đây là các tuýp kem đánh răng tặng cho trường mầm non."},
+      {"type": "mcq", "q": "What can we understand about the low price at the beginning?", "options": ["It made the company a lot of money.", "It made some shoppers doubt the quality.", "It was copied by the leading brand.", "It was the main reason people bought the product."], "answer": 1, "tag": "inference", "explain": "Đoạn 2: những người có để ý giá believed that such a cheap toothpaste could not be good, tức là giá rẻ khiến họ nghi ngờ chất lượng."}
+    ]
+  }
+}

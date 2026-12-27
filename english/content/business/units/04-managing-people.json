@@ -1,0 +1,80 @@
+{
+  "id": "business-04",
+  "order": 4,
+  "kind": "unit",
+  "title": "Managing People",
+  "title_vi": "Quản lý con người",
+  "summary": "Giao việc, góp ý, đánh giá và giữ chân nhân viên là phần khó nhất của nghề quản lý. Bài này học từ vựng về nhân sự và dùng câu tường thuật để thuật lại lời dặn, câu hỏi và yêu cầu ở nơi làm việc.",
+  "words": [
+    {"w": "line manager", "pos": "n", "ipa": "/ˈlaɪn ˌmænɪdʒə/", "vi": "quản lý trực tiếp", "ex": "Ask your line manager before you book a holiday.", "ex_vi": "Hãy hỏi quản lý trực tiếp trước khi đặt lịch nghỉ phép."},
+    {"w": "delegate", "pos": "v", "ipa": "/ˈdelɪɡeɪt/", "vi": "giao việc, ủy quyền", "ex": "Good managers delegate tasks and do not try to do everything.", "ex_vi": "Nhà quản lý giỏi biết giao việc chứ không cố tự làm tất cả."},
+    {"w": "supervise", "pos": "v", "ipa": "/ˈsuːpəvaɪz/", "vi": "giám sát", "ex": "She supervises a team of ten people in the warehouse.", "ex_vi": "Cô ấy giám sát một nhóm mười người trong kho."},
+    {"w": "micromanage", "pos": "v", "ipa": "/ˈmaɪkrəʊˌmænɪdʒ/", "vi": "quản lý vi mô, can thiệp quá chi tiết", "ex": "If you micromanage your staff, they stop making their own decisions.", "ex_vi": "Nếu bạn can thiệp quá chi tiết vào việc của nhân viên, họ sẽ thôi tự quyết định."},
+    {"w": "motivate", "pos": "v", "ipa": "/ˈməʊtɪveɪt/", "vi": "tạo động lực", "ex": "Interesting work can motivate people more than money.", "ex_vi": "Công việc thú vị có thể tạo động lực cho người ta nhiều hơn tiền bạc."},
+    {"w": "morale", "pos": "n", "ipa": "/məˈrɑːl/", "vi": "tinh thần làm việc", "ex": "Morale was low after the company cut everyone's bonus.", "ex_vi": "Tinh thần làm việc sa sút sau khi công ty cắt thưởng của mọi người."},
+    {"w": "feedback", "pos": "n", "ipa": "/ˈfiːdbæk/", "vi": "phản hồi, góp ý", "ex": "Useful feedback is clear, polite and quick.", "ex_vi": "Góp ý hữu ích phải rõ ràng, lịch sự và kịp thời."},
+    {"w": "performance appraisal", "pos": "n", "ipa": "/pəˈfɔːməns əˌpreɪzl/", "vi": "đánh giá hiệu quả công việc", "ex": "Each employee has a performance appraisal every December.", "ex_vi": "Mỗi nhân viên được đánh giá hiệu quả công việc vào tháng Mười hai hằng năm."},
+    {"w": "key performance indicator", "pos": "n", "ipa": "/ˌkiː pəˈfɔːməns ˌɪndɪkeɪtə/", "vi": "chỉ số đánh giá hiệu quả chính (KPI)", "ex": "For the call centre, the key performance indicator is waiting time.", "ex_vi": "Với tổng đài, chỉ số đánh giá hiệu quả chính là thời gian chờ."},
+    {"w": "incentive", "pos": "n", "ipa": "/ɪnˈsentɪv/", "vi": "khoản khích lệ, chính sách khuyến khích", "ex": "The company offers a cash incentive to staff who suggest good ideas.", "ex_vi": "Công ty có khoản khích lệ bằng tiền mặt cho nhân viên đề xuất ý tưởng hay."},
+    {"w": "promote", "pos": "v", "ipa": "/prəˈməʊt/", "vi": "thăng chức", "ex": "He was promoted to team leader after only one year.", "ex_vi": "Anh ấy được thăng chức lên trưởng nhóm chỉ sau một năm."},
+    {"w": "recruit", "pos": "v", "ipa": "/rɪˈkruːt/", "vi": "tuyển dụng", "ex": "The hotel recruits extra staff before the summer season.", "ex_vi": "Khách sạn tuyển thêm nhân viên trước mùa hè."},
+    {"w": "probation", "pos": "n", "ipa": "/prəˈbeɪʃn/", "vi": "thời gian thử việc", "ex": "New staff are on probation for the first two months.", "ex_vi": "Nhân viên mới phải thử việc trong hai tháng đầu."},
+    {"w": "workload", "pos": "n", "ipa": "/ˈwɜːkləʊd/", "vi": "khối lượng công việc", "ex": "Her workload doubled when two colleagues left.", "ex_vi": "Khối lượng công việc của cô ấy tăng gấp đôi khi hai đồng nghiệp nghỉ việc."},
+    {"w": "staff turnover", "pos": "n", "ipa": "/ˌstɑːf ˈtɜːnəʊvə/", "vi": "tỷ lệ nghỉ việc, mức biến động nhân sự", "ex": "High staff turnover is expensive because new people need training.", "ex_vi": "Tỷ lệ nghỉ việc cao gây tốn kém vì người mới cần được đào tạo."},
+    {"w": "redundancy", "pos": "n", "ipa": "/rɪˈdʌndənsi/", "vi": "sự cắt giảm nhân sự (do công ty không còn vị trí đó)", "ex": "The factory closed, and eighty workers faced redundancy.", "ex_vi": "Nhà máy đóng cửa và tám mươi công nhân đối mặt với việc bị cắt giảm."},
+    {"w": "resign", "pos": "v", "ipa": "/rɪˈzaɪn/", "vi": "từ chức, xin thôi việc", "ex": "The finance manager resigned to start her own business.", "ex_vi": "Trưởng phòng tài chính xin thôi việc để mở công ty riêng."},
+    {"w": "mentor", "pos": "n", "ipa": "/ˈmentɔː/", "vi": "người cố vấn, người kèm cặp", "ex": "Every new engineer has a mentor for the first six months.", "ex_vi": "Mỗi kỹ sư mới đều có một người kèm cặp trong sáu tháng đầu."}
+  ],
+  "focus": {
+    "title": "Câu tường thuật: said, told, asked + to V",
+    "summary": "Người quản lý thường xuyên phải thuật lại lời người khác: sếp nói gì, dặn ai làm gì, hỏi điều gì. Chìa khóa là chọn đúng động từ (said, told, asked) và lùi thì.",
+    "sections": [
+      {"heading": "Thuật lại lời kể: said và told", "body": [
+        {"t": "formula", "text": "S + said (that) + mệnh đề   |   S + told + người nghe + (that) + mệnh đề"},
+        {"t": "p", "text": "**told** cần có người nghe ngay sau nó; **said** thì không. Khi động từ tường thuật ở quá khứ, động từ trong lời nói thường **lùi một thì**, đồng thời đổi đại từ cho hợp."},
+        {"t": "table", "head": ["Lời nói trực tiếp", "Lời tường thuật", "Ví dụ"], "rows": [
+          ["hiện tại đơn", "quá khứ đơn", "\"I need help.\" → She said she **needed** help."],
+          ["hiện tại tiếp diễn", "quá khứ tiếp diễn", "\"I am leaving.\" → He told us he **was leaving**."],
+          ["quá khứ đơn, hiện tại hoàn thành", "quá khứ hoàn thành", "\"I have finished.\" → She said she **had finished**."],
+          ["will / can", "would / could", "\"I will call.\" → He said he **would call**."]
+        ]},
+        {"t": "tip", "text": "Nếu điều được nói **vẫn còn đúng**, có thể giữ nguyên thì: She said the office **opens** at eight."}
+      ]},
+      {"heading": "Thuật lại yêu cầu và câu hỏi", "body": [
+        {"t": "formula", "text": "S + told / asked + người nghe + (not) to V"},
+        {"t": "p", "text": "**told … to V** là chỉ thị, **asked … to V** là yêu cầu nhẹ nhàng hơn. Phủ định đặt **not** trước *to*."},
+        {"t": "example", "en": "\"Please check the figures.\" → She **asked me to check** the figures.", "vi": "Cô ấy nhờ tôi kiểm tra số liệu."},
+        {"t": "example", "en": "\"Don't be late.\" → He **told us not to be** late.", "vi": "Anh ấy dặn chúng tôi đừng đến muộn."},
+        {"t": "p", "text": "Câu hỏi thuật lại dùng **asked + if / whether** (câu hỏi có/không) hoặc **asked + từ để hỏi**, rồi theo trật tự câu kể: chủ ngữ đứng trước động từ."},
+        {"t": "example", "en": "\"Where is the report?\" → She asked **where the report was**.", "vi": "Cô ấy hỏi bản báo cáo ở đâu."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Sai: *He said me that…* Đúng: He **told me** that… hoặc He **said to me** that…"},
+        {"t": "list", "items": ["Không đảo ngữ trong câu hỏi tường thuật. Sai: *She asked where was he.* Đúng: She asked where **he was**.", "Sau *told / asked + người* là **to V**. Sai: *She asked me check it.* Đúng: She asked me **to check** it.", "Nhớ đổi mốc thời gian nếu thuật lại vào ngày khác: tomorrow → **the next day**, yesterday → **the day before**."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Ms Lan ___ the team that the workload would be lighter in June.", "options": ["said", "told", "spoke", "explained"], "answer": 1, "explain": "Ngay sau chỗ trống là người nghe *the team* rồi đến mệnh đề *that…* → **told**. *said* và *explained* cần thêm *to* trước người nghe."},
+      {"type": "mcq", "q": "My line manager asked me ___ the report before lunch.", "options": ["finish", "finishing", "to finish", "finished"], "answer": 2, "explain": "Yêu cầu được thuật lại bằng **asked + người + to V** → **to finish**."},
+      {"type": "mcq", "q": "\"I am preparing the appraisals,\" said Ms Thao. → Ms Thao said that ___ the appraisals.", "options": ["she was preparing", "I was preparing", "she had prepared", "she would prepare"], "answer": 0, "explain": "Hiện tại tiếp diễn lùi thành quá khứ tiếp diễn, *I* đổi thành *she* → **she was preparing**. *had prepared* và *would prepare* làm đổi nghĩa: đã làm xong hoặc sẽ làm."},
+      {"type": "mcq", "q": "The director told us ___ late for the interviews.", "options": ["don't be", "to not being", "not be", "not to be"], "answer": 3, "explain": "Lời dặn phủ định: **told + người + not to V** → **not to be**."},
+      {"type": "fill", "q": "Last year Mr Dung said, \"I will recruit two more people.\" → Last year Mr Dung said that he ___ (recruit) two more people.", "answers": ["would recruit"], "explain": "Động từ tường thuật *said* ở quá khứ nên **will** lùi thành **would** → would recruit."},
+      {"type": "fill", "q": "The mentor asked the trainees ___ (write) down their questions.", "answers": ["to write"], "explain": "**asked + người + to V** → **to write**."},
+      {"type": "fill", "q": "\"Do you have enough time?\" she asked me. → She asked me whether I ___ (have) enough time.", "answers": ["had"], "explain": "Câu hỏi có/không thuật lại bằng *whether*, theo trật tự câu kể và lùi thì: *have* → **had**."},
+      {"type": "error", "parts": ["During the briefing,", "the supervisor", "said us that", "the training would start at nine."], "answer": 2, "fix": "told us that", "explain": "*said* không đi thẳng với người nghe; có *us* thì dùng **told us**."},
+      {"type": "error", "parts": ["Mr Hai asked me", "where was the file", "because he needed it", "for a performance appraisal."], "answer": 1, "fix": "where the file was", "explain": "Trong câu hỏi tường thuật, chủ ngữ đứng trước động từ: **where the file was**."},
+      {"type": "order", "words": ["about", "told", "to", "deadline", "she", "worry", "not", "the", "him"], "answers": ["She told him not to worry about the deadline.", "She told him to not worry about the deadline."], "explain": "**told + người + not to V**: told him not to worry; sau *worry* là giới từ *about*."}
+    ]
+  },
+  "reading": {
+    "title": "The manager who did everything",
+    "text": "Quang was the best technician at Tan Viet Lifts, a company that repairs lifts in office buildings. When his boss resigned, he was promoted, and suddenly he had to supervise eleven people.\n\nHe worked harder than ever. He checked every report, phoned technicians three times a day and often told them to wait until he arrived. He went home at nine each evening, proud of his long hours. After four months, two good technicians had left and morale was poor.\n\nThe human resources manager, Ms Bich, talked to the team and then to Quang. She told him that his people respected his knowledge but felt he did not trust them. One technician had said that he was tired of asking for permission to change a light bulb. Quang was shocked. He said that he had only wanted to help.\n\nMs Bich asked him to try something different. For one month, he had to delegate all ordinary repairs and could join a job only if a technician asked him to come. She also told him to meet each person for fifteen minutes a week, to listen first and to give feedback afterwards.\n\nThe first week was painful. Quang sat in his office and looked at the phone. One repair took twice as long as it should, but the technician found the mistake herself, and she did not make it again. By the third week, the team was solving most problems without him, and he finally had time to plan the training that everyone had been asking for.\n\nA year later, staff turnover has fallen, and nobody has resigned since the spring. Quang still loves repairing lifts, and he does it on the first Monday of every month. On the other days, he says, his job is to repair the things that stop other people from working well.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to repair lifts safely.", "Why technicians need higher salaries.", "A technician who learned to manage by trusting his team.", "A company that is losing its customers."], "answer": 2, "tag": "gist", "explain": "Bài kể Quang từ chỗ ôm đồm mọi việc chuyển sang giao việc, lắng nghe và để nhân viên tự giải quyết vấn đề."},
+      {"type": "mcq", "q": "What was the situation after Quang's first four months as manager?", "options": ["Two technicians had left and morale was poor.", "The team was solving most problems alone.", "Eleven new people had joined the team.", "Quang had asked for his old job back."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: After four months, two good technicians had left and morale was poor."},
+      {"type": "mcq", "q": "During the trial month, when could Quang join a repair job?", "options": ["Whenever he had free time.", "On the first Monday of the month.", "When the job was expensive.", "Only when a technician asked him to come."], "answer": 3, "tag": "detail", "explain": "Đoạn 4: could join a job only if a technician asked him to come. Thứ Hai đầu tháng là thói quen của anh một năm sau đó."},
+      {"type": "mcq", "q": "What does the comment about the light bulb show?", "options": ["The company had no money for new equipment.", "Staff had to ask permission even for very small tasks.", "The technicians did not know how to do simple jobs.", "The office was too dark to work in."], "answer": 1, "tag": "inference", "explain": "Thay bóng đèn là việc rất nhỏ mà vẫn phải xin phép (tired of asking for permission), cho thấy Quang can thiệp quá chi tiết."},
+      {"type": "mcq", "q": "What does Quang mean by \"repair\" in the last sentence?", "options": ["Remove problems that make work difficult for his team.", "Fix broken lifts in office buildings.", "Buy new tools for the technicians.", "Correct mistakes in the reports."], "answer": 0, "tag": "vocabulary", "explain": "Ở câu cuối, **repair** được dùng theo nghĩa bóng: the things that stop other people from working well là những trở ngại mà người quản lý phải gỡ bỏ."}
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "engineering",
+  "order": 5,
+  "title": "English for Engineering",
+  "title_vi": "Tiếng Anh kỹ thuật và công nghệ",
+  "short": "Kỹ thuật",
+  "icon": "bi-gear",
+  "intro": "4 bài nền tảng về vật liệu, cơ khí, điện và điện tử, sản xuất và an toàn: thuật ngữ, trọng tâm ngôn ngữ và bài đọc chuyên ngành."
+}

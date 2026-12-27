@@ -189,6 +189,8 @@ def check_course(folder):
     for key in ('title', 'title_vi', 'short', 'icon', 'intro'):
         if not text_ok(meta.get(key)):
             err(meta_path, f'thiếu {key}')
+    if not isinstance(meta.get('order'), int):
+        err(meta_path, 'thiếu order (thứ tự ngành trong danh sách)')
     seen, orders = Counter(), []
     for path in sorted((folder / 'units').glob('*.json')):
         try:

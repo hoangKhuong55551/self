@@ -1,0 +1,77 @@
+{
+  "id": "law-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Company Law",
+  "title_vi": "Luật công ty",
+  "summary": "Bài này học từ vựng về việc thành lập, quản trị, mua bán và chấm dứt công ty, cùng các câu điều kiện trang trọng (unless, provided that, in the event that, should + S + V) hay gặp trong điều lệ và nghị quyết.",
+  "words": [
+    {"w": "legal entity", "pos": "n", "ipa": "/ˌliːɡl ˈentəti/", "vi": "pháp nhân, thực thể pháp lý", "ex": "The company is a separate legal entity from its owners.", "ex_vi": "Công ty là một pháp nhân tách biệt với các chủ sở hữu."},
+    {"w": "incorporate", "pos": "v", "ipa": "/ɪnˈkɔːpəreɪt/", "vi": "thành lập (công ty có tư cách pháp nhân)", "ex": "The business was incorporated in 2015 by two engineers.", "ex_vi": "Doanh nghiệp được hai kỹ sư thành lập năm 2015."},
+    {"w": "limited liability company", "pos": "n", "ipa": "/ˌlɪmɪtɪd laɪəˈbɪləti ˌkʌmpəni/", "vi": "công ty trách nhiệm hữu hạn", "ex": "They chose a limited liability company to protect their personal savings.", "ex_vi": "Họ chọn công ty trách nhiệm hữu hạn để bảo vệ tiền tiết kiệm cá nhân."},
+    {"w": "articles of association", "pos": "n", "ipa": "/ˌɑːtɪklz əv əˌsəʊsiˈeɪʃn/", "vi": "điều lệ công ty", "ex": "The articles of association explain how directors are chosen.", "ex_vi": "Điều lệ công ty quy định cách bầu chọn thành viên hội đồng quản trị."},
+    {"w": "charter capital", "pos": "n", "ipa": "/ˌtʃɑːtə ˈkæpɪtl/", "vi": "vốn điều lệ", "ex": "The members agreed to increase the charter capital by ten per cent.", "ex_vi": "Các thành viên đồng ý tăng vốn điều lệ thêm mười phần trăm."},
+    {"w": "shareholder", "pos": "n", "ipa": "/ˈʃeəhəʊldə/", "vi": "cổ đông", "ex": "Each shareholder received a copy of the annual report.", "ex_vi": "Mỗi cổ đông nhận được một bản báo cáo thường niên."},
+    {"w": "board of directors", "pos": "n", "ipa": "/ˌbɔːd əv dəˈrektəz/", "vi": "hội đồng quản trị", "ex": "The board of directors meets on the first Monday of every month.", "ex_vi": "Hội đồng quản trị họp vào thứ Hai đầu tiên hằng tháng."},
+    {"w": "fiduciary duty", "pos": "n", "ipa": "/fɪˌdjuːʃəri ˈdjuːti/", "vi": "nghĩa vụ trung thành, hành động vì lợi ích của người đã tin giao việc cho mình", "ex": "A director has a fiduciary duty to act in the interests of the company.", "ex_vi": "Thành viên hội đồng quản trị có nghĩa vụ trung thành, phải hành động vì lợi ích của công ty."},
+    {"w": "quorum", "pos": "n", "ipa": "/ˈkwɔːrəm/", "vi": "số người dự họp tối thiểu để cuộc họp hợp lệ", "ex": "Only two people came, so there was no quorum.", "ex_vi": "Chỉ có hai người đến nên không đủ số người dự họp tối thiểu."},
+    {"w": "proxy", "pos": "n", "ipa": "/ˈprɒksi/", "vi": "người được ủy quyền dự họp, biểu quyết; giấy ủy quyền", "ex": "Mr Lam could not attend, so his daughter voted as his proxy.", "ex_vi": "Ông Lâm không dự được nên con gái ông biểu quyết với tư cách người được ủy quyền."},
+    {"w": "resolution", "pos": "n", "ipa": "/ˌrezəˈluːʃn/", "vi": "nghị quyết", "ex": "The meeting passed a resolution to open a new branch.", "ex_vi": "Cuộc họp thông qua nghị quyết mở một chi nhánh mới."},
+    {"w": "dividend", "pos": "n", "ipa": "/ˈdɪvɪdend/", "vi": "cổ tức", "ex": "The company paid no dividend last year because profits were low.", "ex_vi": "Năm ngoái công ty không trả cổ tức vì lợi nhuận thấp."},
+    {"w": "parent company", "pos": "n", "ipa": "/ˈpeərənt ˌkʌmpəni/", "vi": "công ty mẹ", "ex": "The parent company owns 80 per cent of the hotel business.", "ex_vi": "Công ty mẹ sở hữu 80 phần trăm mảng khách sạn."},
+    {"w": "subsidiary", "pos": "n", "ipa": "/səbˈsɪdiəri/", "vi": "công ty con", "ex": "The bank runs its insurance business through a subsidiary.", "ex_vi": "Ngân hàng vận hành mảng bảo hiểm thông qua một công ty con."},
+    {"w": "merger", "pos": "n", "ipa": "/ˈmɜːdʒə/", "vi": "sự sáp nhập, hợp nhất công ty", "ex": "After the merger, the two airlines used one name.", "ex_vi": "Sau khi sáp nhập, hai hãng hàng không dùng chung một tên."},
+    {"w": "acquisition", "pos": "n", "ipa": "/ˌækwɪˈzɪʃn/", "vi": "việc mua lại công ty", "ex": "The acquisition of the software firm cost six million dollars.", "ex_vi": "Việc mua lại công ty phần mềm tốn sáu triệu đô la."},
+    {"w": "insolvent", "pos": "adj", "ipa": "/ɪnˈsɒlvənt/", "vi": "mất khả năng thanh toán", "ex": "The travel agency became insolvent and could not refund its customers.", "ex_vi": "Công ty du lịch mất khả năng thanh toán và không hoàn được tiền cho khách."},
+    {"w": "liquidate", "pos": "v", "ipa": "/ˈlɪkwɪdeɪt/", "vi": "thanh lý (tài sản, công ty để trả nợ)", "ex": "The court ordered the owners to liquidate the company.", "ex_vi": "Tòa án buộc các chủ sở hữu thanh lý công ty."}
+  ],
+  "focus": {
+    "title": "Câu điều kiện trang trọng",
+    "summary": "Điều lệ và hợp đồng ít khi chỉ dùng if. Unless, provided that, in the event that và đảo ngữ với should giúp nêu điều kiện chính xác và trang trọng hơn.",
+    "sections": [
+      {"heading": "Các từ nối nêu điều kiện", "body": [
+        {"t": "table", "head": ["Từ nối", "Nghĩa", "Ví dụ"], "rows": [
+          ["**unless** + mệnh đề", "trừ khi (= if … not)", "The vote is not valid **unless** a quorum is present."],
+          ["**provided that** + mệnh đề", "với điều kiện là", "You may vote online **provided that** you register first."],
+          ["**in the event that** + mệnh đề", "trong trường hợp", "**In the event that** a director resigns, the board shall choose a new one."],
+          ["**in the event of** + danh từ", "trong trường hợp có", "**In the event of** a merger, staff shall be informed."]
+        ]},
+        {"t": "p", "text": "**Provided that** nêu điều kiện để được hưởng một quyền hay để điều gì đó có hiệu lực. **In the event that** nói về một việc có thể xảy ra trong tương lai và cách xử lý khi nó xảy ra."}
+      ]},
+      {"heading": "Đảo ngữ với should", "body": [
+        {"t": "formula", "text": "Should + S + V nguyên mẫu, mệnh đề chính"},
+        {"t": "p", "text": "Mẫu này tương đương *if + S + (should) + V*, dùng trong văn bản trang trọng cho việc có thể xảy ra nhưng không chắc. Đã đảo **should** lên đầu thì bỏ *if*."},
+        {"t": "example", "en": "**Should the company fail** to pay, the bank may take legal action.", "vi": "Nếu công ty không thanh toán, ngân hàng có thể tiến hành các biện pháp pháp lý."},
+        {"t": "example", "en": "**Should you not wish** to attend, you may send a proxy.", "vi": "Nếu không muốn dự họp, quý vị có thể cử người được ủy quyền.", "note": "phủ định: not đứng trước động từ"},
+        {"t": "tip", "text": "*Should* ở đây không có nghĩa là 'nên'. Thấy **should** đứng đầu câu mà câu không kết thúc bằng dấu hỏi, hãy đọc là 'nếu'."}
+      ]},
+      {"heading": "Lỗi hay gặp và khác biệt thuật ngữ", "body": [
+        {"t": "warn", "text": "Trong mệnh đề điều kiện về tương lai, dùng hiện tại đơn, không dùng **will**. Sai: *in the event that the buyer will withdraw*. Đúng: in the event that the buyer **withdraws**."},
+        {"t": "list", "items": ["*Unless* đã có nghĩa phủ định: **unless he agrees**, không viết *unless he does not agree* khi muốn nói 'nếu anh ấy không đồng ý'.", "Sau **should + S** động từ không thêm *-s*: should a director **have**, không phải *has*.", "**Shareholder** thường dịch là cổ đông, nhưng ở Việt Nam chủ sở hữu công ty trách nhiệm hữu hạn được gọi là *thành viên* (tiếng Anh thường dịch là *member*).", "**Articles of association** là cách gọi kiểu Anh. Ở Mỹ, tài liệu tương ứng thường gồm *articles of incorporation* và *bylaws*.", "**Fiduciary duty** xuất phát từ thông luật. Luật công ty ở các nước dân luật thường ghi nghĩa vụ tương tự của người quản lý trực tiếp trong luật, dưới tên như nghĩa vụ trung thành, cẩn trọng."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The company may pay a dividend ___ it has made enough profit.", "options": ["provided that", "unless", "in the event of", "despite"], "answer": 0, "explain": "Có đủ lợi nhuận là điều kiện để được trả cổ tức → **provided that** + mệnh đề. *Unless* đảo ngược nghĩa; *in the event of* và *despite* phải đi với danh từ."},
+      {"type": "mcq", "q": "___ a shareholder wish to sell, the other shareholders shall be offered the shares first.", "options": ["Does", "Will", "In the event of", "Should"], "answer": 3, "explain": "Động từ *wish* ở nguyên mẫu sau chủ ngữ số ít cho thấy đây là đảo ngữ điều kiện: **Should** + S + V. *In the event of* chỉ đi với danh từ, không đi với cả mệnh đề."},
+      {"type": "mcq", "q": "The meeting cannot start ___ a quorum is present.", "options": ["if", "unless", "provided that", "in the event that"], "answer": 1, "explain": "Không thể bắt đầu **trừ khi** đủ số người tối thiểu → **unless**. Các từ còn lại tạo ra nghĩa vô lý: đủ người thì lại không họp được."},
+      {"type": "mcq", "q": "In the event ___ insolvency, creditors are usually paid before shareholders.", "options": ["that", "if", "of", "when"], "answer": 2, "explain": "Sau chỗ trống chỉ có danh từ *insolvency* nên dùng **in the event of** + danh từ. *In the event that* cần một mệnh đề đầy đủ."},
+      {"type": "fill", "q": "If the chair ___ (be) absent, the directors shall choose another person to lead the meeting.", "answers": ["is", "should be"], "explain": "Mệnh đề *if* nói về tương lai dùng hiện tại đơn → **is**. Văn bản trang trọng cũng dùng *should be*."},
+      {"type": "fill", "q": "Should the company ___ (fail) to pay its debts, the bank may take legal action.", "answers": ["fail"], "explain": "Đảo ngữ **should + S + V nguyên mẫu** → *fail*, không thêm *-s*."},
+      {"type": "fill", "q": "The resolution will not pass ___ more than half of the shareholders vote for it. (một từ nghĩa là 'trừ khi')", "answers": ["unless"], "explain": "'Trừ khi' trong tiếng Anh là **unless**, tương đương *if … not*."},
+      {"type": "error", "parts": ["In the event that", "the buyer will withdraw", "from the merger,", "the deposit shall not be returned."], "answer": 1, "fix": "the buyer withdraws", "explain": "Mệnh đề sau **in the event that** nói về tương lai nhưng dùng hiện tại đơn, không dùng *will* → the buyer **withdraws**."},
+      {"type": "error", "parts": ["The board", "must be informed", "should a director", "has a personal interest in the contract."], "answer": 3, "fix": "have a personal interest in the contract", "explain": "Trong đảo ngữ **should + S + V**, động từ ở nguyên mẫu: should a director **have**."},
+      {"type": "order", "words": ["regulator", "it", "fail", "the", "unless", "merger", "will", "approves", "the"], "answers": ["The merger will fail unless the regulator approves it.", "Unless the regulator approves it, the merger will fail.", "It will fail unless the regulator approves the merger.", "Unless the regulator approves the merger, it will fail."], "explain": "Mệnh đề chính dùng *will fail*, còn sau **unless** dùng hiện tại đơn *approves*."}
+    ]
+  },
+  "reading": {
+    "title": "From food stall to company",
+    "text": "Three friends, Ana, Victor and Suda, have turned their weekend food stall into a real business. Their new limited liability company is called Harbour Lane Foods. Ana holds 50 per cent of the shares, Victor 30 per cent and Suda 20 per cent.\n\nAt the first meeting their lawyer, Mr Brandt, explained what a legal entity is. The company itself can own property, sign contracts and be sued. The three owners are separate from it. If Harbour Lane Foods cannot pay its debts, the friends may lose the money they have invested, but in most situations their own homes and savings are safe.\n\nMr Brandt then took them through the articles of association, which set out how the company is run. One article says: \"No shareholder may sell shares to an outsider unless the other shareholders have first been offered them.\" Another deals with meetings: \"Decisions shall be valid provided that shareholders holding at least 60 per cent of the shares are present.\" Ana quickly did the sum. Her own half was not enough for a quorum, so she could not make decisions alone.\n\nVictor was more worried about the future. \"What if one of us wants to leave?\" he asked. Mr Brandt pointed to a sentence near the end: \"Should a shareholder wish to leave, the value of their shares shall be decided by an independent accountant.\"\n\nFinally, he talked about differences between countries. The names of company documents change from place to place, and so does the way a company is managed. Some systems have a single board of directors, while others have two boards, one to manage and one to supervise. \"Don't assume that a familiar word has a familiar meaning,\" he said.\n\nThe friends signed that afternoon. Suda, who had said almost nothing, had only one question: who was going to cook on Saturday?",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["Why a food business failed.", "How to borrow money for a new restaurant.", "An argument between three shareholders.", "What three new owners learn about their company."], "answer": 3, "tag": "gist", "explain": "Phần lớn bài là những điều luật sư giải thích cho ba người bạn: pháp nhân, điều lệ, cuộc họp, việc rời công ty và khác biệt giữa các nước. Họ không tranh cãi và công ty chưa thất bại."},
+      {"type": "mcq", "q": "What may the friends lose if the company cannot pay its debts?", "options": ["Their homes, in every case.", "The money they have invested.", "The right to cook at the stall.", "Nothing at all."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: the friends may lose the money they have invested, but in most situations their own homes and savings are safe."},
+      {"type": "mcq", "q": "Who could hold a meeting that makes valid decisions?", "options": ["Ana alone.", "Victor and Suda together.", "Ana and Suda together.", "Victor alone."], "answer": 2, "tag": "inference", "explain": "Điều lệ đòi hỏi ít nhất 60 phần trăm cổ phần có mặt. **Ana and Suda** có 50 + 20 = 70 phần trăm; Victor và Suda chỉ có 50, Ana một mình cũng chỉ có 50."},
+      {"type": "mcq", "q": "What happens when a shareholder wants to leave?", "options": ["An independent accountant decides what the shares are worth.", "The company is liquidated at once.", "Mr Brandt buys the shares.", "The shares are given to an outsider for free."], "answer": 0, "tag": "detail", "explain": "Đoạn 4: Should a shareholder wish to leave, the value of their shares shall be decided by an independent accountant."},
+      {"type": "mcq", "q": "What is Mr Brandt's advice about legal words?", "options": ["Use only words from your own country.", "Check what they mean in each legal system.", "Avoid long words in company documents.", "Translate every document twice."], "answer": 1, "tag": "inference", "explain": "Đoạn 5: Don't assume that a familiar word has a familiar meaning. Tên tài liệu và cách quản lý công ty thay đổi theo từng nước nên phải kiểm tra lại nghĩa."}
+    ]
+  }
+}

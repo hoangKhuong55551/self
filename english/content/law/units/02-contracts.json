@@ -1,0 +1,78 @@
+{
+  "id": "law-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Contracts",
+  "title_vi": "Hợp đồng",
+  "summary": "Bài này học từ vựng để đọc một bản hợp đồng, từ lúc đề nghị giao kết đến khi có vi phạm, và cách phân biệt shall, may, must, shall not để biết đâu là nghĩa vụ, đâu là quyền, đâu là điều cấm.",
+  "words": [
+    {"w": "offer", "pos": "n", "ipa": "/ˈɒfə/", "vi": "đề nghị giao kết hợp đồng, lời chào", "ex": "The buyer made an offer of 200 dollars for each machine.", "ex_vi": "Bên mua đưa ra đề nghị 200 đô la cho mỗi chiếc máy."},
+    {"w": "acceptance", "pos": "n", "ipa": "/əkˈseptəns/", "vi": "sự chấp nhận đề nghị giao kết", "ex": "The seller sent her acceptance by email the same day.", "ex_vi": "Bên bán gửi chấp nhận đề nghị qua email ngay trong ngày."},
+    {"w": "consideration", "pos": "n", "ipa": "/kənˌsɪdəˈreɪʃn/", "vi": "nghĩa vụ đối ứng (điều mỗi bên đổi lại; điều kiện của hợp đồng trong thông luật)", "ex": "He promised her the car but received no consideration for it.", "ex_vi": "Anh ấy hứa cho cô chiếc xe nhưng không nhận lại nghĩa vụ đối ứng nào."},
+    {"w": "party", "pos": "n", "ipa": "/ˈpɑːti/", "vi": "bên (trong hợp đồng, vụ kiện)", "ex": "Each party keeps one signed copy of the contract.", "ex_vi": "Mỗi bên giữ một bản hợp đồng đã ký."},
+    {"w": "clause", "pos": "n", "ipa": "/klɔːz/", "vi": "điều khoản", "ex": "Clause 7 explains how the price can be changed.", "ex_vi": "Điều khoản 7 giải thích giá có thể được thay đổi như thế nào."},
+    {"w": "obligation", "pos": "n", "ipa": "/ˌɒblɪˈɡeɪʃn/", "vi": "nghĩa vụ", "ex": "The landlord has an obligation to repair the roof.", "ex_vi": "Chủ nhà có nghĩa vụ sửa mái nhà."},
+    {"w": "draft", "pos": "v", "ipa": "/drɑːft/", "vi": "soạn thảo", "ex": "Our lawyer will draft the agreement by Thursday.", "ex_vi": "Luật sư của chúng tôi sẽ soạn thảo thỏa thuận trước thứ Năm."},
+    {"w": "signatory", "pos": "n", "ipa": "/ˈsɪɡnətri/", "vi": "bên ký kết, người ký", "ex": "Every signatory must write the date next to their name.", "ex_vi": "Mỗi người ký phải ghi ngày bên cạnh tên mình."},
+    {"w": "amendment", "pos": "n", "ipa": "/əˈmendmənt/", "vi": "sửa đổi, bổ sung (hợp đồng, luật)", "ex": "Any amendment to this contract must be made in writing.", "ex_vi": "Mọi sửa đổi đối với hợp đồng này phải được lập thành văn bản."},
+    {"w": "confidentiality", "pos": "n", "ipa": "/ˌkɒnfɪˌdenʃiˈæləti/", "vi": "sự bảo mật thông tin", "ex": "The designers signed a confidentiality agreement before the first meeting.", "ex_vi": "Các nhà thiết kế ký thỏa thuận bảo mật thông tin trước buổi họp đầu tiên."},
+    {"w": "warranty", "pos": "n", "ipa": "/ˈwɒrənti/", "vi": "cam kết bảo đảm (trong hợp đồng); bảo hành", "ex": "The seller gives a warranty that the software is free from viruses.", "ex_vi": "Bên bán cam kết bảo đảm rằng phần mềm không có vi-rút."},
+    {"w": "enforceable", "pos": "adj", "ipa": "/ɪnˈfɔːsəbl/", "vi": "có hiệu lực thi hành", "ex": "A promise between friends is not always enforceable in court.", "ex_vi": "Lời hứa giữa bạn bè không phải lúc nào cũng có hiệu lực thi hành trước tòa."},
+    {"w": "void", "pos": "adj", "ipa": "/vɔɪd/", "vi": "vô hiệu", "ex": "A contract to sell stolen goods is void.", "ex_vi": "Hợp đồng bán hàng ăn cắp là vô hiệu."},
+    {"w": "breach", "pos": "n", "ipa": "/briːtʃ/", "vi": "sự vi phạm (hợp đồng, nghĩa vụ)", "ex": "Late payment is a breach of contract.", "ex_vi": "Thanh toán chậm là hành vi vi phạm hợp đồng."},
+    {"w": "damages", "pos": "n", "ipa": "/ˈdæmɪdʒɪz/", "vi": "tiền bồi thường thiệt hại", "ex": "The builder had to pay damages for the delay.", "ex_vi": "Bên xây dựng phải trả tiền bồi thường thiệt hại vì chậm tiến độ."},
+    {"w": "liability", "pos": "n", "ipa": "/ˌlaɪəˈbɪləti/", "vi": "trách nhiệm pháp lý", "ex": "The hotel accepts no liability for items left in the car park.", "ex_vi": "Khách sạn không chịu trách nhiệm pháp lý về đồ đạc để lại trong bãi đỗ xe."},
+    {"w": "indemnify", "pos": "v", "ipa": "/ɪnˈdemnɪfaɪ/", "vi": "bồi hoàn (cho bên kia khi phát sinh tổn thất)", "ex": "The supplier agreed to indemnify the shop against any claims by customers.", "ex_vi": "Nhà cung cấp đồng ý bồi hoàn cho cửa hàng trước mọi khiếu nại của khách."},
+    {"w": "force majeure", "pos": "n", "ipa": "/ˌfɔːs mæˈʒɜː/", "vi": "sự kiện bất khả kháng", "ex": "The parties agreed that an earthquake would count as force majeure.", "ex_vi": "Các bên thống nhất rằng động đất được coi là sự kiện bất khả kháng."}
+  ],
+  "focus": {
+    "title": "shall, may, must và shall not trong hợp đồng",
+    "summary": "Trong hợp đồng, một động từ khuyết thiếu có thể đổi cả ý nghĩa pháp lý của câu: shall đặt ra nghĩa vụ, may trao quyền, must nêu yêu cầu bắt buộc, shall not cấm.",
+    "sections": [
+      {"heading": "Mỗi từ một chức năng", "body": [
+        {"t": "formula", "text": "Bên + shall / may / must / shall not + V nguyên mẫu"},
+        {"t": "table", "head": ["Từ", "Chức năng", "Ví dụ"], "rows": [
+          ["**shall**", "nghĩa vụ của một bên", "The Buyer **shall pay** within 30 days."],
+          ["**may**", "quyền, sự cho phép (không bắt buộc)", "The Buyer **may inspect** the goods."],
+          ["**must**", "yêu cầu bắt buộc, thường là điều kiện", "Any notice **must be** in writing."],
+          ["**shall not**", "điều cấm", "The Tenant **shall not keep** animals in the flat."]
+        ]},
+        {"t": "p", "text": "**Shall** ở đây không nói về tương lai như trong tiếng Anh hằng ngày. Khi dịch sang tiếng Việt, thường dùng *phải* hoặc *có nghĩa vụ*, không dịch là *sẽ* nếu câu đặt ra nghĩa vụ."},
+        {"t": "example", "en": "The Seller **shall deliver** the goods on 1 June.", "vi": "Bên bán có nghĩa vụ giao hàng vào ngày 1 tháng 6."}
+      ]},
+      {"heading": "Đọc cho đúng quyền và nghĩa vụ", "body": [
+        {"t": "p", "text": "Khi đọc một điều khoản, hãy hỏi hai câu: **ai** là chủ ngữ và người đó **phải** làm, **được** làm hay **không được** làm."},
+        {"t": "list", "items": ["**shall be entitled to** + V = có quyền, gần nghĩa với *may*.", "**is not required to** + V = không bắt buộc, nhưng vẫn được làm. Khác hẳn *shall not*.", "**Neither party shall** + V = cả hai bên đều không được. Không thêm *not* nữa."]},
+        {"t": "example", "en": "The goods **shall be packed** by the Seller.", "vi": "Hàng phải được bên bán đóng gói.", "note": "bị động: shall be + V3"},
+        {"t": "tip", "text": "Nhiều người soạn hợp đồng hiện nay thay *shall* bằng **must** hoặc **will** cho dễ hiểu. Khi gặp, hãy xem cả hợp đồng dùng từ nào một cách nhất quán."}
+      ]},
+      {"heading": "Lỗi hay gặp và khác biệt thuật ngữ", "body": [
+        {"t": "warn", "text": "Sau *shall, may, must* là động từ nguyên mẫu không **to**, không thêm **-s**. Sai: *The Buyer shall to pay.* Đúng: The Buyer shall **pay**."},
+        {"t": "list", "items": ["Đừng dùng *should* để đặt ra nghĩa vụ: nó nghe như lời khuyên.", "*May not* có thể bị hiểu là 'không được phép' hoặc 'có thể sẽ không'. Muốn cấm rõ ràng, dùng **shall not** hoặc **must not**.", "**Consideration** là khái niệm của thông luật. Các nước dân luật thường không đòi hỏi nghĩa vụ đối ứng để hợp đồng có hiệu lực.", "**Force majeure** có sẵn trong luật của nhiều nước dân luật; ở các nước thông luật, các bên thường phải tự ghi điều khoản này vào hợp đồng."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "Delivery on time is a duty, not a choice: the Supplier ___ deliver the goods within ten days.", "options": ["may", "shall", "might", "could"], "answer": 1, "explain": "Câu nói rõ đây là nghĩa vụ (*a duty*) nên dùng **shall**. *May, might, could* chỉ nói về quyền hoặc khả năng."},
+      {"type": "mcq", "q": "The Tenant has the right, but no obligation, to stay longer. The Tenant ___ renew this lease for one more year.", "options": ["shall", "must", "may", "shall not"], "answer": 2, "explain": "Có quyền nhưng không bắt buộc → **may**. *Shall* và *must* biến quyền này thành nghĩa vụ, còn *shall not* thành điều cấm."},
+      {"type": "mcq", "q": "Disclosure is prohibited: the Employee ___ give confidential information to any other person.", "options": ["shall", "is entitled to", "may", "shall not"], "answer": 3, "explain": "*Prohibited* nghĩa là bị cấm → **shall not**. *May* và *is entitled to* lại cho phép tiết lộ, trái với vế đầu."},
+      {"type": "mcq", "q": "Which sentence correctly states an obligation of the Buyer?", "options": ["The Buyer shall pay the price in full.", "The Buyer shall to pay the price in full.", "The Buyer shall pays the price in full.", "The Buyer shall paying the price in full."], "answer": 0, "explain": "Sau **shall** là động từ nguyên mẫu không *to*: shall **pay**. Các dạng *to pay, pays, paying* đều sai ngữ pháp."},
+      {"type": "fill", "q": "The goods shall ___ (deliver) to the Buyer's warehouse by the Seller.", "answers": ["be delivered"], "explain": "Hàng được giao bởi bên bán → bị động sau shall: shall **be delivered**."},
+      {"type": "fill", "q": "Smoking is forbidden in the flat, so the lease says that the Tenant shall ___ smoke there.", "answers": ["not"], "explain": "Điều cấm trong hợp đồng: **shall not** + động từ nguyên mẫu."},
+      {"type": "fill", "q": "The Contractor shall ___ (complete) the work by 30 June.", "answers": ["complete"], "explain": "Chủ ngữ tự thực hiện công việc và sau **shall** là động từ nguyên mẫu → shall **complete**."},
+      {"type": "error", "parts": ["The Licensee", "shall not to copy", "the software", "without written permission."], "answer": 1, "fix": "shall not copy", "explain": "Sau **shall not** là động từ nguyên mẫu, không có *to* → shall not **copy**."},
+      {"type": "error", "parts": ["By giving thirty days' notice,", "either party", "may ends", "this agreement."], "answer": 2, "fix": "may end", "explain": "Sau **may** động từ giữ nguyên mẫu, không thêm *-s* dù chủ ngữ là số ít → may **end**."},
+      {"type": "order", "words": ["price", "consent", "shall", "supplier", "the", "without", "not", "written", "change", "the"], "answers": ["The supplier shall not change the price without written consent.", "Without written consent, the supplier shall not change the price."], "explain": "Điều cấm: chủ ngữ + **shall not** + động từ nguyên mẫu + tân ngữ, kèm cụm *without written consent*."}
+    ]
+  },
+  "reading": {
+    "title": "Three pages between friends",
+    "text": "Mina Patel runs a small café called Blue Heron. Last spring she agreed to buy bread and cakes from Fieldgate Bakery. She and the baker, Owen, are old friends, so Mina thought that a handshake was enough. Her cousin Daniel, a contract lawyer, disagreed, and he drafted a three-page agreement for them.\n\nThe first clauses name the parties and describe the deal: \"The Supplier shall deliver the products to the Café before 7 a.m. on each working day.\" Daniel explained that the word \"shall\" is not about the future here. It creates an obligation. If the bakery does not deliver on time, it is in breach of contract, and Mina can ask for damages.\n\nOther clauses give a choice: \"The Café may change its order by giving the Supplier two days' notice.\" Mina does not have to change anything, but she has the right to do so. Near the end there is a clear prohibition: \"Neither party shall disclose the prices in this agreement to any other person.\"\n\nMina asked what would happen if a flood closed the bakery. Daniel pointed to the force majeure clause. It says that the bakery is not liable for a delay caused by one of the events on a list, such as a flood or an earthquake. He added that some legal systems have a general rule of this kind in their civil code, while in others the parties usually have to write it into the contract themselves.\n\nThe agreement was signed in June. In September the bakery's oven broke down and three deliveries were missed. The two friends read the agreement together. A broken oven was not on the list, so Owen paid Mina a small sum for her lost sales. \"The paper didn't make us friends,\" says Mina, \"but it saved us a long argument.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the main point of the text?", "options": ["Friends should never do business together.", "Cafés pay too much for bread.", "A clear contract can help even when the parties trust each other.", "Contracts should be as long as possible."], "answer": 2, "tag": "gist", "explain": "Mina và Owen là bạn cũ, nhưng khi lò nướng hỏng, bản thỏa thuận giúp họ giải quyết nhanh: it saved us a long argument."},
+      {"type": "mcq", "q": "What does the clause about two days' notice allow Mina to do?", "options": ["Change her order.", "Tell other people the prices.", "Pay later than agreed.", "Choose a new baker."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: The Café may change its order by giving the Supplier two days' notice. Từ **may** cho thấy đây là quyền, không phải nghĩa vụ."},
+      {"type": "mcq", "q": "What does the agreement say about prices?", "options": ["Only the bakery must keep them secret.", "The café may publish them.", "They change every June.", "Both parties must keep them secret."], "answer": 3, "tag": "detail", "explain": "Đoạn 3: Neither party shall disclose the prices in this agreement to any other person. *Neither party* nghĩa là cả hai bên đều không được tiết lộ."},
+      {"type": "mcq", "q": "In paragraph 4, \"liable\" is closest in meaning to", "options": ["likely to be late", "legally responsible", "able to continue", "well prepared"], "answer": 1, "tag": "vocabulary", "explain": "**Liable for** nghĩa là chịu trách nhiệm pháp lý về điều gì: khi có sự kiện trong danh sách, tiệm bánh không phải chịu trách nhiệm vì giao chậm."},
+      {"type": "mcq", "q": "Why did Owen pay Mina in September?", "options": ["The oven problem was not covered by the force majeure clause.", "A flood had damaged the café.", "He had told someone the prices.", "She had cancelled three orders."], "answer": 0, "tag": "inference", "explain": "Đoạn cuối: A broken oven was not on the list, so Owen paid Mina a small sum for her lost sales. Vì không được miễn trách nhiệm nên ba lần không giao hàng là vi phạm hợp đồng."}
+    ]
+  }
+}

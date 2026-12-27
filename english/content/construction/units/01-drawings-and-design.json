@@ -1,0 +1,76 @@
+{
+  "id": "construction-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Drawings and Design",
+  "title_vi": "Bản vẽ và thiết kế",
+  "summary": "Từ nhiệm vụ thiết kế đến mặt bằng, mặt đứng, mặt cắt: bài này học tên các loại bản vẽ và cách nói chính xác một bộ phận rộng bao nhiêu, nằm ở đâu so với bộ phận khác.",
+  "words": [
+    {"w": "architect", "pos": "n", "ipa": "/ˈɑːkɪtekt/", "vi": "kiến trúc sư", "ex": "The architect changed the position of the windows to let in more light.", "ex_vi": "Kiến trúc sư đã đổi vị trí cửa sổ để lấy thêm ánh sáng."},
+    {"w": "design brief", "pos": "n", "ipa": "/dɪˈzaɪn briːf/", "vi": "nhiệm vụ thiết kế, đề bài thiết kế", "ex": "The design brief asks for a school with twelve classrooms and a sports hall.", "ex_vi": "Nhiệm vụ thiết kế yêu cầu một ngôi trường có mười hai phòng học và một nhà thể thao."},
+    {"w": "site plan", "pos": "n", "ipa": "/ˈsaɪt plæn/", "vi": "mặt bằng tổng thể", "ex": "The site plan shows the building, the access road and the car park.", "ex_vi": "Mặt bằng tổng thể thể hiện tòa nhà, đường vào và bãi đỗ xe."},
+    {"w": "floor plan", "pos": "n", "ipa": "/ˈflɔː plæn/", "vi": "mặt bằng tầng", "ex": "According to the floor plan, the kitchen is next to the dining room.", "ex_vi": "Theo mặt bằng tầng, bếp nằm cạnh phòng ăn."},
+    {"w": "elevation", "pos": "n", "ipa": "/ˌelɪˈveɪʃn/", "vi": "mặt đứng", "ex": "The south elevation shows four tall windows and the main entrance.", "ex_vi": "Mặt đứng phía nam thể hiện bốn cửa sổ cao và lối vào chính."},
+    {"w": "cross-section", "pos": "n", "ipa": "/ˈkrɒs sekʃn/", "vi": "mặt cắt (ngang)", "ex": "You can see the height of each floor in the cross-section.", "ex_vi": "Bạn có thể xem chiều cao từng tầng trên mặt cắt."},
+    {"w": "scale", "pos": "n", "ipa": "/skeɪl/", "vi": "tỷ lệ (bản vẽ)", "ex": "The plan is drawn at a scale of 1:100.", "ex_vi": "Mặt bằng được vẽ ở tỷ lệ 1:100."},
+    {"w": "dimension", "pos": "n", "ipa": "/daɪˈmenʃn/", "vi": "kích thước", "ex": "All dimensions on this drawing are in millimetres.", "ex_vi": "Mọi kích thước trên bản vẽ này đều tính bằng milimét."},
+    {"w": "layout", "pos": "n", "ipa": "/ˈleɪaʊt/", "vi": "cách bố trí mặt bằng", "ex": "The client wants an open layout with very few walls.", "ex_vi": "Chủ đầu tư muốn cách bố trí mở, có rất ít tường."},
+    {"w": "storey", "pos": "n", "ipa": "/ˈstɔːri/", "vi": "tầng (nhà)", "ex": "They are adding a second storey to the old house.", "ex_vi": "Họ đang xây thêm tầng hai cho ngôi nhà cũ."},
+    {"w": "facade", "pos": "n", "ipa": "/fəˈsɑːd/", "vi": "mặt tiền, mặt ngoài công trình", "ex": "The glass facade faces the main street.", "ex_vi": "Mặt tiền bằng kính quay ra phố chính."},
+    {"w": "staircase", "pos": "n", "ipa": "/ˈsteəkeɪs/", "vi": "cầu thang bộ", "ex": "A wide staircase connects the lobby with the first floor.", "ex_vi": "Một cầu thang rộng nối sảnh với tầng hai."},
+    {"w": "corridor", "pos": "n", "ipa": "/ˈkɒrɪdɔː/", "vi": "hành lang", "ex": "The corridor must be wide enough for a wheelchair.", "ex_vi": "Hành lang phải đủ rộng cho xe lăn."},
+    {"w": "partition wall", "pos": "n", "ipa": "/pɑːˈtɪʃn wɔːl/", "vi": "tường ngăn, vách ngăn", "ex": "A thin partition wall separates the two offices.", "ex_vi": "Một vách ngăn mỏng tách hai phòng làm việc."},
+    {"w": "adjacent", "pos": "adj", "ipa": "/əˈdʒeɪsnt/", "vi": "liền kề, sát bên", "ex": "The storeroom is adjacent to the workshop.", "ex_vi": "Nhà kho nằm liền kề xưởng."},
+    {"w": "perpendicular", "pos": "adj", "ipa": "/ˌpɜːpənˈdɪkjələ/", "vi": "vuông góc", "ex": "The new wall is perpendicular to the street.", "ex_vi": "Bức tường mới vuông góc với đường phố."},
+    {"w": "title block", "pos": "n", "ipa": "/ˈtaɪtl blɒk/", "vi": "khung tên (bản vẽ)", "ex": "The title block gives the name of the project and the drawing number.", "ex_vi": "Khung tên ghi tên dự án và số hiệu bản vẽ."},
+    {"w": "revision", "pos": "n", "ipa": "/rɪˈvɪʒn/", "vi": "bản hiệu chỉnh, lần sửa đổi (bản vẽ)", "ex": "Please check that you are using the latest revision of the drawing.", "ex_vi": "Hãy kiểm tra xem bạn có đang dùng bản hiệu chỉnh mới nhất của bản vẽ không."}
+  ],
+  "focus": {
+    "title": "Mô tả vị trí và kích thước",
+    "summary": "Người đọc bản vẽ cần biết chính xác một bộ phận dài rộng bao nhiêu và nằm ở đâu. Tiếng Anh có vài khuôn mẫu cố định cho hai việc này, sai một giới từ là nghe lệch ngay.",
+    "sections": [
+      {"heading": "Nói về kích thước", "body": [
+        {"t": "formula", "text": "S + be + số + đơn vị + long / wide / high / deep / thick"},
+        {"t": "example", "en": "The corridor **is 2 metres wide**.", "vi": "Hành lang rộng 2 mét.", "note": "tính từ đứng sau số đo, ngược với tiếng Việt"},
+        {"t": "p", "text": "Cũng có thể dùng danh từ chỉ kích thước với **have a … of** hoặc **with a … of**."},
+        {"t": "example", "en": "The hall **has a length of** 20 metres.", "vi": "Sảnh có chiều dài 20 mét."},
+        {"t": "table", "head": ["Tính từ", "Danh từ", "Nghĩa"], "rows": [["long", "length", "dài / chiều dài"], ["wide", "width", "rộng / chiều rộng"], ["high", "height", "cao / chiều cao"], ["deep", "depth", "sâu / chiều sâu"], ["thick", "thickness", "dày / chiều dày"]]},
+        {"t": "p", "text": "Khi cả cụm số đo đứng **trước danh từ**, nối bằng gạch ngang và để đơn vị ở **số ít**."},
+        {"t": "example", "en": "a **3-metre-high** wall = a wall that is 3 metres high", "vi": "bức tường cao 3 mét"}
+      ]},
+      {"heading": "Nói về vị trí", "body": [
+        {"t": "table", "head": ["Cụm từ", "Nghĩa", "Ví dụ"], "rows": [["adjacent to / next to", "liền kề, bên cạnh", "The store is **adjacent to** the kitchen."], ["opposite", "đối diện", "The lift is **opposite** the entrance."], ["between … and …", "ở giữa hai vật", "The lobby is **between** the café **and** the shop."], ["parallel to", "song song với", "The beam runs **parallel to** the wall."], ["at right angles to", "vuông góc với", "The corridor is **at right angles to** the hall."], ["above / below", "phía trên / phía dưới", "The plant room is **below** the car park."]]},
+        {"t": "p", "text": "Với hướng và cạnh: **on** the north side, **on** the left, **in** the north-east corner, **at** the end of the corridor."},
+        {"t": "example", "en": "The toilets are **at the end of** the corridor, **on the left**.", "vi": "Nhà vệ sinh ở cuối hành lang, bên trái."},
+        {"t": "tip", "text": "Khi tả một mặt bằng, chọn một điểm mốc (thường là lối vào chính) rồi mô tả các phòng khác theo điểm mốc đó."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Đừng đặt tính từ trước số đo theo trật tự tiếng Việt. Sai: *The wall is high 3 metres.* Đúng: The wall is **3 metres high**."},
+        {"t": "list", "items": ["**opposite** không đi với *to* khi nói vị trí trong tòa nhà: opposite **the lift**.", "Sau **be**, đơn vị theo số nhiều: 3 metres high. Trước danh từ, đơn vị số ít: a 3-metre-high wall.", "**between** dùng cho hai vật, **among** dùng khi ở giữa một nhóm nhiều vật."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The corridor on the second floor is ___.", "options": ["wide 2 metres", "2 metres wide", "2 metre wide", "2 metres width"], "answer": 1, "explain": "Sau **be**, số đo đứng trước tính từ: số + đơn vị + tính từ → **2 metres wide**. *width* là danh từ nên không đứng ở đây; đơn vị sau số 2 phải là số nhiều."},
+      {"type": "mcq", "q": "The meeting room is adjacent ___ the main entrance, so visitors can find it easily.", "options": ["with", "from", "at", "to"], "answer": 3, "explain": "Tính từ **adjacent** luôn đi với giới từ **to**: adjacent to something."},
+      {"type": "mcq", "q": "The partition meets the outside wall ___, so the corner is exactly 90 degrees.", "options": ["at right angles", "in right angles", "on right angles", "by right angles"], "answer": 0, "explain": "Cụm cố định là **at right angles** (vuông góc), không dùng *in*, *on* hay *by*."},
+      {"type": "mcq", "q": "The lift is ___ the two staircases: there is one staircase on each side of it.", "options": ["opposite", "above", "between", "among"], "answer": 2, "explain": "Mỗi bên thang máy có một cầu thang, tức là thang máy nằm giữa hai vật → **between**. *among* chỉ dùng cho nhóm từ ba vật trở lên."},
+      {"type": "fill", "q": "The outside wall is 300 millimetres ___ (thickness).", "answers": ["thick"], "explain": "Sau số đo trong mẫu **be + số + đơn vị** cần tính từ: thickness → **thick**."},
+      {"type": "fill", "q": "The living room has a ___ (long) of 6.5 metres.", "answers": ["length"], "explain": "Mẫu **have a + danh từ + of** cần danh từ: long → **length**."},
+      {"type": "fill", "q": "The access road runs parallel ___ the railway line, 20 metres away from it.", "answers": ["to", "with"], "explain": "Nói *song song với* dùng **parallel to**; **parallel with** cũng được chấp nhận nhưng ít gặp hơn trong bản vẽ."},
+      {"type": "error", "parts": ["The plan shows", "a 12-metres-long corridor", "between the reception area", "and the lecture hall."], "answer": 1, "fix": "a 12-metre-long corridor", "explain": "Khi cụm số đo đứng trước danh từ, đơn vị ở số ít: **12-metre-long**."},
+      {"type": "error", "parts": ["The main staircase", "is located", "in the north side", "of the building."], "answer": 2, "fix": "on the north side", "explain": "Với *side* dùng giới từ **on**: on the north side. Chỉ *corner* mới đi với *in*: in the north-east corner."},
+      {"type": "order", "words": ["angles", "the", "is", "to", "staircase", "right", "the", "at", "corridor"], "answers": ["The staircase is at right angles to the corridor.", "The corridor is at right angles to the staircase."], "explain": "Chủ ngữ + **is** + cụm cố định **at right angles to** + vật làm mốc."}
+    ]
+  },
+  "reading": {
+    "title": "Reading the drawings for a small library",
+    "text": "Before a building exists on the ground, it exists on paper. The drawings for Linden Street Library, a small two-storey building, show how a set of plans describes one building from several directions.\n\nThe first sheet is the site plan, drawn at a scale of 1:500. It shows the library in the north-west corner of a rectangular plot, parallel to Linden Street and 6 metres back from the pavement. A car park for twelve cars is located behind the building, and a row of trees separates it from the school next door.\n\nThe floor plans are drawn at 1:100, so one centimetre on the sheet represents one metre on the site. On the ground floor, the entrance hall is 5 metres wide and 8 metres long. The reading room is adjacent to it on the left, while the staircase is opposite the main door. A corridor 1.8 metres wide runs at right angles to the hall and leads to the offices. Upstairs, a light partition wall divides the children's area from a meeting room, so the layout can be changed later.\n\nPlans cannot show heights clearly, and for this the reader needs the elevations and sections. The south elevation shows a brick facade with tall windows. A cross-section through the staircase gives the height of each storey: 3.6 metres from floor to floor.\n\nLast March, an electrician noticed a problem. Her copy of the ground-floor plan showed a door where the builders were putting a window. The architect, Daniel Okoro, looked at the title block on her sheet and found the answer at once: she was using revision B, but revision C had been issued two weeks earlier. The door had been moved 3 metres to the east. Nothing had to be pulled down, but the team now checks the revision letter before anyone picks up a tool.",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How different drawings describe one building.", "How to become an architect.", "Why libraries need more car parks.", "Why paper drawings are no longer used."], "answer": 0, "tag": "gist", "explain": "Bài lần lượt nói mặt bằng tổng thể, mặt bằng tầng, mặt đứng, mặt cắt của cùng một thư viện; ý chính nằm ở câu *a set of plans describes one building from several directions*."},
+      {"type": "mcq", "q": "On the floor plan, a wall is 4 centimetres long. How long is the real wall?", "options": ["40 centimetres", "1 metre", "4 metres", "40 metres"], "answer": 2, "tag": "detail", "explain": "Đoạn 3: *one centimetre on the sheet represents one metre on the site*, nên 4 cm trên giấy ứng với 4 mét thật."},
+      {"type": "mcq", "q": "Where is the reading room?", "options": ["Opposite the main door.", "At the end of the corridor.", "On the upper floor.", "Next to the entrance hall."], "answer": 3, "tag": "detail", "explain": "Đoạn 3 viết về sảnh vào rồi nói tiếp: *The reading room is adjacent to it on the left*. Đối diện cửa chính là cầu thang, còn hành lang dẫn tới các phòng làm việc."},
+      {"type": "mcq", "q": "In the last paragraph, the word \"issued\" is closest in meaning to", "options": ["cancelled", "officially sent out", "copied by hand", "lost"], "answer": 1, "tag": "vocabulary", "explain": "*revision C had been issued two weeks earlier*: bản hiệu chỉnh C đã được phát hành, tức là gửi chính thức cho các bên. Nếu bị hủy hay thất lạc thì đội thi công đã không phải làm theo bản đó."},
+      {"type": "mcq", "q": "What can be understood about the electrician's old drawing?", "options": ["It was drawn at the wrong scale.", "It belonged to another project.", "It did not lead to any demolition work.", "It was newer than the builders' drawing."], "answer": 2, "tag": "inference", "explain": "Đoạn cuối: *Nothing had to be pulled down*, tức là không phải đập bỏ gì. Lỗi nằm ở bản hiệu chỉnh cũ, không phải ở tỷ lệ hay nhầm dự án."}
+    ]
+  }
+}

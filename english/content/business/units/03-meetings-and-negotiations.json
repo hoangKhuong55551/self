@@ -1,0 +1,77 @@
+{
+  "id": "business-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Meetings and Negotiations",
+  "title_vi": "Họp và đàm phán",
+  "summary": "Từ chương trình họp, biên bản đến đề nghị, nhượng bộ và thỏa thuận cuối cùng. Bài này học từ vựng của phòng họp và cách đề nghị, đồng ý, phản đối sao cho lịch sự mà vẫn rõ ràng.",
+  "words": [
+    {"w": "agenda", "pos": "n", "ipa": "/əˈdʒendə/", "vi": "chương trình họp", "ex": "There are only three items on the agenda today.", "ex_vi": "Hôm nay chương trình họp chỉ có ba mục."},
+    {"w": "minutes", "pos": "n", "ipa": "/ˈmɪnɪts/", "vi": "biên bản họp", "ex": "The secretary emailed the minutes to everyone after the meeting.", "ex_vi": "Thư ký đã gửi biên bản họp cho mọi người qua email sau cuộc họp."},
+    {"w": "chair", "pos": "v", "ipa": "/tʃeə/", "vi": "chủ trì (cuộc họp)", "ex": "Ms Oanh will chair the meeting because the director is away.", "ex_vi": "Chị Oanh sẽ chủ trì cuộc họp vì giám đốc đi vắng."},
+    {"w": "attend", "pos": "v", "ipa": "/əˈtend/", "vi": "tham dự", "ex": "Twelve people attended the weekly sales meeting.", "ex_vi": "Mười hai người đã tham dự cuộc họp kinh doanh hằng tuần."},
+    {"w": "any other business", "pos": "phr", "ipa": "/ˌeni ˌʌðə ˈbɪznəs/", "vi": "các vấn đề khác (mục cuối chương trình họp)", "ex": "Under any other business, Tam asked about the new parking rules.", "ex_vi": "Ở mục các vấn đề khác, Tâm hỏi về quy định gửi xe mới."},
+    {"w": "adjourn", "pos": "v", "ipa": "/əˈdʒɜːn/", "vi": "tạm dừng (cuộc họp, sẽ họp tiếp)", "ex": "They adjourned the meeting until two o'clock.", "ex_vi": "Họ tạm dừng cuộc họp đến hai giờ."},
+    {"w": "postpone", "pos": "v", "ipa": "/pəˈspəʊn/", "vi": "hoãn lại", "ex": "We had to postpone the talks because of the storm.", "ex_vi": "Chúng tôi phải hoãn cuộc đàm phán vì bão."},
+    {"w": "proposal", "pos": "n", "ipa": "/prəˈpəʊzl/", "vi": "đề xuất, bản đề xuất", "ex": "The client liked our proposal but asked for a lower price.", "ex_vi": "Khách hàng thích đề xuất của chúng tôi nhưng yêu cầu giá thấp hơn."},
+    {"w": "negotiate", "pos": "v", "ipa": "/nɪˈɡəʊʃieɪt/", "vi": "đàm phán, thương lượng", "ex": "It took two weeks to negotiate the contract with the supplier.", "ex_vi": "Phải mất hai tuần để đàm phán hợp đồng với nhà cung cấp."},
+    {"w": "compromise", "pos": "n", "ipa": "/ˈkɒmprəmaɪz/", "vi": "sự thỏa hiệp, giải pháp dung hòa", "ex": "Delivery in six weeks was a fair compromise for both sides.", "ex_vi": "Giao hàng trong sáu tuần là một giải pháp dung hòa hợp lý cho cả hai bên."},
+    {"w": "concession", "pos": "n", "ipa": "/kənˈseʃn/", "vi": "sự nhượng bộ", "ex": "The seller made a concession and paid for the transport.", "ex_vi": "Bên bán đã nhượng bộ và chịu chi phí vận chuyển."},
+    {"w": "counter-offer", "pos": "n", "ipa": "/ˈkaʊntər ˌɒfə/", "vi": "đề nghị đáp lại (hoàn giá)", "ex": "They refused our price and made a counter-offer the next day.", "ex_vi": "Họ từ chối mức giá của chúng tôi và đưa ra đề nghị đáp lại vào hôm sau."},
+    {"w": "deadlock", "pos": "n", "ipa": "/ˈdedlɒk/", "vi": "thế bế tắc", "ex": "The talks ended in deadlock because neither side would move on price.", "ex_vi": "Cuộc đàm phán rơi vào bế tắc vì không bên nào chịu nhượng về giá."},
+    {"w": "consensus", "pos": "n", "ipa": "/kənˈsensəs/", "vi": "sự đồng thuận", "ex": "After an hour there was a consensus that the plan was too risky.", "ex_vi": "Sau một tiếng, mọi người đồng thuận rằng kế hoạch quá rủi ro."},
+    {"w": "unanimous", "pos": "adj", "ipa": "/juːˈnænɪməs/", "vi": "nhất trí hoàn toàn (100%)", "ex": "The vote was unanimous: all nine members said yes.", "ex_vi": "Cuộc biểu quyết đạt nhất trí hoàn toàn: cả chín thành viên đều tán thành."},
+    {"w": "win-win", "pos": "adj", "ipa": "/ˌwɪn ˈwɪn/", "vi": "đôi bên cùng có lợi", "ex": "A longer contract at a lower price is a win-win solution.", "ex_vi": "Hợp đồng dài hơn với giá thấp hơn là giải pháp đôi bên cùng có lợi."},
+    {"w": "terms", "pos": "n", "ipa": "/tɜːmz/", "vi": "điều khoản, điều kiện (hợp đồng)", "ex": "Please read the payment terms before you sign.", "ex_vi": "Vui lòng đọc các điều khoản thanh toán trước khi ký."},
+    {"w": "reach an agreement", "pos": "phr", "ipa": "/ˌriːtʃ ən əˈɡriːmənt/", "vi": "đạt được thỏa thuận", "ex": "The two companies finally reached an agreement late on Friday.", "ex_vi": "Cuối cùng hai công ty đã đạt được thỏa thuận vào tối muộn thứ Sáu."}
+  ],
+  "focus": {
+    "title": "Diễn đạt lịch sự khi đề nghị, đồng ý, phản đối",
+    "summary": "Trong phòng họp, nói thẳng quá dễ bị coi là thô. Tiếng Anh làm mềm câu bằng could, would, I'm afraid, I see your point, but... mà nội dung vẫn rõ.",
+    "sections": [
+      {"heading": "Đề nghị và yêu cầu", "body": [
+        {"t": "table", "head": ["Mẫu", "Theo sau là", "Ví dụ"], "rows": [
+          ["Could you / Could we …?", "V nguyên mẫu", "**Could we look** at the budget first?"],
+          ["Would you mind …?", "V-ing", "**Would you mind repeating** the last figure?"],
+          ["Would you mind if …?", "S + V quá khứ", "**Would you mind if** we **started** early?"],
+          ["Would you be willing …?", "to V", "**Would you be willing to pay** in advance?"],
+          ["We would like …", "to V", "We **would like to suggest** a different date."]
+        ]},
+        {"t": "p", "text": "Khi đàm phán, đề nghị có điều kiện thường viết: **If + S + V quá khứ, S + could / would + V**. Thì quá khứ ở đây không chỉ thời gian mà làm câu mềm hơn, để ngỏ khả năng."},
+        {"t": "example", "en": "If you **signed** for two years, we **could reduce** the price.", "vi": "Nếu bên anh ký hai năm, chúng tôi có thể giảm giá."}
+      ]},
+      {"heading": "Đồng ý và phản đối", "body": [
+        {"t": "list", "items": ["Đồng ý hoàn toàn: **I completely agree. / That sounds reasonable. / That works for us.**", "Đồng ý một phần: **I agree up to a point, but … / I see your point, but …**", "Phản đối nhẹ: **I'm not sure that … / I'm afraid we can't … / That might be difficult.**"]},
+        {"t": "example", "en": "**I'm afraid** we **can't accept** these terms.", "vi": "Tôi e rằng chúng tôi không thể chấp nhận các điều khoản này."},
+        {"t": "tip", "text": "Phản đối xong nên đưa ngay một hướng khác: I'm afraid May is too early. **Could we say June?**"}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "**I'm afraid** + mệnh đề nghĩa là “tôi e rằng, rất tiếc”; **I'm afraid of** + danh từ / V-ing nghĩa là “tôi sợ”. Sai: *I'm afraid of we can't come.* Đúng: I'm afraid **we can't come**."},
+        {"t": "list", "items": ["Không nói *I am agree*. **agree** là động từ: I **agree**, I **don't agree**.", "Sau **could, would** là động từ nguyên mẫu không *to*: Could you **send**…?", "Trả lời câu *Would you mind…?* bằng **Not at all** nếu bạn sẵn lòng làm; *Yes, I would* nghĩa là bạn thấy phiền."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "___ we took a short break before the next item?", "options": ["Would you mind if", "Could", "Shall", "Let's"], "answer": 0, "explain": "Sau chỗ trống là mệnh đề có động từ quá khứ *we took* → **Would you mind if**. *Could* và *Shall* cần động từ nguyên mẫu; *Let's* không đi với chủ ngữ *we*."},
+      {"type": "mcq", "q": "\"Could you deliver by the first of May?\" \"I'm ___ we can't. Our factory is fully booked until June.\"", "options": ["regret", "disagree", "refuse", "afraid"], "answer": 3, "explain": "**I'm afraid + mệnh đề** là cách từ chối lịch sự. Ba từ còn lại là động từ, không đứng sau *I'm* ở dạng nguyên mẫu."},
+      {"type": "mcq", "q": "A colleague suggests an expensive plan. Which reply disagrees politely?", "options": ["That is a terrible idea.", "I see your point, but I'm not sure we can afford it.", "You are wrong about the money.", "I completely agree with you."], "answer": 1, "explain": "**I see your point, but I'm not sure…** ghi nhận ý kiến trước rồi mới phản đối nhẹ. *I completely agree* là đồng ý, hai câu còn lại quá thẳng và thô."},
+      {"type": "mcq", "q": "Would you be willing ___ the payment period to 45 days?", "options": ["extending", "extend", "to extend", "for extending"], "answer": 2, "explain": "Cấu trúc **be willing to + V** → **to extend**."},
+      {"type": "fill", "q": "Would you mind ___ (send) me the minutes by Friday?", "answers": ["sending"], "explain": "**Would you mind + V-ing** → **sending**."},
+      {"type": "fill", "q": "We would like ___ (propose) a compromise on the delivery date.", "answers": ["to propose"], "explain": "**would like + to V** → **to propose**."},
+      {"type": "fill", "q": "If you ordered 1,000 units, we ___ (can) offer you a five per cent discount.", "answers": ["could"], "explain": "Đề nghị có điều kiện: mệnh đề if ở quá khứ (*ordered*) nên mệnh đề chính dùng **could**."},
+      {"type": "error", "parts": ["Could you please", "to explain", "the second item", "on the agenda?"], "answer": 1, "fix": "explain", "explain": "Sau **Could you (please)** là động từ nguyên mẫu không *to* → **explain**."},
+      {"type": "error", "parts": ["We agree with", "most of your terms,", "but I'm afraid of", "we cannot accept the price."], "answer": 2, "fix": "but I'm afraid", "explain": "Theo sau là mệnh đề *we cannot accept…* nên dùng **I'm afraid**, bỏ *of*."},
+      {"type": "order", "words": ["item", "we", "to", "could", "next", "on", "the", "move"], "answers": ["Could we move on to the next item?", "We could move on to the next item."], "explain": "**Could we + V nguyên mẫu** để đề nghị lịch sự; **move on to** nghĩa là chuyển sang."}
+    ]
+  },
+  "reading": {
+    "title": "Four cents a box",
+    "text": "Bien Lang Seafood exports frozen prawns and needs about two million cardboard boxes a year. Last month its buyer, Mr Kien, met Ms Rosa Vidal from Boxwell Packaging to negotiate a new contract.\n\nThe first hour went well. They followed the agenda, and Ms Vidal presented her proposal: 34 cents a box, delivery in four weeks and payment within 30 days. Then they came to the price.\n\n\"I'm afraid 34 cents is above our budget,\" said Mr Kien. \"Could you do 30?\"\n\n\"I see your point,\" Ms Vidal replied, \"but at 30 we would lose money.\"\n\nNeither side moved. After twenty minutes of deadlock, Mr Kien suggested a short break, and they adjourned for coffee.\n\nDuring the break Ms Vidal asked a simple question. What was the biggest problem with his present supplier? It was not the price, he admitted. The boxes often arrived late, so Bien Lang rented extra space and kept two months of stock, just to be safe. This cost far more than four cents a box.\n\nWhen the meeting continued, Ms Vidal made a new offer. If Bien Lang signed for two years instead of one, Boxwell could deliver every week, straight to the factory, for 33 cents. Would that be acceptable? Mr Kien asked for one concession in return. He wanted 45 days to pay. She agreed.\n\nThey reached an agreement before lunch, and the minutes were only one page long. Mr Kien paid almost the full price, yet his company will save money because it no longer needs the extra storage. Boxwell has a customer for two years.\n\nBoth of them had prepared arguments about price. The solution came when they stopped arguing and talked about what each side really needed.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main lesson of the text?", "options": ["Long meetings produce better contracts.", "Buyers should never accept the first price.", "It is better to negotiate by email.", "Understanding what the other side needs can solve a deadlock."], "answer": 3, "tag": "gist", "explain": "Câu cuối nói giải pháp đến khi hai bên ngừng tranh cãi and talked about what each side really needed."},
+      {"type": "mcq", "q": "What was the main problem with Bien Lang's present supplier?", "options": ["Its boxes were too weak.", "Its prices were too high.", "Its deliveries were often late.", "Its factory was too small."], "answer": 2, "tag": "detail", "explain": "Đoạn kể về giờ nghỉ: It was not the price, he admitted. The boxes often arrived late."},
+      {"type": "mcq", "q": "What did Mr Kien ask for in return for a two-year contract?", "options": ["More time to pay.", "A price of 30 cents.", "Free storage space.", "Stronger boxes."], "answer": 0, "tag": "detail", "explain": "Bài viết: Mr Kien asked for one concession in return. He wanted 45 days to pay. Trước đó đề xuất là 30 ngày."},
+      {"type": "mcq", "q": "The word \"admitted\" is closest in meaning to", "options": ["refused to answer", "agreed that something was true", "asked politely", "repeated loudly"], "answer": 1, "tag": "vocabulary", "explain": "**admit** là thừa nhận điều gì là đúng, dù có thể không muốn nói ra: anh thừa nhận giá không phải vấn đề lớn nhất."},
+      {"type": "mcq", "q": "Why will Bien Lang probably save money with the new contract?", "options": ["It will use fewer boxes each year.", "It will pay four cents less for each box.", "It will stop renting extra storage space.", "It will sell its prawns at a higher price."], "answer": 2, "tag": "inference", "explain": "Hộp được giao hằng tuần nên công ty không phải trữ hàng: it no longer needs the extra storage. Giá chỉ giảm một cent so với đề xuất đầu."}
+    ]
+  }
+}

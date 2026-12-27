@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Life OS: a Django 5.2 (Python 3.13) personal-life web app for students (finance, tasks/habits, grades, library, social network, IT English/TOEIC). It uses server-rendered templates with Bootstrap 5 and Chart.js, and ships as a PWA. Production runs on Render (free plan, `render.yaml`, `build.sh`) with Neon Postgres; see `DEPLOY.md`. The UI text, comments, docstrings and commit messages are all in **Vietnamese**, so write new ones in Vietnamese too. Commits use the `feat: …` / `fix(social): …` style.
+Life OS: a Django 5.2 (Python 3.13) personal-life web app for students (finance, tasks/habits, grades, library, social network, professional English/TOEIC). It uses server-rendered templates with Bootstrap 5 and Chart.js, and ships as a PWA. Production runs on Render (free plan, `render.yaml`, `build.sh`) with Neon Postgres; see `DEPLOY.md`. The UI text, comments, docstrings and commit messages are all in **Vietnamese**, so write new ones in Vietnamese too. Commits use the `feat: …` / `fix(social): …` style.
 
 **Keep this file current:** with every change, check whether it makes anything here wrong or adds a command, app, cross-cutting pattern, environment rule or gotcha worth knowing. If so, update this file in the same commit. Skip details that are easy to read from the code.
 
@@ -19,7 +19,7 @@ python manage.py test core.test_ownership  # one module
 python manage.py test finance.tests.SomeTestCase.test_method   # one test
 ruff check .                               # lint: only E9 + pyflakes (F), line length 120
 python manage.py makemigrations --check --dry-run   # CI fails on missing migrations
-python english/validate.py                 # validate IT-English JSON content
+python english/validate.py                 # validate professional-English JSON content
 python toeic/validate.py                   # validate TOEIC JSON content
 python manage.py seed_data                 # dev sample user student / admin123
 ```
@@ -43,6 +43,7 @@ Cross-cutting patterns that span several files:
 - **Cron:** there is no worker. GitHub Actions (`cron.yml`) POSTs every hour from 7:00 to 23:00 Vietnam time to `/cron/<DJANGO_CRON_SECRET>/` (`core/views_deploy.cron_run`), which charges due subscriptions and sends push reminders. `SubscriptionCheckMiddleware` can also charge on request.
 - **Social privacy:** profile sections and posts each have a visibility level (`me` / `friends` / `public`), defined in `social/privacy.py`. Private-module data (money, notes, tasks) must never show up on social pages. `social/middleware.SocialGuardMiddleware` caps request body size and blocks writes from temporarily locked accounts. Rate limits are in `social/limits.py`.
 - **Content-as-data:** English and TOEIC lessons, vocabulary and questions are JSON files under `english/content/` and `toeic/content/`. The database stores only learner progress. Format rules (Vietnamese explanations, 0-based `answer`, `explain` must not mention option letters, never rename a published word `w`) are in each `content/README.md`.
+- **English courses (majors):** each folder `english/content/<id>/` with a `course.json` is one major; adding one needs no code. `order` sets the list position. `services.current_overview()` picks the most recently studied unfinished major for the flight path and the Today card.
 - **English review across sources:** `english/review.py` mixes ESP terms (`TermProgress`), TOEIC words (`WordProgress`) and user-added `CustomWord`s (quiz id `my:<pk>`) in one Leitner quiz and routes each answer back to its own module. `due_counts()` / `today_summary()` there feed the morning digest, the Today card and daily quests. Any English study calls `automation.events.english_studied()` (keyed per day), which drives the `english` habit source and the `english_study` rule trigger.
 - **Study sessions:** `toeic.js` `initCards` / `initQuiz` run flashcards and word review for ESP, TOEIC and mixed review alike. A stage with `data-focus` hides the app shell through CSS `:has`, so only set it when there is something to study. A word is graded on its first answer; wrong words are asked again without changing the grade. Leaving midway saves what was done (`saveOnLeave`). Every review POST answers with `toeic.services.review_response()`, which grants XP once per day.
 - **Flight path:** the lesson route on the English home page comes from `english/views._flight_path()` (5 stops per row, must match the `.fp-stops` grid in `main.css`).

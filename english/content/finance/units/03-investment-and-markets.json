@@ -1,0 +1,85 @@
+{
+  "id": "finance-03",
+  "order": 3,
+  "kind": "unit",
+  "title": "Investment and Markets",
+  "title_vi": "Đầu tư và thị trường",
+  "summary": "Cổ phiếu, trái phiếu, chỉ số và danh mục đầu tư: bài này học từ vựng để theo dõi tin tức chứng khoán và cách mô tả số liệu tăng, giảm, đi ngang như trong một bản tin thị trường.",
+  "words": [
+    {"w": "share", "pos": "n", "ipa": "/ʃeə/", "vi": "cổ phần, cổ phiếu", "ex": "She bought two hundred shares in a dairy company.", "ex_vi": "Cô ấy mua hai trăm cổ phiếu của một công ty sữa."},
+    {"w": "shareholder", "pos": "n", "ipa": "/ˈʃeəˌhəʊldə/", "vi": "cổ đông", "ex": "Every shareholder can vote at the annual meeting.", "ex_vi": "Mọi cổ đông đều có thể biểu quyết tại đại hội thường niên."},
+    {"w": "bond", "pos": "n", "ipa": "/bɒnd/", "vi": "trái phiếu", "ex": "The city issued a bond to pay for the new bridge.", "ex_vi": "Thành phố phát hành trái phiếu để lấy tiền xây cây cầu mới."},
+    {"w": "stock exchange", "pos": "n", "ipa": "/ˈstɒk ɪksˌtʃeɪndʒ/", "vi": "sở giao dịch chứng khoán", "ex": "The company hopes to join the stock exchange next spring.", "ex_vi": "Công ty hy vọng được niêm yết trên sở giao dịch chứng khoán vào mùa xuân tới."},
+    {"w": "portfolio", "pos": "n", "ipa": "/pɔːtˈfəʊliəʊ/", "vi": "danh mục đầu tư", "ex": "His portfolio contains gold, property and a few technology companies.", "ex_vi": "Danh mục đầu tư của anh ấy gồm vàng, bất động sản và vài công ty công nghệ."},
+    {"w": "dividend", "pos": "n", "ipa": "/ˈdɪvɪdend/", "vi": "cổ tức", "ex": "The bank paid a dividend of one thousand dong per share.", "ex_vi": "Ngân hàng trả cổ tức một nghìn đồng trên mỗi cổ phiếu."},
+    {"w": "yield", "pos": "n", "ipa": "/jiːld/", "vi": "lợi suất", "ex": "When the price of a bond falls, its yield goes up.", "ex_vi": "Khi giá trái phiếu giảm, lợi suất của nó tăng lên."},
+    {"w": "index", "pos": "n", "ipa": "/ˈɪndeks/", "vi": "chỉ số (chứng khoán)", "ex": "The index follows the prices of the hundred largest companies.", "ex_vi": "Chỉ số này theo dõi giá của một trăm công ty lớn nhất."},
+    {"w": "broker", "pos": "n", "ipa": "/ˈbrəʊkə/", "vi": "nhà môi giới (chứng khoán)", "ex": "My broker charges a small fee for each order.", "ex_vi": "Nhà môi giới của tôi thu một khoản phí nhỏ cho mỗi lệnh."},
+    {"w": "mutual fund", "pos": "n", "ipa": "/ˌmjuːtʃuəl ˈfʌnd/", "vi": "quỹ tương hỗ, quỹ mở", "ex": "A mutual fund collects money from many people and invests it for them.", "ex_vi": "Quỹ tương hỗ gom tiền của nhiều người rồi đầu tư thay họ."},
+    {"w": "volatility", "pos": "n", "ipa": "/ˌvɒləˈtɪləti/", "vi": "độ biến động, mức độ biến động", "ex": "New investors are often frightened by the volatility of the market.", "ex_vi": "Nhà đầu tư mới thường hoảng sợ trước mức độ biến động của thị trường."},
+    {"w": "diversify", "pos": "v", "ipa": "/daɪˈvɜːsɪfaɪ/", "vi": "đa dạng hoá", "ex": "Advisers tell their clients to diversify and not to depend on one company.", "ex_vi": "Các chuyên viên tư vấn khuyên khách hàng đa dạng hoá, đừng phụ thuộc vào một công ty."},
+    {"w": "bull market", "pos": "n", "ipa": "/ˈbʊl ˌmɑːkɪt/", "vi": "thị trường giá lên, thị trường bò", "ex": "Almost everyone feels clever in a bull market.", "ex_vi": "Trong thị trường giá lên, gần như ai cũng thấy mình giỏi."},
+    {"w": "bear market", "pos": "n", "ipa": "/ˈbeə ˌmɑːkɪt/", "vi": "thị trường giá xuống, thị trường gấu", "ex": "Many people sold in panic during the last bear market.", "ex_vi": "Nhiều người đã bán tháo trong đợt thị trường giá xuống vừa rồi."},
+    {"w": "capital gain", "pos": "n", "ipa": "/ˌkæpɪtl ˈɡeɪn/", "vi": "lãi vốn", "ex": "He sold the flat for more than he paid and made a capital gain.", "ex_vi": "Anh ấy bán căn hộ cao hơn giá mua và có được một khoản lãi vốn."},
+    {"w": "maturity", "pos": "n", "ipa": "/məˈtʃʊərəti/", "vi": "thời điểm đáo hạn", "ex": "If you keep the bond until maturity, you get all your money back.", "ex_vi": "Nếu giữ trái phiếu đến khi đáo hạn, bạn sẽ nhận lại toàn bộ tiền gốc."},
+    {"w": "market capitalisation", "pos": "n", "ipa": "/ˌmɑːkɪt ˌkæpɪtəlaɪˈzeɪʃn/", "vi": "vốn hoá thị trường", "ex": "The airline has a market capitalisation of nine trillion dong.", "ex_vi": "Hãng hàng không này có vốn hoá thị trường chín nghìn tỷ đồng."},
+    {"w": "fluctuate", "pos": "v", "ipa": "/ˈflʌktʃueɪt/", "vi": "dao động, lên xuống thất thường", "ex": "Oil prices fluctuate from week to week.", "ex_vi": "Giá dầu dao động từ tuần này sang tuần khác."}
+  ],
+  "focus": {
+    "title": "Mô tả xu hướng số liệu",
+    "summary": "Bản tin thị trường xoay quanh ba câu hỏi: tăng hay giảm, mạnh hay nhẹ, từ mức nào đến mức nào. Chỉ cần hai mẫu câu và vài giới từ là trả lời được cả ba.",
+    "sections": [
+      {"heading": "Hai mẫu câu cơ bản", "body": [
+        {"t": "formula", "text": "S + động từ xu hướng + trạng từ"},
+        {"t": "example", "en": "The index **rose sharply** in March.", "vi": "Chỉ số tăng mạnh trong tháng Ba."},
+        {"t": "formula", "text": "There was + a/an + tính từ + danh từ xu hướng + in + N"},
+        {"t": "example", "en": "There was **a sharp rise in** the index in March.", "vi": "Chỉ số có một đợt tăng mạnh trong tháng Ba."},
+        {"t": "table", "head": ["Xu hướng", "Động từ (V1 – V2 – V3)", "Danh từ"], "rows": [
+          ["tăng", "rise – rose – risen; increase; grow – grew – grown", "a rise, an increase, growth"],
+          ["giảm", "fall – fell – fallen; decrease; drop – dropped – dropped", "a fall, a decrease, a drop"],
+          ["đi ngang", "remain stable; stay the same", "stability"],
+          ["lên xuống thất thường", "fluctuate", "fluctuation"]
+        ]}
+      ]},
+      {"heading": "Mức độ thay đổi", "body": [
+        {"t": "p", "text": "**Trạng từ** đi sau động từ, **tính từ** đứng trước danh từ. Hãy học theo cặp để không lẫn."},
+        {"t": "table", "head": ["Mức độ", "Tính từ + danh từ", "Động từ + trạng từ"], "rows": [
+          ["rất mạnh", "a **dramatic** fall", "fall **dramatically**"],
+          ["mạnh, đột ngột", "a **sharp** increase", "increase **sharply**"],
+          ["đều đặn", "a **steady** rise", "rise **steadily**"],
+          ["từ từ", "a **gradual** drop", "drop **gradually**"],
+          ["nhẹ", "a **slight** increase", "increase **slightly**"]
+        ]}
+      ]},
+      {"heading": "Giới từ và lỗi hay gặp", "body": [
+        {"t": "list", "items": ["**from … to …**: mức đầu và mức cuối. The price rose **from** 40 **to** 50.", "**by**: khoảng chênh lệch, đi sau động từ. The price rose **by** 10.", "**of**: khoảng chênh lệch, đi sau danh từ. There was a rise **of** 10.", "**in**: đại lượng thay đổi, đi sau danh từ. There was a rise **in** the price."]},
+        {"t": "warn", "text": "**to** và **by** cho hai nghĩa khác hẳn nhau: *fell to 20%* là còn 20%, *fell by 20%* là mất đi 20%."},
+        {"t": "warn", "text": "**rise** không có tân ngữ, **raise** thì có. *Prices **rose**.* nhưng *The company **raised** its prices.*"},
+        {"t": "tip", "text": "Trong một bản báo cáo, hãy luân phiên hai mẫu câu (động từ + trạng từ, tính từ + danh từ) để khỏi lặp từ."}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "The share price was 40,000 dong on Monday and 44,000 dong on Friday, so it rose ___ 10%.", "options": ["to", "by", "from", "in"], "answer": 1, "explain": "10% là khoảng chênh lệch giữa hai mức giá → rose **by** 10%. *to* dùng cho mức cuối (44,000 đồng), *from* cho mức đầu."},
+      {"type": "mcq", "q": "Bond prices ___ sharply last week after the announcement.", "options": ["fell", "felt", "fallen", "have fallen"], "answer": 0, "explain": "*Last week* là thời điểm đã kết thúc trong quá khứ → quá khứ đơn của *fall* là **fell**. *felt* là quá khứ của *feel*; *have fallen* không đi với *last week*."},
+      {"type": "mcq", "q": "There was a ___ increase in the index on Thursday, from 1,000 to 1,002 points.", "options": ["slightly", "sharp", "slight", "dramatic"], "answer": 2, "explain": "Trước danh từ *increase* cần tính từ, và từ 1,000 lên 1,002 chỉ là tăng rất ít → **slight**. *slightly* là trạng từ; *sharp* và *dramatic* chỉ mức tăng mạnh."},
+      {"type": "mcq", "q": "The value of the fund increased ___, from 2 billion to 9 billion dong in a year.", "options": ["dramatic", "slightly", "slight", "dramatically"], "answer": 3, "explain": "Sau động từ *increased* cần trạng từ, và mức tăng gấp hơn bốn lần là rất lớn → **dramatically**."},
+      {"type": "fill", "q": "Last year, the price of gold ___ (rise) by 6%.", "answers": ["rose"], "explain": "*Last year* → quá khứ đơn. *Rise* là động từ bất quy tắc: rise – **rose** – risen."},
+      {"type": "fill", "q": "The index stood at 1,250 points on Monday. It then lost 70 points, so it fell ___ (to / by) 1,180 points.", "answers": ["to"], "explain": "1,250 trừ 70 còn 1,180, vậy 1,180 là mức cuối → fell **to** 1,180 points. Nếu nói về khoảng giảm thì là fell by 70 points."},
+      {"type": "fill", "q": "The number of small investors has grown ___ (steady) since 2020.", "answers": ["steadily"], "explain": "Bổ nghĩa cho động từ *has grown* nên cần trạng từ: steady → **steadily**."},
+      {"type": "error", "parts": ["The broker's revenue", "increased slight", "in the second quarter,", "from 50 to 51 billion dong."], "answer": 1, "fix": "increased slightly", "explain": "*Increased* ở đây là động từ nên phải đi với trạng từ → increased **slightly**."},
+      {"type": "error", "parts": ["There was", "a sharp fall", "of share prices", "after the news."], "answer": 2, "fix": "in share prices", "explain": "Sau danh từ *fall*, đại lượng thay đổi đi với **in** → a sharp fall **in** share prices. *of* dùng cho con số chênh lệch, ví dụ a fall of 5%."},
+      {"type": "order", "words": ["yields", "a", "was", "in", "sharp", "bond", "there", "rise"], "answers": ["There was a sharp rise in bond yields."], "explain": "Mẫu **There was a + tính từ + danh từ + in + đại lượng**: a sharp rise in bond yields."}
+    ]
+  },
+  "reading": {
+    "title": "Two investors, one difficult year",
+    "text": "The Morning Star 100 index, which follows the largest companies on the stock exchange, began last year at 1,000 points. It finished at 1,030, a rise of only 3 per cent. A quiet year? Not at all.\n\nIn the first quarter, prices climbed steadily. Company profits were good, foreign funds were buying, and by the end of March the index had reached 1,100. Newspapers wrote about a new bull market. In April and May the index fluctuated between 1,080 and 1,120, but few people were worried.\n\nThen, in June, the central bank unexpectedly raised interest rates. Bonds and bank deposits suddenly looked more attractive than shares, and investors began to sell. The index fell sharply, from 1,100 to 860 in five weeks, a drop of more than 20 per cent. That is the usual definition of a bear market. From August there was a gradual recovery, and most of the losses had disappeared by December.\n\nHow investors felt about all this depended on their portfolios. Mr Quang had put all his money into one property developer in March. Its share price dropped by 45 per cent in the summer. He could not sleep, so he sold everything in July, close to the lowest point. When prices recovered, he owned nothing.\n\nMs Thao had divided her money between a mutual fund, some government bonds and a few companies that pay regular dividends. Her portfolio also lost value in June, but only by 8 per cent. She did not sell. By the end of the year it was worth slightly more than in January, and she had received the dividends as well.\n\n\"I didn't know what would happen in June,\" she says. \"Nobody did. That is exactly why I diversify.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the main message of the text?", "options": ["The stock market rises every year.", "Property companies are always a bad investment.", "Interest rates have no effect on share prices.", "Spreading your money makes a difficult year easier to survive."], "answer": 3, "tag": "gist", "explain": "Bài so sánh Mr Quang dồn tiền vào một công ty và thua lỗ với Ms Thao chia tiền vào nhiều kênh và vẫn ổn, kết lại bằng câu That is exactly why I diversify."},
+      {"type": "mcq", "q": "What happened to the index in April and May?", "options": ["It rose steadily to 1,100.", "It moved up and down within a small range.", "It fell to its lowest point.", "It did not change at all."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: In April and May the index fluctuated between 1,080 and 1,120, tức là lên xuống trong một biên độ hẹp."},
+      {"type": "mcq", "q": "Why did investors start selling shares in June?", "options": ["Higher interest rates made other investments more attractive.", "Company profits had disappeared.", "The stock exchange closed for five weeks.", "Newspapers told them to sell."], "answer": 0, "tag": "detail", "explain": "Đoạn 3: ngân hàng trung ương tăng lãi suất nên Bonds and bank deposits suddenly looked more attractive than shares."},
+      {"type": "mcq", "q": "Which word in the text describes a slow improvement?", "options": ["sharply", "unexpectedly", "gradual", "lowest"], "answer": 2, "tag": "vocabulary", "explain": "Đoạn 3: From August there was a gradual recovery. *Gradual* nghĩa là từ từ, từng chút một."},
+      {"type": "mcq", "q": "What can we infer about Mr Quang?", "options": ["He made a capital gain on the property developer.", "He owned the same investments as Ms Thao.", "He bought more shares in August.", "He would probably have lost less if he had waited."], "answer": 3, "tag": "inference", "explain": "Ông bán close to the lowest point, rồi When prices recovered, he owned nothing. Vì giá sau đó đi lên nên nếu chờ, khoản lỗ có lẽ đã nhỏ hơn."}
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 import random
 from datetime import timedelta
 
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, Max, Q, Sum
 from django.utils import timezone
 
 from automation.events import english_studied
@@ -198,6 +198,17 @@ def course_overview(user, course, today=None):
         'started': any(u['started'] for u in units),
         'next': next((u for u in units if not u['done']), None),
     }
+
+
+def current_overview(user, overviews):
+    """Ngành đang học: ngành chưa xong có hoạt động gần nhất. None nếu chưa học ngành nào."""
+    last = {}
+    for model, field in ((TermProgress, 'learned_at'), (TermProgress, 'last_seen'), (UnitActivity, 'updated_at')):
+        rows = model.objects.filter(user=user, **{f'{field}__isnull': False}).order_by().values_list('course')
+        for course_id, stamp in rows.annotate(stamp=Max(field)):
+            last[course_id] = max(stamp, last.get(course_id, stamp))
+    studying = [o for o in overviews if o['course']['id'] in last and o['next']]
+    return max(studying, key=lambda o: last[o['course']['id']], default=None)
 
 
 def next_step(item):

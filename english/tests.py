@@ -10,7 +10,7 @@ from django.utils import timezone
 from core.models import XPEvent
 from toeic import services as toeic_services
 
-from . import content, services, validate
+from . import content, review, services, validate
 from .models import TermProgress, UnitActivity
 
 User = get_user_model()
@@ -51,12 +51,17 @@ class ContentTests(TestCase):
         self.assertEqual(course['word_count'], sum(len(u['words']) for u in course['units']))
 
     def test_word_ids_are_unique_and_every_word_can_be_quizzed(self):
-        words = [w for u in content.course('it')['units'] for w in u['words']]
+        words = [w for c in content.courses() for u in c['units'] for w in u['words']]
         self.assertEqual(len(content.word_index()), len(words))
         for word in words:
             self.assertLessEqual(len(word['id']), 120)
             self.assertIsNotNone(word['cloze'], word['id'])
             self.assertEqual(word['cloze']['before'] + word['cloze']['answer'] + word['cloze']['after'], word['ex'])
+
+
+    def test_courses_follow_order_with_it_first(self):
+        self.assertEqual([c['id'] for c in content.courses()],
+                         ['it', 'business', 'finance', 'medicine', 'engineering', 'construction', 'tourism', 'law'])
 
 
 class PageTests(Base):
@@ -69,7 +74,7 @@ class PageTests(Base):
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
     def test_every_unit_page_renders(self):
-        for unit in self.course['units']:
+        for unit in (u for c in content.courses() for u in c['units']):
             for name in ('unit', 'focus', 'reading'):
                 self.assertEqual(self.client.get(reverse(f'english:{name}', args=[unit['id']])).status_code, 200, unit['id'])
 
@@ -108,6 +113,17 @@ class PageTests(Base):
         self.assertEqual((context['focus']['url'], context['focus']['label']), (reverse('english:esp'), 'Học thêm'))
         self.assertEqual((context['rhythm']['streak'], context['rhythm']['today']), (2, 1))
 
+    def test_hub_and_today_follow_the_most_recently_studied_course(self):
+        law = content.course('law')['units'][0]
+        self.learn_all()
+        TermProgress.objects.filter(user=self.user).update(learned_at=timezone.now() - timedelta(days=1))
+        self.learn_all(law)
+        path = self.client.get(reverse('english:home')).context['path']
+        self.assertEqual(path['o']['course']['id'], 'law')
+        self.assertEqual(review.today_summary(self.user)['esp_next']['unit']['id'], law['id'])
+        services.save_activity(self.user, self.unit, 'focus', [])       # quay lại CNTT thì lộ trình cũng quay lại
+        self.assertEqual(self.client.get(reverse('english:home')).context['path']['o']['course']['id'], 'it')
+
     def test_hub_rhythm_only_counts_my_activity(self):
         other = User.objects.create_user('binh', password='password123')
         services.mark_learned(other, [self.unit['words'][0]['id']])
@@ -115,7 +131,7 @@ class PageTests(Base):
         self.assertEqual((rhythm['streak'], rhythm['week_total']), (0, 0))
 
     def test_unknown_course_or_unit_is_404(self):
-        self.assertEqual(self.client.get(reverse('english:course', args=['law'])).status_code, 404)
+        self.assertEqual(self.client.get(reverse('english:course', args=['khong-co'])).status_code, 404)
         self.assertEqual(self.client.get(reverse('english:unit', args=['it-99'])).status_code, 404)
 
     def test_pages_require_login(self):
@@ -206,7 +222,7 @@ class ActivityTests(Base):
         self.assertEqual(self.post_json(url, {'answers': 'abc'}).status_code, 400)
 
     def test_every_unit_key_grades_as_correct(self):
-        for unit in self.course['units']:
+        for unit in (u for c in content.courses() for u in c['units']):
             for kind in ('focus', 'reading'):
                 exercises = services.exercises_of(unit, kind)
                 _, results = services.save_activity(self.user, unit, kind, right_answers(exercises))

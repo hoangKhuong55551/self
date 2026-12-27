@@ -1,0 +1,78 @@
+{
+  "id": "business-01",
+  "order": 1,
+  "kind": "unit",
+  "title": "Company Structure",
+  "title_vi": "Cơ cấu công ty",
+  "summary": "Công ty mẹ, công ty con, chi nhánh, phòng ban: ai quản lý ai và ai báo cáo cho ai. Bài này học từ vựng về cơ cấu doanh nghiệp và cách chọn giữa hiện tại đơn và hiện tại tiếp diễn khi giới thiệu công ty.",
+  "words": [
+    {"w": "headquarters", "pos": "n", "ipa": "/ˌhedˈkwɔːtəz/", "vi": "trụ sở chính", "ex": "The company moved its headquarters from Hue to Da Nang.", "ex_vi": "Công ty đã chuyển trụ sở chính từ Huế vào Đà Nẵng."},
+    {"w": "branch", "pos": "n", "ipa": "/brɑːntʃ/", "vi": "chi nhánh", "ex": "You can return the goods to any branch in the city.", "ex_vi": "Bạn có thể trả hàng tại bất kỳ chi nhánh nào trong thành phố."},
+    {"w": "parent company", "pos": "n", "ipa": "/ˈpeərənt ˌkʌmpəni/", "vi": "công ty mẹ", "ex": "The parent company approves the budget of each smaller firm it owns.", "ex_vi": "Công ty mẹ phê duyệt ngân sách của từng công ty nhỏ mà nó sở hữu."},
+    {"w": "subsidiary", "pos": "n", "ipa": "/səbˈsɪdiəri/", "vi": "công ty con", "ex": "The group has a subsidiary in Thailand that makes car parts.", "ex_vi": "Tập đoàn có một công ty con ở Thái Lan chuyên sản xuất phụ tùng ô tô."},
+    {"w": "department", "pos": "n", "ipa": "/dɪˈpɑːtmənt/", "vi": "phòng ban", "ex": "The accounts department pays all the suppliers at the end of the month.", "ex_vi": "Phòng kế toán thanh toán cho mọi nhà cung cấp vào cuối tháng."},
+    {"w": "board of directors", "pos": "n", "ipa": "/ˌbɔːd əv dəˈrektəz/", "vi": "hội đồng quản trị", "ex": "The board of directors meets four times a year to discuss strategy.", "ex_vi": "Hội đồng quản trị họp bốn lần một năm để bàn về chiến lược."},
+    {"w": "chief executive officer", "pos": "n", "ipa": "/ˌtʃiːf ɪɡˌzekjətɪv ˈɒfɪsə/", "vi": "tổng giám đốc điều hành (CEO)", "ex": "The new chief executive officer wants to cut costs by ten per cent.", "ex_vi": "Tổng giám đốc điều hành mới muốn cắt giảm mười phần trăm chi phí."},
+    {"w": "shareholder", "pos": "n", "ipa": "/ˈʃeəhəʊldə/", "vi": "cổ đông", "ex": "Every shareholder receives a copy of the annual report.", "ex_vi": "Mỗi cổ đông đều nhận được một bản báo cáo thường niên."},
+    {"w": "hierarchy", "pos": "n", "ipa": "/ˈhaɪərɑːki/", "vi": "hệ thống cấp bậc", "ex": "In a company with a flat hierarchy, staff can talk directly to the director.", "ex_vi": "Ở công ty có hệ thống cấp bậc phẳng, nhân viên có thể trao đổi trực tiếp với giám đốc."},
+    {"w": "organisation chart", "pos": "n", "ipa": "/ˌɔːɡənaɪˈzeɪʃn tʃɑːt/", "vi": "sơ đồ tổ chức", "ex": "New employees get an organisation chart on their first day.", "ex_vi": "Nhân viên mới được phát sơ đồ tổ chức ngay ngày đầu tiên."},
+    {"w": "workforce", "pos": "n", "ipa": "/ˈwɜːkfɔːs/", "vi": "lực lượng lao động, toàn bộ nhân viên", "ex": "More than half of the workforce is under thirty.", "ex_vi": "Hơn một nửa lực lượng lao động dưới ba mươi tuổi."},
+    {"w": "turnover", "pos": "n", "ipa": "/ˈtɜːnəʊvə/", "vi": "doanh thu", "ex": "The firm has an annual turnover of about fifty billion dong.", "ex_vi": "Công ty có doanh thu hằng năm khoảng năm mươi tỷ đồng."},
+    {"w": "start-up", "pos": "n", "ipa": "/ˈstɑːt ʌp/", "vi": "công ty khởi nghiệp", "ex": "She left the bank to join a small start-up with six employees.", "ex_vi": "Cô ấy rời ngân hàng để vào làm ở một công ty khởi nghiệp nhỏ có sáu nhân viên."},
+    {"w": "limited company", "pos": "n", "ipa": "/ˌlɪmɪtɪd ˈkʌmpəni/", "vi": "công ty trách nhiệm hữu hạn", "ex": "The two brothers turned their family shop into a limited company.", "ex_vi": "Hai anh em đã chuyển cửa hàng gia đình thành công ty trách nhiệm hữu hạn."},
+    {"w": "franchise", "pos": "n", "ipa": "/ˈfræntʃaɪz/", "vi": "nhượng quyền thương mại; cửa hàng nhượng quyền", "ex": "He runs a bakery franchise and pays the brand owner a monthly fee.", "ex_vi": "Anh ấy điều hành một cửa hàng bánh nhượng quyền và trả phí hằng tháng cho chủ thương hiệu."},
+    {"w": "merger", "pos": "n", "ipa": "/ˈmɜːdʒə/", "vi": "vụ sáp nhập, sự hợp nhất", "ex": "After the merger, the two banks used one name and one logo.", "ex_vi": "Sau vụ sáp nhập, hai ngân hàng dùng chung một tên và một logo."},
+    {"w": "report to", "pos": "phr", "ipa": "/rɪˈpɔːt tu/", "vi": "báo cáo cho, chịu sự quản lý trực tiếp của", "ex": "All the shop managers report to the regional director.", "ex_vi": "Tất cả các cửa hàng trưởng đều báo cáo cho giám đốc khu vực."},
+    {"w": "expand", "pos": "v", "ipa": "/ɪkˈspænd/", "vi": "mở rộng (quy mô, thị trường)", "ex": "The company plans to expand into Laos and Cambodia next year.", "ex_vi": "Công ty dự định mở rộng sang Lào và Campuchia trong năm tới."}
+  ],
+  "focus": {
+    "title": "Hiện tại đơn và hiện tại tiếp diễn khi nói về công ty",
+    "summary": "Hiện tại đơn nói về những gì ổn định: công ty làm gì, ai quản lý ai. Hiện tại tiếp diễn nói về những gì đang diễn ra hoặc đang thay đổi: đang tuyển người, đang mở chi nhánh.",
+    "sections": [
+      {"heading": "Hiện tại đơn: sự thật và việc thường xuyên", "body": [
+        {"t": "formula", "text": "S + V(s/es)   |   S + do / does + not + V"},
+        {"t": "p", "text": "Dùng hiện tại đơn để giới thiệu những điều **đúng lâu dài** về công ty: lĩnh vực hoạt động, quy mô, cơ cấu, nhiệm vụ của từng người, lịch làm việc lặp lại."},
+        {"t": "example", "en": "Lam Khe Textiles **makes** school uniforms and **employs** 300 people.", "vi": "Dệt may Lam Khê sản xuất đồng phục học sinh và có 300 nhân viên."},
+        {"t": "example", "en": "The sales manager **reports** to the commercial director.", "vi": "Trưởng phòng kinh doanh báo cáo cho giám đốc thương mại."},
+        {"t": "tip", "text": "Dấu hiệu thường gặp: **usually, always, every week, twice a year, on Mondays**."}
+      ]},
+      {"heading": "Hiện tại tiếp diễn: việc đang diễn ra, đang thay đổi", "body": [
+        {"t": "formula", "text": "S + am / is / are + V-ing"},
+        {"t": "p", "text": "Dùng hiện tại tiếp diễn cho dự án **tạm thời**, việc **đang làm trong giai đoạn này** (không nhất thiết đúng lúc nói) và **xu hướng đang thay đổi**."},
+        {"t": "table", "head": ["Ý muốn nói", "Hiện tại đơn", "Hiện tại tiếp diễn"], "rows": [
+          ["Công việc", "She **manages** the Hanoi branch. (chức vụ của cô ấy)", "She **is managing** the Hanoi branch this month. (làm thay tạm thời)"],
+          ["Hoạt động", "We **sell** furniture. (ngành nghề)", "We **are selling** our old office. (việc đang làm)"],
+          ["Tình hình", "The firm **has** ten shops. (hiện trạng)", "The firm **is expanding** quickly. (đang thay đổi)"]
+        ]},
+        {"t": "tip", "text": "Dấu hiệu thường gặp: **at the moment, currently, this month, these days, now**."}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Các động từ chỉ trạng thái như **own, belong to, need, know, want, consist of** không dùng ở dạng tiếp diễn. Sai: *The group is owning five hotels.* Đúng: The group **owns** five hotels."},
+        {"t": "list", "items": ["Chủ ngữ số ít cần **-s/-es**: The director **signs** the contracts.", "Phủ định dùng **doesn't + V nguyên mẫu**: The branch **doesn't make** decisions about prices.", "Đừng bỏ quên **be** ở thì tiếp diễn. Sai: *We opening a new shop.* Đúng: We **are opening** a new shop."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "As the organisation chart shows, Ms Hoa ___ to the commercial director.", "options": ["report", "is reporting", "reports", "reporting"], "answer": 2, "explain": "Quan hệ cấp trên, cấp dưới trong sơ đồ tổ chức là điều ổn định → hiện tại đơn, chủ ngữ số ít nên dùng **reports**."},
+      {"type": "mcq", "q": "We ___ a new branch in Da Nang at the moment, so the whole team is very busy.", "options": ["open", "opens", "opening", "are opening"], "answer": 3, "explain": "**at the moment** cho biết việc đang diễn ra → **are opening**. *opening* đứng một mình thì thiếu động từ be."},
+      {"type": "mcq", "q": "The parent company ___ 60 per cent of the shares in Nam Phong Foods.", "options": ["owns", "is owning", "own", "are owning"], "answer": 0, "explain": "**own** là động từ chỉ trạng thái, không dùng tiếp diễn. Chủ ngữ số ít *The parent company* → **owns**."},
+      {"type": "mcq", "q": "Mr Phuc usually ___ the sales figures on Monday, but this week he ___ them on Wednesday.", "options": ["is checking / checks", "checks / is checking", "check / is checking", "checks / check"], "answer": 1, "explain": "**usually** chỉ thói quen → *checks*; **but this week** chỉ sự thay đổi tạm thời → *is checking*."},
+      {"type": "fill", "q": "The chief executive officer ___ (visit) every branch twice a year.", "answers": ["visits"], "explain": "**twice a year** chỉ việc lặp lại đều đặn → hiện tại đơn, chủ ngữ số ít → **visits**."},
+      {"type": "fill", "q": "Orders are growing fast, so Mr Long ___ (look) for a bigger warehouse this month.", "answers": ["is looking"], "explain": "Việc đang làm trong giai đoạn này (**this month**) → **is looking**."},
+      {"type": "fill", "q": "Our subsidiary in Hue ___ (not / make) furniture; it only sells it.", "answers": ["doesn't make", "does not make"], "explain": "Nói về hoạt động ổn định của công ty con → phủ định hiện tại đơn, chủ ngữ số ít: **doesn't make**."},
+      {"type": "error", "parts": ["The workforce in our Hanoi office", "is growing quickly,", "and we are needing", "more desks and computers."], "answer": 2, "fix": "and we need", "explain": "**need** là động từ chỉ trạng thái nên dùng hiện tại đơn: **we need**. *is growing* đúng vì diễn tả sự thay đổi đang diễn ra."},
+      {"type": "error", "parts": ["The chairman", "don't manage", "the daily work", "of each department."], "answer": 1, "fix": "doesn't manage", "explain": "*The chairman* là số ít nên trợ động từ phủ định là **doesn't**."},
+      {"type": "order", "words": ["recruiting", "currently", "staff", "we", "new", "are"], "answers": ["We are currently recruiting new staff.", "Currently we are recruiting new staff.", "We are recruiting new staff currently.", "We currently are recruiting new staff."], "explain": "**currently** đi với hiện tại tiếp diễn; vị trí tự nhiên nhất là giữa *are* và *recruiting*."}
+    ]
+  },
+  "reading": {
+    "title": "From one café to a group",
+    "text": "Suoi May Coffee started twelve years ago as a single café in Da Lat. Today it is a group with 540 employees, and its organisation chart fills a whole page.\n\nAt the top is the parent company, Suoi May Holdings. Its headquarters are in Ho Chi Minh City, where the finance, marketing and human resources departments work. The board of directors has seven members. They meet every three months, decide the long-term strategy and choose the chief executive officer, Ms Diep Tran. She runs the business from day to day, and four directors report to her.\n\nThe group owns two subsidiaries. The first one buys coffee from farmers in the Central Highlands and roasts it. The second one manages the 38 cafés. Each café has a manager, who hires staff and orders supplies but does not set the prices. That decision belongs to headquarters.\n\nThis simple structure is changing, however. The group is currently testing a franchise model in three northern cities. Local business owners use the Suoi May name and recipes, and in return they pay a monthly fee and a small part of their turnover. The model allows the company to expand without spending much of its own money, but quality is harder to control. For this reason, two trainers are travelling from one franchise to another this autumn to check the coffee and the service.\n\nMs Tran is also trying to keep the hierarchy short. There are only three levels between a waiter and her office, and she answers questions from staff online every Friday afternoon. \"When a company grows, people at the top stop hearing bad news,\" she says. \"I want to hear it first.\"",
+    "questions": [
+      {"type": "mcq", "q": "What is the text mainly about?", "options": ["How to make better coffee at home.", "Why a coffee company is closing its cafés.", "The life of a coffee farmer in the Central Highlands.", "How a coffee group is organised and how it is changing."], "answer": 3, "tag": "gist", "explain": "Bài giới thiệu công ty mẹ, hai công ty con, các cấp quản lý, rồi nói cơ cấu này đang thay đổi với mô hình nhượng quyền."},
+      {"type": "mcq", "q": "What does the board of directors do?", "options": ["It chooses the chief executive officer.", "It hires the staff of each café.", "It answers questions from staff online.", "It roasts and sells the coffee."], "answer": 0, "tag": "detail", "explain": "Đoạn 2: They meet every three months, decide the long-term strategy and choose the chief executive officer. Việc tuyển nhân viên do quản lý từng quán làm."},
+      {"type": "mcq", "q": "What can a café manager NOT do?", "options": ["Hire new staff.", "Order supplies.", "Change the prices.", "Work for the second subsidiary."], "answer": 2, "tag": "detail", "explain": "Đoạn 3: a manager, who hires staff and orders supplies but does not set the prices."},
+      {"type": "mcq", "q": "Why are two trainers travelling this autumn?", "options": ["To find new coffee farmers.", "To check quality at the franchises.", "To collect the monthly fees.", "To choose places for new headquarters."], "answer": 1, "tag": "detail", "explain": "Đoạn 4: quality is harder to control, nên hai người đào tạo đi tới các cửa hàng nhượng quyền to check the coffee and the service."},
+      {"type": "mcq", "q": "What does Ms Tran's comment in the last paragraph suggest?", "options": ["She does not trust her four directors.", "She plans to leave the company soon.", "She wants staff to tell her about problems directly.", "She thinks the company has no problems."], "answer": 2, "tag": "inference", "explain": "Cô giữ hệ thống cấp bậc ngắn, trả lời nhân viên mỗi thứ Sáu và nói về tin xấu: I want to hear it first. Từ đó suy ra cô muốn nghe trực tiếp các vấn đề từ nhân viên."}
+    ]
+  }
+}

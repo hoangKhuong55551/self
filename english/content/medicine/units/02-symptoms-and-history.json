@@ -1,0 +1,79 @@
+{
+  "id": "medicine-02",
+  "order": 2,
+  "kind": "unit",
+  "title": "Symptoms and Medical History",
+  "title_vi": "Triệu chứng và tiền sử bệnh",
+  "summary": "Trước khi khám, bác sĩ và điều dưỡng phải hỏi bệnh thật kỹ. Bài này học tên các triệu chứng thường gặp và cách hỏi bằng hiện tại hoàn thành, hiện tại hoàn thành tiếp diễn và quá khứ đơn.",
+  "words": [
+    {"w": "symptom", "pos": "n", "ipa": "/ˈsɪmptəm/", "vi": "triệu chứng", "ex": "The first symptom was a dull pain in his back.", "ex_vi": "Triệu chứng đầu tiên là cơn đau âm ỉ ở lưng."},
+    {"w": "medical history", "pos": "n", "ipa": "/ˈmedɪkl ˌhɪstri/", "vi": "tiền sử bệnh", "ex": "The nurse asked about my medical history before the operation.", "ex_vi": "Điều dưỡng hỏi về tiền sử bệnh của tôi trước ca mổ."},
+    {"w": "family history", "pos": "n", "ipa": "/ˈfæməli ˌhɪstri/", "vi": "tiền sử gia đình", "ex": "She has a family history of heart disease.", "ex_vi": "Gia đình cô ấy có tiền sử bệnh tim."},
+    {"w": "onset", "pos": "n", "ipa": "/ˈɒnset/", "vi": "sự khởi phát (của bệnh, triệu chứng)", "ex": "The onset of the pain was sudden.", "ex_vi": "Cơn đau khởi phát đột ngột."},
+    {"w": "fever", "pos": "n", "ipa": "/ˈfiːvə/", "vi": "sốt", "ex": "The child has had a fever since last night.", "ex_vi": "Đứa bé bị sốt từ tối qua."},
+    {"w": "cough", "pos": "n", "ipa": "/kɒf/", "vi": "ho, cơn ho", "ex": "He has a dry cough that gets worse at night.", "ex_vi": "Anh ấy bị ho khan, về đêm càng nặng hơn."},
+    {"w": "sore throat", "pos": "n", "ipa": "/ˌsɔː ˈθrəʊt/", "vi": "đau họng, viêm họng", "ex": "With this sore throat, I can hardly swallow.", "ex_vi": "Bị đau họng thế này, tôi hầu như không nuốt được."},
+    {"w": "shortness of breath", "pos": "n", "ipa": "/ˌʃɔːtnəs əv ˈbreθ/", "vi": "khó thở, hụt hơi", "ex": "Sudden shortness of breath always needs urgent attention.", "ex_vi": "Khó thở đột ngột luôn cần được xử trí khẩn cấp."},
+    {"w": "nausea", "pos": "n", "ipa": "/ˈnɔːziə/", "vi": "buồn nôn", "ex": "Some patients feel nausea after an operation.", "ex_vi": "Một số người bệnh thấy buồn nôn sau khi mổ."},
+    {"w": "vomit", "pos": "v", "ipa": "/ˈvɒmɪt/", "vi": "nôn", "ex": "The boy vomited twice on the way to hospital.", "ex_vi": "Cậu bé nôn hai lần trên đường đến bệnh viện."},
+    {"w": "dizzy", "pos": "adj", "ipa": "/ˈdɪzi/", "vi": "chóng mặt", "ex": "I feel dizzy when I stand up too quickly.", "ex_vi": "Tôi thấy chóng mặt khi đứng dậy quá nhanh."},
+    {"w": "faint", "pos": "v", "ipa": "/feɪnt/", "vi": "ngất", "ex": "A student fainted during the long ceremony in the sun.", "ex_vi": "Một học sinh bị ngất trong buổi lễ kéo dài dưới nắng."},
+    {"w": "rash", "pos": "n", "ipa": "/ræʃ/", "vi": "phát ban, mẩn đỏ", "ex": "A red rash appeared on both of her arms.", "ex_vi": "Cả hai cánh tay cô ấy nổi mẩn đỏ."},
+    {"w": "swollen", "pos": "adj", "ipa": "/ˈswəʊlən/", "vi": "sưng", "ex": "His ankle was so swollen that he couldn't wear a shoe.", "ex_vi": "Mắt cá chân anh ấy sưng đến mức không đi giày được."},
+    {"w": "appetite", "pos": "n", "ipa": "/ˈæpɪtaɪt/", "vi": "cảm giác thèm ăn, sự ngon miệng", "ex": "She has lost her appetite and eats only a little soup.", "ex_vi": "Bà ấy chán ăn, chỉ ăn được chút xúp."},
+    {"w": "allergy", "pos": "n", "ipa": "/ˈælədʒi/", "vi": "dị ứng", "ex": "Please tell us about any allergy before you take this medicine.", "ex_vi": "Vui lòng cho chúng tôi biết nếu bạn bị dị ứng trước khi dùng thuốc này."},
+    {"w": "chronic", "pos": "adj", "ipa": "/ˈkrɒnɪk/", "vi": "mạn tính", "ex": "Asthma is a chronic disease that many people control well.", "ex_vi": "Hen là bệnh mạn tính mà nhiều người kiểm soát tốt."},
+    {"w": "medication", "pos": "n", "ipa": "/ˌmedɪˈkeɪʃn/", "vi": "thuốc (đang dùng để điều trị)", "ex": "Bring a list of all your medication to the appointment.", "ex_vi": "Hãy mang theo danh sách tất cả các thuốc bạn đang dùng khi đến khám."}
+  ],
+  "focus": {
+    "title": "Hỏi bệnh: hiện tại hoàn thành và quá khứ đơn",
+    "summary": "Triệu chứng còn kéo dài đến bây giờ thì hỏi bằng hiện tại hoàn thành (tiếp diễn); việc đã xảy ra vào một thời điểm xác định thì hỏi bằng quá khứ đơn.",
+    "sections": [
+      {"heading": "Triệu chứng kéo dài đến hiện tại", "body": [
+        {"t": "formula", "text": "How long + have / has + S + V3?   ·   How long + have / has + S + been + V-ing?"},
+        {"t": "p", "text": "Khi người bệnh **vẫn còn** triệu chứng, dùng hiện tại hoàn thành. Với động từ chỉ trạng thái như *have* (bị), *be*, *know*, thường dùng dạng đơn. Với hành động hoặc cảm giác diễn ra liên tục như *cough, feel, take*, thường dùng dạng tiếp diễn."},
+        {"t": "example", "en": "How long **have** you **had** this rash?", "vi": "Bạn bị phát ban này bao lâu rồi?"},
+        {"t": "example", "en": "She **has been feeling** dizzy for three days.", "vi": "Cô ấy thấy chóng mặt ba ngày nay."},
+        {"t": "table", "head": ["Từ", "Đi với", "Ví dụ"], "rows": [
+          ["for", "khoảng thời gian", "for two weeks, for a few hours"],
+          ["since", "mốc bắt đầu", "since Monday, since I came home"]
+        ]},
+        {"t": "tip", "text": "Đếm **số lần** đến nay thì dùng dạng đơn, không dùng tiếp diễn: He **has vomited three times** since breakfast."}
+      ]},
+      {"heading": "Thời điểm và sự việc đã qua", "body": [
+        {"t": "formula", "text": "When / What time + did + S + V?"},
+        {"t": "p", "text": "Hỏi lúc khởi phát, hoặc nói về việc đã kết thúc với mốc như *yesterday, last week, in 2020, two days ago*, dùng **quá khứ đơn**."},
+        {"t": "example", "en": "When **did** the pain **start**? – It **started** two days ago.", "vi": "Cơn đau bắt đầu khi nào? – Hai ngày trước."},
+        {"t": "p", "text": "Khi hỏi về tiền sử mà chưa nói thời điểm, dùng **Have you ever...?**. Nếu câu trả lời là có, chuyển sang quá khứ đơn để hỏi chi tiết."},
+        {"t": "example", "en": "**Have** you ever **had** an operation? – Yes. – When **was** that?", "vi": "Bạn đã từng mổ chưa? – Rồi. – Lần đó là khi nào?"}
+      ]},
+      {"heading": "Lỗi hay gặp", "body": [
+        {"t": "warn", "text": "Đừng dùng hiện tại đơn để hỏi đã bị bao lâu. Sai: *How long do you have this cough?* Đúng: How long **have you had** this cough?"},
+        {"t": "list", "items": ["Có mốc thời gian đã qua → không dùng hiện tại hoàn thành: *I **saw** a doctor yesterday*, không phải *I have seen a doctor yesterday*.", "Sau *have / has* là V3: have **broken**, has **taken**, have **been**.", "*Since* + mốc, *for* + khoảng: **since** Friday, **for** three days."]}
+      ]}
+    ],
+    "exercises": [
+      {"type": "mcq", "q": "I can hear that you are still coughing. How long ___ this cough?", "options": ["do you have", "are you having", "have you had", "have you having"], "answer": 2, "explain": "Triệu chứng bắt đầu trong quá khứ và vẫn còn → hiện tại hoàn thành: **have you had**. Tiếng Anh không dùng thì hiện tại để hỏi đã bị bao lâu."},
+      {"type": "mcq", "q": "When ___ the rash first ___?", "options": ["did / appear", "has / appeared", "did / appeared", "was / appear"], "answer": 0, "explain": "*When ... first* hỏi thời điểm khởi phát trong quá khứ → **did + S + V nguyên mẫu**. Đã có *did* thì động từ không thêm -ed."},
+      {"type": "mcq", "q": "She has been feeling dizzy ___ yesterday morning.", "options": ["for", "during", "in", "since"], "answer": 3, "explain": "*Yesterday morning* là mốc bắt đầu → **since**. *for* chỉ đi với khoảng thời gian như *two days*."},
+      {"type": "mcq", "q": "My father ___ a heart attack in 2019, but he is well now.", "options": ["has had", "had", "has been having", "have had"], "answer": 1, "explain": "Có mốc đã qua **in 2019** → quá khứ đơn: **had**. Hiện tại hoàn thành không đi với mốc thời gian đã kết thúc."},
+      {"type": "fill", "q": "The patient ___ (vomit) three times since midnight.", "answers": ["has vomited", "'s vomited"], "explain": "Đếm số lần tính từ một mốc đến nay → hiện tại hoàn thành dạng đơn: **has vomited**."},
+      {"type": "fill", "q": "He ___ (faint) at work two days ago.", "answers": ["fainted"], "explain": "*Two days ago* là thời điểm đã qua → quá khứ đơn: **fainted**."},
+      {"type": "fill", "q": "Have you ever ___ (break) a bone in your foot?", "answers": ["broken"], "explain": "Sau **have you ever** là V3; break – broke – **broken**."},
+      {"type": "error", "parts": ["The girl", "has had a fever", "for Monday night,", "and she is still very hot."], "answer": 2, "fix": "since Monday night,", "explain": "*Monday night* là mốc bắt đầu, không phải khoảng thời gian → since Monday night."},
+      {"type": "error", "parts": ["I have seen", "another doctor", "last week,", "but the pain is still there."], "answer": 0, "fix": "I saw", "explain": "Có mốc đã qua **last week** nên phải dùng quá khứ đơn: I saw."},
+      {"type": "order", "words": ["been", "how", "this", "you", "feeling", "long", "like", "have"], "answers": ["How long have you been feeling like this?"], "explain": "Câu hỏi hoàn thành tiếp diễn: **How long + have + S + been + V-ing**, sau đó là *like this*."}
+    ]
+  },
+  "reading": {
+    "title": "Ten minutes of good questions",
+    "text": "Mrs Oanh is fifty-eight and runs a small flower shop. This morning she is sitting in Dr Bách's clinic because she has been feeling tired and dizzy. \"It's probably just my age,\" she says. Dr Bách smiles, opens a new page and starts with an easy question: \"What has been worrying you most?\"\n\nMrs Oanh explains that the dizziness is worst when she gets out of bed. It started about three weeks ago. Since then she has nearly fallen twice, although she has never fainted. She has not had a fever, and her appetite is normal.\n\nDr Bách does not interrupt. When Mrs Oanh has finished, the questions become more exact. How long does each attack last? Does anything make it better? Has she noticed any shortness of breath? Then the doctor asks about the past. Mrs Oanh had an operation on her knee in 2015 and has had high blood pressure for six years. Her mother had the same problem.\n\n\"Have you started any new medication recently?\" asks Dr Bách.\n\nMrs Oanh thinks for a moment. A month ago she visited another clinic, and the doctor there changed her blood pressure tablets. She did not mention it earlier because she did not think it was important. Dr Bách writes the information down and underlines it.\n\nThe doctor does not give an answer yet. First he wants to measure her blood pressure while she is lying down and again when she stands up, and he plans some blood tests. He also asks her to bring all her medicines next time, even the vitamins, and not to stop taking anything before they have talked again. The conversation has lasted only ten minutes, but it has already shown him where to look first.",
+    "questions": [
+      {"type": "mcq", "q": "What is the main point of the text?", "options": ["Older people should not work in shops.", "Dizziness is always caused by age.", "Blood tests are better than conversation.", "Careful questions help a doctor find useful information."], "answer": 3, "tag": "gist", "explain": "Cả bài theo dõi các câu hỏi của bác sĩ và kết lại: it has already shown him where to look first."},
+      {"type": "mcq", "q": "When is Mrs Oanh's dizziness worst?", "options": ["When she is working in the shop.", "When she gets out of bed.", "When she has a fever.", "When she eats too much."], "answer": 1, "tag": "detail", "explain": "Đoạn 2: the dizziness is worst when she gets out of bed."},
+      {"type": "mcq", "q": "What happened a month ago?", "options": ["Another doctor changed her tablets.", "She had an operation on her knee.", "She fainted at home.", "She first learned that she had high blood pressure."], "answer": 0, "tag": "detail", "explain": "Đoạn 5: A month ago she visited another clinic, and the doctor there changed her blood pressure tablets. Mổ đầu gối là năm 2015, còn cao huyết áp đã sáu năm."},
+      {"type": "mcq", "q": "Why does Dr Bách probably underline the last piece of information?", "options": ["He cannot read his own writing.", "He wants to call her mother.", "He thinks the new tablets may be connected with the dizziness.", "He is sure that she needs another operation."], "answer": 2, "tag": "inference", "explain": "Thuốc được đổi một tháng trước, còn chóng mặt bắt đầu khoảng ba tuần trước. Bác sĩ gạch chân vì thấy hai việc có thể liên quan, dù chưa kết luận."},
+      {"type": "mcq", "q": "What does Dr Bách ask Mrs Oanh to do?", "options": ["To stop taking her tablets at once.", "To bring all her medicines next time.", "To take more vitamins.", "To stay in bed for three weeks."], "answer": 1, "tag": "detail", "explain": "Đoạn cuối: He also asks her to bring all her medicines next time. Bác sĩ còn dặn không tự ngừng thuốc trước khi trao đổi lại."}
+    ]
+  }
+}
