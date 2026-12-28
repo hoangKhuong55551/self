@@ -509,7 +509,8 @@ class MixedTestTests(Base):
         done = self.post_json(r.url, {'answers': answers, 'seconds': 7000})
         attempt = PracticeAttempt.objects.get(user=self.user, kind='test')
         self.assertEqual((attempt.score, attempt.ref, len(attempt.detail['refs'])), (990, test_id, len(content.test_groups(exam))))
-        self.assertEqual(self.client.get(done.json()['url']).status_code, 200)
+        self.assertNotContains(self.client.get(done.json()['url']), 'tq-dawn')
+        self.assertContains(self.client.get(done.json()['url'] + '?done=1'), 'tq-dawn')
         self.assertEqual(QuestionProgress.objects.filter(user=self.user).count(), 200)
 
     def test_mixed_test_prefers_unseen_questions(self):
