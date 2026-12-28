@@ -3770,3 +3770,90 @@ details.card:not([open]) > summary { border-bottom: 0; }
   --bg-surface-elevated: #232c5e; --bg-inset: #121838; --track: #2d376f; --field-panel: #161d44;
   --glass-border: rgba(195, 205, 247, 0.12); --text-muted: #b6c0e2; --text-dim: #9ba7d0;
 }
+
+/* ══════════════ Sống động: hạt trôi, bầu trời tương tác, thẻ và icon có phản ứng ══════════════ */
+/* Nhãn dán nhân vật luôn đứng yên; chuyển động nằm ở cảnh và giao diện xung quanh */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient i { position: absolute; top: 0; opacity: 0; background: color-mix(in srgb, var(--field) 70%, #fff); }
+.ambient i:nth-child(3n + 1) { background: var(--pastel-pink); }
+.ambient i:nth-child(3n + 2) { background: #ffe39c; }
+[data-bs-theme="dark"] .ambient i { background: rgba(var(--accent-light-rgb), 0.35); }
+.ambient i:nth-child(1) { left: 3%; width: 14px; height: 14px; animation-duration: 26s; animation-delay: -4s; }
+.ambient i:nth-child(2) { left: 11%; width: 9px; height: 9px; animation-duration: 34s; animation-delay: -20s; }
+.ambient i:nth-child(3) { left: 19%; width: 18px; height: 18px; animation-duration: 30s; animation-delay: -11s; }
+.ambient i:nth-child(4) { left: 27%; width: 8px; height: 8px; animation-duration: 22s; animation-delay: -2s; }
+.ambient i:nth-child(5) { left: 34%; width: 13px; height: 13px; animation-duration: 38s; animation-delay: -27s; }
+.ambient i:nth-child(6) { left: 42%; width: 20px; height: 20px; animation-duration: 32s; animation-delay: -16s; }
+.ambient i:nth-child(7) { left: 50%; width: 10px; height: 10px; animation-duration: 25s; animation-delay: -8s; }
+.ambient i:nth-child(8) { left: 57%; width: 15px; height: 15px; animation-duration: 36s; animation-delay: -30s; }
+.ambient i:nth-child(9) { left: 64%; width: 9px; height: 9px; animation-duration: 28s; animation-delay: -13s; }
+.ambient i:nth-child(10) { left: 71%; width: 17px; height: 17px; animation-duration: 33s; animation-delay: -22s; }
+.ambient i:nth-child(11) { left: 78%; width: 11px; height: 11px; animation-duration: 24s; animation-delay: -6s; }
+.ambient i:nth-child(12) { left: 85%; width: 19px; height: 19px; animation-duration: 37s; animation-delay: -25s; }
+.ambient i:nth-child(13) { left: 91%; width: 8px; height: 8px; animation-duration: 27s; animation-delay: -17s; }
+.ambient i:nth-child(14) { left: 97%; width: 14px; height: 14px; animation-duration: 31s; animation-delay: -9s; }
+.ambient i { border-radius: 50%; }
+[data-accent="hachiware"] .ambient i { border-radius: 0; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+[data-accent="usagi"] .ambient i { border-radius: 0; clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 80% 92%, 50% 71%, 20% 92%, 31% 57%, 2% 35%, 38% 35%); background: #ffd05a; }
+[data-accent="momonga"] .ambient i { border-radius: 0; clip-path: polygon(50% 92%, 8% 50%, 2% 30%, 12% 12%, 30% 8%, 50% 24%, 70% 8%, 88% 12%, 98% 30%, 92% 50%); background: #f7a8bf; }
+[data-accent="sakura"] .ambient i { border-radius: 90% 0 90% 0; background: #f2aad0; }
+[data-accent="night"] .ambient i { border-radius: 0; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); background: #f6e7ae; }
+.no-ambient .ambient, body:has([data-focus]) .ambient, body:has(.chat) .ambient { display: none; }
+
+.sky-balloon { position: absolute; width: 34px; left: 47%; bottom: 34%; display: none; }
+.sky-balloon--b { width: 24px; left: 57%; bottom: 52%; }
+.today-hero:not(.is-night) .sky-balloon { display: block; }
+.today-hero .sky-orb { translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px); }
+.today-hero .sky-cloud--back, .today-hero .sky-balloon { translate: calc(var(--px, 0) * 18px) calc(var(--py, 0) * 8px); }
+.today-hero .sky-cloud--mid { translate: calc(var(--px, 0) * 30px) 0; }
+.today-hero .sky-cloud--front { translate: calc(var(--px, 0) * 46px) 0; }
+.today-hero .sky-scene > * { transition: translate 0.5s var(--ease); }
+@media (max-width: 767.98px) { .sky-balloon--a { left: 8%; bottom: 14%; } .sky-balloon--b { left: 28%; bottom: 20%; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient i { animation: ambient-rise 30s linear infinite; }
+  [data-accent="sakura"] .ambient i { animation-name: ambient-fall; }
+  [data-accent="night"] .ambient i { animation-name: ambient-twinkle; }
+  .sky-balloon { animation: balloon-float 9s ease-in-out infinite alternate; }
+  .sky-balloon--b { animation-duration: 12s; animation-direction: alternate-reverse; }
+  .today-hero:not(.is-night) .sky-orb { animation: orb-glow 5s ease-in-out infinite; }
+
+  /* Thẻ nảy nhẹ vào chỗ khi mở trang; chỉ dịch và co, không ẩn nội dung */
+  html.fx-ready .content-container :is(.card, .kpi-card, .tq-stat) { animation: card-pop 0.65s var(--spring) backwards; }
+  html.fx-ready .content-container .row > :nth-child(2) > :is(.card, .kpi-card, .tq-stat) { animation-delay: 0.06s; }
+  html.fx-ready .content-container .row > :nth-child(3) > :is(.card, .kpi-card, .tq-stat) { animation-delay: 0.12s; }
+  html.fx-ready .content-container .row > :nth-child(n + 4) > :is(.card, .kpi-card, .tq-stat) { animation-delay: 0.18s; }
+  .page-friend h2, .page-friend h3, .today-hero h2 { animation: title-in 0.6s var(--spring) backwards; }
+
+  .xp-meter .progress-bar, .quest-tile:not(.is-done) .progress-bar { position: relative; overflow: hidden; }
+  .xp-meter .progress-bar::after, .quest-tile:not(.is-done) .progress-bar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%); transform: translateX(-100%); animation: sheen 4s ease-in-out infinite; }
+  .streak-flame.is-lit i { animation: flame 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  .streak-day.is-active i { animation: tick-pop 0.6s var(--spring-bouncy) backwards; }
+  .streak-day:nth-child(2) i { animation-delay: 0.07s; } .streak-day:nth-child(3) i { animation-delay: 0.14s; } .streak-day:nth-child(4) i { animation-delay: 0.21s; }
+  .streak-day:nth-child(5) i { animation-delay: 0.28s; } .streak-day:nth-child(6) i { animation-delay: 0.35s; } .streak-day:nth-child(7) i { animation-delay: 0.42s; }
+  .gift-card.is-ready:not(.is-finishing) .gift-box { animation-iteration-count: infinite; }
+  .bottom-nav .active > i { animation: icon-hop 0.6s var(--ease); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .kpi-card, .quest-tile { transition: transform 0.45s var(--spring), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease); }
+  .kpi-card:hover, .quest-tile:hover { transform: translateY(-4px); box-shadow: var(--glass-shadow-lg); }
+  .kpi-card:hover .kpi-icon-wrap, .quest-tile:hover .quest-icon, .card:hover > .card-header i.bi.me-2:first-child { animation: icon-wiggle 0.6s var(--ease); }
+  .sidebar-link:hover > i { animation: icon-hop 0.5s var(--ease); }
+  .icon-btn:hover > i { animation: icon-wiggle 0.5s var(--ease); }
+  .today-row { transition: background-color 0.2s var(--ease), padding-left 0.35s var(--spring); }
+  .today-row:hover { padding-left: 1.4rem; background: var(--bg-surface-hover); }
+}
+@keyframes ambient-rise { 0% { transform: translate(0, 105vh); opacity: 0; } 8% { opacity: 0.75; } 30% { transform: translate(22px, 75vh); } 60% { transform: translate(-18px, 38vh) rotate(90deg); } 90% { opacity: 0.75; } 100% { transform: translate(12px, -5vh) rotate(180deg); opacity: 0; } }
+@keyframes ambient-fall { 0% { transform: translate(0, -5vh); opacity: 0; } 8% { opacity: 0.8; } 35% { transform: translate(46px, 32vh) rotate(140deg); } 65% { transform: translate(-14px, 66vh) rotate(250deg); } 92% { opacity: 0.8; } 100% { transform: translate(50px, 105vh) rotate(400deg); opacity: 0; } }
+@keyframes ambient-twinkle { 0% { transform: translateY(100vh) scale(0.3); opacity: 0; } 12% { opacity: 0.9; } 25% { opacity: 0.2; transform: translateY(74vh) scale(0.8); } 45% { opacity: 0.9; } 60% { opacity: 0.25; transform: translateY(40vh) scale(0.6); } 80% { opacity: 0.9; } 100% { transform: translateY(0) scale(0.3); opacity: 0; } }
+@keyframes balloon-float { from { transform: translate(-10px, 8px) rotate(-3deg); } to { transform: translate(16px, -14px) rotate(4deg); } }
+@keyframes orb-glow { 50% { transform: scale(1.07); } }
+@keyframes card-pop { from { transform: translateY(16px) scale(0.975); } }
+@keyframes title-in { from { transform: translateX(-14px); opacity: 0.2; } }
+@keyframes sheen { 0%, 45% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+@keyframes flame { 0%, 100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.08, 1.16) rotate(3deg); } 60% { transform: scale(0.96, 1.04) rotate(-3deg); } }
+@keyframes tick-pop { from { transform: scale(0.3); } }
+@keyframes icon-wiggle { 25% { transform: rotate(-13deg) scale(1.1); } 60% { transform: rotate(10deg) scale(1.1); } }
+@keyframes icon-hop { 35% { transform: translateY(-5px) scale(1.12); } 70% { transform: translateY(1px); } }
+.page-friend:has(h3.mb-3) { margin-bottom: 1rem; }
+.page-friend h3.mb-3 { margin-bottom: 0 !important; }

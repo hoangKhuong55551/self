@@ -8,7 +8,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from core import room
+from core import friends, room
 from core.exports import export_json
 from core.models import DailyGift, UserProfile, XPEvent
 from core.restore import restore
@@ -86,6 +86,12 @@ class ThemeTest(TestCase):
         profile = UserProfile.objects.get(user=self.user)
         self.assertEqual((profile.theme, profile.dark_mode), ('night', False))
         self.assertContains(self.client.get(reverse('core:room')), 'data-user-theme="night" data-user-dark="0"')
+
+    def test_every_sticker_file_exists(self):
+        names = list(friends.EMPTY.values()) + [n for pool in friends.HERO.values() for n in pool]
+        for name in names:
+            self.assertTrue(finders.find(friends.path(name)), name)
+        self.assertTrue(finders.find(friends.empty_friend('bi-khong-co')))
 
     def test_every_theme_has_its_sticker(self):
         for theme in THEMES:

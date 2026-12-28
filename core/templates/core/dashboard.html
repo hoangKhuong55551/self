@@ -7,7 +7,7 @@
 <!-- Lời chào + tóm tắt một dòng -->
 <section class="today-hero mb-4 {% if greeting == 'Chào buổi tối' %}is-night{% elif greeting == 'Chào buổi trưa' %}is-noon{% elif greeting == 'Chào buổi chiều' %}is-afternoon{% else %}is-morning{% endif %}">
     {% include 'partials/sky_scene.html' %}
-    <img class="hero-friend" alt="" src="{% if greeting == 'Chào buổi tối' %}{% static 'stickers/chiikawa/12.webp' %}{% elif greeting == 'Chào buổi trưa' %}{% static 'stickers/ban/an.webp' %}{% elif greeting == 'Chào buổi chiều' %}{% static 'stickers/chiikawa/06.webp' %}{% else %}{% static 'stickers/ban/chao.webp' %}{% endif %}">
+    <img class="hero-friend" alt="" src="{% static hero_friend %}">
     <div class="min-w-0">
         <h2 class="fw-bold mb-1">{{ greeting }}, {{ user.first_name|default:user.username }}</h2>
         <p class="today-tagline mb-2">{{ tagline }}</p>
@@ -33,7 +33,7 @@
 <!-- Ngày đầu tiên: chưa có gì để gom -->
 <div class="card mb-4">
     <div class="card-body text-center py-5">
-        <img src="{% static 'stickers/ban/chao.webp' %}" alt="" width="112" height="112" class="mb-2">
+        <img src="{% static 'stickers/chiikawa/01.webp' %}" alt="" width="112" height="112" class="mb-2">
         <h5 class="fw-bold text-white">Trang này sẽ tự đầy lên khi bạn dùng app</h5>
         <p class="text-muted small mx-auto mb-4" style="max-width: 520px;">
             Mỗi sáng, Life OS gom việc tới hạn, lịch học, thói quen và hoá đơn sắp trừ vào đây, kèm 3 nhiệm vụ ngày. Bắt đầu bằng một trong các bước sau:
@@ -180,7 +180,7 @@
                 </div>
                 {% empty %}
                 <div class="list-group-item text-center py-4 text-muted small">
-                    {% if done_today %}<img src="{% static 'stickers/ban/gioi.webp' %}" alt="" width="88" height="88" class="d-block mx-auto mb-1" loading="lazy">Hôm nay xong hết việc rồi ({{ done_today }} việc). Nghỉ ngơi thôi!
+                    {% if done_today %}<img src="{% static 'stickers/chiikawa/04.webp' %}" alt="" width="88" height="88" class="d-block mx-auto mb-1" loading="lazy">Hôm nay xong hết việc rồi ({{ done_today }} việc). Nghỉ ngơi thôi!
                     {% elif timeline %}Các việc hôm nay đều đã có giờ, xem ở Lịch hôm nay.
                     {% else %}Không có việc nào tới hạn hôm nay. Gõ <kbd>Ctrl K</kbd> rồi <code>task: tên việc mai</code> để thêm nhanh.{% endif %}
                 </div>

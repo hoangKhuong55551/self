@@ -94,22 +94,22 @@ window.LifeFX = (function () {
     addEventListener('resize', resize);
   }
 
-  function confetti(x = innerWidth / 2, y = innerHeight / 3, count = 90) {
+  function confetti(x = innerWidth / 2, y = innerHeight / 3, count = 90, power = 1) {
     if (still()) return;
     ensureCanvas();
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 4 + Math.random() * 7;
+      const speed = (4 + Math.random() * 7) * power;
       particles.push({
         x, y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 5,
+        vy: Math.sin(angle) * speed - 5 * power,
         size: 5 + Math.random() * 5,
         rot: Math.random() * Math.PI,
         vr: (Math.random() - 0.5) * 0.3,
         color: COLORS[(Math.random() * COLORS.length) | 0],
         life: 0,
-        ttl: 70 + Math.random() * 40,
+        ttl: (70 + Math.random() * 40) * power,
         round: Math.random() < 0.3,
       });
     }
@@ -195,7 +195,7 @@ window.LifeFX = (function () {
     medal.append(icon);
     if (card.tier) medal.classList.add('mini-medal', 'tier-' + card.tier);
     // Nhãn dán của bạn đồng hành đứng cạnh thẻ (ảnh để nguyên)
-    const src = card.friend || document.getElementById('buddy')?.dataset.celebrate;
+    const src = card.friend || document.getElementById('buddy')?.dataset.celebrate.split(' ').sort(() => Math.random() - 0.5)[0];
     if (src) {
       const img = document.createElement('img');
       img.className = 'fx-levelup-friend';
@@ -372,6 +372,51 @@ window.LifeFX = (function () {
     });
   }
 
+  // ───────────── 10. Bầu trời trang Hôm nay: nghiêng theo con trỏ, chạm vào trời thì toé sao ─────────────
+  function initSky() {
+    const hero = document.querySelector('.today-hero');
+    if (!hero || still()) return;
+    let frame = 0;
+    hero.addEventListener('pointermove', e => {
+      if (frame || e.pointerType === 'touch') return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { hero.style.removeProperty('--px'); hero.style.removeProperty('--py'); });
+    hero.addEventListener('click', e => { if (!e.target.closest('a, button')) confetti(e.clientX, e.clientY, 26, 0.7); });
+  }
+
+  // ───────────── 11. Toé vài hạt màu khi bấm nút chính ─────────────
+  function initSparkle() {
+    document.addEventListener('click', e => {
+      const el = e.target.closest('.btn-primary, .quest-tile, .theme-tile, .room-item, .buddy-face');
+      if (!el || !e.clientX || document.querySelector('[data-focus]')) return; // đang học hoặc bấm bằng bàn phím
+      confetti(e.clientX, e.clientY, 9, 0.45);
+    });
+  }
+
+  // ───────────── 12. Hạt trôi sau nội dung: bật/tắt trong menu Giao diện, nhớ theo thiết bị ─────────────
+  function initAmbient() {
+    const toggle = document.getElementById('ambientToggle');
+    if (!toggle) return;
+    let on = true;
+    try { on = localStorage.getItem('lifeos-ambient') !== 'off'; } catch (e) {}
+    const render = () => {
+      document.documentElement.classList.toggle('no-ambient', !on);
+      toggle.setAttribute('aria-checked', String(on));
+    };
+    toggle.addEventListener('click', () => {
+      on = !on;
+      try { localStorage.setItem('lifeos-ambient', on ? '' : 'off'); } catch (e) {}
+      render();
+    });
+    render();
+  }
+
   // ───────────── 9. Biểu đồ: cột/điểm mọc lên lần lượt ─────────────
   // Đặt mặc định ngay (không chờ DOMContentLoaded) vì các trang tạo chart ở block extra_js.
   if (window.Chart && !still()) {
@@ -397,6 +442,7 @@ window.LifeFX = (function () {
     initEntrance();
     initCountUp();
     initProgressBars();
+    initSky();
     document.dispatchEvent(new Event('lifeos:page'));
   }
 
@@ -405,6 +451,8 @@ window.LifeFX = (function () {
     initXPWatcher();
     initRipple();
     initDoneForms();
+    initSparkle();
+    initAmbient();
   }));
 
   return { confetti, xpGain, levelUp, badge, gift, syncXP, floatText, countUp, initPage };

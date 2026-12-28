@@ -17,11 +17,15 @@
 
   // Bậc cao hơn được ưu tiên: đang mừng lên cấp thì "+15 XP" không chen vào
   const MOODS = {
-    tap: { rank: 1, face: 'hello', lines: ['Mình ở đây nè!', 'Hôm nay bạn thấy thế nào?', 'Uống nước chưa đó?', 'Từng chút một thôi nhé.', 'Có mình đi cùng bạn mà.'] },
+    tap: { rank: 1, face: 'any', lines: ['Mình ở đây nè!', 'Hôm nay bạn thấy thế nào?', 'Uống nước chưa đó?', 'Từng chút một thôi nhé.', 'Có mình đi cùng bạn mà.'] },
     morning: { rank: 1, face: 'hello', lines: ['Chào buổi sáng! Bắt đầu từ việc nhỏ nhất nhé.', 'Ngày mới rồi, cùng cố gắng nha!'] },
     day: { rank: 1, face: 'cheer', lines: ['Bạn quay lại rồi! Làm tiếp nhé.', 'Cố thêm chút nữa thôi!'] },
     night: { rank: 1, face: 'sleepy', lines: ['Tối rồi, nhớ ngủ sớm nhé.', 'Hôm nay bạn vất vả rồi.'] },
     study: { rank: 1, face: 'cheer', lines: ['Cùng cố gắng thêm một chút nhé!', 'Mỗi ngày vài từ là nhớ lâu lắm.', 'Học xong bài này rồi nghỉ nha!'] },
+    money: { rank: 1, face: 'cheer', lines: ['Ghi lại khoản nhỏ thôi cũng giúp nhiều đó.', 'Hôm nay ví mình thế nào rồi?'] },
+    work: { rank: 1, face: 'happy', lines: ['Chọn một việc dễ nhất làm trước nhé!', 'Mình làm cùng bạn nè.'] },
+    library: { rank: 1, face: 'rest', lines: ['Hôm nay đọc vài trang không?', 'Có gì hay kể mình nghe với!'] },
+    social: { rank: 1, face: 'hello', lines: ['Ghé thăm bạn bè chút nào!', 'Có ai đang chờ bạn đó.'] },
     rest: { rank: 1, face: 'rest', lines: ['Bạn có muốn nghỉ một chút không?', 'Ăn gì đó rồi làm tiếp nhé.'] },
     error: { rank: 2, face: 'sad', lines: ['Ơ, có gì đó chưa ổn. Thử lại nhé.', 'Không sao, mình làm lại nha.'] },
     xp: { rank: 2, face: 'happy', lines: ['Bạn làm tốt lắm!', 'Thêm một việc nữa xong rồi!', 'Giỏi quá đi!', 'Cứ thế này nhé!'] },
@@ -31,6 +35,8 @@
     streak: { rank: 3, face: 'cheer', lines: ['{n} ngày liên tiếp rồi, giỏi quá!', 'Chuỗi {n} ngày! Mai mình gặp lại nhé.'] },
     level: { rank: 4, face: 'celebrate', lines: ['Lên cấp rồi! Chúc mừng bạn!', 'Wow, cấp mới luôn!'] },
   };
+  // Lời chào khi ghé từng khu, mỗi khu một lần một ngày
+  const AREAS = { english: 'study', toeic: 'study', academic: 'study', finance: 'money', productivity: 'work', library: 'library', social: 'social' };
   const SHOW_MS = 5000, IDLE_MS = 15 * 60 * 1000;
 
   const store = {
@@ -46,8 +52,11 @@
 
   const restFace = () => (hour() >= 21 || hour() < 5 ? 'sleepy' : 'hello');
   const face = name => {
-    const src = root.dataset[name];
-    if (img.getAttribute('src') !== src) img.src = src;
+    // Mỗi tình huống có thể có nhiều ảnh: chọn ngẫu nhiên, tránh lặp ảnh đang hiện
+    const pool = (name === 'any' ? Object.values(root.dataset).join(' ') : root.dataset[name]).split(' ');
+    const now = img.getAttribute('src');
+    const fresh = pool.filter(src => src !== now);
+    img.src = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
   };
 
   function render() {
@@ -100,8 +109,10 @@
     if (done && once(local, 'lifeos-buddy-done', today(), 'allDone')
       || streak && once(local, 'lifeos-buddy-streak', today() + ':' + streak, 'streak', streak)) {
       window.LifeFX?.confetti(innerWidth / 2, innerHeight / 3, 120);
-    } else if (/^\/(english|toeic|academic)\//.test(location.pathname)) once(local, 'lifeos-buddy-study', today(), 'study');
-    else if (location.pathname === '/') once(local, 'lifeos-buddy-hello', today(), hour() < 11 ? 'morning' : hour() < 18 ? 'day' : 'night');
+    } else if (AREAS[location.pathname.split('/')[1]]) {
+      const mood = AREAS[location.pathname.split('/')[1]];
+      once(local, 'lifeos-buddy-' + mood, today(), mood);
+    } else if (location.pathname === '/') once(local, 'lifeos-buddy-hello', today(), hour() < 11 ? 'morning' : hour() < 18 ? 'day' : 'night');
   }
 
   document.getElementById('buddyFace').addEventListener('click', () => (state === 'mini' ? setState('') : say('tap')));

@@ -1,12 +1,12 @@
 {% comment %}
 Trạng thái trống dùng chung.
 Bản thường hiện nhãn dán, bản gọn hiện icon.
-Variables: icon (bootstrap icon class, chỉ dùng khi compact), title, text, cta_url, cta_label, cta_icon (tuỳ chọn)
+Variables: icon (bootstrap icon class; bản thường đổi thành nhãn dán theo core/friends.py), title, text, cta_url, cta_label, cta_icon (tuỳ chọn)
 compact=True: bản gọn cho thẻ nhỏ hoặc một dòng của danh sách
 {% endcomment %}
-{% load static %}<div class="empty-state{% if compact %} is-compact{% endif %}">
+{% load core_tags static %}<div class="empty-state{% if compact %} is-compact{% endif %}">
     {% if compact %}<div class="empty-state-icon"><i class="bi {{ icon|default:'bi-inbox' }}"></i></div>
-    {% else %}<img class="empty-state-friend" src="{% static 'stickers/chiikawa/08.webp' %}" alt="" width="112" height="112" loading="lazy">{% endif %}
+    {% else %}<img class="empty-state-friend" src="{% empty_friend icon as friend %}{% static friend %}" alt="" width="112" height="112" loading="lazy">{% endif %}
     <div class="empty-state-title">{{ title }}</div>
     {% if text %}<p class="empty-state-text">{{ text }}</p>{% endif %}
     {% if cta_url %}<a href="{{ cta_url }}" class="btn btn-primary btn-sm px-3"><i class="bi {{ cta_icon|default:'bi-plus-lg' }} me-1"></i>{{ cta_label }}</a>{% endif %}
