@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load core_tags %}
+{% load core_tags static %}
 
 {% block title %}Hôm nay | Life OS{% endblock %}
 
@@ -7,6 +7,7 @@
 <!-- Lời chào + tóm tắt một dòng -->
 <section class="today-hero mb-4 {% if greeting == 'Chào buổi tối' %}is-night{% elif greeting == 'Chào buổi trưa' %}is-noon{% elif greeting == 'Chào buổi chiều' %}is-afternoon{% else %}is-morning{% endif %}">
     {% include 'partials/sky_scene.html' %}
+    <img class="hero-friend" alt="" src="{% if greeting == 'Chào buổi tối' %}{% static 'stickers/chiikawa/12.webp' %}{% elif greeting == 'Chào buổi trưa' %}{% static 'stickers/ban/an.webp' %}{% elif greeting == 'Chào buổi chiều' %}{% static 'stickers/chiikawa/06.webp' %}{% else %}{% static 'stickers/ban/chao.webp' %}{% endif %}">
     <div class="min-w-0">
         <h2 class="fw-bold mb-1">{{ greeting }}, {{ user.first_name|default:user.username }}</h2>
         <p class="today-tagline mb-2">{{ tagline }}</p>
@@ -49,7 +50,7 @@
 
 {% if quests %}
 <!-- Nhiệm vụ hằng ngày -->
-<div class="card mb-4 quest-card">
+<div class="card mb-4 quest-card"{% if quests|length >= 3 and quests_done == quests|length %} data-quests-all-done{% endif %}>
     <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-1">
         <span><i class="bi bi-bullseye me-2 text-primary"></i>Nhiệm vụ hôm nay</span>
         <span class="small text-muted">

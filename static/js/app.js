@@ -93,10 +93,10 @@ document.addEventListener('DOMContentLoaded', function () {
       themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#08192a' : '#9fd7f9');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#08192a' : '#b9e3f8');
     if (window.Chart) {
       Chart.defaults.font.family = "'Be Vietnam Pro', system-ui, sans-serif";
-      Chart.defaults.color = theme === 'dark' ? '#afc6d9' : '#3b566e';
+      Chart.defaults.color = theme === 'dark' ? '#afc6d9' : '#4a657f';
       Chart.defaults.borderColor = theme === 'dark' ? 'rgba(159,215,249,0.1)' : 'rgba(11,60,96,0.09)';
       Object.values(Chart.instances || {}).forEach(function (c) { c.update(); });
     }
@@ -286,6 +286,7 @@ if (window.Chart) {
 // 8. Global Toast Notification Helper
 // ─────────────────────────────────────────────
 function showToast(message, type = 'success', duration = 4000) {
+  document.dispatchEvent(new CustomEvent('lifeos:toast', { detail: { message, type } })); // bạn đồng hành (companion.js) nghe
   let container = document.getElementById('toastContainer');
   if (!container) {
     container = document.createElement('div');

@@ -74,7 +74,7 @@ window.LifeFX = (function () {
   }
 
   // ───────────────────────── 3. Confetti ─────────────────────────
-  const COLORS = ['#9fd7f9', '#2f8fc9', '#ffffff', '#ffc83d', '#34d399', '#ff9db0'];
+  const COLORS = ['#b9e3f8', '#8ccbea', '#fff0c9', '#ffc83d', '#ddf2d5', '#f9dde5', '#e9e2f8'];
   let canvas, ctx, particles = [], running = false;
 
   function ensureCanvas() {
@@ -163,6 +163,7 @@ window.LifeFX = (function () {
 
   function xpGain(amount, at) {
     if (!amount) return;
+    document.dispatchEvent(new Event('lifeos:xp'));
     const pos = at || xpAnchor();
     floatText('+' + amount + ' XP', pos.x, pos.y, 'xp');
     const meter = document.getElementById('xpMeter');
@@ -174,6 +175,7 @@ window.LifeFX = (function () {
   }
 
   function levelUp(level) {
+    document.dispatchEvent(new Event('lifeos:level'));
     const banner = document.createElement('div');
     banner.className = 'fx-levelup';
     banner.setAttribute('role', 'status');
@@ -333,6 +335,7 @@ window.LifeFX = (function () {
     initEntrance();
     initCountUp();
     initProgressBars();
+    document.dispatchEvent(new Event('lifeos:page'));
   }
 
   document.addEventListener('DOMContentLoaded', () => whenShown(() => {

@@ -1,0 +1,14 @@
+{% load static %}
+{# Bạn đồng hành ở góc màn hình. Ảnh theo tình huống khai báo ở data-*; lời thoại và cách phản ứng nằm trong companion.js. #}
+<aside class="buddy" id="buddy" aria-label="Bạn đồng hành" hidden
+       data-hello="{% static 'stickers/ban/chao.webp' %}"
+       data-happy="{% static 'stickers/ban/gioi.webp' %}"
+       data-cheer="{% static 'stickers/ban/co-vu.webp' %}"
+       data-celebrate="{% static 'stickers/ban/tot-nghiep.webp' %}"
+       data-rest="{% static 'stickers/ban/an.webp' %}"
+       data-sleepy="{% static 'stickers/chiikawa/12.webp' %}"
+       data-sad="{% static 'stickers/ban/khoc.webp' %}">
+    <div class="buddy-bubble" id="buddyBubble" role="status"></div>
+    <button type="button" class="buddy-face" id="buddyFace" aria-label="Trò chuyện với bạn đồng hành"><img alt="" width="84" height="84"></button>
+    <button type="button" class="buddy-min" id="buddyMin" aria-label="Thu nhỏ bạn đồng hành" title="Thu nhỏ"><i class="bi bi-dash-lg"></i></button>
+</aside>
