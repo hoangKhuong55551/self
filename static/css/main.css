@@ -1,6 +1,6 @@
 /* ==========================================================================
    Life OS - Design System (v5.0, "Bầu trời")
-   Màu trời #9FD7F9 (--field) là mảng màu lớn: menu, khối lời chào, trang đăng nhập.
+   Màu trời #B9E3F8 (--field) là mảng màu lớn: menu, khối lời chào, trang đăng nhập.
    Trên mảng đó luôn dùng chữ xanh mực (--field-ink), không dùng chữ trắng (tương phản chỉ ~1.6:1).
    Màu nắng (--sun) chỉ dành cho XP và phần thưởng.
    Theme is driven by [data-bs-theme] on <html>; every color is a token below.
@@ -8,14 +8,16 @@
 
 :root {
   /* Accent (đổi được qua data-accent trên <html>) */
-  --field: #9fd7f9;                  /* mảng màu chủ đạo */
+  --field: #b9e3f8;                  /* mảng màu chủ đạo */
   --field-ink: #062238;              /* chữ trên mảng màu chủ đạo */
   --field-ink-soft: #1b4767;
   --accent-rgb: 11, 98, 153;         /* màu nhấn đậm: chữ trắng đọc được (≥ 6:1) */
   --accent-2-rgb: 47, 143, 201;
   --accent-3: #6fc0ef;
-  --accent-light: #9fd7f9;           /* chữ/icon nhấn trên nền tối */
-  --accent-light-rgb: 159, 215, 249;
+  --accent-light: #b9e3f8;           /* chữ/icon nhấn trên nền tối */
+  --accent-light-rgb: 185, 227, 248;
+  /* Màu phấn phụ: chỉ dùng cho nền nhỏ và trang trí, chữ trên đó luôn là --field-ink */
+  --pastel-cream: #fff0c9; --pastel-pink: #f9dde5; --pastel-mint: #ddf2d5; --pastel-lavender: #e9e2f8;
   --sun: #ffc83d;
   --sun-ink: #4a3200;
 }
@@ -86,7 +88,7 @@
 [data-bs-theme="light"] {
   color-scheme: light;
 
-  --bg-base: color-mix(in srgb, var(--field) 22%, #fff);
+  --bg-base: color-mix(in srgb, var(--field) 30%, #fff);
 
   --glass-bg: #ffffff;
   --glass-bg-strong: #ffffff;
@@ -105,9 +107,9 @@
   --border-subtle: rgba(11, 60, 96, 0.1);
   --border-focus: rgba(var(--accent-2-rgb), 0.4);
 
-  --text-main: #123049;
-  --text-strong: #062238;
-  --text-muted: #3b566e;
+  --text-main: #344f69;
+  --text-strong: #1f3a54;
+  --text-muted: #4a657f;
   --text-dim: #536d85;   /* ≥ 4.5:1 trên cả nền trắng lẫn nền trang */
 
   --scrollbar: rgba(11, 60, 96, 0.22);
@@ -141,7 +143,7 @@
   --gradient-danger: linear-gradient(#cb2450, #cb2450);
 
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Nunito', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
   --sidebar-width: 260px;
@@ -2668,7 +2670,7 @@ span.progress { display: flex; }
 @keyframes sky-drift { from { transform: translateX(-14px); } to { transform: translateX(22px); } }
 
 @media (max-width: 767.98px) {
-  .today-hero { min-height: 310px; padding: 1.35rem 1.25rem; justify-content: flex-start; }
+  .today-hero { min-height: 330px; padding: 1.35rem 1.25rem; justify-content: flex-start; }
   .sky-orb { right: 9%; top: auto; bottom: 58px; width: 56px; height: 56px; }
   .is-noon .sky-orb, .is-afternoon .sky-orb { top: auto; }
   .sky-cloud--back { display: none; }
@@ -3622,3 +3624,56 @@ details.card:not([open]) > summary { border-bottom: 0; }
 .challenge-friend:has(input:checked) { border-color: rgb(var(--accent-rgb)); background: rgba(var(--accent-rgb), 0.1); }
 .challenge-friend:focus-within { outline: 2px solid var(--border-focus); outline-offset: 1px; }
 .challenge-friend .avatar-badge { flex: none; }
+
+/* ─── Bầu trời sống động: quầng sáng, sao nhấp nháy, sao băng, đàn chim ─── */
+.sky-orb { box-shadow: 0 0 0 14px color-mix(in srgb, var(--orb) 24%, transparent), 0 0 60px 20px color-mix(in srgb, var(--orb) 38%, transparent); }
+.sky-birds { position: absolute; top: 20%; left: 0; width: 72px; fill: none; stroke: var(--field-ink-soft); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.sky-comet { position: absolute; top: 14%; left: 62%; width: 110px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, transparent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sky-stars circle { animation: sky-twinkle 4s ease-in-out infinite; }
+  .sky-stars circle:nth-child(3n) { animation-duration: 5.5s; animation-delay: -2s; }
+  .sky-stars circle:nth-child(3n + 1) { animation-duration: 7s; animation-delay: -4s; }
+  .today-hero:not(.is-night) .sky-birds { animation: sky-fly 48s linear 3s infinite; }
+  .is-night .sky-comet, [data-bs-theme="dark"] .app-layout-guest .sky-comet { animation: sky-comet 16s ease-in 4s infinite; }
+}
+@keyframes sky-twinkle { 50% { opacity: 0.25; } }
+@keyframes sky-fly { 0% { transform: translate(-90px, 24px); opacity: 0.55; } 45% { transform: translate(1400px, -20px); opacity: 0.55; } 46%, 100% { transform: translate(1400px, -20px); opacity: 0; } }
+@keyframes sky-comet { 0% { transform: rotate(-24deg) translateX(0); opacity: 0; } 1% { opacity: 1; } 6%, 100% { transform: rotate(-24deg) translateX(-320px); opacity: 0; } }
+
+/* Nhãn dán: ảnh để nguyên, chỉ đổ bóng nhẹ cho nổi khỏi nền */
+.hero-friend { position: absolute; right: 7%; bottom: 14px; height: 178px; max-width: 34%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(6, 34, 56, 0.18)); }
+.page-friend { display: flex; align-items: center; gap: 1rem; }
+.page-friend > img { flex: none; width: 76px; height: 76px; object-fit: contain; }
+.page-friend > img.is-photo { object-fit: cover; border-radius: var(--radius-lg); }
+@media (max-width: 767.98px) {
+  .hero-friend { right: 1rem; bottom: 8px; height: 92px; max-width: 46%; }
+  .page-friend > img { width: 60px; height: 60px; }
+}
+
+/* ─── Bạn đồng hành (partials/companion.html, companion.js) ─── */
+.buddy { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 1025; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.buddy[hidden], body:has([data-focus]) .buddy, body:has(.chat) .buddy, body:has(.modal.show) .buddy { display: none; }
+.buddy > button { pointer-events: auto; }
+.buddy-face { width: 84px; height: 84px; padding: 0; border: 0; background: none; border-radius: 28px; transition: transform 0.3s var(--spring-soft); }
+.buddy-face:active { transform: scale(0.94); }
+.buddy-face img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 5px 7px rgba(6, 34, 56, 0.22)); }
+.buddy-bubble { max-width: 230px; margin: 0 0.4rem 0.5rem 0; padding: 0.6rem 0.9rem; border-radius: 18px 18px 6px 18px; background: var(--menu-solid); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow-lg); color: var(--text-strong); font-size: 0.86rem; font-weight: 600; line-height: 1.4;
+  opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.9); transform-origin: 100% 100%; transition: opacity 0.2s var(--ease), transform 0.45s var(--spring), visibility 0.2s; }
+.buddy.is-talking .buddy-bubble { opacity: 1; visibility: visible; transform: none; }
+.buddy-min { position: absolute; right: -4px; bottom: 66px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 1px solid var(--glass-border); border-radius: 50%; background: var(--menu-solid); color: var(--text-muted); font-size: 0.8rem; opacity: 0; transition: opacity 0.15s var(--ease); }
+.buddy:hover .buddy-min, .buddy:focus-within .buddy-min { opacity: 1; }
+@media (hover: none) { .buddy-min { opacity: 0.85; } }
+.buddy.is-mini .buddy-min, .buddy.is-mini .buddy-bubble { display: none; }
+.buddy.is-mini .buddy-face { width: 44px; height: 44px; padding: 5px; border-radius: 50%; background: var(--menu-solid); box-shadow: var(--glass-shadow-lg); }
+@media (max-width: 991.98px) {
+  .buddy { right: 0.7rem; bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
+  .buddy-face { width: 62px; height: 62px; }
+  .buddy-min { bottom: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .buddy-face, .buddy-bubble { transition: none; } }
+@media print { .buddy { display: none; } }
+.buddy-switch { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 0.7rem; padding: 0.45rem 0.2rem; border: 0; border-top: 1px solid var(--border-subtle); background: none; color: var(--text-main); font-size: 0.84rem; }
+.buddy-switch-track { position: relative; width: 36px; height: 20px; border-radius: 99px; background: var(--track); transition: background-color 0.2s var(--ease); }
+.buddy-switch-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(6, 34, 56, 0.35); transition: transform 0.2s var(--ease); }
+.buddy-switch[aria-checked="true"] .buddy-switch-track { background: rgb(var(--accent-2-rgb)); }
+.buddy-switch[aria-checked="true"] .buddy-switch-track::after { transform: translateX(16px); }

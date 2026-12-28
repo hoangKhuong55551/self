@@ -1,12 +1,15 @@
 {% extends 'base.html' %}
-{% load core_tags %}
+{% load core_tags static %}
 
 {% block title %}Học tiếng Anh | Life OS{% endblock %}
 
 {% block content %}
-<div class="mb-3">
+<div class="mb-3 page-friend">
+    <img class="is-photo" alt="" src="{% static 'stickers/ban/doc-sach.webp' %}">
+    <div class="min-w-0">
     <h2 class="fw-bold mb-1">Học tiếng Anh</h2>
     <p class="text-muted mb-0 small">Hai hướng học song song: tiếng Anh theo chuyên ngành để đọc tài liệu và làm việc, TOEIC để lấy chứng chỉ.</p>
+    </div>
 </div>
 {% include 'english/partials/nav.html' %}
 

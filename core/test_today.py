@@ -28,6 +28,22 @@ class Base(TestCase):
                                    timezone.get_current_timezone())
 
 
+class CompanionTests(Base):
+    def test_all_done_marker_only_when_every_quest_is_done(self):
+        from automation.models import DailyQuest
+        quests = [DailyQuest.objects.create(user=self.user, date=self.today, code=c, title=c) for c in ('x1', 'x2', 'x3')]
+        r = self.client.get(self.url)
+        self.assertContains(r, 'id="buddy"')
+        self.assertContains(r, 'hero-friend')
+        self.assertNotContains(r, 'data-quests-all-done')
+        DailyQuest.objects.filter(pk__in=[q.pk for q in quests]).update(completed_at=timezone.now())
+        self.assertContains(self.client.get(self.url), 'data-quests-all-done')
+
+    def test_guest_has_no_companion(self):
+        self.client.logout()
+        self.assertNotContains(self.client.get(reverse('login')), 'id="buddy"')
+
+
 class TimelineTests(Base):
     def test_merges_events_and_timed_tasks_in_order(self):
         Event.objects.create(user=self.user, title='Cả ngày', date=self.today)
