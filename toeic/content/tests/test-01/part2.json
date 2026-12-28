@@ -3,16 +3,16 @@
   "groups": [
     {"questions": [{
       "q": "Where should I leave these visitor badges?",
-      "options": ["Yes, they left this morning.", "On the security desk, please.", "By the end of the day."],
+      "options": ["Yes, they left this morning.", "On the security desk, please.", "By the end of the day tomorrow."],
       "answer": 1,
-      "explain": "Câu hỏi: “Tôi nên để mấy cái thẻ khách này ở đâu?” – hỏi **Where** nên cần nơi chốn. Đáp đúng: “On the security desk, please.” (Anh/chị để trên bàn bảo vệ giúp nhé.)\n“Yes, they left this morning.” sai vì câu hỏi Wh- không trả lời bằng Yes/No, và “left” ở đây là quá khứ của **leave** với nghĩa “rời đi” – bẫy lặp từ. “By the end of the day.” trả lời cho When (hạn chót), không phải nơi chốn.",
+      "explain": "Câu hỏi: “Tôi nên để mấy cái thẻ khách này ở đâu?” – hỏi **Where** nên cần nơi chốn. Đáp đúng: “On the security desk, please.” (Anh/chị để trên bàn bảo vệ giúp nhé.)\n“Yes, they left this morning.” sai vì câu hỏi Wh- không trả lời bằng Yes/No, và “left” ở đây là quá khứ của **leave** với nghĩa “rời đi” – bẫy lặp từ. “By the end of the day tomorrow.” trả lời cho When (hạn chót), không phải nơi chốn.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Who's leading the orientation for the new hires?",
-      "options": ["Ms. Okafor from human resources.", "In the training room upstairs.", "Yes, it was very informative."],
+      "options": ["Ms. Okafor from human resources.", "In the big training room upstairs.", "Yes, it was very informative."],
       "answer": 0,
-      "explain": "Câu hỏi: “Ai sẽ phụ trách buổi định hướng cho nhân viên mới?” – hỏi **Who** nên cần tên người hoặc chức danh. Đáp đúng: “Ms. Okafor from human resources.” (Cô Okafor bên phòng nhân sự.)\n“In the training room upstairs.” là nơi chốn, trả lời cho Where – nghe rất liên quan tới “orientation” nhưng sai loại thông tin. “Yes, it was very informative.” dùng Yes cho câu hỏi Wh- và lại nói về một buổi đã diễn ra, trong khi câu hỏi nói về việc sắp tới.",
+      "explain": "Câu hỏi: “Ai sẽ phụ trách buổi định hướng cho nhân viên mới?” – hỏi **Who** nên cần tên người hoặc chức danh. Đáp đúng: “Ms. Okafor from human resources.” (Cô Okafor bên phòng nhân sự.)\n“In the big training room upstairs.” là nơi chốn, trả lời cho Where – nghe rất liên quan tới “orientation” nhưng sai loại thông tin. “Yes, it was very informative.” dùng Yes cho câu hỏi Wh- và lại nói về một buổi đã diễn ra, trong khi câu hỏi nói về việc sắp tới.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -24,9 +24,9 @@
     }]},
     {"questions": [{
       "q": "Did you get a chance to look over the budget proposal?",
-      "options": ["I'll propose a different date.", "It's at the top of my list for today.", "Yes, it's a good chance."],
+      "options": ["I'll propose a different date for the meeting.", "It's at the top of my list for today.", "Yes, it's a good chance."],
       "answer": 1,
-      "explain": "Câu hỏi: “Anh/chị đã có dịp xem qua bản đề xuất ngân sách chưa?” Đáp đúng là câu trả lời gián tiếp: “It's at the top of my list for today.” (Nó nằm đầu danh sách việc hôm nay của tôi.) – ngầm hiểu là chưa xem nhưng sẽ xem ngay.\n“I'll propose a different date.” lặp gốc từ **proposal** / **propose** nhưng nói chuyện đổi ngày. “Yes, it's a good chance.” lặp từ “chance” với nghĩa “cơ hội”, không nói gì đến việc đã xem tài liệu hay chưa.",
+      "explain": "Câu hỏi: “Anh/chị đã có dịp xem qua bản đề xuất ngân sách chưa?” Đáp đúng là câu trả lời gián tiếp: “It's at the top of my list for today.” (Nó nằm đầu danh sách việc hôm nay của tôi.) – ngầm hiểu là chưa xem nhưng sẽ xem ngay.\n“I'll propose a different date for the meeting.” lặp gốc từ **proposal** / **propose** nhưng nói chuyện đổi ngày. “Yes, it's a good chance.” lặp từ “chance” với nghĩa “cơ hội”, không nói gì đến việc đã xem tài liệu hay chưa.",
       "tag": "yes-no"
     }]},
     {"questions": [{
@@ -45,16 +45,16 @@
     }]},
     {"questions": [{
       "q": "How long will the software update take?",
-      "options": ["About four kilometers.", "I updated my address.", "No more than twenty minutes."],
+      "options": ["About four kilometers.", "I updated my address on the Web site.", "No more than twenty minutes."],
       "answer": 2,
-      "explain": "Câu hỏi: “Việc cập nhật phần mềm sẽ mất bao lâu?” – **How long … take** hỏi khoảng thời gian. Đáp đúng: “No more than twenty minutes.” (Không quá hai mươi phút.)\n“About four kilometers.” hiểu “How long” theo nghĩa độ dài/quãng đường – sai ngữ cảnh. “I updated my address.” lặp từ “update” nhưng nói về việc cập nhật địa chỉ, không nêu thời lượng.",
+      "explain": "Câu hỏi: “Việc cập nhật phần mềm sẽ mất bao lâu?” – **How long … take** hỏi khoảng thời gian. Đáp đúng: “No more than twenty minutes.” (Không quá hai mươi phút.)\n“About four kilometers.” hiểu “How long” theo nghĩa độ dài/quãng đường – sai ngữ cảnh. “I updated my address on the Web site.” lặp từ “update” nhưng nói về việc cập nhật địa chỉ, không nêu thời lượng.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Could you forward me the client's contact details?",
-      "options": ["He moved forward in line.", "Sure, I'll send them right over.", "The contract is very detailed."],
+      "options": ["He moved forward in line.", "Sure, I'll send them right over.", "The contract is very detailed and very long."],
       "answer": 1,
-      "explain": "Lời nhờ: “Anh/chị chuyển tiếp cho tôi thông tin liên hệ của khách hàng được không?” Đáp đúng là nhận lời: “Sure, I'll send them right over.” (Được chứ, tôi gửi ngay đây.) – **send** thay cho **forward**.\n“He moved forward in line.” lặp từ “forward” với nghĩa “tiến lên phía trước”. “The contract is very detailed.” là bẫy âm gần giống: **contact** / **contract**, **details** / **detailed**.",
+      "explain": "Lời nhờ: “Anh/chị chuyển tiếp cho tôi thông tin liên hệ của khách hàng được không?” Đáp đúng là nhận lời: “Sure, I'll send them right over.” (Được chứ, tôi gửi ngay đây.) – **send** thay cho **forward**.\n“He moved forward in line.” lặp từ “forward” với nghĩa “tiến lên phía trước”. “The contract is very detailed and very long.” là bẫy âm gần giống: **contact** / **contract**, **details** / **detailed**.",
       "tag": "request"
     }]},
     {"questions": [{
@@ -66,9 +66,9 @@
     }]},
     {"questions": [{
       "q": "Why was the product launch pushed back?",
-      "options": ["Push the green button.", "Some parts haven't arrived from the supplier.", "Next to the back entrance."],
+      "options": ["Push the green button.", "Some parts haven't arrived from the supplier.", "Next to the back entrance, behind the delivery truck."],
       "answer": 1,
-      "explain": "Câu hỏi: “Tại sao buổi ra mắt sản phẩm bị lùi lại?” – hỏi **Why** nên cần lý do (không bắt buộc có “Because”). Đáp đúng: “Some parts haven't arrived from the supplier.” (Một số linh kiện chưa về từ nhà cung cấp.)\n“Push the green button.” lặp từ “push” theo nghĩa đen “bấm”, trong khi **push back** là “hoãn lại”. “Next to the back entrance.” lặp từ “back” và trả lời cho Where.",
+      "explain": "Câu hỏi: “Tại sao buổi ra mắt sản phẩm bị lùi lại?” – hỏi **Why** nên cần lý do (không bắt buộc có “Because”). Đáp đúng: “Some parts haven't arrived from the supplier.” (Một số linh kiện chưa về từ nhà cung cấp.)\n“Push the green button.” lặp từ “push” theo nghĩa đen “bấm”, trong khi **push back** là “hoãn lại”. “Next to the back entrance, behind the delivery truck.” lặp từ “back” và trả lời cho Where.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -80,16 +80,16 @@
     }]},
     {"questions": [{
       "q": "Why don't we hire a caterer for the awards banquet?",
-      "options": ["That would save us a lot of work.", "Because he was hired last month.", "I received an award last year."],
+      "options": ["That would save us a lot of work.", "Because he was hired only last month.", "I received an award last year."],
       "answer": 0,
-      "explain": "**Why don't we…?** là lời đề nghị: “Hay là mình thuê dịch vụ nấu tiệc cho buổi tiệc trao giải?” Đáp đúng là tán thành: “That would save us a lot of work.” (Như thế chúng ta sẽ đỡ được nhiều việc.)\n“Because he was hired last month.” là cái bẫy điển hình: coi “Why don't we” như câu hỏi lý do thật nên đáp bằng “Because”, lại lặp từ “hire”. “I received an award last year.” lặp từ “award” nhưng không phản hồi lời đề nghị.",
+      "explain": "**Why don't we…?** là lời đề nghị: “Hay là mình thuê dịch vụ nấu tiệc cho buổi tiệc trao giải?” Đáp đúng là tán thành: “That would save us a lot of work.” (Như thế chúng ta sẽ đỡ được nhiều việc.)\n“Because he was hired only last month.” là cái bẫy điển hình: coi “Why don't we” như câu hỏi lý do thật nên đáp bằng “Because”, lại lặp từ “hire”. “I received an award last year.” lặp từ “award” nhưng không phản hồi lời đề nghị.",
       "tag": "suggestion"
     }]},
     {"questions": [{
       "q": "Which supplier did you end up ordering the tiles from?",
-      "options": ["Sometime next week.", "The one Mr. Deleon recommended.", "Yes, in the right order."],
+      "options": ["Sometime next week.", "The one Mr. Deleon recommended.", "Yes, they were all in the right order."],
       "answer": 1,
-      "explain": "Câu hỏi: “Rốt cuộc anh/chị đã đặt gạch của nhà cung cấp nào?” – **Which + danh từ** thường được đáp bằng “The one…”. Đáp đúng: “The one Mr. Deleon recommended.” (Bên mà ông Deleon giới thiệu.)\n“Sometime next week.” trả lời cho When, và câu hỏi nói về việc đã làm xong (“did you”). “Yes, in the right order.” dùng Yes cho câu hỏi Wh- và lặp từ “order” với nghĩa “thứ tự”.",
+      "explain": "Câu hỏi: “Rốt cuộc anh/chị đã đặt gạch của nhà cung cấp nào?” – **Which + danh từ** thường được đáp bằng “The one…”. Đáp đúng: “The one Mr. Deleon recommended.” (Bên mà ông Deleon giới thiệu.)\n“Sometime next week.” trả lời cho When, và câu hỏi nói về việc đã làm xong (“did you”). “Yes, they were all in the right order.” dùng Yes cho câu hỏi Wh- và lặp từ “order” với nghĩa “thứ tự”.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -115,23 +115,23 @@
     }]},
     {"questions": [{
       "q": "Would you like me to print extra copies of the agenda?",
-      "options": ["A cup of coffee, please.", "There should be plenty already.", "Yes, it was an extra charge."],
+      "options": ["A cup of coffee, please.", "There should be plenty already.", "Yes, it was an extra charge on the bill."],
       "answer": 1,
-      "explain": "Lời đề nghị giúp: “Anh/chị có muốn tôi in thêm vài bản chương trình họp không?” Đáp đúng là từ chối gián tiếp: “There should be plenty already.” (Chắc là đã có đủ nhiều rồi.) – tức là không cần in thêm.\n“A cup of coffee, please.” là bẫy âm gần giống **copies** / **coffee**, và bám vào mẫu “Would you like…?” thường dùng để mời đồ uống. “Yes, it was an extra charge.” lặp từ “extra” nhưng nói về khoản phí phụ thu.",
+      "explain": "Lời đề nghị giúp: “Anh/chị có muốn tôi in thêm vài bản chương trình họp không?” Đáp đúng là từ chối gián tiếp: “There should be plenty already.” (Chắc là đã có đủ nhiều rồi.) – tức là không cần in thêm.\n“A cup of coffee, please.” là bẫy âm gần giống **copies** / **coffee**, và bám vào mẫu “Would you like…?” thường dùng để mời đồ uống. “Yes, it was an extra charge on the bill.” lặp từ “extra” nhưng nói về khoản phí phụ thu.",
       "tag": "offer"
     }]},
     {"questions": [{
       "q": "When will the renovated cafeteria reopen?",
-      "options": ["On the ground floor.", "Yes, it's open to the public.", "They haven't announced a date yet."],
+      "options": ["On the ground floor.", "Yes, it's open to the public on weekends.", "They haven't announced a date yet."],
       "answer": 2,
-      "explain": "Câu hỏi: “Khi nào căng-tin sau cải tạo sẽ mở cửa lại?” Đáp đúng không nêu ngày cụ thể mà cho biết chưa có thông tin: “They haven't announced a date yet.” (Họ vẫn chưa thông báo ngày.)\n“On the ground floor.” trả lời cho Where (căng-tin ở đâu). “Yes, it's open to the public.” dùng Yes cho câu hỏi Wh- và lặp âm **reopen** / **open**.",
+      "explain": "Câu hỏi: “Khi nào căng-tin sau cải tạo sẽ mở cửa lại?” Đáp đúng không nêu ngày cụ thể mà cho biết chưa có thông tin: “They haven't announced a date yet.” (Họ vẫn chưa thông báo ngày.)\n“On the ground floor.” trả lời cho Where (căng-tin ở đâu). “Yes, it's open to the public on weekends.” dùng Yes cho câu hỏi Wh- và lặp âm **reopen** / **open**.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Don't you need to renew your parking permit?",
-      "options": ["It's valid through December.", "I park in the same spot.", "In the parking garage."],
+      "options": ["It's valid through December.", "I park in the same spot every morning.", "In the parking garage."],
       "answer": 0,
-      "explain": "Câu hỏi phủ định: “Anh/chị không cần gia hạn thẻ đỗ xe à?” Đáp đúng: “It's valid through December.” (Nó còn hiệu lực đến hết tháng Mười hai.) – ngầm hiểu là chưa cần gia hạn. **Valid** (còn hiệu lực) là từ khóa nối với **renew** (gia hạn).\n“I park in the same spot.” lặp từ “park” nhưng nói về chỗ đỗ xe quen. “In the parking garage.” lặp “parking” và trả lời cho Where.",
+      "explain": "Câu hỏi phủ định: “Anh/chị không cần gia hạn thẻ đỗ xe à?” Đáp đúng: “It's valid through December.” (Nó còn hiệu lực đến hết tháng Mười hai.) – ngầm hiểu là chưa cần gia hạn. **Valid** (còn hiệu lực) là từ khóa nối với **renew** (gia hạn).\n“I park in the same spot every morning.” lặp từ “park” nhưng nói về chỗ đỗ xe quen. “In the parking garage.” lặp “parking” và trả lời cho Where.",
       "tag": "negative"
     }]},
     {"questions": [{
@@ -157,9 +157,9 @@
     }]},
     {"questions": [{
       "q": "What did the auditors say about our expense records?",
-      "options": ["Their report isn't due until Friday.", "It's far too expensive.", "At the record store."],
+      "options": ["Their report isn't due until Friday.", "It's far too expensive for a small company.", "At the record store."],
       "answer": 0,
-      "explain": "Câu hỏi: “Các kiểm toán viên nói gì về sổ sách chi phí của chúng ta?” Đáp đúng: “Their report isn't due until Friday.” (Thứ Sáu họ mới phải nộp báo cáo.) – ngầm hiểu là chưa có nhận xét nào. “Their” chỉ đúng “the auditors”.\n“It's far too expensive.” là bẫy cùng gốc từ **expense** / **expensive**. “At the record store.” lặp từ “record” (ở đây là “đĩa nhạc”) và trả lời cho Where.",
+      "explain": "Câu hỏi: “Các kiểm toán viên nói gì về sổ sách chi phí của chúng ta?” Đáp đúng: “Their report isn't due until Friday.” (Thứ Sáu họ mới phải nộp báo cáo.) – ngầm hiểu là chưa có nhận xét nào. “Their” chỉ đúng “the auditors”.\n“It's far too expensive for a small company.” là bẫy cùng gốc từ **expense** / **expensive**. “At the record store.” lặp từ “record” (ở đây là “đĩa nhạc”) và trả lời cho Where.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -171,9 +171,9 @@
     }]},
     {"questions": [{
       "q": "Do you know whether the interns have been issued laptops yet?",
-      "options": ["IT is setting them up as we speak.", "Yes, I know both of them.", "On top of my desk."],
+      "options": ["IT is setting them up as we speak.", "Yes, I know both of them from college.", "On top of my desk."],
       "answer": 0,
-      "explain": "Câu hỏi gián tiếp: “Anh/chị có biết các thực tập sinh đã được cấp máy tính xách tay chưa?” – trọng tâm nằm sau **whether**. Đáp đúng: “IT is setting them up as we speak.” (Bộ phận IT đang cài đặt máy ngay lúc này.) – tức là chưa cấp nhưng sắp có; “them” = laptops.\n“Yes, I know both of them.” chỉ bám vào “Do you know” và hiểu thành quen biết các thực tập sinh. “On top of my desk.” là bẫy âm gần giống **laptops** / **on top**, trả lời cho Where.",
+      "explain": "Câu hỏi gián tiếp: “Anh/chị có biết các thực tập sinh đã được cấp máy tính xách tay chưa?” – trọng tâm nằm sau **whether**. Đáp đúng: “IT is setting them up as we speak.” (Bộ phận IT đang cài đặt máy ngay lúc này.) – tức là chưa cấp nhưng sắp có; “them” = laptops.\n“Yes, I know both of them from college.” chỉ bám vào “Do you know” và hiểu thành quen biết các thực tập sinh. “On top of my desk.” là bẫy âm gần giống **laptops** / **on top**, trả lời cho Where.",
       "tag": "yes-no"
     }]}
   ]

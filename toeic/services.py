@@ -435,8 +435,19 @@ def save_skill_result(user, skill, answers, seconds=0):
     return results
 
 
-def save_test_attempt(user, exam, answers, seconds=0, mode='exam', times=None):
+def seen_groups(user):
+    """{ref: thời điểm gặp gần nhất} của các group có câu người học đã từng trả lời."""
+    seen = {}
+    for qid, when in QuestionProgress.objects.filter(user=user).values_list('qid', 'last_seen'):
+        ref = qid.rsplit('-q', 1)[0]
+        seen[ref] = max(seen.get(ref, 0), when.timestamp())
+    return seen
+
+
+def save_test_attempt(user, exam, answers, seconds=0, mode='exam', times=None, unsure=()):
     groups = content.test_groups(exam)
+    qids = {q['qid'] for g in groups for q in g['questions']}
+    met = QuestionProgress.objects.filter(user=user, qid__in=qids).count()      # đếm trước khi ghi kết quả lần này
     answers = clean_answers(groups, answers)
     times = clean_times(groups, times)
     graded = grade_groups(groups, answers)
@@ -454,7 +465,8 @@ def save_test_attempt(user, exam, answers, seconds=0, mode='exam', times=None):
         correct=sum(graded.values()), total=len(graded), seconds=min(max(seconds, 0), 86400),
         score=areas['listening']['score'] + areas['reading']['score'],
         detail={'answers': answers, 'parts': by_part, 'areas': areas, 'mode': mode, 'times': times,
-                'section': exam.get('section', 'full'), 'refs': [g['ref'] for g in groups]})
+                'section': exam.get('section', 'full'), 'refs': [g['ref'] for g in groups],
+                'met': met, 'unsure': [n for n in graded if str(n) in unsure]})
     record_questions(user, groups, answers, times)
     if len(answers) * 2 >= len(graded):      # nộp bài gần như trắng thì không thưởng
         key = 'mixed' if content.MIXED_TEST.match(exam['id']) else exam['id']

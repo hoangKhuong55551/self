@@ -162,7 +162,7 @@
         {
           "q": "What is the main purpose of the e-mail?",
           "options": [
-            "To announce changes to the rules of a rewards programme",
+            "To announce several changes to the rules of a rewards programme",
             "To inform a member of her account status for the year ahead",
             "To promote a newly opened branch",
             "To apologise for an error in a points balance"
@@ -327,7 +327,7 @@
             "Exchange them for a larger size",
             "Refund half of their price",
             "Have them adjusted in a store free of charge",
-            "Send a prepaid label for their return"
+            "Send a prepaid label so that they can be returned"
           ],
           "answer": 2,
           "tag": "detail",

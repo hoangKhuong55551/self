@@ -5,44 +5,44 @@
   "groups": [
     {"questions": [{
       "q": "Where should I leave the signed contracts?",
-      "options": ["Ms. Ibarra is collecting them.", "By Friday at the latest.", "I'll contact them by phone."],
+      "options": ["Ms. Ibarra is collecting them.", "By Friday afternoon at the latest.", "I'll contact them by phone."],
       "answer": 0,
-      "explain": "Câu hỏi: “Tôi nên để các hợp đồng đã ký ở đâu?” Đáp đúng: “Ms. Ibarra is collecting them.” (Cô Ibarra đang thu chúng.) – không nêu địa điểm mà cho biết đưa cho ai, vẫn giải quyết đúng điều người hỏi cần.\n“By Friday at the latest.” là thời hạn, trả lời cho When. “I'll contact them by phone.” là bẫy âm “contracts” – “contact”.",
+      "explain": "Câu hỏi: “Tôi nên để các hợp đồng đã ký ở đâu?” Đáp đúng: “Ms. Ibarra is collecting them.” (Cô Ibarra đang thu chúng.) – không nêu địa điểm mà cho biết đưa cho ai, vẫn giải quyết đúng điều người hỏi cần.\n“By Friday afternoon at the latest.” là thời hạn, trả lời cho When. “I'll contact them by phone.” là bẫy âm “contracts” – “contact”.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Has the projector in room four been fixed?",
-      "options": ["The project is on schedule.", "At a fixed rate.", "The technician is still in there."],
+      "options": ["The project is still on schedule, I believe.", "At a fixed rate.", "The technician is still in there."],
       "answer": 2,
-      "explain": "Câu hỏi: “Máy chiếu ở phòng số bốn đã sửa xong chưa?” Đáp đúng: “The technician is still in there.” (Kỹ thuật viên vẫn còn ở trong đó.) – ngụ ý chưa xong, không cần nói “No”.\n“The project is on schedule.” là bẫy âm “projector” – “project”. “At a fixed rate.” lặp “fixed” với nghĩa khác (mức giá cố định).",
+      "explain": "Câu hỏi: “Máy chiếu ở phòng số bốn đã sửa xong chưa?” Đáp đúng: “The technician is still in there.” (Kỹ thuật viên vẫn còn ở trong đó.) – ngụ ý chưa xong, không cần nói “No”.\n“The project is still on schedule, I believe.” là bẫy âm “projector” – “project”. “At a fixed rate.” lặp “fixed” với nghĩa khác (mức giá cố định).",
       "tag": "yes-no"
     }]},
     {"questions": [{
       "q": "Didn't the shipment from Osaka arrive this morning?",
-      "options": ["A morning shift, usually.", "Customs is still inspecting it.", "They ship worldwide."],
+      "options": ["A morning shift, usually.", "Customs is still inspecting it.", "They ship worldwide for a small fee."],
       "answer": 1,
-      "explain": "Câu hỏi phủ định: “Chẳng phải lô hàng từ Osaka đã về sáng nay rồi sao?” Đáp đúng: “Customs is still inspecting it.” (Hải quan vẫn đang kiểm tra nó.) – giải thích vì sao hàng chưa tới tay, thay cho câu “chưa”.\n“A morning shift, usually.” lặp “morning” và “shift” gần âm “shipment”. “They ship worldwide.” dùng “ship” gợi lại “shipment” nhưng nói về phạm vi giao hàng.",
+      "explain": "Câu hỏi phủ định: “Chẳng phải lô hàng từ Osaka đã về sáng nay rồi sao?” Đáp đúng: “Customs is still inspecting it.” (Hải quan vẫn đang kiểm tra nó.) – giải thích vì sao hàng chưa tới tay, thay cho câu “chưa”.\n“A morning shift, usually.” lặp “morning” và “shift” gần âm “shipment”. “They ship worldwide for a small fee.” dùng “ship” gợi lại “shipment” nhưng nói về phạm vi giao hàng.",
       "tag": "negative-tag"
     }]},
     {"questions": [{
       "q": "Could you cover my shift on Saturday?",
-      "options": ["I'll be at my sister's wedding that day.", "The cover is on the shelf.", "It shifted to the left."],
+      "options": ["I'll be at my sister's wedding that day.", "The cover is on the shelf next to the printer.", "It shifted to the left."],
       "answer": 0,
-      "explain": "Câu nhờ: “Bạn làm thay ca của tôi vào thứ Bảy được không?” (**cover a shift** = làm thay ca). Đáp đúng: “I'll be at my sister's wedding that day.” (Hôm đó tôi dự đám cưới chị/em gái.) – từ chối gián tiếp bằng cách nêu lý do.\n“The cover is on the shelf.” dùng “cover” với nghĩa cái bìa/nắp. “It shifted to the left.” dùng “shift” với nghĩa dịch chuyển.",
+      "explain": "Câu nhờ: “Bạn làm thay ca của tôi vào thứ Bảy được không?” (**cover a shift** = làm thay ca). Đáp đúng: “I'll be at my sister's wedding that day.” (Hôm đó tôi dự đám cưới chị/em gái.) – từ chối gián tiếp bằng cách nêu lý do.\n“The cover is on the shelf next to the printer.” dùng “cover” với nghĩa cái bìa/nắp. “It shifted to the left.” dùng “shift” với nghĩa dịch chuyển.",
       "tag": "request"
     }]},
     {"questions": [{
       "q": "Would you rather meet at your office or ours?",
-      "options": ["Yes, I'd rather.", "The officer met us at the gate.", "Our conference room is being painted."],
+      "options": ["Yes, I'd rather.", "The officer met us at the front gate yesterday.", "Our conference room is being painted."],
       "answer": 2,
-      "explain": "Câu hỏi lựa chọn: “Bạn muốn họp ở văn phòng bên bạn hay bên chúng tôi?” Đáp đúng: “Our conference room is being painted.” (Phòng họp bên tôi đang được sơn.) – ngụ ý chọn văn phòng của người hỏi mà không nói thẳng.\n“Yes, I'd rather.” sai vì câu hỏi lựa chọn không trả lời bằng Yes/No. “The officer met us at the gate.” là bẫy âm “office” – “officer” và lặp “meet” – “met”.",
+      "explain": "Câu hỏi lựa chọn: “Bạn muốn họp ở văn phòng bên bạn hay bên chúng tôi?” Đáp đúng: “Our conference room is being painted.” (Phòng họp bên tôi đang được sơn.) – ngụ ý chọn văn phòng của người hỏi mà không nói thẳng.\n“Yes, I'd rather.” sai vì câu hỏi lựa chọn không trả lời bằng Yes/No. “The officer met us at the front gate yesterday.” là bẫy âm “office” – “officer” và lặp “meet” – “met”.",
       "tag": "choice"
     }]},
     {"questions": [{
       "q": "The new intern seems to be learning quickly.",
-      "options": ["It's the quickest route.", "She had a similar position last summer.", "No, it's an internal memo."],
+      "options": ["It's the quickest route to the train station.", "She had a similar position last summer.", "No, it's an internal memo."],
       "answer": 1,
-      "explain": "Câu trần thuật: “Thực tập sinh mới có vẻ học việc nhanh.” Đáp đúng: “She had a similar position last summer.” (Hè năm ngoái cô ấy đã làm một vị trí tương tự.) – đồng tình gián tiếp bằng cách giải thích lý do.\n“It's the quickest route.” lặp “quickly” – “quickest” nhưng nói về đường đi. “No, it's an internal memo.” là bẫy âm “intern” – “internal”.",
+      "explain": "Câu trần thuật: “Thực tập sinh mới có vẻ học việc nhanh.” Đáp đúng: “She had a similar position last summer.” (Hè năm ngoái cô ấy đã làm một vị trí tương tự.) – đồng tình gián tiếp bằng cách giải thích lý do.\n“It's the quickest route to the train station.” lặp “quickly” – “quickest” nhưng nói về đường đi. “No, it's an internal memo.” là bẫy âm “intern” – “internal”.",
       "tag": "statement"
     }]},
     {"questions": [{
@@ -54,16 +54,16 @@
     }]},
     {"questions": [{
       "q": "Why don't we move the deadline to next Friday?",
-      "options": ["The client's expecting it on Monday.", "Because the movers were late.", "Yes, the line was busy."],
+      "options": ["The client's expecting it on Monday.", "Because the movers were late again last week.", "Yes, the line was busy."],
       "answer": 0,
-      "explain": "Lời gợi ý: “Hay là mình dời hạn chót sang thứ Sáu tuần sau?” Đáp đúng: “The client's expecting it on Monday.” (Khách hàng đang chờ nhận vào thứ Hai.) – bác đề xuất một cách gián tiếp bằng cách nêu trở ngại.\n“Because the movers were late.” mắc hai bẫy: đáp “Because” cho lời gợi ý “Why don't we” và “movers” gợi lại “move”. “Yes, the line was busy.” là bẫy âm “deadline” – “line”.",
+      "explain": "Lời gợi ý: “Hay là mình dời hạn chót sang thứ Sáu tuần sau?” Đáp đúng: “The client's expecting it on Monday.” (Khách hàng đang chờ nhận vào thứ Hai.) – bác đề xuất một cách gián tiếp bằng cách nêu trở ngại.\n“Because the movers were late again last week.” mắc hai bẫy: đáp “Because” cho lời gợi ý “Why don't we” và “movers” gợi lại “move”. “Yes, the line was busy.” là bẫy âm “deadline” – “line”.",
       "tag": "suggestion"
     }]},
     {"questions": [{
       "q": "Would you like me to print the handouts for you?",
-      "options": ["He handed it in on time.", "A color printer.", "Everyone's bringing a laptop."],
+      "options": ["He handed it in on time last week.", "A color printer.", "Everyone's bringing a laptop."],
       "answer": 2,
-      "explain": "Lời đề nghị giúp: “Bạn có muốn tôi in tài liệu phát tay giúp không?” Đáp đúng: “Everyone's bringing a laptop.” (Mọi người đều mang máy tính xách tay.) – ngụ ý không cần bản in, tức từ chối lịch sự.\n“He handed it in on time.” là bẫy âm “handouts” – “handed”. “A color printer.” lặp “print” – “printer” nhưng không đáp lại lời đề nghị.",
+      "explain": "Lời đề nghị giúp: “Bạn có muốn tôi in tài liệu phát tay giúp không?” Đáp đúng: “Everyone's bringing a laptop.” (Mọi người đều mang máy tính xách tay.) – ngụ ý không cần bản in, tức từ chối lịch sự.\n“He handed it in on time last week.” là bẫy âm “handouts” – “handed”. “A color printer.” lặp “print” – “printer” nhưng không đáp lại lời đề nghị.",
       "tag": "offer"
     }]},
     {"questions": [{
@@ -82,9 +82,9 @@
     }]},
     {"questions": [{
       "q": "You've met the new regional director, haven't you?",
-      "options": ["It's a direct flight.", "The region is growing fast.", "I was out of town when she visited."],
+      "options": ["It's a direct flight.", "The region is growing faster than we expected.", "I was out of town when she visited."],
       "answer": 2,
-      "explain": "Câu hỏi đuôi: “Bạn gặp giám đốc khu vực mới rồi, phải không?” Đáp đúng: “I was out of town when she visited.” (Lúc bà ấy tới thì tôi đi vắng.) – ngụ ý chưa gặp.\n“It's a direct flight.” là bẫy âm “director” – “direct”. “The region is growing fast.” dùng “region” gợi lại “regional” nhưng nói về thị trường.",
+      "explain": "Câu hỏi đuôi: “Bạn gặp giám đốc khu vực mới rồi, phải không?” Đáp đúng: “I was out of town when she visited.” (Lúc bà ấy tới thì tôi đi vắng.) – ngụ ý chưa gặp.\n“It's a direct flight.” là bẫy âm “director” – “direct”. “The region is growing faster than we expected.” dùng “region” gợi lại “regional” nhưng nói về thị trường.",
       "tag": "negative-tag"
     }]},
     {"questions": [{
@@ -96,9 +96,9 @@
     }]},
     {"questions": [{
       "q": "I can't find the file for the Henley account.",
-      "options": ["A fine of fifty dollars.", "I'll count them again.", "Did you look in the shared folder?"],
+      "options": ["A fine of fifty dollars.", "I'll count them again before we leave.", "Did you look in the shared folder?"],
       "answer": 2,
-      "explain": "Câu trần thuật: “Tôi không tìm thấy hồ sơ của khách hàng Henley.” Đáp đúng: “Did you look in the shared folder?” (Bạn đã tìm trong thư mục dùng chung chưa?) – đáp bằng một câu hỏi gợi ý cách giải quyết.\n“A fine of fifty dollars.” là bẫy âm “find” – “fine”. “I'll count them again.” là bẫy âm “account” – “count”.",
+      "explain": "Câu trần thuật: “Tôi không tìm thấy hồ sơ của khách hàng Henley.” Đáp đúng: “Did you look in the shared folder?” (Bạn đã tìm trong thư mục dùng chung chưa?) – đáp bằng một câu hỏi gợi ý cách giải quyết.\n“A fine of fifty dollars.” là bẫy âm “find” – “fine”. “I'll count them again before we leave.” là bẫy âm “account” – “count”.",
       "tag": "statement"
     }]},
     {"questions": [{

@@ -65,7 +65,7 @@
             "He would like to end his shift early",
             "He favours shutting the line down now for the repair",
             "He would rather keep running at reduced speed",
-            "He wants the Castellan order to be postponed"
+            "He wants the Castellan order to be postponed until later"
           ],
           "answer": 1,
           "tag": "intention",
@@ -221,7 +221,7 @@
           "options": [
             "It cannot be relied on to deliver when promised",
             "It has raised its prices twice this year",
-            "It carries out the testing of the pumps",
+            "It carries out the testing of the finished pumps",
             "It is based near Port Senna"
           ],
           "answer": 0,

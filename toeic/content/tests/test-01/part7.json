@@ -86,7 +86,7 @@
             "It is made after a customer requests it",
             "It is built from imported wood",
             "It is delivered within four days",
-            "It is sold only through a Web site"
+            "It is sold only through the company's Web site"
           ],
           "answer": 0,
           "tag": "detail",
@@ -168,7 +168,7 @@
             "To check whether work will be ready for an earlier date",
             "To introduce a new client to the team",
             "To announce a change of ink supplier",
-            "To ask for volunteers to attend a presentation"
+            "To ask for volunteers to attend an upcoming presentation"
           ],
           "answer": 0,
           "tag": "main-idea",

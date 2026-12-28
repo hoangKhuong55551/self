@@ -14,6 +14,8 @@ xuất bản — **ngoại trừ** ba mục từ vựng theo mức điểm `lv1`
 - `answer` là chỉ số bắt đầu từ 0 của phương án đúng trong `options`.
 - `explain` không được nhắc tới chữ cái phương án (A/B/C/D) vì thứ tự có thể bị xáo.
   Hãy trích lại chính từ/cụm từ của phương án.
+- Đáp án đúng không được thường xuyên là phương án dài nhất (dễ đoán mò). `validate.py` báo lỗi khi tỉ lệ này vượt
+  ngưỡng `LONGEST_LIMIT` của Part 2, 3, 4 hoặc 7.
 - Chuỗi văn bản được in đậm bằng `**...**`; xuống dòng bằng `\n`.
 - Tên riêng, công ty, sản phẩm đều là hư cấu.
 

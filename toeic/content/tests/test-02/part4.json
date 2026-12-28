@@ -26,7 +26,7 @@
         },
         {
           "q": "According to the speaker, why might the listener call back?",
-          "options": ["To arrange to have her car brought to her", "To approve some additional repairs", "To make a payment by phone", "To book an appointment for tomorrow"],
+          "options": ["To arrange to have her car brought to her", "To approve some additional repairs", "To make a payment by phone", "To book another appointment for later in the week"],
           "answer": 0,
           "explain": "“If you can't make it today, call me… and we can arrange to drop the car off at your home on Wednesday.” “Drop the car off at your home” = mang xe đến tận nhà = “have her car brought to her”. Bẫy: “book an appointment for tomorrow” – ngày mai xưởng nghỉ lễ (“we're closed tomorrow for the national holiday”); không có sửa chữa nào còn chờ duyệt vì xe đã xong.",
           "tag": "detail"
@@ -44,7 +44,7 @@
       "questions": [
         {
           "q": "What is the announcement mainly about?",
-          "options": ["A new security procedure", "The opening of a rear entrance", "A temporary shutdown of some equipment", "A change in delivery fees"],
+          "options": ["A new security procedure", "The opening of a rear entrance for deliveries", "A temporary shutdown of some equipment", "A change in delivery fees"],
           "answer": 2,
           "explain": "“This weekend, the main elevators in the north lobby will be shut down so that new control panels can be installed.” Thang máy = “some equipment”; chỉ ngừng từ thứ Bảy đến tối Chủ nhật = “temporary shutdown”. Bẫy: “A new security procedure” bám vào “security desk” và “guards” ở cuối bài – đó chỉ là sắp xếp tạm thời để hướng dẫn khách, không phải chủ đề chính.",
           "tag": "gist"
@@ -58,7 +58,7 @@
         },
         {
           "q": "Why should some listeners contact the security desk?",
-          "options": ["To get a new access card", "To reserve the service elevator", "To report a broken control panel", "To give notice of expected guests"],
+          "options": ["To get a new access card", "To reserve the service elevator", "To report a broken elevator control panel", "To give notice of expected guests"],
           "answer": 3,
           "explain": "“If your company is expecting visitors this weekend, please let the security desk know by Friday noon…” “Let… know” = “give notice”, “visitors” = “guests”. Bẫy: “To reserve the service elevator” – thang chở hàng dùng chung, không cần đặt trước; “control panel” là thiết bị sắp được lắp mới chứ không phải thứ cần báo hỏng.",
           "tag": "detail"
@@ -204,7 +204,7 @@
       "questions": [
         {
           "q": "What did Ms. Diallo do before opening her own business?",
-          "options": ["She managed a restaurant", "She edited cookbooks", "She taught at a university", "She worked for a news publication"],
+          "options": ["She managed a restaurant in another city", "She edited cookbooks", "She taught at a university", "She worked for a news publication"],
           "answer": 3,
           "explain": "“Ms. Diallo spent twelve years as a staff photographer for a national newspaper before she left to start her own studio…” “Newspaper” = “news publication”; “start her own studio” = “opening her own business”. Bẫy: “managed a restaurant” và “edited cookbooks” bám vào “restaurants and cookbooks” – đó là khách hàng của studio hiện nay, không phải công việc trước kia của bà.",
           "tag": "detail"
@@ -288,7 +288,7 @@
         },
         {
           "q": "What does the speaker ask the listener to bring?",
-          "options": ["A laptop computer", "A list of participants", "A copy of the program", "Additional printed materials"],
+          "options": ["A laptop computer", "A list of workshop participants", "A copy of the program", "Additional printed materials"],
           "answer": 3,
           "explain": "“…could you bring extra copies of your handouts?” “Extra copies” = “additional”; “handouts” = tài liệu phát tay = “printed materials”. Bẫy: “A copy of the program” ghép “copies” với “the program goes to the printer” – tờ chương trình do ban tổ chức đem in, không phải thứ ông Petrov phải mang.",
           "tag": "detail"

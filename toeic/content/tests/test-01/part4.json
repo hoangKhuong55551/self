@@ -11,7 +11,7 @@
       "questions": [
         {
           "q": "Why is the speaker calling?",
-          "options": ["To schedule an eye examination", "To request a payment", "To report that an order is ready", "To announce new store hours"],
+          "options": ["To schedule an eye examination", "To request a payment", "To report that an order is ready", "To announce new weekend store hours"],
           "answer": 2,
           "explain": "“I'm calling to let you know that the glasses you ordered have come in from the lab. You can stop by to collect them…” Kính đã về và có thể đến lấy = “an order is ready”. Bẫy: “announce new store hours” – giờ mở cửa có được đọc (“open from ten to seven”) nhưng chỉ để khách biết lúc nào ghé lấy kính, không phải giờ mới; “schedule an eye examination” hợp với tiệm kính nhưng không hề được nhắc đến.",
           "tag": "gist"
@@ -87,7 +87,7 @@
         },
         {
           "q": "How can the listeners avoid paying a fee?",
-          "options": ["By downloading an app", "By referring a client", "By joining before the end of the month", "By booking a meeting room"],
+          "options": ["By downloading an app", "By referring a client", "By joining before the end of the month", "By booking a meeting room for a full day"],
           "answer": 2,
           "explain": "“…if you join before the end of the month, we'll waive the registration fee.” **Waive a fee** = miễn một khoản phí, nên “avoid paying a fee” ứng với điều kiện đăng ký trước cuối tháng. Bẫy: “downloading an app” – ứng dụng chỉ dùng để đặt phòng họp theo giờ; “booking a meeting room” thì ngược lại, là dịch vụ tính tiền theo giờ.",
           "tag": "detail"
@@ -118,7 +118,7 @@
         },
         {
           "q": "What are residents invited to do on Thursday?",
-          "options": ["Tour a building", "Vote on a proposal", "Watch a theater performance", "Share their views at a meeting"],
+          "options": ["Tour a building", "Vote on a proposal", "Watch a free theater performance", "Share their views at a meeting"],
           "answer": 3,
           "explain": "“Residents who want to give their opinion on the design are invited to a public forum at city hall this Thursday evening.” **Give their opinion** = “share their views”; **a public forum** = “a meeting”. Bẫy: “vote on a proposal” – người đã bỏ phiếu là hội đồng thành phố (“voted last night”), còn người dân chỉ được mời góp ý về thiết kế.",
           "tag": "detail"
@@ -136,7 +136,7 @@
       "questions": [
         {
           "q": "What will take place on Sunday?",
-          "options": ["A clearance sale", "A count of the store's merchandise", "A dinner party for the staff", "A training session on scanners"],
+          "options": ["A clearance sale", "A count of the store's merchandise", "A dinner party for the staff", "A training session on using scanners"],
           "answer": 1,
           "explain": "“First, our annual inventory count is this Sunday after closing.” **Inventory count** (kiểm kê hàng tồn) = “a count of the store's merchandise”. Bẫy: “a training session on scanners” – buổi hướng dẫn dùng máy quét là “on Friday at four”, không phải Chủ nhật; “a dinner party” bám vào “dinner's on the store” – cửa hàng chỉ bao bữa tối cho người ở lại kiểm kê.",
           "tag": "detail"

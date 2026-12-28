@@ -172,6 +172,7 @@
       else if (g.part === 1) head += hideText ? '<span class="text-dim">Chọn câu mô tả đúng nhất.</span>' : '<span class="text-dim">Bốn câu mô tả:</span>';
       else if (g.part === 6) head += `<span class="text-dim">Chỗ trống số ${q.n}</span>`;
       else head += `<span>${rich(q.q)}</span>`;
+      if (opts.flag) head += `<button type="button" class="tq-flag" data-flag="${q.n}" aria-pressed="${!!(state.unsure || {})[q.n]}"><i class="bi bi-flag me-1"></i>Chưa chắc</button>`;
       const options = q.options.map((o, i) => {
         let cls = 'tq-option';
         if (chosen === i) cls += ' is-chosen';
@@ -271,10 +272,12 @@
     const groups = readData('toeicData'), imageBase = root.dataset.images, mode = root.dataset.mode;
     const key = `toeic-test-${root.dataset.test}-${mode}`, READING_SECONDS = 75 * 60;
     const wait = { 1: 5, 2: 5, 3: 12, 4: 12 };   // giây suy nghĩ cho mỗi câu sau khi nghe xong
+    const lead = { 1: 10, 2: 10, 3: 30, 4: 30 };  // giây hướng dẫn trước đoạn đầu của mỗi Part, đủ để đọc trước câu hỏi
     const firstReading = groups.findIndex(g => g.part >= 5);
     const total = groups.reduce((n, g) => n + g.questions.length, 0);
     const saved = store.get(key);
     const state = saved && saved.answers ? saved : { answers: {}, index: 0, phase: 'intro', elapsed: 0, remaining: READING_SECONDS };
+    state.unsure = state.unsure || {};
     const body = root.querySelector('[data-role="body"]'), clock = root.querySelector('[data-role="clock"]');
     const palette = root.querySelector('[data-role="palette"]'), label = root.querySelector('[data-role="phase"]');
     let ticker = null, countdown = null, left = 0;
@@ -288,7 +291,7 @@
       const free = mode === 'free' || state.phase === 'reading';
       palette.innerHTML = groups.map((g, gi) => {
         const reading = g.part >= 5;
-        return g.questions.map(q => `<button type="button" class="tq-pal ${state.answers[q.n] != null ? 'is-done' : ''} ${gi === state.index ? 'is-current' : ''}" data-go="${gi}" ${free && (mode === 'free' || reading) ? '' : 'disabled'}>${q.n}</button>`).join('');
+        return g.questions.map(q => `<button type="button" class="tq-pal ${state.answers[q.n] != null ? 'is-done' : ''} ${state.unsure[q.n] ? 'is-unsure' : ''} ${gi === state.index ? 'is-current' : ''}" data-go="${gi}" ${free && (mode === 'free' || reading) ? '' : 'disabled'}>${q.n}</button>`).join('');
       }).join('');
       root.querySelector('[data-role="answered"]').textContent = `${answeredCount()}/${total}`;
     }
@@ -311,8 +314,9 @@
       body.innerHTML = `<div class="tq-intro">
         <h4 class="fw-bold mb-3">${mode === 'exam' ? 'Chế độ thi thật' : 'Chế độ luyện tự do'}</h4>
         <ul class="small mb-4">${mode === 'exam'
-          ? (firstReading === 0 ? '' : '<li>Phần nghe chạy liên tục, mỗi đoạn chỉ phát <b>một lần</b>, hết thời gian suy nghĩ sẽ tự sang câu kế tiếp.</li><li>Part 1 và Part 2 chỉ hiện chữ cái A, B, C, D giống đề giấy.</li>') + '<li>Phần đọc có <b>75 phút</b>; hết giờ bài sẽ tự nộp. Nhịp cần giữ: Part 5 khoảng 20 giây/câu, Part 6 khoảng 8 phút, còn lại 55 phút cho Part 7.</li>'
+          ? (firstReading === 0 ? '' : '<li>Phần nghe chạy liên tục, mỗi đoạn chỉ phát <b>một lần</b>, hết thời gian suy nghĩ sẽ tự sang câu kế tiếp.</li><li>Đầu mỗi Part có thời gian đọc hướng dẫn. Ở Part 3 và Part 4, trong lúc chờ trả lời, câu hỏi của đoạn sau hiện sẵn bên dưới để bạn <b>đọc trước</b>.</li><li>Part 1 và Part 2 chỉ hiện chữ cái A, B, C, D giống đề giấy.</li>') + '<li>Phần đọc có <b>75 phút</b>; hết giờ bài sẽ tự nộp. Nhịp cần giữ: Part 5 khoảng 20 giây/câu, Part 6 khoảng 8 phút, còn lại 55 phút cho Part 7.</li>'
           : '<li>Bạn tự bấm phát và có thể nghe lại, chuyển câu tùy ý.</li><li>Không giới hạn thời gian; đồng hồ chỉ đếm thời gian đã làm.</li>'}
+          <li>Bấm <b>Chưa chắc</b> ở câu bạn phân vân: ô của câu đó được đánh dấu trong bảng câu hỏi, và trang kết quả lọc riêng các câu này.</li>
           <li>Bài làm được lưu trên máy này, lỡ tải lại trang vẫn tiếp tục được.</li>
           ${firstReading === 0 ? '' : '<li>Hãy đeo tai nghe và bật âm lượng trước khi bắt đầu.</li>'}</ul>
         ${sound.ok || firstReading === 0 ? '' : '<div class="alert alert-warning small">Trình duyệt này không có giọng đọc, phần nghe sẽ không phát được. Hãy dùng Chrome hoặc Edge.</div>'}
@@ -336,21 +340,39 @@
       const nav = exam && listening ? '' : `<div class="tq-actions">
         <button type="button" class="btn btn-outline-secondary" data-act="prev" ${canPrev ? '' : 'disabled'}><i class="bi bi-arrow-left"></i></button>
         ${last ? '<button type="button" class="btn btn-success px-4" data-act="ask-submit">Nộp bài</button>' : '<button type="button" class="btn btn-primary px-4" data-act="next">Tiếp theo <i class="bi bi-arrow-right ms-1"></i></button>'}</div>`;
-      body.innerHTML = top + groupHtml(g, state, { reveal: false, imageBase }) + nav;
+      body.innerHTML = top + groupHtml(g, state, { reveal: false, imageBase, flag: true }) + nav;
       drawPalette();
       save();
       if (listening && exam) {
-        sound.play(linesOf(g, state.index), () => {
-          left = wait[g.part] * g.questions.length;
-          const stateEl = () => body.querySelector('[data-role="audio-state"]');
-          if (stateEl()) stateEl().textContent = `Trả lời trong ${left} giây`;
-          countdown = setInterval(() => {
-            left--;
-            if (stateEl()) stateEl().textContent = `Trả lời trong ${left} giây`;
-            if (left <= 0) advance();
-          }, 1000);
-        });
+        const before = groups[state.index - 1];
+        if (!before || before.part !== g.part) {
+          setSkip('listen', 'Nghe luôn');
+          count(lead[g.part], g.part >= 3 ? 'Đọc trước câu hỏi, băng chạy sau' : 'Chuẩn bị, băng chạy sau', () => listen(g));
+        } else listen(g);
       }
+    }
+    function setSkip(act, text) {
+      const btn = body.querySelector('.tq-audio button');
+      if (btn) { btn.dataset.act = act; btn.textContent = text; }
+    }
+    function count(seconds, text, done) {
+      const draw = () => { const el = body.querySelector('[data-role="audio-state"]'); if (el) el.textContent = `${text} ${left} giây`; };
+      clearInterval(countdown);
+      left = seconds;
+      draw();
+      countdown = setInterval(() => { left--; draw(); if (left <= 0) { clearInterval(countdown); done(); } }, 1000);
+    }
+    function listen(g) {
+      clearInterval(countdown);
+      setSkip('skip', 'Sang câu kế tiếp');
+      body.querySelector('[data-role="audio-state"]').textContent = 'Đang phát…';
+      sound.play(linesOf(g, state.index), () => {
+        const after = groups[state.index + 1];
+        if (after && g.part >= 3 && after.part === g.part) {       // như đề giấy: nhìn trước được câu hỏi của đoạn sau
+          body.insertAdjacentHTML('beforeend', `<div class="tq-ahead"><div class="fw-semibold mb-3">Đọc trước đoạn kế tiếp</div>${groupHtml(after, state, { locked: true, imageBase })}</div>`);
+        }
+        count(wait[g.part] * g.questions.length, 'Trả lời trong', advance);
+      });
     }
     function advance() {
       clearInterval(countdown);
@@ -371,9 +393,7 @@
         <button type="button" class="btn btn-primary px-4" data-act="reading">Bắt đầu phần Reading</button></div>`;
       drawPalette();
     }
-    function askSubmit() {
-      clearInterval(countdown);
-      sound.stop();
+    function askSubmit() {          // không dừng băng: bấm "Làm tiếp" thì phần nghe vẫn đang chạy
       const missing = total - answeredCount();
       const panel = root.querySelector('[data-role="confirm"]');
       panel.hidden = false;
@@ -385,7 +405,7 @@
       body.innerHTML = '<div class="text-center py-5 text-muted">Đang chấm bài…</div>';
       const times = {}, used = state.spent || {};
       groups.forEach((g, k) => { if (used[k]) g.questions.forEach(q => { times[q.n] = Math.round(used[k] / g.questions.length * 10) / 10; }); });
-      post(root.dataset.submit, { answers: state.answers, seconds: state.elapsed, mode, times })
+      post(root.dataset.submit, { answers: state.answers, seconds: state.elapsed, mode, times, unsure: Object.keys(state.unsure) })
         .then(d => { if (!d.ok) throw new Error(); store.del(key); location.href = d.url; })
         .catch(() => { toast('Không nộp được bài, kiểm tra kết nối rồi bấm Nộp bài lại.', 'danger'); ticker = setInterval(tick, 1000); show(); });
     }
@@ -405,6 +425,13 @@
         drawPalette(); save();
         return;
       }
+      if (btn.dataset.flag) {
+        const n = btn.dataset.flag;
+        if (state.unsure[n]) delete state.unsure[n]; else state.unsure[n] = true;
+        btn.setAttribute('aria-pressed', !!state.unsure[n]);
+        drawPalette(); save();
+        return;
+      }
       if (btn.dataset.go != null) { sound.stop(); state.index = Number(btn.dataset.go); show(); return; }
       const act = btn.dataset.act;
       if (act === 'start') begin();
@@ -412,6 +439,7 @@
       else if (act === 'voice') sound.play([{ s: 'W', text: 'This is a sound check for the listening test.' }, { s: 'M', text: 'If you can hear both voices clearly, you are ready to begin.' }]);
       else if (act === 'play') sound.play(linesOf(groups[state.index], state.index));
       else if (act === 'stop') sound.stop();
+      else if (act === 'listen') listen(groups[state.index]);
       else if (act === 'skip' || act === 'next') advance();
       else if (act === 'prev') { sound.stop(); state.index--; show(); }
       else if (act === 'reading') show();

@@ -5,9 +5,9 @@
   "groups": [
     {"questions": [{
       "q": "When is the quarterly report supposed to be submitted?",
-      "options": ["To the regional manager.", "A quarter of the staff.", "Didn't you see the email from Linda?"],
+      "options": ["To the regional manager in the Chicago office.", "A quarter of the staff.", "Didn't you see the email from Linda?"],
       "answer": 2,
-      "explain": "Câu hỏi: “Báo cáo quý phải nộp khi nào?” Đáp đúng: “Didn't you see the email from Linda?” (Bạn chưa xem email của Linda à?) – trả lời bằng một câu hỏi ngược, ngụ ý thông tin đã có trong email. Đây là kiểu đáp gián tiếp điển hình ở mức điểm cao.\n“To the regional manager.” trả lời cho To whom (nộp cho ai). “A quarter of the staff.” lặp âm “quarterly” – “quarter” (một phần tư).",
+      "explain": "Câu hỏi: “Báo cáo quý phải nộp khi nào?” Đáp đúng: “Didn't you see the email from Linda?” (Bạn chưa xem email của Linda à?) – trả lời bằng một câu hỏi ngược, ngụ ý thông tin đã có trong email. Đây là kiểu đáp gián tiếp điển hình ở mức điểm cao.\n“To the regional manager in the Chicago office.” trả lời cho To whom (nộp cho ai). “A quarter of the staff.” lặp âm “quarterly” – “quarter” (một phần tư).",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -26,9 +26,9 @@
     }]},
     {"questions": [{
       "q": "Where did you put the samples from the factory?",
-      "options": ["Aren't they in the cabinet behind you?", "A simple design, I think.", "Early yesterday afternoon."],
+      "options": ["Aren't they in the cabinet behind you?", "A simple design, I think.", "Early yesterday afternoon, just after lunch."],
       "answer": 0,
-      "explain": "Câu hỏi: “Bạn để mấy mẫu hàng từ nhà máy ở đâu rồi?” Đáp đúng: “Aren't they in the cabinet behind you?” (Chẳng phải chúng ở trong tủ sau lưng bạn sao?) – câu hỏi ngược nhưng vẫn cho biết vị trí.\n“A simple design, I think.” là bẫy âm “samples” – “simple”. “Early yesterday afternoon.” là thời gian, trả lời cho When.",
+      "explain": "Câu hỏi: “Bạn để mấy mẫu hàng từ nhà máy ở đâu rồi?” Đáp đúng: “Aren't they in the cabinet behind you?” (Chẳng phải chúng ở trong tủ sau lưng bạn sao?) – câu hỏi ngược nhưng vẫn cho biết vị trí.\n“A simple design, I think.” là bẫy âm “samples” – “simple”. “Early yesterday afternoon, just after lunch.” là thời gian, trả lời cho When.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -40,9 +40,9 @@
     }]},
     {"questions": [{
       "q": "How are we going to reduce our shipping costs?",
-      "options": ["It costs twelve dollars to ship.", "I'm meeting a new carrier tomorrow.", "By the end of the quarter."],
+      "options": ["It costs twelve dollars to ship a small box.", "I'm meeting a new carrier tomorrow.", "By the end of the quarter."],
       "answer": 1,
-      "explain": "Câu hỏi: “Chúng ta sẽ giảm chi phí vận chuyển bằng cách nào?” Đáp đúng: “I'm meeting a new carrier tomorrow.” (Ngày mai tôi sẽ gặp một hãng vận chuyển mới.) – ngụ ý giải pháp là đổi hãng vận chuyển.\n“It costs twelve dollars to ship.” lặp “costs” và “ship” nhưng chỉ nêu mức giá. “By the end of the quarter.” trả lời cho When; chú ý “by” ở đây chỉ thời hạn chứ không phải cách thức.",
+      "explain": "Câu hỏi: “Chúng ta sẽ giảm chi phí vận chuyển bằng cách nào?” Đáp đúng: “I'm meeting a new carrier tomorrow.” (Ngày mai tôi sẽ gặp một hãng vận chuyển mới.) – ngụ ý giải pháp là đổi hãng vận chuyển.\n“It costs twelve dollars to ship a small box.” lặp “costs” và “ship” nhưng chỉ nêu mức giá. “By the end of the quarter.” trả lời cho When; chú ý “by” ở đây chỉ thời hạn chứ không phải cách thức.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -54,16 +54,16 @@
     }]},
     {"questions": [{
       "q": "Could you give the visitors a tour of the plant?",
-      "options": ["The plants need more water.", "They visited last spring.", "I have a conference call in five minutes."],
+      "options": ["The plants need more water during the summer.", "They visited last spring.", "I have a conference call in five minutes."],
       "answer": 2,
-      "explain": "Câu nhờ: “Bạn dẫn khách đi tham quan nhà máy được không?” (**plant** ở đây = nhà máy). Đáp đúng: “I have a conference call in five minutes.” (Năm phút nữa tôi có cuộc họp qua điện thoại.) – từ chối gián tiếp bằng cách nêu lý do bận.\n“The plants need more water.” dùng “plants” với nghĩa cây cối. “They visited last spring.” dùng “visited” gợi lại “visitors” và nói chuyện quá khứ.",
+      "explain": "Câu nhờ: “Bạn dẫn khách đi tham quan nhà máy được không?” (**plant** ở đây = nhà máy). Đáp đúng: “I have a conference call in five minutes.” (Năm phút nữa tôi có cuộc họp qua điện thoại.) – từ chối gián tiếp bằng cách nêu lý do bận.\n“The plants need more water during the summer.” dùng “plants” với nghĩa cây cối. “They visited last spring.” dùng “visited” gợi lại “visitors” và nói chuyện quá khứ.",
       "tag": "request"
     }]},
     {"questions": [{
       "q": "Why hasn't the order been shipped yet?",
-      "options": ["One of the items is out of stock.", "In order of priority.", "By express delivery."],
+      "options": ["One of the items is out of stock.", "In order of priority, starting at the top.", "By express delivery."],
       "answer": 0,
-      "explain": "Câu hỏi: “Tại sao đơn hàng vẫn chưa được gửi đi?” Đáp đúng: “One of the items is out of stock.” (Một trong các mặt hàng đang hết hàng.) – **out of stock** = hết hàng.\n“In order of priority.” lặp “order” với nghĩa thứ tự. “By express delivery.” trả lời cho How (gửi bằng cách nào), chỉ cùng chủ đề giao hàng.",
+      "explain": "Câu hỏi: “Tại sao đơn hàng vẫn chưa được gửi đi?” Đáp đúng: “One of the items is out of stock.” (Một trong các mặt hàng đang hết hàng.) – **out of stock** = hết hàng.\n“In order of priority, starting at the top.” lặp “order” với nghĩa thứ tự. “By express delivery.” trả lời cho How (gửi bằng cách nào), chỉ cùng chủ đề giao hàng.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -89,9 +89,9 @@
     }]},
     {"questions": [{
       "q": "Wasn't the air conditioner repaired last month?",
-      "options": ["Apparently it has broken down again.", "A pair of new ones.", "The weather conditions are good."],
+      "options": ["Apparently it has broken down again.", "A pair of new ones.", "The weather conditions are good for sailing."],
       "answer": 0,
-      "explain": "Câu hỏi phủ định: “Chẳng phải máy điều hòa đã được sửa tháng trước rồi sao?” Đáp đúng: “Apparently it has broken down again.” (Hình như nó lại hỏng nữa rồi.) – **break down** = hỏng hóc.\n“A pair of new ones.” là bẫy âm “repaired” – “pair”. “The weather conditions are good.” là bẫy âm “conditioner” – “conditions”.",
+      "explain": "Câu hỏi phủ định: “Chẳng phải máy điều hòa đã được sửa tháng trước rồi sao?” Đáp đúng: “Apparently it has broken down again.” (Hình như nó lại hỏng nữa rồi.) – **break down** = hỏng hóc.\n“A pair of new ones.” là bẫy âm “repaired” – “pair”. “The weather conditions are good for sailing.” là bẫy âm “conditioner” – “conditions”.",
       "tag": "negative-tag"
     }]},
     {"questions": [{

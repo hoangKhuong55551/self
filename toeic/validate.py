@@ -17,10 +17,14 @@ BLOCKS = {'p': ['text'], 'formula': ['text'], 'list': ['items'], 'table': ['head
 DOC_KINDS = {'email', 'letter', 'memo', 'notice', 'article', 'ad', 'form', 'chat', 'schedule', 'review',
              'webpage', 'invoice'}
 OPTION_COUNT = {1: 4, 2: 3, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4}
+# Tỉ lệ câu có đáp án đúng dài hơn hẳn các phương án khác không được vượt mức này (%), nếu không người học
+# chỉ cần chọn câu dài nhất. Ngẫu nhiên là khoảng 33% với 3 phương án và 25% với 4 phương án.
+LONGEST_LIMIT = {2: 45, 3: 40, 4: 40, 7: 40}
 LETTER_REF = re.compile(r'(?:đáp án|phương án|câu|chọn)\s*\(?[A-D]\)?(?![\w])', re.IGNORECASE)
 
 errors = []
 stats = Counter()
+longest = Counter()      # Part → số câu có đáp án đúng dài nhất
 
 
 def err(path, message):
@@ -230,6 +234,11 @@ def check_set(path, data):
         for qi, q in enumerate(questions):
             check_question(path, f'{where} câu {qi + 1}', q, OPTION_COUNT[part], part not in (1, 6))
             stats[f'questions:part{part}'] += 1
+            if part in LONGEST_LIMIT:
+                sizes = [len(o) for o in q.get('options') or [] if isinstance(o, str)]
+                answer = q.get('answer')
+                if isinstance(answer, int) and 0 <= answer < len(sizes):
+                    longest[part] += all(sizes[answer] > size for i, size in enumerate(sizes) if i != answer)
 
 
 def check_dictation(path, data):
@@ -244,6 +253,7 @@ def check_dictation(path, data):
 
 def main(only=''):
     seen = Counter()
+    longest.clear()
     for path in sorted(ROOT.rglob('*.json')):
         rel = path.relative_to(ROOT).as_posix()
         if only and not rel.startswith(only):
@@ -272,6 +282,11 @@ def main(only=''):
     for (section, word), count in seen.items():
         if count > 1 and section != 'topics' and section not in LEVEL_SECTIONS:   # mục theo sách/mức điểm: một từ có thể thuộc hai bài
             errors.append(f'vocab/{section}: từ "{word}" lặp {count} lần')
+    for part, limit in LONGEST_LIMIT.items():
+        total = stats[f'questions:part{part}']
+        if not only and total and longest[part] * 100 > limit * total:
+            errors.append(f'Part {part}: {longest[part]}/{total} câu có đáp án đúng dài nhất (tối đa {limit}%). '
+                          'Hãy viết dài thêm phương án sai ở một số câu')
     for key in sorted(stats):
         print(f'{key}: {stats[key]}')
     if errors:

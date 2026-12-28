@@ -20,7 +20,7 @@
         },
         {
           "q": "Why is Dr. Singh unavailable on Thursday?",
-          "options": ["The doctor is on vacation", "The clinic is being renovated", "The doctor will be at a professional event", "The doctor is ill"],
+          "options": ["The doctor is on vacation with family members", "The clinic is being renovated", "The doctor will be at a professional event", "The doctor is ill"],
           "answer": 2,
           "explain": "“Unfortunately, Dr. Singh has to attend a conference that day.” “Attend a conference” được nói khái quát thành “be at a professional event”. Từ “Unfortunately” báo hiệu tin không vui và lý do đi ngay sau. Các phương án nghỉ phép, sửa phòng khám, bị ốm đều không được nhắc đến.",
           "tag": "detail"
@@ -58,7 +58,7 @@
         },
         {
           "q": "How can listeners get a coupon?",
-          "options": ["By attending a demonstration", "By buying a cake", "By subscribing to a newsletter", "By filling out a survey"],
+          "options": ["By attending a demonstration", "By buying a cake", "By subscribing to a newsletter", "By filling out a customer survey"],
           "answer": 2,
           "explain": "“To get a discount coupon for your next visit, sign up for our newsletter at the customer service desk.” “Sign up for” = “subscribe to”. Bẫy: “attending a demonstration” – người đến xem trình diễn nhận được đồ ăn thử miễn phí (“free samples”), không phải phiếu giảm giá.",
           "tag": "detail"

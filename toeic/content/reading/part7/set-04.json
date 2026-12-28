@@ -50,7 +50,7 @@
         {
           "q": "Why did Ms. Tao write to Mr. Nolan?",
           "options": [
-            "To confirm that an order has been shipped",
+            "To confirm that an entire order has been shipped",
             "To advertise a new line of towels",
             "To report a delay affecting part of an order",
             "To request payment for a delivery"
@@ -167,13 +167,13 @@
           "q": "Why was Penhallow Design Studio not charged for delivery?",
           "options": [
             "Its order was worth more than a set amount",
-            "It ordered ten or more of one item",
+            "It ordered ten or more units of a single item",
             "It paid for the assembly service",
             "It is a returning business customer"
           ],
           "answer": 0,
           "tag": "cross-reference",
-          "explain": "Trang web: “Delivery: free on orders of $1,500 or more; otherwise a flat fee of $60.” Hóa đơn: “Subtotal: $2,705” và “Delivery: $0”. Đơn hàng vượt mốc $1,500 nên được miễn phí giao hàng. “It ordered ten or more of one item” là bẫy: điều kiện đó dẫn đến giảm thêm 5% chứ không liên quan đến phí giao hàng, và công ty cũng chỉ mua 4 bàn, 4 ghế."
+          "explain": "Trang web: “Delivery: free on orders of $1,500 or more; otherwise a flat fee of $60.” Hóa đơn: “Subtotal: $2,705” và “Delivery: $0”. Đơn hàng vượt mốc $1,500 nên được miễn phí giao hàng. “It ordered ten or more units of a single item” là bẫy: điều kiện đó dẫn đến giảm thêm 5% chứ không liên quan đến phí giao hàng, và công ty cũng chỉ mua 4 bàn, 4 ghế."
         },
         {
           "q": "Which item does Ms. Marchand want replaced?",
