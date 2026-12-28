@@ -19,10 +19,14 @@ def dashboard(request):
     """Trang chủ "Hôm nay": mọi thứ cần để ý trong ngày, gom tự động từ cả 5 phân hệ."""
     from automation.today import build_today
 
+    from .profile import streak_summary
+
     context, quests_done = build_today(request.user)
     for quest in quests_done:
         messages.success(request, f"🎯 Xong nhiệm vụ ngày: {quest.title}! +{quest.reward} XP")
     _announce_new_achievements(request)
+    # Tính sau cùng: nhiệm vụ và huy hiệu vừa chốt ở trên cũng là hoạt động của hôm nay
+    context['streak'] = streak_summary(request.user, timezone.localdate())
     return render(request, 'core/dashboard.html', context)
 
 
@@ -39,11 +43,14 @@ def _announce_new_achievements(request):
         bonus = f" +{xp} XP" if xp else ""
         messages.success(
             request, f"🏅 Mở khoá {len(newly_unlocked)} huy hiệu: {names} và "
-                     f"{len(newly_unlocked) - MAX_BADGE_TOASTS} huy hiệu khác!{bonus}")
+                     f"{len(newly_unlocked) - MAX_BADGE_TOASTS} huy hiệu khác!{bonus}",
+            extra_tags='badge gold bi-award-fill')
     else:
         for ach in newly_unlocked:
             bonus = f" +{ach.xp} XP" if ach.xp else ""
-            messages.success(request, f"🏅 Mở khoá huy hiệu: {ach.title}!{bonus}")
+            # Nhãn "badge <hạng> <icon>": app.js hiện thành thẻ mở khoá thay cho toast
+            messages.success(request, f"🏅 Mở khoá huy hiệu: {ach.title}!{bonus}",
+                             extra_tags=f'badge {ach.tier} {ach.icon}')
     return progress
 
 
@@ -507,14 +514,17 @@ def push_test(request):
 @login_required
 def profile_view(request):
     """Tổng quan: con số nổi bật, lưới hoạt động, huy hiệu mới và tóm tắt cây kỹ năng."""
-    from .profile import activity_grid, headline_stats, recent_badges
+    from .profile import activity_grid, headline_stats, recent_badges, streak_month, streak_summary
     from .skills import build_tree
 
     progress = _announce_new_achievements(request)
-    user = request.user
+    user, today = request.user, timezone.localdate()
+    streak = streak_summary(user, today)
     return render(request, 'core/profile.html', {
+        'streak': streak,
+        'streak_month': streak_month(streak['days'], today, request.GET.get('month', '')),
         'stats': headline_stats(user),
-        'activity': activity_grid(user, timezone.localdate()),
+        'activity': activity_grid(user, today),
         'recent_badges': recent_badges(user),
         'unlocked_count': sum(1 for p in progress if p['unlocked_at']),
         'total_count': len(progress),

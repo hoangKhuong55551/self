@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from django.db.models import Max, Q, Sum
-from django.db.models.functions import TruncDate
+from django.db.models.functions import ExtractHour, TruncDate
 from django.utils import timezone
 
 
@@ -95,6 +95,21 @@ def _active_days(user):
     return (XPEvent.objects.filter(user=user, amount__gt=0)
             .annotate(day=TruncDate('created_at', tzinfo=timezone.get_current_timezone()))
             .values('day').distinct().count())
+
+
+def _early_days(user):
+    """Số ngày có hoạt động từ 5 giờ tới trước 8 giờ sáng."""
+    from .models import XPEvent
+    tz = timezone.get_current_timezone()
+    return (XPEvent.objects.filter(user=user, amount__gt=0)
+            .annotate(hour=ExtractHour('created_at', tzinfo=tz), day=TruncDate('created_at', tzinfo=tz))
+            .filter(hour__gte=5, hour__lt=8).order_by().values('day').distinct().count())
+
+
+def _perfect_days(user):
+    """Số ngày hoàn thành cả bộ nhiệm vụ ngày (khoá thưởng trong automation/quests.py)."""
+    from .models import XPEvent
+    return XPEvent.objects.filter(user=user, key__startswith='quest_bonus:').count()
 
 
 def _reflections(user):
@@ -458,6 +473,14 @@ _GROUPS = [
           _quests),
         A('quests_100', 'Săn nhiệm vụ chuyên nghiệp', 'Hoàn thành 100 nhiệm vụ ngày', 'bi-binoculars', 'gold', 100,
           250, _quests),
+        A('early_1', 'Dậy sớm', 'Hoạt động trong khoảng 5 giờ đến 8 giờ sáng', 'bi-sunrise-fill', 'bronze', 1, 10,
+          _early_days),
+        A('early_14', 'Bình minh của tôi', 'Hoạt động buổi sáng sớm vào 14 ngày khác nhau', 'bi-brightness-high-fill',
+          'silver', 14, 80, _early_days),
+        A('perfect_1', 'Một ngày trọn vẹn', 'Hoàn thành cả 3 nhiệm vụ trong một ngày', 'bi-check-circle-fill',
+          'bronze', 1, 20, _perfect_days),
+        A('perfect_14', 'Trọn vẹn thành quen', 'Hoàn thành cả 3 nhiệm vụ ngày vào 14 ngày khác nhau',
+          'bi-calendar2-heart-fill', 'gold', 14, 150, _perfect_days),
         A('reflection_1', 'Nhìn lại', 'Viết tổng kết tuần đầu tiên', 'bi-journal-check', 'bronze', 1, 15,
           _reflections),
         A('reflections_4', 'Một tháng nhìn lại', 'Viết 4 bản tổng kết tuần', 'bi-journal-richtext', 'silver', 4, 60,

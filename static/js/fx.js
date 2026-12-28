@@ -6,7 +6,7 @@
  *  4. Pháo giấy dùng chung: LifeFX.confetti(x, y)
  *  5. Khối nội dung hiện ra lần lượt (trong màn hình) hoặc khi cuộn tới
  *  6. Thanh tiến độ chạy từ 0 bằng lò xo
- *  7. Gợn sóng tại điểm bấm  9. Biểu đồ mọc lần lượt
+ *  7. Gợn sóng tại điểm bấm  8. Đánh dấu xong việc (data-done-form)  9. Biểu đồ mọc lần lượt
  *
  * Tôn trọng prefers-reduced-motion: tắt chuyển động, vẫn hiển thị kết quả cuối.
  */
@@ -174,17 +174,50 @@ window.LifeFX = (function () {
     }
   }
 
-  function levelUp(level) {
-    document.dispatchEvent(new Event('lifeos:level'));
+  // Thẻ chúc mừng (lên cấp, mở huy hiệu): xếp hàng, thẻ trước đóng rồi mới tới thẻ sau
+  const party = [];
+  let partying = false;
+
+  function celebrate(card) { party.push(card); if (!partying) nextParty(); }
+
+  function nextParty() {
+    const card = party.shift();
+    partying = !!card;
+    if (!card) return;
+    document.dispatchEvent(new Event(card.event));
     const banner = document.createElement('div');
     banner.className = 'fx-levelup';
     banner.setAttribute('role', 'status');
-    banner.innerHTML = '<div class="fx-levelup-card"><div class="fx-levelup-icon"><i class="bi bi-star-fill"></i></div><div><div class="fx-levelup-title"></div><div class="fx-levelup-sub">Hồi 10 HP. Tiếp tục phát huy!</div></div></div>';
-    banner.querySelector('.fx-levelup-title').textContent = 'Lên cấp ' + level + '!';
+    banner.innerHTML = '<div class="fx-levelup-card"><div class="fx-levelup-icon"></div><div><div class="fx-levelup-title"></div><div class="fx-levelup-sub"></div></div></div>';
+    const icon = document.createElement('i');
+    icon.className = 'bi ' + card.icon;
+    const medal = banner.querySelector('.fx-levelup-icon');
+    medal.append(icon);
+    if (card.tier) medal.classList.add('mini-medal', 'tier-' + card.tier);
+    // Nhãn dán của bạn đồng hành đứng cạnh thẻ (ảnh để nguyên)
+    const src = document.getElementById('buddy')?.dataset.celebrate;
+    if (src) {
+      const img = document.createElement('img');
+      img.className = 'fx-levelup-friend';
+      img.alt = '';
+      img.src = src;
+      banner.firstChild.append(img);
+    }
+    banner.querySelector('.fx-levelup-title').textContent = card.title;
+    banner.querySelector('.fx-levelup-sub').textContent = card.sub;
     document.body.appendChild(banner);
-    confetti(innerWidth / 2, innerHeight * 0.35, 160);
+    confetti(innerWidth / 2, innerHeight * 0.35, card.pieces);
     setTimeout(() => banner.classList.add('is-leaving'), 2600);
-    setTimeout(() => banner.remove(), 3100);
+    setTimeout(() => { banner.remove(); nextParty(); }, 3100);
+  }
+
+  function levelUp(level) {
+    celebrate({ event: 'lifeos:level', icon: 'bi-star-fill', title: 'Lên cấp ' + level + '!', sub: 'Hồi 10 HP. Tiếp tục phát huy!', pieces: 160 });
+  }
+
+  function badge(text, tier, icon) {
+    const [title, ...rest] = text.split(': ');
+    celebrate({ event: 'lifeos:badge', icon, tier, title: rest.length ? title : 'Mở khoá huy hiệu', sub: rest.join(': ') || text, pieces: 90 });
   }
 
   // So XP/level với lần xem trước (lưu theo user trong sessionStorage) để báo phần thưởng
@@ -310,6 +343,29 @@ window.LifeFX = (function () {
     }, { passive: true });
   }
 
+  // ───────────── 8. Đánh dấu xong: tick, gạch ngang, hạt sáng rồi mới gửi form ─────────────
+  // Form có data-done-form (task, thói quen). Máy chủ vẫn là nơi ghi nhận và cộng XP;
+  // khoá form trong lúc chạy hiệu ứng nên bấm liên tiếp chỉ gửi một lần.
+  function initDoneForms() {
+    document.addEventListener('submit', e => {
+      const form = e.target.closest('[data-done-form]');
+      if (!form || e.defaultPrevented) return;
+      if (form.classList.contains('is-finishing')) { e.preventDefault(); return; }
+      const btn = form.querySelector('button');
+      if (still() || !btn || btn.matches('.is-done, .btn-success')) return; // bỏ tick: gửi luôn
+      e.preventDefault();
+      form.classList.add('is-finishing');
+      form.closest('.today-row, .timeline-item')?.classList.add('is-finishing');
+      const r = (btn.querySelector('.habit-ring-art') || btn).getBoundingClientRect();
+      confetti(r.left + r.width / 2, r.top + r.height / 2, 22);
+      setTimeout(() => form.submit(), 480);
+    });
+    // Quay lại bằng nút Back: trang lấy từ bộ nhớ đệm, mở khoá các form
+    addEventListener('pageshow', e => {
+      if (e.persisted) document.querySelectorAll('.is-finishing').forEach(el => el.classList.remove('is-finishing'));
+    });
+  }
+
   // ───────────── 9. Biểu đồ: cột/điểm mọc lên lần lượt ─────────────
   // Đặt mặc định ngay (không chờ DOMContentLoaded) vì các trang tạo chart ở block extra_js.
   if (window.Chart && !still()) {
@@ -342,7 +398,8 @@ window.LifeFX = (function () {
     initPage();
     initXPWatcher();
     initRipple();
+    initDoneForms();
   }));
 
-  return { confetti, xpGain, levelUp, syncXP, floatText, countUp, initPage };
+  return { confetti, xpGain, levelUp, badge, syncXP, floatText, countUp, initPage };
 })();

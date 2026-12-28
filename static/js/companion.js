@@ -1,7 +1,7 @@
 /**
  * Life OS — bạn đồng hành ở góc màn hình.
  *
- * Nghe các sự kiện do fx.js / app.js phát ra (lifeos:xp, lifeos:level, lifeos:toast, lifeos:page)
+ * Nghe các sự kiện do fx.js / app.js phát ra (lifeos:xp, lifeos:level, lifeos:badge, lifeos:toast, lifeos:page)
  * rồi đổi ảnh và nói một câu ngắn. Chỉ tự lên tiếng khi người dùng vừa làm được gì đó,
  * còn lời chào và lời nhắc nghỉ hiện tối đa một lần (mỗi ngày / mỗi phiên) để không làm phiền.
  * Trạng thái ẩn/hiện nhớ theo thiết bị: '' (hiện) | 'mini' (thu nhỏ) | 'off' (tắt ở menu Màu chủ đạo).
@@ -26,6 +26,7 @@
     xp: { rank: 2, face: 'happy', lines: ['Bạn làm tốt lắm!', 'Thêm một việc nữa xong rồi!', 'Giỏi quá đi!', 'Cứ thế này nhé!'] },
     allDone: { rank: 3, face: 'cheer', lines: ['Xong hết nhiệm vụ hôm nay rồi!', 'Hôm nay chúng ta đã làm rất tốt!'] },
     badge: { rank: 3, face: 'celebrate', lines: ['Có huy hiệu mới kìa!', 'Thêm một huy hiệu vào bộ sưu tập!'] },
+    streak: { rank: 3, face: 'cheer', lines: ['{n} ngày liên tiếp rồi, giỏi quá!', 'Chuỗi {n} ngày! Mai mình gặp lại nhé.'] },
     level: { rank: 4, face: 'celebrate', lines: ['Lên cấp rồi! Chúc mừng bạn!', 'Wow, cấp mới luôn!'] },
   };
   const SHOW_MS = 5000, IDLE_MS = 15 * 60 * 1000;
@@ -71,7 +72,7 @@
   }
 
   /** Trả về true nếu đã nói; false khi đang tắt, thu nhỏ hoặc đang nói chuyện quan trọng hơn. */
-  function say(name) {
+  function say(name, n = '') {
     const mood = MOODS[name];
     if (state || mood.rank < rank || document.querySelector('[data-focus]')) return false;
     const pool = mood.lines.filter(l => l !== lastLine);
@@ -79,20 +80,25 @@
     clearTimeout(timer);
     rank = mood.rank;
     face(mood.face);
-    bubble.textContent = lastLine;
+    bubble.textContent = lastLine.replace('{n}', n);
     root.classList.add('is-talking');
     timer = setTimeout(quiet, SHOW_MS);
     return true;
   }
 
-  function once(area, key, mark, name) {
-    if (store.get(area, key) !== mark && say(name)) store.set(area, key, mark);
+  function once(area, key, mark, name, n) {
+    if (store.get(area, key) === mark || !say(name, n)) return false;
+    store.set(area, key, mark);
+    return true;
   }
 
   function onPage() {
     const done = document.querySelector('[data-quests-all-done]');
-    if (done) once(local, 'lifeos-buddy-done', today(), 'allDone');
-    else if (/^\/(english|toeic|academic)\//.test(location.pathname)) once(local, 'lifeos-buddy-study', today(), 'study');
+    const streak = document.querySelector('[data-streak-milestone]')?.dataset.streakMilestone;
+    if (done && once(local, 'lifeos-buddy-done', today(), 'allDone')
+      || streak && once(local, 'lifeos-buddy-streak', today() + ':' + streak, 'streak', streak)) {
+      window.LifeFX?.confetti(innerWidth / 2, innerHeight / 3, 120);
+    } else if (/^\/(english|toeic|academic)\//.test(location.pathname)) once(local, 'lifeos-buddy-study', today(), 'study');
     else if (location.pathname === '/') once(local, 'lifeos-buddy-hello', today(), hour() < 11 ? 'morning' : hour() < 18 ? 'day' : 'night');
   }
 
@@ -102,6 +108,7 @@
 
   document.addEventListener('lifeos:xp', () => say('xp'));
   document.addEventListener('lifeos:level', () => say('level'));
+  document.addEventListener('lifeos:badge', () => say('badge'));
   document.addEventListener('lifeos:page', onPage);
   document.addEventListener('lifeos:toast', e => {
     if (e.detail.type === 'danger') say('error');

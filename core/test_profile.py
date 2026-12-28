@@ -1,6 +1,6 @@
 """Trang Cá nhân: tổng quan, cây kỹ năng, cài đặt (hồ sơ, nhắc việc, mật khẩu)."""
 import math
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 from io import BytesIO
 
 from django.contrib.auth import get_user_model
@@ -11,9 +11,9 @@ from django.utils import timezone
 
 from core import skills
 from core.models import Event, SkillUnlock, XPEvent
-from core.profile import activity_grid
+from core.profile import activity_grid, streak_month, streak_summary
 from core.reminders import due_reminders
-from productivity.models import Goal, Task
+from productivity.models import Goal, Habit, Task
 
 User = get_user_model()
 
@@ -150,6 +150,40 @@ class OverviewTests(Base):
         self.assertContains(r, 'Xong việc 1')
         self.assertEqual(r.context['stats'][0]['value'], 1)
         self.assertEqual(r.context['unlocked_count'], 1)
+
+    def _xp_on(self, *days_ago):
+        for n in days_ago:
+            event = XPEvent.objects.create(user=self.user, key=f'streak-test:{n}', amount=5)
+            moment = timezone.make_aware(datetime.combine(self.today - timedelta(days=n), time(12)))
+            XPEvent.objects.filter(pk=event.pk).update(created_at=moment)
+
+    def test_streak_survives_until_the_day_ends(self):
+        self._xp_on(1, 2, 5, 6, 7, 8)
+        s = streak_summary(self.user, self.today)
+        self.assertEqual((s['current'], s['best'], s['active_today'], s['next'], s['milestone']), (2, 4, False, 3, 0))
+        self._xp_on(0)
+        s = streak_summary(self.user, self.today)
+        self.assertEqual((s['current'], s['next'], s['left'], s['milestone']), (3, 7, 4, 3))
+
+    def test_streak_broken_after_a_missed_day(self):
+        self._xp_on(2, 3)
+        self.assertEqual(streak_summary(self.user, self.today)['current'], 0)
+
+    def test_streak_month_bounds(self):
+        day = date(2026, 3, 15)
+        march = streak_month({date(2026, 3, 1), date(2026, 2, 28)}, day, '2026-03')
+        self.assertEqual((march['count'], march['prev'], march['next']), (1, date(2026, 2, 28), None))
+        self.assertEqual(streak_month(set(), day, '2026-02')['next'], date(2026, 3, 1))
+        for bad in ('', 'abc', '2099-01', '2026-13'):
+            self.assertEqual(streak_month(set(), day, bad)['first'], date(2026, 3, 1))
+
+    def test_streak_calendar_and_unlock_card_are_rendered(self):
+        self._xp_on(0)
+        self.assertContains(self.client.get(reverse('core:profile') + '?month=0001-01'), 'id="streak"')
+        Habit.objects.bulk_create(Habit(user=self.user, name=f'H{i}') for i in range(3))
+        r = self.client.get(reverse('core:dashboard'))
+        self.assertContains(r, 'data-extra="badge ')
+        self.assertContains(r, 'streak-week')
 
     def test_activity_grid_groups_xp_by_local_day(self):
         XPEvent.objects.create(user=self.user, key='a', amount=10)
