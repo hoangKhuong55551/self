@@ -51,7 +51,7 @@
       "questions": [
         {
           "q": "What problem does the speaker mention?",
-          "options": ["Some banner stands were damaged", "Some printed materials cannot be located", "A courier refused to make a delivery", "A booth was given to another exhibitor"],
+          "options": ["Some banner stands were damaged in transit", "Some printed materials cannot be located", "A courier refused to make a delivery", "A booth was given to another exhibitor"],
           "answer": 1,
           "explain": "“…the two boxes of product catalogs aren't here.” Hai thùng catalog không thấy đâu = “some printed materials cannot be located”. Bẫy: “some banner stands were damaged” – giá treo băng rôn “arrived fine”; “a courier refused to make a delivery” ngược với trang theo dõi đơn hàng, vốn ghi hàng đã được giao hôm qua.",
           "tag": "detail"
@@ -83,7 +83,7 @@
       "questions": [
         {
           "q": "What is the talk mainly about?",
-          "options": ["Cutting down on discarded food", "Hiring a new head baker", "Changing a lunch menu", "Raising money for a shelter"],
+          "options": ["Cutting down on discarded food", "Hiring a new head baker", "Changing a lunch menu", "Raising money for a local shelter"],
           "answer": 0,
           "explain": "“…we've been throwing away far too much food at the end of each night… So, two changes.” Hai thay đổi (nướng bánh thành hai mẻ nhỏ, tặng đồ thừa) đều nhằm giảm lượng thức ăn bị vứt bỏ = “cutting down on discarded food”. Bẫy: “raising money for a shelter” – nhà tạm trú nhận thức ăn thừa chứ không ai quyên tiền; “lunch” chỉ xuất hiện trong “lunch rush”.",
           "tag": "gist"
@@ -97,7 +97,7 @@
         },
         {
           "q": "What does the speaker say will happen to leftover items?",
-          "options": ["They will be sold at a discount", "They will be used the following morning", "They will be donated to a local organization", "They will be picked up at two o'clock"],
+          "options": ["They will be sold at a discount", "They will be used the following morning", "They will be donated to a local organization", "They will be picked up by employees at two o'clock"],
           "answer": 2,
           "explain": "“…whatever's left at closing will go to the Greene Street shelter rather than the bin.” Đồ thừa được chuyển cho nhà tạm trú = “donated to a local organization”. Bẫy: “picked up at two o'clock” lẫn hai mốc giờ – hai giờ là lúc thợ nướng thứ hai vào ca, còn xe của nhà tạm trú đến lúc “ten fifteen each night”.",
           "tag": "detail"
@@ -115,7 +115,7 @@
       "questions": [
         {
           "q": "Who is Dr. Hartmann?",
-          "options": ["The owner of twelve firms", "A radio station manager", "An office furniture designer", "An author who studied work environments"],
+          "options": ["The owner of twelve office furniture firms", "A radio station manager", "An office furniture designer", "An author who studied work environments"],
           "answer": 3,
           "explain": "“…Dr. Liesel Hartmann, whose new book, The Quiet Office, argues that open-plan workplaces cost companies far more than they save.” Bà viết sách và bỏ ba năm đo mức độ bị ngắt quãng của nhân viên = “an author who studied work environments”. Bẫy: “the owner of twelve firms” – mười hai công ty là nơi bà khảo sát, không phải tài sản của bà.",
           "tag": "detail"
@@ -147,7 +147,7 @@
       "questions": [
         {
           "q": "What does the speaker suggest about the change to the itinerary?",
-          "options": ["It was requested by the hotel", "It will make the tour ten minutes longer", "She was unable to tell the group about it earlier", "She arranged it to save money"],
+          "options": ["It was requested by the hotel", "It will make the whole tour about ten minutes longer", "She was unable to tell the group about it earlier", "She arranged it to save money"],
           "answer": 2,
           "explain": "“Unfortunately, the furnace is shut down on Mondays, which I only found out this morning.” “Only found out this morning” – sáng nay cô mới biết, nên ngụ ý cô không thể báo cho đoàn sớm hơn. Bẫy: “ten minutes longer” lấy con số “ten minutes” – đó là quãng đi bộ tới xưởng thủy tinh; khách sạn chỉ là nơi gặp cô tối nay nếu ai chưa hài lòng.",
           "tag": "inference"

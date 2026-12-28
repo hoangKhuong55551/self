@@ -5,16 +5,16 @@
   "groups": [
     {"questions": [{
       "q": "Where is the annual shareholders' meeting being held this year?",
-      "options": ["On the fifteenth of March.", "At a hotel near the airport.", "Yes, I hold some shares."],
+      "options": ["On the fifteenth of March, as usual.", "At a hotel near the airport.", "Yes, I hold some shares."],
       "answer": 1,
-      "explain": "Câu hỏi: “Năm nay đại hội cổ đông thường niên được tổ chức ở đâu?” Đáp đúng: “At a hotel near the airport.” (Tại một khách sạn gần sân bay.)\n“On the fifteenth of March.” là ngày tháng, trả lời cho When. “Yes, I hold some shares.” dùng Yes cho câu hỏi Wh-; “hold” và “shares” chỉ lặp âm của “held” và “shareholders”.",
+      "explain": "Câu hỏi: “Năm nay đại hội cổ đông thường niên được tổ chức ở đâu?” Đáp đúng: “At a hotel near the airport.” (Tại một khách sạn gần sân bay.)\n“On the fifteenth of March, as usual.” là ngày tháng, trả lời cho When. “Yes, I hold some shares.” dùng Yes cho câu hỏi Wh-; “hold” và “shares” chỉ lặp âm của “held” và “shareholders”.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "This month's electricity bill seems unusually high.",
-      "options": ["Bill is on vacation this week.", "The lights are on the ceiling.", "We've been running the heaters all day."],
+      "options": ["Bill is on vacation this week.", "The lights are on the ceiling above the table.", "We've been running the heaters all day."],
       "answer": 2,
-      "explain": "Câu trần thuật: “Hóa đơn tiền điện tháng này có vẻ cao bất thường.” Đáp đúng: “We've been running the heaters all day.” (Chúng ta bật máy sưởi suốt cả ngày mà.) – giải thích nguyên nhân.\n“Bill is on vacation this week.” dùng “Bill” là tên người, trùng âm với “bill” (hóa đơn). “The lights are on the ceiling.” chỉ liên tưởng tới điện, không phản hồi vấn đề.",
+      "explain": "Câu trần thuật: “Hóa đơn tiền điện tháng này có vẻ cao bất thường.” Đáp đúng: “We've been running the heaters all day.” (Chúng ta bật máy sưởi suốt cả ngày mà.) – giải thích nguyên nhân.\n“Bill is on vacation this week.” dùng “Bill” là tên người, trùng âm với “bill” (hóa đơn). “The lights are on the ceiling above the table.” chỉ liên tưởng tới điện, không phản hồi vấn đề.",
       "tag": "statement"
     }]},
     {"questions": [{
@@ -33,9 +33,9 @@
     }]},
     {"questions": [{
       "q": "Who should I contact about a problem with my paycheck?",
-      "options": ["I checked it twice.", "Try the payroll department.", "By direct deposit."],
+      "options": ["I checked it twice.", "Try the payroll department.", "By direct deposit every other Friday."],
       "answer": 1,
-      "explain": "Câu hỏi: “Tôi nên liên hệ ai về vấn đề với phiếu lương của mình?” Đáp đúng: “Try the payroll department.” (Bạn thử hỏi bộ phận tính lương xem.) – câu hỏi Who có thể được trả lời bằng tên phòng ban.\n“I checked it twice.” là bẫy âm “paycheck” – “checked”. “By direct deposit.” nói về cách nhận lương, trả lời cho How.",
+      "explain": "Câu hỏi: “Tôi nên liên hệ ai về vấn đề với phiếu lương của mình?” Đáp đúng: “Try the payroll department.” (Bạn thử hỏi bộ phận tính lương xem.) – câu hỏi Who có thể được trả lời bằng tên phòng ban.\n“I checked it twice.” là bẫy âm “paycheck” – “checked”. “By direct deposit every other Friday.” nói về cách nhận lương, trả lời cho How.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -54,9 +54,9 @@
     }]},
     {"questions": [{
       "q": "When do you expect the renovation to be finished?",
-      "options": ["On the second floor.", "Not until late September.", "I expect so."],
+      "options": ["On the second floor of the building.", "Not until late September.", "I expect so."],
       "answer": 1,
-      "explain": "Câu hỏi: “Bạn dự kiến khi nào việc cải tạo sẽ xong?” Đáp đúng: “Not until late September.” (Phải đến cuối tháng Chín mới xong.) – **not until** + mốc thời gian.\n“On the second floor.” là nơi chốn, trả lời cho Where. “I expect so.” lặp “expect” nhưng là câu đáp cho câu hỏi Yes/No.",
+      "explain": "Câu hỏi: “Bạn dự kiến khi nào việc cải tạo sẽ xong?” Đáp đúng: “Not until late September.” (Phải đến cuối tháng Chín mới xong.) – **not until** + mốc thời gian.\n“On the second floor of the building.” là nơi chốn, trả lời cho Where. “I expect so.” lặp “expect” nhưng là câu đáp cho câu hỏi Yes/No.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -68,9 +68,9 @@
     }]},
     {"questions": [{
       "q": "Why did Karen leave the office so early?",
-      "options": ["At around three o'clock.", "She has a dentist appointment.", "Yes, she left a message."],
+      "options": ["At around three o'clock.", "She has a dentist appointment.", "Yes, she left a message for you."],
       "answer": 1,
-      "explain": "Câu hỏi: “Sao Karen rời văn phòng sớm thế?” Đáp đúng: “She has a dentist appointment.” (Cô ấy có hẹn khám răng.) – nêu lý do trực tiếp, không cần “Because”.\n“At around three o'clock.” trả lời cho When (rời đi lúc nào). “Yes, she left a message.” dùng Yes cho câu hỏi Why; “left a message” (để lại lời nhắn) chỉ lặp động từ “leave”.",
+      "explain": "Câu hỏi: “Sao Karen rời văn phòng sớm thế?” Đáp đúng: “She has a dentist appointment.” (Cô ấy có hẹn khám răng.) – nêu lý do trực tiếp, không cần “Because”.\n“At around three o'clock.” trả lời cho When (rời đi lúc nào). “Yes, she left a message for you.” dùng Yes cho câu hỏi Why; “left a message” (để lại lời nhắn) chỉ lặp động từ “leave”.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -89,9 +89,9 @@
     }]},
     {"questions": [{
       "q": "What kind of experience does the position require?",
-      "options": ["It's a full time position.", "At least three years in sales.", "The experience was wonderful."],
+      "options": ["It's a full time position.", "At least three years in sales.", "The experience was wonderful for all of us."],
       "answer": 1,
-      "explain": "Câu hỏi: “Vị trí này yêu cầu kinh nghiệm như thế nào?” Đáp đúng: “At least three years in sales.” (Ít nhất ba năm trong mảng bán hàng.)\n“It's a full time position.” lặp “position” nhưng nói về hình thức làm việc. “The experience was wonderful.” lặp “experience” với nghĩa trải nghiệm, không phải kinh nghiệm làm việc.",
+      "explain": "Câu hỏi: “Vị trí này yêu cầu kinh nghiệm như thế nào?” Đáp đúng: “At least three years in sales.” (Ít nhất ba năm trong mảng bán hàng.)\n“It's a full time position.” lặp “position” nhưng nói về hình thức làm việc. “The experience was wonderful for all of us.” lặp “experience” với nghĩa trải nghiệm, không phải kinh nghiệm làm việc.",
       "tag": "wh"
     }]},
     {"questions": [{

@@ -19,6 +19,7 @@
             </div>
             {% if attempt.kind == 'test' %}
             <div class="small text-dim mt-1">Điểm quy đổi ước tính trên thang {% if section == 'reading' %}495 (chỉ phần Reading){% else %}990{% endif %}{% if target %} · mục tiêu của bạn: {{ target }}{% endif %}{% if attempt.detail.mode == 'free' %} · làm ở chế độ luyện tự do{% endif %}</div>
+            {% if met_percent %}<div class="small mt-1"><i class="bi bi-arrow-repeat me-1"></i>{{ met_percent }}% câu trong đề bạn đã gặp trước đó{% if met_percent >= 20 %}, nên điểm này có thể cao hơn thực lực{% endif %}.</div>{% endif %}
             {% if calibrated %}<div class="small mt-1"><i class="bi bi-sliders me-1"></i>Sau hiệu chỉnh theo đề chính thức: <strong>{% if section == 'reading' %}{{ calibrated.reading }}{% else %}{{ calibrated.total }}{% endif %}</strong>{% if section != 'reading' %} (Nghe {{ calibrated.listening }} · Đọc {{ calibrated.reading }}){% endif %}</div>{% endif %}
             {% endif %}
         </div>
@@ -102,8 +103,9 @@
 
 {% if review %}
 <div class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-sm {% if not only_wrong %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'toeic:attempt' attempt.pk %}">Tất cả câu</a>
-    <a class="btn btn-sm {% if only_wrong %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=wrong">Chỉ câu sai ({{ attempt.wrong }})</a>
+    <a class="btn btn-sm {% if show != 'wrong' and show != 'unsure' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'toeic:attempt' attempt.pk %}">Tất cả câu</a>
+    <a class="btn btn-sm {% if show == 'wrong' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=wrong">Chỉ câu sai ({{ attempt.wrong }})</a>
+    {% if unsure_count %}<a class="btn btn-sm {% if show == 'unsure' %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="?show=unsure">Câu chưa chắc ({{ unsure_count }})</a>{% endif %}
 </div>
 {% for g in review %}
 {% ifchanged g.part %}{% if exam %}<h5 class="fw-bold mt-4 mb-3" id="part{{ g.part }}">Part {{ g.part }}</h5>{% endif %}{% endifchanged %}
@@ -126,7 +128,7 @@
     </details>{% elif g.audio %}<details class="tq-script"><summary>Lời thoại</summary>{% for line in g.audio %}<p><b>{{ line.s|speaker }}:</b> {{ line.text }}</p>{% endfor %}</details>{% endif %}
     <div class="tq-questions">
         {% for q in g.questions %}
-        {% if not only_wrong or not q.ok %}
+        {% if not q.hidden %}
         <div class="tq-question" id="q{{ q.n }}">
             <div class="tq-qhead"><span class="tq-qn {% if q.ok %}is-ok{% else %}is-bad{% endif %}">{{ q.n }}</span>
                 {% if q.q %}<span>{{ q.q|rich }}</span>{% elif g.part == 6 %}<span class="text-dim">Chỗ trống số {{ q.n }}</span>{% else %}<span class="text-dim">Bốn câu mô tả:</span>{% endif %}
@@ -137,7 +139,7 @@
                 {% endfor %}
             </div>
             <div class="tq-explain {% if q.ok %}is-ok{% else %}is-bad{% endif %}">
-                <div class="fw-semibold mb-1">{% if q.ok %}<i class="bi bi-check-circle-fill me-1"></i>Chính xác{% elif q.skipped %}<i class="bi bi-dash-circle me-1"></i>Chưa trả lời{% else %}<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng{% endif %}{% if q.tag %} <span class="badge text-bg-secondary fw-normal ms-1">{{ q.tag }}</span>{% endif %}{% if q.seconds %} <span class="badge {% if q.slow %}text-bg-warning{% else %}text-bg-secondary{% endif %} fw-normal ms-1"><i class="bi bi-clock me-1"></i>{{ q.seconds|mmss }}</span>{% endif %}</div>
+                <div class="fw-semibold mb-1">{% if q.ok %}<i class="bi bi-check-circle-fill me-1"></i>Chính xác{% elif q.skipped %}<i class="bi bi-dash-circle me-1"></i>Chưa trả lời{% else %}<i class="bi bi-x-circle-fill me-1"></i>Chưa đúng{% endif %}{% if q.unsure %} <span class="badge text-bg-warning fw-normal ms-1"><i class="bi bi-flag-fill me-1"></i>Chưa chắc</span>{% endif %}{% if q.tag %} <span class="badge text-bg-secondary fw-normal ms-1">{{ q.tag }}</span>{% endif %}{% if q.seconds %} <span class="badge {% if q.slow %}text-bg-warning{% else %}text-bg-secondary{% endif %} fw-normal ms-1"><i class="bi bi-clock me-1"></i>{{ q.seconds|mmss }}</span>{% endif %}</div>
                 {{ q.explain|rich }}
             </div>
         </div>
@@ -151,4 +153,4 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.9"></script>{% endblock %}

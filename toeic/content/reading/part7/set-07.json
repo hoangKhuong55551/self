@@ -15,7 +15,7 @@
         {
           "q": "At 9:14 A.M., what does Ms. Okafor most likely mean when she writes, \"Either works for me\"?",
           "options": [
-            "She is able to supervise both the painters and the delivery",
+            "She is able to supervise both the painters and the delivery by herself",
             "She would accept delivery on Thursday afternoon or on Friday morning",
             "She does not mind which of the building's lifts is used",
             "She is prepared to pay for redelivery if necessary"
@@ -29,7 +29,7 @@
           "options": [
             "The painters are scheduled to arrive at noon",
             "The lift will be shut down this afternoon",
-            "The supplier's office closes early today",
+            "The supplier's office closes earlier than usual today",
             "A change made later would cost the company money"
           ],
           "answer": 3,
@@ -151,7 +151,7 @@
           "q": "What is implied about Mr. Achterberg?",
           "options": [
             "He intends to buy new office furniture",
-            "He is planning to hire more translators",
+            "He is planning to hire additional translators",
             "He has seen more than one suite in person",
             "He has rented from Ms. Varga before"
           ],

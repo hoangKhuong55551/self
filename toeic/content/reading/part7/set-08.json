@@ -89,7 +89,7 @@
             "Approval from Dr. Petrov",
             "Word that a colleague is available",
             "A completed scoring sheet",
-            "The candidates' travel details"
+            "The candidates' confirmed travel details"
           ],
           "answer": 1,
           "tag": "detail",
@@ -140,12 +140,12 @@
           "options": [
             "It is being paid for by the Hotel Solano",
             "It overlaps with the period set aside for interviews",
-            "It will prevent her from applying by the deadline",
+            "It will prevent her from applying by the stated deadline",
             "It is to attend a trade exhibition"
           ],
           "answer": 1,
           "tag": "cross-reference",
-          "explain": "Quảng cáo: “Interviews will be held in the week of 26 May.” E-mail: cô sẽ ở nước ngoài “from 27 to 29 May” và mong được gặp “at the start or end of that week”. Chuyến đi trùng với một phần tuần phỏng vấn. “It will prevent her from applying by the deadline” sai vì cô nộp đơn ngày 9 tháng 5, trước hạn 14 tháng 5."
+          "explain": "Quảng cáo: “Interviews will be held in the week of 26 May.” E-mail: cô sẽ ở nước ngoài “from 27 to 29 May” và mong được gặp “at the start or end of that week”. Chuyến đi trùng với một phần tuần phỏng vấn. “It will prevent her from applying by the stated deadline” sai vì cô nộp đơn ngày 9 tháng 5, trước hạn 14 tháng 5."
         },
         {
           "q": "What does Ms. Ferreira imply she would like Brightwater Events to help fund?",
@@ -244,7 +244,7 @@
           "q": "What does Ms. Mbeki recommend?",
           "options": [
             "Dropping the role-play exercises",
-            "Holding every session in the warehouse",
+            "Holding every training session in the warehouse",
             "Varying the make-up of the working groups",
             "Lengthening the safety session"
           ],

@@ -186,13 +186,13 @@
           "q": "What is suggested about Mr. Okafor's group?",
           "options": [
             "It will need a room for only half a day",
-            "It qualifies for a discount on the room rate",
+            "It qualifies for a discount on the regular room rate",
             "It will bring more cars than can be parked for free",
             "It includes thirty participants"
           ],
           "answer": 2,
           "tag": "cross-reference",
-          "explain": "E-mail viết: “we expect to bring six cars. Could you tell me where the nearest public parking garage is?” Quảng cáo viết: “Free parking is available for up to five vehicles per booking.” Sáu xe nhiều hơn giới hạn năm xe miễn phí. Phương án “It qualifies for a discount on the room rate” là bẫy: giảm 10% chỉ áp dụng khi đặt vào “a Monday or Friday”, còn buổi tập huấn diễn ra vào thứ Năm (“Thursday, May 21”). Buổi học kéo dài từ 9 giờ đến 5 giờ nên là cả ngày, không phải nửa ngày."
+          "explain": "E-mail viết: “we expect to bring six cars. Could you tell me where the nearest public parking garage is?” Quảng cáo viết: “Free parking is available for up to five vehicles per booking.” Sáu xe nhiều hơn giới hạn năm xe miễn phí. Phương án “It qualifies for a discount on the regular room rate” là bẫy: giảm 10% chỉ áp dụng khi đặt vào “a Monday or Friday”, còn buổi tập huấn diễn ra vào thứ Năm (“Thursday, May 21”). Buổi học kéo dài từ 9 giờ đến 5 giờ nên là cả ngày, không phải nửa ngày."
         },
         {
           "q": "What is indicated about Mr. Okafor?",

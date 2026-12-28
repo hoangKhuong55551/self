@@ -17,12 +17,12 @@
           "options": [
             "A driver arrived at the wrong warehouse",
             "A customer canceled part of an order",
-            "Some tiles were damaged at the factory",
+            "Some tiles were damaged before they left the factory",
             "Fewer cartons were loaded than the records show"
           ],
           "answer": 3,
           "tag": "detail",
-          "explain": "Câu chứng minh: “The system shows 240 cartons of ceramic tiles ready to ship. The driver says he was given only 200.” Hệ thống ghi 240 thùng nhưng tài xế chỉ nhận 200, tức số thùng được chất lên ít hơn số trong sổ sách (“the records” = “the system”). “Some tiles were damaged at the factory” là bẫy dùng lại từ “factory”: 40 thùng chỉ về trễ từ nhà máy (“came in late”), không hề bị hư hỏng."
+          "explain": "Câu chứng minh: “The system shows 240 cartons of ceramic tiles ready to ship. The driver says he was given only 200.” Hệ thống ghi 240 thùng nhưng tài xế chỉ nhận 200, tức số thùng được chất lên ít hơn số trong sổ sách (“the records” = “the system”). “Some tiles were damaged before they left the factory” là bẫy dùng lại từ “factory”: 40 thùng chỉ về trễ từ nhà máy (“came in late”), không hề bị hư hỏng."
         },
         {
           "q": "At 2:25 P.M., what does Mr. Mehta most likely mean when he writes, \"That should do it\"?",
@@ -112,7 +112,7 @@
             "By raising passenger fares",
             "With a regional grant and the agency's own money",
             "Entirely with regional government funds",
-            "With money already saved on fuel"
+            "With money that has already been saved on fuel costs"
           ],
           "answer": 1,
           "tag": "detail",

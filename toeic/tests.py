@@ -1,6 +1,7 @@
 """Phân hệ TOEIC: nội dung hợp lệ, chấm điểm, lịch ôn từ, tiến độ và quyền riêng tư."""
 import json
 from datetime import timedelta
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -510,6 +511,43 @@ class MixedTestTests(Base):
         self.assertEqual((attempt.score, attempt.ref, len(attempt.detail['refs'])), (990, test_id, len(content.test_groups(exam))))
         self.assertEqual(self.client.get(done.json()['url']).status_code, 200)
         self.assertEqual(QuestionProgress.objects.filter(user=self.user).count(), 200)
+
+    def test_mixed_test_prefers_unseen_questions(self):
+        first = self.client.get(reverse('toeic:test_mix')).url
+        exam = content.test(first.rstrip('/').split('/')[-1])
+        answers = {str(q['n']): q['answer'] for g in content.test_groups(exam) for q in g['questions']}
+        self.post_json(first, {'answers': answers, 'unsure': ['3', '999', None]})
+        url = self.client.get(reverse('toeic:test_mix')).url
+        self.assertIn('?refs=', url)
+        page = self.client.get(url)
+        self.assertContains(page, '?refs=')                       # địa chỉ nộp bài giữ nguyên danh sách câu
+        old = {g['ref'] for g in content.test_groups(exam)}
+        new = [g['ref'] for g in page.context['groups']]
+        self.assertFalse(old & set(new))                          # ngân hàng còn đủ câu mới
+        exam2 = content.mixed_from_refs('mix-1', new)
+        self.assertEqual({p['part']: p['count'] for p in exam2['parts']}, content.TEST_BLUEPRINT)
+        right = {str(q['n']): q['answer'] for g in content.test_groups(exam2) for q in g['questions']}
+        self.post_json(url, {'answers': right})
+        self.post_json(url, {'answers': right})
+        again, second, earlier = PracticeAttempt.objects.filter(user=self.user, kind='test').order_by('-pk')
+        self.assertEqual((second.correct, second.detail['met'], again.detail['met']), (200, 0, 200))
+        self.assertContains(self.client.get(reverse('toeic:attempt', args=[again.pk])), '100% câu trong đề bạn đã gặp')
+        self.assertEqual(earlier.detail['unsure'], [3])
+        shown = self.client.get(reverse('toeic:attempt', args=[earlier.pk]) + '?show=unsure')
+        self.assertContains(shown, 'Câu chưa chắc (1)')
+        self.assertContains(shown, 'id="q', count=1)
+
+    def test_mixed_test_rejects_bad_refs(self):
+        for refs in ('khong-co', 'r5-01-g1', 'test-01-p1-g1'):
+            url = reverse('toeic:test_take', args=['mix-1']) + '?refs=' + refs
+            self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_validator_flags_answers_that_are_always_longest(self):
+        validate.errors.clear()
+        validate.stats.clear()
+        with mock.patch.dict(validate.LONGEST_LIMIT, {2: 1}):
+            self.assertEqual(validate.main(), 1)
+        self.assertIn('Part 2', validate.errors[-1])
 
     def test_reading_only_test(self):
         r = self.client.get(reverse('toeic:test_mix') + '?section=reading')

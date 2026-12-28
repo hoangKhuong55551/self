@@ -356,10 +356,12 @@ def collection(refs, start=1):
     return groups
 
 
-def _pick_sum(groups, target, rng):
-    """Chọn ngẫu nhiên các group có tổng số câu đúng bằng target (None nếu không ghép được)."""
+def _pick_sum(groups, target, rng, seen):
+    """Chọn ngẫu nhiên các group có tổng số câu đúng bằng target (None nếu không ghép được).
+    `seen`: {ref: lần gặp gần nhất}; group chưa gặp được lấy trước, rồi tới group gặp đã lâu."""
     groups = list(groups)
     rng.shuffle(groups)
+    groups.sort(key=lambda g: seen.get(g['ref'], 0))
     reach = {0: []}
     for g in groups:
         size = len(g['questions'])
@@ -371,19 +373,24 @@ def _pick_sum(groups, target, rng):
     return None
 
 
-def _pick_part(part, need, rng):
+def _pick_part(part, need, rng, seen):
     pool = [g for s in part_sets(part) for g in s['groups']]
     if part != 7:
         have = sum(len(g['questions']) for g in pool)
-        return _pick_sum(pool, need, rng) or _pick_sum(pool, min(need, have), rng) or []
+        return _pick_sum(pool, need, rng, seen) or _pick_sum(pool, min(need, have), rng, seen) or []
     # Part 7 đề thật: 29 câu bài đơn, rồi 2 bài đôi và 3 bài ba (mỗi bài 5 câu)
     multi = {n: [g for g in pool if len(g.get('docs', [])) == n and len(g['questions']) == 5] for n in (2, 3)}
-    doubles, triples = rng.sample(multi[2], min(2, len(multi[2]))), rng.sample(multi[3], min(3, len(multi[3])))
+    def draw(groups, count):
+        if not seen:
+            return rng.sample(groups, min(count, len(groups)))
+        return sorted(rng.sample(groups, len(groups)), key=lambda g: seen.get(g['ref'], 0))[:count]
+
+    doubles, triples = draw(multi[2], 2), draw(multi[3], 3)
     rest = need - 5 * (len(doubles) + len(triples))
-    singles = _pick_sum([g for g in pool if len(g.get('docs', [])) == 1], rest, rng)
+    singles = _pick_sum([g for g in pool if len(g.get('docs', [])) == 1], rest, rng, seen)
     if singles is None:
         taken = {g['ref'] for g in doubles + triples}
-        singles = _pick_sum([g for g in pool if g['ref'] not in taken], rest, rng) or []
+        singles = _pick_sum([g for g in pool if g['ref'] not in taken], rest, rng, seen) or []
     return sorted(singles, key=lambda g: len(g['questions'])) + doubles + triples
 
 
@@ -394,14 +401,48 @@ def mixed_test(test_id):
     match = MIXED_TEST.match(test_id)
     if not match:
         return None
-    reading_only, seed = bool(match.group(1)), int(match.group(2))
+    return _assemble(test_id, _draw(int(match.group(2)), {}))
+
+
+def _draw(seed, seen):
+    """{part: danh sách ref} của một đề ghép."""
     rng = random.Random(seed)
-    parts, n = [], 1
+    return {part: [g['ref'] for g in _pick_part(part, need, rng, seen)] for part, need in TEST_BLUEPRINT.items()}
+
+
+def fresh_refs(test_id, seen):
+    """Các ref của một đề ghép ưu tiên câu người học chưa gặp. Đề này không suy lại được từ mã số,
+    nên danh sách ref phải đi kèm trong địa chỉ trang làm bài."""
+    match = MIXED_TEST.match(test_id)
+    return [ref for part, refs in _draw(int(match.group(2)), seen).items()
+            if not match.group(1) or PARTS[part]['area'] == 'reading' for ref in refs]
+
+
+def mixed_from_refs(test_id, refs):
+    """Dựng lại đề ghép từ danh sách ref. None nếu danh sách không đúng cấu trúc đề."""
+    match = MIXED_TEST.match(test_id or '')
+    if not match:
+        return None
+    index = {g['ref']: g for s in practice_sets() for g in s['groups']}
+    if len(set(refs)) != len(refs) or any(r not in index for r in refs):
+        return None
+    chosen = {part: [r for r in refs if index[r]['part'] == part] for part in TEST_BLUEPRINT}
     for part, need in TEST_BLUEPRINT.items():
-        chosen = _pick_part(part, need, rng)          # luôn rút đủ 7 phần để cùng số luôn ra cùng một đề
+        if match.group(1) and PARTS[part]['area'] != 'reading':
+            need = 0
+        if sum(len(index[r]['questions']) for r in chosen[part]) != need:
+            return None
+    return _assemble(test_id, chosen)
+
+
+def _assemble(test_id, chosen):
+    match = MIXED_TEST.match(test_id)
+    reading_only, seed = bool(match.group(1)), int(match.group(2))
+    parts, n = [], 1
+    for part, refs in chosen.items():
         if reading_only and PARTS[part]['area'] != 'reading':
             continue
-        groups = collection([g['ref'] for g in chosen], n)
+        groups = collection(refs, n)
         if not groups:
             continue
         n = groups[-1]['last'] + 1

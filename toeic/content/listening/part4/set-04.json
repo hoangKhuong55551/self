@@ -21,7 +21,7 @@
         },
         {
           "q": "According to the speaker, what is a benefit of the change?",
-          "options": ["Pay will be calculated more accurately", "Managers will hold fewer meetings", "Employees can work from home", "Training will no longer be needed"],
+          "options": ["Pay will be calculated more accurately", "Managers will hold fewer meetings each month", "Employees can work from home", "Training will no longer be needed"],
           "answer": 0,
           "explain": "“This should mean fewer payroll errors, which I know have frustrated many of you.” Ít lỗi bảng lương hơn = lương được tính chính xác hơn. Bẫy: “employees can work from home” suy diễn quá xa từ chi tiết ghi giờ bằng “computer or phone”; “training will no longer be needed” trái với bài vì buổi tập huấn là bắt buộc.",
           "tag": "detail"
@@ -53,14 +53,14 @@
         },
         {
           "q": "What comes with each box?",
-          "options": ["A discount coupon", "A list of local farms", "A reusable bag", "Suggestions for preparing meals"],
+          "options": ["A discount coupon", "A list of local farms and markets", "A reusable bag", "Suggestions for preparing meals"],
           "answer": 3,
           "explain": "“Each box also includes recipe cards written by local chefs, so you'll never run out of ideas for dinner.” Thẻ công thức nấu ăn = “suggestions for preparing meals”. Bẫy: “a list of local farms” ghép hai từ nghe được (“farms”, “local”), nhưng “local” đi với “chefs” và trong hộp không có danh sách nông trại nào.",
           "tag": "detail"
         },
         {
           "q": "What will customers receive if they order before the end of March?",
-          "options": ["One delivery at no charge", "A larger box", "A one-year contract", "A visit from a chef"],
+          "options": ["One delivery at no charge", "A larger box", "A one-year contract", "A visit from a professional chef"],
           "answer": 0,
           "explain": "“Order before the end of March, and your second box is on us.” “On us” là thành ngữ nghĩa là chúng tôi trả tiền, tức hộp thứ hai miễn phí = “one delivery at no charge”. Bẫy: “a larger box” – cỡ hộp là do khách tự chọn (“You choose the size”), không phải quà tặng; “contract” được nhắc tới chỉ để nói là không có.",
           "tag": "detail"

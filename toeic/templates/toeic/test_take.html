@@ -4,7 +4,7 @@
 {% block title %}{{ exam.title }} | TOEIC{% endblock %}
 
 {% block content %}
-<div class="tq-exam" data-toeic="test" data-test="{{ exam.id }}" data-mode="{{ mode }}" data-submit="{% url 'toeic:test_take' exam.id %}" data-images="{% static 'toeic/p1/' %}" data-audio="{% static 'toeic/audio/' %}">
+<div class="tq-exam" data-toeic="test" data-test="{{ exam.id }}" data-mode="{{ mode }}" data-submit="{% url 'toeic:test_take' exam.id %}{% if refs %}?refs={{ refs|urlencode }}{% endif %}" data-images="{% static 'toeic/p1/' %}" data-audio="{% static 'toeic/audio/' %}">
     <div class="tq-exam-bar">
         <a href="{% url 'toeic:tests' %}" class="btn btn-sm btn-outline-secondary" title="Thoát, bài làm vẫn được giữ trên máy này"><i class="bi bi-x-lg"></i></a>
         <div class="min-w-0">
@@ -32,7 +32,7 @@
             <div class="card tq-palette-card"><div class="card-body">
                 <div class="small fw-semibold mb-2">Bảng câu hỏi</div>
                 <div class="tq-palette" data-role="palette"></div>
-                <div class="small text-dim mt-2">Ô có màu là câu đã trả lời.</div>
+                <div class="small text-dim mt-2">Ô có màu là câu đã trả lời, ô có gạch vàng là câu bạn đánh dấu chưa chắc.</div>
             </div></div>
         </div>
     </div>
@@ -40,4 +40,4 @@
 {{ groups|json_script:'toeicData' }}
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.8"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.9"></script>{% endblock %}

@@ -5,23 +5,23 @@
   "groups": [
     {"questions": [{
       "q": "When will the new software be installed?",
-      "options": ["The technician is coming on Thursday.", "On all the computers in accounting.", "It's much easier to use."],
+      "options": ["The technician is coming on Thursday.", "On all the computers in the accounting office.", "It's much easier to use."],
       "answer": 0,
-      "explain": "Câu hỏi: “Khi nào phần mềm mới sẽ được cài đặt?” Đáp đúng: “The technician is coming on Thursday.” (Kỹ thuật viên sẽ đến vào thứ Năm.) – trả lời gián tiếp: thứ Năm sẽ cài.\n“On all the computers in accounting.” trả lời cho Where (cài ở đâu). “It's much easier to use.” chỉ nhận xét về phần mềm, không nói thời gian.",
+      "explain": "Câu hỏi: “Khi nào phần mềm mới sẽ được cài đặt?” Đáp đúng: “The technician is coming on Thursday.” (Kỹ thuật viên sẽ đến vào thứ Năm.) – trả lời gián tiếp: thứ Năm sẽ cài.\n“On all the computers in the accounting office.” trả lời cho Where (cài ở đâu). “It's much easier to use.” chỉ nhận xét về phần mềm, không nói thời gian.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Has the shipment from the supplier arrived yet?",
-      "options": ["By ship, I believe.", "They supply office furniture.", "I'll check with the warehouse."],
+      "options": ["By ship, I believe.", "They supply office furniture and lamps.", "I'll check with the warehouse."],
       "answer": 2,
-      "explain": "Câu hỏi: “Lô hàng từ nhà cung cấp đã tới chưa?” Đáp đúng: “I'll check with the warehouse.” (Để tôi hỏi bên kho.) – người nói chưa biết nên đi kiểm tra; kiểu đáp gián tiếp rất hay gặp.\n“By ship, I believe.” là bẫy âm “shipment” – “ship” và trả lời cho How. “They supply office furniture.” dùng “supply” gợi lại “supplier”.",
+      "explain": "Câu hỏi: “Lô hàng từ nhà cung cấp đã tới chưa?” Đáp đúng: “I'll check with the warehouse.” (Để tôi hỏi bên kho.) – người nói chưa biết nên đi kiểm tra; kiểu đáp gián tiếp rất hay gặp.\n“By ship, I believe.” là bẫy âm “shipment” – “ship” và trả lời cho How. “They supply office furniture and lamps.” dùng “supply” gợi lại “supplier”.",
       "tag": "yes-no"
     }]},
     {"questions": [{
       "q": "Who approved the budget for the advertising campaign?",
-      "options": ["About fifty thousand dollars.", "The finance director signed off on it.", "Yes, it was approved."],
+      "options": ["About fifty thousand dollars for the whole year.", "The finance director signed off on it.", "Yes, it was approved."],
       "answer": 1,
-      "explain": "Câu hỏi: “Ai đã duyệt ngân sách cho chiến dịch quảng cáo?” Đáp đúng: “The finance director signed off on it.” (Giám đốc tài chính đã ký duyệt.) – **sign off on** = phê duyệt, diễn đạt lại “approved”.\n“About fifty thousand dollars.” trả lời cho How much. “Yes, it was approved.” lặp “approved” nhưng dùng Yes cho câu hỏi Who.",
+      "explain": "Câu hỏi: “Ai đã duyệt ngân sách cho chiến dịch quảng cáo?” Đáp đúng: “The finance director signed off on it.” (Giám đốc tài chính đã ký duyệt.) – **sign off on** = phê duyệt, diễn đạt lại “approved”.\n“About fifty thousand dollars for the whole year.” trả lời cho How much. “Yes, it was approved.” lặp “approved” nhưng dùng Yes cho câu hỏi Who.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -47,23 +47,23 @@
     }]},
     {"questions": [{
       "q": "Why is the marketing team working late tonight?",
-      "options": ["Until about nine o'clock.", "The product launch is tomorrow.", "Yes, they work very hard."],
+      "options": ["Until about nine o'clock, I think.", "The product launch is tomorrow.", "Yes, they work very hard."],
       "answer": 1,
-      "explain": "Câu hỏi: “Tại sao tối nay nhóm tiếp thị làm việc muộn?” Đáp đúng: “The product launch is tomorrow.” (Ngày mai ra mắt sản phẩm.) – nêu lý do mà không cần “Because”.\n“Until about nine o'clock.” trả lời cho Until when/How late. “Yes, they work very hard.” dùng Yes cho câu hỏi Wh- và chỉ lặp từ “work”.",
+      "explain": "Câu hỏi: “Tại sao tối nay nhóm tiếp thị làm việc muộn?” Đáp đúng: “The product launch is tomorrow.” (Ngày mai ra mắt sản phẩm.) – nêu lý do mà không cần “Because”.\n“Until about nine o'clock, I think.” trả lời cho Until when/How late. “Yes, they work very hard.” dùng Yes cho câu hỏi Wh- và chỉ lặp từ “work”.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "The projector in room four isn't working.",
-      "options": ["I'll let the maintenance staff know.", "The project is going well.", "Four people work in that room."],
+      "options": ["I'll let the maintenance staff know.", "The project is going better than we planned.", "Four people work in that room."],
       "answer": 0,
-      "explain": "Câu trần thuật: “Máy chiếu ở phòng số bốn không hoạt động.” Đáp đúng: “I'll let the maintenance staff know.” (Tôi sẽ báo cho nhân viên bảo trì.)\n“The project is going well.” là bẫy âm “projector” – “project”. “Four people work in that room.” lặp “four”, “room”, “work” nhưng nói về số người làm việc.",
+      "explain": "Câu trần thuật: “Máy chiếu ở phòng số bốn không hoạt động.” Đáp đúng: “I'll let the maintenance staff know.” (Tôi sẽ báo cho nhân viên bảo trì.)\n“The project is going better than we planned.” là bẫy âm “projector” – “project”. “Four people work in that room.” lặp “four”, “room”, “work” nhưng nói về số người làm việc.",
       "tag": "statement"
     }]},
     {"questions": [{
       "q": "Do you want to drive to the seminar or take the train?",
-      "options": ["The training was very useful.", "He drove me home last night.", "Let's drive, it's more convenient."],
+      "options": ["The training was very useful for everyone.", "He drove me home last night.", "Let's drive, it's more convenient."],
       "answer": 2,
-      "explain": "Câu hỏi lựa chọn: “Bạn muốn lái xe đến hội thảo hay đi tàu?” Đáp đúng: “Let's drive, it's more convenient.” (Mình lái xe đi, tiện hơn.)\n“The training was very useful.” là bẫy âm “train” – “training”. “He drove me home last night.” dùng “drove” (quá khứ của “drive”) nhưng nói về người khác và chuyện đã qua.",
+      "explain": "Câu hỏi lựa chọn: “Bạn muốn lái xe đến hội thảo hay đi tàu?” Đáp đúng: “Let's drive, it's more convenient.” (Mình lái xe đi, tiện hơn.)\n“The training was very useful for everyone.” là bẫy âm “train” – “training”. “He drove me home last night.” dùng “drove” (quá khứ của “drive”) nhưng nói về người khác và chuyện đã qua.",
       "tag": "choice"
     }]},
     {"questions": [{
@@ -75,9 +75,9 @@
     }]},
     {"questions": [{
       "q": "Will the conference room be available at three?",
-      "options": ["It's a three day conference.", "Let me look at the booking calendar.", "There's room for twenty people."],
+      "options": ["It's a three day conference.", "Let me look at the booking calendar.", "There's enough room for about twenty people."],
       "answer": 1,
-      "explain": "Câu hỏi: “Phòng họp có trống lúc ba giờ không?” Đáp đúng: “Let me look at the booking calendar.” (Để tôi xem lịch đặt phòng.) – đáp gián tiếp: cần kiểm tra đã.\n“It's a three day conference.” lặp “three” và “conference”. “There's room for twenty people.” dùng “room” với nghĩa “chỗ trống”, nói về sức chứa chứ không phải giờ trống.",
+      "explain": "Câu hỏi: “Phòng họp có trống lúc ba giờ không?” Đáp đúng: “Let me look at the booking calendar.” (Để tôi xem lịch đặt phòng.) – đáp gián tiếp: cần kiểm tra đã.\n“It's a three day conference.” lặp “three” và “conference”. “There's enough room for about twenty people.” dùng “room” với nghĩa “chỗ trống”, nói về sức chứa chứ không phải giờ trống.",
       "tag": "yes-no"
     }]},
     {"questions": [{
@@ -96,9 +96,9 @@
     }]},
     {"questions": [{
       "q": "How about postponing the meeting until Monday?",
-      "options": ["I posted it this morning.", "That's fine, I'll notify everyone.", "It lasted about an hour."],
+      "options": ["I posted it this morning.", "That's fine, I'll notify everyone.", "It lasted about an hour and a half."],
       "answer": 1,
-      "explain": "Lời gợi ý: “Hay là hoãn cuộc họp đến thứ Hai nhé?” – **How about + V-ing** là đề xuất. Đáp đúng: “That's fine, I'll notify everyone.” (Được thôi, tôi sẽ báo cho mọi người.)\n“I posted it this morning.” là bẫy âm “postponing” – “posted”. “It lasted about an hour.” nói về độ dài một cuộc họp đã diễn ra, không đáp lại đề xuất.",
+      "explain": "Lời gợi ý: “Hay là hoãn cuộc họp đến thứ Hai nhé?” – **How about + V-ing** là đề xuất. Đáp đúng: “That's fine, I'll notify everyone.” (Được thôi, tôi sẽ báo cho mọi người.)\n“I posted it this morning.” là bẫy âm “postponing” – “posted”. “It lasted about an hour and a half.” nói về độ dài một cuộc họp đã diễn ra, không đáp lại đề xuất.",
       "tag": "request"
     }]},
     {"questions": [{

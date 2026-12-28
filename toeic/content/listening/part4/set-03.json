@@ -14,7 +14,7 @@
       "questions": [
         {
           "q": "What is causing delays on Highway 9?",
-          "options": ["Road construction", "Items that fell off a vehicle", "Bad weather", "A broken traffic signal"],
+          "options": ["Road construction near the airport", "Items that fell off a vehicle", "Bad weather", "A broken traffic signal"],
           "answer": 1,
           "explain": "“A truck carrying building materials lost part of its load near exit 14…” “Lost part of its load” = hàng rơi khỏi xe = “items that fell off a vehicle”. Bẫy: “road construction” bám vào “building materials” và “crews”, nhưng vật liệu xây dựng chỉ là hàng trên xe tải, còn đội công nhân đang dọn đường chứ không thi công.",
           "tag": "detail"
@@ -46,7 +46,7 @@
       "questions": [
         {
           "q": "What is the speaker mainly discussing?",
-          "options": ["A price increase", "A staff evaluation", "A new product line", "Feedback from customers"],
+          "options": ["A price increase", "An evaluation of staff members", "A new product line", "Feedback from customers"],
           "answer": 3,
           "explain": "“OK, let's move on to the customer survey results.” Kết quả khảo sát khách hàng = “feedback from customers”. Bẫy: “a staff evaluation” bám vào chi tiết khách khen nhân viên thân thiện, và “a price increase” bám vào từ “prices” – cả hai chỉ là các mục trong khảo sát, không phải chủ đề.",
           "tag": "gist"
@@ -92,7 +92,7 @@
         },
         {
           "q": "What will the speaker do tomorrow morning?",
-          "options": ["Begin painting a room", "Visit a supplier", "Send a new estimate", "Deliver a paint sample"],
+          "options": ["Begin painting a room", "Visit a supplier's warehouse", "Send a new estimate", "Deliver a paint sample"],
           "answer": 3,
           "explain": "“…I'll drop off a sample at your house tomorrow morning so you can see it on the wall.” “Drop off” = mang đến để lại = “deliver”. Bẫy: “begin painting” – công việc sơn bắt đầu vào ngày mười hai; “visit a supplier” – cô đã liên hệ nhà cung cấp rồi (“I've just checked with our supplier”).",
           "tag": "next-action"

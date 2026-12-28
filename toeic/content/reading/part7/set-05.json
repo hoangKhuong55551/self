@@ -98,7 +98,7 @@
           "q": "Why did Ms. Brückner start the discussion?",
           "options": [
             "To get opinions on a client's request for an earlier launch",
-            "To report a defect found in the first production run",
+            "To report a defect that was found in the first production run",
             "To announce the company's entry into export markets",
             "To complain about a printing company's service"
           ],
@@ -187,7 +187,7 @@
           "options": [
             "He could not start work on the date given in the posting",
             "He will be in Aldgrove during the week of March 23",
-            "He sent his application after the deadline",
+            "He sent his application after the deadline stated in the posting",
             "He used to work with Ms. Castellano"
           ],
           "answer": 0,

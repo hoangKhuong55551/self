@@ -423,29 +423,36 @@ def test_list(request):
 def test_mix(request):
     """Tạo một đề ghép ngẫu nhiên mới từ ngân hàng bộ luyện rồi chuyển tới trang làm bài."""
     prefix = 'mixr' if request.GET.get('section') == 'reading' else 'mix'
-    url = reverse('toeic:test_take', args=[f'{prefix}-{random.randint(1000, 999999)}'])
-    return redirect(url + ('?mode=free' if request.GET.get('mode') == 'free' else ''))
+    test_id = f'{prefix}-{random.randint(1000, 999999)}'
+    url = reverse('toeic:test_take', args=[test_id])
+    seen = services.seen_groups(request.user)
+    query = ['refs=' + ','.join(content.fresh_refs(test_id, seen))] if seen else []      # chưa làm câu nào: mã số là đủ
+    if request.GET.get('mode') == 'free':
+        query.append('mode=free')
+    return redirect(url + ('?' + '&'.join(query) if query else ''))
 
 
 @login_required
 def test_take(request, test_id):
-    exam = _or_404(content.test(test_id))
+    refs = request.GET.get('refs', '')
+    exam = _or_404(content.mixed_from_refs(test_id, refs.split(',')) if refs else content.test(test_id))
     if request.method == 'POST':
         data = _payload(request)
         answers = data.get('answers') if isinstance(data.get('answers'), dict) else {}
+        unsure = {str(n) for n in data['unsure']} if isinstance(data.get('unsure'), list) else set()
         mode = 'free' if data.get('mode') == 'free' else 'exam'
-        attempt = services.save_test_attempt(request.user, exam, answers, _seconds(data), mode, data.get('times'))
+        attempt = services.save_test_attempt(request.user, exam, answers, _seconds(data), mode, data.get('times'), unsure)
         return JsonResponse({'ok': True, 'url': reverse('toeic:attempt', args=[attempt.pk])})
     mode = 'free' if request.GET.get('mode') == 'free' else 'exam'
     return render(request, 'toeic/test_take.html', {
-        'exam': exam, 'mode': mode,
+        'exam': exam, 'mode': mode, 'refs': refs,
         'groups': content.client_groups(content.test_groups(exam), with_keys=False),
     })
 
 
 # ── Xem lại một lần làm bài ───────────────────────────────
 
-def _review_groups(groups, answers, default_part=None, times=None):
+def _review_groups(groups, answers, default_part=None, times=None, unsure=()):
     review = []
     times = times or {}
     for g in groups:
@@ -458,7 +465,7 @@ def _review_groups(groups, answers, default_part=None, times=None):
                 'tag': services.tag_label(services.tag_key(q['tag'])) if q.get('tag') else '',
                 'seconds': times.get(str(q['n'])),
                 'slow': bool(times.get(str(q['n'])) and part in services.PACE and times[str(q['n'])] > services.PACE[part] * 1.5),
-                'skipped': chosen is None, 'ok': chosen == q['answer'],
+                'unsure': q['n'] in unsure, 'skipped': chosen is None, 'ok': chosen == q['answer'],
                 'options': [{'text': text, 'letter': 'ABCD'[i], 'correct': i == q['answer'], 'chosen': i == chosen}
                             for i, text in enumerate(q['options'])],
             })
@@ -476,7 +483,7 @@ def _review_groups(groups, answers, default_part=None, times=None):
 @login_required
 def attempt(request, pk):
     item = get_object_or_404(PracticeAttempt, pk=pk, user=request.user)
-    context = {'attempt': item, 'only_wrong': request.GET.get('show') == 'wrong'}
+    context = {'attempt': item, 'show': request.GET.get('show', '')}
     answers = item.detail.get('answers') or {}
     times = item.detail.get('times') or {}
     if item.kind == 'test':
@@ -486,7 +493,9 @@ def attempt(request, pk):
             if content.MIXED_TEST.match(item.ref) and item.detail.get('refs'):
                 groups = content.collection(item.detail['refs'], groups[0]['first'] if groups else 1)   # đề ghép: đúng các câu đã làm
             context['exam'] = exam
-            context['review'] = _review_groups(groups, answers, times=times)
+            context['review'] = _review_groups(groups, answers, times=times, unsure=item.detail.get('unsure') or ())
+            context['met_percent'] = round(item.detail.get('met', 0) / item.total * 100) if item.total else 0
+            context['unsure_count'] = len(item.detail.get('unsure') or ())
             context['pace'] = services.pace_report(groups, times, answers)
             context['section'] = item.detail.get('section', 'full')
             context['calibrated'] = services.calibrated(item.detail.get('areas'), services.calibration(request.user))
@@ -528,9 +537,11 @@ def attempt(request, pk):
             context['dictation'] = lesson
             context['rows'] = rows
             context['retry_url'] = reverse('toeic:dictation', args=[lesson['id']])
-    if context.get('review') and context['only_wrong']:
+    if context.get('review') and context['show'] in ('wrong', 'unsure'):
         for group in context['review']:
-            group['hidden'] = group['wrong'] == 0
+            for q in group['questions']:
+                q['hidden'] = q['ok'] if context['show'] == 'wrong' else not q['unsure']
+            group['hidden'] = all(q['hidden'] for q in group['questions'])
     return render(request, 'toeic/attempt.html', context)
 
 

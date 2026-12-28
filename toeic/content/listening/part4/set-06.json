@@ -46,7 +46,7 @@
       "questions": [
         {
           "q": "What has caused the delay?",
-          "options": ["A shortage of station staff", "Severe weather near a junction", "A technical problem on the line", "An overcrowded platform"],
+          "options": ["A shortage of station staff", "Severe weather near a major junction", "A technical problem on the line", "An overcrowded platform"],
           "answer": 2,
           "explain": "“Because of a signal fault near Ashford Junction…” “Signal fault” = lỗi tín hiệu đường sắt = “a technical problem on the line”. Bẫy: “severe weather near a junction” lặp từ “junction” nhưng không hề nhắc thời tiết; nhân viên nhà ga vẫn có mặt đầy đủ trên sân ga để hỗ trợ.",
           "tag": "detail"
@@ -92,7 +92,7 @@
         },
         {
           "q": "What does the speaker mean when she says, \"that's not the staff's fault\"?",
-          "options": ["The complaints about one branch were inaccurate", "The employees should apologize to customers", "A low score has a cause beyond the employees' control", "The lunch menu needs to be changed"],
+          "options": ["The complaints about one of the branches were inaccurate", "The employees should apologize to customers", "A low score has a cause beyond the employees' control", "The lunch menu needs to be changed"],
           "answer": 2,
           "explain": "Câu tiếp theo giải thích ngay: “That location has had two unfilled positions since spring.” Khách phải chờ lâu vào giờ trưa vì chi nhánh thiếu hai người, không phải vì nhân viên làm kém – nguyên nhân nằm ngoài tầm của họ, nên bà duyệt ngân sách tuyển thêm. Bẫy: “the complaints… were inaccurate” – bà không phủ nhận lời phàn nàn, chỉ nói ai không đáng bị trách; “lunch menu” mượn từ “lunch”.",
           "tag": "intention"
@@ -150,7 +150,7 @@
       "questions": [
         {
           "q": "What does the speaker mean when she says, \"food-safety inspectors don't make exceptions, and neither do we\"?",
-          "options": ["An inspection is taking place today", "Some visitors will not be allowed inside", "The clothing requirement applies to every visitor", "Visitors may not eat anything during the tour"],
+          "options": ["An inspection is taking place today", "Some visitors will not be allowed inside", "The clothing requirement applies to every visitor", "Visitors may not eat or drink anything during the tour"],
           "answer": 2,
           "explain": "Bà vừa yêu cầu mỗi người đội lưới trùm tóc và mặc áo khoác trắng, rồi thừa nhận chúng không đẹp (“not very flattering”). Câu này chặn trước mọi lời xin miễn: thanh tra an toàn thực phẩm không châm chước cho ai, nhà máy cũng vậy – ai cũng phải mặc. Bẫy: “an inspection is taking place today” bám vào từ “inspectors”, nhưng họ chỉ được nhắc tới như lý do của quy định; khách còn được nếm thử ở cuối chuyến tham quan.",
           "tag": "intention"

@@ -3,9 +3,9 @@
   "groups": [
     {"questions": [{
       "q": "Where can I buy a ticket for the express bus?",
-      "options": ["About forty minutes.", "At the counter by gate two.", "Yes, it's an express."],
+      "options": ["About forty minutes without traffic.", "At the counter by gate two.", "Yes, it's an express."],
       "answer": 1,
-      "explain": "Câu hỏi: “Tôi có thể mua vé xe buýt tốc hành ở đâu?” Đáp đúng: “At the counter by gate two.” (Ở quầy cạnh cổng số hai.) – trả lời thẳng cho Where bằng một địa điểm.\n“About forty minutes.” trả lời cho How long (đi mất bao lâu). “Yes, it's an express.” lặp lại từ “express”, và câu hỏi Wh- không bao giờ đáp bằng Yes/No.",
+      "explain": "Câu hỏi: “Tôi có thể mua vé xe buýt tốc hành ở đâu?” Đáp đúng: “At the counter by gate two.” (Ở quầy cạnh cổng số hai.) – trả lời thẳng cho Where bằng một địa điểm.\n“About forty minutes without traffic.” trả lời cho How long (đi mất bao lâu). “Yes, it's an express.” lặp lại từ “express”, và câu hỏi Wh- không bao giờ đáp bằng Yes/No.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -17,9 +17,9 @@
     }]},
     {"questions": [{
       "q": "Who's organizing the company picnic this year?",
-      "options": ["Ms. Ortega from human resources.", "In the park by the lake.", "Yes, I picked it up."],
+      "options": ["Ms. Ortega from human resources.", "In the park by the lake, like last year.", "Yes, I picked it up."],
       "answer": 0,
-      "explain": "Câu hỏi: “Năm nay ai tổ chức buổi dã ngoại của công ty?” Đáp đúng: “Ms. Ortega from human resources.” (Cô Ortega bên phòng nhân sự.) – Who cần một tên người hoặc chức danh.\n“In the park by the lake.” trả lời cho Where, bám vào liên tưởng “picnic” – công viên. “Yes, I picked it up.” là bẫy âm “picnic” – “picked”, lại bắt đầu bằng Yes.",
+      "explain": "Câu hỏi: “Năm nay ai tổ chức buổi dã ngoại của công ty?” Đáp đúng: “Ms. Ortega from human resources.” (Cô Ortega bên phòng nhân sự.) – Who cần một tên người hoặc chức danh.\n“In the park by the lake, like last year.” trả lời cho Where, bám vào liên tưởng “picnic” – công viên. “Yes, I picked it up.” là bẫy âm “picnic” – “picked”, lại bắt đầu bằng Yes.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -45,9 +45,9 @@
     }]},
     {"questions": [{
       "q": "Would you rather meet in the morning or after lunch?",
-      "options": ["The afternoon works better for me.", "Yes, I'd like to.", "We met at a conference."],
+      "options": ["The afternoon works better for me.", "Yes, I'd like to.", "We met at a conference two years ago."],
       "answer": 0,
-      "explain": "Câu hỏi lựa chọn: “Bạn muốn gặp buổi sáng hay sau bữa trưa?” Đáp đúng: “The afternoon works better for me.” (Buổi chiều tiện cho tôi hơn.) – chọn vế thứ hai, diễn đạt lại “after lunch” thành “the afternoon”.\n“Yes, I'd like to.” sai vì câu hỏi A or B không đáp bằng Yes/No. “We met at a conference.” lặp “meet” – “met” nhưng nói về chuyện quá khứ, không chọn thời điểm nào.",
+      "explain": "Câu hỏi lựa chọn: “Bạn muốn gặp buổi sáng hay sau bữa trưa?” Đáp đúng: “The afternoon works better for me.” (Buổi chiều tiện cho tôi hơn.) – chọn vế thứ hai, diễn đạt lại “after lunch” thành “the afternoon”.\n“Yes, I'd like to.” sai vì câu hỏi A or B không đáp bằng Yes/No. “We met at a conference two years ago.” lặp “meet” – “met” nhưng nói về chuyện quá khứ, không chọn thời điểm nào.",
       "tag": "choice"
     }]},
     {"questions": [{
@@ -73,30 +73,30 @@
     }]},
     {"questions": [{
       "q": "Why don't we take a short break before the next session?",
-      "options": ["It broke last week.", "Because the session was full.", "Good idea, I could use some coffee."],
+      "options": ["It broke last week.", "Because the session was already full.", "Good idea, I could use some coffee."],
       "answer": 2,
-      "explain": "“Why don't we…?” là lời đề nghị chứ không hỏi lý do: “Hay là mình nghỉ một lát trước phiên tiếp theo?” Đáp đúng: “Good idea, I could use some coffee.” (Ý hay đấy, tôi đang cần chút cà phê.) – “could use” = rất muốn có.\n“Because the session was full.” là bẫy cho người nghe “Why” rồi chọn ngay câu có “Because”. “It broke last week.” là bẫy âm “break” – “broke”.",
+      "explain": "“Why don't we…?” là lời đề nghị chứ không hỏi lý do: “Hay là mình nghỉ một lát trước phiên tiếp theo?” Đáp đúng: “Good idea, I could use some coffee.” (Ý hay đấy, tôi đang cần chút cà phê.) – “could use” = rất muốn có.\n“Because the session was already full.” là bẫy cho người nghe “Why” rồi chọn ngay câu có “Because”. “It broke last week.” là bẫy âm “break” – “broke”.",
       "tag": "request"
     }]},
     {"questions": [{
       "q": "What's the fastest way to get to the convention center?",
-      "options": ["It weighs about two kilos.", "The subway, at this time of day.", "Yes, it starts on Friday."],
+      "options": ["It weighs about two kilos without the box.", "The subway, at this time of day.", "Yes, it starts on Friday."],
       "answer": 1,
-      "explain": "Câu hỏi: “Cách nhanh nhất để đến trung tâm hội nghị là gì?” Đáp đúng: “The subway, at this time of day.” (Vào giờ này thì đi tàu điện ngầm.) – nêu phương tiện, kèm điều kiện.\n“It weighs about two kilos.” là bẫy đồng âm “way” – “weigh”. “Yes, it starts on Friday.” nói về lịch hội nghị và bắt đầu bằng Yes, không hợp với câu hỏi What.",
+      "explain": "Câu hỏi: “Cách nhanh nhất để đến trung tâm hội nghị là gì?” Đáp đúng: “The subway, at this time of day.” (Vào giờ này thì đi tàu điện ngầm.) – nêu phương tiện, kèm điều kiện.\n“It weighs about two kilos without the box.” là bẫy đồng âm “way” – “weigh”. “Yes, it starts on Friday.” nói về lịch hội nghị và bắt đầu bằng Yes, không hợp với câu hỏi What.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Isn't Mr. Dalton supposed to be back from Singapore today?",
-      "options": ["Yes, it's on the back of the page.", "I suppose it's quite expensive there.", "His flight was pushed back to Thursday."],
+      "options": ["Yes, it's on the back of the page.", "I suppose hotels are quite expensive there.", "His flight was pushed back to Thursday."],
       "answer": 2,
-      "explain": "Câu hỏi phủ định: “Chẳng phải hôm nay ông Dalton từ Singapore về sao?” Đáp đúng: “His flight was pushed back to Thursday.” (Chuyến bay của ông ấy bị lùi sang thứ Năm.) – đáp gián tiếp: hôm nay ông chưa về. “Push back” = lùi lịch.\n“Yes, it's on the back of the page.” dùng “back” theo nghĩa “mặt sau”. “I suppose it's quite expensive there.” là bẫy âm “supposed” – “suppose”.",
+      "explain": "Câu hỏi phủ định: “Chẳng phải hôm nay ông Dalton từ Singapore về sao?” Đáp đúng: “His flight was pushed back to Thursday.” (Chuyến bay của ông ấy bị lùi sang thứ Năm.) – đáp gián tiếp: hôm nay ông chưa về. “Push back” = lùi lịch.\n“Yes, it's on the back of the page.” dùng “back” theo nghĩa “mặt sau”. “I suppose hotels are quite expensive there.” là bẫy âm “supposed” – “suppose”.",
       "tag": "negative-tag"
     }]},
     {"questions": [{
       "q": "Would you like me to stay late and help with the inventory?",
-      "options": ["Thanks, but we're almost finished.", "I invented it myself.", "No, he arrived early."],
+      "options": ["Thanks, but we're almost finished.", "I invented it myself about ten years ago.", "No, he arrived early."],
       "answer": 0,
-      "explain": "Lời đề nghị giúp đỡ: “Bạn có muốn tôi ở lại muộn giúp kiểm kê không?” Đáp đúng: “Thanks, but we're almost finished.” (Cảm ơn, nhưng chúng tôi sắp xong rồi.) – từ chối lịch sự kèm lý do.\n“I invented it myself.” là bẫy âm “inventory” – “invented”. “No, he arrived early.” bám vào cặp trái nghĩa “late” – “early” và đổi chủ ngữ sang “he”, không liên quan đến lời đề nghị.",
+      "explain": "Lời đề nghị giúp đỡ: “Bạn có muốn tôi ở lại muộn giúp kiểm kê không?” Đáp đúng: “Thanks, but we're almost finished.” (Cảm ơn, nhưng chúng tôi sắp xong rồi.) – từ chối lịch sự kèm lý do.\n“I invented it myself about ten years ago.” là bẫy âm “inventory” – “invented”. “No, he arrived early.” bám vào cặp trái nghĩa “late” – “early” và đổi chủ ngữ sang “he”, không liên quan đến lời đề nghị.",
       "tag": "request"
     }]},
     {"questions": [{
@@ -129,16 +129,16 @@
     }]},
     {"questions": [{
       "q": "When will the renovated lobby be open to the public?",
-      "options": ["Not until the flooring is finished.", "Yes, it's open to everyone.", "In the main hall."],
+      "options": ["Not until the flooring is finished.", "Yes, it's open to everyone in the building.", "In the main hall."],
       "answer": 0,
-      "explain": "Câu hỏi: “Khi nào sảnh vừa cải tạo sẽ mở cửa đón khách?” Đáp đúng: “Not until the flooring is finished.” (Phải đợi lát sàn xong đã.) – trả lời When bằng một điều kiện thay vì ngày giờ; “not until” = chưa… cho đến khi.\n“Yes, it's open to everyone.” lặp “open” và mở đầu bằng Yes. “In the main hall.” trả lời cho Where, bám vào liên tưởng “lobby” – “hall”.",
+      "explain": "Câu hỏi: “Khi nào sảnh vừa cải tạo sẽ mở cửa đón khách?” Đáp đúng: “Not until the flooring is finished.” (Phải đợi lát sàn xong đã.) – trả lời When bằng một điều kiện thay vì ngày giờ; “not until” = chưa… cho đến khi.\n“Yes, it's open to everyone in the building.” lặp “open” và mở đầu bằng Yes. “In the main hall.” trả lời cho Where, bám vào liên tưởng “lobby” – “hall”.",
       "tag": "wh"
     }]},
     {"questions": [{
       "q": "Who's going to train the summer interns?",
-      "options": ["The train takes two hours.", "In the summer, usually.", "Check the assignment sheet by the door."],
+      "options": ["The train takes about two hours from the city.", "In the summer, usually.", "Check the assignment sheet by the door."],
       "answer": 2,
-      "explain": "Câu hỏi: “Ai sẽ đào tạo các thực tập sinh mùa hè?” Đáp đúng: “Check the assignment sheet by the door.” (Bạn xem bảng phân công cạnh cửa nhé.) – không nêu tên mà chỉ chỗ tìm thông tin, kiểu đáp gián tiếp điển hình ở các câu khó.\n“The train takes two hours.” là bẫy từ đa nghĩa: “train” (đào tạo) – “train” (tàu hỏa). “In the summer, usually.” lặp “summer” và trả lời cho When.",
+      "explain": "Câu hỏi: “Ai sẽ đào tạo các thực tập sinh mùa hè?” Đáp đúng: “Check the assignment sheet by the door.” (Bạn xem bảng phân công cạnh cửa nhé.) – không nêu tên mà chỉ chỗ tìm thông tin, kiểu đáp gián tiếp điển hình ở các câu khó.\n“The train takes about two hours from the city.” là bẫy từ đa nghĩa: “train” (đào tạo) – “train” (tàu hỏa). “In the summer, usually.” lặp “summer” và trả lời cho When.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -157,9 +157,9 @@
     }]},
     {"questions": [{
       "q": "The sales team exceeded its target again this quarter.",
-      "options": ["Target the younger customers.", "They certainly deserve a bonus.", "No, a quarter past nine."],
+      "options": ["Target the younger customers in big cities.", "They certainly deserve a bonus.", "No, a quarter past nine."],
       "answer": 1,
-      "explain": "Câu trần thuật báo tin vui: “Quý này đội kinh doanh lại vượt chỉ tiêu.” Đáp đúng: “They certainly deserve a bonus.” (Họ chắc chắn xứng đáng được thưởng.) – bình luận hợp lý về tin vừa nghe.\n“Target the younger customers.” dùng “target” làm động từ (nhắm tới), lặp từ nhưng lạc ý. “No, a quarter past nine.” là bẫy từ đa nghĩa: “quarter” (quý) – “a quarter past” (mười lăm phút).",
+      "explain": "Câu trần thuật báo tin vui: “Quý này đội kinh doanh lại vượt chỉ tiêu.” Đáp đúng: “They certainly deserve a bonus.” (Họ chắc chắn xứng đáng được thưởng.) – bình luận hợp lý về tin vừa nghe.\n“Target the younger customers in big cities.” dùng “target” làm động từ (nhắm tới), lặp từ nhưng lạc ý. “No, a quarter past nine.” là bẫy từ đa nghĩa: “quarter” (quý) – “a quarter past” (mười lăm phút).",
       "tag": "statement"
     }]},
     {"questions": [{

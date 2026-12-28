@@ -33,9 +33,9 @@
     }]},
     {"questions": [{
       "q": "How much does this printer cost?",
-      "options": ["About two hundred dollars.", "It prints in color.", "For about two weeks."],
+      "options": ["About two hundred dollars.", "It prints twenty pages in color.", "For about two weeks."],
       "answer": 0,
-      "explain": "Câu hỏi: “Cái máy in này giá bao nhiêu?” – **How much … cost** hỏi giá tiền. Đáp đúng: “About two hundred dollars.” (Khoảng hai trăm đô la.)\n“It prints in color.” lặp “print” và nói về tính năng chứ không phải giá. “For about two weeks.” trả lời cho How long (bao lâu), dễ nhầm vì cũng có “about two”.",
+      "explain": "Câu hỏi: “Cái máy in này giá bao nhiêu?” – **How much … cost** hỏi giá tiền. Đáp đúng: “About two hundred dollars.” (Khoảng hai trăm đô la.)\n“It prints twenty pages in color.” lặp “print” và nói về tính năng chứ không phải giá. “For about two weeks.” trả lời cho How long (bao lâu), dễ nhầm vì cũng có “about two”.",
       "tag": "wh"
     }]},
     {"questions": [{
@@ -61,9 +61,9 @@
     }]},
     {"questions": [{
       "q": "Would you like tea or coffee?",
-      "options": ["Yes, I would.", "Coffee, please, with a little milk.", "He made a copy for me."],
+      "options": ["Yes, I would.", "Coffee, please, with a little milk.", "He made a copy of the report for me."],
       "answer": 1,
-      "explain": "Câu hỏi lựa chọn: “Bạn muốn uống trà hay cà phê?” – phải chọn một trong hai (hoặc cả hai/không cái nào), không trả lời Yes/No. Đáp đúng: “Coffee, please, with a little milk.” (Cho tôi cà phê, thêm chút sữa.)\n“Yes, I would.” sai vì không cho biết chọn cái nào. “He made a copy for me.” là bẫy âm “coffee” – “copy”.",
+      "explain": "Câu hỏi lựa chọn: “Bạn muốn uống trà hay cà phê?” – phải chọn một trong hai (hoặc cả hai/không cái nào), không trả lời Yes/No. Đáp đúng: “Coffee, please, with a little milk.” (Cho tôi cà phê, thêm chút sữa.)\n“Yes, I would.” sai vì không cho biết chọn cái nào. “He made a copy of the report for me.” là bẫy âm “coffee” – “copy”.",
       "tag": "choice"
     }]},
     {"questions": [{
@@ -103,9 +103,9 @@
     }]},
     {"questions": [{
       "q": "The elevator is out of order again.",
-      "options": ["I'd like to order a sandwich.", "Then we'll have to take the stairs.", "On the eleventh floor."],
+      "options": ["I'd like to order a sandwich and a salad.", "Then we'll have to take the stairs.", "On the eleventh floor."],
       "answer": 1,
-      "explain": "Câu trần thuật: “Thang máy lại hỏng rồi.” (**out of order** = bị hỏng). Đáp đúng: “Then we'll have to take the stairs.” (Vậy thì mình phải đi cầu thang bộ thôi.)\n“I'd like to order a sandwich.” lặp từ “order” với nghĩa “gọi món”. “On the eleventh floor.” có “eleventh” nghe gần giống “elevator” và là câu trả lời cho Where.",
+      "explain": "Câu trần thuật: “Thang máy lại hỏng rồi.” (**out of order** = bị hỏng). Đáp đúng: “Then we'll have to take the stairs.” (Vậy thì mình phải đi cầu thang bộ thôi.)\n“I'd like to order a sandwich and a salad.” lặp từ “order” với nghĩa “gọi món”. “On the eleventh floor.” có “eleventh” nghe gần giống “elevator” và là câu trả lời cho Where.",
       "tag": "statement"
     }]}
   ]

@@ -52,14 +52,14 @@
         },
         {
           "q": "What will be required starting on July 1?",
-          "options": ["A fourteen-day limit on the length of trips", "A written report after every trip", "Authorization for trips arranged on short notice", "Approval for all international travel"],
+          "options": ["A fourteen-day limit on the length of business trips", "A written report after every trip", "Authorization for trips arranged on short notice", "Approval for all international travel"],
           "answer": 2,
           "explain": "“…any trip not booked at least fourteen days in advance will need written approval from a department head.” Chuyến đi đặt trước chưa đủ mười bốn ngày = “arranged on short notice”; “written approval” = “authorization”. Bẫy: “a fourteen-day limit on the length of trips” – mười bốn ngày là thời hạn đặt trước, không phải độ dài chuyến đi; và chỉ chuyến đặt muộn mới cần duyệt, không phải mọi chuyến quốc tế.",
           "tag": "detail"
         },
         {
           "q": "Why does the speaker say, \"I've had a few myself\"?",
-          "options": ["To admit that she caused the problem", "To show she understands the listeners' situation", "To request an exception for her own trips", "To describe a recent trip to Singapore"],
+          "options": ["To admit that she caused the problem", "To show she understands the listeners' situation", "To request an exception for her own upcoming trips", "To describe a recent trip to Singapore"],
           "answer": 1,
           "explain": "Ngay trước đó: “I know emergencies come up.” – “a few” là “a few emergencies”. Bà thừa nhận chính mình cũng từng gặp việc gấp, để người nghe thấy quy định mới không xuất phát từ sự thiếu thông cảm. Rồi bà quay lại ý chính: “But they should be the exception.” Bẫy: “request an exception for her own trips” mượn từ “exception”, nhưng bà đang nói việc gấp phải là ngoại lệ hiếm hoi đối với mọi người.",
           "tag": "intention"
@@ -123,7 +123,7 @@
         },
         {
           "q": "How does the speaker suggest saving money?",
-          "options": ["By canceling the second reading room", "By using cheaper materials", "By asking the city for more funds", "By keeping an original feature of the building"],
+          "options": ["By canceling the second reading room", "By using cheaper materials", "By asking the city for additional renovation funds", "By keeping an original feature of the building"],
           "answer": 3,
           "explain": "“If we kept the existing staircase instead of replacing it, we'd free up enough funds to cover most of the extra work.” Giữ lại cầu thang hiện có = “keeping an original feature of the building”; “free up funds” = dôi ra tiền. Bẫy: “canceling the second reading room” – phòng đọc thứ hai chính là hạng mục ông đang tìm cách thực hiện (“I don't think it's impossible”), không phải thứ bị cắt.",
           "tag": "detail"

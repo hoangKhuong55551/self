@@ -14,7 +14,7 @@
       "questions": [
         {
           "q": "What is causing the traffic problem?",
-          "options": ["Road repairs that are behind schedule", "An accident on a bridge", "The closing of a tunnel", "A canceled ferry crossing"],
+          "options": ["Road repairs that are behind schedule", "An accident involving a truck on a bridge", "The closing of a tunnel", "A canceled ferry crossing"],
           "answer": 0,
           "explain": "“Crews began resurfacing the two eastbound lanes overnight, and the work wasn't finished by the morning rush as planned.” Việc rải lại mặt đường không xong đúng kế hoạch = “road repairs that are behind schedule”. Bẫy: “an accident on a bridge” lặp từ “bridge” nhưng không có tai nạn nào; đường hầm vẫn mở, phà còn tăng thêm chuyến.",
           "tag": "detail"
@@ -53,7 +53,7 @@
         },
         {
           "q": "What has the speaker sent to the listener?",
-          "options": ["A schedule for the Lisbon project", "An employment agreement and pay information", "A list of the panel members", "A form for giving notice"],
+          "options": ["A schedule for the Lisbon project", "An employment agreement and pay information", "A list of the panel members and their job titles", "A form for giving notice"],
           "answer": 1,
           "explain": "“I've e-mailed the contract, along with details of the salary and benefits.” Hợp đồng = “an employment agreement”; lương và phúc lợi = “pay information”. Bẫy: “a schedule for the Lisbon project” – dự án Lisbon chỉ được nhắc để nói về ngày bắt đầu làm việc, không có lịch nào được gửi kèm.",
           "tag": "detail"
@@ -131,7 +131,7 @@
         },
         {
           "q": "What does the speaker imply about the upper level?",
-          "options": ["It is closed to school groups", "It does not open until eleven", "It will be more crowded later in the morning", "It requires a separate ticket"],
+          "options": ["It is closed to school groups", "It does not open until eleven", "It will be more crowded later in the morning", "It requires a ticket that must be bought separately"],
           "answer": 2,
           "explain": "“It's been very popular, so I'd suggest going up there before the school groups arrive at eleven.” Lời khuyên lên xem trước mười một giờ ngụ ý khi các đoàn học sinh tới, tầng trên sẽ đông hơn nhiều. Bẫy: “does not open until eleven” hiểu sai mốc “eleven” – đó là giờ các đoàn học sinh đến, còn triển lãm đã mở; học sinh chính là những người sẽ lên đó nên không thể là “closed to school groups”.",
           "tag": "inference"
@@ -149,7 +149,7 @@
       "questions": [
         {
           "q": "Where does the award winner work?",
-          "options": ["In a hotel restaurant", "At a hotel's reception area", "At a company's head office", "In a bakery"],
+          "options": ["In the restaurant of a hotel", "At a hotel's reception area", "At a company's head office", "In a bakery"],
           "answer": 1,
           "explain": "“…this year's winner works at the front desk of our Harbor Point property.” “Front desk” = quầy lễ tân = “a hotel's reception area”. Bẫy: “in a bakery” bám vào chi tiết “birthday cake” – cô chỉ lo giúp một chiếc bánh sinh nhật cho khách nhí; “in a hotel restaurant” bám vào “dinner will be served”, tức bữa tối của buổi lễ.",
           "tag": "detail"
