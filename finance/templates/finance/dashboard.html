@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Tài chính & Chi tiêu | Life OS{% endblock %}
 
@@ -6,8 +7,8 @@
 {% include "finance/partials/nav.html" %}
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
     <div>
-        <h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Quản lý Tài chính</h2>
-        <p class="text-muted mb-0">Dòng tiền, ví thanh toán, gói dịch vụ định kỳ và kế hoạch chi tiêu</p>
+        <div class="page-friend"><img alt="" src="{% static 'stickers/chiikawa/02.webp' %}"><div class="min-w-0"><h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Quản lý Tài chính</h2>
+        <p class="text-muted mb-0">Dòng tiền, ví thanh toán, gói dịch vụ định kỳ và kế hoạch chi tiêu</p></div></div>
     </div>
     <div class="d-flex gap-2">
         <a href="{% url 'finance:transaction_list' %}" class="btn btn-primary btn-sm">

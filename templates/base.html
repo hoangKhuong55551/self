@@ -53,10 +53,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <!-- Life OS Design System -->
-    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=11.0">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=12.0">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+    {% if user.is_authenticated %}{% include 'partials/ambient.html' %}{% endif %}
     <div class="app-layout{% if not user.is_authenticated %} app-layout-guest{% endif %}">
         {% if not user.is_authenticated %}{% include 'partials/sky_scene.html' %}{% endif %}
         {% if user.is_authenticated %}
@@ -286,6 +287,7 @@
                                 {% endfor %}
                             </div>
                             <button type="button" class="buddy-switch" id="buddyToggle" role="switch" aria-checked="true"><span>Bạn đồng hành</span><span class="buddy-switch-track" aria-hidden="true"></span></button>
+                            <button type="button" class="buddy-switch" id="ambientToggle" role="switch" aria-checked="true"><span>Hiệu ứng nền</span><span class="buddy-switch-track" aria-hidden="true"></span></button>
                             <button type="button" class="buddy-switch" id="soundToggle" role="switch" aria-checked="false"><span>Âm thanh</span><span class="buddy-switch-track" aria-hidden="true"></span></button>
                         </div>
                     </div>
@@ -440,8 +442,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="{% static 'js/app.js' %}?v=5.1"></script>
-    <script src="{% static 'js/fx.js' %}?v=2.1"></script>
-    {% if user.is_authenticated %}<script src="{% static 'js/companion.js' %}?v=1.2"></script>{% endif %}
+    <script src="{% static 'js/fx.js' %}?v=2.2"></script>
+    {% if user.is_authenticated %}<script src="{% static 'js/companion.js' %}?v=1.3"></script>{% endif %}
     {% if user.is_authenticated %}<script src="{% static 'js/sound.js' %}?v=1.0"></script>{% endif %}
     <script src="{% static 'js/nav.js' %}?v=1.2"></script>
     <!-- Script riêng của từng trang: nav.js thay và chạy lại khối này khi đổi trang -->

@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Học tập & Second Brain | Life OS{% endblock %}
 
@@ -6,8 +7,8 @@
 {% include 'academic/partials/nav.html' %}
 <div class="mb-4">
     <div>
-        <h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Học tập &amp; "Bộ não thứ hai"</h2>
-        <p class="text-muted mb-0">Quản lý GPA, mô phỏng điểm số, ghi chú Markdown và kho lưu trữ Code Snippets</p>
+        <div class="page-friend"><img class="is-photo" alt="" src="{% static 'stickers/ban/deo-kinh.webp' %}"><div class="min-w-0"><h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Học tập &amp; "Bộ não thứ hai"</h2>
+        <p class="text-muted mb-0">Quản lý GPA, mô phỏng điểm số, ghi chú Markdown và kho lưu trữ Code Snippets</p></div></div>
     </div>
 </div>
 

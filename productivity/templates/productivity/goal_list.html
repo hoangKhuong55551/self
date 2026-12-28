@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Mục tiêu OKRs | Life OS{% endblock %}
 
 {% block content %}
 <div class="row g-4">
     <div class="col-lg-8">
-        <h3 class="fw-bold mb-3" style="letter-spacing: -0.02em;">Mục tiêu &amp; Kết quả then chốt (OKRs)</h3>
+        <div class="page-friend"><img alt="" src="{% static 'stickers/ban/tot-nghiep.webp' %}"><div class="min-w-0"><h3 class="fw-bold mb-3" style="letter-spacing: -0.02em;">Mục tiêu &amp; Kết quả then chốt (OKRs)</h3></div></div>
         <div class="row g-3">
             {% for g in goals %}
             <div class="col-12">

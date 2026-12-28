@@ -20,6 +20,7 @@ def dashboard(request):
     """Trang chủ "Hôm nay": mọi thứ cần để ý trong ngày, gom tự động từ cả 5 phân hệ."""
     from automation.today import build_today
 
+    from .friends import hero_friend
     from .gifts import gift_state
     from .profile import streak_summary
 
@@ -29,6 +30,7 @@ def dashboard(request):
     _announce_new_achievements(request)
     # Tính sau cùng: nhiệm vụ và huy hiệu vừa chốt ở trên cũng là hoạt động của hôm nay
     context['streak'] = streak_summary(request.user, timezone.localdate())
+    context['hero_friend'] = hero_friend(context['greeting'], timezone.localdate())
     context['gift'] = gift_state(request.user, context['streak'])
     return render(request, 'core/dashboard.html', context)
 

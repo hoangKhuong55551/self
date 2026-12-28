@@ -3,7 +3,10 @@ import nh3
 from django import template
 from django.utils.safestring import mark_safe
 
+from core.friends import empty_friend
+
 register = template.Library()
+register.simple_tag(empty_friend)
 
 # Thẻ/thuộc tính HTML được phép sau khi render Markdown; mọi thứ khác (script, onclick, style...) bị loại
 MARKDOWN_TAGS = {

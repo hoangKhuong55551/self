@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
+{% load static %}
 {% load core_tags %}
 
 {% block title %}Tự động hoá | Life OS{% endblock %}
 
 {% block content %}
 <div class="mb-4">
-    <h2 class="fw-bold mb-1">Tự động hoá</h2>
-    <p class="text-muted mb-0 small">Những việc Life OS tự làm thay bạn: luật "Nếu… thì…", thói quen tự tick, danh mục tự học và các gợi ý.</p>
+    <div class="page-friend"><img alt="" src="{% static 'stickers/chiikawa/03.webp' %}"><div class="min-w-0"><h2 class="fw-bold mb-1">Tự động hoá</h2>
+    <p class="text-muted mb-0 small">Những việc Life OS tự làm thay bạn: luật "Nếu… thì…", thói quen tự tick, danh mục tự học và các gợi ý.</p></div></div>
 </div>
 
 <div class="row g-3">
