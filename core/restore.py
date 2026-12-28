@@ -27,7 +27,7 @@ MAX_OBJECTS = 200_000
 # Thứ tự tạo: bảng được trỏ tới đứng trước (khoá ngoại không bắt buộc trỏ ngược thì gắn sau)
 RESTORE_ORDER = [
     'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.SkillUnlock', 'core.WeeklyReflection',
-    'core.Event',
+    'core.Event', 'core.RoomLayout',
     'finance.Wallet', 'finance.Category', 'finance.CategoryRule', 'finance.SavingGoal', 'finance.WishlistItem', 'finance.Subscription',
     'finance.Transaction', 'finance.Transfer', 'finance.Budget', 'finance.Debt', 'finance.DebtPayment',
     'finance.Asset', 'finance.WorkoutLog', 'finance.BodyProfile', 'finance.BodyMeasurement',
@@ -52,6 +52,7 @@ MERGE_BY = {
     'academic.Semester': ('year', 'term'),
     'academic.Tag': ('name',),
     'core.WeeklyReflection': ('week_start',),
+    'core.RoomLayout': ('user_id',),
     'finance.BodyMeasurement': ('date',),
     'library.LibraryGoal': ('year', 'media_type'),
     'toeic.ToeicProfile': ('user_id',),

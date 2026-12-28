@@ -15,6 +15,7 @@ USER_OWNED_MODELS = [
     ('core.XPEvent', 'user'),
     ('core.UserAchievement', 'user'),
     ('core.SkillUnlock', 'user'),
+    ('core.RoomLayout', 'user'),
     ('core.WeeklyReflection', 'user'),
     ('core.Event', 'user'),
     ('finance.Wallet', 'user'),

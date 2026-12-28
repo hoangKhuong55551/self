@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse, HttpResponse, Http404
 from django.urls import reverse
+from django.views.decorators.http import require_POST
 from django.utils import timezone
 from datetime import date, timedelta
 from . import ai
@@ -544,6 +545,27 @@ def skills_view(request):
     tree = build_tree(request.user)
     record_unlocks(request.user, tree)   # nút vừa mở: ghi thời điểm, trang sẽ chạy hiệu ứng mở khoá
     return render(request, 'core/skills.html', {'tree': tree, 'history': unlock_history(tree), 'goals': goals})
+
+
+@login_required
+def room_view(request):
+    """Căn phòng nhỏ: bày trí bằng vật phẩm mở khoá theo cấp, huy hiệu và chuỗi ngày."""
+    from .room import build_room
+
+    hour = timezone.localtime().hour
+    return render(request, 'core/room.html', {'room': build_room(request.user), 'is_night': hour >= 18 or hour < 5})
+
+
+@login_required
+@require_POST
+def room_equip(request):
+    from .room import RoomError, equip
+
+    try:
+        equip(request.user, request.POST.get('slot', ''), request.POST.get('item', ''))
+    except RoomError as error:
+        return JsonResponse({'error': str(error)}, status=400)
+    return JsonResponse({'ok': True})
 
 
 @login_required

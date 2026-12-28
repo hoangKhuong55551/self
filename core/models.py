@@ -165,6 +165,16 @@ class SkillUnlock(models.Model):
         return f"{self.user} 🌱 {self.code}"
 
 
+class RoomLayout(models.Model):
+    """Cách bày trí Căn phòng nhỏ. Danh mục vật phẩm và điều kiện mở khoá nằm trong core/room.py."""
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='room_layout')
+    items = models.JSONField(default=dict, blank=True)  # {'bed': 'bed-sky', 'guest': 'none'}; thiếu thì dùng mặc định
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'Phòng của {self.user}'
+
+
 class WeeklyReflection(models.Model):
     """Suy ngẫm cuối tuần, gắn với ngày thứ Hai đầu tuần."""
 
