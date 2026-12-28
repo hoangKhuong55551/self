@@ -1,10 +1,11 @@
 /**
  * Life OS — bạn đồng hành ở góc màn hình.
  *
- * Nghe các sự kiện do fx.js / app.js phát ra (lifeos:xp, lifeos:level, lifeos:badge, lifeos:toast, lifeos:page)
+ * Nghe các sự kiện do fx.js / app.js phát ra (lifeos:xp, lifeos:level, lifeos:badge, lifeos:gift, lifeos:theme,
+ * lifeos:toast, lifeos:page)
  * rồi đổi ảnh và nói một câu ngắn. Chỉ tự lên tiếng khi người dùng vừa làm được gì đó,
  * còn lời chào và lời nhắc nghỉ hiện tối đa một lần (mỗi ngày / mỗi phiên) để không làm phiền.
- * Trạng thái ẩn/hiện nhớ theo thiết bị: '' (hiện) | 'mini' (thu nhỏ) | 'off' (tắt ở menu Màu chủ đạo).
+ * Trạng thái ẩn/hiện nhớ theo thiết bị: '' (hiện) | 'mini' (thu nhỏ) | 'off' (tắt ở menu Giao diện).
  */
 (function () {
   const root = document.getElementById('buddy');
@@ -25,6 +26,7 @@
     error: { rank: 2, face: 'sad', lines: ['Ơ, có gì đó chưa ổn. Thử lại nhé.', 'Không sao, mình làm lại nha.'] },
     xp: { rank: 2, face: 'happy', lines: ['Bạn làm tốt lắm!', 'Thêm một việc nữa xong rồi!', 'Giỏi quá đi!', 'Cứ thế này nhé!'] },
     allDone: { rank: 3, face: 'cheer', lines: ['Xong hết nhiệm vụ hôm nay rồi!', 'Hôm nay chúng ta đã làm rất tốt!'] },
+    gift: { rank: 3, face: 'celebrate', lines: ['Có gì trong hộp vậy ta?', 'Quà của bạn nè, xứng đáng lắm!'] },
     badge: { rank: 3, face: 'celebrate', lines: ['Có huy hiệu mới kìa!', 'Thêm một huy hiệu vào bộ sưu tập!'] },
     streak: { rank: 3, face: 'cheer', lines: ['{n} ngày liên tiếp rồi, giỏi quá!', 'Chuỗi {n} ngày! Mai mình gặp lại nhé.'] },
     level: { rank: 4, face: 'celebrate', lines: ['Lên cấp rồi! Chúc mừng bạn!', 'Wow, cấp mới luôn!'] },
@@ -109,6 +111,8 @@
   document.addEventListener('lifeos:xp', () => say('xp'));
   document.addEventListener('lifeos:level', () => say('level'));
   document.addEventListener('lifeos:badge', () => say('badge'));
+  document.addEventListener('lifeos:gift', () => say('gift'));
+  document.addEventListener('lifeos:theme', e => { root.dataset.hello = e.detail.friend; quiet(); });
   document.addEventListener('lifeos:page', onPage);
   document.addEventListener('lifeos:toast', e => {
     if (e.detail.type === 'danger') say('error');

@@ -1,10 +1,13 @@
 def user_profile_context(request):
     """Inject user profile vào mọi template để dùng {{ profile.xp }}, {{ profile.level }}..."""
+    from core.themes import THEMES, theme_of
+
     if request.user.is_authenticated:
         try:
-            return {'profile': request.user.profile}
+            profile = request.user.profile
         except Exception:
-            return {'profile': None}
+            profile = None
+        return {'profile': profile, 'themes': THEMES, 'theme': theme_of(profile)}
     return {'profile': None}
 
 

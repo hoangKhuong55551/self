@@ -27,7 +27,7 @@ MAX_OBJECTS = 200_000
 # Thứ tự tạo: bảng được trỏ tới đứng trước (khoá ngoại không bắt buộc trỏ ngược thì gắn sau)
 RESTORE_ORDER = [
     'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.SkillUnlock', 'core.WeeklyReflection',
-    'core.Event', 'core.RoomLayout',
+    'core.Event', 'core.RoomLayout', 'core.DailyGift',
     'finance.Wallet', 'finance.Category', 'finance.CategoryRule', 'finance.SavingGoal', 'finance.WishlistItem', 'finance.Subscription',
     'finance.Transaction', 'finance.Transfer', 'finance.Budget', 'finance.Debt', 'finance.DebtPayment',
     'finance.Asset', 'finance.WorkoutLog', 'finance.BodyProfile', 'finance.BodyMeasurement',
@@ -42,7 +42,8 @@ RESTORE_ORDER = [
     'toeic.QuestionProgress', 'toeic.OfficialScore',
     'english.TermProgress', 'english.UnitActivity', 'english.CustomWord',
 ]
-GAMIFICATION = {'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.SkillUnlock'}
+GAMIFICATION = {'core.UserProfile', 'core.XPEvent', 'core.UserAchievement', 'core.SkillUnlock',
+                'core.DailyGift'}
 # Chế độ merge: bản ghi trùng "khoá tự nhiên" (ràng buộc duy nhất theo user) là cùng một thứ,
 # nên trỏ vào bản ghi đã có thay vì tạo mới (danh mục mặc định, ví cùng tên, học kỳ cùng năm/kỳ...)
 MERGE_BY = {
@@ -190,7 +191,8 @@ def _restore_row(user, model, label, row, id_map, deferred, m2m_later, existing,
 
     if label == 'core.UserProfile':
         profile = model.objects.get_or_create(user=user)[0]
-        names = ('xp', 'hp', 'level', 'longest_streak', 'bio', 'notify_digest', 'digest_hour', 'notify_weekly')
+        names = ('xp', 'hp', 'level', 'longest_streak', 'bio', 'notify_digest', 'digest_hour', 'notify_weekly',
+                 'theme', 'dark_mode')
         for name in names:
             if name in values:
                 setattr(profile, name, values[name])

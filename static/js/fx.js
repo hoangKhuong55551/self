@@ -195,7 +195,7 @@ window.LifeFX = (function () {
     medal.append(icon);
     if (card.tier) medal.classList.add('mini-medal', 'tier-' + card.tier);
     // Nhãn dán của bạn đồng hành đứng cạnh thẻ (ảnh để nguyên)
-    const src = document.getElementById('buddy')?.dataset.celebrate;
+    const src = card.friend || document.getElementById('buddy')?.dataset.celebrate;
     if (src) {
       const img = document.createElement('img');
       img.className = 'fx-levelup-friend';
@@ -213,6 +213,11 @@ window.LifeFX = (function () {
 
   function levelUp(level) {
     celebrate({ event: 'lifeos:level', icon: 'bi-star-fill', title: 'Lên cấp ' + level + '!', sub: 'Hồi 10 HP. Tiếp tục phát huy!', pieces: 160 });
+  }
+
+  function gift(text, friend) {
+    const [title, ...rest] = text.split(': ');
+    celebrate({ event: 'lifeos:gift', icon: 'bi-gift-fill', tier: 'gold', title, sub: rest.join(': '), pieces: 120, friend });
   }
 
   function badge(text, tier, icon) {
@@ -354,8 +359,9 @@ window.LifeFX = (function () {
       const btn = form.querySelector('button');
       if (still() || !btn || btn.matches('.is-done, .btn-success')) return; // bỏ tick: gửi luôn
       e.preventDefault();
+      document.dispatchEvent(new Event('lifeos:done'));
       form.classList.add('is-finishing');
-      form.closest('.today-row, .timeline-item')?.classList.add('is-finishing');
+      form.closest('.today-row, .timeline-item, .gift-card')?.classList.add('is-finishing');
       const r = (btn.querySelector('.habit-ring-art') || btn).getBoundingClientRect();
       confetti(r.left + r.width / 2, r.top + r.height / 2, 22);
       setTimeout(() => form.submit(), 480);
@@ -401,5 +407,5 @@ window.LifeFX = (function () {
     initDoneForms();
   }));
 
-  return { confetti, xpGain, levelUp, badge, syncXP, floatText, countUp, initPage };
+  return { confetti, xpGain, levelUp, badge, gift, syncXP, floatText, countUp, initPage };
 })();

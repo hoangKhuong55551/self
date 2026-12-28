@@ -33,7 +33,7 @@
 <!-- Ngày đầu tiên: chưa có gì để gom -->
 <div class="card mb-4">
     <div class="card-body text-center py-5">
-        <div class="fs-1 mb-2">🌱</div>
+        <img src="{% static 'stickers/ban/chao.webp' %}" alt="" width="112" height="112" class="mb-2">
         <h5 class="fw-bold text-white">Trang này sẽ tự đầy lên khi bạn dùng app</h5>
         <p class="text-muted small mx-auto mb-4" style="max-width: 520px;">
             Mỗi sáng, Life OS gom việc tới hạn, lịch học, thói quen và hoá đơn sắp trừ vào đây, kèm 3 nhiệm vụ ngày. Bắt đầu bằng một trong các bước sau:
@@ -44,6 +44,26 @@
             <a href="{% url 'finance:wallet_list' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-wallet2 me-1"></i>Tạo ví</a>
             <a href="{% url 'academic:schedule' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-calendar-week me-1"></i>Nhập thời khoá biểu</a>
         </div>
+    </div>
+</div>
+{% endif %}
+
+{% if not is_blank %}
+<!-- Hộp quà mỗi ngày -->
+<div class="card gift-card mb-4{% if gift.ready %} is-ready{% endif %}">
+    <div class="card-body">
+        {% if gift.sticker %}<img src="{% static gift.sticker.art %}" alt="" width="64" height="64">
+        {% else %}<svg class="gift-box{% if gift.opened %} is-open{% endif %}" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="28" width="44" height="30" rx="6" fill="#f9dde5"/><rect x="28" y="28" width="8" height="30" fill="#ffc83d"/><g class="gift-lid"><rect x="6" y="18" width="52" height="13" rx="5" fill="#f5b9c9"/><rect x="28" y="18" width="8" height="13" fill="#ffc83d"/><path d="M32 18c-4-12-18-12-15-4 1 4 9 4 15 4zm0 0c4-12 18-12 15-4-1 4-9 4-15 4z" fill="#ffc83d"/></g></svg>{% endif %}
+        <div class="flex-grow-1 min-w-0">
+            <div class="fw-bold text-white">{% if gift.opened %}Quà hôm nay: +{{ gift.opened.xp }} XP{% if gift.sticker %} và nhãn dán "{{ gift.sticker.name }}"{% endif %}{% else %}Hộp quà hôm nay{% endif %}</div>
+            <div class="small text-muted">{% if gift.opened %}{% if gift.sticker %}<a href="{% url 'core:room' %}">Bày trong căn phòng</a>. {% endif %}Mai quay lại mở hộp mới nhé.{% elif gift.ready %}{% if gift.sticker_in == 0 %}Hôm nay có thêm nhãn dán mới, nếu bạn chưa sưu tập đủ.{% else %}Giữ chuỗi thêm {{ gift.sticker_in }} ngày để hộp quà có nhãn dán.{% endif %}{% else %}Làm xong một việc bất kỳ hôm nay để mở.{% endif %}</div>
+        </div>
+        {% if gift.ready %}
+        <form method="post" action="{% url 'core:gift_open' %}" class="m-0" data-done-form>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Mở quà</button>
+        </form>
+        {% endif %}
     </div>
 </div>
 {% endif %}
@@ -160,7 +180,7 @@
                 </div>
                 {% empty %}
                 <div class="list-group-item text-center py-4 text-muted small">
-                    {% if done_today %}<i class="bi bi-emoji-smile fs-3 d-block mb-1 text-success"></i>Hôm nay xong hết việc rồi ({{ done_today }} việc). Nghỉ ngơi thôi!
+                    {% if done_today %}<img src="{% static 'stickers/ban/gioi.webp' %}" alt="" width="88" height="88" class="d-block mx-auto mb-1" loading="lazy">Hôm nay xong hết việc rồi ({{ done_today }} việc). Nghỉ ngơi thôi!
                     {% elif timeline %}Các việc hôm nay đều đã có giờ, xem ở Lịch hôm nay.
                     {% else %}Không có việc nào tới hạn hôm nay. Gõ <kbd>Ctrl K</kbd> rồi <code>task: tên việc mai</code> để thêm nhanh.{% endif %}
                 </div>

@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
     themeBtn.addEventListener('click', function (e) {
       const current = html.getAttribute('data-bs-theme');
       const next = current === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('lifeos-theme', next); } catch (err) {}
+      saveLook({ dark: next === 'dark' });
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!document.startViewTransition || reduce) { applyTheme(next); return; }
@@ -86,6 +86,22 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Lưu giao diện: trên máy (để vẽ ngay) và theo tài khoản khi đã đăng nhập
+  function saveLook({ theme, dark }) {
+    const body = new URLSearchParams();
+    try {
+      if (theme !== undefined) { localStorage.setItem('lifeos-accent', theme); body.set('theme', theme); }
+      if (dark !== undefined) { localStorage.setItem('lifeos-theme', dark ? 'dark' : 'light'); body.set('dark', dark ? '1' : '0'); }
+    } catch (err) {}
+    const url = document.querySelector('.theme-grid')?.dataset.url;
+    if (!url) return;
+    fetch(url, {
+      method: 'POST', body, keepalive: true,
+      headers: { 'X-CSRFToken': document.querySelector('meta[name="csrf-token"]')?.content || '' },
+    }).then(r => { if (!r.ok) throw new Error(); })
+      .catch(() => showToast('Chưa lưu được giao diện vào tài khoản, thử lại nhé.', 'danger'));
+  }
+
   function applyTheme(theme) {
     // All colors live in main.css under [data-bs-theme]; only the attribute changes here
     html.setAttribute('data-bs-theme', theme);
@@ -93,12 +109,12 @@ document.addEventListener('DOMContentLoaded', function () {
       themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#08192a' : '#b9e3f8');
+    if (metaTheme) metaTheme.setAttribute('content', getComputedStyle(html).getPropertyValue(theme === 'dark' ? '--bg-base' : '--field').trim());
     if (window.Chart) {
-      Chart.defaults.font.family = "'Be Vietnam Pro', system-ui, sans-serif";
+      Chart.defaults.font.family = "Nunito, system-ui, sans-serif";
       Chart.defaults.color = theme === 'dark' ? '#afc6d9' : '#4a657f';
       Chart.defaults.borderColor = theme === 'dark' ? 'rgba(159,215,249,0.1)' : 'rgba(11,60,96,0.09)';
-      Object.values(Chart.instances || {}).forEach(function (c) { c.update(); });
+      Object.values(Chart.instances || {}).forEach(function (c) { c.stop(); c.update('none'); }); // dừng hẳn hiệu ứng đang chạy, nếu không Chart.js báo lỗi
     }
   }
 
@@ -167,19 +183,25 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   // ─────────────────────────────────────────────
-  // 7. Accent color picker
+  // 7. Bộ màu (core/themes.py)
   // ─────────────────────────────────────────────
   const swatches = document.querySelectorAll('[data-accent-choice]');
   const markActiveSwatch = () => {
-    const current = html.getAttribute('data-accent') || '';
-    swatches.forEach(s => s.classList.toggle('active', s.dataset.accentChoice === current));
+    const current = html.getAttribute('data-accent') || 'sky';
+    swatches.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.accentChoice === current)));
   };
   swatches.forEach(function (swatch) {
     swatch.addEventListener('click', function () {
-      const accent = swatch.dataset.accentChoice;
-      if (accent) html.setAttribute('data-accent', accent); else html.removeAttribute('data-accent');
-      try { localStorage.setItem('lifeos-accent', accent); } catch (e) {}
+      const theme = swatch.dataset.accentChoice;
+      const before = html.getAttribute('data-accent');
+      if (theme === before) return;
+      html.setAttribute('data-accent', theme);
+      // Cozy Night là bộ màu tối: chọn thì chuyển sang tối, rời đi thì về sáng. Các bộ khác giữ nguyên sáng/tối
+      const dark = theme === 'night' ? true : before === 'night' ? false : undefined;
+      applyTheme(dark === undefined ? html.getAttribute('data-bs-theme') : dark ? 'dark' : 'light');
+      saveLook({ theme, dark });
       markActiveSwatch();
+      document.dispatchEvent(new CustomEvent('lifeos:theme', { detail: { friend: swatch.dataset.friend } }));
     });
   });
   markActiveSwatch();
@@ -343,6 +365,7 @@ function flushFlashMessages() {
     const text = copy.textContent.trim();
     // Huy hiệu đầu tiên hiện thành thẻ mở khoá, các huy hiệu còn lại vẫn là toast để không chờ lâu
     const [kind, tier, icon] = (el.dataset.extra || '').split(' ');
+    if (kind === 'gift' && window.LifeFX) { LifeFX.gift(text.replace(/^🎁\s*/, ''), tier); return; }
     if (kind === 'badge' && !badgeShown && window.LifeFX) {
       badgeShown = true;
       LifeFX.badge(text.replace(/^🏅\s*/, ''), tier, icon);
