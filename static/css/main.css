@@ -2630,7 +2630,7 @@ span.progress { display: flex; }
 /* ─── Trang Hôm nay (bố cục 3 cột) ─── */
 /* Bầu trời đổi theo buổi (is-morning / is-noon / is-afternoon / is-night, đặt trong core/dashboard.html).
    .sky-scene (partials/sky_scene.html) cũng là nền của các trang chưa đăng nhập. */
-.today-hero, .app-layout-guest {
+.today-hero, .app-layout-guest, .tq-dawn {
   --sky-top: var(--field); --sky-low: color-mix(in srgb, var(--field) 38%, #fff); --cloud: #fff; --orb: var(--sun);
   background: linear-gradient(var(--sky-top), var(--sky-low));
 }
@@ -2643,7 +2643,7 @@ span.progress { display: flex; }
 .today-hero.is-noon { --sky-top: color-mix(in srgb, var(--field) 86%, #2f8fc9); --sky-low: color-mix(in srgb, var(--field) 60%, #fff); }
 .today-hero.is-afternoon { --sky-low: #ffe2b8; --orb: #ffae4a; --cloud: #fff6ea; }
 [data-bs-theme="dark"] .today-hero:not(.is-night) { --sky-top: #14507a; --sky-low: #2b7fb4; --cloud: #cfe9fa; --text-main: #fff; --text-strong: #fff; --text-muted: #e3f2fc; }
-.today-hero.is-night, [data-bs-theme="dark"] .app-layout-guest { --sky-top: #071c33; --sky-low: #17517c; --cloud: #2c6a97; --orb: #f6efcf; }
+.today-hero.is-night, [data-bs-theme="dark"] :is(.app-layout-guest, .tq-dawn) { --sky-top: #071c33; --sky-low: #17517c; --cloud: #2c6a97; --orb: #f6efcf; }
 .today-hero.is-night { --btn-bg: var(--field); --btn-bg-hover: #fff; --btn-ink: var(--field-ink); --text-main: #fff; --text-strong: #fff; --text-muted: #cfe6f6; }
 .today-hero h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.08; letter-spacing: -0.03em; }
 .today-tagline { font-size: 1.05rem; }
@@ -2655,7 +2655,7 @@ span.progress { display: flex; }
 .is-noon .sky-orb { top: 8%; }
 .is-afternoon .sky-orb { top: 34%; }
 .sky-stars { display: none; position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; }
-.is-night .sky-stars, [data-bs-theme="dark"] .app-layout-guest .sky-stars { display: block; }
+.is-night .sky-stars, [data-bs-theme="dark"] :is(.app-layout-guest, .tq-dawn) .sky-stars { display: block; }
 .sky-cloud { position: absolute; fill: var(--cloud); overflow: visible; }
 .sky-cloud--back { right: 25%; bottom: 25%; width: min(190px, 17%); opacity: 0.65; }
 .sky-cloud--mid { right: -2%; bottom: 22%; width: min(300px, 28%); opacity: 0.8; }
@@ -3056,6 +3056,18 @@ button.tq-option:not(:disabled):hover { border-color: rgba(var(--accent-rgb), 0.
 body:has([data-focus]) :is(.app-sidebar, .app-topbar, .app-footer, .bottom-nav, .finance-subnav) { display: none; }
 body:has([data-focus]) .app-main { margin-left: 0 !important; padding-bottom: 0; }
 body:has([data-focus]) .content-container { padding-top: 1.25rem; padding-bottom: 0; }
+.tq-exam[data-focus] .tq-exam-bar { top: 0.5rem; }
+.tq-exam[data-focus] .tq-palette-card { top: 6rem; }
+/* Vừa nộp đề: bầu trời hiện lại, mây rẽ ra hai bên rồi nhường chỗ cho điểm */
+.tq-dawn { position: fixed; inset: 0; z-index: 1045; display: grid; place-items: center; isolation: isolate; pointer-events: none; color: var(--field-ink); font-size: 1.6rem; font-weight: 700; animation: tq-dawn 1.9s var(--ease) forwards; }
+[data-bs-theme="dark"] .tq-dawn { color: #fff; }
+.tq-dawn .sky-orb { animation: tq-dawn-orb 1.9s var(--ease) backwards; }
+.tq-dawn .sky-cloud { animation: tq-dawn-part 1.9s ease-in forwards; --to: 40vw; }
+.tq-dawn .sky-cloud--back { --to: -40vw; }
+@keyframes tq-dawn { 0%, 45% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes tq-dawn-orb { from { transform: translateY(45vh); } 60% { transform: none; } }
+@keyframes tq-dawn-part { 0%, 35% { transform: none; } 100% { transform: translateX(var(--to)); } }
+@media (prefers-reduced-motion: reduce) { .tq-dawn { display: none; } }
 .tq-stage[data-focus] { display: flex; flex-direction: column; min-height: calc(100dvh - 2.5rem); }
 [data-focus] > .card, [data-focus] > .card > .card-body, [data-focus] > [data-role="body"] { display: flex; flex-direction: column; flex: 0 1 auto; }
 [data-focus] > .card { background: none; border: 0; box-shadow: none; }

@@ -406,13 +406,19 @@
       const times = {}, used = state.spent || {};
       groups.forEach((g, k) => { if (used[k]) g.questions.forEach(q => { times[q.n] = Math.round(used[k] / g.questions.length * 10) / 10; }); });
       post(root.dataset.submit, { answers: state.answers, seconds: state.elapsed, mode, times, unsure: Object.keys(state.unsure) })
-        .then(d => { if (!d.ok) throw new Error(); store.del(key); location.href = d.url; })
+        .then(d => { if (!d.ok) throw new Error(); store.del(key); location.href = d.url + '?done=1'; })
         .catch(() => { toast('Không nộp được bài, kiểm tra kết nối rồi bấm Nộp bài lại.', 'danger'); ticker = setInterval(tick, 1000); show(); });
     }
     function begin() {
       clearInterval(ticker);
       ticker = setInterval(tick, 1000);
-      if (state.phase === 'gate') readingGate(); else show();
+      const enter = () => {
+        root.dataset.focus = '';           // ẩn menu, hạt bay và nhân vật tới khi rời phòng thi
+        if (state.phase === 'gate') readingGate(); else show();
+        window.scrollTo(0, 0);
+      };
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(enter);
+      else enter();
     }
     root.addEventListener('click', e => {
       const btn = e.target.closest('button');
@@ -1203,6 +1209,19 @@
     document.addEventListener('click', onClick);
     document.addEventListener('change', onChange);
     document.querySelectorAll('[data-review-setup]').forEach(countPicked);
+    // Vừa nộp đề: trời sáng dần rồi điểm mới đếm lên. Chỉ một lần, tải lại trang thì không diễn lại.
+    const dawn = document.querySelector('.tq-dawn');
+    if (dawn) {
+      history.replaceState(history.state, '', location.pathname);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) dawn.remove();
+      else {
+        document.body.append(dawn);
+        dawn.addEventListener('animationend', e => { if (e.target === dawn) dawn.remove(); });
+        const score = document.querySelector('.tq-result-score');
+        const timer = setTimeout(() => { if (score && window.LifeFX) window.LifeFX.countUp(score); }, 900);
+        cleanups.push(() => { clearTimeout(timer); dawn.remove(); });
+      }
+    }
     cleanups.push(() => { document.removeEventListener('click', onClick); document.removeEventListener('change', onChange); });
   }
 

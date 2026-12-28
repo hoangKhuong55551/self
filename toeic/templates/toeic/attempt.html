@@ -7,6 +7,7 @@
 {% include 'toeic/partials/nav.html' %}
 <a href="{% url 'toeic:history' %}" class="small text-dim text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Lịch sử làm bài</a>
 
+{% if attempt.kind == 'test' and request.GET.done %}<div class="tq-dawn" aria-hidden="true">{% include 'partials/sky_scene.html' %}<span>Đã nộp bài</span></div>{% endif %}
 <div data-audio="{% static 'toeic/audio/' %}">
 <div class="card mt-2 mb-4"><div class="card-body">
     <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
@@ -153,4 +154,4 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=1.9"></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/toeic.js' %}?v=2.0"></script>{% endblock %}
