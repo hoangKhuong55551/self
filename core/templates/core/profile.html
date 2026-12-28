@@ -59,6 +59,39 @@
     </div>
 
     <div class="col-xl-4">
+        <div class="card mb-3" id="streak">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-fire me-2 text-warning"></i>Chuỗi ngày</span>
+                <span class="small text-muted">Dài nhất {{ streak.best }} ngày</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <span class="streak-flame{% if streak.active_today %} is-lit{% endif %}"><i class="bi bi-fire"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block fs-5 fw-bold text-white lh-sm">{{ streak.current }} ngày liên tiếp</span>
+                        {% if streak.next %}
+                        <span class="progress mt-2" style="height: 6px;"><span class="progress-bar" style="width: {{ streak.percent }}%;"></span></span>
+                        <span class="d-block text-dim mt-1" style="font-size: 0.74rem;">Còn {{ streak.left }} ngày tới mốc {{ streak.next }}</span>
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    {% if streak_month.prev %}<a href="?month={{ streak_month.prev|date:'Y-m' }}#streak" class="icon-btn" aria-label="Tháng trước"><i class="bi bi-chevron-left"></i></a>{% endif %}
+                    <span class="small fw-semibold text-white">Tháng {{ streak_month.first|date:"n/Y" }} &bull; {{ streak_month.count }} ngày</span>
+                    {% if streak_month.next %}<a href="?month={{ streak_month.next|date:'Y-m' }}#streak" class="icon-btn" aria-label="Tháng sau"><i class="bi bi-chevron-right"></i></a>{% else %}<span class="icon-btn invisible" aria-hidden="true"></span>{% endif %}
+                </div>
+                <table class="streak-month">
+                    <thead><tr>{% for label in streak_month.labels %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                        {% for week in streak_month.weeks %}
+                        <tr>{% for d in week %}<td>{% if d %}<span class="{% if d.active %}is-active{% endif %}{% if d.is_today %} is-today{% endif %}{% if d.is_future %} is-future{% endif %}"{% if d.active %} title="Có hoạt động"{% endif %}>{{ d.date.day }}{% if d.active %}<span class="visually-hidden"> có hoạt động</span>{% endif %}</span>{% endif %}</td>{% endfor %}</tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p class="text-dim mt-2 mb-0" style="font-size: 0.74rem;">Một ngày được tính khi bạn kiếm được XP trong ngày đó.</p>
+            </div>
+        </div>
+
         <div class="card mb-3">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span><i class="bi bi-award-fill me-2 text-warning"></i>Huy hiệu mới nhất</span>

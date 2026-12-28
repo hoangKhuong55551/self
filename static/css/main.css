@@ -3677,3 +3677,34 @@ details.card:not([open]) > summary { border-bottom: 0; }
 .buddy-switch-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(6, 34, 56, 0.35); transition: transform 0.2s var(--ease); }
 .buddy-switch[aria-checked="true"] .buddy-switch-track { background: rgb(var(--accent-2-rgb)); }
 .buddy-switch[aria-checked="true"] .buddy-switch-track::after { transform: translateX(16px); }
+
+/* ─── Đánh dấu xong (fx.js, data-done-form): tick nảy lên, tên việc bị gạch dần ─── */
+.is-finishing .today-check { color: #fff; background: var(--accent-emerald); border-color: transparent; animation: fxCheckPop 0.45s var(--spring-bouncy); }
+.is-finishing .today-check i { opacity: 1; }
+.is-finishing .text-truncate.fw-semibold { background: linear-gradient(currentColor, currentColor) 0 55% / 0 1.5px no-repeat; animation: fxStrike 0.35s var(--ease) 0.08s forwards; }
+.is-finishing .habit-ring-art { animation: fxCheckPop 0.45s var(--spring-bouncy); }
+.is-finishing .ring-fill { stroke-dasharray: 125.7 125.7; transition: stroke-dasharray 0.4s var(--ease); }
+@keyframes fxCheckPop { from { transform: scale(0.7); } }
+@keyframes fxStrike { to { background-size: 100% 1.5px; } }
+
+/* Thẻ chúc mừng: huy chương theo hạng và nhãn dán đứng cạnh */
+.fx-levelup-icon.mini-medal { flex: none; width: 3.4rem; height: 3.4rem; font-size: 1.7rem; }
+.fx-levelup-friend { width: 84px; height: 84px; object-fit: contain; margin: -0.6rem -0.6rem -0.6rem 0; }
+.fx-levelup-card { max-width: min(92vw, 30rem); }
+
+/* ─── Chuỗi ngày hoạt động ─── */
+.streak-flame { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px; background: var(--track); color: var(--text-dim); font-size: 1.4rem; }
+.streak-flame.is-lit { background: var(--pastel-cream); color: #d9730d; }
+.streak-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
+.streak-day { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; font-size: 0.72rem; color: var(--text-muted); }
+.streak-day i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--track); color: var(--text-dim); font-size: 0.95rem; }
+.streak-day.is-active i, .streak-month .is-active { background: var(--sun); color: var(--sun-ink); }
+.streak-day.is-today i, .streak-month .is-today { box-shadow: 0 0 0 2px var(--glass-bg), 0 0 0 4px var(--accent-light); }
+.streak-day.is-today { color: var(--text-strong); font-weight: 600; }
+.streak-month { width: 100%; table-layout: fixed; text-align: center; font-size: 0.8rem; }
+.streak-month th { padding-bottom: 0.35rem; font-size: 0.72rem; font-weight: 600; color: var(--text-dim); }
+.streak-month td { padding: 3px 0; }
+.streak-month td > span { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--text-main); }
+.streak-month td > .is-active { color: var(--sun-ink); font-weight: 600; }
+.streak-month .is-future { color: var(--text-dim); opacity: 0.6; }
+@media (prefers-reduced-motion: no-preference) { .streak-flame.is-lit i { animation: floaty 2.6s ease-in-out 3; } }

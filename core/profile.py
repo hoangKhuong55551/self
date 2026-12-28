@@ -1,5 +1,6 @@
 """Số liệu cho trang Cá nhân: các con số nổi bật, lưới hoạt động và huy hiệu mới nhất."""
-from datetime import timedelta
+import calendar
+from datetime import date, timedelta
 
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncDate
@@ -9,6 +10,8 @@ from . import achievements as counters
 from .models import UserAchievement, XPEvent
 
 ACTIVITY_WEEKS = 26
+STREAK_MILESTONES = (3, 7, 14, 30, 60, 100, 200, 365)
+WEEKDAYS = ('T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN')
 
 
 def headline_stats(user):
@@ -76,6 +79,56 @@ def activity_grid(user, today, weeks=ACTIVITY_WEEKS):
     return {
         'columns': columns, 'month_labels': month_labels, 'active_days': len(by_day),
         'total_xp': sum(by_day.values()), 'current_streak': current, 'weeks': weeks,
+    }
+
+
+def streak_summary(user, today):
+    """
+    Chuỗi ngày hoạt động: ngày nào kiếm được XP (việc thật, ghi trong XPEvent) mới tính.
+    Hôm nay chưa làm gì thì chuỗi tới hôm qua vẫn còn, tới hết ngày mới đứt.
+    """
+    days = set(XPEvent.objects.filter(user=user, amount__gt=0)
+               .annotate(day=TruncDate('created_at', tzinfo=timezone.get_current_timezone()))
+               .order_by().values_list('day', flat=True).distinct())
+    active_today = today in days
+    current, day = 0, today if active_today else today - timedelta(days=1)
+    while day in days:
+        current += 1
+        day -= timedelta(days=1)
+    best = run = 0
+    previous = None
+    for day in sorted(days):
+        run = run + 1 if previous and day - previous == timedelta(days=1) else 1
+        best = max(best, run)
+        previous = day
+    monday = today - timedelta(days=today.weekday())
+    week = [{'label': label, 'active': (d := monday + timedelta(days=i)) in days, 'is_today': d == today,
+             'is_future': d > today} for i, label in enumerate(WEEKDAYS)]
+    target = next((m for m in STREAK_MILESTONES if m > current), None)
+    return {
+        'days': days, 'current': current, 'best': best, 'active_today': active_today, 'week': week,
+        'next': target, 'left': target - current if target else 0,
+        'percent': round(current / target * 100) if target else 100,
+        'milestone': current if active_today and current in STREAK_MILESTONES else 0,
+    }
+
+
+def streak_month(days, today, month=''):
+    """Lịch một tháng ('YYYY-MM'; sai hoặc ở tương lai thì lấy tháng này) để hiện các ngày có hoạt động."""
+    try:
+        first = date.fromisoformat(f'{month}-01')
+    except ValueError:
+        first = today.replace(day=1)
+    first = min(first, today.replace(day=1))
+    weeks = [[{'date': d, 'active': d in days, 'is_today': d == today, 'is_future': d > today}
+              if d.month == first.month else None for d in week]
+             for week in calendar.Calendar().monthdatescalendar(first.year, first.month)]
+    following = (first + timedelta(days=31)).replace(day=1)
+    return {
+        'first': first, 'weeks': weeks, 'labels': WEEKDAYS,
+        'count': sum(1 for d in days if (d.year, d.month) == (first.year, first.month)),
+        'prev': first - timedelta(days=1) if first > date(2000, 1, 1) else None,
+        'next': following if following <= today else None,
     }
 
 

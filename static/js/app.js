@@ -335,11 +335,19 @@ function flushFlashMessages() {
   const box = document.getElementById('flashMessages');
   if (!box) return;
   const items = [...box.querySelectorAll('.alert')];
+  let badgeShown = false;
   items.forEach((el, i) => {
     const type = (el.className.match(/alert-(success|danger|error|warning|info)/) || [])[1] || 'info';
     const copy = el.cloneNode(true);
     copy.querySelector('.btn-close')?.remove();
     const text = copy.textContent.trim();
+    // Huy hiệu đầu tiên hiện thành thẻ mở khoá, các huy hiệu còn lại vẫn là toast để không chờ lâu
+    const [kind, tier, icon] = (el.dataset.extra || '').split(' ');
+    if (kind === 'badge' && !badgeShown && window.LifeFX) {
+      badgeShown = true;
+      LifeFX.badge(text.replace(/^🏅\s*/, ''), tier, icon);
+      return;
+    }
     setTimeout(() => showToast(text, type === 'error' ? 'danger' : type, 5000 + items.length * 600), i * 140);
   });
   box.replaceChildren();

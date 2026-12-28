@@ -38,7 +38,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <form method="post" action="{% url 'productivity:toggle_habit' row.habit.pk %}">
+                            <form method="post" action="{% url 'productivity:toggle_habit' row.habit.pk %}" data-done-form>
                                 {% csrf_token %}
                                 <input type="hidden" name="via" value="form">
                                 <button type="submit"
