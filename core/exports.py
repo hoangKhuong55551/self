@@ -16,6 +16,7 @@ USER_OWNED_MODELS = [
     ('core.UserAchievement', 'user'),
     ('core.SkillUnlock', 'user'),
     ('core.RoomLayout', 'user'),
+    ('core.DailyGift', 'user'),
     ('core.WeeklyReflection', 'user'),
     ('core.Event', 'user'),
     ('finance.Wallet', 'user'),

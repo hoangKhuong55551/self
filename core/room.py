@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from django.db import transaction
 from django.utils import timezone
 
-from .models import RoomLayout, UserAchievement
+from .models import DailyGift, RoomLayout, UserAchievement
 
 NONE = 'none'  # ô để trống (chỉ các ô trong OPTIONAL)
 
@@ -25,7 +25,7 @@ class Item:
     name: str
     art: str            # tên symbol, hoặc đường dẫn ảnh trong static/ với ô nhân vật
     colors: tuple = ()
-    need: str = ''      # '' (có sẵn) | level | badges | streak
+    need: str = ''      # '' (có sẵn) | level | badges | streak | gift (nhãn dán trong hộp quà mỗi ngày)
     amount: int = 0
 
     @property
@@ -35,7 +35,8 @@ class Item:
     @property
     def need_text(self):
         return {'level': f'Đạt cấp {self.amount}', 'badges': f'Mở {self.amount} huy hiệu',
-                'streak': f'Giữ chuỗi {self.amount} ngày hoạt động'}.get(self.need, 'Có sẵn')
+                'streak': f'Giữ chuỗi {self.amount} ngày hoạt động',
+                'gift': 'Có trong hộp quà mỗi ngày'}.get(self.need, 'Có sẵn')
 
 
 # (mã ô, tên, icon, vị trí x y rộng cao trong khung 1000x600). Thứ tự này cũng là thứ tự vẽ: sau đè lên trước.
@@ -68,6 +69,13 @@ FRIENDS = [
     ('heart', 'Trái tim', 'stickers/chiikawa/07.webp', 'streak', 14),
     ('graduate', 'Tốt nghiệp', 'stickers/ban/tot-nghiep.webp', 'level', 8),
 ]
+# Nhãn dán chỉ có trong hộp quà mỗi ngày (core/gifts.py); mã được lưu ở DailyGift.sticker
+GIFT_STICKERS = {code: {'name': name, 'art': f'stickers/chiikawa/{number}.webp'} for code, name, number in [
+    ('bow', 'Cúi chào', '01'), ('ladybug', 'Bọ rùa', '03'), ('shy', 'Ngại ngùng', '04'), ('awe', 'Rưng rưng', '08'),
+    ('sniffle', 'Sụt sịt', '10'), ('lion', 'Mê tít', '11'), ('bamboo', 'Búp măng', '13'), ('melt', 'Tan chảy', '14'),
+    ('dandelion', 'Chào ngày mới', '15'), ('pair', 'Đôi bạn', '16'),
+]}
+FRIENDS += [(code, s['name'], s['art'], 'gift', 0) for code, s in GIFT_STICKERS.items()]
 ITEMS = [
     I('wall-sky', 'wall', 'Xanh trời', 'wall-plain', ('#dff1fc', '#c9e6f7')),
     I('wall-cream', 'wall', 'Kem sữa', 'wall-plain', ('#fff6df', '#f7e6bd')),
@@ -133,10 +141,13 @@ def progress(user):
         'level': profile.level if profile else 1,
         'badges': UserAchievement.objects.filter(user=user).count(),
         'streak': streak_summary(user, timezone.localdate())['best'],
+        'gift': set(DailyGift.objects.filter(user=user).exclude(sticker='').values_list('sticker', flat=True)),
     }
 
 
 def is_unlocked(item, stats):
+    if item.need == 'gift':
+        return item.code.split('-', 1)[1] in stats['gift']
     return not item.need or stats[item.need] >= item.amount
 
 
@@ -164,7 +175,7 @@ def build_room(user):
             'is_image': code in ('friend', 'guest'), 'optional': code in OPTIONAL,
             'current': BY_CODE.get(equipped[code]),
             'items': [{'item': i, 'unlocked': is_unlocked(i, stats), 'equipped': equipped[code] == i.code,
-                       'have': min(stats[i.need], i.amount) if i.need else 0}
+                       'have': min(stats[i.need], i.amount) if i.amount else 0}
                       for i in ITEMS if i.slot == code],
         })
     return {'slots': slots, 'stats': stats, 'total': len(ITEMS),

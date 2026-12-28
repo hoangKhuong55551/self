@@ -20,6 +20,7 @@ def dashboard(request):
     """Trang chủ "Hôm nay": mọi thứ cần để ý trong ngày, gom tự động từ cả 5 phân hệ."""
     from automation.today import build_today
 
+    from .gifts import gift_state
     from .profile import streak_summary
 
     context, quests_done = build_today(request.user)
@@ -28,7 +29,47 @@ def dashboard(request):
     _announce_new_achievements(request)
     # Tính sau cùng: nhiệm vụ và huy hiệu vừa chốt ở trên cũng là hoạt động của hôm nay
     context['streak'] = streak_summary(request.user, timezone.localdate())
+    context['gift'] = gift_state(request.user, context['streak'])
     return render(request, 'core/dashboard.html', context)
+
+
+@login_required
+@require_POST
+def gift_open(request):
+    """Mở hộp quà hôm nay (xem core/gifts.py)."""
+    from django.templatetags.static import static
+
+    from .gifts import open_gift
+    from .room import GIFT_STICKERS
+
+    gift = open_gift(request.user)
+    if not gift:
+        messages.info(request, "Hộp quà hôm nay đã mở, hoặc bạn chưa làm việc nào hôm nay.")
+        return redirect('core:dashboard')
+    sticker = GIFT_STICKERS.get(gift.sticker)
+    extra = f' và nhãn dán "{sticker["name"]}" cho căn phòng' if sticker else ''
+    # Nhãn "gift <ảnh>": app.js hiện thành thẻ mở quà
+    messages.success(request, f"🎁 Quà hôm nay: +{gift.xp} XP{extra}!",
+                     extra_tags=f"gift {static(sticker['art']) if sticker else ''}".strip())
+    return redirect('core:dashboard')
+
+
+@login_required
+@require_POST
+def theme_save(request):
+    """Lưu bộ màu và chế độ sáng/tối theo tài khoản; chỉ đổi trường nào được gửi lên."""
+    from .themes import BY_CODE
+
+    changes = {}
+    if 'theme' in request.POST:
+        if request.POST['theme'] not in BY_CODE:
+            return JsonResponse({'error': 'Không có bộ màu này.'}, status=400)
+        changes['theme'] = request.POST['theme']
+    if 'dark' in request.POST:
+        changes['dark_mode'] = request.POST['dark'] == '1'
+    if changes:
+        UserProfile.objects.filter(user=request.user).update(**changes)
+    return JsonResponse({'ok': True})
 
 
 MAX_BADGE_TOASTS = 3

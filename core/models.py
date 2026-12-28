@@ -35,6 +35,10 @@ class UserProfile(models.Model):
     digest_hour = models.PositiveSmallIntegerField(null=True, blank=True)  # bỏ trống: giờ mặc định của hệ thống
     notify_weekly = models.BooleanField(default=True, db_default=True)
 
+    # --- Giao diện (theo tài khoản): mã trong core/themes.py; dark_mode trống = theo lựa chọn cũ trên thiết bị ---
+    theme = models.CharField(max_length=20, blank=True, default='', db_default='')
+    dark_mode = models.BooleanField(null=True, blank=True)
+
     # --- Gamification ---
     xp = models.PositiveIntegerField(default=0, help_text="Experience Points")
     hp = models.PositiveIntegerField(default=100, help_text="Health Points (max 100)")
@@ -173,6 +177,22 @@ class RoomLayout(models.Model):
 
     def __str__(self):
         return f'Phòng của {self.user}'
+
+
+class DailyGift(models.Model):
+    """Hộp quà đã mở của một ngày (core/gifts.py). Mỗi ngày một dòng nên không nhận trùng."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='daily_gifts')
+    day = models.DateField()
+    xp = models.PositiveSmallIntegerField()
+    sticker = models.CharField(max_length=20, blank=True, default='')  # mã trong room.GIFT_STICKERS
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-day']
+        constraints = [models.UniqueConstraint(fields=['user', 'day'], name='unique_gift_per_day')]
+
+    def __str__(self):
+        return f'Quà {self.day} của {self.user}'
 
 
 class WeeklyReflection(models.Model):
