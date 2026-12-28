@@ -25,6 +25,7 @@
     <div class="shelf-tabs">
         <a href="{% url 'core:profile' %}" class="shelf-tab {% if current == 'profile' %}active{% endif %}"><i class="bi bi-person-fill me-1"></i>Tổng quan</a>
         <a href="{% url 'core:skills' %}" class="shelf-tab {% if current == 'skills' %}active{% endif %}"><i class="bi bi-diagram-3-fill me-1"></i>Cây kỹ năng</a>
+        <a href="{% url 'core:room' %}" class="shelf-tab {% if current == 'room' %}active{% endif %}"><i class="bi bi-house-heart-fill me-1"></i>Căn phòng</a>
         <a href="{% url 'core:achievements' %}" class="shelf-tab {% if current == 'achievements' %}active{% endif %}"><i class="bi bi-award-fill me-1"></i>Thành tích</a>
         <a href="{% url 'core:settings' %}" class="shelf-tab {% if current == 'settings' %}active{% endif %}"><i class="bi bi-gear-fill me-1"></i>Cài đặt</a>
         <a href="{% url 'core:export' %}" class="shelf-tab {% if current == 'export' %}active{% endif %}"><i class="bi bi-cloud-arrow-down me-1"></i>Sao lưu</a>

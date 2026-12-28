@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Căn phòng nhỏ | Life OS{% endblock %}
+
+{% block content %}
+{% include "core/partials/profile_nav.html" %}
+{% include "core/partials/room_art.html" %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h5 class="fw-bold mb-1">Căn phòng nhỏ của {{ user.first_name|default:user.username }}</h5>
+        <p class="text-muted mb-0 small">Lên cấp, mở huy hiệu và giữ chuỗi ngày để có thêm đồ. Mở khoá không trừ XP.</p>
+    </div>
+    <span class="topbar-chip"><i class="bi bi-box2-heart-fill text-warning"></i><span><strong class="text-white">{{ room.unlocked }}</strong> / {{ room.total }} vật phẩm</span></span>
+</div>
+
+<div id="room" data-url="{% url 'core:room_equip' %}">
+    <div class="room-stage mb-3{% if is_night %} is-night{% endif %}">
+        <svg viewBox="0 0 1000 600" role="img" aria-label="Căn phòng của bạn">
+            {% for s in room.slots %}
+            {% if s.is_image %}
+            <image data-slot="{{ s.code }}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}" preserveAspectRatio="xMidYMax meet"{% if s.current %} href="{% static s.current.art %}"{% endif %}></image>
+            {% else %}
+            <use data-slot="{{ s.code }}" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.w }}" height="{{ s.h }}"{% if s.current %} href="#ra-{{ s.current.art }}" style="{{ s.current.style }}"{% endif %}></use>
+            {% endif %}
+            {% endfor %}
+        </svg>
+    </div>
+
+    <div class="room-tabs mb-3" role="tablist" aria-label="Loại vật phẩm">
+        {% for s in room.slots %}
+        <button type="button" role="tab" id="roomTab-{{ s.code }}" aria-controls="roomPanel-{{ s.code }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if not forloop.first %} tabindex="-1"{% endif %}><i class="bi {{ s.icon }}" aria-hidden="true"></i>{{ s.name }}</button>
+        {% endfor %}
+    </div>
+
+    {% for s in room.slots %}
+    <div class="room-items" role="tabpanel" id="roomPanel-{{ s.code }}" aria-labelledby="roomTab-{{ s.code }}"{% if not forloop.first %} hidden{% endif %}>
+        {% if s.optional %}
+        <button type="button" class="room-item" data-slot-to="{{ s.code }}" data-item="none" aria-pressed="{% if s.current %}false{% else %}true{% endif %}">
+            <span class="room-thumb"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+            <span class="room-item-name">Để trống</span>
+        </button>
+        {% endif %}
+        {% for entry in s.items %}
+        <button type="button" class="room-item" data-slot-to="{{ s.code }}" data-item="{{ entry.item.code }}" {% if s.is_image %}data-src="{% static entry.item.art %}"{% else %}data-art="#ra-{{ entry.item.art }}" data-style="{{ entry.item.style }}"{% endif %} aria-pressed="{{ entry.equipped|yesno:'true,false' }}"{% if not entry.unlocked %} disabled{% endif %}>
+            <span class="room-thumb">
+                {% if s.is_image %}<img src="{% static entry.item.art %}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 {{ s.w }} {{ s.h }}" aria-hidden="true"><use href="#ra-{{ entry.item.art }}" width="{{ s.w }}" height="{{ s.h }}" style="{{ entry.item.style }}"></use></svg>{% endif %}
+                {% if not entry.unlocked %}<span class="room-lock"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>{% endif %}
+            </span>
+            <span class="room-item-name">{{ entry.item.name }}</span>
+            {% if not entry.unlocked %}<span class="room-item-need">{{ entry.item.need_text }} ({{ entry.have }}/{{ entry.item.amount }})</span>{% endif %}
+        </button>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/room.js' %}?v=1.0"></script>{% endblock %}
