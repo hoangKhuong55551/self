@@ -231,6 +231,37 @@ document.addEventListener('change', function (e) {
     .finally(() => { box.disabled = false; });
 });
 
+// Vuốt ngang một việc trên trang Hôm nay (màn hình cảm ứng): phải = xong, trái = dời sang mai.
+// Chỉ bấm hộ hai nút có sẵn trong hàng, nên vẫn làm được bằng nút và bàn phím.
+(function () {
+  const TRIGGER = 80;
+  let row = null, x0 = 0, dx = 0;
+  const reset = () => { row?.classList.remove('is-swiping'); row?.style.removeProperty('--dx'); row = null; };
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !e.isPrimary) return;
+    row = e.target.closest?.('[data-swipe]');
+    x0 = e.clientX; dx = 0;
+  }, { passive: true });
+  document.addEventListener('pointermove', e => {
+    if (!row || !e.isPrimary) return;
+    dx = e.clientX - x0;
+    if (Math.abs(dx) > 10) row.classList.add('is-swiping');
+    row.style.setProperty('--dx', Math.max(-140, Math.min(140, dx)) + 'px');
+  }, { passive: true });
+  document.addEventListener('pointercancel', reset); // trình duyệt giành lại để cuộn dọc
+  document.addEventListener('pointerup', () => {
+    if (!row) return;
+    const button = Math.abs(dx) < TRIGGER ? null : row.querySelector(dx > 0 ? '.today-check' : '[value="tomorrow"]');
+    reset();
+    button?.click();
+  });
+  // Vuốt bắt đầu trên tên việc thì không mở trang sửa
+  document.addEventListener('click', e => {
+    if (e.isTrusted && Math.abs(dx) > 10 && e.target.closest?.('[data-swipe]')) { e.preventDefault(); e.stopPropagation(); }
+    dx = 0;
+  }, true);
+})();
+
 // ─────────────────────────────────────────────
 // 12. Thông báo đẩy: bật/tắt trên thiết bị này (menu chuông)
 // ─────────────────────────────────────────────
@@ -307,7 +338,8 @@ if (window.Chart) {
 // ─────────────────────────────────────────────
 // 8. Global Toast Notification Helper
 // ─────────────────────────────────────────────
-function showToast(message, type = 'success', duration = 4000) {
+/** `action`: phần tử thêm vào cuối thông báo (vd form Hoàn tác). */
+function showToast(message, type = 'success', duration = 4000, action = null) {
   document.dispatchEvent(new CustomEvent('lifeos:toast', { detail: { message, type } })); // bạn đồng hành (companion.js) nghe
   let container = document.getElementById('toastContainer');
   if (!container) {
@@ -334,6 +366,7 @@ function showToast(message, type = 'success', duration = 4000) {
     </div>
   `;
   toast.querySelector('span').textContent = message;
+  if (action) toast.querySelector('.btn-close').before(action);
 
   let timer;
   const dismiss = () => {
@@ -362,6 +395,8 @@ function flushFlashMessages() {
     const type = (el.className.match(/alert-(success|danger|error|warning|info)/) || [])[1] || 'info';
     const copy = el.cloneNode(true);
     copy.querySelector('.btn-close')?.remove();
+    const undo = copy.querySelector('form');
+    undo?.remove();
     const text = copy.textContent.trim();
     // Huy hiệu đầu tiên hiện thành thẻ mở khoá, các huy hiệu còn lại vẫn là toast để không chờ lâu
     const [kind, tier, icon] = (el.dataset.extra || '').split(' ');
@@ -371,7 +406,7 @@ function flushFlashMessages() {
       LifeFX.badge(text.replace(/^🏅\s*/, ''), tier, icon);
       return;
     }
-    setTimeout(() => showToast(text, type === 'error' ? 'danger' : type, 5000 + items.length * 600), i * 140);
+    setTimeout(() => showToast(text, type === 'error' ? 'danger' : type, undo ? 10000 : 5000 + items.length * 600, undo), i * 140);
   });
   box.replaceChildren();
 }

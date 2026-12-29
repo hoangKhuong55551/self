@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
@@ -7,11 +9,13 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from core.editing import edit_page, is_response
+from core.undo import delete_with_undo
 from finance.models import CategoryRule
 from productivity.models import Habit, Task
 
 from .forms import RuleForm
 from .models import AutomationRule, RuleRun
+from .today import START_GUIDE
 from .suggestions import accept_recurring, dismiss, recurring_suggestions
 
 
@@ -109,7 +113,7 @@ def suggestion_accept(request):
 @require_POST
 def suggestion_dismiss(request):
     key = request.POST.get('key', '')
-    if key.startswith('recurring:'):
+    if key.startswith('recurring:') or key == START_GUIDE:
         dismiss(request.user, key)
         messages.info(request, 'Đã ẩn gợi ý này.')
     return _back(request)
@@ -132,23 +136,24 @@ def task_done(request, pk):
 @login_required
 @require_POST
 def task_triage(request, pk):
-    """Trả lời "còn làm không?" cho task trễ lâu: today (làm hôm nay) / keep (vẫn làm, đừng hỏi lại) / later / drop."""
+    """Trả lời "còn làm không?" cho task trễ lâu: today (làm hôm nay) / tomorrow / keep (vẫn làm, đừng hỏi lại) / later / drop."""
     task = get_object_or_404(Task, pk=pk, goal__user=request.user)
     action = request.POST.get('action')
     if action == 'today':
         task.due_date = timezone.localdate()
         task.save(update_fields=['due_date'])
         messages.success(request, f'Đã dời "{task.title}" sang hôm nay.')
+    elif action == 'tomorrow':
+        task.due_date = timezone.localdate() + timedelta(days=1)
+        task.save(update_fields=['due_date'])
+        messages.success(request, f'Đã dời "{task.title}" sang ngày mai.')
     elif action == 'later':
         task.due_date = None
         task.due_time = None
         task.save(update_fields=['due_date', 'due_time'])
         messages.info(request, f'Đã bỏ hạn của "{task.title}". Task vẫn nằm trên bảng Kanban.')
     elif action == 'drop':
-        goal = task.goal
-        task.delete()
-        goal.recalculate_progress()
-        messages.info(request, f'Đã xoá "{task.title}".')
+        delete_with_undo(request, task, f'Đã xoá "{task.title}".')
     elif action == 'keep':
         dismiss(request.user, f'stale:{task.pk}:{task.due_date}')
     return _back(request)

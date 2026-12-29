@@ -8,6 +8,7 @@ urlpatterns = [
     path('register/', views.register_view, name='register'),
     path('search/', views.search_api, name='search'),
     path('quick-add/', views.quick_add, name='quick_add'),
+    path('undo/', views.undo_delete, name='undo'),
     path('me/', views.profile_view, name='profile'),
     path('me/skills/', views.skills_view, name='skills'),
     path('me/room/', views.room_view, name='room'),

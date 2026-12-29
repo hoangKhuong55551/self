@@ -35,7 +35,7 @@
             </div>
             <div class="card-body">
                 {% for g in goals %}
-                <div class="mb-4">
+                <div class="mb-4" data-goal="{{ g.pk }}">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <div>
                             <h6 class="fw-bold text-white mb-0">{{ g.title }}</h6>
@@ -70,7 +70,7 @@
                         <strong class="text-white">{{ t.title }}</strong>
                         <small class="text-muted d-block mt-1">Mục tiêu: {{ t.goal.title }} &bull; Dự kiến: {{ t.estimated_pomodoros }} Pomodoro</small>
                     </div>
-                    <button class="btn btn-sm btn-outline-success" onclick="quickCompleteTask({{ t.pk }})">Xong ✓</button>
+                    <button class="btn btn-sm btn-outline-success" onclick="quickCompleteTask(this, {{ t.pk }})">Xong ✓</button>
                 </div>
                 {% empty %}
                 <div class="list-group-item">{% url 'productivity:kanban_board' as empty_url %}{% include "partials/empty_state.html" with icon="bi-check2-all" title="Không có việc nào đang dở dang" text="Kéo một task sang cột Đang làm để bắt đầu." cta_url=empty_url cta_label="Mở bảng Kanban" cta_icon="bi-kanban" compact=True %}</div>
@@ -95,8 +95,7 @@
                         <strong class="text-white">{{ item.habit.name }}</strong>
                     </div>
                     <button class="btn btn-sm {% if item.completed %}btn-success{% else %}btn-outline-secondary{% endif %}"
-                            id="habit-btn-{{ item.habit.pk }}"
-                            onclick="toggleHabit({{ item.habit.pk }})">
+                            onclick="toggleHabit(this, {{ item.habit.pk }})">
                         {% if item.completed %}Đã xong ✓{% else %}Chưa làm{% endif %}
                     </button>
                 </div>
@@ -123,43 +122,47 @@
 
 {% block extra_js %}
 <script>
-function toggleHabit(habitId) {
-    fetch(`/productivity/habits/${habitId}/toggle/`, {
+function send(btn, url, body) {
+    btn.disabled = true;
+    return fetch(url, {
         method: 'POST',
-        headers: {
-            'X-CSRFToken': '{{ csrf_token }}',
-            'Content-Type': 'application/json'
-        }
+        headers: { 'X-CSRFToken': '{{ csrf_token }}', 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {})
     })
-    .then(r => r.json())
-    .then(data => {
-        if (data.success) {
-            const btn = document.getElementById(`habit-btn-${habitId}`);
-            if (data.completed) {
-                btn.className = 'btn btn-sm btn-success';
-                btn.innerText = 'Đã xong ✓';
-            } else {
-                btn.className = 'btn btn-sm btn-outline-secondary';
-                btn.innerText = 'Chưa làm';
-            }
-        }
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .catch(() => { showToast('Chưa lưu được. Kiểm tra mạng rồi thử lại.', 'danger'); })
+    .finally(() => { btn.disabled = false; });
+}
+
+function celebrate(btn, data) {
+    const r = btn.getBoundingClientRect(), at = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    LifeFX.confetti(at.x, at.y, 22);
+    LifeFX.syncXP(data.user_xp, data.user_level, at);
+}
+
+function toggleHabit(btn, habitId) {
+    send(btn, `/productivity/habits/${habitId}/toggle/`).then(data => {
+        if (!data) return;
+        btn.className = 'btn btn-sm ' + (data.completed ? 'btn-success' : 'btn-outline-secondary');
+        btn.innerText = data.completed ? 'Đã xong ✓' : 'Chưa làm';
+        if (data.completed) celebrate(btn, data);
     });
 }
 
-function quickCompleteTask(taskId) {
-    fetch(`/productivity/tasks/${taskId}/status/`, {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': '{{ csrf_token }}',
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ status: 'done' })
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.success) {
-            location.reload();
+function quickCompleteTask(btn, taskId) {
+    send(btn, `/productivity/tasks/${taskId}/status/`, { status: 'done' }).then(data => {
+        if (!data) return;
+        celebrate(btn, data);
+        const goal = document.querySelector(`[data-goal="${data.goal_id}"]`);
+        if (goal) {
+            const percent = Math.round(data.goal_progress);
+            goal.querySelector('.badge').textContent = percent + '%';
+            goal.querySelector('.progress-bar').style.width = percent + '%';
         }
+        const list = btn.closest('.list-group');
+        btn.closest('.list-group-item').remove();
+        if (!list.children.length) list.innerHTML = '<div class="list-group-item text-center text-muted small py-4">Xong hết việc đang làm rồi!</div>';
+        showToast(data.next_task ? `Đã xong. Lần lặp tiếp theo hạn ${data.next_task.due}` : 'Đã xong việc này.', 'success');
     });
 }
 </script>

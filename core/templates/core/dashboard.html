@@ -29,21 +29,31 @@
     </div>
 </section>
 
-{% if is_blank %}
-<!-- Ngày đầu tiên: chưa có gì để gom -->
+{% if start_steps %}
+<!-- Ba bước đầu cho người mới (automation/today.start_steps) -->
 <div class="card mb-4">
-    <div class="card-body text-center py-5">
-        <img src="{% static 'stickers/chiikawa/01.webp' %}" alt="" width="112" height="112" class="mb-2">
-        <h5 class="fw-bold text-white">Trang này sẽ tự đầy lên khi bạn dùng app</h5>
-        <p class="text-muted small mx-auto mb-4" style="max-width: 520px;">
-            Mỗi sáng, Life OS gom việc tới hạn, lịch học, thói quen và hoá đơn sắp trừ vào đây, kèm 3 nhiệm vụ ngày. Bắt đầu bằng một trong các bước sau:
-        </p>
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-            <a href="{% url 'productivity:kanban_board' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-check2-square me-1"></i>Thêm task đầu tiên</a>
-            <a href="{% url 'productivity:habit_tracker' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-fire me-1"></i>Tạo thói quen</a>
-            <a href="{% url 'finance:wallet_list' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-wallet2 me-1"></i>Tạo ví</a>
-            <a href="{% url 'academic:schedule' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-calendar-week me-1"></i>Nhập thời khoá biểu</a>
-        </div>
+    <div class="card-header d-flex justify-content-between align-items-center gap-2">
+        <span><i class="bi bi-signpost-2 me-2 text-primary"></i>Bắt đầu với 3 bước <span class="small text-muted fw-normal">{{ start_done }}/3</span></span>
+        <form method="post" action="{% url 'automation:suggestion_dismiss' %}" class="m-0">
+            {% csrf_token %}<input type="hidden" name="key" value="start-guide">
+            <button class="btn btn-sm btn-link text-muted text-decoration-none p-0">Ẩn đi</button>
+        </form>
+    </div>
+    <div class="card-body">
+        <p class="small text-muted mb-3">Mỗi sáng, trang này gom việc tới hạn, lịch học, thói quen và hoá đơn sắp trừ, kèm 3 nhiệm vụ ngày.</p>
+        <ol class="row g-3 list-unstyled mb-0">
+            {% for step in start_steps %}
+            <li class="col-md-4">
+                <a href="{{ step.url }}" class="quest-tile{% if step.done %} is-done{% endif %}">
+                    <span class="quest-icon"><i class="bi {% if step.done %}bi-check-lg{% else %}{{ step.icon }}{% endif %}"></i></span>
+                    <span class="flex-grow-1 min-w-0">
+                        <span class="d-block small fw-semibold text-white">{{ step.title }}</span>
+                        <span class="d-block text-dim" style="font-size: 0.74rem;">{% if step.done %}Đã xong{% else %}{{ step.text }}{% endif %}</span>
+                    </span>
+                </a>
+            </li>
+            {% endfor %}
+        </ol>
     </div>
 </div>
 {% endif %}
@@ -157,7 +167,7 @@
             </div>
             <div class="list-group list-group-flush">
                 {% for task in list_tasks %}
-                <div class="list-group-item today-row">
+                <div class="list-group-item today-row" data-swipe>
                     <form method="post" action="{% url 'automation:task_done' task.pk %}" class="m-0" data-done-form>
                         {% csrf_token %}
                         <button type="submit" class="today-check" aria-label="Đánh dấu xong: {{ task.title }}" title="Đánh dấu xong"><i class="bi bi-check-lg"></i></button>
@@ -177,6 +187,10 @@
                     {% elif task.quadrant == 'do' %}
                     <span class="badge bg-danger-subtle text-danger">gấp</span>
                     {% endif %}
+                    <form method="post" action="{% url 'automation:task_triage' task.pk %}" class="m-0">
+                        {% csrf_token %}
+                        <button name="action" value="tomorrow" class="icon-btn" aria-label="Dời sang mai: {{ task.title }}" title="Dời sang mai"><i class="bi bi-calendar-plus"></i></button>
+                    </form>
                 </div>
                 {% empty %}
                 <div class="list-group-item text-center py-4 text-muted small">
@@ -186,6 +200,7 @@
                 </div>
                 {% endfor %}
             </div>
+            {% if list_tasks %}<div class="card-footer small text-muted swipe-hint">Vuốt phải để đánh dấu xong, vuốt trái để dời sang mai.</div>{% endif %}
             {% if tasks_more %}
             <div class="card-footer small text-muted">và {{ tasks_more }} việc khác trên <a href="{% url 'productivity:kanban_board' %}">bảng Kanban</a></div>
             {% endif %}
@@ -206,7 +221,7 @@
                         {% csrf_token %}
                         <button name="action" value="today" class="btn btn-sm btn-primary">Làm hôm nay</button>
                         <button name="action" value="later" class="btn btn-sm btn-outline-secondary" title="Bỏ hạn, giữ task">Để sau</button>
-                        <button name="action" value="drop" class="btn btn-sm btn-outline-danger" title="Xoá task" onclick="return confirm('Xoá hẳn task này?');"><i class="bi bi-trash"></i></button>
+                        <button name="action" value="drop" class="btn btn-sm btn-outline-danger" title="Xoá task"><i class="bi bi-trash"></i></button>
                     </form>
                 </div>
                 {% endfor %}

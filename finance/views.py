@@ -16,6 +16,7 @@ from core import ai
 from core.editing import edit_page, is_response
 from core.templatetags.core_tags import currency_vn
 from core.notifications import invalidate_notifications
+from core.undo import delete_with_undo
 
 from .models import (
     Wallet, Transaction, Budget, Subscription, WishlistItem, Asset, Category, Transfer, SavingGoal, WorkoutLog,
@@ -293,7 +294,8 @@ def transaction_edit(request, pk):
         request, txn, TransactionForm, user=request.user,
         title='Sửa giao dịch', back_url=reverse('finance:transaction_list'),
         delete_url=reverse('finance:transaction_delete', args=[pk]),
-        delete_warning='Số dư ví sẽ được tính lại sau khi xoá.',
+        delete_warning='Số dư ví sẽ được tính lại sau khi xoá.' + (' Ảnh hoá đơn sẽ mất hẳn.' if old_receipt else ''),
+        undoable=not old_receipt,
     )
     if not _saved(result):
         return result
@@ -324,11 +326,7 @@ def transaction_receipt(request, pk):
 @require_POST
 def transaction_delete(request, pk):
     txn = get_object_or_404(Transaction, pk=pk, user=request.user)
-    wallet = txn.wallet
-    with db_transaction.atomic():
-        txn.delete()
-        wallet.recalculate_balance()
-    messages.success(request, "Đã xoá giao dịch, số dư ví đã được tính lại.")
+    delete_with_undo(request, txn, "Đã xoá giao dịch, số dư ví đã được tính lại.")
     return redirect('finance:transaction_list')
 
 

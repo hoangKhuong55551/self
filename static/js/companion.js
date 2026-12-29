@@ -130,6 +130,14 @@
     else if (e.detail.message.startsWith('🏅')) say('badge');
   });
 
+  // Điện thoại: tránh sang bên khi đang cuộn để không che nội dung (main.css .is-scrolling)
+  let scrolling;
+  addEventListener('scroll', () => {
+    root.classList.add('is-scrolling');
+    clearTimeout(scrolling);
+    scrolling = setTimeout(() => root.classList.remove('is-scrolling'), 700);
+  }, { passive: true });
+
   // Ngồi lâu không thao tác: rủ nghỉ một lần mỗi phiên
   let idle;
   const wake = () => { clearTimeout(idle); idle = setTimeout(() => once(session, 'lifeos-buddy-rest', '1', 'rest'), IDLE_MS); };

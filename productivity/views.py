@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.http import JsonResponse
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.db.models import Count, Q
@@ -11,6 +12,8 @@ import json
 import math
 
 from core.editing import edit_page, is_response
+from core.models import UserProfile
+from core.undo import delete_with_undo
 
 from .models import Goal, Task, Habit, HabitLog, PomodoroSession
 from .forms import GoalForm, TaskForm, HabitForm, HabitEditForm
@@ -111,8 +114,13 @@ def update_task_status(request, pk):
         task.status = new_status
         task.save()  # Kích hoạt signal: tính Goal progress & cộng XP!
         spawned = getattr(task, '_spawned', None)
+        task.refresh_from_db()  # completed_at do signal ghi thẳng vào bảng
         return JsonResponse({
             'success': True,
+            # Thẻ vẽ lại theo trạng thái mới (nút, nhãn, gạch ngang) cho bảng Kanban
+            'card': render_to_string('productivity/_task_card.html',
+                                     {'task': task, 'today_str': timezone.localdate().isoformat()}),
+            'goal_id': task.goal_id,
             'next_task': {'id': spawned.pk, 'due': spawned.due_date.strftime('%d/%m/%Y')} if spawned else None,
             'status': task.status,
             'goal_progress': task.goal.progress,
@@ -172,7 +180,7 @@ def task_edit(request, pk):
     result = edit_page(
         request, task, TaskForm, user=request.user,
         title=f'Sửa task: {task.title}', back_url=reverse('productivity:kanban_board'),
-        delete_url=reverse('productivity:task_delete', args=[pk]),
+        delete_url=reverse('productivity:task_delete', args=[pk]), undoable=True,
     )
     if is_response(result):
         return result
@@ -187,10 +195,7 @@ def task_edit(request, pk):
 @require_POST
 def task_delete(request, pk):
     task = get_object_or_404(Task, pk=pk, goal__user=request.user)
-    goal = task.goal
-    task.delete()
-    goal.recalculate_progress()
-    messages.success(request, f"Đã xoá task {task.title}.")
+    delete_with_undo(request, task, f"Đã xoá task {task.title}.")
     return redirect('productivity:kanban_board')
 
 
@@ -347,10 +352,13 @@ def toggle_habit_today(request, pk):
     # Form trên trang Thói quen thì redirect; fetch() từ Dashboard nhận JSON
     if request.POST.get('via') == 'form':
         return redirect('core:dashboard' if request.POST.get('next') == 'today' else 'productivity:habit_tracker')
+    profile = UserProfile.objects.get(user=request.user)  # signal cộng XP trên một bản profile khác
     return JsonResponse({
         'success': True,
         'completed': log.completed,
         'streak': habit.current_streak,
+        'user_xp': profile.xp,
+        'user_level': profile.level,
     })
 
 # --- POMODORO TIMER ---

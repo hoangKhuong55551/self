@@ -3666,7 +3666,7 @@ details.card:not([open]) > summary { border-bottom: 0; }
 
 /* ─── Bạn đồng hành (partials/companion.html, companion.js) ─── */
 .buddy { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 1025; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
-.buddy[hidden], body:has([data-focus]) .buddy, body:has(.chat) .buddy, body:has(.modal.show) .buddy, body:has(.room-stage) .buddy { display: none; }
+.buddy[hidden], body:has([data-focus]) .buddy, body:has(.chat) .buddy, body:has(.modal.show, .offcanvas-lg.show) .buddy, body:has(.room-stage) .buddy { display: none; }
 .buddy > button { pointer-events: auto; }
 .buddy-face { width: 84px; height: 84px; padding: 0; border: 0; background: none; border-radius: 28px; transition: transform 0.3s var(--spring-soft); }
 .buddy-face:active { transform: scale(0.94); }
@@ -3681,10 +3681,12 @@ details.card:not([open]) > summary { border-bottom: 0; }
 .buddy.is-mini .buddy-face { width: 44px; height: 44px; padding: 5px; border-radius: 50%; background: var(--menu-solid); box-shadow: var(--glass-shadow-lg); }
 @media (max-width: 991.98px) {
   .buddy { right: 0.7rem; bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px)); }
-  .buddy-face { width: 62px; height: 62px; }
-  .buddy-min { bottom: 48px; }
+  .buddy { transition: transform 0.25s var(--ease), opacity 0.25s var(--ease); }
+  .buddy.is-scrolling { opacity: 0; transform: translateX(70px); }
+  .buddy-face { width: 48px; height: 48px; }
+  .buddy-min { bottom: 36px; }
 }
-@media (prefers-reduced-motion: reduce) { .buddy-face, .buddy-bubble { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .buddy, .buddy-face, .buddy-bubble { transition: none; } }
 @media print { .buddy { display: none; } }
 .buddy-switch { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 0.7rem; padding: 0.45rem 0.2rem; border: 0; border-top: 1px solid var(--border-subtle); background: none; color: var(--text-main); font-size: 0.84rem; }
 .buddy-switch-track { position: relative; width: 36px; height: 20px; border-radius: 99px; background: var(--track); transition: background-color 0.2s var(--ease); }
@@ -3814,7 +3816,8 @@ details.card:not([open]) > summary { border-bottom: 0; }
 [data-accent="momonga"] .ambient i { border-radius: 0; clip-path: polygon(50% 92%, 8% 50%, 2% 30%, 12% 12%, 30% 8%, 50% 24%, 70% 8%, 88% 12%, 98% 30%, 92% 50%); background: #f7a8bf; }
 [data-accent="sakura"] .ambient i { border-radius: 90% 0 90% 0; background: #f2aad0; }
 [data-accent="night"] .ambient i { border-radius: 0; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); background: #f6e7ae; }
-.no-ambient .ambient, body:has([data-focus]) .ambient, body:has(.chat) .ambient { display: none; }
+/* Chỉ ở trang Hôm nay và Căn phòng: các trang khác có nhiều chữ và số, hạt trôi qua gây rối mắt */
+.no-ambient .ambient, body:not(:has(.today-hero, .room-stage)) .ambient { display: none; }
 
 .sky-balloon { position: absolute; width: 34px; left: 47%; bottom: 34%; display: none; }
 .sky-balloon--b { width: 24px; left: 57%; bottom: 52%; }
@@ -3873,3 +3876,42 @@ details.card:not([open]) > summary { border-bottom: 0; }
 @keyframes icon-hop { 35% { transform: translateY(-5px) scale(1.12); } 70% { transform: translateY(1px); } }
 .page-friend:has(h3.mb-3) { margin-bottom: 1rem; }
 .page-friend h3.mb-3 { margin-bottom: 0 !important; }
+
+/* ─── Giao dịch trên màn hình hẹp: mỗi dòng thành một thẻ, form trượt từ dưới lên ─── */
+@media (max-width: 767.98px) {
+  .tx-table thead { display: none; }
+  .tx-table, .tx-table tbody { display: block; }
+  .tx-table tr { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr) auto auto; grid-template-areas: "note note amount edit" "cat wallet date edit"; align-items: center; gap: 0.3rem 0.6rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-subtle); }
+  .tx-table tr:last-child { border-bottom: 0; }
+  .tx-table tr > td { padding: 0; border: 0; min-width: 0; font-size: 0.8rem; }
+  .tx-table td:nth-child(1) { grid-area: date; }
+  .tx-table td:nth-child(2) { grid-area: wallet; }
+  .tx-table td:nth-child(2), .tx-table td:nth-child(3) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tx-table td:nth-child(3) { grid-area: cat; }
+  .tx-table td:nth-child(4) { grid-area: note; font-size: 0.92rem; overflow-wrap: anywhere; }
+  .tx-table td:nth-child(5) { grid-area: amount; font-size: 0.95rem; }
+  .tx-table td:nth-child(6) { grid-area: edit; }
+  .tx-table td[colspan] { grid-area: 1 / 1 / -1 / -1; }
+}
+@media (max-width: 991.98px) {
+  .tx-sheet.offcanvas-lg { height: auto; max-height: 88dvh; padding: 0; border: 0; background: none; }
+  .tx-sheet > .card { overflow-y: auto; border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--menu-solid); padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* Nhật ký 30 ngày: cột tên đứng yên khi cuộn ngang tới hôm nay */
+.habit-days :is(th, td):first-child:not([colspan]) { position: sticky; left: 0; z-index: 1; background: var(--menu-solid); }
+@media (max-width: 767.98px) {
+  .habit-days :is(th, td):first-child:not([colspan]) { min-width: 0 !important; max-width: 7rem; padding-left: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ─── Vuốt ngang một việc trên trang Hôm nay (app.js) ─── */
+.list-group:has(> [data-swipe]) { overflow: hidden; }
+.swipe-hint { display: none; font-size: 0.78rem; }
+@media (pointer: coarse) {
+  .swipe-hint { display: block; }
+  [data-swipe] { touch-action: pan-y; transform: translateX(var(--dx, 0)); transition: transform 0.25s var(--ease); }
+  [data-swipe].is-swiping { transition: none; user-select: none; }
+  [data-swipe]::before, [data-swipe]::after { position: absolute; top: 0; bottom: 0; width: 100%; display: flex; align-items: center; padding: 0 1rem; font-size: 0.82rem; font-weight: 700; color: #06263a; }
+  [data-swipe]::before { content: 'Xong'; right: 100%; justify-content: flex-end; background: var(--pastel-mint, #ddf2d5); }
+  [data-swipe]::after { content: 'Sang mai'; left: 100%; background: #ffe39c; }
+}
