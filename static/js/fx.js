@@ -1,7 +1,8 @@
 /**
  * Life OS — hiệu ứng tương tác (LifeFX)
  *
- *  1. Số KPI đếm chạy khi mở trang (một lần, khi thẻ hiện ra trong màn hình)
+ *  1. Số đếm chạy khi mở trang, chỉ ở phần tử có data-count-up (XP, chuỗi ngày, số từ).
+ *     Không dùng cho tiền hay điểm: số đang chạy là số sai, dễ đọc nhầm
  *  3. "+N XP" bay lên khi XP tăng; hiệu ứng lên cấp kèm pháo giấy
  *  4. Pháo giấy dùng chung: LifeFX.confetti(x, y)
  *  5. Khối nội dung hiện ra lần lượt (trong màn hình) hoặc khi cuộn tới
@@ -58,7 +59,7 @@ window.LifeFX = (function () {
 
   function initCountUp() {
     if (still()) return;
-    const els = document.querySelectorAll('.kpi-value:not([data-no-count]), [data-count-up]');
+    const els = document.querySelectorAll('[data-count-up]');
     if (!('IntersectionObserver' in window)) return els.forEach(countUp);
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -275,7 +276,7 @@ window.LifeFX = (function () {
   // khối ngoài màn hình mới ẩn đi và chờ cuộn tới.
   function initEntrance() {
     if (!document.documentElement.classList.contains('fx-ready') || !('IntersectionObserver' in window)) return;
-    const blocks = document.querySelectorAll('.content-container .row > [class*="col"]');
+    const blocks = document.querySelectorAll('.content-container .row > [class*="col"]:not(.offcanvas-lg)');
     const seen = new WeakSet();
     const io = new IntersectionObserver(entries => {
       let i = 0;
@@ -437,12 +438,18 @@ window.LifeFX = (function () {
     ? document.addEventListener('prerenderingchange', fn, { once: true })
     : fn();
 
+  // Lịch sử theo ngày cuộn ngang trên màn hình hẹp: mở ra ở phía mới nhất
+  function initScrollEnd() {
+    document.querySelectorAll('[data-scroll-end]').forEach(el => { el.scrollLeft = el.scrollWidth; });
+  }
+
   // Hiệu ứng gắn vào phần nội dung: chạy lại mỗi khi nav.js thay nội dung trang
   function initPage() {
     initEntrance();
     initCountUp();
     initProgressBars();
     initSky();
+    initScrollEnd();
     document.dispatchEvent(new Event('lifeos:page'));
   }
 

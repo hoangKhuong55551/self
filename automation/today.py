@@ -9,12 +9,14 @@ from django.db.models import F, Q, Sum
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import RuleRun
+from .models import Dismissal, RuleRun
 from .quests import BONUS_XP, daily_quests, spent_on
 from .suggestions import recurring_suggestions, stale_tasks
 
 MAX_TASKS = 12
 BILL_DAYS = 3
+START_GUIDE = 'start-guide'      # khoá Dismissal của thẻ hướng dẫn người mới
+START_GUIDE_DAYS = 14
 RING = 2 * math.pi * 20          # chu vi vòng tròn tiến độ (bán kính 20 trong viewBox 48)
 WEEKDAY_SHORT = ('T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN')
 TAGLINES = {
@@ -124,6 +126,26 @@ def body_card(user, today):
         card['bmi'] = body.bmi(latest.weight_kg, profile.height_cm)
         card['label'], card['tone'] = body.classify_bmi(card['bmi'])
     return card
+
+
+def start_steps(user, today, is_blank):
+    """Ba bước đầu cho người mới. Rỗng khi đã làm đủ, đã bấm ẩn, hoặc tài khoản cũ đang có việc trong ngày."""
+    from academic.models import Course
+    from finance.models import Wallet
+    from productivity.models import Habit
+
+    is_new = today - timezone.localtime(user.date_joined).date() <= timedelta(days=START_GUIDE_DAYS)
+    if not (is_new or is_blank) or Dismissal.objects.filter(user=user, key=START_GUIDE).exists():
+        return []
+    steps = [
+        {'title': 'Tạo ví đầu tiên', 'text': 'Tiền mặt, ngân hàng hay MoMo', 'icon': 'bi-wallet2',
+         'url': reverse('finance:wallet_list'), 'done': Wallet.objects.filter(user=user).exists()},
+        {'title': 'Thêm một thói quen', 'text': 'Nhỏ thôi, check-in mỗi ngày', 'icon': 'bi-fire',
+         'url': reverse('productivity:habit_tracker'), 'done': Habit.objects.filter(user=user).exists()},
+        {'title': 'Thêm môn học', 'text': 'Để theo dõi điểm và lịch học', 'icon': 'bi-mortarboard',
+         'url': reverse('academic:gpa_tracker'), 'done': Course.objects.filter(semester__user=user).exists()},
+    ]
+    return [] if all(s['done'] for s in steps) else steps
 
 
 def _greeting(hour):
@@ -246,4 +268,6 @@ def build_today(user):
     # Một ngày trống trơn (người dùng mới): trang hiện hướng dẫn bắt đầu thay vì các ô rỗng
     context['is_blank'] = not (tasks or habits or quests or context['classes'] or bills or done_today or stale
                                or context['reading'] or context['exams'] or context['events'])
+    context['start_steps'] = start_steps(user, today, context['is_blank'])
+    context['start_done'] = sum(1 for s in context['start_steps'] if s['done'])
     return context, newly_done

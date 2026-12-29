@@ -10,9 +10,14 @@
             <h3 class="fw-bold mb-0" style="letter-spacing: -0.02em;">Lịch sử Giao dịch</h3>
             <a href="{% url 'finance:transaction_import' %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-upload me-1"></i>Nhập CSV</a>
         </div>
+        <div class="d-flex gap-2 mb-3 d-lg-none">
+            <button type="button" class="btn btn-primary flex-grow-1" data-bs-toggle="offcanvas" data-bs-target="#txForm" aria-controls="txForm"><i class="bi bi-plus-circle me-1"></i>Giao dịch mới</button>
+            <button type="button" class="btn btn-outline-secondary d-md-none" data-bs-toggle="collapse" data-bs-target="#txFilter" aria-expanded="{{ is_filtered|yesno:'true,false' }}" aria-controls="txFilter"><i class="bi bi-funnel me-1"></i>Bộ lọc</button>
+        </div>
 
         <!-- Bộ lọc -->
-        <form method="get" class="card p-3 mb-3">
+        <form method="get" class="collapse d-md-block{% if is_filtered %} show{% endif %}" id="txFilter">
+            <div class="card p-3 mb-3">
             <div class="row g-2">
                 <div class="col-md-4">{{ filter_form.q }}</div>
                 <div class="col-6 col-md-2">{{ filter_form.type }}</div>
@@ -27,6 +32,7 @@
                     {% if is_filtered %}<a href="{% url 'finance:transaction_list' %}" class="btn btn-sm btn-outline-secondary" aria-label="Xoá bộ lọc"><i class="bi bi-x-lg"></i></a>{% endif %}
                 </div>
             </div>
+            </div>
         </form>
 
         <div class="d-flex gap-3 small mb-2 flex-wrap">
@@ -37,7 +43,7 @@
 
         <div class="card">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover align-middle mb-0 tx-table">
                     <thead>
                         <tr>
                             <th>Ngày</th>
@@ -71,7 +77,7 @@
                                 {% if is_filtered %}
                                 {% include "partials/empty_state.html" with icon="bi-search" title="Không có giao dịch khớp bộ lọc" text="Thử nới rộng khoảng ngày hoặc bỏ bớt điều kiện." %}
                                 {% else %}
-                                {% include "partials/empty_state.html" with icon="bi-receipt" title="Chưa có giao dịch nào" text="Ghi khoản thu chi đầu tiên ở form bên phải, hoặc nhập sao kê CSV." %}
+                                {% include "partials/empty_state.html" with icon="bi-receipt" title="Chưa có giao dịch nào" text="Ghi khoản thu chi đầu tiên ở form Ghi nhận giao dịch, hoặc nhập sao kê CSV." %}
                                 {% endif %}
                             </td>
                         </tr>
@@ -93,9 +99,13 @@
         </nav>
         {% endif %}
     </div>
-    <div class="col-lg-4">
+    <!-- Màn hình hẹp: form là bảng trượt từ dưới lên -->
+    <div class="col-lg-4 offcanvas-lg offcanvas-bottom tx-sheet" tabindex="-1" id="txForm" aria-labelledby="txFormTitle"{% if form.errors %} data-invalid="1"{% endif %}>
         <div class="card p-4">
-            <h5 class="fw-bold mb-3 text-white"><i class="bi bi-plus-circle me-2 text-primary"></i>Ghi nhận giao dịch</h5>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0 text-white" id="txFormTitle"><i class="bi bi-plus-circle me-2 text-primary"></i>Ghi nhận giao dịch</h5>
+                <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#txForm" aria-label="Đóng"></button>
+            </div>
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}
@@ -120,6 +130,21 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+{# Script phải nằm ở đây: nav.js chỉ chạy lại khối này khi chuyển trang từ menu #}
+<script>
+(function () {
+  // Điện thoại: mở form khi tới từ nút "Giao dịch mới" (#txForm) hoặc khi form vừa gửi có lỗi
+  const panel = document.getElementById('txForm');
+  if ((location.hash === '#txForm' || panel.dataset.invalid) && !window.matchMedia('(min-width: 992px)').matches) {
+    bootstrap.Offcanvas.getOrCreateInstance(panel).show();
+  }
+  // Bỏ #txForm khỏi địa chỉ, nếu không lưu xong form lại tự mở
+  if (location.hash === '#txForm') history.replaceState(history.state, '', location.pathname + location.search);
+})();
+</script>
 {% if ai_enabled %}
 <script>
 (function () {

@@ -58,6 +58,22 @@ def gift_open(request):
 
 @login_required
 @require_POST
+def undo_delete(request):
+    """Nút "Hoàn tác" trên thông báo vừa xoá (core/undo.py)."""
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    from .undo import restore_last
+
+    if restore_last(request):
+        messages.success(request, 'Đã khôi phục.')
+    else:
+        messages.error(request, 'Không khôi phục được: đã quá lâu, hoặc ví/mục tiêu chứa nó không còn.')
+    target = request.POST.get('next', '')
+    return redirect(target if url_has_allowed_host_and_scheme(target, {request.get_host()}) else 'core:dashboard')
+
+
+@login_required
+@require_POST
 def theme_save(request):
     """Lưu bộ màu và chế độ sáng/tối theo tài khoản; chỉ đổi trường nào được gửi lên."""
     from .themes import BY_CODE

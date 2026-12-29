@@ -38,7 +38,7 @@
 
             {% if delete_url %}
             <hr class="my-4" style="border-color: var(--border-subtle);">
-            <form method="post" action="{{ delete_url }}" onsubmit="return confirm('Xoá mục này? Thao tác không thể hoàn tác.')">
+            <form method="post" action="{{ delete_url }}"{% if not undoable %} onsubmit="return confirm('Xoá mục này? Thao tác không thể hoàn tác.')"{% endif %}>
                 {% csrf_token %}
                 {% if delete_warning %}<p class="small text-muted mb-2"><i class="bi bi-info-circle me-1"></i>{{ delete_warning }}</p>{% endif %}
                 <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash me-1"></i>Xoá</button>

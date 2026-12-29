@@ -101,7 +101,7 @@
         <div class="d-flex align-items-center gap-2 p-2 rounded" style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle);">
             <i class="bi bi-hourglass text-muted fs-5"></i>
             <div>
-                <div class="fw-bold text-white" style="font-size: 1.1rem;">{{ todo_tasks|length }}</div>
+                <div data-count="todo" class="fw-bold text-white" style="font-size: 1.1rem;">{{ todo_tasks|length }}</div>
                 <div class="text-muted" style="font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em;">Cần làm</div>
             </div>
         </div>
@@ -110,7 +110,7 @@
         <div class="d-flex align-items-center gap-2 p-2 rounded" style="background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.2);">
             <i class="bi bi-gear-wide-connected text-primary fs-5"></i>
             <div>
-                <div class="fw-bold text-primary" style="font-size: 1.1rem;">{{ in_progress_tasks|length }}</div>
+                <div data-count="in_progress" class="fw-bold text-primary" style="font-size: 1.1rem;">{{ in_progress_tasks|length }}</div>
                 <div class="text-muted" style="font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em;">Đang làm</div>
             </div>
         </div>
@@ -119,7 +119,7 @@
         <div class="d-flex align-items-center gap-2 p-2 rounded" style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);">
             <i class="bi bi-check2-circle text-success fs-5"></i>
             <div>
-                <div class="fw-bold text-success" style="font-size: 1.1rem;">{{ done_tasks|length }}</div>
+                <div data-count="done" class="fw-bold text-success" style="font-size: 1.1rem;">{{ done_tasks|length }}</div>
                 <div class="text-muted" style="font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em;">Hoàn thành</div>
             </div>
         </div>
@@ -133,7 +133,7 @@
         <div class="card h-100 kanban-column">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="small fw-medium text-muted"><i class="bi bi-hourglass me-1"></i> Cần làm (To Do)</span>
-                <span class="badge bg-secondary-subtle text-muted">{{ todo_tasks|length }}</span>
+                <span data-count="todo" class="badge bg-secondary-subtle text-muted">{{ todo_tasks|length }}</span>
             </div>
             <div class="card-body p-2 kanban-col" data-status="todo" style="min-height: 480px;">
                 {% for t in todo_tasks %}
@@ -150,7 +150,7 @@
         <div class="card h-100 kanban-column">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="small fw-medium text-primary"><i class="bi bi-gear-wide-connected me-1"></i> Đang làm (In Progress)</span>
-                <span class="badge bg-primary-subtle text-primary">{{ in_progress_tasks|length }}</span>
+                <span data-count="in_progress" class="badge bg-primary-subtle text-primary">{{ in_progress_tasks|length }}</span>
             </div>
             <div class="card-body p-2 kanban-col" data-status="in_progress" style="min-height: 480px;">
                 {% for t in in_progress_tasks %}
@@ -167,7 +167,7 @@
         <div class="card h-100 kanban-column">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <span class="small fw-medium text-success"><i class="bi bi-check2-circle me-1"></i> Hoàn thành (Done)</span>
-                <span class="badge bg-success-subtle text-success">{{ done_tasks|length }}</span>
+                <span data-count="done" class="badge bg-success-subtle text-success">{{ done_tasks|length }}</span>
             </div>
             <div class="card-body p-2 kanban-col" data-status="done" style="min-height: 480px;">
                 {% for t in done_tasks %}
@@ -186,10 +186,8 @@
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 <script>
 const CSRF_TOKEN = '{{ csrf_token }}';
-const today = new Date();
-today.setHours(0, 0, 0, 0);
 
-// ── Drag & Drop with SortableJS ──
+// ── Kéo thả bằng SortableJS ──
 document.querySelectorAll('.kanban-col').forEach(function (col) {
     Sortable.create(col, {
         group: 'kanban-board',
@@ -199,69 +197,66 @@ document.querySelectorAll('.kanban-col').forEach(function (col) {
         dragClass: 'kanban-drag',
         handle: '.kanban-card',
         onEnd: function (evt) {
-            const taskId = evt.item.dataset.taskId;
-            const newStatus = evt.to.dataset.status;
-            if (!taskId || !newStatus) return;
-            updateTaskStatus(taskId, newStatus);
-            // Update badge counts
-            document.querySelectorAll('.kanban-col').forEach(c => {
-                const header = c.closest('.card').querySelector('.badge');
-                const count = c.querySelectorAll('.kanban-card').length;
-                if (header) header.textContent = count;
-            });
+            if (evt.from === evt.to) return; // thứ tự trong cột không được lưu
+            saveStatus(evt.item, evt.to.dataset.status, evt.from);
         }
     });
 });
 
-function updateTaskStatus(taskId, newStatus) {
-    fetch(`/productivity/tasks/${taskId}/status/`, {
-        method: 'POST',
-        headers: {
-            'X-CSRFToken': CSRF_TOKEN,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ status: newStatus })
-    })
-    .then(r => r.json())
-    .then(data => {
-        if (data.success) {
-            showToast(`Task đã chuyển sang: ${statusLabel(newStatus)}`, 'success');
-            if (data.next_task) {
-                // Task lặp lại: lần kế tiếp vừa được tạo → tải lại để hiện thẻ mới
-                setTimeout(() => showToast(`Đã tạo lần lặp tiếp theo, hạn ${data.next_task.due}`, 'info'), 400);
-                setTimeout(() => location.reload(), 1600);
-            }
-            if (window.LifeFX) {
-                const card = document.querySelector(`[data-task-id="${taskId}"]`);
-                const r = card ? card.getBoundingClientRect() : null;
-                const at = r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined;
-                if (newStatus === 'done' && card) {
-                    card.classList.remove('just-done');
-                    void card.offsetWidth;
-                    card.classList.add('just-done');
-                    if (at) LifeFX.confetti(at.x, at.y, 70);
-                }
-                LifeFX.syncXP(data.user_xp, data.user_level, at);
-            }
-        }
-    })
-    .catch(() => showToast('Không thể cập nhật task!', 'danger'));
+function syncCounts() {
+    document.querySelectorAll('.kanban-col').forEach(col => {
+        const count = col.querySelectorAll('.kanban-card').length;
+        document.querySelectorAll(`[data-count="${col.dataset.status}"]`).forEach(el => { el.textContent = count; });
+    });
 }
 
-// Button click fallback (non-drag)
+/** Thẻ đã nằm ở cột mới: lưu lên máy chủ. Không lưu được thì trả thẻ về cột cũ (`from`). */
+function saveStatus(card, newStatus, from) {
+    const taskId = card.dataset.taskId;
+    syncCounts();
+    card.style.pointerEvents = 'none'; // đang lưu: khoá thẻ để không gửi chồng
+    fetch(`/productivity/tasks/${taskId}/status/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': CSRF_TOKEN, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
+    })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+        // Vẽ lại thẻ theo trạng thái mới: nút, nhãn, ngày xong
+        const box = document.createElement('template');
+        box.innerHTML = data.card.trim();
+        const fresh = box.content.querySelector('.kanban-card');
+        card.replaceWith(fresh);
+        showToast(`Task đã chuyển sang: ${statusLabel(newStatus)}`, 'success');
+        if (data.next_task) {
+            // Task lặp lại: lần kế tiếp vừa được tạo → tải lại để hiện thẻ mới
+            setTimeout(() => showToast(`Đã tạo lần lặp tiếp theo, hạn ${data.next_task.due}`, 'info'), 400);
+            setTimeout(() => location.reload(), 1600);
+        }
+        if (window.LifeFX) {
+            const r = fresh.getBoundingClientRect();
+            const at = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+            if (newStatus === 'done') {
+                fresh.classList.add('just-done');
+                LifeFX.confetti(at.x, at.y, 70);
+            }
+            LifeFX.syncXP(data.user_xp, data.user_level, at);
+        }
+    })
+    .catch(() => {
+        from.prepend(card);
+        card.style.pointerEvents = '';
+        syncCounts();
+        showToast('Chưa lưu được, task đã trở về cột cũ. Kiểm tra mạng rồi thử lại.', 'danger');
+    });
+}
+
+// Nút trên thẻ (không cần kéo)
 function setTaskStatus(taskId, newStatus) {
     const card = document.querySelector(`[data-task-id="${taskId}"]`);
-    const targetCol = document.querySelector(`.kanban-col[data-status="${newStatus}"]`);
-    if (card && targetCol) {
-        targetCol.prepend(card);
-        updateTaskStatus(taskId, newStatus);
-        // Update badge counts
-        document.querySelectorAll('.kanban-col').forEach(c => {
-            const header = c.closest('.card').querySelector('.badge');
-            const count = c.querySelectorAll('.kanban-card').length;
-            if (header) header.textContent = count;
-        });
-    }
+    const from = card.closest('.kanban-col');
+    document.querySelector(`.kanban-col[data-status="${newStatus}"]`).prepend(card);
+    saveStatus(card, newStatus, from);
 }
 
 function statusLabel(s) {
